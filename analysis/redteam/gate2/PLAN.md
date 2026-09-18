@@ -318,3 +318,124 @@ G6 with G1 on HMBA first (A4 gate, then G1 at ~15 min); G1 on Jorstad human
 once NeMO is in; G2 (both trios plus the no-shared-arm check); **stop and
 report** (`RESULTS_gate2_part1.md`). Then G4, G5, G3 cross-species half; G3
 same-species half last; final report with the "Release criteria" section.
+
+---
+
+## Part 2 amendments
+
+Appended after part 1 (commit `731585d`) and before anything in part 2 ran. Everything above this
+heading, the part-1 verdicts included, is unedited. The block below is the adviser's part-2 prompt
+(`PROMPT_gate2_part2.md`), verbatim. It pre-registers C1–C3, and the second transform for G4 and G3.
+The operational choices it leaves open are fixed in `IMPLEMENTATION_NOTES.md`, "Part 2 addendum".
+
+# Gate 2, part 2 — confirmation run, two controls, then G4, G5, G3
+
+Branch `redteam-gate2`, same ground rules. Pre-register C1–C3 below by
+appending them to `PLAN.md` under "Part 2 amendments" and committing
+(`redteam: pre-specified Gate 2 part 2`) before running anything. The part-1
+verdicts stand as recorded; nothing here replaces them. The final report
+shows each criterion under the original rule and under the confirmation
+rule, side by side.
+
+Run order: C2 and C3 (controls; minutes), C1 (confirmation; minutes), then
+G4, G5, G3 cross-species half, G3 same-species half. Stop only at the end.
+
+---
+
+## C1 — confirmation: direction change calibrated to displacement (G1 and A7 revisited)
+
+Part 1's direction-change plant, calibrated to a configuration target,
+produced gene-space displacements too small for any metric to see in HMBA
+and Jorstad (Euclidean 0.05–0.14, all metrics inside the null band). The
+confirmation calibrates that model to a displacement target instead.
+
+Rerun the direction-change model only, in HMBA, Jorstad and TS, 20
+replicates, all-cells level, with the per-type rotation amount a_i scaled
+by bisection so that the **median realised ‖δ_i‖ equals the median realised
+‖δ_i‖ of the same replicate's random-direction plant** (both models at equal
+displacement). Report the achieved obs/null for context (not a target).
+Score against ‖δ_i‖ (primary) and m; all six metrics; no-plant band as
+before.
+
+**Rule C1a (G1 confirmation, fixed).** Recompute G1's transfer table with
+the direction-change row replaced by C1's values. If ρ ≥ 0.7 in all three
+models in both new datasets with the sign pattern unchanged → "criterion 1
+met under displacement-matched calibration; failed under configuration-
+target calibration". Otherwise "criterion 1 failed under both".
+
+**Rule C1b (criterion 2 confirmation, fixed).** A7 unchanged except that the
+secondary-model threshold (≥ 0.5) applies only when the secondary
+component's G6 median fraction is ≥ 0.20; below that the secondary recovery
+is reported but does not enter the verdict. Under this rule HMBA's secondary
+(direction change, 0.110) is informational and Jorstad's (identity axis,
+0.229) still counts. Apply to the pre-named candidate `spearman_dist` with
+C1's direction-change values; report all six metrics. Verdict phrased
+"criterion 2 met / not met under C1b; not met as pre-specified in A7".
+
+## C2 — control for G6: is "out of span" divergence or noise?
+
+Apply G6's decomposition to the **within-species donor-half displacement**
+(centroid_B − centroid_A across the 20 part-1 partitions, half A defining
+the span), in HMBA human, Jorstad human and TS human, at the all-cells
+level. Report the median fractions (a), (b), (c) and compare with the
+cross-species fractions. Also report the ratio of median ‖d_i‖² cross-species
+to within-species, so the noise share of the cross-species out-of-span
+component can be bounded: if within-species (c) is x of a displacement that
+is y% of the cross-species one, the noise contribution to the cross-species
+(c) is at most x·y.
+
+**Rule (fixed).** If the cross-species out-of-span fraction exceeds the
+within-species one by ≥ 0.20 in every dataset, the G6 statement stands
+("most real divergence lies outside the identity span"); otherwise it is
+narrowed to "the out-of-span component is dominated by within-species
+variation" and the manuscript must not quote the 59–81%.
+
+## C3 — control for G2: is cross-arm reproducibility distinctiveness?
+
+For every G2 comparison, residualise each metric's per-type divergence on
+the type's specificity norm and minimum cell count (V3's rank-based linear
+adjustment, within each pair), then recompute the cross-arm concordance.
+Report adjusted next to unadjusted for all six metrics, with CIs.
+
+**Rule (fixed).** For each metric: adjusted concordance ≥ 0.7 in the rhesus
+trio and HMBA → "reproducible beyond distinctiveness"; a drop of > 0.3 from
+unadjusted → "reproducibility is substantially distinctiveness". Expected
+from G6: the displacement metrics hold, gene-standardized drops; report
+whichever way it goes.
+
+## G4, G5, G3 — as pre-registered, with one addition
+
+Run exactly as in PLAN.md with the Step 0 amendments (A2 floors, A3
+second condition). Addition, pre-registered here: **G4 runs in both
+transforms** for the HMBA series (log1p CP10K and log2(CPM+1)) and for the
+Jorstad series (log1p CP10K and log2(CPM+1) computed from the NeMO counts),
+because part 1 showed the statistic changes from 0.36 to 0.23 with the
+transform. The A3 rule applies to the log1p CP10K series (the manuscript's
+primary space); the log2 series is reported alongside, and the report states
+whether the ordering across divergence times is the same in both.
+
+G3's cross-species half additionally reports the composition-matched
+human–mouse value in both transforms.
+
+---
+
+## Deliverables
+
+`RESULTS_gate2.md`, complete, with:
+- C1–C3 against their rules;
+- G4, G5, G3 against theirs;
+- a "Release criteria" section with a three-column table: criterion,
+  verdict under the pre-specified rule, verdict under the confirmation rule
+  (C1a/C1b), each in the rule's own words;
+- the "What this means for the manuscript" section, one line per claim,
+  now including the HMBA transform comparison and G2's answer to the
+  submitted paper's cross-atlas claim.
+
+Per-type vectors retained in every JSON. Send back RESULTS_gate2.md and the
+G2, G6, C1–C3 and G4 JSONs.
+
+## Do not
+
+- Do not delete or edit part-1 verdicts; the confirmation is additive.
+- Do not tune C1's calibration after seeing recovery.
+- Do not scaffold a package.

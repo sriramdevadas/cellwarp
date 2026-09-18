@@ -451,3 +451,204 @@ These follow 1d and V4 exactly, reusing their functions.
 8. `RESULTS_gate2.md`, including "Release criteria" and "What this means for the manuscript".
 
 pytest is run before and after, and every stop point is committed.
+
+## Part 2 addendum, fixed before anything in part 2 ran
+
+Committed with `PLAN.md`'s "Part 2 amendments" ("redteam: pre-specified Gate 2 part 2"). The part-1
+verdicts stand as recorded, and every definition above still applies. Run order: C2, C3, C1, G4, G5,
+G3's cross-species half, then G3's same-species half.
+
+### C1: direction change calibrated to displacement
+
+- **Datasets and draws.** Part 1's replicates, reused as they were:
+  - HMBA human: 50 types, the 20 part-1 partitions.
+  - Jorstad human: 39 types, the 8 partitions cycled over 20 replicates.
+  - TS human: 35 types, 1d's 20 partitions, from `data/redteam_gate1/ts_primary_cells.h5ad`.
+  - In each replicate these are identical to part 1 or V4: m from `default_rng([42, r])`,
+    spec = full A − mean(full A), the span basis (SVD, singular values > 1e-10 × max), and
+    r_i from `default_rng([42, r, 3])`.
+- **Gate.** Part 1's configuration-calibrated direction change is recomputed at its stored scale,
+  and its per-type Procrustes residuals must equal the stored ones to max |Δ| ≤ 1e-9: part 1's
+  JSON for HMBA and Jorstad, V4's JSON for TS. For TS, each replicate's recomputed m must also equal
+  V4's stored m.
+- **Target.** The median over types of the same replicate's random-direction realised ‖δ_i‖, i.e.
+  the stored `planted_norm`: part 1's JSON, or V4's for TS.
+- **Calibration.**
+  - a_i(s) = min(1, s·m_i / max m), and δ(s) = V4's `direction_change_delta(spec, R, m, s)`.
+  - s is found by bisection on [0, max m / min m] until |median_i ‖δ_i(s)‖ − target| / target
+    ≤ 1e-3 (at most 60 steps).
+  - If even s = max m / min m (every a_i = 1) falls short, the replicate runs there, flagged
+    "target not reached with every a_i = 1".
+  - s is never changed after recovery is seen.
+- **Evaluation.** At all cells, one V4 `run` of A vs B + δ.
+  - Recovery: all six metrics, scored against ‖δ_i‖ (primary), against m, and against a_i.
+  - Also reported: the achieved obs/null (1,000 permutations; context, not a target), PCA
+    retention, the scale, and the achieved median ‖δ‖.
+- **No-plant band.** For HMBA and Jorstad, part 1's two bands. For TS, the same two bands, computed
+  from V4's stored unplanted per-type values: over the 20 replicates, and over 1,000 draws of m (50
+  per replicate from `default_rng([42, r, 7])`). TS is not rerun.
+- **C1a.**
+  - G1's transfer table is rebuilt with the direction-change row replaced by C1's values, scored
+    against ‖δ_i‖, in both new datasets and in TS's reference profile.
+  - The random-direction and identity-axis rows, and the identity-axis sign pattern, are part 1's
+    values unchanged.
+  - The rule's two outcomes are reported in its own words.
+- **C1b.** A7 applies, except that the secondary threshold (≥ 0.5) counts only if the secondary
+  component's G6 median fraction is ≥ 0.20. The fractions are read from `g6_real_divergence.json`:
+  HMBA (b) 0.110, so it is informational; Jorstad (a) 0.229 and TS (a) 0.299, so they count.
+  - Primary-model recoveries are part 1's (random direction, scored against ‖δ_i‖).
+  - Secondary recoveries: part 1's where the secondary is the identity axis (scored against m);
+    C1's where it is direction change.
+  - The verdict is spearman_dist's row, phrased "criterion 2 met / not met under C1b; not met as
+    pre-specified in A7". All six metrics are reported.
+
+### C2: is "out of span" divergence or noise?
+
+- **Within-species displacement.**
+  - Types and partitions: part 1's G1 types and partitions — HMBA 50 types and 20 partitions;
+    Jorstad 39 types and its 8 distinct partitions (the 20 replicates only repeat them); TS's 35
+    types and 1d's 20 partitions.
+  - Centroids are over all cells of each half.
+  - G6's decomposition, with the half standing in for the species: each half centred on its own
+    grand centroid (the unweighted mean over types); d_i = c̃^B_i − c̃^A_i; v_i = c̃^A_i; the span
+    from half A.
+  - Reported: per-type fractions (a), (b) and (c), and ‖d_i‖², for every partition. The dataset
+    medians pool all type × partition values; per-partition medians are given with their range.
+- **Cross-species comparison.**
+  - The primary comparison is on the same types as the within-species one: G6's decomposition
+    recomputed on C2's types.
+    - HMBA: human–macaque on the 50 types.
+    - Jorstad: human–rhesus and human–marmoset on the 39 types, pooled.
+    - TS: human–mouse on the 35 types, which equals G6.
+    - The span dimension is n − 1, so comparing different type sets would confound (c).
+  - G6's own reported medians (0.705, 0.814, 0.594) are shown alongside.
+  - The rule is read on the matched-type comparison. Its reading against G6's reported values is
+    also stated.
+- **Noise bound.**
+  - x is the within-species median (c).
+  - y = median ‖d‖² within ÷ median ‖d‖² cross (matched types), where "median" is over types, and
+    for the within-species displacement over type × partition.
+  - The bound is x·y. The ratio cross/within = 1/y is also reported.
+- **Rule.** If cross (c) − within (c) ≥ 0.20 in HMBA, Jorstad and TS, the G6 statement stands.
+  Otherwise it is narrowed.
+
+### C3: is cross-arm reproducibility distinctiveness?
+
+- **Comparisons and vectors.**
+  - All 10 G2 comparisons: the rhesus trio, the marmoset trio, the no-shared-arm check, and HMBA.
+  - The per-type divergence vectors are G2's stored ones, on each comparison's type set S.
+- **Covariates, per pair, on S.**
+  - The specificity norm of each of the pair's two species: V3's `specnorm` over the centroids of
+    S (per-gene z across S's types, ddof 0, genes with SD 0 excluded).
+  - The minimum over the pair's two species of the type's nucleus count: all nuclei used for the
+    centroid, 10x only for Jorstad.
+- **Adjustment.**
+  - Each vector is residualised within its pair by V3's `rank_resid`: OLS of rank(metric) on the
+    ranks of the three covariates, with an intercept.
+  - The adjusted concordance is the Spearman ρ of the two pairs' residual vectors.
+  - CIs: Fisher-z with SE 1.06/√(n − 6) (V3's convention for three covariates), and a
+    2,000-resample type bootstrap of the residual vectors, seed 42 (1b's `rho_ci`).
+- **Reported.** Adjusted next to unadjusted (G2), for all six metrics and all comparisons. Design
+  summaries are the median over the three pairings.
+- **Rule, per metric, per design (rhesus trio, HMBA).**
+
+  | label | condition |
+  |---|---|
+  | "reproducible beyond distinctiveness" | adjusted median ≥ 0.7 in both designs |
+  | "reproducibility is substantially distinctiveness" | unadjusted − adjusted median > 0.3, in each design where it happens (the design is named) |
+
+  The marmoset trio and the no-shared-arm check are reported without the rule.
+
+### G4 (with the second transform)
+
+- **Series.** As fixed in Step 0:
+  - Jorstad: 39 types, 10 pairs; sensitivity series of 31 types.
+  - HMBA: 50 types, 3 pairs; sensitivity series of 45 types.
+  - Pair obs/null at 10,000 permutations. The reference is the species that comes first in
+    (human, chimpanzee, gorilla, rhesus, marmoset) or (human, macaque, marmoset).
+- **Transforms.**
+  - log1p CP10K, the primary space, to which A3 applies.
+  - log2(CPM + 1):
+    - HMBA: the native h5ad values, with CPM over the 16,630 aligned genes.
+    - Jorstad: computed from the NeMO counts exported by `prep2_jorstad_nemo.py`, with CPM over
+      the 11,292 genes. This is the same gene-space convention as HMBA's.
+  - Floors and obs/null are computed in each transform separately.
+- **Primary floor (A2).**
+  - 20 seeds of V6's `tissue_stratified_split`, used unmodified. Its stratum key is set to donor ×
+    dissection (Jorstad NeMO `dataset`; HMBA library `region_of_interest_label`) in place of
+    tissue.
+  - Species by species, with each species' cells in file order. `default_rng([42, s, 6])`, as V6.
+  - The A-vs-B obs/null uses 1d's `pipeline` (1,000 permutations) on the series' types.
+  - HMBA's half sums come from one streaming pass. It covers the union of the G4 and G5 types
+    (human and macaque 55, marmoset 50), in both transforms.
+- **Sensitivity floor (A2).** The donor partitions in `prep3_typesets.json` (≥ 50 per half; A5 for
+  HMBA macaque), at 1,000 permutations. Where none is valid, "not computable".
+- **Rule.**
+  - A3 is applied to the log1p CP10K series of the Jorstad primary set.
+  - HMBA's consistency condition is also read on log1p CP10K.
+  - The log2 series is reported alongside, for the primary and sensitivity sets, with:
+    - its own ρ and A3 condition;
+    - the ordering of the four time levels by their median floored excess, in each transform;
+    - whether that ordering is the same in both;
+    - the Spearman ρ of the 10 pairs' floored excess between the two transforms.
+
+### G5
+
+- **Set and subsets.** HMBA human–macaque, 55 types, log1p CP10K. 100 random subsets each at
+  n = 15, 25, 35 and 45, drawn in that order from one `default_rng(42)` (without replacement within
+  a subset), plus the full 55.
+- **Per subset.**
+  - obs/null at 10,000 permutations;
+  - the primary floors, human and macaque, 20 stratified seeds each, restricted to the subset's
+    types;
+  - the floored excess.
+- **Sensitivity floors.**
+  - Human: up to the first 20 valid partitions in the order of 1d's RNG draw loop (seed 42), at
+    ≥ 50 per half on the subset's types.
+  - Macaque: every valid A5-constrained partition.
+  - Reported with the number of subsets for which they were computable.
+- **Execution.** Subsets run in parallel worker processes, with BLAS pinned to one thread each.
+  Every subset is seeded as above, so the result does not depend on the scheduling.
+- **Rule.** Spread = max − min of the five per-n medians, for the floored excess (primary floor)
+  and for raw obs/null.
+
+### G3's cross-species half (both transforms)
+
+- As fixed in Step 0: 29 types over the 15 shared `tissue_general` labels. The weighted version is
+  over T_i; the unweighted one over the 15 tissues. Both at 10,000 permutations, next to the
+  deposited 0.522.
+- **Transforms.** log1p CP10K (primary; the rule applies) and log2(CPM + 1). The log2 values are
+  computed exactly from the stored log1p CP10K over the 16,959 genes: log2(100·(e^y − 1) + 1).
+- **Excess over the tissue-matched floor.** (obs/null − 0.030)/(1 − 0.030), with 0.030 V6(2)'s
+  floor.
+
+### G3's same-species half: rebuilt arms and gates (runs last)
+
+- **CellHint, human.**
+  - The selection is that of `scripts/33_cellhint_replication.py`: the 9 TS-independent Census
+    dataset IDs listed there, and its cell-type mapping (imported from the script).
+  - The obs order comes from each dataset's `obs_value_filter` query.
+  - Per dataset, `np.random.RandomState(42)` draws ≤ 5,000 cells per type, over types in order of
+    first appearance, as the script does.
+  - Expression is fetched only for the kept cells, over the 16,959 orthologs. The rest of the script
+    follows: QC (≥ 200 genes, ≤ 20% `MT-`), CP10K over the fetched orthologs, log1p.
+  - Tissue is Census `tissue_general`, the same level as TS's.
+- **Sun2023, mouse.**
+  - The 8 young tissues' Cell Ranger matrices from OMIX002605.
+  - Annotated by `scripts/16_sun2023_replication.py`'s own functions (QC, clustering, markers,
+    normalization, ortholog restriction), imported from the script.
+  - Tissue is the sample's tissue.
+- **Gates.** Each arm's recomputed centroids are compared with its deposited centroids
+  (`output/validation/cellhint_replication/centroids_cellhint.csv`,
+  `data/centroids/sun2023_15type_centroids.csv`). Max |Δ| ≤ 1e-5 passes. Otherwise the arm is run
+  and reported as "rebuilt, not the exact deposited arm", with the Δ.
+- **Tissue matching.**
+  - TS vs CellHint match on Census `tissue_general` labels.
+  - TMS vs Sun2023: Sun2023's tissue names are mapped to TMS `tissue_general`. The mapping is
+    committed as an addendum here after the arms' metadata is read and before any of their
+    expression values is.
+- **Construction.** As in the cross-species half: per type, the tissues shared by both atlases;
+  q = the mean of the two tissue mixtures; ≥ 100 cells per type per atlas after restriction;
+  10,000 permutations; log1p CP10K.
+- **Rule's third bullet.** Each same-species value is compared with the composition-matched
+  cross-species value (log1p CP10K).
