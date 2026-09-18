@@ -1,0 +1,132 @@
+{
+  "seed": 42,
+  "n_types": 35,
+  "n_subsets": 500,
+  "faithfulness": {
+    "distance": 61.153,
+    "paper": 61.15,
+    "rho_vs_deposited": 1.0,
+    "max_abs_diff": 1.7763568394002505e-14
+  },
+  "within_atlas_metric_agreement_rho": {
+    "procrustes~translation_only": 0.233,
+    "procrustes~corr_dist": 0.403,
+    "translation_only~corr_dist": 0.31
+  },
+  "subset_refit": {
+    "15": {
+      "procrustes": {
+        "median": 0.787,
+        "p05": 0.568,
+        "p95": 0.914
+      },
+      "translation_only": {
+        "median": 0.954,
+        "p05": 0.825,
+        "p95": 0.989
+      },
+      "corr_dist": {
+        "median": 0.961,
+        "p05": 0.886,
+        "p95": 0.989
+      }
+    },
+    "20": {
+      "procrustes": {
+        "median": 0.856,
+        "p05": 0.69,
+        "p95": 0.94
+      },
+      "translation_only": {
+        "median": 0.971,
+        "p05": 0.905,
+        "p95": 0.993
+      },
+      "corr_dist": {
+        "median": 0.974,
+        "p05": 0.931,
+        "p95": 0.991
+      }
+    },
+    "25": {
+      "procrustes": {
+        "median": 0.912,
+        "p05": 0.828,
+        "p95": 0.958
+      },
+      "translation_only": {
+        "median": 0.983,
+        "p05": 0.951,
+        "p95": 0.995
+      },
+      "corr_dist": {
+        "median": 0.984,
+        "p05": 0.964,
+        "p95": 0.995
+      }
+    },
+    "30": {
+      "procrustes": {
+        "median": 0.96,
+        "p05": 0.909,
+        "p95": 0.983
+      },
+      "translation_only": {
+        "median": 0.992,
+        "p05": 0.972,
+        "p95": 0.998
+      },
+      "corr_dist": {
+        "median": 0.99,
+        "p05": 0.98,
+        "p95": 0.996
+      }
+    }
+  },
+  "replication_type_sets": {
+    "Sun2023": {
+      "matched_n": 15,
+      "procrustes": 0.879,
+      "translation_only": 0.729,
+      "corr_dist": 0.979
+    },
+    "PanSci": {
+      "matched_n": 16,
+      "procrustes": 0.882,
+      "translation_only": 0.876,
+      "corr_dist": 0.971
+    },
+    "CellHint": {
+      "matched_n": 15,
+      "procrustes": 0.814,
+      "translation_only": 0.789,
+      "corr_dist": 0.968
+    }
+  },
+  "leave_one_out_procrustes": {
+    "median_rho": 0.992,
+    "min_rho": 0.95,
+    "most_influential_types": [
+      [
+        "hematopoietic stem cell",
+        0.95
+      ],
+      [
+        "stromal cell",
+        0.96
+      ],
+      [
+        "bladder urothelial cell",
+        0.978
+      ],
+      [
+        "pancreatic acinar cell",
+        0.98
+      ],
+      [
+        "adventitial cell",
+        0.982
+      ]
+    ]
+  }
+}

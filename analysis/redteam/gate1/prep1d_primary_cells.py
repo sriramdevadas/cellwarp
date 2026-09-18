@@ -26,9 +26,16 @@ Outputs, gitignored, under data/redteam_gate1/:
   ckpt/                         per-type raw-count checkpoints
 and next to this script: prep1d_primary_cells.json (counts, donor table, gate result).
 
-Usage (repo root):  python analysis/redteam/gate1/prep1d_primary_cells.py [--obs-only]
+Usage (repo root):
+  python analysis/redteam/gate1/prep1d_primary_cells.py --obs-only        stages A-B
+  python analysis/redteam/gate1/prep1d_primary_cells.py --worker K/N      stage C, types with index % N == K
+  python analysis/redteam/gate1/prep1d_primary_cells.py --finalize        stages D-E
+  python analysis/redteam/gate1/prep1d_primary_cells.py                   all stages, one process
+Stage C reads scattered rows, so a single process is latency-bound (~10 min per 2,000 cells
+here); the --worker form splits the types across processes. Workers and --finalize read the
+selection saved by stages A-B rather than re-querying obs.
 """
-import contextlib, io, json, sys, time
+import contextlib, io, json, os, sys, time
 from pathlib import Path
 
 import numpy as np
@@ -95,12 +102,13 @@ def var_coords_for(census, genes):
     return np.array([fid2j[g] for g in genes], dtype=np.int64)
 
 
-def stage_c(census, sel, genes, vcoords):
+def stage_c(census, sel, genes, vcoords, worker=(0, 1)):
     CKPT.mkdir(parents=True, exist_ok=True)
     timings = {}
+    k, n = worker
     for ti, t in enumerate(sorted(sel["cell_type"].unique())):
         path = CKPT / f"type_{ti:02d}.npz"
-        if path.exists():
+        if ti % n != k or path.exists():
             continue
         jids = np.sort(sel.loc[sel["cell_type"] == t, "soma_joinid"].to_numpy().astype(np.int64))
         t0 = time.time()
@@ -112,8 +120,10 @@ def stage_c(census, sel, genes, vcoords):
         row = pd.Index(got).get_indexer(jids)
         assert (row >= 0).all() and len(got) == len(jids)
         X = sp.csr_matrix(a.X)[row][:, col].astype(np.float32)
-        sp.save_npz(path, X)
         np.save(CKPT / f"type_{ti:02d}_joinids.npy", jids)
+        tmp = CKPT / f"type_{ti:02d}.partial.npz"   # the .npz is the done-marker: write, then rename
+        sp.save_npz(tmp, X)
+        os.replace(tmp, path)
         timings[t] = round(time.time() - t0, 1)
         print(f"  [{ti + 1:2d}/35] {t}: {len(jids)} cells, {X.nnz:,} nnz, {timings[t]}s", flush=True)
     return timings
@@ -145,16 +155,39 @@ def stage_d_e(sel, genes, types):
 
 def main():
     obs_only = "--obs-only" in sys.argv
+    finalize = "--finalize" in sys.argv
+    worker = None
+    if "--worker" in sys.argv:
+        k, n = sys.argv[sys.argv.index("--worker") + 1].split("/")
+        worker = (int(k), int(n))
     OUT.mkdir(parents=True, exist_ok=True)
     types = passing_types()
     genes = list(pd.read_csv(DEP_CENTROIDS, index_col=0, nrows=0).columns)
     assert types == list(pd.read_csv(DEP_CENTROIDS, index_col=0, usecols=[0]).index)
     rpath = HERE / "prep1d_primary_cells.json"
     res = json.load(open(rpath)) if rpath.exists() else {}
+    sel_path = OUT / "ts_primary_obs_selected.csv"
+    if worker or finalize:
+        sel = pd.read_csv(sel_path)
+        assert len(sel) == res["selection"]["selected_total"]
+        if worker:
+            # smaller read buffers and fewer decompression threads than the Census defaults
+            # (1 GiB buffers each), so several workers fit in memory; the data read is the same
+            cfg = {"soma.init_buffer_bytes": 256 * 1024 ** 2, "py.init_buffer_bytes": 256 * 1024 ** 2,
+                   "sm.compute_concurrency_level": "2"}
+            with cellxgene_census.open_soma(census_version=CENSUS_VERSION, tiledb_config=cfg) as census:
+                vcoords = var_coords_for(census, genes)
+                stage_c(census, sel, genes, vcoords, worker)
+            return
+        missing = [ti for ti in range(len(types)) if not (CKPT / f"type_{ti:02d}.npz").exists()]
+        assert not missing, f"stage C incomplete: types {missing}"
+        res["faithfulness_gate"] = stage_d_e(sel, genes, types)
+        json.dump(res, open(rpath, "w"), indent=2)
+        print(json.dumps(res["faithfulness_gate"], indent=1)[:600])
+        return
     with cellxgene_census.open_soma(census_version=CENSUS_VERSION) as census:
         sel, info = stage_a_b(census, types)
         res["selection"] = info
-        sel_path = OUT / "ts_primary_obs_selected.csv"
         if sel_path.exists():   # a rerun must select the same cells
             prev = pd.read_csv(sel_path)
             assert prev["soma_joinid"].tolist() == sel["soma_joinid"].tolist(), "selection changed between runs"
@@ -169,7 +202,7 @@ def main():
         if obs_only:
             return
         vcoords = var_coords_for(census, genes)
-        res["x_fetch_seconds_per_type"] = stage_c(census, sel, genes, vcoords)
+        stage_c(census, sel, genes, vcoords)
     res["faithfulness_gate"] = stage_d_e(sel, genes, types)
     json.dump(res, open(rpath, "w"), indent=2)
     print(json.dumps(res["faithfulness_gate"], indent=1)[:600])

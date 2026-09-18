@@ -37,8 +37,11 @@ SEED = 42
 
 
 def load_primary():
-    H = pd.read_csv("output/phase2/centroids_human.csv", index_col=0)
-    M = pd.read_csv("output/phase2/centroids_mouse.csv", index_col=0)
+    # DEVIATION from the pre-registered script (IMPLEMENTATION_NOTES.md, fact 1): the paths it
+    # named, output/phase2/centroids_{human,mouse}.csv, hold the 6-type centroids. The 35-type
+    # gene-space centroids this test is specified on are these two files; nothing else changed.
+    H = pd.read_csv("output/phase2/scaled_35types/centroids_human_35.csv", index_col=0)
+    M = pd.read_csv("output/phase2/scaled_35types/centroids_mouse_35.csv", index_col=0)
     if M.columns[0].startswith("ENSMUSG"):  # map mouse IDs -> human IDs via archived 1:1 table
         o = pd.read_csv("data/phase1/orthologs_human_mouse.csv")
         o = o[o["orthology_type"] == "ortholog_one2one"]

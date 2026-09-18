@@ -1,0 +1,523 @@
+{
+  "seed": 42,
+  "comparisons": {
+    "primary": {
+      "n_types": 35
+    },
+    "Sun2023": {
+      "n_types": 15
+    },
+    "PanSci": {
+      "n_types": 16
+    },
+    "CellHint_L0": {
+      "n_types": 15
+    },
+    "pan_Census": {
+      "n_types": 22
+    }
+  },
+  "master_table_rank_check": {
+    "primary": {
+      "n": 35,
+      "ranks_identical": true
+    },
+    "Sun2023": {
+      "n": 15,
+      "ranks_identical": true
+    },
+    "PanSci": {
+      "n": 16,
+      "ranks_identical": true
+    },
+    "CellHint_L0": {
+      "n": 15,
+      "ranks_identical": true
+    },
+    "pan_Census": {
+      "n": 22,
+      "ranks_identical": true
+    }
+  },
+  "analysis_set": {
+    "min_comparisons": 3,
+    "n_types": 17,
+    "types": [
+      "B cell",
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "endothelial cell",
+      "epithelial cell",
+      "fibroblast",
+      "granulocyte",
+      "hepatocyte",
+      "macrophage",
+      "monocyte",
+      "myeloid dendritic cell",
+      "myeloid leukocyte",
+      "natural killer cell",
+      "neutrophil",
+      "plasma cell",
+      "smooth muscle cell"
+    ],
+    "n_observations": 78,
+    "comparisons_per_type": {
+      "B cell": 5,
+      "CD4-positive, alpha-beta T cell": 5,
+      "CD8-positive, alpha-beta T cell": 5,
+      "T cell": 5,
+      "endothelial cell": 5,
+      "epithelial cell": 5,
+      "fibroblast": 5,
+      "granulocyte": 4,
+      "hepatocyte": 5,
+      "macrophage": 5,
+      "monocyte": 5,
+      "myeloid dendritic cell": 4,
+      "myeloid leukocyte": 3,
+      "natural killer cell": 4,
+      "neutrophil": 3,
+      "plasma cell": 5,
+      "smooth muscle cell": 5
+    }
+  },
+  "z_table": {
+    "B cell": {
+      "primary": -0.0263,
+      "Sun2023": -0.444,
+      "PanSci": -0.0453,
+      "CellHint_L0": -0.697,
+      "pan_Census": -0.4936
+    },
+    "CD4-positive, alpha-beta T cell": {
+      "primary": 0.0982,
+      "Sun2023": -0.4683,
+      "PanSci": -1.2616,
+      "CellHint_L0": 1.0604,
+      "pan_Census": -0.0584
+    },
+    "CD8-positive, alpha-beta T cell": {
+      "primary": -1.5487,
+      "Sun2023": -0.7706,
+      "PanSci": -0.9799,
+      "CellHint_L0": -0.232,
+      "pan_Census": -0.1056
+    },
+    "T cell": {
+      "primary": 0.5946,
+      "Sun2023": -0.1182,
+      "PanSci": -0.8309,
+      "CellHint_L0": -0.4548,
+      "pan_Census": -0.1553
+    },
+    "endothelial cell": {
+      "primary": -1.346,
+      "Sun2023": 1.8922,
+      "PanSci": -0.6589,
+      "CellHint_L0": -0.4459,
+      "pan_Census": -0.6638
+    },
+    "epithelial cell": {
+      "primary": 2.1606,
+      "Sun2023": -0.2836,
+      "PanSci": 0.82,
+      "CellHint_L0": -1.5527,
+      "pan_Census": -0.5448
+    },
+    "fibroblast": {
+      "primary": -0.8226,
+      "Sun2023": -0.8272,
+      "PanSci": 1.3428,
+      "CellHint_L0": 1.2221,
+      "pan_Census": -0.5952
+    },
+    "granulocyte": {
+      "primary": -0.6781,
+      "Sun2023": -0.4758,
+      "PanSci": 2.1874,
+      "pan_Census": 0.7326
+    },
+    "hepatocyte": {
+      "primary": -1.3162,
+      "Sun2023": 2.7341,
+      "PanSci": -1.1721,
+      "CellHint_L0": 1.5176,
+      "pan_Census": 0.8885
+    },
+    "macrophage": {
+      "primary": -0.0153,
+      "Sun2023": 0.2822,
+      "PanSci": 0.7734,
+      "CellHint_L0": 0.621,
+      "pan_Census": -0.9029
+    },
+    "monocyte": {
+      "primary": -0.409,
+      "Sun2023": 0.0899,
+      "PanSci": -0.2239,
+      "CellHint_L0": 0.4586,
+      "pan_Census": -0.7699
+    },
+    "myeloid dendritic cell": {
+      "primary": -0.3489,
+      "Sun2023": -0.1429,
+      "PanSci": -0.8028,
+      "CellHint_L0": 1.2113
+    },
+    "myeloid leukocyte": {
+      "primary": 0.5401,
+      "PanSci": 1.1606,
+      "pan_Census": 0.576
+    },
+    "natural killer cell": {
+      "primary": -0.4211,
+      "Sun2023": -0.3576,
+      "CellHint_L0": -1.5555,
+      "pan_Census": -0.6592
+    },
+    "neutrophil": {
+      "primary": 0.5703,
+      "CellHint_L0": -1.0031,
+      "pan_Census": 1.3603
+    },
+    "plasma cell": {
+      "primary": 0.3952,
+      "Sun2023": -0.3596,
+      "PanSci": -0.077,
+      "CellHint_L0": -0.4085,
+      "pan_Census": 0.0352
+    },
+    "smooth muscle cell": {
+      "primary": -1.096,
+      "Sun2023": -0.7507,
+      "PanSci": -0.0296,
+      "CellHint_L0": 0.2585,
+      "pan_Census": -1.1574
+    }
+  },
+  "icc": {
+    "z_scale": {
+      "var_type": 1.410821296756398e-10,
+      "var_atlas": 8.45759419304748e-11,
+      "var_resid": 0.8456979705402303,
+      "icc_type": 1.668233040242263e-10,
+      "converged": true,
+      "reml_llf": -104.984291289785,
+      "optimizer": "powell",
+      "all_optimizers": {
+        "lbfgs": {
+          "converged": true,
+          "reml_llf": -105.68790369387153,
+          "icc_type": 0.07551703461584533
+        },
+        "powell": {
+          "converged": true,
+          "reml_llf": -104.984291289785,
+          "icc_type": 1.668233040242263e-10
+        },
+        "nm": {
+          "converged": true,
+          "reml_llf": -104.9842913223325,
+          "icc_type": 3.809490100461604e-09
+        }
+      },
+      "bootstrap_over_types": {
+        "ci95": [
+          1.0007557909666866e-10,
+          0.11248182414531942
+        ],
+        "median": 3.125328647644718e-10,
+        "n_ok": 2000,
+        "n_failed": 0,
+        "sensitivity_lbfgs_only": {
+          "ci95": [
+            0.0010220189834415636,
+            0.11378891995293418
+          ],
+          "median": 0.045716632437985905,
+          "n": 2000,
+          "n_resamples_lbfgs_below_reml_max": 1911
+        }
+      },
+      "icc1_anova_crosscheck": -0.037263153551098924
+    },
+    "rank_over_n_scale_sensitivity": {
+      "var_type": 8.107282399910926e-12,
+      "var_atlas": 8.060037928718603e-12,
+      "var_resid": 0.08054509682072178,
+      "icc_type": 1.0065519465623302e-10,
+      "converged": true,
+      "reml_llf": -14.457506842088208,
+      "optimizer": "powell",
+      "all_optimizers": {
+        "lbfgs": {
+          "converged": false,
+          "reml_llf": -15.404377983333745,
+          "icc_type": 0.08438979717521426
+        },
+        "powell": {
+          "converged": true,
+          "reml_llf": -14.457506842088208,
+          "icc_type": 1.0065519465623302e-10
+        },
+        "nm": {
+          "converged": true,
+          "reml_llf": -14.457506882835503,
+          "icc_type": 3.809490100461604e-09
+        }
+      },
+      "bootstrap_over_types": {
+        "ci95": [
+          1.0002353969409584e-10,
+          0.07866507936528817
+        ],
+        "median": 1.07034046269966e-10,
+        "n_ok": 2000,
+        "n_failed": 0,
+        "sensitivity_lbfgs_only": {
+          "ci95": [
+            0.0018466087805620124,
+            0.11699800982811334
+          ],
+          "median": 0.04801680251647938,
+          "n": 2000,
+          "n_resamples_lbfgs_below_reml_max": 1958
+        }
+      }
+    },
+    "kendall_w_complete_block": {
+      "n_types": 12,
+      "m_atlases": 5,
+      "types": [
+        "B cell",
+        "CD4-positive, alpha-beta T cell",
+        "CD8-positive, alpha-beta T cell",
+        "T cell",
+        "endothelial cell",
+        "epithelial cell",
+        "fibroblast",
+        "hepatocyte",
+        "macrophage",
+        "monocyte",
+        "plasma cell",
+        "smooth muscle cell"
+      ],
+      "W": 0.12391608391608391,
+      "chi2": 6.815384615384615,
+      "df": 11,
+      "p_chi2": 0.8138308597185565,
+      "p_perm": 0.8477152284771523
+    }
+  },
+  "leave_one_atlas_out": {
+    "per_atlas": {
+      "primary": {
+        "n_types": 17,
+        "rho_consensus": -0.012254901960784315,
+        "single_atlas": {
+          "Sun2023": {
+            "n": 15,
+            "rho": 0.1464285714285714
+          },
+          "PanSci": {
+            "n": 15,
+            "rho": 0.18928571428571428
+          },
+          "CellHint_L0": {
+            "n": 15,
+            "rho": -0.3857142857142856
+          },
+          "pan_Census": {
+            "n": 16,
+            "rho": 0.23823529411764705
+          }
+        },
+        "best_single": 0.23823529411764705,
+        "median_single": 0.16785714285714284,
+        "consensus_beats_best": false,
+        "consensus_le_median": true
+      },
+      "Sun2023": {
+        "n_types": 15,
+        "rho_consensus": -0.08928571428571427,
+        "single_atlas": {
+          "primary": {
+            "n": 15,
+            "rho": 0.1464285714285714
+          },
+          "PanSci": {
+            "n": 14,
+            "rho": -0.3142857142857143
+          },
+          "CellHint_L0": {
+            "n": 14,
+            "rho": 0.04175824175824176
+          },
+          "pan_Census": {
+            "n": 14,
+            "rho": -0.0945054945054945
+          }
+        },
+        "best_single": 0.1464285714285714,
+        "median_single": -0.02637362637362637,
+        "consensus_beats_best": false,
+        "consensus_le_median": true
+      },
+      "PanSci": {
+        "n_types": 15,
+        "rho_consensus": -0.22499999999999998,
+        "single_atlas": {
+          "primary": {
+            "n": 15,
+            "rho": 0.18928571428571428
+          },
+          "Sun2023": {
+            "n": 14,
+            "rho": -0.3142857142857143
+          },
+          "CellHint_L0": {
+            "n": 13,
+            "rho": -0.22527472527472525
+          },
+          "pan_Census": {
+            "n": 14,
+            "rho": -0.14725274725274726
+          }
+        },
+        "best_single": 0.18928571428571428,
+        "median_single": -0.18626373626373627,
+        "consensus_beats_best": false,
+        "consensus_le_median": true
+      },
+      "CellHint_L0": {
+        "n_types": 15,
+        "rho_consensus": -0.1357142857142857,
+        "single_atlas": {
+          "primary": {
+            "n": 15,
+            "rho": -0.3857142857142856
+          },
+          "Sun2023": {
+            "n": 14,
+            "rho": 0.04175824175824176
+          },
+          "PanSci": {
+            "n": 13,
+            "rho": -0.22527472527472525
+          },
+          "pan_Census": {
+            "n": 14,
+            "rho": -0.03736263736263736
+          }
+        },
+        "best_single": 0.04175824175824176,
+        "median_single": -0.1313186813186813,
+        "consensus_beats_best": false,
+        "consensus_le_median": true
+      },
+      "pan_Census": {
+        "n_types": 16,
+        "rho_consensus": 0.21470588235294116,
+        "single_atlas": {
+          "primary": {
+            "n": 16,
+            "rho": 0.23823529411764705
+          },
+          "Sun2023": {
+            "n": 14,
+            "rho": -0.0945054945054945
+          },
+          "PanSci": {
+            "n": 14,
+            "rho": -0.14725274725274726
+          },
+          "CellHint_L0": {
+            "n": 14,
+            "rho": -0.03736263736263736
+          }
+        },
+        "best_single": 0.23823529411764705,
+        "median_single": -0.06593406593406594,
+        "consensus_beats_best": false,
+        "consensus_le_median": false
+      }
+    },
+    "n_consensus_beats_best": 0,
+    "n_consensus_le_median": 4,
+    "n_atlases": 5
+  },
+  "top_set_overlap": {
+    "k_per_atlas": {
+      "primary": 4,
+      "Sun2023": 4,
+      "PanSci": 4,
+      "CellHint_L0": 4,
+      "pan_Census": 4
+    },
+    "top_sets": {
+      "primary": [
+        "epithelial cell",
+        "T cell",
+        "neutrophil",
+        "myeloid leukocyte"
+      ],
+      "Sun2023": [
+        "hepatocyte",
+        "endothelial cell",
+        "macrophage",
+        "monocyte"
+      ],
+      "PanSci": [
+        "granulocyte",
+        "fibroblast",
+        "myeloid leukocyte",
+        "epithelial cell"
+      ],
+      "CellHint_L0": [
+        "hepatocyte",
+        "fibroblast",
+        "myeloid dendritic cell",
+        "CD4-positive, alpha-beta T cell"
+      ],
+      "pan_Census": [
+        "neutrophil",
+        "hepatocyte",
+        "granulocyte",
+        "myeloid leukocyte"
+      ]
+    },
+    "observed": 2,
+    "types_top_in_ge3": [
+      "hepatocyte",
+      "myeloid leukocyte"
+    ],
+    "top_counts": {
+      "CD4-positive, alpha-beta T cell": 1,
+      "T cell": 1,
+      "endothelial cell": 1,
+      "epithelial cell": 2,
+      "fibroblast": 2,
+      "granulocyte": 2,
+      "hepatocyte": 3,
+      "macrophage": 1,
+      "monocyte": 1,
+      "myeloid dendritic cell": 1,
+      "myeloid leukocyte": 3,
+      "neutrophil": 2
+    },
+    "null_mean": 1.5457,
+    "null_sd": 0.8990614606354785,
+    "p_perm": 0.5075492450754925
+  },
+  "verdict": {
+    "icc_ci_includes_0": true,
+    "icc_ci_lower": 1.0007557909666866e-10,
+    "icc_ci_upper": 0.11248182414531942,
+    "consensus_no_better_than_median": true,
+    "consensus_beats_best": false,
+    "rule_no_signal": true,
+    "rule_poolable": false,
+    "rule_sets_not_ranks": false
+  }
+}

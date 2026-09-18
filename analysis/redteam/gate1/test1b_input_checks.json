@@ -1,0 +1,86 @@
+{
+  "pre-registered (verbatim)": {
+    "files": [
+      "output/phase2/centroids_human.csv",
+      "output/phase2/centroids_mouse.csv"
+    ],
+    "shape_human": [
+      6,
+      16959
+    ],
+    "shape_mouse": [
+      6,
+      16959
+    ],
+    "check1_mouse_column_id_prefixes": [
+      "ENSG000"
+    ],
+    "check1_mouse_columns_are": "ENSG",
+    "check1_shared_genes": 16959,
+    "check2_row_labels_match_residuals_ranked": false,
+    "check2_n_rows": 6,
+    "check3_matched_type_counts": {
+      "Sun2023": {
+        "arm_rows": 15,
+        "matched_n": 6,
+        "expected": 15,
+        "ok": false
+      },
+      "PanSci": {
+        "arm_rows": 16,
+        "matched_n": 6,
+        "expected": 16,
+        "ok": false
+      },
+      "CellHint": {
+        "arm_rows": 22,
+        "matched_n": 6,
+        "expected": 15,
+        "ok": false
+      }
+    },
+    "all_checks_pass": false
+  },
+  "corrected (35-type)": {
+    "files": [
+      "output/phase2/scaled_35types/centroids_human_35.csv",
+      "output/phase2/scaled_35types/centroids_mouse_35.csv"
+    ],
+    "shape_human": [
+      35,
+      16959
+    ],
+    "shape_mouse": [
+      35,
+      16959
+    ],
+    "check1_mouse_column_id_prefixes": [
+      "ENSG000"
+    ],
+    "check1_mouse_columns_are": "ENSG",
+    "check1_shared_genes": 16959,
+    "check2_row_labels_match_residuals_ranked": true,
+    "check2_n_rows": 35,
+    "check3_matched_type_counts": {
+      "Sun2023": {
+        "arm_rows": 15,
+        "matched_n": 15,
+        "expected": 15,
+        "ok": true
+      },
+      "PanSci": {
+        "arm_rows": 16,
+        "matched_n": 16,
+        "expected": 16,
+        "ok": true
+      },
+      "CellHint": {
+        "arm_rows": 22,
+        "matched_n": 15,
+        "expected": 15,
+        "ok": true
+      }
+    },
+    "all_checks_pass": true
+  }
+}

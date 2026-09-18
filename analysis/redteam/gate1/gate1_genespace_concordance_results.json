@@ -1,0 +1,220 @@
+{
+  "seed": 42,
+  "primary_types": 35,
+  "primary_genes": 16959,
+  "within_atlas_agreement_vs_procrustes": {
+    "pearson_dist": 0.16,
+    "spearman_dist": 0.524,
+    "euclidean": -0.011,
+    "pearson_dist_genestd": 0.155,
+    "pearson_dist_specificity": 0.434
+  },
+  "within_atlas_agreement_among_alignment_free": {
+    "pearson~spearman": 0.74,
+    "pearson~pearson_genestd": 0.078,
+    "pearson~specificity": 0.369
+  },
+  "cross_atlas": {
+    "Sun2023 (mouse arm replaced)": {
+      "matched_n": 15,
+      "genes": 16959,
+      "deposited_procrustes_rho_projected": 0.146,
+      "metrics": {
+        "pearson_dist": {
+          "rho": 0.925,
+          "n": 15,
+          "ci95_fisher": [
+            0.771,
+            0.977
+          ],
+          "ci95_bootstrap": [
+            0.718,
+            0.996
+          ]
+        },
+        "spearman_dist": {
+          "rho": 0.775,
+          "n": 15,
+          "ci95_fisher": [
+            0.408,
+            0.926
+          ],
+          "ci95_bootstrap": [
+            0.39,
+            0.974
+          ]
+        },
+        "euclidean": {
+          "rho": 0.868,
+          "n": 15,
+          "ci95_fisher": [
+            0.62,
+            0.958
+          ],
+          "ci95_bootstrap": [
+            0.619,
+            0.966
+          ]
+        },
+        "pearson_dist_genestd": {
+          "rho": 0.657,
+          "n": 15,
+          "ci95_fisher": [
+            0.186,
+            0.883
+          ],
+          "ci95_bootstrap": [
+            0.09,
+            0.989
+          ]
+        },
+        "pearson_dist_specificity": {
+          "rho": 0.496,
+          "n": 15,
+          "ci95_fisher": [
+            -0.055,
+            0.816
+          ],
+          "ci95_bootstrap": [
+            -0.09,
+            0.917
+          ]
+        }
+      }
+    },
+    "PanSci (mouse arm replaced)": {
+      "matched_n": 16,
+      "genes": 16959,
+      "deposited_procrustes_rho_projected": 0.194,
+      "metrics": {
+        "pearson_dist": {
+          "rho": -0.859,
+          "n": 16,
+          "ci95_fisher": [
+            -0.953,
+            -0.612
+          ],
+          "ci95_bootstrap": [
+            -0.973,
+            -0.559
+          ]
+        },
+        "spearman_dist": {
+          "rho": -0.065,
+          "n": 16,
+          "ci95_fisher": [
+            -0.566,
+            0.471
+          ],
+          "ci95_bootstrap": [
+            -0.613,
+            0.497
+          ]
+        },
+        "euclidean": {
+          "rho": -0.55,
+          "n": 16,
+          "ci95_fisher": [
+            -0.832,
+            -0.042
+          ],
+          "ci95_bootstrap": [
+            -0.89,
+            0.056
+          ]
+        },
+        "pearson_dist_genestd": {
+          "rho": 0.753,
+          "n": 16,
+          "ci95_fisher": [
+            0.383,
+            0.915
+          ],
+          "ci95_bootstrap": [
+            0.418,
+            0.886
+          ]
+        },
+        "pearson_dist_specificity": {
+          "rho": 0.497,
+          "n": 16,
+          "ci95_fisher": [
+            -0.031,
+            0.808
+          ],
+          "ci95_bootstrap": [
+            -0.065,
+            0.81
+          ]
+        }
+      }
+    },
+    "CellHint (human arm replaced)": {
+      "matched_n": 15,
+      "genes": 16959,
+      "deposited_procrustes_rho_projected": -0.386,
+      "metrics": {
+        "pearson_dist": {
+          "rho": 0.118,
+          "n": 15,
+          "ci95_fisher": [
+            -0.447,
+            0.616
+          ],
+          "ci95_bootstrap": [
+            -0.55,
+            0.709
+          ]
+        },
+        "spearman_dist": {
+          "rho": 0.346,
+          "n": 15,
+          "ci95_fisher": [
+            -0.234,
+            0.745
+          ],
+          "ci95_bootstrap": [
+            -0.268,
+            0.758
+          ]
+        },
+        "euclidean": {
+          "rho": -0.011,
+          "n": 15,
+          "ci95_fisher": [
+            -0.544,
+            0.529
+          ],
+          "ci95_bootstrap": [
+            -0.724,
+            0.596
+          ]
+        },
+        "pearson_dist_genestd": {
+          "rho": 0.932,
+          "n": 15,
+          "ci95_fisher": [
+            0.791,
+            0.979
+          ],
+          "ci95_bootstrap": [
+            0.711,
+            0.989
+          ]
+        },
+        "pearson_dist_specificity": {
+          "rho": 0.386,
+          "n": 15,
+          "ci95_fisher": [
+            -0.191,
+            0.764
+          ],
+          "ci95_bootstrap": [
+            -0.206,
+            0.826
+          ]
+        }
+      }
+    }
+  }
+}

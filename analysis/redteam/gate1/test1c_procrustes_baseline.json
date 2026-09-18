@@ -1,0 +1,115 @@
+{
+  "rows": [
+    {
+      "comparison": "Sun2023",
+      "arms_replaced": "mouse",
+      "source": "output/validation/sun2023_replication_expanded/sun2023_expanded.json",
+      "matched_n": 15,
+      "rho": 0.146,
+      "rho_full": 0.1464285714285714,
+      "primary_residual_kind": "projected",
+      "max_abs_dev_primary_column_vs_35type_fit": 7.0530998996787275e-06,
+      "rho_primary_column_vs_35type_fit": 1.0,
+      "readback_rho_from_residual_columns": 0.146429,
+      "readback_matches_stored": true,
+      "ci95": [
+        -0.424,
+        0.633
+      ],
+      "ci_source": "cross_atlas_ci_results.json:sun2023 (Fisher z, SE 1.06/sqrt(n-3))"
+    },
+    {
+      "comparison": "PanSci",
+      "arms_replaced": "mouse",
+      "source": "output/validation/pansci_replication/pansci_replication.json",
+      "matched_n": 16,
+      "rho": 0.194,
+      "rho_full": 0.19411764705882353,
+      "primary_residual_kind": "projected",
+      "max_abs_dev_primary_column_vs_35type_fit": 0.0,
+      "rho_primary_column_vs_35type_fit": 1.0,
+      "readback_rho_from_residual_columns": 0.194118,
+      "readback_matches_stored": true,
+      "ci95": [
+        -0.362,
+        0.649
+      ],
+      "ci_source": "cross_atlas_ci_results.json:pansci (Fisher z, SE 1.06/sqrt(n-3))"
+    },
+    {
+      "comparison": "CellHint",
+      "arms_replaced": "human",
+      "source": "output/validation/cellhint_replication/cellhint_replication.json",
+      "matched_n": 15,
+      "rho": -0.386,
+      "rho_full": -0.3857142857142856,
+      "primary_residual_kind": "projected",
+      "max_abs_dev_primary_column_vs_35type_fit": 7.0530998996787275e-06,
+      "rho_primary_column_vs_35type_fit": 1.0,
+      "readback_rho_from_residual_columns": -0.385714,
+      "readback_matches_stored": true,
+      "ci95": null,
+      "ci_source": "not deposited"
+    },
+    {
+      "comparison": "CellHint Level 0",
+      "arms_replaced": "human",
+      "source": "analysis/harmonized_replication/sensitivity_analysis.csv",
+      "matched_n": 15,
+      "rho": -0.139,
+      "rho_full": -0.1392857142857142,
+      "primary_residual_kind": "matched-n rerun",
+      "max_abs_dev_primary_column_vs_35type_fit": 5.426053067615088,
+      "rho_primary_column_vs_35type_fit": 0.721429,
+      "readback_rho_from_residual_columns": -0.139286,
+      "readback_matches_stored": true,
+      "ci95": [
+        -0.629,
+        0.43
+      ],
+      "ci_source": "cross_atlas_ci_results.json:cellhint (Fisher z, SE 1.06/sqrt(n-3))"
+    },
+    {
+      "comparison": "pan-Census",
+      "arms_replaced": "both",
+      "source": "analysis/census_replication/replication_results.json",
+      "matched_n": 22,
+      "rho": -0.053,
+      "rho_full": -0.05251270468661773,
+      "primary_residual_kind": "projected",
+      "max_abs_dev_primary_column_vs_35type_fit": 7.0530998996787275e-06,
+      "rho_primary_column_vs_35type_fit": 1.0,
+      "readback_rho_from_residual_columns": -0.052513,
+      "readback_matches_stored": true,
+      "ci95": [
+        -0.485,
+        0.4
+      ],
+      "ci_source": "cross_atlas_ci_results.json:pan_census (Fisher z, SE 1.06/sqrt(n-3))"
+    },
+    {
+      "comparison": "MCA x HCA (t1a)",
+      "arms_replaced": "both",
+      "source": "output/validation/t1a_replication/t1a_results.json",
+      "matched_n": 17,
+      "rho": 0.12,
+      "rho_full": 0.12009803921568628,
+      "primary_residual_kind": "projected",
+      "max_abs_dev_primary_column_vs_35type_fit": 7.0530998996787275e-06,
+      "rho_primary_column_vs_35type_fit": 1.0,
+      "readback_rho_from_residual_columns": 0.120098,
+      "readback_matches_stored": true,
+      "ci95": null,
+      "ci_source": "not deposited"
+    }
+  ],
+  "notes": [
+    {
+      "comparison": "CellHint fully harmonized (Level 2/3; the plan asks for Level 0)",
+      "matched_n": 12,
+      "rho": -0.042,
+      "source": "analysis/harmonized_replication/correlation_results.json"
+    },
+    "cross_atlas_ci_results.json labels its 'cellhint' entry 'CellHint (matched 15-type baseline)' and reads it from sensitivity_analysis.csv level 0_unharmonized, i.e. the Level 0 row."
+  ]
+}
