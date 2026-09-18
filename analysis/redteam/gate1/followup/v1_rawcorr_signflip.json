@@ -1,0 +1,423 @@
+{
+  "table_1b": {
+    "Sun2023 (mouse arm replaced)": {
+      "matched_n": 15,
+      "metrics": {
+        "pearson_dist": {
+          "rho": 0.925,
+          "ci95_fisher": [
+            0.771,
+            0.977
+          ],
+          "ci95_bootstrap": [
+            0.718,
+            0.996
+          ]
+        },
+        "spearman_dist": {
+          "rho": 0.775,
+          "ci95_fisher": [
+            0.408,
+            0.926
+          ],
+          "ci95_bootstrap": [
+            0.39,
+            0.974
+          ]
+        },
+        "euclidean": {
+          "rho": 0.868,
+          "ci95_fisher": [
+            0.62,
+            0.958
+          ],
+          "ci95_bootstrap": [
+            0.619,
+            0.966
+          ]
+        },
+        "pearson_dist_genestd": {
+          "rho": 0.657,
+          "ci95_fisher": [
+            0.186,
+            0.883
+          ],
+          "ci95_bootstrap": [
+            0.09,
+            0.989
+          ]
+        },
+        "pearson_dist_specificity": {
+          "rho": 0.496,
+          "ci95_fisher": [
+            -0.055,
+            0.816
+          ],
+          "ci95_bootstrap": [
+            -0.09,
+            0.917
+          ]
+        }
+      }
+    },
+    "PanSci (mouse arm replaced)": {
+      "matched_n": 16,
+      "metrics": {
+        "pearson_dist": {
+          "rho": -0.859,
+          "ci95_fisher": [
+            -0.953,
+            -0.612
+          ],
+          "ci95_bootstrap": [
+            -0.973,
+            -0.559
+          ]
+        },
+        "spearman_dist": {
+          "rho": -0.065,
+          "ci95_fisher": [
+            -0.566,
+            0.471
+          ],
+          "ci95_bootstrap": [
+            -0.613,
+            0.497
+          ]
+        },
+        "euclidean": {
+          "rho": -0.55,
+          "ci95_fisher": [
+            -0.832,
+            -0.042
+          ],
+          "ci95_bootstrap": [
+            -0.89,
+            0.056
+          ]
+        },
+        "pearson_dist_genestd": {
+          "rho": 0.753,
+          "ci95_fisher": [
+            0.383,
+            0.915
+          ],
+          "ci95_bootstrap": [
+            0.418,
+            0.886
+          ]
+        },
+        "pearson_dist_specificity": {
+          "rho": 0.497,
+          "ci95_fisher": [
+            -0.031,
+            0.808
+          ],
+          "ci95_bootstrap": [
+            -0.065,
+            0.81
+          ]
+        }
+      }
+    },
+    "CellHint (human arm replaced)": {
+      "matched_n": 15,
+      "metrics": {
+        "pearson_dist": {
+          "rho": 0.118,
+          "ci95_fisher": [
+            -0.447,
+            0.616
+          ],
+          "ci95_bootstrap": [
+            -0.55,
+            0.709
+          ]
+        },
+        "spearman_dist": {
+          "rho": 0.346,
+          "ci95_fisher": [
+            -0.234,
+            0.745
+          ],
+          "ci95_bootstrap": [
+            -0.268,
+            0.758
+          ]
+        },
+        "euclidean": {
+          "rho": -0.011,
+          "ci95_fisher": [
+            -0.544,
+            0.529
+          ],
+          "ci95_bootstrap": [
+            -0.724,
+            0.596
+          ]
+        },
+        "pearson_dist_genestd": {
+          "rho": 0.932,
+          "ci95_fisher": [
+            0.791,
+            0.979
+          ],
+          "ci95_bootstrap": [
+            0.711,
+            0.989
+          ]
+        },
+        "pearson_dist_specificity": {
+          "rho": 0.386,
+          "ci95_fisher": [
+            -0.191,
+            0.764
+          ],
+          "ci95_bootstrap": [
+            -0.206,
+            0.826
+          ]
+        }
+      }
+    }
+  },
+  "panSci_pair": {
+    "n_types": 16,
+    "genes": 16959,
+    "concordance_check_pearson_dist": -0.859,
+    "correlation_with_arm_difference": {
+      "a_mito_encoded": {
+        "n_genes_in_space": 13,
+        "rho": 0.679,
+        "p": 0.003793432669159745,
+        "abs_rho_gt_0.6": true,
+        "fraction_TS_median": 0.013938491920063028,
+        "fraction_PanSci_median": 0.0008926380882309761
+      },
+      "b_ribosomal_protein": {
+        "n_genes_in_space": 68,
+        "rho": -0.344,
+        "p": 0.19185563142554296,
+        "abs_rho_gt_0.6": false,
+        "fraction_TS_median": 0.04033299561154298,
+        "fraction_PanSci_median": 0.002681879325024319
+      },
+      "c_MALAT1_NEAT1": {
+        "n_genes_in_space": 0,
+        "rho": null,
+        "note": "no gene of this set is among the 16,959 one-to-one orthologs; fraction absent in both arms"
+      }
+    },
+    "per_type": {
+      "B cell": {
+        "a_mito_encoded": {
+          "TS": 0.014569237317546032,
+          "PanSci": 0.0008842126185052233,
+          "diff": -0.013685024699040808
+        },
+        "b_ribosomal_protein": {
+          "TS": 0.062076795851330184,
+          "PanSci": 0.0032445296430310797,
+          "diff": -0.0588322662082991
+        },
+        "pearson_dist_PanSci_pair": 0.5444300620997038
+      },
+      "CD4-positive, alpha-beta T cell": {
+        "a_mito_encoded": {
+          "TS": 0.013561091242297539,
+          "PanSci": 0.0009178669029412031,
+          "diff": -0.012643224339356336
+        },
+        "b_ribosomal_protein": {
+          "TS": 0.06415720960314328,
+          "PanSci": 0.0032965266708704782,
+          "diff": -0.0608606829322728
+        },
+        "pearson_dist_PanSci_pair": 0.5546924339120194
+      },
+      "CD8-positive, alpha-beta T cell": {
+        "a_mito_encoded": {
+          "TS": 0.013930903544074075,
+          "PanSci": 0.0008938460745122226,
+          "diff": -0.013037057469561852
+        },
+        "b_ribosomal_protein": {
+          "TS": 0.051927525119725024,
+          "PanSci": 0.003716084633301126,
+          "diff": -0.048211440486423895
+        },
+        "pearson_dist_PanSci_pair": 0.52902563164331
+      },
+      "T cell": {
+        "a_mito_encoded": {
+          "TS": 0.013946080296051981,
+          "PanSci": 0.0008914301019497296,
+          "diff": -0.013054650194102251
+        },
+        "b_ribosomal_protein": {
+          "TS": 0.049083290750857475,
+          "PanSci": 0.0033452278212944358,
+          "diff": -0.04573806292956304
+        },
+        "pearson_dist_PanSci_pair": 0.4963420578105815
+      },
+      "endothelial cell": {
+        "a_mito_encoded": {
+          "TS": 0.011504038130303419,
+          "PanSci": 0.00024089341115155003,
+          "diff": -0.01126314471915187
+        },
+        "b_ribosomal_protein": {
+          "TS": 0.03860984788130729,
+          "PanSci": 0.002066125083197121,
+          "diff": -0.03654372279811017
+        },
+        "pearson_dist_PanSci_pair": 0.5663677808995858
+      },
+      "epithelial cell": {
+        "a_mito_encoded": {
+          "TS": 0.016502177342810155,
+          "PanSci": 0.001732322126997477,
+          "diff": -0.014769855215812679
+        },
+        "b_ribosomal_protein": {
+          "TS": 0.036416510454133334,
+          "PanSci": 0.0021303021647781934,
+          "diff": -0.03428620828935514
+        },
+        "pearson_dist_PanSci_pair": 0.5629139916370782
+      },
+      "fibroblast": {
+        "a_mito_encoded": {
+          "TS": 0.011734062729615361,
+          "PanSci": 0.0023553061948941166,
+          "diff": -0.009378756534721245
+        },
+        "b_ribosomal_protein": {
+          "TS": 0.04438742389885398,
+          "PanSci": 0.002514764916794226,
+          "diff": -0.04187265898205975
+        },
+        "pearson_dist_PanSci_pair": 0.6222887381640065
+      },
+      "granulocyte": {
+        "a_mito_encoded": {
+          "TS": 0.012505513362623628,
+          "PanSci": 0.0005037647556564526,
+          "diff": -0.012001748606967176
+        },
+        "b_ribosomal_protein": {
+          "TS": 0.020300492297254908,
+          "PanSci": 0.002420517720945934,
+          "diff": -0.017879974576308973
+        },
+        "pearson_dist_PanSci_pair": 0.5054404628985063
+      },
+      "hepatocyte": {
+        "a_mito_encoded": {
+          "TS": 0.01850790424225711,
+          "PanSci": 0.000182409226862458,
+          "diff": -0.01832549501539465
+        },
+        "b_ribosomal_protein": {
+          "TS": 0.011323790906203775,
+          "PanSci": 0.001340685143775112,
+          "diff": -0.009983105762428664
+        },
+        "pearson_dist_PanSci_pair": 0.358548017713775
+      },
+      "large intestine goblet cell": {
+        "a_mito_encoded": {
+          "TS": 0.020340885273050013,
+          "PanSci": 0.002704330855518189,
+          "diff": -0.017636554417531824
+        },
+        "b_ribosomal_protein": {
+          "TS": 0.027346426418010973,
+          "PanSci": 0.0023327413575879577,
+          "diff": -0.025013685060423015
+        },
+        "pearson_dist_PanSci_pair": 0.4860555329217233
+      },
+      "macrophage": {
+        "a_mito_encoded": {
+          "TS": 0.012906477547709402,
+          "PanSci": 0.0006546219472343119,
+          "diff": -0.01225185560047509
+        },
+        "b_ribosomal_protein": {
+          "TS": 0.03609364006389508,
+          "PanSci": 0.0028489937332544114,
+          "diff": -0.03324464633064067
+        },
+        "pearson_dist_PanSci_pair": 0.5819538683640513
+      },
+      "monocyte": {
+        "a_mito_encoded": {
+          "TS": 0.011691450043131806,
+          "PanSci": 0.0003294749007806061,
+          "diff": -0.0113619751423512
+        },
+        "b_ribosomal_protein": {
+          "TS": 0.04205614334177868,
+          "PanSci": 0.002953569230289514,
+          "diff": -0.039102574111489166
+        },
+        "pearson_dist_PanSci_pair": 0.5595464050247003
+      },
+      "myeloid dendritic cell": {
+        "a_mito_encoded": {
+          "TS": 0.014359068424264902,
+          "PanSci": 0.00037678673404126976,
+          "diff": -0.013982281690223633
+        },
+        "b_ribosomal_protein": {
+          "TS": 0.047427068680261926,
+          "PanSci": 0.003397207500044013,
+          "diff": -0.044029861180217914
+        },
+        "pearson_dist_PanSci_pair": 0.6016871787744557
+      },
+      "myeloid leukocyte": {
+        "a_mito_encoded": {
+          "TS": 0.015380818763252327,
+          "PanSci": 0.0010403832818558316,
+          "diff": -0.014340435481396496
+        },
+        "b_ribosomal_protein": {
+          "TS": 0.033455059183079845,
+          "PanSci": 0.0025098870616966154,
+          "diff": -0.03094517212138323
+        },
+        "pearson_dist_PanSci_pair": 0.505510810108595
+      },
+      "plasma cell": {
+        "a_mito_encoded": {
+          "TS": 0.01425012869821895,
+          "PanSci": 0.0036773631793840167,
+          "diff": -0.010572765518834935
+        },
+        "b_ribosomal_protein": {
+          "TS": 0.04947887180425781,
+          "PanSci": 0.0032561848361674847,
+          "diff": -0.04622268696809032
+        },
+        "pearson_dist_PanSci_pair": 0.6196329290777718
+      },
+      "smooth muscle cell": {
+        "a_mito_encoded": {
+          "TS": 0.013336833972334792,
+          "PanSci": 0.0017821787719857316,
+          "diff": -0.01155465520034906
+        },
+        "b_ribosomal_protein": {
+          "TS": 0.03817431521908091,
+          "PanSci": 0.0020997839157902176,
+          "diff": -0.0360745313032907
+        },
+        "pearson_dist_PanSci_pair": 0.6147779303744869
+      }
+    }
+  },
+  "verdict": "protocol-composition artifact; raw expression correlation protocol-fragile"
+}

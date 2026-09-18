@@ -1,0 +1,119 @@
+{
+  "gate_cellhint_level0": {
+    "max_abs_dev_vs_deposited_primary_level0": 3.108624468950438e-14,
+    "rho": -0.139,
+    "pca_k": 17,
+    "n": 15,
+    "ci95": [
+      -0.629,
+      0.43
+    ]
+  },
+  "rows": {
+    "Sun2023": {
+      "n": 15,
+      "pca_k": 17,
+      "projected_rho": 0.146,
+      "matched_n_rho": 0.189,
+      "shift": 0.043,
+      "matched_n_ci95": [
+        -0.387,
+        0.659
+      ],
+      "ci_excludes_zero": false,
+      "primary_matched_n_residuals": {
+        "B cell": 5.6030671145341895,
+        "CD4-positive, alpha-beta T cell": 8.142999798992768,
+        "CD8-positive, alpha-beta T cell": 3.447321602668982,
+        "T cell": 9.152797152168459,
+        "endothelial cell": 4.877645686666516,
+        "epithelial cell": 13.638388807375035,
+        "fibroblast": 6.185848182186441,
+        "granulocyte": 3.6902236943978335,
+        "hepatocyte": 3.001161676710137,
+        "macrophage": 10.26580876237963,
+        "monocyte": 5.88560216590444,
+        "myeloid dendritic cell": 8.378194720721009,
+        "natural killer cell": 7.147539083776458,
+        "plasma cell": 5.982601356864283,
+        "smooth muscle cell": 4.266747055111273
+      }
+    },
+    "PanSci": {
+      "n": 16,
+      "pca_k": 17,
+      "projected_rho": 0.194,
+      "matched_n_rho": 0.141,
+      "shift": -0.053,
+      "matched_n_ci95": [
+        -0.409,
+        0.616
+      ],
+      "ci_excludes_zero": false,
+      "primary_matched_n_residuals": {
+        "B cell": 6.218148474633001,
+        "CD4-positive, alpha-beta T cell": 7.73923487968069,
+        "CD8-positive, alpha-beta T cell": 3.3485302426770502,
+        "T cell": 8.773355644833286,
+        "endothelial cell": 4.896733560996022,
+        "epithelial cell": 16.084540023637487,
+        "fibroblast": 5.378450774099635,
+        "granulocyte": 4.38417024933731,
+        "hepatocyte": 2.4833714302623897,
+        "large intestine goblet cell": 7.27762005450816,
+        "macrophage": 9.885103360626859,
+        "monocyte": 6.641863342397731,
+        "myeloid dendritic cell": 8.191122524624502,
+        "myeloid leukocyte": 8.266915297894446,
+        "plasma cell": 6.773658188852812,
+        "smooth muscle cell": 4.439417956736068
+      }
+    },
+    "pan-Census": {
+      "n": 22,
+      "pca_k": 23,
+      "projected_rho": -0.053,
+      "matched_n_rho": -0.292,
+      "shift": -0.239,
+      "matched_n_ci95": [
+        -0.651,
+        0.174
+      ],
+      "ci_excludes_zero": false,
+      "primary_matched_n_residuals": {
+        "B cell": 7.251806854735516,
+        "CD4-positive, alpha-beta T cell": 10.823024913576022,
+        "CD8-positive, alpha-beta T cell": 4.584217587188148,
+        "T cell": 9.776475015759814,
+        "basal cell": 8.101815133475398,
+        "endothelial cell": 5.081022763058143,
+        "epithelial cell": 14.248883758895703,
+        "fibroblast": 7.024356710435947,
+        "fibroblast of cardiac tissue": 5.952266020079934,
+        "granulocyte": 5.208476365763043,
+        "hepatocyte": 3.298782600302921,
+        "macrophage": 9.352512216319015,
+        "mature NK T cell": 7.086735673245453,
+        "mesenchymal stem cell": 10.108169868429345,
+        "monocyte": 8.066136356833143,
+        "myeloid leukocyte": 8.20891529711967,
+        "natural killer cell": 6.7806272214510495,
+        "neutrophil": 7.752157807120003,
+        "pancreatic ductal cell": 4.609846096642732,
+        "plasma cell": 8.233690431534368,
+        "smooth muscle cell": 5.942874329878978,
+        "stromal cell": 12.192140439925643
+      }
+    },
+    "CellHint (Level 0, deposited)": {
+      "n": 15,
+      "projected_rho": -0.386,
+      "matched_n_rho": -0.139,
+      "shift": 0.247,
+      "matched_n_ci95": [
+        -0.629,
+        0.43
+      ]
+    }
+  }
+}

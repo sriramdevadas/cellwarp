@@ -1,0 +1,92 @@
+{
+  "kendall_w": {
+    "complete_block_12_types": {
+      "n_types": 12,
+      "m_atlases": 5,
+      "types": [
+        "B cell",
+        "CD4-positive, alpha-beta T cell",
+        "CD8-positive, alpha-beta T cell",
+        "T cell",
+        "endothelial cell",
+        "epithelial cell",
+        "fibroblast",
+        "hepatocyte",
+        "macrophage",
+        "monocyte",
+        "plasma cell",
+        "smooth muscle cell"
+      ],
+      "W": 0.12391608391608391,
+      "chi2": 6.815384615384615,
+      "df": 11,
+      "p_chi2": 0.8138308597185565,
+      "p_perm": 0.8477152284771523
+    },
+    "all_17_types_incomplete_block": {
+      "W": 0.1529049773755656,
+      "mean_pairwise_spearman": -0.058868778280542974,
+      "n_atlas_pairs": 10,
+      "p_perm": 0.7335266473352665
+    }
+  },
+  "top_set_overlap": {
+    "k_per_atlas": {
+      "primary": 4,
+      "Sun2023": 4,
+      "PanSci": 4,
+      "CellHint_L0": 4,
+      "pan_Census": 4
+    },
+    "observed": 2,
+    "types_top_in_ge3": [
+      "hepatocyte",
+      "myeloid leukocyte"
+    ],
+    "null_mean": 1.5457,
+    "null_sd": 0.8990614606354785,
+    "p_perm": 0.5075492450754925
+  },
+  "icc": {
+    "z_scores": {
+      "reml_max": {
+        "point": 1.668233040242263e-10,
+        "optimizer": "powell",
+        "ci95": [
+          1.0007557909666866e-10,
+          0.11248182414531942
+        ]
+      },
+      "lbfgs_only": {
+        "point": 0.07551703461584533,
+        "converged": true,
+        "ci95": [
+          0.0010220189834415636,
+          0.11378891995293418
+        ],
+        "n_resamples_below_reml_max": 1911
+      }
+    },
+    "rank_over_n": {
+      "reml_max": {
+        "point": 1.0065519465623302e-10,
+        "optimizer": "powell",
+        "ci95": [
+          1.0002353969409584e-10,
+          0.07866507936528817
+        ]
+      },
+      "lbfgs_only": {
+        "point": 0.08438979717521426,
+        "converged": false,
+        "ci95": [
+          0.0018466087805620124,
+          0.11699800982811334
+        ],
+        "n_resamples_below_reml_max": 1958
+      }
+    }
+  },
+  "icc_verdict": "ICC ~ 0, upper bound 0.112 (z_scores/reml_max), 0.114 (z_scores/lbfgs_only), 0.079 (rank_over_n/reml_max), 0.117 (rank_over_n/lbfgs_only)",
+  "rule": "nothing added to the 1f verdict (top-set overlap p = 0.51)"
+}
