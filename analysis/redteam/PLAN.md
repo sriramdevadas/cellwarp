@@ -190,3 +190,181 @@ argued past it.
 
 Script: `analysis/redteam/gate1/test1f_atlas_variance.py`, its JSON, and a
 table in RESULTS.md under the 1c table.
+
+## V1 — the raw-correlation sign flip
+
+From `gate1_genespace_concordance_results.json`, tabulate per pair (Sun 2023,
+PanSci, CellHint): matched n, and ρ with both CIs for every metric. The −0.86 pair is PanSci.
+
+For the PanSci pair only, test the protocol-composition explanation: compute
+per type, in each arm, the fraction of the centroid's total expression mass in
+(a) mitochondrially encoded genes, (b) ribosomal protein genes, (c) MALAT1 +
+NEAT1 (nuclear-retained). Correlate the per-type `pearson_dist` divergence of
+that pair with the arm difference in each fraction.
+
+**Rule:** |ρ| > 0.6 with any fraction → the raw-correlation ranking for that
+pair is a protocol-composition artifact, and raw expression correlation is
+recorded as protocol-fragile; the gene-standardized variant is the only
+alignment-free metric carried forward. Otherwise record "unexplained" and carry
+both forward.
+
+## V2 — is the arm replacement a real perturbation?
+
+For each one-arm pair, quantify how different the replacement arm is from the
+arm it replaced, so the 1b concordances can be read against it:
+
+1. Per type: gene-standardized Pearson correlation between the original arm
+   centroid and the replacement arm centroid (TMS-mouse_i vs Sun-mouse_i;
+   TMS-mouse_i vs PanSci-mouse_i; TS-human_i vs CellHint-human_i). Report
+   median and range.
+2. Configuration level: the repo's Procrustes obs/null for original-arm vs
+   replacement-arm (same species, two atlases) on the matched types, with the
+   standard permutation null (10,000 permutations is enough here).
+3. Sham replacement (ceiling): split TMS donors in half, treat one half as a
+   "replacement" mouse arm, and compute cross-"atlas" concordance for
+   `pearson_dist_genestd` and for the Procrustes residual exactly as 1b does.
+   10 random splits, report median. This is the concordance each metric
+   achieves when the arm difference is sampling noise only.
+
+**Rule:** if the real-arm genestd concordance is within 0.10 of its sham
+ceiling *and* the configuration-level obs/null in (2) shows the arms differ
+substantially (obs/null > 0.3, i.e. the arms are no closer than a
+cross-species pair in the manuscript's terms), the genestd reproducibility is
+non-trivial. If the arms are near-identical (obs/null < 0.15 or median
+per-type correlation > 0.98), 1b said little about atlas heterogeneity and is
+recorded as such. Report the Procrustes numbers alongside without a rule; they
+are context.
+
+## V3 — does a reproducible ranking measure divergence or distinctiveness?
+
+On the primary pair (35 types), compute for each type:
+- cells per type in the human arm, in the mouse arm, and the minimum;
+- specificity norm: ‖z-profile‖ of the type after per-gene standardization
+  across the 35 same-species centroids (human and mouse separately);
+- within-species nearest-neighbour distance (Euclidean, gene space; human and
+  mouse separately);
+- detection rate (fraction of genes with non-zero centroid) per arm.
+
+Correlate each of these with each per-type divergence metric from 1b
+(`pearson_dist`, `pearson_dist_genestd`, `pearson_dist_specificity`,
+`euclidean`) and with the deposited Procrustes residual. Report the full
+Spearman matrix, then partial correlations of each metric with genestd after
+removing specificity norm and min cell count.
+
+Then repeat the cross-atlas concordance of 1b for `pearson_dist_genestd`
+after residualising it on specificity norm and cell count (rank-based linear
+residual within each pair), so the concordance of the *adjusted* ranking is
+known.
+
+**Rule:** if `pearson_dist_genestd` has |ρ| > 0.6 with specificity norm or cell
+count in the primary, and its cross-atlas concordance drops below 0.4 after
+adjustment, its reproducibility reflects a stable type property and the
+ranking cannot be read as evolutionary divergence without adjustment; record
+"reproducible but confounded". If the adjusted concordance stays above 0.5,
+record "reproducible and not explained by distinctiveness or cell count". Note
+where the Procrustes residual sits in the same matrix.
+
+## V4 — mechanics of the plant-and-recover
+
+Using the retained 1d outputs, report:
+
+1. The calibrated scale and the achieved obs/null per plant model per cell
+   count. State whether calibration converged to 0.52 ± 0.02 in every case.
+2. PCA retention: for the random-direction model, the fraction of each type's
+   planted displacement norm retained after projection into the joint PCA
+   space (median across types and replicates). For the identity-axis model,
+   the same quantity.
+3. The full recovery table: metric × plant model × cells per type, median and
+   IQR, all 20 replicates in the JSON.
+4. A no-plant control (m_i = 0 for all types), 20 replicates at 2,000 cells:
+   recovery against a random ranking should be centred on zero; report the
+   spread. Also report ρ between the unplanted A-vs-B residual ranking and the
+   planted A-vs-B residual ranking (random-direction model, 2,000 cells): how
+   much of the recovered ranking pre-existed the plant.
+5. A third plant model, **direction change**: for type i, replace its
+   specificity vector v_i (computed on A) with
+   v_i' = ‖v_i‖ · normalise((1 − a_i)·v_i + a_i·r_i), where r_i is a random
+   unit vector in the span of the 35 specificity vectors and a_i is monotone
+   in m_i (a_i = m_i / max m, rescaled by bisection to the 0.52 target as in
+   1d). Apply at the cell level as in 1d. 20 replicates, 2,000 cells only.
+   Recovery for every metric.
+
+**Rule (fixed):** no verdict on the manuscript from V4. It is recorded as a
+table of which metrics recover which kind of planted divergence, with the PCA
+retention and the no-plant control as the interpretive context. If the
+random-direction PCA retention is below 0.10, the 1d random-direction result
+is attributed primarily to the PCA step, not to Procrustes, and RESULTS.md's
+1d verdict is annotated to say so.
+
+## V5 — the missing 1f statistics
+
+Report Kendall's W across atlases on the types used in 1f, and the top-set
+overlap (observed count, null mean, permutation p). Report ICC with both
+optimizers and with ranks in place of z-scores as input. State the verdict as
+"ICC ≈ 0, upper bound X" rather than by whether a bound touches zero.
+
+**Rule (fixed):** top-set overlap p < 0.05 with ICC ≈ 0 → order unstable,
+membership of the most-divergent set not; record it. Otherwise nothing is
+added to the 1f verdict.
+
+## V6 — what is the within-atlas floor made of?
+
+1d's unplanted A-vs-B obs/null is 0.39 and does not fall with cells
+(0.372 at 100, 0.380 at all cells). Test whether it is tissue composition.
+
+1. Keep the 1d donor partitions (20 splits, 12/12). For each, record per type
+   the tissue composition (fraction of cells per tissue) in half A and half B,
+   and the L1 distance between the two compositions. Report the median across
+   types and splits.
+2. **Tissue-stratified split.** For each of 20 seeds, split cells within each
+   (type, tissue) stratum 50/50 at the cell level, ignoring donor, so each
+   half has the same tissue mixture per type. Recompute the unplanted obs/null
+   with the primary pipeline at the full level. Report median and range.
+3. **Donor-stratified-by-tissue split**, the harder version: assign donors to
+   halves so as to minimise the summed per-type composition L1 (greedy over
+   200 random assignments, keep the best), keeping 12/12. Recompute obs/null.
+
+**Rule (fixed):** if the tissue-stratified cell-level split (2) gives
+obs/null ≤ 0.20 while the donor split stays ≈ 0.39, the floor is composition,
+and the manuscript's obs/null must be reported against a composition-matched
+floor rather than as an absolute. If (2) stays ≥ 0.30, the floor is not
+composition and is recorded as unexplained (donor biology, protocol mix, or
+high-dimensional PCA noise), with the PCA-k used in each run noted.
+Also report, for context and without a rule, the excess statistic
+(0.52 − floor) / (1 − floor) for each floor.
+
+## V7 — "precise within an atlas", per metric, under a donor-half split
+
+The manuscript's within-atlas precision (test–retest 0.994; donor-bootstrap
+median CI three ranks) resamples donors with replacement. A half split is the
+harsher test and the one that matches the cross-atlas comparisons in
+structure.
+
+For each of the 20 donor partitions: compute the human–mouse per-type
+divergence with human half A vs the full deposited mouse 35-type centroids
+(`output/phase2/scaled_35types/centroids_mouse_35.csv`), and again with human
+half B, for: the Procrustes residual (primary pipeline, joint PCA re-fit each
+time), `pearson_dist`, `pearson_dist_genestd`. Concordance = Spearman ρ
+between the A-based and B-based rankings over the 35 types. Report median and
+IQR per metric. Repeat once with the tissue-stratified split from V6(2).
+
+**Rule (fixed):** Procrustes half-split concordance ≥ 0.90 → "precise within
+an atlas" holds under donor-composition perturbation; < 0.75 → it holds only
+under cell resampling and the manuscript's precision claim must be qualified
+to say so. Report the alignment-free metrics alongside; if their half-split
+concordance exceeds the Procrustes value by > 0.15, record that the precision
+gap is method-specific too.
+
+## V8 — matched-n reruns the manuscript should have reported
+
+For Sun 2023 and PanSci (mouse arm replaced), re-fit the primary on the
+matched types exactly as the deposited CellHint Level-0 rerun does: joint PCA
+on the matched types only, same k rule, Procrustes, residuals; then Spearman
+ρ against the replication's residuals, with the deposit's own Fisher CI
+formula. Use the deposited replication residual tables as the other side; do
+not touch them. pan-Census cannot be rerun here (no cache); say so.
+
+**Rule (fixed):** no verdict; these replace the projected +0.15 and +0.19 in
+the manuscript's correction. Report both the projected and the matched-n
+value side by side with the shift, as S4 Table did for CellHint
+(−0.386 → −0.139).
