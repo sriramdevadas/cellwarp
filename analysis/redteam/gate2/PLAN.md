@@ -213,3 +213,108 @@ Per-type vectors retained in every JSON. Commit at each stop point.
 - Do not tune thresholds after seeing results; record operational changes
   and continue.
 - Do not scaffold a package.
+
+---
+
+## Step 0 amendments
+
+Appended after the Step 0 report (commit `475e827`) and before any test ran. Everything above this
+heading is the plan as pre-registered, unedited. The four blocks below are verbatim:
+
+1. A1–A6 and the run order, from the adviser's Step 0 decisions (`PROMPT_gate2_step0_decisions.md`,
+   sections "Amendments to the plan" and "Run order").
+2. G6 and its consequential edits, from `G6_for_PLAN.md`.
+3. A7, the adviser's ruling on how criterion 2 is scored. It supersedes G6's "(a)+(b) ≥ 0.7 →
+   jointly primary" clause.
+
+The adviser's approvals (rulings 1–9), and how each ruling and amendment is applied, are in
+`IMPLEMENTATION_NOTES.md`.
+
+## Amendments to the plan
+
+**A1. G1 calibration target (fallback).** Target = the dataset's own
+cross-species obs/null on the same types (HMBA human–macaque 0.360; Jorstad
+human–macaque, to be computed on the 11,292 space). Before bisection,
+compute the unplanted donor-half floor. If floor ≥ target − 0.05, the plant
+cannot be calibrated to the target; use target = floor + 0.13 (the Tabula
+Sapiens excess: 0.52 − 0.39), and label the run "floor-anchored". Report
+floor, target and scale for every dataset either way.
+
+**A2. Floors, defined consistently across species.** Macaque and marmoset in
+Jorstad have 3 donors; a 1-vs-2 donor split is not a floor. For G4 and G5:
+- *primary floor* = median obs/null over 20 cell-level halves stratified by
+  donor × dissection (the V6(2) construction), available for every species;
+- *sensitivity floor* = median donor-half obs/null, only where a species has
+  ≥ 4 donors (Jorstad human; HMBA human and macaque).
+The G4 and G5 rules apply to the primary floor. Report both floors per
+species and the floored excess under each.
+
+**A3. G4 rule, second condition.** The 10 Jorstad pairs fall at four
+divergence times (6.4, 8.6, 28.8, 42.9 Ma), so ρ is bounded at 0.953 and
+level overlap is possible even at ρ ≥ 0.8. Criterion 3 is **met** only if
+both hold: Spearman ρ(floored excess, time) ≥ 0.8 **and** every pair at
+28.8 Ma lies below every pair at 42.9 Ma. ρ ≥ 0.8 with overlap reads as
+**partial**. Report the within-level range at 28.8 and 42.9 alongside the
+between-level medians; and report the raw obs/null series the same way.
+HMBA's three pairs (28.8, 42.9, 42.9) are the second series and must show
+human–macaque below both marmoset pairs to count as consistent.
+
+**A4. HMBA faithfulness gate.** The h5ad holds log2(CPM+1). Convert exactly
+(CPM = 2^x − 1; CP10K = CPM/100; log1p) and gate it: recompute the vendored
+basal-ganglia deposit's obs/null and matched type count for one pair
+(Human–Macaque) from the converted data and report max |Δ| against
+`docs/submission/plosone/figures/bg_results/`. Do not run G1 on HMBA until
+this gate passes at the deposit's own tolerance, or the discrepancy is
+explained in writing.
+
+**A5. HMBA macaque arm.** The deposit pools M. mulatta and M. nemestrina.
+Keep that pooling for the pair statistic; in donor halves, place both
+species in each half where the counts allow, and report which donors went
+where.
+
+**A6. G4 mouse and mouse lemur.** Omitted under the plan's own rule (no
+shared cortical types). Record it as the limitation it is: the series spans
+6–43 Ma only. A mouse arm via label transfer is Gate 3 material, not Gate 2.
+
+## G6 — what does real divergence look like? (grounds the plant taxonomy; run with G1)
+
+On Jorstad (human vs macaque, human vs marmoset) and HMBA (human vs macaque),
+in the shared one-to-one ortholog space, log1p CP10K centroids per matched
+type, each species centred on its own grand centroid. For type i, the real
+displacement is d_i = c^B_i − c^A_i. Decompose it into:
+(a) the component along the type's own specificity axis v_i = c^A_i − ḡ^A
+    (amplitude);
+(b) the component within the span of all species-A specificity vectors,
+    orthogonal to v_i (direction change);
+(c) the remainder, orthogonal to that span (out-of-subspace).
+Report per type the squared-norm fractions of (a), (b), (c); their medians
+and IQRs per dataset; and, for each component, the Spearman ρ between its
+per-type magnitude and each metric's per-type divergence on the same pair.
+
+**Rule (fixed).** No verdict on the criteria; G6 decides which plant model
+is primary for the recommendation. If median (a) + (b) ≥ 0.7, the
+identity-axis and direction-change models are primary and random direction
+is secondary; if median (c) ≥ 0.5, the reverse. **Criterion 2 then reads:
+the recommended metric must recover the primary model at ≥ 0.7 in G1**, not
+merely some model. Report the fractions for the Tabula Sapiens × Muris Senis
+primary as well, so the pooled-atlas benchmark is graded by the same rule.
+
+## Consequential edits to PLAN.md (also under Step 0 amendments)
+
+- Pre-registration scope: G1–G6, not G1–G5.
+- Second stop point: after G1, G2 **and G6**, `RESULTS_gate2_part1.md`; stop
+  and report.
+- Purpose paragraph: add "G6 grounds the benchmark's plant models in real
+  divergence and sharpens criterion 2; it runs alongside G1."
+- Data: G6 needs no download beyond G1/G2's; on HMBA it runs in the same
+  pass as G1 (after the A4 gate); on Jorstad it runs on the 11,292-gene
+  space once NeMO is in.
+
+A7 (criterion 2 scoring). Candidates pre-named: primary spearman_dist, secondary pearson_dist_genestd. All six metrics are scored and reported; the verdict is the primary candidate's. Primary model = the single G6 component with the largest median fraction; secondary model = the second-largest. Criterion 2 is met if the primary candidate recovers the primary model at ≥ 0.7 and the secondary model at ≥ 0.5, in both HMBA and Jorstad, each against its own G6 primary. Recovery = median over replicates at all cells, scored against m for identity-axis and against ‖δ_i‖ for direction-change and random-direction; the alternative scoring is reported alongside. TS is reported under the same rule and does not enter the verdict. A passing non-candidate is recorded as post-hoc and not recommended until confirmed on a dataset it was not selected on. This supersedes the "(a)+(b) ≥ 0.7 → jointly primary" clause in G6.
+
+## Run order (after the amendments commit)
+
+G6 with G1 on HMBA first (A4 gate, then G1 at ~15 min); G1 on Jorstad human
+once NeMO is in; G2 (both trios plus the no-shared-arm check); **stop and
+report** (`RESULTS_gate2_part1.md`). Then G4, G5, G3 cross-species half; G3
+same-species half last; final report with the "Release criteria" section.

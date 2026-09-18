@@ -1,0 +1,4883 @@
+{
+ "HMBA": {
+  "cells": 1896133,
+  "region_labels": {
+   "Human": 17,
+   "Macaque": 16,
+   "Marmoset": 1
+  },
+  "matched_sets": {
+   "Human_Macaque": [
+    "AMY-SLEA-BNST D1 GABA",
+    "AMY-SLEA-BNST GABA",
+    "Astrocyte",
+    "BAM",
+    "BF SKOR1 Glut",
+    "COP",
+    "Endo",
+    "Ependymal",
+    "GPe MEIS2-SOX6 GABA",
+    "GPe SOX6-CTXND1 GABA",
+    "GPe-NDB-SI LHX6-LHX8-GBX1 GABA",
+    "GPi Core",
+    "GPi Shell",
+    "GPin-BF Cholinergic GABA",
+    "ImAstro",
+    "ImOligo",
+    "LAMP5-CXCL14 GABA",
+    "LAMP5-LHX6 GABA",
+    "Microglia",
+    "Monocyte",
+    "OB FRMD7 GABA",
+    "OPC",
+    "OT D1 ICj",
+    "Oligo OPALIN",
+    "Oligo PLEKHG1",
+    "Pericyte",
+    "SMC",
+    "SN SOX6 Dopa",
+    "SN-VTR CALB1 Dopa",
+    "SN-VTR GAD2 Dopa",
+    "SN-VTR-HTH GATA3-TCF7L2 GABA",
+    "STH PVALB-PITX2 Glut",
+    "STR Cholinergic GABA",
+    "STR D1D2 Hybrid MSN",
+    "STR FS PTHLH-PVALB GABA",
+    "STR LYPD6-RSPO2 GABA",
+    "STR SST-ADARB2 GABA",
+    "STR SST-CHODL GABA",
+    "STR SST-RSPO2 GABA",
+    "STR TAC3-PLPP4 GABA",
+    "STR-BF TAC3-PLPP4-LHX8 GABA",
+    "STRd Cholinergic GABA",
+    "STRd D1 Matrix MSN",
+    "STRd D1 Striosome MSN",
+    "STRd D2 Matrix MSN",
+    "STRd D2 StrioMat Hybrid MSN",
+    "STRd D2 Striosome MSN",
+    "STRv D1 MSN",
+    "STRv D1 NUDAP MSN",
+    "STRv D2 MSN",
+    "T cells",
+    "VIP GABA",
+    "VLMC",
+    "VTR-HTH Glut",
+    "ZI-HTH GABA"
+   ],
+   "Human_Marmoset": [
+    "AMY-SLEA-BNST GABA",
+    "Astrocyte",
+    "BAM",
+    "BF SKOR1 Glut",
+    "COP",
+    "Endo",
+    "Ependymal",
+    "GPe MEIS2-SOX6 GABA",
+    "GPe SOX6-CTXND1 GABA",
+    "GPe-NDB-SI LHX6-LHX8-GBX1 GABA",
+    "GPi Core",
+    "GPi Shell",
+    "GPin-BF Cholinergic GABA",
+    "ImOligo",
+    "LAMP5-CXCL14 GABA",
+    "LAMP5-LHX6 GABA",
+    "Microglia",
+    "OB FRMD7 GABA",
+    "OPC",
+    "OT D1 ICj",
+    "Oligo OPALIN",
+    "Oligo PLEKHG1",
+    "Pericyte",
+    "SN EBF2 GABA",
+    "SN SEMA5A GABA",
+    "SN SOX6 Dopa",
+    "SN-VTR CALB1 Dopa",
+    "SN-VTR GAD2 Dopa",
+    "SN-VTR-HTH GATA3-TCF7L2 GABA",
+    "STH PVALB-PITX2 Glut",
+    "STR Cholinergic GABA",
+    "STR D1D2 Hybrid MSN",
+    "STR FS PTHLH-PVALB GABA",
+    "STR LYPD6-RSPO2 GABA",
+    "STR SST-ADARB2 GABA",
+    "STR SST-CHODL GABA",
+    "STR SST-RSPO2 GABA",
+    "STR TAC3-PLPP4 GABA",
+    "STR-BF TAC3-PLPP4-LHX8 GABA",
+    "STRd Cholinergic GABA",
+    "STRd D1 Matrix MSN",
+    "STRd D1 Striosome MSN",
+    "STRd D2 Matrix MSN",
+    "STRd D2 StrioMat Hybrid MSN",
+    "STRd D2 Striosome MSN",
+    "STRv D1 MSN",
+    "STRv D1 NUDAP MSN",
+    "STRv D2 MSN",
+    "VIP GABA",
+    "VLMC",
+    "VTR-HTH Glut",
+    "ZI-HTH GABA"
+   ],
+   "Macaque_Marmoset": [
+    "AMY-SLEA-BNST GABA",
+    "Astrocyte",
+    "BAM",
+    "BF SKOR1 Glut",
+    "COP",
+    "Endo",
+    "Ependymal",
+    "GPe MEIS2-SOX6 GABA",
+    "GPe SOX6-CTXND1 GABA",
+    "GPe-NDB-SI LHX6-LHX8-GBX1 GABA",
+    "GPi Core",
+    "GPi Shell",
+    "GPin-BF Cholinergic GABA",
+    "ImOligo",
+    "LAMP5-CXCL14 GABA",
+    "LAMP5-LHX6 GABA",
+    "Microglia",
+    "OB FRMD7 GABA",
+    "OPC",
+    "OT D1 ICj",
+    "Oligo OPALIN",
+    "Oligo PLEKHG1",
+    "Pericyte",
+    "SN GATA3-PAX8 GABA",
+    "SN GATA3-PVALB GABA",
+    "SN SOX6 Dopa",
+    "SN-VTR CALB1 Dopa",
+    "SN-VTR GAD2 Dopa",
+    "SN-VTR-HTH GATA3-TCF7L2 GABA",
+    "STH PVALB-PITX2 Glut",
+    "STR Cholinergic GABA",
+    "STR D1D2 Hybrid MSN",
+    "STR FS PTHLH-PVALB GABA",
+    "STR LYPD6-RSPO2 GABA",
+    "STR SST-ADARB2 GABA",
+    "STR SST-CHODL GABA",
+    "STR SST-RSPO2 GABA",
+    "STR TAC3-PLPP4 GABA",
+    "STR-BF TAC3-PLPP4-LHX8 GABA",
+    "STRd Cholinergic GABA",
+    "STRd D1 Matrix MSN",
+    "STRd D1 Striosome MSN",
+    "STRd D2 Matrix MSN",
+    "STRd D2 StrioMat Hybrid MSN",
+    "STRd D2 Striosome MSN",
+    "STRv D1 MSN",
+    "STRv D1 NUDAP MSN",
+    "STRv D2 MSN",
+    "VIP GABA",
+    "VLMC",
+    "VTR-HTH Glut",
+    "ZI-HTH GABA"
+   ]
+  },
+  "shared_by_three_pairs": [
+   "AMY-SLEA-BNST GABA",
+   "Astrocyte",
+   "BAM",
+   "BF SKOR1 Glut",
+   "COP",
+   "Endo",
+   "Ependymal",
+   "GPe MEIS2-SOX6 GABA",
+   "GPe SOX6-CTXND1 GABA",
+   "GPe-NDB-SI LHX6-LHX8-GBX1 GABA",
+   "GPi Core",
+   "GPi Shell",
+   "GPin-BF Cholinergic GABA",
+   "ImOligo",
+   "LAMP5-CXCL14 GABA",
+   "LAMP5-LHX6 GABA",
+   "Microglia",
+   "OB FRMD7 GABA",
+   "OPC",
+   "OT D1 ICj",
+   "Oligo OPALIN",
+   "Oligo PLEKHG1",
+   "Pericyte",
+   "SN SOX6 Dopa",
+   "SN-VTR CALB1 Dopa",
+   "SN-VTR GAD2 Dopa",
+   "SN-VTR-HTH GATA3-TCF7L2 GABA",
+   "STH PVALB-PITX2 Glut",
+   "STR Cholinergic GABA",
+   "STR D1D2 Hybrid MSN",
+   "STR FS PTHLH-PVALB GABA",
+   "STR LYPD6-RSPO2 GABA",
+   "STR SST-ADARB2 GABA",
+   "STR SST-CHODL GABA",
+   "STR SST-RSPO2 GABA",
+   "STR TAC3-PLPP4 GABA",
+   "STR-BF TAC3-PLPP4-LHX8 GABA",
+   "STRd Cholinergic GABA",
+   "STRd D1 Matrix MSN",
+   "STRd D1 Striosome MSN",
+   "STRd D2 Matrix MSN",
+   "STRd D2 StrioMat Hybrid MSN",
+   "STRd D2 Striosome MSN",
+   "STRv D1 MSN",
+   "STRv D1 NUDAP MSN",
+   "STRv D2 MSN",
+   "VIP GABA",
+   "VLMC",
+   "VTR-HTH Glut",
+   "ZI-HTH GABA"
+  ],
+  "G1": {
+   "types": [
+    "AMY-SLEA-BNST GABA",
+    "Astrocyte",
+    "BAM",
+    "BF SKOR1 Glut",
+    "COP",
+    "Endo",
+    "Ependymal",
+    "GPe MEIS2-SOX6 GABA",
+    "GPe SOX6-CTXND1 GABA",
+    "GPe-NDB-SI LHX6-LHX8-GBX1 GABA",
+    "GPi Core",
+    "GPi Shell",
+    "GPin-BF Cholinergic GABA",
+    "ImAstro",
+    "ImOligo",
+    "LAMP5-CXCL14 GABA",
+    "LAMP5-LHX6 GABA",
+    "Microglia",
+    "Monocyte",
+    "OB FRMD7 GABA",
+    "OPC",
+    "OT D1 ICj",
+    "Oligo OPALIN",
+    "Oligo PLEKHG1",
+    "Pericyte",
+    "SMC",
+    "SN-VTR-HTH GATA3-TCF7L2 GABA",
+    "STH PVALB-PITX2 Glut",
+    "STR D1D2 Hybrid MSN",
+    "STR FS PTHLH-PVALB GABA",
+    "STR LYPD6-RSPO2 GABA",
+    "STR SST-ADARB2 GABA",
+    "STR SST-CHODL GABA",
+    "STR SST-RSPO2 GABA",
+    "STR TAC3-PLPP4 GABA",
+    "STR-BF TAC3-PLPP4-LHX8 GABA",
+    "STRd Cholinergic GABA",
+    "STRd D1 Matrix MSN",
+    "STRd D1 Striosome MSN",
+    "STRd D2 Matrix MSN",
+    "STRd D2 StrioMat Hybrid MSN",
+    "STRd D2 Striosome MSN",
+    "STRv D1 MSN",
+    "STRv D1 NUDAP MSN",
+    "STRv D2 MSN",
+    "T cells",
+    "VIP GABA",
+    "VLMC",
+    "VTR-HTH Glut",
+    "ZI-HTH GABA"
+   ],
+   "n_types": 50,
+   "dropped": [
+    "AMY-SLEA-BNST D1 GABA",
+    "SN-VTR CALB1 Dopa",
+    "SN-VTR GAD2 Dopa",
+    "STR Cholinergic GABA",
+    "SN SOX6 Dopa"
+   ],
+   "donors": [
+    "H18.30.001",
+    "H19.30.004",
+    "H20.30.001",
+    "H20.30.002",
+    "H21.30.004",
+    "H23.30.001",
+    "H24.30.001",
+    "H24.30.003",
+    "H24.30.004",
+    "H24.30.007"
+   ],
+   "min_per_half": 100,
+   "valid_partitions": 25,
+   "draw_attempts": 238,
+   "partitions": [
+    [
+     [
+      "H18.30.001",
+      "H19.30.004",
+      "H20.30.001",
+      "H23.30.001",
+      "H24.30.004"
+     ],
+     [
+      "H20.30.002",
+      "H21.30.004",
+      "H24.30.001",
+      "H24.30.003",
+      "H24.30.007"
+     ]
+    ],
+    [
+     [
+      "H19.30.004",
+      "H20.30.002",
+      "H24.30.001",
+      "H24.30.003",
+      "H24.30.004"
+     ],
+     [
+      "H18.30.001",
+      "H20.30.001",
+      "H21.30.004",
+      "H23.30.001",
+      "H24.30.007"
+     ]
+    ],
+    [
+     [
+      "H18.30.001",
+      "H20.30.001",
+      "H20.30.002",
+      "H24.30.001",
+      "H24.30.004"
+     ],
+     [
+      "H19.30.004",
+      "H21.30.004",
+      "H23.30.001",
+      "H24.30.003",
+      "H24.30.007"
+     ]
+    ],
+    [
+     [
+      "H18.30.001",
+      "H20.30.002",
+      "H21.30.004",
+      "H24.30.001",
+      "H24.30.004"
+     ],
+     [
+      "H19.30.004",
+      "H20.30.001",
+      "H23.30.001",
+      "H24.30.003",
+      "H24.30.007"
+     ]
+    ],
+    [
+     [
+      "H18.30.001",
+      "H21.30.004",
+      "H24.30.001",
+      "H24.30.003",
+      "H24.30.007"
+     ],
+     [
+      "H19.30.004",
+      "H20.30.001",
+      "H20.30.002",
+      "H23.30.001",
+      "H24.30.004"
+     ]
+    ],
+    [
+     [
+      "H18.30.001",
+      "H20.30.002",
+      "H21.30.004",
+      "H23.30.001",
+      "H24.30.003"
+     ],
+     [
+      "H19.30.004",
+      "H20.30.001",
+      "H24.30.001",
+      "H24.30.004",
+      "H24.30.007"
+     ]
+    ],
+    [
+     [
+      "H18.30.001",
+      "H20.30.002",
+      "H21.30.004",
+      "H24.30.001",
+      "H24.30.003"
+     ],
+     [
+      "H19.30.004",
+      "H20.30.001",
+      "H23.30.001",
+      "H24.30.004",
+      "H24.30.007"
+     ]
+    ],
+    [
+     [
+      "H18.30.001",
+      "H19.30.004",
+      "H20.30.002",
+      "H23.30.001",
+      "H24.30.003"
+     ],
+     [
+      "H20.30.001",
+      "H21.30.004",
+      "H24.30.001",
+      "H24.30.004",
+      "H24.30.007"
+     ]
+    ],
+    [
+     [
+      "H19.30.004",
+      "H20.30.002",
+      "H23.30.001",
+      "H24.30.004",
+      "H24.30.007"
+     ],
+     [
+      "H18.30.001",
+      "H20.30.001",
+      "H21.30.004",
+      "H24.30.001",
+      "H24.30.003"
+     ]
+    ],
+    [
+     [
+      "H18.30.001",
+      "H19.30.004",
+      "H21.30.004",
+      "H23.30.001",
+      "H24.30.003"
+     ],
+     [
+      "H20.30.001",
+      "H20.30.002",
+      "H24.30.001",
+      "H24.30.004",
+      "H24.30.007"
+     ]
+    ],
+    [
+     [
+      "H20.30.002",
+      "H21.30.004",
+      "H23.30.001",
+      "H24.30.003",
+      "H24.30.007"
+     ],
+     [
+      "H18.30.001",
+      "H19.30.004",
+      "H20.30.001",
+      "H24.30.001",
+      "H24.30.004"
+     ]
+    ],
+    [
+     [
+      "H18.30.001",
+      "H20.30.002",
+      "H23.30.001",
+      "H24.30.003",
+      "H24.30.007"
+     ],
+     [
+      "H19.30.004",
+      "H20.30.001",
+      "H21.30.004",
+      "H24.30.001",
+      "H24.30.004"
+     ]
+    ],
+    [
+     [
+      "H18.30.001",
+      "H20.30.001",
+      "H24.30.001",
+      "H24.30.003",
+      "H24.30.007"
+     ],
+     [
+      "H19.30.004",
+      "H20.30.002",
+      "H21.30.004",
+      "H23.30.001",
+      "H24.30.004"
+     ]
+    ],
+    [
+     [
+      "H19.30.004",
+      "H20.30.002",
+      "H23.30.001",
+      "H24.30.001",
+      "H24.30.003"
+     ],
+     [
+      "H18.30.001",
+      "H20.30.001",
+      "H21.30.004",
+      "H24.30.004",
+      "H24.30.007"
+     ]
+    ],
+    [
+     [
+      "H19.30.004",
+      "H20.30.002",
+      "H21.30.004",
+      "H23.30.001",
+      "H24.30.003"
+     ],
+     [
+      "H18.30.001",
+      "H20.30.001",
+      "H24.30.001",
+      "H24.30.004",
+      "H24.30.007"
+     ]
+    ],
+    [
+     [
+      "H20.30.002",
+      "H21.30.004",
+      "H24.30.001",
+      "H24.30.004",
+      "H24.30.007"
+     ],
+     [
+      "H18.30.001",
+      "H19.30.004",
+      "H20.30.001",
+      "H23.30.001",
+      "H24.30.003"
+     ]
+    ],
+    [
+     [
+      "H18.30.001",
+      "H19.30.004",
+      "H24.30.001",
+      "H24.30.003",
+      "H24.30.004"
+     ],
+     [
+      "H20.30.001",
+      "H20.30.002",
+      "H21.30.004",
+      "H23.30.001",
+      "H24.30.007"
+     ]
+    ],
+    [
+     [
+      "H20.30.001",
+      "H20.30.002",
+      "H21.30.004",
+      "H24.30.001",
+      "H24.30.004"
+     ],
+     [
+      "H18.30.001",
+      "H19.30.004",
+      "H23.30.001",
+      "H24.30.003",
+      "H24.30.007"
+     ]
+    ],
+    [
+     [
+      "H20.30.001",
+      "H21.30.004",
+      "H24.30.001",
+      "H24.30.003",
+      "H24.30.007"
+     ],
+     [
+      "H18.30.001",
+      "H19.30.004",
+      "H20.30.002",
+      "H23.30.001",
+      "H24.30.004"
+     ]
+    ],
+    [
+     [
+      "H19.30.004",
+      "H20.30.001",
+      "H21.30.004",
+      "H23.30.001",
+      "H24.30.007"
+     ],
+     [
+      "H18.30.001",
+      "H20.30.002",
+      "H24.30.001",
+      "H24.30.003",
+      "H24.30.004"
+     ]
+    ]
+   ],
+   "types_splittable_at_50_per_half": 55,
+   "types_splittable_at_100_per_half": 51
+  },
+  "G2": {
+   "pairs": {
+    "Human_Macaque": 55,
+    "Human_Marmoset": 52,
+    "Macaque_Marmoset": 52
+   },
+   "common_set": [
+    "AMY-SLEA-BNST GABA",
+    "Astrocyte",
+    "BAM",
+    "BF SKOR1 Glut",
+    "COP",
+    "Endo",
+    "Ependymal",
+    "GPe MEIS2-SOX6 GABA",
+    "GPe SOX6-CTXND1 GABA",
+    "GPe-NDB-SI LHX6-LHX8-GBX1 GABA",
+    "GPi Core",
+    "GPi Shell",
+    "GPin-BF Cholinergic GABA",
+    "ImOligo",
+    "LAMP5-CXCL14 GABA",
+    "LAMP5-LHX6 GABA",
+    "Microglia",
+    "OB FRMD7 GABA",
+    "OPC",
+    "OT D1 ICj",
+    "Oligo OPALIN",
+    "Oligo PLEKHG1",
+    "Pericyte",
+    "SN SOX6 Dopa",
+    "SN-VTR CALB1 Dopa",
+    "SN-VTR GAD2 Dopa",
+    "SN-VTR-HTH GATA3-TCF7L2 GABA",
+    "STH PVALB-PITX2 Glut",
+    "STR Cholinergic GABA",
+    "STR D1D2 Hybrid MSN",
+    "STR FS PTHLH-PVALB GABA",
+    "STR LYPD6-RSPO2 GABA",
+    "STR SST-ADARB2 GABA",
+    "STR SST-CHODL GABA",
+    "STR SST-RSPO2 GABA",
+    "STR TAC3-PLPP4 GABA",
+    "STR-BF TAC3-PLPP4-LHX8 GABA",
+    "STRd Cholinergic GABA",
+    "STRd D1 Matrix MSN",
+    "STRd D1 Striosome MSN",
+    "STRd D2 Matrix MSN",
+    "STRd D2 StrioMat Hybrid MSN",
+    "STRd D2 Striosome MSN",
+    "STRv D1 MSN",
+    "STRv D1 NUDAP MSN",
+    "STRv D2 MSN",
+    "VIP GABA",
+    "VLMC",
+    "VTR-HTH Glut",
+    "ZI-HTH GABA"
+   ],
+   "n_common": 50
+  },
+  "G6": {
+   "types": [
+    "AMY-SLEA-BNST D1 GABA",
+    "AMY-SLEA-BNST GABA",
+    "Astrocyte",
+    "BAM",
+    "BF SKOR1 Glut",
+    "COP",
+    "Endo",
+    "Ependymal",
+    "GPe MEIS2-SOX6 GABA",
+    "GPe SOX6-CTXND1 GABA",
+    "GPe-NDB-SI LHX6-LHX8-GBX1 GABA",
+    "GPi Core",
+    "GPi Shell",
+    "GPin-BF Cholinergic GABA",
+    "ImAstro",
+    "ImOligo",
+    "LAMP5-CXCL14 GABA",
+    "LAMP5-LHX6 GABA",
+    "Microglia",
+    "Monocyte",
+    "OB FRMD7 GABA",
+    "OPC",
+    "OT D1 ICj",
+    "Oligo OPALIN",
+    "Oligo PLEKHG1",
+    "Pericyte",
+    "SMC",
+    "SN SOX6 Dopa",
+    "SN-VTR CALB1 Dopa",
+    "SN-VTR GAD2 Dopa",
+    "SN-VTR-HTH GATA3-TCF7L2 GABA",
+    "STH PVALB-PITX2 Glut",
+    "STR Cholinergic GABA",
+    "STR D1D2 Hybrid MSN",
+    "STR FS PTHLH-PVALB GABA",
+    "STR LYPD6-RSPO2 GABA",
+    "STR SST-ADARB2 GABA",
+    "STR SST-CHODL GABA",
+    "STR SST-RSPO2 GABA",
+    "STR TAC3-PLPP4 GABA",
+    "STR-BF TAC3-PLPP4-LHX8 GABA",
+    "STRd Cholinergic GABA",
+    "STRd D1 Matrix MSN",
+    "STRd D1 Striosome MSN",
+    "STRd D2 Matrix MSN",
+    "STRd D2 StrioMat Hybrid MSN",
+    "STRd D2 Striosome MSN",
+    "STRv D1 MSN",
+    "STRv D1 NUDAP MSN",
+    "STRv D2 MSN",
+    "T cells",
+    "VIP GABA",
+    "VLMC",
+    "VTR-HTH Glut",
+    "ZI-HTH GABA"
+   ],
+   "n_types": 55
+  },
+  "G4": {
+   "min50": {
+    "types": [
+     "AMY-SLEA-BNST GABA",
+     "Astrocyte",
+     "BAM",
+     "BF SKOR1 Glut",
+     "COP",
+     "Endo",
+     "Ependymal",
+     "GPe MEIS2-SOX6 GABA",
+     "GPe SOX6-CTXND1 GABA",
+     "GPe-NDB-SI LHX6-LHX8-GBX1 GABA",
+     "GPi Core",
+     "GPi Shell",
+     "GPin-BF Cholinergic GABA",
+     "ImOligo",
+     "LAMP5-CXCL14 GABA",
+     "LAMP5-LHX6 GABA",
+     "Microglia",
+     "OB FRMD7 GABA",
+     "OPC",
+     "OT D1 ICj",
+     "Oligo OPALIN",
+     "Oligo PLEKHG1",
+     "Pericyte",
+     "SN SOX6 Dopa",
+     "SN-VTR CALB1 Dopa",
+     "SN-VTR GAD2 Dopa",
+     "SN-VTR-HTH GATA3-TCF7L2 GABA",
+     "STH PVALB-PITX2 Glut",
+     "STR Cholinergic GABA",
+     "STR D1D2 Hybrid MSN",
+     "STR FS PTHLH-PVALB GABA",
+     "STR LYPD6-RSPO2 GABA",
+     "STR SST-ADARB2 GABA",
+     "STR SST-CHODL GABA",
+     "STR SST-RSPO2 GABA",
+     "STR TAC3-PLPP4 GABA",
+     "STR-BF TAC3-PLPP4-LHX8 GABA",
+     "STRd Cholinergic GABA",
+     "STRd D1 Matrix MSN",
+     "STRd D1 Striosome MSN",
+     "STRd D2 Matrix MSN",
+     "STRd D2 StrioMat Hybrid MSN",
+     "STRd D2 Striosome MSN",
+     "STRv D1 MSN",
+     "STRv D1 NUDAP MSN",
+     "STRv D2 MSN",
+     "VIP GABA",
+     "VLMC",
+     "VTR-HTH Glut",
+     "ZI-HTH GABA"
+    ],
+    "n_types": 50,
+    "sensitivity_floor_partitions": {
+     "Human": {
+      "n_donors": 10,
+      "n_partitions_total": 126,
+      "valid": [],
+      "n_valid": 0,
+      "note": ""
+     },
+     "Macaque": {
+      "n_donors": 8,
+      "n_partitions_total": 35,
+      "valid": [],
+      "n_valid": 0,
+      "note": "no valid partition with one M. nemestrina per half; unconstrained"
+     },
+     "Marmoset": {
+      "n_donors": 4,
+      "n_partitions_total": 3,
+      "valid": [],
+      "n_valid": 0,
+      "note": ""
+     }
+    }
+   },
+   "min100": {
+    "types": [
+     "AMY-SLEA-BNST GABA",
+     "Astrocyte",
+     "BAM",
+     "BF SKOR1 Glut",
+     "Endo",
+     "Ependymal",
+     "GPe MEIS2-SOX6 GABA",
+     "GPe SOX6-CTXND1 GABA",
+     "GPe-NDB-SI LHX6-LHX8-GBX1 GABA",
+     "GPi Core",
+     "GPin-BF Cholinergic GABA",
+     "ImOligo",
+     "LAMP5-CXCL14 GABA",
+     "LAMP5-LHX6 GABA",
+     "Microglia",
+     "OB FRMD7 GABA",
+     "OPC",
+     "OT D1 ICj",
+     "Oligo OPALIN",
+     "Oligo PLEKHG1",
+     "Pericyte",
+     "SN SOX6 Dopa",
+     "SN-VTR-HTH GATA3-TCF7L2 GABA",
+     "STH PVALB-PITX2 Glut",
+     "STR D1D2 Hybrid MSN",
+     "STR FS PTHLH-PVALB GABA",
+     "STR LYPD6-RSPO2 GABA",
+     "STR SST-ADARB2 GABA",
+     "STR SST-CHODL GABA",
+     "STR SST-RSPO2 GABA",
+     "STR TAC3-PLPP4 GABA",
+     "STR-BF TAC3-PLPP4-LHX8 GABA",
+     "STRd Cholinergic GABA",
+     "STRd D1 Matrix MSN",
+     "STRd D1 Striosome MSN",
+     "STRd D2 Matrix MSN",
+     "STRd D2 StrioMat Hybrid MSN",
+     "STRd D2 Striosome MSN",
+     "STRv D1 MSN",
+     "STRv D1 NUDAP MSN",
+     "STRv D2 MSN",
+     "VIP GABA",
+     "VLMC",
+     "VTR-HTH Glut",
+     "ZI-HTH GABA"
+    ],
+    "n_types": 45,
+    "sensitivity_floor_partitions": {
+     "Human": {
+      "n_donors": 10,
+      "n_partitions_total": 126,
+      "valid": [
+       [
+        [
+         "H18.30.001",
+         "H19.30.004",
+         "H20.30.001",
+         "H20.30.002",
+         "H24.30.003"
+        ],
+        [
+         "H21.30.004",
+         "H23.30.001",
+         "H24.30.001",
+         "H24.30.004",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H19.30.004",
+         "H20.30.001",
+         "H20.30.002",
+         "H24.30.004"
+        ],
+        [
+         "H21.30.004",
+         "H23.30.001",
+         "H24.30.001",
+         "H24.30.003",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H19.30.004",
+         "H20.30.001",
+         "H21.30.004",
+         "H24.30.004"
+        ],
+        [
+         "H20.30.002",
+         "H23.30.001",
+         "H24.30.001",
+         "H24.30.003",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H19.30.004",
+         "H20.30.001",
+         "H23.30.001",
+         "H24.30.001"
+        ],
+        [
+         "H20.30.002",
+         "H21.30.004",
+         "H24.30.003",
+         "H24.30.004",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H19.30.004",
+         "H20.30.001",
+         "H23.30.001",
+         "H24.30.004"
+        ],
+        [
+         "H20.30.002",
+         "H21.30.004",
+         "H24.30.001",
+         "H24.30.003",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H19.30.004",
+         "H20.30.001",
+         "H24.30.001",
+         "H24.30.003"
+        ],
+        [
+         "H20.30.002",
+         "H21.30.004",
+         "H23.30.001",
+         "H24.30.004",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H19.30.004",
+         "H20.30.001",
+         "H24.30.001",
+         "H24.30.004"
+        ],
+        [
+         "H20.30.002",
+         "H21.30.004",
+         "H23.30.001",
+         "H24.30.003",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H19.30.004",
+         "H20.30.001",
+         "H24.30.003",
+         "H24.30.004"
+        ],
+        [
+         "H20.30.002",
+         "H21.30.004",
+         "H23.30.001",
+         "H24.30.001",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H19.30.004",
+         "H20.30.001",
+         "H24.30.003",
+         "H24.30.007"
+        ],
+        [
+         "H20.30.002",
+         "H21.30.004",
+         "H23.30.001",
+         "H24.30.001",
+         "H24.30.004"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H19.30.004",
+         "H20.30.001",
+         "H24.30.004",
+         "H24.30.007"
+        ],
+        [
+         "H20.30.002",
+         "H21.30.004",
+         "H23.30.001",
+         "H24.30.001",
+         "H24.30.003"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H19.30.004",
+         "H20.30.002",
+         "H21.30.004",
+         "H24.30.003"
+        ],
+        [
+         "H20.30.001",
+         "H23.30.001",
+         "H24.30.001",
+         "H24.30.004",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H19.30.004",
+         "H20.30.002",
+         "H21.30.004",
+         "H24.30.004"
+        ],
+        [
+         "H20.30.001",
+         "H23.30.001",
+         "H24.30.001",
+         "H24.30.003",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H19.30.004",
+         "H20.30.002",
+         "H23.30.001",
+         "H24.30.001"
+        ],
+        [
+         "H20.30.001",
+         "H21.30.004",
+         "H24.30.003",
+         "H24.30.004",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H19.30.004",
+         "H20.30.002",
+         "H23.30.001",
+         "H24.30.003"
+        ],
+        [
+         "H20.30.001",
+         "H21.30.004",
+         "H24.30.001",
+         "H24.30.004",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H19.30.004",
+         "H20.30.002",
+         "H23.30.001",
+         "H24.30.004"
+        ],
+        [
+         "H20.30.001",
+         "H21.30.004",
+         "H24.30.001",
+         "H24.30.003",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H19.30.004",
+         "H20.30.002",
+         "H24.30.001",
+         "H24.30.003"
+        ],
+        [
+         "H20.30.001",
+         "H21.30.004",
+         "H23.30.001",
+         "H24.30.004",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H19.30.004",
+         "H20.30.002",
+         "H24.30.003",
+         "H24.30.004"
+        ],
+        [
+         "H20.30.001",
+         "H21.30.004",
+         "H23.30.001",
+         "H24.30.001",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H19.30.004",
+         "H20.30.002",
+         "H24.30.003",
+         "H24.30.007"
+        ],
+        [
+         "H20.30.001",
+         "H21.30.004",
+         "H23.30.001",
+         "H24.30.001",
+         "H24.30.004"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H19.30.004",
+         "H20.30.002",
+         "H24.30.004",
+         "H24.30.007"
+        ],
+        [
+         "H20.30.001",
+         "H21.30.004",
+         "H23.30.001",
+         "H24.30.001",
+         "H24.30.003"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H19.30.004",
+         "H21.30.004",
+         "H23.30.001",
+         "H24.30.001"
+        ],
+        [
+         "H20.30.001",
+         "H20.30.002",
+         "H24.30.003",
+         "H24.30.004",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H19.30.004",
+         "H21.30.004",
+         "H23.30.001",
+         "H24.30.004"
+        ],
+        [
+         "H20.30.001",
+         "H20.30.002",
+         "H24.30.001",
+         "H24.30.003",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H19.30.004",
+         "H21.30.004",
+         "H24.30.001",
+         "H24.30.003"
+        ],
+        [
+         "H20.30.001",
+         "H20.30.002",
+         "H23.30.001",
+         "H24.30.004",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H19.30.004",
+         "H21.30.004",
+         "H24.30.001",
+         "H24.30.004"
+        ],
+        [
+         "H20.30.001",
+         "H20.30.002",
+         "H23.30.001",
+         "H24.30.003",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H19.30.004",
+         "H21.30.004",
+         "H24.30.003",
+         "H24.30.004"
+        ],
+        [
+         "H20.30.001",
+         "H20.30.002",
+         "H23.30.001",
+         "H24.30.001",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H19.30.004",
+         "H21.30.004",
+         "H24.30.004",
+         "H24.30.007"
+        ],
+        [
+         "H20.30.001",
+         "H20.30.002",
+         "H23.30.001",
+         "H24.30.001",
+         "H24.30.003"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H19.30.004",
+         "H23.30.001",
+         "H24.30.001",
+         "H24.30.003"
+        ],
+        [
+         "H20.30.001",
+         "H20.30.002",
+         "H21.30.004",
+         "H24.30.004",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H19.30.004",
+         "H23.30.001",
+         "H24.30.001",
+         "H24.30.004"
+        ],
+        [
+         "H20.30.001",
+         "H20.30.002",
+         "H21.30.004",
+         "H24.30.003",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H19.30.004",
+         "H23.30.001",
+         "H24.30.003",
+         "H24.30.004"
+        ],
+        [
+         "H20.30.001",
+         "H20.30.002",
+         "H21.30.004",
+         "H24.30.001",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H19.30.004",
+         "H23.30.001",
+         "H24.30.004",
+         "H24.30.007"
+        ],
+        [
+         "H20.30.001",
+         "H20.30.002",
+         "H21.30.004",
+         "H24.30.001",
+         "H24.30.003"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H19.30.004",
+         "H24.30.001",
+         "H24.30.003",
+         "H24.30.007"
+        ],
+        [
+         "H20.30.001",
+         "H20.30.002",
+         "H21.30.004",
+         "H23.30.001",
+         "H24.30.004"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H19.30.004",
+         "H24.30.001",
+         "H24.30.004",
+         "H24.30.007"
+        ],
+        [
+         "H20.30.001",
+         "H20.30.002",
+         "H21.30.004",
+         "H23.30.001",
+         "H24.30.003"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H19.30.004",
+         "H24.30.003",
+         "H24.30.004",
+         "H24.30.007"
+        ],
+        [
+         "H20.30.001",
+         "H20.30.002",
+         "H21.30.004",
+         "H23.30.001",
+         "H24.30.001"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H20.30.001",
+         "H20.30.002",
+         "H21.30.004",
+         "H24.30.001"
+        ],
+        [
+         "H19.30.004",
+         "H23.30.001",
+         "H24.30.003",
+         "H24.30.004",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H20.30.001",
+         "H20.30.002",
+         "H21.30.004",
+         "H24.30.003"
+        ],
+        [
+         "H19.30.004",
+         "H23.30.001",
+         "H24.30.001",
+         "H24.30.004",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H20.30.001",
+         "H20.30.002",
+         "H21.30.004",
+         "H24.30.004"
+        ],
+        [
+         "H19.30.004",
+         "H23.30.001",
+         "H24.30.001",
+         "H24.30.003",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H20.30.001",
+         "H20.30.002",
+         "H23.30.001",
+         "H24.30.001"
+        ],
+        [
+         "H19.30.004",
+         "H21.30.004",
+         "H24.30.003",
+         "H24.30.004",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H20.30.001",
+         "H20.30.002",
+         "H23.30.001",
+         "H24.30.003"
+        ],
+        [
+         "H19.30.004",
+         "H21.30.004",
+         "H24.30.001",
+         "H24.30.004",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H20.30.001",
+         "H20.30.002",
+         "H23.30.001",
+         "H24.30.004"
+        ],
+        [
+         "H19.30.004",
+         "H21.30.004",
+         "H24.30.001",
+         "H24.30.003",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H20.30.001",
+         "H20.30.002",
+         "H24.30.001",
+         "H24.30.003"
+        ],
+        [
+         "H19.30.004",
+         "H21.30.004",
+         "H23.30.001",
+         "H24.30.004",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H20.30.001",
+         "H20.30.002",
+         "H24.30.001",
+         "H24.30.007"
+        ],
+        [
+         "H19.30.004",
+         "H21.30.004",
+         "H23.30.001",
+         "H24.30.003",
+         "H24.30.004"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H20.30.001",
+         "H20.30.002",
+         "H24.30.003",
+         "H24.30.004"
+        ],
+        [
+         "H19.30.004",
+         "H21.30.004",
+         "H23.30.001",
+         "H24.30.001",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H20.30.001",
+         "H20.30.002",
+         "H24.30.003",
+         "H24.30.007"
+        ],
+        [
+         "H19.30.004",
+         "H21.30.004",
+         "H23.30.001",
+         "H24.30.001",
+         "H24.30.004"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H20.30.001",
+         "H20.30.002",
+         "H24.30.004",
+         "H24.30.007"
+        ],
+        [
+         "H19.30.004",
+         "H21.30.004",
+         "H23.30.001",
+         "H24.30.001",
+         "H24.30.003"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H20.30.001",
+         "H21.30.004",
+         "H23.30.001",
+         "H24.30.004"
+        ],
+        [
+         "H19.30.004",
+         "H20.30.002",
+         "H24.30.001",
+         "H24.30.003",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H20.30.001",
+         "H21.30.004",
+         "H24.30.001",
+         "H24.30.003"
+        ],
+        [
+         "H19.30.004",
+         "H20.30.002",
+         "H23.30.001",
+         "H24.30.004",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H20.30.001",
+         "H21.30.004",
+         "H24.30.001",
+         "H24.30.004"
+        ],
+        [
+         "H19.30.004",
+         "H20.30.002",
+         "H23.30.001",
+         "H24.30.003",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H20.30.001",
+         "H21.30.004",
+         "H24.30.001",
+         "H24.30.007"
+        ],
+        [
+         "H19.30.004",
+         "H20.30.002",
+         "H23.30.001",
+         "H24.30.003",
+         "H24.30.004"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H20.30.001",
+         "H21.30.004",
+         "H24.30.003",
+         "H24.30.004"
+        ],
+        [
+         "H19.30.004",
+         "H20.30.002",
+         "H23.30.001",
+         "H24.30.001",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H20.30.001",
+         "H21.30.004",
+         "H24.30.004",
+         "H24.30.007"
+        ],
+        [
+         "H19.30.004",
+         "H20.30.002",
+         "H23.30.001",
+         "H24.30.001",
+         "H24.30.003"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H20.30.001",
+         "H23.30.001",
+         "H24.30.001",
+         "H24.30.003"
+        ],
+        [
+         "H19.30.004",
+         "H20.30.002",
+         "H21.30.004",
+         "H24.30.004",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H20.30.001",
+         "H23.30.001",
+         "H24.30.001",
+         "H24.30.004"
+        ],
+        [
+         "H19.30.004",
+         "H20.30.002",
+         "H21.30.004",
+         "H24.30.003",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H20.30.001",
+         "H23.30.001",
+         "H24.30.001",
+         "H24.30.007"
+        ],
+        [
+         "H19.30.004",
+         "H20.30.002",
+         "H21.30.004",
+         "H24.30.003",
+         "H24.30.004"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H20.30.001",
+         "H23.30.001",
+         "H24.30.004",
+         "H24.30.007"
+        ],
+        [
+         "H19.30.004",
+         "H20.30.002",
+         "H21.30.004",
+         "H24.30.001",
+         "H24.30.003"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H20.30.001",
+         "H24.30.001",
+         "H24.30.003",
+         "H24.30.007"
+        ],
+        [
+         "H19.30.004",
+         "H20.30.002",
+         "H21.30.004",
+         "H23.30.001",
+         "H24.30.004"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H20.30.001",
+         "H24.30.001",
+         "H24.30.004",
+         "H24.30.007"
+        ],
+        [
+         "H19.30.004",
+         "H20.30.002",
+         "H21.30.004",
+         "H23.30.001",
+         "H24.30.003"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H20.30.001",
+         "H24.30.003",
+         "H24.30.004",
+         "H24.30.007"
+        ],
+        [
+         "H19.30.004",
+         "H20.30.002",
+         "H21.30.004",
+         "H23.30.001",
+         "H24.30.001"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H20.30.002",
+         "H21.30.004",
+         "H23.30.001",
+         "H24.30.001"
+        ],
+        [
+         "H19.30.004",
+         "H20.30.001",
+         "H24.30.003",
+         "H24.30.004",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H20.30.002",
+         "H21.30.004",
+         "H23.30.001",
+         "H24.30.003"
+        ],
+        [
+         "H19.30.004",
+         "H20.30.001",
+         "H24.30.001",
+         "H24.30.004",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H20.30.002",
+         "H21.30.004",
+         "H23.30.001",
+         "H24.30.004"
+        ],
+        [
+         "H19.30.004",
+         "H20.30.001",
+         "H24.30.001",
+         "H24.30.003",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H20.30.002",
+         "H21.30.004",
+         "H24.30.001",
+         "H24.30.003"
+        ],
+        [
+         "H19.30.004",
+         "H20.30.001",
+         "H23.30.001",
+         "H24.30.004",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H20.30.002",
+         "H21.30.004",
+         "H24.30.003",
+         "H24.30.004"
+        ],
+        [
+         "H19.30.004",
+         "H20.30.001",
+         "H23.30.001",
+         "H24.30.001",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H20.30.002",
+         "H21.30.004",
+         "H24.30.003",
+         "H24.30.007"
+        ],
+        [
+         "H19.30.004",
+         "H20.30.001",
+         "H23.30.001",
+         "H24.30.001",
+         "H24.30.004"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H20.30.002",
+         "H21.30.004",
+         "H24.30.004",
+         "H24.30.007"
+        ],
+        [
+         "H19.30.004",
+         "H20.30.001",
+         "H23.30.001",
+         "H24.30.001",
+         "H24.30.003"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H20.30.002",
+         "H23.30.001",
+         "H24.30.001",
+         "H24.30.003"
+        ],
+        [
+         "H19.30.004",
+         "H20.30.001",
+         "H21.30.004",
+         "H24.30.004",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H20.30.002",
+         "H23.30.001",
+         "H24.30.001",
+         "H24.30.007"
+        ],
+        [
+         "H19.30.004",
+         "H20.30.001",
+         "H21.30.004",
+         "H24.30.003",
+         "H24.30.004"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H20.30.002",
+         "H23.30.001",
+         "H24.30.003",
+         "H24.30.004"
+        ],
+        [
+         "H19.30.004",
+         "H20.30.001",
+         "H21.30.004",
+         "H24.30.001",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H20.30.002",
+         "H23.30.001",
+         "H24.30.003",
+         "H24.30.007"
+        ],
+        [
+         "H19.30.004",
+         "H20.30.001",
+         "H21.30.004",
+         "H24.30.001",
+         "H24.30.004"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H20.30.002",
+         "H23.30.001",
+         "H24.30.004",
+         "H24.30.007"
+        ],
+        [
+         "H19.30.004",
+         "H20.30.001",
+         "H21.30.004",
+         "H24.30.001",
+         "H24.30.003"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H20.30.002",
+         "H24.30.001",
+         "H24.30.003",
+         "H24.30.007"
+        ],
+        [
+         "H19.30.004",
+         "H20.30.001",
+         "H21.30.004",
+         "H23.30.001",
+         "H24.30.004"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H20.30.002",
+         "H24.30.003",
+         "H24.30.004",
+         "H24.30.007"
+        ],
+        [
+         "H19.30.004",
+         "H20.30.001",
+         "H21.30.004",
+         "H23.30.001",
+         "H24.30.001"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H21.30.004",
+         "H23.30.001",
+         "H24.30.001",
+         "H24.30.003"
+        ],
+        [
+         "H19.30.004",
+         "H20.30.001",
+         "H20.30.002",
+         "H24.30.004",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H21.30.004",
+         "H23.30.001",
+         "H24.30.001",
+         "H24.30.004"
+        ],
+        [
+         "H19.30.004",
+         "H20.30.001",
+         "H20.30.002",
+         "H24.30.003",
+         "H24.30.007"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H21.30.004",
+         "H23.30.001",
+         "H24.30.001",
+         "H24.30.007"
+        ],
+        [
+         "H19.30.004",
+         "H20.30.001",
+         "H20.30.002",
+         "H24.30.003",
+         "H24.30.004"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H21.30.004",
+         "H23.30.001",
+         "H24.30.004",
+         "H24.30.007"
+        ],
+        [
+         "H19.30.004",
+         "H20.30.001",
+         "H20.30.002",
+         "H24.30.001",
+         "H24.30.003"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H21.30.004",
+         "H24.30.001",
+         "H24.30.003",
+         "H24.30.007"
+        ],
+        [
+         "H19.30.004",
+         "H20.30.001",
+         "H20.30.002",
+         "H23.30.001",
+         "H24.30.004"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H21.30.004",
+         "H24.30.001",
+         "H24.30.004",
+         "H24.30.007"
+        ],
+        [
+         "H19.30.004",
+         "H20.30.001",
+         "H20.30.002",
+         "H23.30.001",
+         "H24.30.003"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H21.30.004",
+         "H24.30.003",
+         "H24.30.004",
+         "H24.30.007"
+        ],
+        [
+         "H19.30.004",
+         "H20.30.001",
+         "H20.30.002",
+         "H23.30.001",
+         "H24.30.001"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H23.30.001",
+         "H24.30.001",
+         "H24.30.003",
+         "H24.30.007"
+        ],
+        [
+         "H19.30.004",
+         "H20.30.001",
+         "H20.30.002",
+         "H21.30.004",
+         "H24.30.004"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H23.30.001",
+         "H24.30.001",
+         "H24.30.004",
+         "H24.30.007"
+        ],
+        [
+         "H19.30.004",
+         "H20.30.001",
+         "H20.30.002",
+         "H21.30.004",
+         "H24.30.003"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H23.30.001",
+         "H24.30.003",
+         "H24.30.004",
+         "H24.30.007"
+        ],
+        [
+         "H19.30.004",
+         "H20.30.001",
+         "H20.30.002",
+         "H21.30.004",
+         "H24.30.001"
+        ]
+       ]
+      ],
+      "n_valid": 80,
+      "note": ""
+     },
+     "Macaque": {
+      "n_donors": 8,
+      "n_partitions_total": 35,
+      "valid": [
+       [
+        [
+         "Q19.26.010",
+         "Q21.26.002",
+         "QM21.26.001",
+         "QM21.26.003"
+        ],
+        [
+         "Q21.26.010",
+         "QM23.50.001",
+         "QM23.50.002",
+         "QM23.50.003"
+        ]
+       ],
+       [
+        [
+         "Q19.26.010",
+         "Q21.26.002",
+         "QM21.26.001",
+         "QM23.50.001"
+        ],
+        [
+         "Q21.26.010",
+         "QM21.26.003",
+         "QM23.50.002",
+         "QM23.50.003"
+        ]
+       ],
+       [
+        [
+         "Q19.26.010",
+         "Q21.26.002",
+         "QM21.26.001",
+         "QM23.50.002"
+        ],
+        [
+         "Q21.26.010",
+         "QM21.26.003",
+         "QM23.50.001",
+         "QM23.50.003"
+        ]
+       ],
+       [
+        [
+         "Q19.26.010",
+         "Q21.26.002",
+         "QM21.26.001",
+         "QM23.50.003"
+        ],
+        [
+         "Q21.26.010",
+         "QM21.26.003",
+         "QM23.50.001",
+         "QM23.50.002"
+        ]
+       ],
+       [
+        [
+         "Q19.26.010",
+         "Q21.26.002",
+         "QM21.26.003",
+         "QM23.50.001"
+        ],
+        [
+         "Q21.26.010",
+         "QM21.26.001",
+         "QM23.50.002",
+         "QM23.50.003"
+        ]
+       ],
+       [
+        [
+         "Q19.26.010",
+         "Q21.26.002",
+         "QM21.26.003",
+         "QM23.50.002"
+        ],
+        [
+         "Q21.26.010",
+         "QM21.26.001",
+         "QM23.50.001",
+         "QM23.50.003"
+        ]
+       ],
+       [
+        [
+         "Q19.26.010",
+         "Q21.26.002",
+         "QM21.26.003",
+         "QM23.50.003"
+        ],
+        [
+         "Q21.26.010",
+         "QM21.26.001",
+         "QM23.50.001",
+         "QM23.50.002"
+        ]
+       ],
+       [
+        [
+         "Q19.26.010",
+         "Q21.26.002",
+         "QM23.50.001",
+         "QM23.50.002"
+        ],
+        [
+         "Q21.26.010",
+         "QM21.26.001",
+         "QM21.26.003",
+         "QM23.50.003"
+        ]
+       ],
+       [
+        [
+         "Q19.26.010",
+         "Q21.26.002",
+         "QM23.50.001",
+         "QM23.50.003"
+        ],
+        [
+         "Q21.26.010",
+         "QM21.26.001",
+         "QM21.26.003",
+         "QM23.50.002"
+        ]
+       ],
+       [
+        [
+         "Q19.26.010",
+         "Q21.26.010",
+         "QM21.26.001",
+         "QM21.26.003"
+        ],
+        [
+         "Q21.26.002",
+         "QM23.50.001",
+         "QM23.50.002",
+         "QM23.50.003"
+        ]
+       ],
+       [
+        [
+         "Q19.26.010",
+         "Q21.26.010",
+         "QM21.26.001",
+         "QM23.50.002"
+        ],
+        [
+         "Q21.26.002",
+         "QM21.26.003",
+         "QM23.50.001",
+         "QM23.50.003"
+        ]
+       ],
+       [
+        [
+         "Q19.26.010",
+         "Q21.26.010",
+         "QM21.26.001",
+         "QM23.50.003"
+        ],
+        [
+         "Q21.26.002",
+         "QM21.26.003",
+         "QM23.50.001",
+         "QM23.50.002"
+        ]
+       ],
+       [
+        [
+         "Q19.26.010",
+         "Q21.26.010",
+         "QM21.26.003",
+         "QM23.50.001"
+        ],
+        [
+         "Q21.26.002",
+         "QM21.26.001",
+         "QM23.50.002",
+         "QM23.50.003"
+        ]
+       ],
+       [
+        [
+         "Q19.26.010",
+         "Q21.26.010",
+         "QM21.26.003",
+         "QM23.50.002"
+        ],
+        [
+         "Q21.26.002",
+         "QM21.26.001",
+         "QM23.50.001",
+         "QM23.50.003"
+        ]
+       ],
+       [
+        [
+         "Q19.26.010",
+         "Q21.26.010",
+         "QM21.26.003",
+         "QM23.50.003"
+        ],
+        [
+         "Q21.26.002",
+         "QM21.26.001",
+         "QM23.50.001",
+         "QM23.50.002"
+        ]
+       ],
+       [
+        [
+         "Q19.26.010",
+         "Q21.26.010",
+         "QM23.50.001",
+         "QM23.50.002"
+        ],
+        [
+         "Q21.26.002",
+         "QM21.26.001",
+         "QM21.26.003",
+         "QM23.50.003"
+        ]
+       ],
+       [
+        [
+         "Q19.26.010",
+         "Q21.26.010",
+         "QM23.50.001",
+         "QM23.50.003"
+        ],
+        [
+         "Q21.26.002",
+         "QM21.26.001",
+         "QM21.26.003",
+         "QM23.50.002"
+        ]
+       ],
+       [
+        [
+         "Q19.26.010",
+         "Q21.26.010",
+         "QM23.50.002",
+         "QM23.50.003"
+        ],
+        [
+         "Q21.26.002",
+         "QM21.26.001",
+         "QM21.26.003",
+         "QM23.50.001"
+        ]
+       ]
+      ],
+      "n_valid": 18,
+      "note": "one M. nemestrina donor per half (A5)"
+     },
+     "Marmoset": {
+      "n_donors": 4,
+      "n_partitions_total": 3,
+      "valid": [
+       [
+        [
+         "CJ23.56.002",
+         "CJ23.56.003"
+        ],
+        [
+         "CJ24.56.001",
+         "CJ24.56.004"
+        ]
+       ],
+       [
+        [
+         "CJ23.56.002",
+         "CJ24.56.001"
+        ],
+        [
+         "CJ23.56.003",
+         "CJ24.56.004"
+        ]
+       ]
+      ],
+      "n_valid": 2,
+      "note": ""
+     }
+    }
+   }
+  },
+  "G5": {
+   "min50": {
+    "types": [
+     "AMY-SLEA-BNST D1 GABA",
+     "AMY-SLEA-BNST GABA",
+     "Astrocyte",
+     "BAM",
+     "BF SKOR1 Glut",
+     "COP",
+     "Endo",
+     "Ependymal",
+     "GPe MEIS2-SOX6 GABA",
+     "GPe SOX6-CTXND1 GABA",
+     "GPe-NDB-SI LHX6-LHX8-GBX1 GABA",
+     "GPi Core",
+     "GPi Shell",
+     "GPin-BF Cholinergic GABA",
+     "ImAstro",
+     "ImOligo",
+     "LAMP5-CXCL14 GABA",
+     "LAMP5-LHX6 GABA",
+     "Microglia",
+     "Monocyte",
+     "OB FRMD7 GABA",
+     "OPC",
+     "OT D1 ICj",
+     "Oligo OPALIN",
+     "Oligo PLEKHG1",
+     "Pericyte",
+     "SMC",
+     "SN SOX6 Dopa",
+     "SN-VTR CALB1 Dopa",
+     "SN-VTR GAD2 Dopa",
+     "SN-VTR-HTH GATA3-TCF7L2 GABA",
+     "STH PVALB-PITX2 Glut",
+     "STR Cholinergic GABA",
+     "STR D1D2 Hybrid MSN",
+     "STR FS PTHLH-PVALB GABA",
+     "STR LYPD6-RSPO2 GABA",
+     "STR SST-ADARB2 GABA",
+     "STR SST-CHODL GABA",
+     "STR SST-RSPO2 GABA",
+     "STR TAC3-PLPP4 GABA",
+     "STR-BF TAC3-PLPP4-LHX8 GABA",
+     "STRd Cholinergic GABA",
+     "STRd D1 Matrix MSN",
+     "STRd D1 Striosome MSN",
+     "STRd D2 Matrix MSN",
+     "STRd D2 StrioMat Hybrid MSN",
+     "STRd D2 Striosome MSN",
+     "STRv D1 MSN",
+     "STRv D1 NUDAP MSN",
+     "STRv D2 MSN",
+     "T cells",
+     "VIP GABA",
+     "VLMC",
+     "VTR-HTH Glut",
+     "ZI-HTH GABA"
+    ],
+    "n_types": 55
+   },
+   "min100": {
+    "types": [
+     "AMY-SLEA-BNST GABA",
+     "Astrocyte",
+     "BAM",
+     "BF SKOR1 Glut",
+     "Endo",
+     "Ependymal",
+     "GPe MEIS2-SOX6 GABA",
+     "GPe SOX6-CTXND1 GABA",
+     "GPe-NDB-SI LHX6-LHX8-GBX1 GABA",
+     "GPi Core",
+     "GPi Shell",
+     "GPin-BF Cholinergic GABA",
+     "ImAstro",
+     "ImOligo",
+     "LAMP5-CXCL14 GABA",
+     "LAMP5-LHX6 GABA",
+     "Microglia",
+     "Monocyte",
+     "OB FRMD7 GABA",
+     "OPC",
+     "OT D1 ICj",
+     "Oligo OPALIN",
+     "Oligo PLEKHG1",
+     "Pericyte",
+     "SN SOX6 Dopa",
+     "SN-VTR-HTH GATA3-TCF7L2 GABA",
+     "STH PVALB-PITX2 Glut",
+     "STR D1D2 Hybrid MSN",
+     "STR FS PTHLH-PVALB GABA",
+     "STR LYPD6-RSPO2 GABA",
+     "STR SST-ADARB2 GABA",
+     "STR SST-CHODL GABA",
+     "STR SST-RSPO2 GABA",
+     "STR TAC3-PLPP4 GABA",
+     "STR-BF TAC3-PLPP4-LHX8 GABA",
+     "STRd Cholinergic GABA",
+     "STRd D1 Matrix MSN",
+     "STRd D1 Striosome MSN",
+     "STRd D2 Matrix MSN",
+     "STRd D2 StrioMat Hybrid MSN",
+     "STRd D2 Striosome MSN",
+     "STRv D1 MSN",
+     "STRv D1 NUDAP MSN",
+     "STRv D2 MSN",
+     "T cells",
+     "VIP GABA",
+     "VLMC",
+     "VTR-HTH Glut",
+     "ZI-HTH GABA"
+    ],
+    "n_types": 49
+   }
+  },
+  "nemestrina_donors": [
+   "Q21.26.002",
+   "Q21.26.010"
+  ]
+ },
+ "Jorstad": {
+  "n_consensus_types": 57,
+  "dissection_levels": {
+   "human": [
+    "AIBS_L5",
+    "AIBS_nonL5",
+    "Sten"
+   ],
+   "chimp": [
+    "AIBS"
+   ],
+   "gorilla": [
+    "AIBS"
+   ],
+   "rhesus": [
+    "AIBS"
+   ],
+   "marmoset": [
+    "Fenna"
+   ]
+  },
+  "G1": {
+   "types": [
+    "Astro_1",
+    "Chandelier_1",
+    "L2/3 IT_1",
+    "L2/3 IT_2",
+    "L2/3 IT_3",
+    "L4 IT_1",
+    "L4 IT_2",
+    "L5 IT_1",
+    "L5 IT_2",
+    "L5/6 NP_1",
+    "L6 CT_1",
+    "L6 IT Car3_1",
+    "L6 IT Car3_2",
+    "L6 IT_1",
+    "L6b_2",
+    "Lamp5_1",
+    "Lamp5_2",
+    "Lamp5_Lhx6_1",
+    "Micro-PVM_1",
+    "OPC_2",
+    "Oligo_1",
+    "Pax6_1",
+    "Pvalb_2",
+    "Pvalb_4",
+    "Sncg_2",
+    "Sst_2",
+    "Sst_3",
+    "Sst_4",
+    "Sst_5",
+    "Sst_6",
+    "Sst_7",
+    "Sst_8",
+    "Sst_9",
+    "Vip_1",
+    "Vip_2",
+    "Vip_3",
+    "Vip_5",
+    "Vip_7",
+    "Vip_8"
+   ],
+   "n_types": 39,
+   "donors": [
+    "H18.30.001",
+    "H18.30.002",
+    "H19.30.001",
+    "H19.30.002",
+    "H200.1023"
+   ],
+   "min_per_half": 100,
+   "n_partitions_total": 10,
+   "valid_partitions": 8,
+   "draw_attempts": 25,
+   "partitions_in_draw_order": [
+    [
+     [
+      "H19.30.001",
+      "H200.1023"
+     ],
+     [
+      "H18.30.001",
+      "H18.30.002",
+      "H19.30.002"
+     ]
+    ],
+    [
+     [
+      "H18.30.001",
+      "H19.30.002"
+     ],
+     [
+      "H18.30.002",
+      "H19.30.001",
+      "H200.1023"
+     ]
+    ],
+    [
+     [
+      "H18.30.001",
+      "H18.30.002"
+     ],
+     [
+      "H19.30.001",
+      "H19.30.002",
+      "H200.1023"
+     ]
+    ],
+    [
+     [
+      "H19.30.001",
+      "H19.30.002"
+     ],
+     [
+      "H18.30.001",
+      "H18.30.002",
+      "H200.1023"
+     ]
+    ],
+    [
+     [
+      "H18.30.002",
+      "H19.30.001"
+     ],
+     [
+      "H18.30.001",
+      "H19.30.002",
+      "H200.1023"
+     ]
+    ],
+    [
+     [
+      "H18.30.002",
+      "H19.30.002"
+     ],
+     [
+      "H18.30.001",
+      "H19.30.001",
+      "H200.1023"
+     ]
+    ],
+    [
+     [
+      "H18.30.001",
+      "H19.30.001"
+     ],
+     [
+      "H18.30.002",
+      "H19.30.002",
+      "H200.1023"
+     ]
+    ],
+    [
+     [
+      "H19.30.002",
+      "H200.1023"
+     ],
+     [
+      "H18.30.001",
+      "H18.30.002",
+      "H19.30.001"
+     ]
+    ]
+   ],
+   "replicate_partition": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    0,
+    1,
+    2,
+    3
+   ],
+   "types_at_50_in_all_five": 49
+  },
+  "G2": {
+   "pair_sets": {
+    "human-rhesus": [
+     "Astro_1",
+     "Chandelier_1",
+     "L2/3 IT_1",
+     "L2/3 IT_2",
+     "L2/3 IT_3",
+     "L4 IT_1",
+     "L4 IT_2",
+     "L5 IT_1",
+     "L5 IT_2",
+     "L5/6 NP_1",
+     "L6 CT_1",
+     "L6 IT Car3_1",
+     "L6 IT Car3_2",
+     "L6 IT_1",
+     "L6b_1",
+     "L6b_2",
+     "L6b_3",
+     "Lamp5_1",
+     "Lamp5_2",
+     "Lamp5_Lhx6_1",
+     "Micro-PVM_1",
+     "OPC_2",
+     "Oligo_1",
+     "Pax6_1",
+     "Pvalb_1",
+     "Pvalb_2",
+     "Pvalb_3",
+     "Pvalb_4",
+     "Sncg_2",
+     "Sst_2",
+     "Sst_3",
+     "Sst_4",
+     "Sst_5",
+     "Sst_6",
+     "Sst_7",
+     "Sst_8",
+     "Sst_9",
+     "VLMC_1",
+     "Vip_1",
+     "Vip_2",
+     "Vip_3",
+     "Vip_4",
+     "Vip_5",
+     "Vip_6",
+     "Vip_7",
+     "Vip_8"
+    ],
+    "chimp-rhesus": [
+     "Astro_1",
+     "Chandelier_1",
+     "L2/3 IT_1",
+     "L2/3 IT_2",
+     "L2/3 IT_3",
+     "L4 IT_1",
+     "L4 IT_2",
+     "L5 IT_1",
+     "L5 IT_2",
+     "L5/6 NP_1",
+     "L6 CT_1",
+     "L6 IT Car3_1",
+     "L6 IT Car3_2",
+     "L6 IT_1",
+     "L6b_2",
+     "Lamp5_1",
+     "Lamp5_2",
+     "Lamp5_Lhx6_1",
+     "Micro-PVM_1",
+     "OPC_2",
+     "Oligo_1",
+     "Pax6_1",
+     "Pvalb_2",
+     "Pvalb_3",
+     "Pvalb_4",
+     "Sncg_2",
+     "Sst_2",
+     "Sst_3",
+     "Sst_4",
+     "Sst_5",
+     "Sst_6",
+     "Sst_7",
+     "Sst_8",
+     "Sst_9",
+     "Vip_1",
+     "Vip_2",
+     "Vip_3",
+     "Vip_4",
+     "Vip_5",
+     "Vip_6",
+     "Vip_7",
+     "Vip_8"
+    ],
+    "gorilla-rhesus": [
+     "Astro_1",
+     "Chandelier_1",
+     "L2/3 IT_1",
+     "L2/3 IT_2",
+     "L2/3 IT_3",
+     "L4 IT_1",
+     "L4 IT_2",
+     "L5 IT_1",
+     "L5 IT_2",
+     "L5/6 NP_1",
+     "L6 CT_1",
+     "L6 IT Car3_1",
+     "L6 IT Car3_2",
+     "L6 IT_1",
+     "L6b_1",
+     "L6b_2",
+     "L6b_3",
+     "Lamp5_1",
+     "Lamp5_2",
+     "Lamp5_Lhx6_1",
+     "Micro-PVM_1",
+     "OPC_2",
+     "Oligo_1",
+     "Pax6_1",
+     "Pax6_2",
+     "Pvalb_1",
+     "Pvalb_2",
+     "Pvalb_3",
+     "Pvalb_4",
+     "Sncg_2",
+     "Sst_2",
+     "Sst_3",
+     "Sst_4",
+     "Sst_5",
+     "Sst_6",
+     "Sst_7",
+     "Sst_8",
+     "Sst_9",
+     "VLMC_1",
+     "Vip_1",
+     "Vip_2",
+     "Vip_3",
+     "Vip_4",
+     "Vip_5",
+     "Vip_6",
+     "Vip_7",
+     "Vip_8"
+    ],
+    "human-marmoset": [
+     "Astro_1",
+     "Chandelier_1",
+     "Endo_1",
+     "L2/3 IT_1",
+     "L2/3 IT_2",
+     "L2/3 IT_3",
+     "L4 IT_1",
+     "L4 IT_2",
+     "L5 ET_1",
+     "L5 ET_2",
+     "L5 IT_1",
+     "L5 IT_2",
+     "L5/6 NP_1",
+     "L6 CT_1",
+     "L6 CT_2",
+     "L6 IT Car3_1",
+     "L6 IT Car3_2",
+     "L6 IT_1",
+     "L6b_2",
+     "L6b_3",
+     "Lamp5_1",
+     "Lamp5_2",
+     "Lamp5_Lhx6_1",
+     "Micro-PVM_1",
+     "OPC_2",
+     "Oligo_1",
+     "Pax6_1",
+     "Pvalb_2",
+     "Pvalb_4",
+     "Sncg_1",
+     "Sncg_2",
+     "Sncg_3",
+     "Sst_2",
+     "Sst_3",
+     "Sst_4",
+     "Sst_5",
+     "Sst_6",
+     "Sst_7",
+     "Sst_8",
+     "Sst_9",
+     "VLMC_1",
+     "Vip_1",
+     "Vip_2",
+     "Vip_3",
+     "Vip_5",
+     "Vip_7",
+     "Vip_8"
+    ],
+    "chimp-marmoset": [
+     "Astro_1",
+     "Chandelier_1",
+     "Endo_1",
+     "L2/3 IT_1",
+     "L2/3 IT_2",
+     "L2/3 IT_3",
+     "L4 IT_1",
+     "L4 IT_2",
+     "L5 ET_1",
+     "L5 IT_1",
+     "L5 IT_2",
+     "L5/6 NP_1",
+     "L6 CT_1",
+     "L6 CT_2",
+     "L6 IT Car3_1",
+     "L6 IT Car3_2",
+     "L6 IT_1",
+     "L6b_2",
+     "Lamp5_1",
+     "Lamp5_2",
+     "Lamp5_Lhx6_1",
+     "Micro-PVM_1",
+     "OPC_2",
+     "Oligo_1",
+     "Pax6_1",
+     "Pvalb_2",
+     "Pvalb_4",
+     "Sncg_1",
+     "Sncg_2",
+     "Sncg_3",
+     "Sst_2",
+     "Sst_3",
+     "Sst_4",
+     "Sst_5",
+     "Sst_6",
+     "Sst_7",
+     "Sst_8",
+     "Sst_9",
+     "Vip_1",
+     "Vip_2",
+     "Vip_3",
+     "Vip_5",
+     "Vip_7",
+     "Vip_8"
+    ],
+    "gorilla-marmoset": [
+     "Astro_1",
+     "Chandelier_1",
+     "Endo_1",
+     "L2/3 IT_1",
+     "L2/3 IT_2",
+     "L2/3 IT_3",
+     "L4 IT_1",
+     "L4 IT_2",
+     "L5 ET_1",
+     "L5 ET_2",
+     "L5 IT_1",
+     "L5 IT_2",
+     "L5/6 NP_1",
+     "L6 CT_1",
+     "L6 IT Car3_1",
+     "L6 IT Car3_2",
+     "L6 IT_1",
+     "L6b_2",
+     "L6b_3",
+     "Lamp5_1",
+     "Lamp5_2",
+     "Lamp5_Lhx6_1",
+     "Micro-PVM_1",
+     "OPC_2",
+     "Oligo_1",
+     "Pax6_1",
+     "Pvalb_2",
+     "Pvalb_4",
+     "Sncg_1",
+     "Sncg_2",
+     "Sncg_3",
+     "Sst_2",
+     "Sst_3",
+     "Sst_4",
+     "Sst_5",
+     "Sst_6",
+     "Sst_7",
+     "Sst_8",
+     "Sst_9",
+     "VLMC_1",
+     "Vip_1",
+     "Vip_2",
+     "Vip_3",
+     "Vip_5",
+     "Vip_7",
+     "Vip_8"
+    ]
+   },
+   "n_pair": {
+    "human-rhesus": 46,
+    "chimp-rhesus": 42,
+    "gorilla-rhesus": 47,
+    "human-marmoset": 47,
+    "chimp-marmoset": 44,
+    "gorilla-marmoset": 46
+   },
+   "rhesus_trio_common": [
+    "Astro_1",
+    "Chandelier_1",
+    "L2/3 IT_1",
+    "L2/3 IT_2",
+    "L2/3 IT_3",
+    "L4 IT_1",
+    "L4 IT_2",
+    "L5 IT_1",
+    "L5 IT_2",
+    "L5/6 NP_1",
+    "L6 CT_1",
+    "L6 IT Car3_1",
+    "L6 IT Car3_2",
+    "L6 IT_1",
+    "L6b_2",
+    "Lamp5_1",
+    "Lamp5_2",
+    "Lamp5_Lhx6_1",
+    "Micro-PVM_1",
+    "OPC_2",
+    "Oligo_1",
+    "Pax6_1",
+    "Pvalb_2",
+    "Pvalb_3",
+    "Pvalb_4",
+    "Sncg_2",
+    "Sst_2",
+    "Sst_3",
+    "Sst_4",
+    "Sst_5",
+    "Sst_6",
+    "Sst_7",
+    "Sst_8",
+    "Sst_9",
+    "Vip_1",
+    "Vip_2",
+    "Vip_3",
+    "Vip_4",
+    "Vip_5",
+    "Vip_6",
+    "Vip_7",
+    "Vip_8"
+   ],
+   "marmoset_trio_common": [
+    "Astro_1",
+    "Chandelier_1",
+    "Endo_1",
+    "L2/3 IT_1",
+    "L2/3 IT_2",
+    "L2/3 IT_3",
+    "L4 IT_1",
+    "L4 IT_2",
+    "L5 ET_1",
+    "L5 IT_1",
+    "L5 IT_2",
+    "L5/6 NP_1",
+    "L6 CT_1",
+    "L6 IT Car3_1",
+    "L6 IT Car3_2",
+    "L6 IT_1",
+    "L6b_2",
+    "Lamp5_1",
+    "Lamp5_2",
+    "Lamp5_Lhx6_1",
+    "Micro-PVM_1",
+    "OPC_2",
+    "Oligo_1",
+    "Pax6_1",
+    "Pvalb_2",
+    "Pvalb_4",
+    "Sncg_1",
+    "Sncg_2",
+    "Sncg_3",
+    "Sst_2",
+    "Sst_3",
+    "Sst_4",
+    "Sst_5",
+    "Sst_6",
+    "Sst_7",
+    "Sst_8",
+    "Sst_9",
+    "Vip_1",
+    "Vip_2",
+    "Vip_3",
+    "Vip_5",
+    "Vip_7",
+    "Vip_8"
+   ],
+   "no_arm_shared_common": [
+    "Astro_1",
+    "Chandelier_1",
+    "L2/3 IT_1",
+    "L2/3 IT_2",
+    "L2/3 IT_3",
+    "L4 IT_1",
+    "L4 IT_2",
+    "L5 IT_1",
+    "L5 IT_2",
+    "L5/6 NP_1",
+    "L6 CT_1",
+    "L6 IT Car3_1",
+    "L6 IT Car3_2",
+    "L6 IT_1",
+    "L6b_2",
+    "Lamp5_1",
+    "Lamp5_2",
+    "Lamp5_Lhx6_1",
+    "Micro-PVM_1",
+    "OPC_2",
+    "Oligo_1",
+    "Pax6_1",
+    "Pvalb_2",
+    "Pvalb_4",
+    "Sncg_2",
+    "Sst_2",
+    "Sst_3",
+    "Sst_4",
+    "Sst_5",
+    "Sst_6",
+    "Sst_7",
+    "Sst_8",
+    "Sst_9",
+    "Vip_1",
+    "Vip_2",
+    "Vip_3",
+    "Vip_5",
+    "Vip_7",
+    "Vip_8"
+   ],
+   "n_rhesus_trio": 42,
+   "n_marmoset_trio": 43,
+   "n_no_arm_shared": 39,
+   "n_pair_at_50": {
+    "human-rhesus": 51,
+    "chimp-rhesus": 50,
+    "gorilla-rhesus": 51,
+    "human-marmoset": 53,
+    "chimp-marmoset": 53,
+    "gorilla-marmoset": 52
+   }
+  },
+  "G6": {
+   "human-rhesus": [
+    "Astro_1",
+    "Chandelier_1",
+    "L2/3 IT_1",
+    "L2/3 IT_2",
+    "L2/3 IT_3",
+    "L4 IT_1",
+    "L4 IT_2",
+    "L5 IT_1",
+    "L5 IT_2",
+    "L5/6 NP_1",
+    "L6 CT_1",
+    "L6 IT Car3_1",
+    "L6 IT Car3_2",
+    "L6 IT_1",
+    "L6b_1",
+    "L6b_2",
+    "L6b_3",
+    "Lamp5_1",
+    "Lamp5_2",
+    "Lamp5_Lhx6_1",
+    "Micro-PVM_1",
+    "OPC_2",
+    "Oligo_1",
+    "Pax6_1",
+    "Pvalb_1",
+    "Pvalb_2",
+    "Pvalb_3",
+    "Pvalb_4",
+    "Sncg_2",
+    "Sst_2",
+    "Sst_3",
+    "Sst_4",
+    "Sst_5",
+    "Sst_6",
+    "Sst_7",
+    "Sst_8",
+    "Sst_9",
+    "VLMC_1",
+    "Vip_1",
+    "Vip_2",
+    "Vip_3",
+    "Vip_4",
+    "Vip_5",
+    "Vip_6",
+    "Vip_7",
+    "Vip_8"
+   ],
+   "human-marmoset": [
+    "Astro_1",
+    "Chandelier_1",
+    "Endo_1",
+    "L2/3 IT_1",
+    "L2/3 IT_2",
+    "L2/3 IT_3",
+    "L4 IT_1",
+    "L4 IT_2",
+    "L5 ET_1",
+    "L5 ET_2",
+    "L5 IT_1",
+    "L5 IT_2",
+    "L5/6 NP_1",
+    "L6 CT_1",
+    "L6 CT_2",
+    "L6 IT Car3_1",
+    "L6 IT Car3_2",
+    "L6 IT_1",
+    "L6b_2",
+    "L6b_3",
+    "Lamp5_1",
+    "Lamp5_2",
+    "Lamp5_Lhx6_1",
+    "Micro-PVM_1",
+    "OPC_2",
+    "Oligo_1",
+    "Pax6_1",
+    "Pvalb_2",
+    "Pvalb_4",
+    "Sncg_1",
+    "Sncg_2",
+    "Sncg_3",
+    "Sst_2",
+    "Sst_3",
+    "Sst_4",
+    "Sst_5",
+    "Sst_6",
+    "Sst_7",
+    "Sst_8",
+    "Sst_9",
+    "VLMC_1",
+    "Vip_1",
+    "Vip_2",
+    "Vip_3",
+    "Vip_5",
+    "Vip_7",
+    "Vip_8"
+   ]
+  },
+  "G4": {
+   "min50": {
+    "types": [
+     "Astro_1",
+     "Chandelier_1",
+     "L2/3 IT_1",
+     "L2/3 IT_2",
+     "L2/3 IT_3",
+     "L4 IT_1",
+     "L4 IT_2",
+     "L5 IT_1",
+     "L5 IT_2",
+     "L5/6 NP_1",
+     "L6 CT_1",
+     "L6 IT Car3_1",
+     "L6 IT Car3_2",
+     "L6 IT_1",
+     "L6b_2",
+     "Lamp5_1",
+     "Lamp5_2",
+     "Lamp5_Lhx6_1",
+     "Micro-PVM_1",
+     "OPC_2",
+     "Oligo_1",
+     "Pax6_1",
+     "Pvalb_2",
+     "Pvalb_4",
+     "Sncg_2",
+     "Sst_2",
+     "Sst_3",
+     "Sst_4",
+     "Sst_5",
+     "Sst_6",
+     "Sst_7",
+     "Sst_8",
+     "Sst_9",
+     "Vip_1",
+     "Vip_2",
+     "Vip_3",
+     "Vip_5",
+     "Vip_7",
+     "Vip_8"
+    ],
+    "n_types": 39,
+    "sensitivity_floor_partitions": {
+     "human": {
+      "n_donors": 5,
+      "n_partitions_total": 10,
+      "valid": [
+       [
+        [
+         "H18.30.001",
+         "H18.30.002"
+        ],
+        [
+         "H19.30.001",
+         "H19.30.002",
+         "H200.1023"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H19.30.001"
+        ],
+        [
+         "H18.30.002",
+         "H19.30.002",
+         "H200.1023"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H19.30.002"
+        ],
+        [
+         "H18.30.002",
+         "H19.30.001",
+         "H200.1023"
+        ]
+       ],
+       [
+        [
+         "H18.30.002",
+         "H19.30.001"
+        ],
+        [
+         "H18.30.001",
+         "H19.30.002",
+         "H200.1023"
+        ]
+       ],
+       [
+        [
+         "H18.30.002",
+         "H19.30.002"
+        ],
+        [
+         "H18.30.001",
+         "H19.30.001",
+         "H200.1023"
+        ]
+       ],
+       [
+        [
+         "H18.30.002",
+         "H200.1023"
+        ],
+        [
+         "H18.30.001",
+         "H19.30.001",
+         "H19.30.002"
+        ]
+       ],
+       [
+        [
+         "H19.30.001",
+         "H19.30.002"
+        ],
+        [
+         "H18.30.001",
+         "H18.30.002",
+         "H200.1023"
+        ]
+       ],
+       [
+        [
+         "H19.30.001",
+         "H200.1023"
+        ],
+        [
+         "H18.30.001",
+         "H18.30.002",
+         "H19.30.002"
+        ]
+       ],
+       [
+        [
+         "H19.30.002",
+         "H200.1023"
+        ],
+        [
+         "H18.30.001",
+         "H18.30.002",
+         "H19.30.001"
+        ]
+       ]
+      ],
+      "n_valid": 9
+     },
+     "chimp": {
+      "n_donors": 7,
+      "n_partitions_total": 35,
+      "valid": [
+       [
+        [
+         "C19.32.001",
+         "C19.32.002",
+         "C19.32.003"
+        ],
+        [
+         "C19.32.004",
+         "C19.32.005",
+         "C19.32.006",
+         "C19.32.007"
+        ]
+       ],
+       [
+        [
+         "C19.32.001",
+         "C19.32.002",
+         "C19.32.004"
+        ],
+        [
+         "C19.32.003",
+         "C19.32.005",
+         "C19.32.006",
+         "C19.32.007"
+        ]
+       ],
+       [
+        [
+         "C19.32.001",
+         "C19.32.003",
+         "C19.32.005"
+        ],
+        [
+         "C19.32.002",
+         "C19.32.004",
+         "C19.32.006",
+         "C19.32.007"
+        ]
+       ],
+       [
+        [
+         "C19.32.001",
+         "C19.32.003",
+         "C19.32.006"
+        ],
+        [
+         "C19.32.002",
+         "C19.32.004",
+         "C19.32.005",
+         "C19.32.007"
+        ]
+       ],
+       [
+        [
+         "C19.32.001",
+         "C19.32.003",
+         "C19.32.007"
+        ],
+        [
+         "C19.32.002",
+         "C19.32.004",
+         "C19.32.005",
+         "C19.32.006"
+        ]
+       ],
+       [
+        [
+         "C19.32.001",
+         "C19.32.004",
+         "C19.32.005"
+        ],
+        [
+         "C19.32.002",
+         "C19.32.003",
+         "C19.32.006",
+         "C19.32.007"
+        ]
+       ],
+       [
+        [
+         "C19.32.001",
+         "C19.32.004",
+         "C19.32.006"
+        ],
+        [
+         "C19.32.002",
+         "C19.32.003",
+         "C19.32.005",
+         "C19.32.007"
+        ]
+       ],
+       [
+        [
+         "C19.32.001",
+         "C19.32.004",
+         "C19.32.007"
+        ],
+        [
+         "C19.32.002",
+         "C19.32.003",
+         "C19.32.005",
+         "C19.32.006"
+        ]
+       ],
+       [
+        [
+         "C19.32.002",
+         "C19.32.003",
+         "C19.32.004"
+        ],
+        [
+         "C19.32.001",
+         "C19.32.005",
+         "C19.32.006",
+         "C19.32.007"
+        ]
+       ],
+       [
+        [
+         "C19.32.003",
+         "C19.32.004",
+         "C19.32.005"
+        ],
+        [
+         "C19.32.001",
+         "C19.32.002",
+         "C19.32.006",
+         "C19.32.007"
+        ]
+       ],
+       [
+        [
+         "C19.32.003",
+         "C19.32.004",
+         "C19.32.006"
+        ],
+        [
+         "C19.32.001",
+         "C19.32.002",
+         "C19.32.005",
+         "C19.32.007"
+        ]
+       ],
+       [
+        [
+         "C19.32.003",
+         "C19.32.004",
+         "C19.32.007"
+        ],
+        [
+         "C19.32.001",
+         "C19.32.002",
+         "C19.32.005",
+         "C19.32.006"
+        ]
+       ]
+      ],
+      "n_valid": 12
+     },
+     "gorilla": {
+      "n_donors": 4,
+      "n_partitions_total": 3,
+      "valid": [
+       [
+        [
+         "G19.32.001",
+         "G20.32.001"
+        ],
+        [
+         "G19.32.002",
+         "G20.32.002"
+        ]
+       ],
+       [
+        [
+         "G19.32.001",
+         "G20.32.002"
+        ],
+        [
+         "G19.32.002",
+         "G20.32.001"
+        ]
+       ]
+      ],
+      "n_valid": 2
+     },
+     "rhesus": {
+      "n_donors": 3,
+      "note": "fewer than 4 donors: no sensitivity floor (A2)"
+     },
+     "marmoset": {
+      "n_donors": 3,
+      "note": "fewer than 4 donors: no sensitivity floor (A2)"
+     }
+    }
+   },
+   "min100": {
+    "types": [
+     "Astro_1",
+     "Chandelier_1",
+     "L2/3 IT_1",
+     "L2/3 IT_2",
+     "L2/3 IT_3",
+     "L4 IT_1",
+     "L4 IT_2",
+     "L5 IT_1",
+     "L5 IT_2",
+     "L6 CT_1",
+     "L6 IT Car3_2",
+     "L6 IT_1",
+     "L6b_2",
+     "Lamp5_1",
+     "Lamp5_2",
+     "Lamp5_Lhx6_1",
+     "Micro-PVM_1",
+     "OPC_2",
+     "Oligo_1",
+     "Pvalb_4",
+     "Sncg_2",
+     "Sst_3",
+     "Sst_4",
+     "Sst_5",
+     "Sst_7",
+     "Sst_8",
+     "Vip_1",
+     "Vip_2",
+     "Vip_3",
+     "Vip_7",
+     "Vip_8"
+    ],
+    "n_types": 31,
+    "sensitivity_floor_partitions": {
+     "human": {
+      "n_donors": 5,
+      "n_partitions_total": 10,
+      "valid": [
+       [
+        [
+         "H18.30.001",
+         "H18.30.002"
+        ],
+        [
+         "H19.30.001",
+         "H19.30.002",
+         "H200.1023"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H19.30.001"
+        ],
+        [
+         "H18.30.002",
+         "H19.30.002",
+         "H200.1023"
+        ]
+       ],
+       [
+        [
+         "H18.30.001",
+         "H19.30.002"
+        ],
+        [
+         "H18.30.002",
+         "H19.30.001",
+         "H200.1023"
+        ]
+       ],
+       [
+        [
+         "H18.30.002",
+         "H19.30.001"
+        ],
+        [
+         "H18.30.001",
+         "H19.30.002",
+         "H200.1023"
+        ]
+       ],
+       [
+        [
+         "H18.30.002",
+         "H19.30.002"
+        ],
+        [
+         "H18.30.001",
+         "H19.30.001",
+         "H200.1023"
+        ]
+       ],
+       [
+        [
+         "H18.30.002",
+         "H200.1023"
+        ],
+        [
+         "H18.30.001",
+         "H19.30.001",
+         "H19.30.002"
+        ]
+       ],
+       [
+        [
+         "H19.30.001",
+         "H19.30.002"
+        ],
+        [
+         "H18.30.001",
+         "H18.30.002",
+         "H200.1023"
+        ]
+       ],
+       [
+        [
+         "H19.30.001",
+         "H200.1023"
+        ],
+        [
+         "H18.30.001",
+         "H18.30.002",
+         "H19.30.002"
+        ]
+       ],
+       [
+        [
+         "H19.30.002",
+         "H200.1023"
+        ],
+        [
+         "H18.30.001",
+         "H18.30.002",
+         "H19.30.001"
+        ]
+       ]
+      ],
+      "n_valid": 9
+     },
+     "chimp": {
+      "n_donors": 7,
+      "n_partitions_total": 35,
+      "valid": [
+       [
+        [
+         "C19.32.001",
+         "C19.32.002",
+         "C19.32.003"
+        ],
+        [
+         "C19.32.004",
+         "C19.32.005",
+         "C19.32.006",
+         "C19.32.007"
+        ]
+       ],
+       [
+        [
+         "C19.32.001",
+         "C19.32.002",
+         "C19.32.004"
+        ],
+        [
+         "C19.32.003",
+         "C19.32.005",
+         "C19.32.006",
+         "C19.32.007"
+        ]
+       ],
+       [
+        [
+         "C19.32.001",
+         "C19.32.002",
+         "C19.32.005"
+        ],
+        [
+         "C19.32.003",
+         "C19.32.004",
+         "C19.32.006",
+         "C19.32.007"
+        ]
+       ],
+       [
+        [
+         "C19.32.001",
+         "C19.32.002",
+         "C19.32.006"
+        ],
+        [
+         "C19.32.003",
+         "C19.32.004",
+         "C19.32.005",
+         "C19.32.007"
+        ]
+       ],
+       [
+        [
+         "C19.32.001",
+         "C19.32.002",
+         "C19.32.007"
+        ],
+        [
+         "C19.32.003",
+         "C19.32.004",
+         "C19.32.005",
+         "C19.32.006"
+        ]
+       ],
+       [
+        [
+         "C19.32.001",
+         "C19.32.003",
+         "C19.32.004"
+        ],
+        [
+         "C19.32.002",
+         "C19.32.005",
+         "C19.32.006",
+         "C19.32.007"
+        ]
+       ],
+       [
+        [
+         "C19.32.001",
+         "C19.32.003",
+         "C19.32.005"
+        ],
+        [
+         "C19.32.002",
+         "C19.32.004",
+         "C19.32.006",
+         "C19.32.007"
+        ]
+       ],
+       [
+        [
+         "C19.32.001",
+         "C19.32.003",
+         "C19.32.006"
+        ],
+        [
+         "C19.32.002",
+         "C19.32.004",
+         "C19.32.005",
+         "C19.32.007"
+        ]
+       ],
+       [
+        [
+         "C19.32.001",
+         "C19.32.003",
+         "C19.32.007"
+        ],
+        [
+         "C19.32.002",
+         "C19.32.004",
+         "C19.32.005",
+         "C19.32.006"
+        ]
+       ],
+       [
+        [
+         "C19.32.001",
+         "C19.32.004",
+         "C19.32.005"
+        ],
+        [
+         "C19.32.002",
+         "C19.32.003",
+         "C19.32.006",
+         "C19.32.007"
+        ]
+       ],
+       [
+        [
+         "C19.32.001",
+         "C19.32.004",
+         "C19.32.006"
+        ],
+        [
+         "C19.32.002",
+         "C19.32.003",
+         "C19.32.005",
+         "C19.32.007"
+        ]
+       ],
+       [
+        [
+         "C19.32.001",
+         "C19.32.004",
+         "C19.32.007"
+        ],
+        [
+         "C19.32.002",
+         "C19.32.003",
+         "C19.32.005",
+         "C19.32.006"
+        ]
+       ],
+       [
+        [
+         "C19.32.001",
+         "C19.32.005",
+         "C19.32.006"
+        ],
+        [
+         "C19.32.002",
+         "C19.32.003",
+         "C19.32.004",
+         "C19.32.007"
+        ]
+       ],
+       [
+        [
+         "C19.32.001",
+         "C19.32.005",
+         "C19.32.007"
+        ],
+        [
+         "C19.32.002",
+         "C19.32.003",
+         "C19.32.004",
+         "C19.32.006"
+        ]
+       ],
+       [
+        [
+         "C19.32.001",
+         "C19.32.006",
+         "C19.32.007"
+        ],
+        [
+         "C19.32.002",
+         "C19.32.003",
+         "C19.32.004",
+         "C19.32.005"
+        ]
+       ],
+       [
+        [
+         "C19.32.002",
+         "C19.32.003",
+         "C19.32.004"
+        ],
+        [
+         "C19.32.001",
+         "C19.32.005",
+         "C19.32.006",
+         "C19.32.007"
+        ]
+       ],
+       [
+        [
+         "C19.32.002",
+         "C19.32.003",
+         "C19.32.005"
+        ],
+        [
+         "C19.32.001",
+         "C19.32.004",
+         "C19.32.006",
+         "C19.32.007"
+        ]
+       ],
+       [
+        [
+         "C19.32.002",
+         "C19.32.003",
+         "C19.32.006"
+        ],
+        [
+         "C19.32.001",
+         "C19.32.004",
+         "C19.32.005",
+         "C19.32.007"
+        ]
+       ],
+       [
+        [
+         "C19.32.002",
+         "C19.32.003",
+         "C19.32.007"
+        ],
+        [
+         "C19.32.001",
+         "C19.32.004",
+         "C19.32.005",
+         "C19.32.006"
+        ]
+       ],
+       [
+        [
+         "C19.32.002",
+         "C19.32.004",
+         "C19.32.005"
+        ],
+        [
+         "C19.32.001",
+         "C19.32.003",
+         "C19.32.006",
+         "C19.32.007"
+        ]
+       ],
+       [
+        [
+         "C19.32.002",
+         "C19.32.004",
+         "C19.32.006"
+        ],
+        [
+         "C19.32.001",
+         "C19.32.003",
+         "C19.32.005",
+         "C19.32.007"
+        ]
+       ],
+       [
+        [
+         "C19.32.002",
+         "C19.32.004",
+         "C19.32.007"
+        ],
+        [
+         "C19.32.001",
+         "C19.32.003",
+         "C19.32.005",
+         "C19.32.006"
+        ]
+       ],
+       [
+        [
+         "C19.32.002",
+         "C19.32.005",
+         "C19.32.006"
+        ],
+        [
+         "C19.32.001",
+         "C19.32.003",
+         "C19.32.004",
+         "C19.32.007"
+        ]
+       ],
+       [
+        [
+         "C19.32.002",
+         "C19.32.005",
+         "C19.32.007"
+        ],
+        [
+         "C19.32.001",
+         "C19.32.003",
+         "C19.32.004",
+         "C19.32.006"
+        ]
+       ],
+       [
+        [
+         "C19.32.002",
+         "C19.32.006",
+         "C19.32.007"
+        ],
+        [
+         "C19.32.001",
+         "C19.32.003",
+         "C19.32.004",
+         "C19.32.005"
+        ]
+       ],
+       [
+        [
+         "C19.32.003",
+         "C19.32.004",
+         "C19.32.005"
+        ],
+        [
+         "C19.32.001",
+         "C19.32.002",
+         "C19.32.006",
+         "C19.32.007"
+        ]
+       ],
+       [
+        [
+         "C19.32.003",
+         "C19.32.004",
+         "C19.32.006"
+        ],
+        [
+         "C19.32.001",
+         "C19.32.002",
+         "C19.32.005",
+         "C19.32.007"
+        ]
+       ],
+       [
+        [
+         "C19.32.003",
+         "C19.32.004",
+         "C19.32.007"
+        ],
+        [
+         "C19.32.001",
+         "C19.32.002",
+         "C19.32.005",
+         "C19.32.006"
+        ]
+       ],
+       [
+        [
+         "C19.32.003",
+         "C19.32.005",
+         "C19.32.006"
+        ],
+        [
+         "C19.32.001",
+         "C19.32.002",
+         "C19.32.004",
+         "C19.32.007"
+        ]
+       ],
+       [
+        [
+         "C19.32.003",
+         "C19.32.005",
+         "C19.32.007"
+        ],
+        [
+         "C19.32.001",
+         "C19.32.002",
+         "C19.32.004",
+         "C19.32.006"
+        ]
+       ],
+       [
+        [
+         "C19.32.003",
+         "C19.32.006",
+         "C19.32.007"
+        ],
+        [
+         "C19.32.001",
+         "C19.32.002",
+         "C19.32.004",
+         "C19.32.005"
+        ]
+       ],
+       [
+        [
+         "C19.32.004",
+         "C19.32.005",
+         "C19.32.006"
+        ],
+        [
+         "C19.32.001",
+         "C19.32.002",
+         "C19.32.003",
+         "C19.32.007"
+        ]
+       ],
+       [
+        [
+         "C19.32.004",
+         "C19.32.005",
+         "C19.32.007"
+        ],
+        [
+         "C19.32.001",
+         "C19.32.002",
+         "C19.32.003",
+         "C19.32.006"
+        ]
+       ],
+       [
+        [
+         "C19.32.004",
+         "C19.32.006",
+         "C19.32.007"
+        ],
+        [
+         "C19.32.001",
+         "C19.32.002",
+         "C19.32.003",
+         "C19.32.005"
+        ]
+       ],
+       [
+        [
+         "C19.32.005",
+         "C19.32.006",
+         "C19.32.007"
+        ],
+        [
+         "C19.32.001",
+         "C19.32.002",
+         "C19.32.003",
+         "C19.32.004"
+        ]
+       ]
+      ],
+      "n_valid": 35
+     },
+     "gorilla": {
+      "n_donors": 4,
+      "n_partitions_total": 3,
+      "valid": [
+       [
+        [
+         "G19.32.001",
+         "G19.32.002"
+        ],
+        [
+         "G20.32.001",
+         "G20.32.002"
+        ]
+       ],
+       [
+        [
+         "G19.32.001",
+         "G20.32.001"
+        ],
+        [
+         "G19.32.002",
+         "G20.32.002"
+        ]
+       ],
+       [
+        [
+         "G19.32.001",
+         "G20.32.002"
+        ],
+        [
+         "G19.32.002",
+         "G20.32.001"
+        ]
+       ]
+      ],
+      "n_valid": 3
+     },
+     "rhesus": {
+      "n_donors": 3,
+      "note": "fewer than 4 donors: no sensitivity floor (A2)"
+     },
+     "marmoset": {
+      "n_donors": 3,
+      "note": "fewer than 4 donors: no sensitivity floor (A2)"
+     }
+    }
+   }
+  }
+ },
+ "G3_TS_TMS": {
+  "shared_tissue_general": [
+   "adipose tissue",
+   "bone marrow",
+   "endocrine gland",
+   "exocrine gland",
+   "heart",
+   "kidney",
+   "large intestine",
+   "liver",
+   "lung",
+   "musculature",
+   "pancreas",
+   "respiratory system",
+   "skin of body",
+   "spleen",
+   "vasculature"
+  ],
+  "n_shared": 15,
+  "tissue_general_only_in": {
+   "human": [
+    "bladder organ",
+    "blood",
+    "colon",
+    "eye",
+    "lymph node",
+    "mucosa",
+    "ovary",
+    "peripheral nervous system",
+    "prostate gland",
+    "sensory system",
+    "small intestine",
+    "stomach",
+    "testis",
+    "tongue",
+    "uterus"
+   ],
+   "mouse": [
+    "brain",
+    "urinary bladder"
+   ]
+  },
+  "per_type": {
+   "B cell": {
+    "T_i": [
+     "adipose tissue",
+     "exocrine gland",
+     "heart",
+     "kidney",
+     "liver",
+     "lung",
+     "spleen"
+    ],
+    "cells_in_shared_tissues": [
+     812,
+     2000
+    ],
+    "cells_in_T_i": [
+     661,
+     1900
+    ]
+   },
+   "CD4-positive, alpha-beta T cell": {
+    "T_i": [
+     "adipose tissue",
+     "bone marrow",
+     "liver",
+     "lung",
+     "spleen"
+    ],
+    "cells_in_shared_tissues": [
+     710,
+     1721
+    ],
+    "cells_in_T_i": [
+     410,
+     1721
+    ]
+   },
+   "CD8-positive, alpha-beta T cell": {
+    "T_i": [
+     "adipose tissue",
+     "liver",
+     "lung",
+     "spleen"
+    ],
+    "cells_in_shared_tissues": [
+     1074,
+     1836
+    ],
+    "cells_in_T_i": [
+     492,
+     1836
+    ]
+   },
+   "T cell": {
+    "T_i": [
+     "adipose tissue",
+     "exocrine gland",
+     "heart",
+     "kidney",
+     "liver",
+     "musculature",
+     "respiratory system",
+     "skin of body",
+     "spleen"
+    ],
+    "cells_in_shared_tissues": [
+     1220,
+     1992
+    ],
+    "cells_in_T_i": [
+     1191,
+     1948
+    ]
+   },
+   "adventitial cell": {
+    "T_i": [
+     "lung"
+    ],
+    "cells_in_shared_tissues": [
+     1041,
+     815
+    ],
+    "cells_in_T_i": [
+     581,
+     815
+    ]
+   },
+   "basal cell": {
+    "T_i": [
+     "exocrine gland"
+    ],
+    "cells_in_shared_tissues": [
+     1027,
+     2000
+    ],
+    "cells_in_T_i": [
+     169,
+     2000
+    ]
+   },
+   "bladder urothelial cell": {
+    "T_i": [],
+    "cells_in_shared_tissues": [
+     0,
+     0
+    ],
+    "cells_in_T_i": [
+     0,
+     0
+    ]
+   },
+   "classical monocyte": {
+    "T_i": [
+     "lung"
+    ],
+    "cells_in_shared_tissues": [
+     752,
+     2000
+    ],
+    "cells_in_T_i": [
+     169,
+     2000
+    ]
+   },
+   "endothelial cell": {
+    "T_i": [
+     "adipose tissue",
+     "exocrine gland",
+     "musculature",
+     "pancreas",
+     "respiratory system"
+    ],
+    "cells_in_shared_tissues": [
+     1454,
+     1654
+    ],
+    "cells_in_T_i": [
+     953,
+     1646
+    ]
+   },
+   "enterocyte of epithelium of large intestine": {
+    "T_i": [
+     "large intestine"
+    ],
+    "cells_in_shared_tissues": [
+     399,
+     2000
+    ],
+    "cells_in_T_i": [
+     399,
+     2000
+    ]
+   },
+   "epithelial cell": {
+    "T_i": [],
+    "cells_in_shared_tissues": [
+     60,
+     764
+    ],
+    "cells_in_T_i": [
+     0,
+     0
+    ]
+   },
+   "fibroblast": {
+    "T_i": [
+     "endocrine gland",
+     "respiratory system",
+     "skin of body"
+    ],
+    "cells_in_shared_tissues": [
+     1261,
+     2000
+    ],
+    "cells_in_T_i": [
+     125,
+     1898
+    ]
+   },
+   "fibroblast of cardiac tissue": {
+    "T_i": [
+     "heart"
+    ],
+    "cells_in_shared_tissues": [
+     1947,
+     2000
+    ],
+    "cells_in_T_i": [
+     1947,
+     1944
+    ]
+   },
+   "granulocyte": {
+    "T_i": [
+     "bone marrow",
+     "respiratory system"
+    ],
+    "cells_in_shared_tissues": [
+     768,
+     2000
+    ],
+    "cells_in_T_i": [
+     674,
+     1841
+    ]
+   },
+   "hematopoietic precursor cell": {
+    "T_i": [
+     "bone marrow"
+    ],
+    "cells_in_shared_tissues": [
+     1867,
+     2000
+    ],
+    "cells_in_T_i": [
+     1607,
+     2000
+    ]
+   },
+   "hematopoietic stem cell": {
+    "T_i": [
+     "bone marrow"
+    ],
+    "cells_in_shared_tissues": [
+     794,
+     2000
+    ],
+    "cells_in_T_i": [
+     792,
+     1977
+    ]
+   },
+   "hepatocyte": {
+    "T_i": [
+     "liver"
+    ],
+    "cells_in_shared_tissues": [
+     2000,
+     2000
+    ],
+    "cells_in_T_i": [
+     2000,
+     2000
+    ]
+   },
+   "intermediate monocyte": {
+    "T_i": [
+     "lung"
+    ],
+    "cells_in_shared_tissues": [
+     1500,
+     1761
+    ],
+    "cells_in_T_i": [
+     996,
+     1761
+    ]
+   },
+   "large intestine goblet cell": {
+    "T_i": [
+     "large intestine"
+    ],
+    "cells_in_shared_tissues": [
+     596,
+     1745
+    ],
+    "cells_in_T_i": [
+     596,
+     1745
+    ]
+   },
+   "luminal epithelial cell of mammary gland": {
+    "T_i": [
+     "exocrine gland"
+    ],
+    "cells_in_shared_tissues": [
+     2000,
+     2000
+    ],
+    "cells_in_T_i": [
+     2000,
+     2000
+    ]
+   },
+   "macrophage": {
+    "T_i": [
+     "adipose tissue",
+     "bone marrow",
+     "endocrine gland",
+     "exocrine gland",
+     "heart",
+     "kidney",
+     "musculature",
+     "respiratory system",
+     "skin of body",
+     "spleen",
+     "vasculature"
+    ],
+    "cells_in_shared_tissues": [
+     1690,
+     1937
+    ],
+    "cells_in_T_i": [
+     1082,
+     1937
+    ]
+   },
+   "mature NK T cell": {
+    "T_i": [
+     "liver",
+     "lung",
+     "spleen"
+    ],
+    "cells_in_shared_tissues": [
+     1178,
+     1989
+    ],
+    "cells_in_T_i": [
+     723,
+     1989
+    ]
+   },
+   "mesenchymal stem cell": {
+    "T_i": [
+     "musculature"
+    ],
+    "cells_in_shared_tissues": [
+     2000,
+     2000
+    ],
+    "cells_in_T_i": [
+     1998,
+     1791
+    ]
+   },
+   "mesenchymal stem cell of adipose tissue": {
+    "T_i": [
+     "adipose tissue"
+    ],
+    "cells_in_shared_tissues": [
+     2000,
+     2000
+    ],
+    "cells_in_T_i": [
+     2000,
+     2000
+    ]
+   },
+   "monocyte": {
+    "T_i": [
+     "bone marrow",
+     "heart"
+    ],
+    "cells_in_shared_tissues": [
+     690,
+     2000
+    ],
+    "cells_in_T_i": [
+     182,
+     2000
+    ]
+   },
+   "myeloid dendritic cell": {
+    "T_i": [
+     "lung"
+    ],
+    "cells_in_shared_tissues": [
+     348,
+     618
+    ],
+    "cells_in_T_i": [
+     33,
+     618
+    ]
+   },
+   "myeloid leukocyte": {
+    "T_i": [],
+    "cells_in_shared_tissues": [
+     13,
+     516
+    ],
+    "cells_in_T_i": [
+     0,
+     0
+    ]
+   },
+   "natural killer cell": {
+    "T_i": [
+     "adipose tissue",
+     "bone marrow",
+     "kidney",
+     "liver",
+     "lung",
+     "spleen"
+    ],
+    "cells_in_shared_tissues": [
+     1284,
+     2000
+    ],
+    "cells_in_T_i": [
+     1125,
+     2000
+    ]
+   },
+   "neutrophil": {
+    "T_i": [
+     "liver",
+     "lung"
+    ],
+    "cells_in_shared_tissues": [
+     1031,
+     705
+    ],
+    "cells_in_T_i": [
+     26,
+     705
+    ]
+   },
+   "non-classical monocyte": {
+    "T_i": [
+     "lung"
+    ],
+    "cells_in_shared_tissues": [
+     858,
+     1159
+    ],
+    "cells_in_T_i": [
+     527,
+     1159
+    ]
+   },
+   "pancreatic acinar cell": {
+    "T_i": [
+     "pancreas"
+    ],
+    "cells_in_shared_tissues": [
+     2000,
+     2000
+    ],
+    "cells_in_T_i": [
+     2000,
+     2000
+    ]
+   },
+   "pancreatic ductal cell": {
+    "T_i": [
+     "pancreas"
+    ],
+    "cells_in_shared_tissues": [
+     2000,
+     651
+    ],
+    "cells_in_T_i": [
+     2000,
+     651
+    ]
+   },
+   "plasma cell": {
+    "T_i": [
+     "bone marrow",
+     "kidney",
+     "lung",
+     "spleen"
+    ],
+    "cells_in_shared_tissues": [
+     723,
+     1646
+    ],
+    "cells_in_T_i": [
+     409,
+     1646
+    ]
+   },
+   "smooth muscle cell": {
+    "T_i": [
+     "heart",
+     "musculature"
+    ],
+    "cells_in_shared_tissues": [
+     1617,
+     1704
+    ],
+    "cells_in_T_i": [
+     513,
+     1704
+    ]
+   },
+   "stromal cell": {
+    "T_i": [],
+    "cells_in_shared_tissues": [
+     2,
+     2000
+    ],
+    "cells_in_T_i": [
+     0,
+     0
+    ]
+   }
+  },
+  "types": [
+   "B cell",
+   "CD4-positive, alpha-beta T cell",
+   "CD8-positive, alpha-beta T cell",
+   "T cell",
+   "adventitial cell",
+   "basal cell",
+   "classical monocyte",
+   "endothelial cell",
+   "enterocyte of epithelium of large intestine",
+   "fibroblast",
+   "fibroblast of cardiac tissue",
+   "granulocyte",
+   "hematopoietic precursor cell",
+   "hematopoietic stem cell",
+   "hepatocyte",
+   "intermediate monocyte",
+   "large intestine goblet cell",
+   "luminal epithelial cell of mammary gland",
+   "macrophage",
+   "mature NK T cell",
+   "mesenchymal stem cell",
+   "mesenchymal stem cell of adipose tissue",
+   "monocyte",
+   "natural killer cell",
+   "non-classical monocyte",
+   "pancreatic acinar cell",
+   "pancreatic ductal cell",
+   "plasma cell",
+   "smooth muscle cell"
+  ],
+  "n_types": 29,
+  "n_types_at_50": 29
+ }
+}

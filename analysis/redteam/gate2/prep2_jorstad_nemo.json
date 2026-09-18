@@ -1,0 +1,278 @@
+{
+  "source": {
+    "url": "https://data.nemoarchive.org/publication_release/Great_Ape_MTG_Analysis/",
+    "raw_data": "NeMO dat-net1412",
+    "md5": {
+      "chimp_all_umap_coords_2d.RDS": "a70be6fd854adeed4f686f69430b8e7c",
+      "chimp_mat.RDS": "80a3a3e22acc8483f89b0dab5755d9b3",
+      "chimp_meta.RDS": "c447746b7ec7598c95bf64f00a3a8c3c",
+      "gorilla_all_umap_coords_2d.RDS": "b7ee175b2a136a9a21e02c601178e5f0",
+      "gorilla_mat.RDS": "04869afddc53643dc3581b542cc54475",
+      "gorilla_meta.RDS": "fb58ede5f5c856a03c871a1ae2d13045",
+      "human_all_umap_coords_2d.RDS": "6235e9a7ba9e15bbb12171a137f143bb",
+      "Human_Donors_By_Dataset.csv": "3564691fdea09375a19a9c0963506ee9",
+      "human_mat.RDS": "4d12495ca063b07a63b6ad9b46f43058",
+      "human_meta.RDS": "7e063e2e4046df6c8149843e1f9f0e89",
+      "marmoset_all_umap_coords_2d.RDS": "4e7a29d4d7b6f53ff69180689f563b95",
+      "marmoset_mat.RDS": "6a04a914fc658d898eeb93e968d6c78c",
+      "marmoset_meta.RDS": "4e38e3c34e6358132a6b809faf227c47",
+      "NHP_MTG.csv": "ceaee0e046bfa628acbe78f1989964d8",
+      "orthologous_genes.RDS": "0fcff10a169ff57089b0230f63fffb1f",
+      "README": "44ddddf068555e902a4355bb9ac3d2b0",
+      "rhesus_all_umap_coords_2d.RDS": "12adeefb0ff1a842a561ac311de682a7",
+      "rhesus_mat.RDS": "6bba788279a627ce62c798bbba04b3be",
+      "rhesus_meta.RDS": "093e5c0635cedcbddd429a571cd272c5"
+    },
+    "http": {
+      "Human_Donors_By_Dataset.csv": {
+        "last-modified": "Fri, 06 Feb 2026 02:22:25 GMT",
+        "etag": "\"12e-64a1e75ca5528\"",
+        "content-length": "302"
+      },
+      "NHP_MTG.csv": {
+        "last-modified": "Fri, 06 Feb 2026 02:22:25 GMT",
+        "etag": "\"1c5d-64a1e75ca519f\"",
+        "content-length": "7261"
+      },
+      "README": {
+        "last-modified": "Tue, 22 Aug 2023 19:46:03 GMT",
+        "etag": "\"9c-603883eb9282a\"",
+        "content-length": "156"
+      },
+      "chimp_all_umap_coords_2d.RDS": {
+        "last-modified": "Wed, 02 Aug 2023 17:23:40 GMT",
+        "etag": "\"19ca9c-601f3ecbb57a9\"",
+        "content-length": "1690268"
+      },
+      "chimp_mat.RDS": {
+        "last-modified": "Wed, 02 Aug 2023 17:24:22 GMT",
+        "etag": "\"561de844-601f3ef39a330\"",
+        "content-length": "1444800580"
+      },
+      "chimp_meta.RDS": {
+        "last-modified": "Wed, 02 Aug 2023 17:24:22 GMT",
+        "etag": "\"19d288-601f3ef3b2e44\"",
+        "content-length": "1692296"
+      },
+      "gorilla_all_umap_coords_2d.RDS": {
+        "last-modified": "Wed, 02 Aug 2023 17:24:22 GMT",
+        "etag": "\"1f92ce-601f3ef3eaede\"",
+        "content-length": "2069198"
+      },
+      "gorilla_mat.RDS": {
+        "last-modified": "Wed, 02 Aug 2023 17:25:20 GMT",
+        "etag": "\"70e9a077-601f3f2ad3205\"",
+        "content-length": "1894359159"
+      },
+      "gorilla_meta.RDS": {
+        "last-modified": "Wed, 02 Aug 2023 17:25:20 GMT",
+        "etag": "\"1fcb65-601f3f2af8a23\"",
+        "content-length": "2083685"
+      },
+      "human_all_umap_coords_2d.RDS": {
+        "last-modified": "Wed, 02 Aug 2023 17:25:20 GMT",
+        "etag": "\"238151-601f3f2b29955\"",
+        "content-length": "2326865"
+      },
+      "human_mat.RDS": {
+        "last-modified": "Wed, 02 Aug 2023 17:26:42 GMT",
+        "etag": "\"9da69973-601f3f78c85ab\"",
+        "content-length": "2644941171"
+      },
+      "human_meta.RDS": {
+        "last-modified": "Wed, 02 Aug 2023 17:26:42 GMT",
+        "etag": "\"2432fe-601f3f78e6ae1\"",
+        "content-length": "2372350"
+      },
+      "marmoset_all_umap_coords_2d.RDS": {
+        "last-modified": "Wed, 02 Aug 2023 17:26:42 GMT",
+        "etag": "\"1253a6-601f3f790600f\"",
+        "content-length": "1201062"
+      },
+      "marmoset_mat.RDS": {
+        "last-modified": "Wed, 02 Aug 2023 17:27:02 GMT",
+        "etag": "\"297975a0-601f3f8c46ed8\"",
+        "content-length": "695825824"
+      },
+      "marmoset_meta.RDS": {
+        "last-modified": "Wed, 02 Aug 2023 17:27:02 GMT",
+        "etag": "\"1131b5-601f3f8c5fc30\"",
+        "content-length": "1126837"
+      },
+      "orthologous_genes.RDS": {
+        "last-modified": "Wed, 02 Aug 2023 17:27:02 GMT",
+        "etag": "\"66f86-601f3f8c7a8b1\"",
+        "content-length": "421766"
+      },
+      "rhesus_all_umap_coords_2d.RDS": {
+        "last-modified": "Wed, 02 Aug 2023 17:27:02 GMT",
+        "etag": "\"147eaa-601f3f8c97f6f\"",
+        "content-length": "1343146"
+      },
+      "rhesus_mat.RDS": {
+        "last-modified": "Wed, 02 Aug 2023 17:27:34 GMT",
+        "etag": "\"3c08f5f8-601f3faa9bd44\"",
+        "content-length": "1007220216"
+      },
+      "rhesus_meta.RDS": {
+        "last-modified": "Wed, 02 Aug 2023 17:27:34 GMT",
+        "etag": "\"1450a2-601f3faab2fe4\"",
+        "content-length": "1331362"
+      }
+    }
+  },
+  "gene_space": {
+    "authors_rows": 14260,
+    "authors_rows_with_duplicated_or_missing_symbol": 0,
+    "distinct_human_symbols_in_both_sources": 11292,
+    "candidates": 11292,
+    "present_per_species": {
+      "human": 11292,
+      "chimp": 11292,
+      "gorilla": 11292,
+      "rhesus": 11292,
+      "marmoset": 11292
+    },
+    "common_space": 11292
+  },
+  "species": {
+    "human": {
+      "matrix": {
+        "matrix_class": "dgCMatrix",
+        "n_genes_matrix": "50281",
+        "n_cols_matrix": "157508",
+        "nnz": "955275288",
+        "x_integer": "TRUE",
+        "x_min": "1",
+        "x_max": "331298"
+      },
+      "meta_rows": 156285,
+      "meta_ids_unique": true,
+      "meta_ids_in_matrix": 156285,
+      "matrix_columns_not_in_meta": 1223,
+      "cells_10x": 141782,
+      "donors_10x": 5,
+      "cells_10x_by_donor": {
+        "H18.30.001": 19758,
+        "H18.30.002": 31846,
+        "H19.30.001": 52101,
+        "H19.30.002": 31549,
+        "H200.1023": 6528
+      },
+      "cells_with_zero_counts_in_common_space": 0,
+      "median_counts_in_common_space": 12819.0,
+      "cellxgene_cells": 156285,
+      "nemo_meta_minus_cellxgene": 0
+    },
+    "chimp": {
+      "matrix": {
+        "matrix_class": "dgCMatrix",
+        "n_genes_matrix": "56954",
+        "n_cols_matrix": "113268",
+        "nnz": "589200345",
+        "x_integer": "TRUE",
+        "x_min": "1",
+        "x_max": "45424"
+      },
+      "meta_rows": 112929,
+      "meta_ids_unique": true,
+      "meta_ids_in_matrix": 112929,
+      "matrix_columns_not_in_meta": 339,
+      "cells_10x": 109096,
+      "donors_10x": 7,
+      "cells_10x_by_donor": {
+        "C19.32.001": 20306,
+        "C19.32.002": 14940,
+        "C19.32.003": 15722,
+        "C19.32.004": 13586,
+        "C19.32.005": 22854,
+        "C19.32.006": 7506,
+        "C19.32.007": 14182
+      },
+      "cells_with_zero_counts_in_common_space": 0,
+      "median_counts_in_common_space": 12450.0,
+      "cellxgene_cells": null,
+      "nemo_meta_minus_cellxgene": null
+    },
+    "gorilla": {
+      "matrix": {
+        "matrix_class": "dgCMatrix",
+        "n_genes_matrix": "55218",
+        "n_cols_matrix": "140373",
+        "nnz": "759112440",
+        "x_integer": "TRUE",
+        "x_min": "1",
+        "x_max": "63074"
+      },
+      "meta_rows": 139945,
+      "meta_ids_unique": true,
+      "meta_ids_in_matrix": 139945,
+      "matrix_columns_not_in_meta": 428,
+      "cells_10x": 135568,
+      "donors_10x": 4,
+      "cells_10x_by_donor": {
+        "G19.32.001": 47070,
+        "G19.32.002": 43309,
+        "G20.32.001": 26785,
+        "G20.32.002": 18404
+      },
+      "cells_with_zero_counts_in_common_space": 0,
+      "median_counts_in_common_space": 12227.0,
+      "cellxgene_cells": null,
+      "nemo_meta_minus_cellxgene": null
+    },
+    "rhesus": {
+      "matrix": {
+        "matrix_class": "dgCMatrix",
+        "n_genes_matrix": "40280",
+        "n_cols_matrix": "89695",
+        "nnz": "413909065",
+        "x_integer": "TRUE",
+        "x_min": "1",
+        "x_max": "2216"
+      },
+      "meta_rows": 89136,
+      "meta_ids_unique": true,
+      "meta_ids_in_matrix": 89136,
+      "matrix_columns_not_in_meta": 559,
+      "cells_10x": 89136,
+      "donors_10x": 3,
+      "cells_10x_by_donor": {
+        "Q19.26.010": 32219,
+        "Q19.26.011": 27495,
+        "Q19.26.015": 29422
+      },
+      "cells_with_zero_counts_in_common_space": 0,
+      "median_counts_in_common_space": 9511.0,
+      "cellxgene_cells": 89136,
+      "nemo_meta_minus_cellxgene": 0
+    },
+    "marmoset": {
+      "matrix": {
+        "matrix_class": "dgCMatrix",
+        "n_genes_matrix": "27126",
+        "n_cols_matrix": "76873",
+        "nnz": "301209088",
+        "x_integer": "TRUE",
+        "x_min": "1",
+        "x_max": "2801"
+      },
+      "meta_rows": 75861,
+      "meta_ids_unique": true,
+      "meta_ids_in_matrix": 75861,
+      "matrix_columns_not_in_meta": 1012,
+      "cells_10x": 75861,
+      "donors_10x": 3,
+      "cells_10x_by_donor": {
+        "bi005": 21912,
+        "bi006": 37231,
+        "bi007": 16718
+      },
+      "cells_with_zero_counts_in_common_space": 0,
+      "median_counts_in_common_space": 7724.0,
+      "cellxgene_cells": 75861,
+      "nemo_meta_minus_cellxgene": 0
+    }
+  },
+  "runtime_sec": 127.0
+}
