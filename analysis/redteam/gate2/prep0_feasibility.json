@@ -1,0 +1,1078 @@
+{
+ "A_hmba": {
+  "repo": "/Users/raxraja/cellwarp_plans/cellwarp-basal-ganglia",
+  "repo_head": "bf562d2b9e180a702d5830277bb9b96c1a21bf9b State the MIT grant as the directory, not as twelve filenames",
+  "h5ad": {
+   "path": "/Users/raxraja/cellwarp_plans/cellwarp-basal-ganglia/analysis/hmba_data/aligned_log2_20250630.h5ad",
+   "bytes": 15810211358,
+   "md5_recorded": "f59d4120ddd157ba0ca002c553e28d36",
+   "md5_local": "f59d4120ddd157ba0ca002c553e28d36",
+   "md5_matches": true,
+   "shape": [
+    1896133,
+    16630
+   ],
+   "encoding": "csr_matrix",
+   "dtype": "float32",
+   "nnz": 6659444242,
+   "layers": [],
+   "has_raw": false,
+   "obs_columns": [
+    "cell_barcode",
+    "barcoded_cell_sample_label",
+    "donor_label",
+    "library_label",
+    "alignment_job_id"
+   ],
+   "n_donor_labels": 22,
+   "row_checks": [
+    {
+     "row": 0,
+     "sum_cpm": 1000000.0567949344,
+     "max_dev_from_integer_units": 0.49922942966760253
+    },
+    {
+     "row": 1,
+     "sum_cpm": 999999.9734319441,
+     "max_dev_from_integer_units": 0.4850036075358064
+    },
+    {
+     "row": 2,
+     "sum_cpm": 999999.8993007638,
+     "max_dev_from_integer_units": 0.4893270648290018
+    },
+    {
+     "row": 3,
+     "sum_cpm": 1000000.0579447707,
+     "max_dev_from_integer_units": 0.49649899275760156
+    },
+    {
+     "row": 4,
+     "sum_cpm": 999999.9064874307,
+     "max_dev_from_integer_units": 0.49976689432918
+    },
+    {
+     "row": 169231,
+     "sum_cpm": 999999.9870869622,
+     "max_dev_from_integer_units": 0.48000366856638754
+    },
+    {
+     "row": 821054,
+     "sum_cpm": 1000000.0101519956,
+     "max_dev_from_integer_units": 0.49876861852226617
+    },
+    {
+     "row": 832171,
+     "sum_cpm": 999999.9468738638,
+     "max_dev_from_integer_units": 0.4957930894345921
+    },
+    {
+     "row": 1241154,
+     "sum_cpm": 999999.9088312207,
+     "max_dev_from_integer_units": 0.4969299971252388
+    },
+    {
+     "row": 1467523,
+     "sum_cpm": 1000000.2240853925,
+     "max_dev_from_integer_units": 0.49970529753657544
+    }
+   ],
+   "rows_are_cpm_over_aligned_genes": true,
+   "values_are_integer_count_multiples": false
+  },
+  "species": {
+   "Human": {
+    "nuclei": 1034819,
+    "donors": 10,
+    "groups": 60
+   },
+   "Macaque": {
+    "nuclei": 548281,
+    "donors": 8,
+    "groups": 58
+   },
+   "Marmoset": {
+    "nuclei": 313033,
+    "donors": 4,
+    "groups": 56
+   }
+  },
+  "donors": {
+   "Human": {
+    "Homo sapiens": [
+     "H18.30.001",
+     "H19.30.004",
+     "H20.30.001",
+     "H20.30.002",
+     "H21.30.004",
+     "H23.30.001",
+     "H24.30.001",
+     "H24.30.003",
+     "H24.30.004",
+     "H24.30.007"
+    ]
+   },
+   "Macaque": {
+    "Macaca mulatta": [
+     "Q19.26.010",
+     "QM21.26.001",
+     "QM21.26.003",
+     "QM23.50.001",
+     "QM23.50.002",
+     "QM23.50.003"
+    ],
+    "Macaca nemestrina": [
+     "Q21.26.002",
+     "Q21.26.010"
+    ]
+   },
+   "Marmoset": {
+    "Callithrix jacchus": [
+     "CJ23.56.002",
+     "CJ23.56.003",
+     "CJ24.56.001",
+     "CJ24.56.004"
+    ]
+   }
+  },
+  "matched_types": {
+   "Human_Macaque": 55,
+   "Human_Marmoset": 52,
+   "Macaque_Marmoset": 52,
+   "in_all_three_pairs": 50
+  },
+  "donor_halves_on_human_macaque_55": {
+   "Human": {
+    "n_donors": 10,
+    "n_partitions": 126,
+    "n_types": 55,
+    "min50": {
+     "types_pass_every_partition": 45,
+     "types_pass_some_partition": 55,
+     "partitions_passing_all_types": 0
+    },
+    "min100": {
+     "types_pass_every_partition": 42,
+     "types_pass_some_partition": 51,
+     "partitions_passing_all_types": 0
+    },
+    "min250": {
+     "types_pass_every_partition": 34,
+     "types_pass_some_partition": 45,
+     "partitions_passing_all_types": 0
+    }
+   },
+   "Macaque": {
+    "n_donors": 8,
+    "n_partitions": 35,
+    "n_types": 55,
+    "min50": {
+     "types_pass_every_partition": 50,
+     "types_pass_some_partition": 54,
+     "partitions_passing_all_types": 0
+    },
+    "min100": {
+     "types_pass_every_partition": 41,
+     "types_pass_some_partition": 51,
+     "partitions_passing_all_types": 0
+    },
+    "min250": {
+     "types_pass_every_partition": 35,
+     "types_pass_some_partition": 44,
+     "partitions_passing_all_types": 0
+    }
+   },
+   "Marmoset": {
+    "n_donors": 4,
+    "n_partitions": 3,
+    "n_types": 55,
+    "min50": {
+     "types_pass_every_partition": 29,
+     "types_pass_some_partition": 49,
+     "partitions_passing_all_types": 0
+    },
+    "min100": {
+     "types_pass_every_partition": 25,
+     "types_pass_some_partition": 45,
+     "partitions_passing_all_types": 0
+    },
+    "min250": {
+     "types_pass_every_partition": 21,
+     "types_pass_some_partition": 33,
+     "partitions_passing_all_types": 0
+    }
+   }
+  },
+  "G1_human_greedy_to_20_partitions": {
+   "min100": {
+    "types": 50,
+    "dropped": [
+     "AMY-SLEA-BNST D1 GABA",
+     "SN-VTR CALB1 Dopa",
+     "SN-VTR GAD2 Dopa",
+     "STR Cholinergic GABA",
+     "SN SOX6 Dopa"
+    ],
+    "valid_partitions": 25,
+    "of": 126
+   },
+   "min50": {
+    "types": 54,
+    "dropped": [
+     "SN-VTR CALB1 Dopa"
+    ],
+    "valid_partitions": 34,
+    "of": 126
+   }
+  },
+  "G5_fixed_set_human20_macaque10": {
+   "min50": {
+    "types": 52,
+    "dropped": [
+     "SN-VTR CALB1 Dopa",
+     "SMC",
+     "SN-VTR GAD2 Dopa"
+    ],
+    "valid_partitions": {
+     "Human": 64,
+     "Macaque": 18
+    },
+    "of": {
+     "Human": 126,
+     "Macaque": 35
+    }
+   },
+   "min100": {
+    "types": 47,
+    "dropped": [
+     "AMY-SLEA-BNST D1 GABA",
+     "COP",
+     "SMC",
+     "SN-VTR CALB1 Dopa",
+     "SN-VTR GAD2 Dopa",
+     "STR Cholinergic GABA",
+     "SN SOX6 Dopa",
+     "STR SST-ADARB2 GABA"
+    ],
+    "valid_partitions": {
+     "Human": 35,
+     "Macaque": 15
+    },
+    "of": {
+     "Human": 126,
+     "Macaque": 35
+    }
+   }
+  },
+  "G4_fixed_set_from_50_shared": {
+   "min25": {
+    "types_pass_every_partition_every_species": 33,
+    "types_pass_some_partition_every_species": 50
+   },
+   "min50": {
+    "types_pass_every_partition_every_species": 29,
+    "types_pass_some_partition_every_species": 48
+   },
+   "min100": {
+    "types_pass_every_partition_every_species": 24,
+    "types_pass_some_partition_every_species": 42
+   }
+  },
+  "regions": {
+   "Human": {
+    "n_region_labels": 17,
+    "regions_per_donor": {
+     "H18.30.001": [
+      "CaB",
+      "CaH",
+      "CaT",
+      "GPe",
+      "GPi",
+      "NAC",
+      "PuC",
+      "PuPV",
+      "PuR",
+      "SN",
+      "STH"
+     ],
+     "H19.30.004": [
+      "STH"
+     ],
+     "H20.30.001": [
+      "CaB",
+      "CaH",
+      "CaT",
+      "GPe",
+      "GPi",
+      "NAC",
+      "PuC",
+      "PuPV",
+      "PuR",
+      "SN",
+      "VTA"
+     ],
+     "H20.30.002": [
+      "CaB",
+      "CaH",
+      "CaT",
+      "GPi",
+      "NAC",
+      "PuC",
+      "PuPV",
+      "PuR",
+      "STH",
+      "VTA"
+     ],
+     "H21.30.004": [
+      "CaB",
+      "CaH",
+      "GPe",
+      "GPi",
+      "NACc",
+      "NACs",
+      "PuC",
+      "PuR",
+      "VeP"
+     ],
+     "H23.30.001": [
+      "CaB",
+      "CaH",
+      "CaT",
+      "GPe",
+      "GPi",
+      "NAC",
+      "Pu",
+      "PuC",
+      "PuPV",
+      "SN",
+      "STH"
+     ],
+     "H24.30.001": [
+      "CaB",
+      "CaH",
+      "GPe",
+      "GPi",
+      "NAC",
+      "PuC",
+      "PuR",
+      "SN",
+      "VeP"
+     ],
+     "H24.30.003": [
+      "CaB",
+      "CaH",
+      "GPe",
+      "GPi",
+      "NAC",
+      "PuC",
+      "PuR",
+      "SN",
+      "STH",
+      "VeP"
+     ],
+     "H24.30.004": [
+      "CaB",
+      "CaH",
+      "CaT",
+      "Eca",
+      "GPe",
+      "GPi",
+      "NAC",
+      "PuC",
+      "PuPV",
+      "PuR",
+      "SN",
+      "STH",
+      "VeP"
+     ],
+     "H24.30.007": [
+      "CaB",
+      "CaH",
+      "CaT",
+      "GPe",
+      "GPi",
+      "NACc",
+      "NACs",
+      "PuC",
+      "PuR",
+      "STH",
+      "VeP"
+     ]
+    }
+   },
+   "Macaque": {
+    "n_region_labels": 16,
+    "regions_per_donor": {
+     "Q19.26.010": [
+      "CaH",
+      "CaT",
+      "GPe",
+      "GPi",
+      "NAC",
+      "PuC",
+      "PuPV",
+      "PuR",
+      "STH",
+      "VTA"
+     ],
+     "Q21.26.002": [
+      "CaB",
+      "CaH",
+      "CaT",
+      "GPe",
+      "GPi",
+      "NAC",
+      "PuC",
+      "PuPV",
+      "PuR",
+      "VTA"
+     ],
+     "Q21.26.010": [
+      "CaB",
+      "CaH",
+      "CaT",
+      "GPe",
+      "GPi",
+      "NAC",
+      "PuC",
+      "PuPV",
+      "PuR",
+      "STH",
+      "VTA"
+     ],
+     "QM21.26.001": [
+      "STH",
+      "VTA"
+     ],
+     "QM21.26.003": [
+      "CaB",
+      "CaH",
+      "CaT",
+      "GPe",
+      "GPi",
+      "NAC",
+      "PuC",
+      "PuPV",
+      "PuR",
+      "STH",
+      "VTA"
+     ],
+     "QM23.50.001": [
+      "Ca",
+      "CaB",
+      "CaH",
+      "GP",
+      "Pu"
+     ],
+     "QM23.50.002": [
+      "CaT",
+      "GPe",
+      "GPi",
+      "NAC",
+      "SN",
+      "STH",
+      "VeP"
+     ],
+     "QM23.50.003": [
+      "CaB",
+      "CaT",
+      "GPe",
+      "GPi",
+      "NAC",
+      "PuC",
+      "PuPV",
+      "PuR",
+      "VeP"
+     ]
+    }
+   },
+   "Marmoset": {
+    "n_region_labels": 1,
+    "regions_per_donor": {
+     "CJ23.56.002": [
+      "Br"
+     ],
+     "CJ23.56.003": [
+      "Br"
+     ],
+     "CJ24.56.001": [
+      "Br"
+     ],
+     "CJ24.56.004": [
+      "Br"
+     ]
+    }
+   }
+  },
+  "aligned_genes": {
+   "n": 16630,
+   "id_type": [
+    "NCBIGene"
+   ],
+   "human_symbol_in_ens115_one2one": {
+    "human_macaque": 15343,
+    "human_marmoset": 15033
+   }
+  }
+ },
+ "B_jorstad": {
+  "cellxgene": {
+   "collection_id": "4dca242c-d302-4dba-a68f-4c61e7bad553",
+   "collection_version_id": "052ed8c5-ecc3-40aa-a499-484e85083cb0",
+   "name": "Comparative transcriptomics reveals human-specific cortical features",
+   "doi": "10.1126/science.ade9516",
+   "revised_at": "2026-06-11T16:54:25+00:00",
+   "links": [
+    "https://github.com/AllenInstitute/Great_Ape_MTG",
+    "https://assets.nemoarchive.org/dat-net1412"
+   ],
+   "datasets": [
+    {
+     "dataset_id": "e374c7eb-d99f-4196-adb3-726eb89a37d1",
+     "dataset_version_id": "261dd26f-1507-41a5-94e5-b96903de74a9",
+     "title": "Macaque: Great apes study",
+     "organism": [
+      "Macaca mulatta"
+     ],
+     "cells": 89136,
+     "donors": [
+      "Q19.26.010",
+      "Q19.26.011",
+      "Q19.26.015"
+     ],
+     "n_donors": 3,
+     "assays": [
+      "10x 3' v3"
+     ],
+     "h5ad_bytes": 806159085,
+     "raw_data_location": "X",
+     "features": 19784,
+     "schema": "7.1.0",
+     "obs_columns": [
+      "Cluster",
+      "Neighborhood",
+      "Subclass",
+      "CrossSpeciesCluster",
+      "nCount_RNA",
+      "nFeature_RNA",
+      "assay_ontology_term_id",
+      "cell_type_ontology_term_id",
+      "development_stage_ontology_term_id",
+      "disease_ontology_term_id",
+      "self_reported_ethnicity_ontology_term_id",
+      "sex_ontology_term_id",
+      "suspension_type",
+      "tissue_ontology_term_id",
+      "is_primary_data",
+      "donor_id",
+      "tissue_type",
+      "cell_type",
+      "assay",
+      "disease",
+      "sex",
+      "tissue",
+      "self_reported_ethnicity",
+      "development_stage",
+      "observation_joinid"
+     ],
+     "label_levels": {
+      "Neighborhood": 5,
+      "Subclass": 24,
+      "CrossSpeciesCluster": 57,
+      "Cluster": 119
+     }
+    },
+    {
+     "dataset_id": "b7a0cd4e-77c2-4ae6-9eb7-8945e27e93b8",
+     "dataset_version_id": "c556b8e8-e348-49b9-b4da-08b05cd43350",
+     "title": "Marmoset: Great apes study",
+     "organism": [
+      "Callithrix jacchus"
+     ],
+     "cells": 75861,
+     "donors": [
+      "bi005",
+      "bi006",
+      "bi007"
+     ],
+     "n_donors": 3,
+     "assays": [
+      "10x 3' v3"
+     ],
+     "h5ad_bytes": 485931181,
+     "raw_data_location": "X",
+     "features": 12897,
+     "schema": "7.1.0",
+     "obs_columns": [
+      "Cluster",
+      "Neighborhood",
+      "Subclass",
+      "CrossSpeciesCluster",
+      "nCount_RNA",
+      "nFeature_RNA",
+      "assay_ontology_term_id",
+      "cell_type_ontology_term_id",
+      "development_stage_ontology_term_id",
+      "disease_ontology_term_id",
+      "self_reported_ethnicity_ontology_term_id",
+      "sex_ontology_term_id",
+      "suspension_type",
+      "tissue_ontology_term_id",
+      "is_primary_data",
+      "donor_id",
+      "tissue_type",
+      "cell_type",
+      "assay",
+      "disease",
+      "sex",
+      "tissue",
+      "self_reported_ethnicity",
+      "development_stage",
+      "observation_joinid"
+     ],
+     "label_levels": {
+      "Neighborhood": 5,
+      "Subclass": 24,
+      "CrossSpeciesCluster": 57,
+      "Cluster": 103
+     }
+    },
+    {
+     "dataset_id": "2bdd3a2c-2ff4-4314-adf3-8a06b797a33a",
+     "dataset_version_id": "224db6b4-2895-4c4e-8503-bb647fae9b29",
+     "title": "Human: Great apes study",
+     "organism": [
+      "Homo sapiens"
+     ],
+     "cells": 156285,
+     "donors": [
+      "H18.30.001",
+      "H18.30.002",
+      "H19.30.001",
+      "H19.30.002",
+      "H200.1023",
+      "H200.1025",
+      "H200.1030"
+     ],
+     "n_donors": 7,
+     "assays": [
+      "10x 3' v3",
+      "Smart-seq v4"
+     ],
+     "h5ad_bytes": 3909304085,
+     "raw_data_location": "raw.X",
+     "features": 29752,
+     "schema": "7.1.0",
+     "obs_columns": [
+      "Cluster",
+      "Neighborhood",
+      "Subclass",
+      "CrossSpeciesCluster",
+      "nCount_RNA",
+      "nFeature_RNA",
+      "assay_ontology_term_id",
+      "cell_type_ontology_term_id",
+      "development_stage_ontology_term_id",
+      "disease_ontology_term_id",
+      "self_reported_ethnicity_ontology_term_id",
+      "sex_ontology_term_id",
+      "suspension_type",
+      "tissue_ontology_term_id",
+      "is_primary_data",
+      "donor_id",
+      "tissue_type",
+      "cell_type",
+      "assay",
+      "disease",
+      "sex",
+      "tissue",
+      "self_reported_ethnicity",
+      "development_stage",
+      "observation_joinid"
+     ],
+     "label_levels": {
+      "Neighborhood": 5,
+      "Subclass": 24,
+      "CrossSpeciesCluster": 57,
+      "Cluster": 151
+     }
+    }
+   ],
+   "organisms": [
+    "Callithrix jacchus",
+    "Homo sapiens",
+    "Macaca mulatta"
+   ]
+  },
+  "nemo": {
+   "url": "https://data.nemoarchive.org/publication_release/Great_Ape_MTG_Analysis/",
+   "files_listed": {
+    "Human_Donors_By_Dataset.csv": "302",
+    "NHP_MTG.csv": "7.1K",
+    "README": "156",
+    "chimp_all_umap_coords_2d.RDS": "1.6M",
+    "chimp_mat.RDS": "1.3G",
+    "chimp_meta.RDS": "1.6M",
+    "cux2_annotations.RDS": "155K",
+    "gorilla_all_umap_coords_2d.RDS": "2.0M",
+    "gorilla_mat.RDS": "1.8G",
+    "gorilla_meta.RDS": "2.0M",
+    "human_all_umap_coords_2d.RDS": "2.2M",
+    "human_dend.RDS": "7.7K",
+    "human_mat.RDS": "2.5G",
+    "human_meta.RDS": "2.3M",
+    "marmoset_all_umap_coords_2d.RDS": "1.1M",
+    "marmoset_mat.RDS": "664M",
+    "marmoset_meta.RDS": "1.1M",
+    "orthologous_genes.RDS": "412K",
+    "rhesus_all_umap_coords_2d.RDS": "1.3M",
+    "rhesus_mat.RDS": "961M",
+    "rhesus_meta.RDS": "1.3M"
+   },
+   "mat_rds_bytes": {
+    "chimp_mat.RDS": 1444800580,
+    "gorilla_mat.RDS": 1894359159,
+    "human_mat.RDS": 2644941171,
+    "marmoset_mat.RDS": 695825824,
+    "rhesus_mat.RDS": 1007220216
+   },
+   "mat_rds_total_bytes": 7687146950,
+   "species": {
+    "human": {
+     "cells": 156285,
+     "donors": 7,
+     "cells_10x": 141782,
+     "donors_10x": 5,
+     "tech_by_donor": {
+      "H18.30.001": {
+       "10Xv3": 19758
+      },
+      "H18.30.002": {
+       "10Xv3": 31846
+      },
+      "H19.30.001": {
+       "10Xv3": 25529,
+       "NextGEM": 13987,
+       "10xv3": 12585
+      },
+      "H19.30.002": {
+       "10Xv3": 31549
+      },
+      "H200.1023": {
+       "10Xv3": 6528,
+       "SSv4": 6058
+      },
+      "H200.1025": {
+       "SSv4": 1313
+      },
+      "H200.1030": {
+       "SSv4": 7132
+      }
+     },
+     "levels": {
+      "subclass": 24,
+      "cross_species_cluster": 57,
+      "cluster": 151
+     },
+     "dataset_by_donor_10x": {
+      "H18.30.001": {
+       "AIBS_L5": 19758
+      },
+      "H18.30.002": {
+       "Sten": 22647,
+       "AIBS_L5": 9199
+      },
+      "H19.30.001": {
+       "AIBS_nonL5": 26572,
+       "Sten": 25529
+      },
+      "H19.30.002": {
+       "Sten": 31549
+      },
+      "H200.1023": {
+       "AIBS_L5": 6528
+      }
+     }
+    },
+    "chimp": {
+     "cells": 112929,
+     "donors": 7,
+     "cells_10x": 109096,
+     "donors_10x": 7,
+     "tech_by_donor": {
+      "C19.32.001": {
+       "10Xv3": 20306,
+       "SSv4": 1297
+      },
+      "C19.32.002": {
+       "10Xv3": 14940,
+       "SSv4": 22
+      },
+      "C19.32.003": {
+       "10Xv3": 15722,
+       "SSv4": 84
+      },
+      "C19.32.004": {
+       "10Xv3": 13586,
+       "SSv4": 84
+      },
+      "C19.32.005": {
+       "10Xv3": 22854,
+       "SSv4": 1352
+      },
+      "C19.32.006": {
+       "10Xv3": 7506,
+       "SSv4": 97
+      },
+      "C19.32.007": {
+       "10Xv3": 14182,
+       "SSv4": 897
+      }
+     },
+     "levels": {
+      "subclass": 24,
+      "cross_species_cluster": 57,
+      "cluster": 107
+     }
+    },
+    "gorilla": {
+     "cells": 139945,
+     "donors": 4,
+     "cells_10x": 135568,
+     "donors_10x": 4,
+     "tech_by_donor": {
+      "G19.32.001": {
+       "10Xv3": 47070,
+       "SSv4": 2795
+      },
+      "G19.32.002": {
+       "10Xv3": 43309,
+       "SSv4": 1582
+      },
+      "G20.32.001": {
+       "10Xv3": 26785
+      },
+      "G20.32.002": {
+       "10Xv3": 18404
+      }
+     },
+     "levels": {
+      "subclass": 24,
+      "cross_species_cluster": 57,
+      "cluster": 114
+     }
+    },
+    "rhesus": {
+     "cells": 89136,
+     "donors": 3,
+     "cells_10x": 89136,
+     "donors_10x": 3,
+     "tech_by_donor": {
+      "Q19.26.010": {
+       "10Xv3": 32219
+      },
+      "Q19.26.011": {
+       "10Xv3": 27495
+      },
+      "Q19.26.015": {
+       "10Xv3": 29422
+      }
+     },
+     "levels": {
+      "subclass": 24,
+      "cross_species_cluster": 57,
+      "cluster": 119
+     }
+    },
+    "marmoset": {
+     "cells": 75861,
+     "donors": 3,
+     "cells_10x": 75861,
+     "donors_10x": 3,
+     "tech_by_donor": {
+      "bi005": {
+       "10Xv3": 21912
+      },
+      "bi006": {
+       "10Xv3": 37231
+      },
+      "bi007": {
+       "10Xv3": 16718
+      }
+     },
+     "levels": {
+      "subclass": 24,
+      "cross_species_cluster": 57,
+      "cluster": 103
+     }
+    }
+   }
+  },
+  "consensus_types": {
+   "cross_species_cluster_in_all_five": 57,
+   "with_10x_total_ge": {
+    "50": 49,
+    "100": 39,
+    "250": 29,
+    "500": 18
+   }
+  },
+  "donor_halves_10x_on_all_57": {
+   "human": {
+    "n_donors": 5,
+    "n_partitions": 10,
+    "n_types": 57,
+    "min50": {
+     "types_pass_every_partition": 34,
+     "types_pass_some_partition": 54,
+     "partitions_passing_all_types": 0
+    },
+    "min100": {
+     "types_pass_every_partition": 30,
+     "types_pass_some_partition": 49,
+     "partitions_passing_all_types": 0
+    },
+    "min250": {
+     "types_pass_every_partition": 20,
+     "types_pass_some_partition": 41,
+     "partitions_passing_all_types": 0
+    }
+   },
+   "chimp": {
+    "n_donors": 7,
+    "n_partitions": 35,
+    "n_types": 57,
+    "min50": {
+     "types_pass_every_partition": 41,
+     "types_pass_some_partition": 48,
+     "partitions_passing_all_types": 0
+    },
+    "min100": {
+     "types_pass_every_partition": 35,
+     "types_pass_some_partition": 42,
+     "partitions_passing_all_types": 0
+    },
+    "min250": {
+     "types_pass_every_partition": 23,
+     "types_pass_some_partition": 30,
+     "partitions_passing_all_types": 0
+    }
+   },
+   "gorilla": {
+    "n_donors": 4,
+    "n_partitions": 3,
+    "n_types": 57,
+    "min50": {
+     "types_pass_every_partition": 48,
+     "types_pass_some_partition": 53,
+     "partitions_passing_all_types": 0
+    },
+    "min100": {
+     "types_pass_every_partition": 43,
+     "types_pass_some_partition": 45,
+     "partitions_passing_all_types": 0
+    },
+    "min250": {
+     "types_pass_every_partition": 33,
+     "types_pass_some_partition": 36,
+     "partitions_passing_all_types": 0
+    }
+   },
+   "rhesus": {
+    "n_donors": 3,
+    "n_partitions": 3,
+    "n_types": 57,
+    "min50": {
+     "types_pass_every_partition": 40,
+     "types_pass_some_partition": 46,
+     "partitions_passing_all_types": 0
+    },
+    "min100": {
+     "types_pass_every_partition": 33,
+     "types_pass_some_partition": 40,
+     "partitions_passing_all_types": 0
+    },
+    "min250": {
+     "types_pass_every_partition": 24,
+     "types_pass_some_partition": 29,
+     "partitions_passing_all_types": 0
+    }
+   },
+   "marmoset": {
+    "n_donors": 3,
+    "n_partitions": 3,
+    "n_types": 57,
+    "min50": {
+     "types_pass_every_partition": 35,
+     "types_pass_some_partition": 44,
+     "partitions_passing_all_types": 0
+    },
+    "min100": {
+     "types_pass_every_partition": 25,
+     "types_pass_some_partition": 39,
+     "partitions_passing_all_types": 0
+    },
+    "min250": {
+     "types_pass_every_partition": 15,
+     "types_pass_some_partition": 23,
+     "partitions_passing_all_types": 0
+    }
+   }
+  },
+  "G1_human_10x_on_types_ge100_in_all_five": {
+   "types": 39,
+   "n_donors": 5,
+   "n_partitions": 10,
+   "n_types": 39,
+   "min50": {
+    "types_pass_every_partition": 30,
+    "types_pass_some_partition": 39,
+    "partitions_passing_all_types": 9
+   },
+   "min100": {
+    "types_pass_every_partition": 28,
+    "types_pass_some_partition": 39,
+    "partitions_passing_all_types": 8
+   }
+  },
+  "G4_fixed_set_from_types_ge100_in_all_five": {
+   "min25": {
+    "types_pass_every_partition_every_species": 31,
+    "types_pass_some_partition_every_species": 39
+   },
+   "min50": {
+    "types_pass_every_partition_every_species": 25,
+    "types_pass_some_partition_every_species": 38
+   },
+   "min100": {
+    "types_pass_every_partition_every_species": 18,
+    "types_pass_some_partition_every_species": 31
+   }
+  },
+  "G2_pairs_types_ge100_both": {
+   "human-rhesus": 46,
+   "chimp-rhesus": 42,
+   "gorilla-rhesus": 47,
+   "human-marmoset": 47,
+   "chimp-marmoset": 44,
+   "gorilla-marmoset": 46,
+   "rhesus-marmoset": 41
+  },
+  "G2_trio_types_ge100": {
+   "rhesus_arm": 42,
+   "marmoset_arm": 43
+  },
+  "authors_ortholog_table": {
+   "rows": 14260,
+   "columns": [
+    "human_symbol",
+    "chimp_symbol",
+    "gorilla_symbol",
+    "rhesus_symbol",
+    "marmoset_symbol"
+   ],
+   "rows_same_symbol_all_five": 14174,
+   "human_symbol_in_ens115_five_primate": 11292
+  }
+ }
+}

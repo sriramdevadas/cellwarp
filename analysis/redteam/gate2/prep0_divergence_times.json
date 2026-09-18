@@ -1,0 +1,281 @@
+{
+  "source": "TimeTree pairwise API, https://timetree.org/api/pairwise/<taxid>/<taxid>",
+  "accessed": "2026-09-18",
+  "taxa": {
+    "human": 9606,
+    "chimp": 9598,
+    "gorilla": 9593,
+    "macaque": 9544,
+    "marmoset": 9483,
+    "mouse": 10090,
+    "mouse_lemur": 30608
+  },
+  "pairs": {
+    "human-chimp": {
+      "precomputed_age": 6.4,
+      "precomputed_ci_low": 6.0,
+      "precomputed_ci_high": 6.5,
+      "adjusted_age": 0.0,
+      "all_total": 95.0,
+      "scientific_names": [
+        "Homo sapiens",
+        "Pan troglodytes"
+      ],
+      "symmetric": true
+    },
+    "human-gorilla": {
+      "precomputed_age": 8.6,
+      "precomputed_ci_low": 8.25,
+      "precomputed_ci_high": 9.3,
+      "adjusted_age": 0.0,
+      "all_total": 70.0,
+      "scientific_names": [
+        "Homo sapiens",
+        "Gorilla gorilla"
+      ],
+      "symmetric": true
+    },
+    "human-macaque": {
+      "precomputed_age": 28.82,
+      "precomputed_ci_low": 26.8,
+      "precomputed_ci_high": 30.6,
+      "adjusted_age": 0.0,
+      "all_total": 83.0,
+      "scientific_names": [
+        "Homo sapiens",
+        "Macaca mulatta"
+      ],
+      "symmetric": true
+    },
+    "human-marmoset": {
+      "precomputed_age": 42.9,
+      "precomputed_ci_low": 40.0,
+      "precomputed_ci_high": 44.2,
+      "adjusted_age": 0.0,
+      "all_total": 68.0,
+      "scientific_names": [
+        "Homo sapiens",
+        "Callithrix jacchus"
+      ],
+      "symmetric": true
+    },
+    "human-mouse": {
+      "precomputed_age": 87.2,
+      "precomputed_ci_low": 81.33807,
+      "precomputed_ci_high": 91.0,
+      "adjusted_age": 0.0,
+      "all_total": 75.0,
+      "scientific_names": [
+        "Homo sapiens",
+        "Mus musculus"
+      ],
+      "symmetric": true
+    },
+    "human-mouse_lemur": {
+      "precomputed_age": 73.75492,
+      "precomputed_ci_low": 71.4,
+      "precomputed_ci_high": 77.5,
+      "adjusted_age": 0.0,
+      "all_total": 50.0,
+      "scientific_names": [
+        "Homo sapiens",
+        "Microcebus murinus"
+      ],
+      "symmetric": true
+    },
+    "chimp-gorilla": {
+      "precomputed_age": 8.6,
+      "precomputed_ci_low": 8.25,
+      "precomputed_ci_high": 9.3,
+      "adjusted_age": 0.0,
+      "all_total": 70.0,
+      "scientific_names": [
+        "Pan troglodytes",
+        "Gorilla gorilla"
+      ],
+      "symmetric": true
+    },
+    "chimp-macaque": {
+      "precomputed_age": 28.82,
+      "precomputed_ci_low": 26.8,
+      "precomputed_ci_high": 30.6,
+      "adjusted_age": 0.0,
+      "all_total": 83.0,
+      "scientific_names": [
+        "Pan troglodytes",
+        "Macaca mulatta"
+      ],
+      "symmetric": true
+    },
+    "chimp-marmoset": {
+      "precomputed_age": 42.9,
+      "precomputed_ci_low": 40.0,
+      "precomputed_ci_high": 44.2,
+      "adjusted_age": 0.0,
+      "all_total": 68.0,
+      "scientific_names": [
+        "Pan troglodytes",
+        "Callithrix jacchus"
+      ],
+      "symmetric": true
+    },
+    "chimp-mouse": {
+      "precomputed_age": 87.2,
+      "precomputed_ci_low": 81.33807,
+      "precomputed_ci_high": 91.0,
+      "adjusted_age": 0.0,
+      "all_total": 75.0,
+      "scientific_names": [
+        "Pan troglodytes",
+        "Mus musculus"
+      ],
+      "symmetric": true
+    },
+    "chimp-mouse_lemur": {
+      "precomputed_age": 73.75492,
+      "precomputed_ci_low": 71.4,
+      "precomputed_ci_high": 77.5,
+      "adjusted_age": 0.0,
+      "all_total": 50.0,
+      "scientific_names": [
+        "Pan troglodytes",
+        "Microcebus murinus"
+      ],
+      "symmetric": true
+    },
+    "gorilla-macaque": {
+      "precomputed_age": 28.82,
+      "precomputed_ci_low": 26.8,
+      "precomputed_ci_high": 30.6,
+      "adjusted_age": 0.0,
+      "all_total": 83.0,
+      "scientific_names": [
+        "Gorilla gorilla",
+        "Macaca mulatta"
+      ],
+      "symmetric": true
+    },
+    "gorilla-marmoset": {
+      "precomputed_age": 42.9,
+      "precomputed_ci_low": 40.0,
+      "precomputed_ci_high": 44.2,
+      "adjusted_age": 0.0,
+      "all_total": 68.0,
+      "scientific_names": [
+        "Gorilla gorilla",
+        "Callithrix jacchus"
+      ],
+      "symmetric": true
+    },
+    "gorilla-mouse": {
+      "precomputed_age": 87.2,
+      "precomputed_ci_low": 81.33807,
+      "precomputed_ci_high": 91.0,
+      "adjusted_age": 0.0,
+      "all_total": 75.0,
+      "scientific_names": [
+        "Gorilla gorilla",
+        "Mus musculus"
+      ],
+      "symmetric": true
+    },
+    "gorilla-mouse_lemur": {
+      "precomputed_age": 73.75492,
+      "precomputed_ci_low": 71.4,
+      "precomputed_ci_high": 77.5,
+      "adjusted_age": 0.0,
+      "all_total": 50.0,
+      "scientific_names": [
+        "Gorilla gorilla",
+        "Microcebus murinus"
+      ],
+      "symmetric": true
+    },
+    "macaque-marmoset": {
+      "precomputed_age": 42.9,
+      "precomputed_ci_low": 40.0,
+      "precomputed_ci_high": 44.2,
+      "adjusted_age": 0.0,
+      "all_total": 68.0,
+      "scientific_names": [
+        "Macaca mulatta",
+        "Callithrix jacchus"
+      ],
+      "symmetric": true
+    },
+    "macaque-mouse": {
+      "precomputed_age": 87.2,
+      "precomputed_ci_low": 81.33807,
+      "precomputed_ci_high": 91.0,
+      "adjusted_age": 0.0,
+      "all_total": 75.0,
+      "scientific_names": [
+        "Macaca mulatta",
+        "Mus musculus"
+      ],
+      "symmetric": true
+    },
+    "macaque-mouse_lemur": {
+      "precomputed_age": 73.75492,
+      "precomputed_ci_low": 71.4,
+      "precomputed_ci_high": 77.5,
+      "adjusted_age": 0.0,
+      "all_total": 50.0,
+      "scientific_names": [
+        "Macaca mulatta",
+        "Microcebus murinus"
+      ],
+      "symmetric": true
+    },
+    "marmoset-mouse": {
+      "precomputed_age": 87.2,
+      "precomputed_ci_low": 81.33807,
+      "precomputed_ci_high": 91.0,
+      "adjusted_age": 0.0,
+      "all_total": 75.0,
+      "scientific_names": [
+        "Callithrix jacchus",
+        "Mus musculus"
+      ],
+      "symmetric": true
+    },
+    "marmoset-mouse_lemur": {
+      "precomputed_age": 73.75492,
+      "precomputed_ci_low": 71.4,
+      "precomputed_ci_high": 77.5,
+      "adjusted_age": 0.0,
+      "all_total": 50.0,
+      "scientific_names": [
+        "Callithrix jacchus",
+        "Microcebus murinus"
+      ],
+      "symmetric": true
+    },
+    "mouse-mouse_lemur": {
+      "precomputed_age": 87.2,
+      "precomputed_ci_low": 81.33807,
+      "precomputed_ci_high": 91.0,
+      "adjusted_age": 0.0,
+      "all_total": 75.0,
+      "scientific_names": [
+        "Mus musculus",
+        "Microcebus murinus"
+      ],
+      "symmetric": true
+    }
+  },
+  "context_pairs": {
+    "macaque_mulatta-macaque_nemestrina": {
+      "precomputed_age": 4.49722,
+      "precomputed_ci_low": 3.93092,
+      "precomputed_ci_high": 5.53595,
+      "adjusted_age": 0.0,
+      "all_total": 14.0,
+      "scientific_names": [
+        "Macaca mulatta",
+        "Macaca nemestrina"
+      ],
+      "symmetric": true
+    }
+  }
+}

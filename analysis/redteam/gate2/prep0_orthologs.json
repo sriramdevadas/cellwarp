@@ -1,0 +1,73 @@
+{
+  "host": "https://sep2025.archive.ensembl.org/biomart/martservice",
+  "ensembl_release": 115,
+  "registry_display_names": [
+    "Ensembl Genes 115"
+  ],
+  "accessed": "2026-09-18",
+  "pairs": {
+    "human_chimp": {
+      "query_dataset": "hsapiens_gene_ensembl",
+      "homolog_prefix": "ptroglodytes",
+      "raw_rows": 88133,
+      "one2one_rows": 21717,
+      "one2one_after_dedup": 21717,
+      "high_confidence_one2one": 20520,
+      "seconds": 9.4
+    },
+    "human_gorilla": {
+      "query_dataset": "hsapiens_gene_ensembl",
+      "homolog_prefix": "ggorilla",
+      "raw_rows": 86986,
+      "one2one_rows": 21970,
+      "one2one_after_dedup": 21970,
+      "high_confidence_one2one": 20304,
+      "seconds": 6.0
+    },
+    "human_macaque": {
+      "query_dataset": "hsapiens_gene_ensembl",
+      "homolog_prefix": "mmulatta",
+      "raw_rows": 88049,
+      "one2one_rows": 19919,
+      "one2one_after_dedup": 19919,
+      "high_confidence_one2one": 19346,
+      "seconds": 5.5
+    },
+    "human_marmoset": {
+      "query_dataset": "hsapiens_gene_ensembl",
+      "homolog_prefix": "cjacchus",
+      "raw_rows": 89192,
+      "one2one_rows": 18623,
+      "one2one_after_dedup": 18623,
+      "high_confidence_one2one": 17589,
+      "seconds": 8.8
+    },
+    "macaque_marmoset": {
+      "query_dataset": "mmulatta_gene_ensembl",
+      "homolog_prefix": "cjacchus",
+      "raw_rows": 45121,
+      "one2one_rows": 18639,
+      "one2one_after_dedup": 18639,
+      "high_confidence_one2one": 13270,
+      "seconds": 5.7
+    },
+    "human_mouse": {
+      "query_dataset": "hsapiens_gene_ensembl",
+      "homolog_prefix": "mmusculus",
+      "raw_rows": 92540,
+      "one2one_rows": 17187,
+      "one2one_after_dedup": 17187,
+      "high_confidence_one2one": 16168,
+      "seconds": 7.2
+    }
+  },
+  "five_primate_intersection": {
+    "human_anchored": 15401,
+    "consistent_with_macaque_marmoset": 15308
+  },
+  "five_primate_and_mouse": {
+    "human_anchored": 13217,
+    "consistent": 13151
+  },
+  "human_mouse_equals_repo_table": true
+}
