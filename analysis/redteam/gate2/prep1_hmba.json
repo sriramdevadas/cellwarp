@@ -1,0 +1,391 @@
+{
+ "stream_seconds": 206.3,
+ "cells": 1896133,
+ "i_data": {
+  "counts_identical": true,
+  "max_abs_diff": 0.015583038330078125,
+  "max_rel_diff": 5.960460214285697e-08,
+  "note": "deposit acc stored as float32; ours float64"
+ },
+ "ii_native_T1": {
+  "ours": {
+   "n": 55,
+   "k": 37,
+   "variance_retained": 0.9504986790943447,
+   "obs_distance": 357.884607700579,
+   "null_median": 994.597822101495,
+   "obs_null_ratio": 0.3598284650818974,
+   "p_value": 9.999000099990002e-05
+  },
+  "deposit": {
+   "n": 55,
+   "k": 37,
+   "variance_retained": 0.9504986790699518,
+   "obs_distance": 357.8846077637345,
+   "null_median": 994.5978220646998,
+   "obs_null_ratio": 0.3598284651587078,
+   "p_value": 9.999000099990002e-05
+  },
+  "abs_diff": {
+   "obs_distance": 6.315548262136872e-08,
+   "null_median": 3.6795199775951914e-08,
+   "obs_null_ratio": 7.681039138063284e-11,
+   "p_value": 0.0
+  },
+  "k_vendored_W0": 37,
+  "n_types_vendored": 55,
+  "matched_types_identical_to_vendored": true,
+  "per_type_count_max_abs_diff_vs_vendored": 0,
+  "residual_magnitude_max_abs_diff_vs_deposit": 2.1789018589402076e-07,
+  "deposit_tolerance": "|obs/null - 0.360| < 0.01 and k == 37 (gate1_layer1.py)",
+  "passed": true,
+  "per_type_residual_magnitudes": {
+   "AMY-SLEA-BNST D1 GABA": 61.22661363241628,
+   "AMY-SLEA-BNST GABA": 23.898087909772627,
+   "Astrocyte": 26.060142402713062,
+   "BAM": 27.7227762657425,
+   "BF SKOR1 Glut": 63.13560572999328,
+   "COP": 21.193380174823407,
+   "Endo": 28.47197348774103,
+   "Ependymal": 16.640297493889328,
+   "GPe MEIS2-SOX6 GABA": 21.052361133739375,
+   "GPe SOX6-CTXND1 GABA": 17.109454474462748,
+   "GPe-NDB-SI LHX6-LHX8-GBX1 GABA": 29.53604288090122,
+   "GPi Core": 30.23733942913307,
+   "GPi Shell": 38.06366804011119,
+   "GPin-BF Cholinergic GABA": 48.286242180054224,
+   "ImAstro": 21.126463331844842,
+   "ImOligo": 47.13768425860708,
+   "LAMP5-CXCL14 GABA": 13.792927172234686,
+   "LAMP5-LHX6 GABA": 16.430220513404656,
+   "Microglia": 26.154349173880135,
+   "Monocyte": 34.89642819997265,
+   "OB FRMD7 GABA": 30.573777421838212,
+   "OPC": 37.164022441192174,
+   "OT D1 ICj": 30.794600255514354,
+   "Oligo OPALIN": 27.758497264835857,
+   "Oligo PLEKHG1": 30.485282026181554,
+   "Pericyte": 29.232250165949438,
+   "SMC": 28.46455350189941,
+   "SN SOX6 Dopa": 239.76193384698522,
+   "SN-VTR CALB1 Dopa": 66.3349211902141,
+   "SN-VTR GAD2 Dopa": 29.964895696663326,
+   "SN-VTR-HTH GATA3-TCF7L2 GABA": 27.596954150274406,
+   "STH PVALB-PITX2 Glut": 24.682453469757284,
+   "STR Cholinergic GABA": 35.42898935008148,
+   "STR D1D2 Hybrid MSN": 14.518904154806718,
+   "STR FS PTHLH-PVALB GABA": 35.63566872213013,
+   "STR LYPD6-RSPO2 GABA": 20.197085296817317,
+   "STR SST-ADARB2 GABA": 96.70103065597269,
+   "STR SST-CHODL GABA": 36.04290020123856,
+   "STR SST-RSPO2 GABA": 42.35054911819417,
+   "STR TAC3-PLPP4 GABA": 32.83698269701072,
+   "STR-BF TAC3-PLPP4-LHX8 GABA": 68.91671184573556,
+   "STRd Cholinergic GABA": 70.7205738114402,
+   "STRd D1 Matrix MSN": 10.465887517565472,
+   "STRd D1 Striosome MSN": 24.641811101963683,
+   "STRd D2 Matrix MSN": 15.892591617538885,
+   "STRd D2 StrioMat Hybrid MSN": 20.4663335072544,
+   "STRd D2 Striosome MSN": 8.964377177622486,
+   "STRv D1 MSN": 37.81888075491672,
+   "STRv D1 NUDAP MSN": 24.29469074739732,
+   "STRv D2 MSN": 26.347533365487262,
+   "T cells": 28.778818510622614,
+   "VIP GABA": 19.87162127618669,
+   "VLMC": 41.46624095574447,
+   "VTR-HTH Glut": 22.069876931346396,
+   "ZI-HTH GABA": 25.38567828459626
+  },
+  "per_type_counts": {
+   "AMY-SLEA-BNST D1 GABA": [
+    188,
+    479
+   ],
+   "AMY-SLEA-BNST GABA": [
+    2199,
+    3295
+   ],
+   "Astrocyte": [
+    136684,
+    39886
+   ],
+   "BAM": [
+    3486,
+    603
+   ],
+   "BF SKOR1 Glut": [
+    1907,
+    2509
+   ],
+   "COP": [
+    711,
+    185
+   ],
+   "Endo": [
+    7671,
+    2954
+   ],
+   "Ependymal": [
+    11063,
+    1699
+   ],
+   "GPe MEIS2-SOX6 GABA": [
+    4072,
+    2008
+   ],
+   "GPe SOX6-CTXND1 GABA": [
+    3329,
+    3029
+   ],
+   "GPe-NDB-SI LHX6-LHX8-GBX1 GABA": [
+    2927,
+    5669
+   ],
+   "GPi Core": [
+    1993,
+    2579
+   ],
+   "GPi Shell": [
+    427,
+    487
+   ],
+   "GPin-BF Cholinergic GABA": [
+    469,
+    1572
+   ],
+   "ImAstro": [
+    6336,
+    1544
+   ],
+   "ImOligo": [
+    5146,
+    4249
+   ],
+   "LAMP5-CXCL14 GABA": [
+    4536,
+    2512
+   ],
+   "LAMP5-LHX6 GABA": [
+    1279,
+    1532
+   ],
+   "Microglia": [
+    80593,
+    40908
+   ],
+   "Monocyte": [
+    242,
+    371
+   ],
+   "OB FRMD7 GABA": [
+    881,
+    415
+   ],
+   "OPC": [
+    29344,
+    7347
+   ],
+   "OT D1 ICj": [
+    2578,
+    3473
+   ],
+   "Oligo OPALIN": [
+    145491,
+    43465
+   ],
+   "Oligo PLEKHG1": [
+    56371,
+    36421
+   ],
+   "Pericyte": [
+    5625,
+    809
+   ],
+   "SMC": [
+    844,
+    157
+   ],
+   "SN SOX6 Dopa": [
+    2335,
+    3770
+   ],
+   "SN-VTR CALB1 Dopa": [
+    108,
+    110
+   ],
+   "SN-VTR GAD2 Dopa": [
+    212,
+    136
+   ],
+   "SN-VTR-HTH GATA3-TCF7L2 GABA": [
+    1951,
+    1445
+   ],
+   "STH PVALB-PITX2 Glut": [
+    2406,
+    4176
+   ],
+   "STR Cholinergic GABA": [
+    159,
+    416
+   ],
+   "STR D1D2 Hybrid MSN": [
+    27505,
+    18050
+   ],
+   "STR FS PTHLH-PVALB GABA": [
+    14721,
+    13378
+   ],
+   "STR LYPD6-RSPO2 GABA": [
+    1731,
+    1178
+   ],
+   "STR SST-ADARB2 GABA": [
+    279,
+    286
+   ],
+   "STR SST-CHODL GABA": [
+    4345,
+    4314
+   ],
+   "STR SST-RSPO2 GABA": [
+    2034,
+    1834
+   ],
+   "STR TAC3-PLPP4 GABA": [
+    14340,
+    10481
+   ],
+   "STR-BF TAC3-PLPP4-LHX8 GABA": [
+    2683,
+    1204
+   ],
+   "STRd Cholinergic GABA": [
+    258,
+    1004
+   ],
+   "STRd D1 Matrix MSN": [
+    122353,
+    67381
+   ],
+   "STRd D1 Striosome MSN": [
+    36816,
+    21223
+   ],
+   "STRd D2 Matrix MSN": [
+    131276,
+    83269
+   ],
+   "STRd D2 StrioMat Hybrid MSN": [
+    7627,
+    4782
+   ],
+   "STRd D2 Striosome MSN": [
+    31146,
+    20040
+   ],
+   "STRv D1 MSN": [
+    38739,
+    30594
+   ],
+   "STRv D1 NUDAP MSN": [
+    14982,
+    11524
+   ],
+   "STRv D2 MSN": [
+    37591,
+    21392
+   ],
+   "T cells": [
+    2765,
+    267
+   ],
+   "VIP GABA": [
+    7244,
+    3426
+   ],
+   "VLMC": [
+    7486,
+    1321
+   ],
+   "VTR-HTH Glut": [
+    2292,
+    4064
+   ],
+   "ZI-HTH GABA": [
+    1966,
+    4514
+   ]
+  }
+ },
+ "iii_converted_T1": {
+  "ours": {
+   "n": 55,
+   "k": 43,
+   "variance_retained": 0.9504869201473821,
+   "obs_distance": 31.651235414003228,
+   "null_median": 136.22878804166524,
+   "obs_null_ratio": 0.23233881669946865,
+   "p_value": 9.999000099990002e-05
+  },
+  "matched_types_identical": true,
+  "per_type_residual_magnitudes": {
+   "AMY-SLEA-BNST D1 GABA": 4.054390317811031,
+   "AMY-SLEA-BNST GABA": 2.7102472108525486,
+   "Astrocyte": 2.6242896367318282,
+   "BAM": 4.134214025390013,
+   "BF SKOR1 Glut": 4.118209639335106,
+   "COP": 1.6397156826631993,
+   "Endo": 3.043501353669532,
+   "Ependymal": 1.7861032926748017,
+   "GPe MEIS2-SOX6 GABA": 2.540654938304825,
+   "GPe SOX6-CTXND1 GABA": 2.2148596709230675,
+   "GPe-NDB-SI LHX6-LHX8-GBX1 GABA": 2.5757592644860843,
+   "GPi Core": 3.5354434371824155,
+   "GPi Shell": 4.210492849362869,
+   "GPin-BF Cholinergic GABA": 4.958086660977775,
+   "ImAstro": 2.8580149669789696,
+   "ImOligo": 5.815008475807713,
+   "LAMP5-CXCL14 GABA": 1.8563411872427804,
+   "LAMP5-LHX6 GABA": 1.6035723221397085,
+   "Microglia": 3.1602771181891174,
+   "Monocyte": 5.841485268539353,
+   "OB FRMD7 GABA": 3.7108157472518157,
+   "OPC": 4.635285881523026,
+   "OT D1 ICj": 4.500418258289541,
+   "Oligo OPALIN": 3.4519153429205613,
+   "Oligo PLEKHG1": 3.904759364353701,
+   "Pericyte": 3.011598170554355,
+   "SMC": 2.2562846019633276,
+   "SN SOX6 Dopa": 18.463841314067405,
+   "SN-VTR CALB1 Dopa": 6.108263700520789,
+   "SN-VTR GAD2 Dopa": 3.3690075368511425,
+   "SN-VTR-HTH GATA3-TCF7L2 GABA": 3.470533367045751,
+   "STH PVALB-PITX2 Glut": 2.6521457573359517,
+   "STR Cholinergic GABA": 3.5789250655213225,
+   "STR D1D2 Hybrid MSN": 1.4219228367188872,
+   "STR FS PTHLH-PVALB GABA": 2.6182442682177234,
+   "STR LYPD6-RSPO2 GABA": 2.228306994937991,
+   "STR SST-ADARB2 GABA": 7.092330783861606,
+   "STR SST-CHODL GABA": 3.0340674518464694,
+   "STR SST-RSPO2 GABA": 4.512278134017765,
+   "STR TAC3-PLPP4 GABA": 2.227048077081176,
+   "STR-BF TAC3-PLPP4-LHX8 GABA": 4.984036047458831,
+   "STRd Cholinergic GABA": 5.913323940429322,
+   "STRd D1 Matrix MSN": 1.1834862550621037,
+   "STRd D1 Striosome MSN": 2.1143087115059913,
+   "STRd D2 Matrix MSN": 1.9262726199980553,
+   "STRd D2 StrioMat Hybrid MSN": 2.639839023826611,
+   "STRd D2 Striosome MSN": 1.220251799960512,
+   "STRv D1 MSN": 3.2165615541129617,
+   "STRv D1 NUDAP MSN": 3.226995271444703,
+   "STRv D2 MSN": 2.5202760215433475,
+   "T cells": 2.1127861300709885,
+   "VIP GABA": 2.365091738346925,
+   "VLMC": 4.16649634746314,
+   "VTR-HTH Glut": 2.158702599076212,
+   "ZI-HTH GABA": 1.7381254914434179
+  }
+ }
+}
