@@ -652,3 +652,42 @@ G3's cross-species half, then G3's same-species half.
   10,000 permutations; log1p CP10K.
 - **Rule's third bullet.** Each same-species value is compared with the composition-matched
   cross-species value (log1p CP10K).
+
+### G3 addendum: tissue mapping and comparison set for the same-species half
+
+Committed before any Sun2023 or CellHint expression value was read. The arms' metadata had been
+read: the OMIX002605 file table, the Census obs of the nine CellHint datasets, and the
+`tissue`/`tissue_general` values of the TS and TMS cells.
+
+- **Files and cells.**
+  - Sun2023: the 8 young-control tissues (OMIX002605-03, 06, 14, 19, 31, 32, 44, 73; 0.44 GB).
+    Aorta arrives as "YC-Aorta" and is placed where `scripts/17_sun2023_expanded.py` expects
+    "YC-Artery".
+  - CellHint: the nine datasets are contiguous in Census soma_joinid. Streaming each whole range
+    over the orthologs runs at ~600 cells/s, against ~40 cells/s for point fetches. Each range is
+    therefore streamed, and only the cells selected by the script's rule are kept. The data kept
+    are identical to a point fetch of the same cells.
+- **TS vs CellHint.** Census `tissue_general` on both sides. The 11 shared labels are blood, colon,
+  heart, kidney, large intestine, liver, lung, lymph node, pancreas, respiratory system and small
+  intestine. CellHint's hippocampus (`brain`) has no TS counterpart.
+- **TMS vs Sun2023.** A Sun2023 tissue maps to a TMS `tissue_general` only where the organ is the
+  same:
+
+  | Sun2023 tissue | TMS `tissue_general` |
+  |---|---|
+  | liver | liver |
+  | spleen | spleen |
+  | bone marrow | bone marrow |
+  | lung | lung |
+  | kidney | kidney |
+  | aorta | vasculature (TMS's `vasculature` is aorta alone) |
+  | blood | unmatched: the TMS cells hold no blood |
+  | intestine | unmatched: Sun2023 does not name the segment, and TMS holds large intestine only |
+- **Types.** Each pair's deposited matched types: CellHint 15 with TS, Sun2023 15 with TMS. A type
+  enters if it has ≥ 100 cells in its shared tissues in each atlas.
+- **Comparison for the rule's third bullet.**
+  - Each same-species value is compared with the composition-matched cross-species (TS × TMS) value
+    on the same types. This is the matched-n comparison V2 used (S1 Text's 0.436 / 0.445 / 0.430).
+  - The 29-type cross-species value is shown alongside.
+  - The reading is given on the matched types. If the 29-type comparison reads differently, that is
+    stated.
