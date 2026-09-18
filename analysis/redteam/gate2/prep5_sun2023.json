@@ -1,0 +1,157 @@
+{
+ "source": "OMIX002605, https://download.cncb.ac.cn/OMIX/OMIX002605/",
+ "tarball_md5": {
+  "OMIX002605-03.tar.gz": "80108ac687515d138de987255a808dbb",
+  "OMIX002605-06.tar.gz": "61c834193b78a743683d1028f924d8c5",
+  "OMIX002605-14.tar.gz": "c61128bab49d04456e76629ed07f1ea7",
+  "OMIX002605-19.tar.gz": "05625eaa4404c366ef326fae88eda903",
+  "OMIX002605-31.tar.gz": "fac192b079e75b4fc4bd3607cfc181f0",
+  "OMIX002605-32.tar.gz": "2f4233ea3697f4227d1d97ce59b72dff",
+  "OMIX002605-44.tar.gz": "2bd74625aae35ab4f0602638b0ecc1ba",
+  "OMIX002605-73.tar.gz": "51bc462be53adc3c13b36d95720ed6aa"
+ },
+ "per_tissue": {
+  "liver": {
+   "dir": "YC-Liver",
+   "raw": 6792,
+   "after_qc": 6197
+  },
+  "spleen": {
+   "dir": "YC-Spleen",
+   "raw": 7446,
+   "after_qc": 7320
+  },
+  "bone_marrow": {
+   "dir": "YC-BM",
+   "raw": 9130,
+   "after_qc": 8962
+  },
+  "lung": {
+   "dir": "YC-Lung",
+   "raw": 9570,
+   "after_qc": 9238
+  },
+  "kidney": {
+   "dir": "YC-Kidney",
+   "raw": 7052,
+   "after_qc": 5738
+  },
+  "blood": {
+   "dir": "YC-Blood",
+   "raw": 8490,
+   "after_qc": 6902
+  },
+  "aorta": {
+   "dir": "YC-Artery",
+   "raw": 8846,
+   "after_qc": 7979
+  },
+  "intestine": {
+   "dir": "YC-Intestine",
+   "raw": 7956,
+   "after_qc": 7051
+  }
+ },
+ "type_counts_all": {
+  "B cell": 16252,
+  "granulocyte": 8769,
+  "endothelial cell": 6226,
+  "CD8-positive, alpha-beta T cell": 4677,
+  "T cell": 4426,
+  "fibroblast": 2754,
+  "monocyte": 2646,
+  "macrophage": 2063,
+  "CD4-positive, alpha-beta T cell": 2036,
+  "unassigned": 1925,
+  "epithelial cell": 1594,
+  "myeloid dendritic cell": 1425,
+  "hepatocyte": 1417,
+  "plasma cell": 1197,
+  "natural killer cell": 995,
+  "smooth muscle cell": 578,
+  "hematopoietic stem cell": 407
+ },
+ "usable_types": [
+  "B cell",
+  "CD4-positive, alpha-beta T cell",
+  "CD8-positive, alpha-beta T cell",
+  "T cell",
+  "endothelial cell",
+  "epithelial cell",
+  "fibroblast",
+  "granulocyte",
+  "hematopoietic stem cell",
+  "hepatocyte",
+  "macrophage",
+  "monocyte",
+  "myeloid dendritic cell",
+  "natural killer cell",
+  "plasma cell",
+  "smooth muscle cell"
+ ],
+ "cells_kept": 57462,
+ "genes_mapped": 15672,
+ "gate": {
+  "types_identical": false,
+  "n_types_rebuilt": 16,
+  "n_types_deposited": 15,
+  "missing_vs_deposited": [],
+  "extra_vs_deposited": [
+   "hematopoietic stem cell"
+  ],
+  "max_abs_diff": 0.49037824818420406,
+  "per_type_max_abs_diff": {
+   "B cell": 0.018725812044448842,
+   "CD4-positive, alpha-beta T cell": 0.08627734981842039,
+   "CD8-positive, alpha-beta T cell": 0.030301789233398546,
+   "T cell": 0.01707320156402581,
+   "endothelial cell": 0.16846969349365237,
+   "epithelial cell": 0.44000197384191897,
+   "fibroblast": 0.13104199539184602,
+   "granulocyte": 0.025210800567932123,
+   "hepatocyte": 1.7184448264373486e-07,
+   "macrophage": 0.2607441234436034,
+   "monocyte": 0.013092279040527455,
+   "myeloid dendritic cell": 0.12115191522521984,
+   "natural killer cell": 0.40089198163146955,
+   "plasma cell": 0.029371304925537522,
+   "smooth muscle cell": 0.49037824818420406
+  },
+  "tolerance": 1e-05,
+  "passed": false
+ },
+ "pipeline_log_tail": [
+  "  QC: 6,792 \u2192 6,197 cells (595 removed)",
+  "  QC: 7,446 \u2192 7,320 cells (126 removed)",
+  "  QC: 9,130 \u2192 8,962 cells (168 removed)",
+  "  QC: 9,570 \u2192 9,238 cells (332 removed)",
+  "  QC: 7,052 \u2192 5,738 cells (1,314 removed)",
+  "  QC: 8,490 \u2192 6,902 cells (1,588 removed)",
+  "  QC: 8,846 \u2192 7,979 cells (867 removed)",
+  "  QC: 7,956 \u2192 7,051 cells (905 removed)",
+  "  Annotating cell types via two-pass marker gene scoring...",
+  "  Pass 1: 46 clusters, 3 unassigned (2,333 cells)",
+  "    Cluster 33: 407 cells \u2192 hematopoietic stem cell (score=0.430)",
+  "  Pass 2: 1,926 cells still unassigned",
+  "  Hepatocyte rescue: 1417 liver cells with Alb > 0 \u2192 hepatocyte",
+  "",
+  "  Cell type annotation summary (46 clusters \u2192 17 types):",
+  "    B cell                                        16,252 cells",
+  "    granulocyte                                    8,769 cells",
+  "    endothelial cell                               6,226 cells",
+  "    CD8-positive, alpha-beta T cell                4,677 cells",
+  "    T cell                                         4,426 cells",
+  "    fibroblast                                     2,754 cells",
+  "    monocyte                                       2,646 cells",
+  "    macrophage                                     2,063 cells",
+  "    CD4-positive, alpha-beta T cell                2,036 cells",
+  "    unassigned                                     1,925 cells",
+  "    epithelial cell                                1,594 cells",
+  "    myeloid dendritic cell                         1,425 cells",
+  "    hepatocyte                                     1,417 cells",
+  "    plasma cell                                    1,197 cells",
+  "    natural killer cell                              995 cells",
+  "    smooth muscle cell                               578 cells",
+  "    hematopoietic stem cell                          407 cells"
+ ]
+}

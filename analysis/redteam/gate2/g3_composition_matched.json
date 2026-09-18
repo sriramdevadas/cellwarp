@@ -1,0 +1,2238 @@
+{
+ "cross_species": {
+  "shared_tissue_general": [
+   "adipose tissue",
+   "bone marrow",
+   "endocrine gland",
+   "exocrine gland",
+   "heart",
+   "kidney",
+   "large intestine",
+   "liver",
+   "lung",
+   "musculature",
+   "pancreas",
+   "respiratory system",
+   "skin of body",
+   "spleen",
+   "vasculature"
+  ],
+  "n_types": 29,
+  "types": [
+   "B cell",
+   "CD4-positive, alpha-beta T cell",
+   "CD8-positive, alpha-beta T cell",
+   "T cell",
+   "adventitial cell",
+   "basal cell",
+   "classical monocyte",
+   "endothelial cell",
+   "enterocyte of epithelium of large intestine",
+   "fibroblast",
+   "fibroblast of cardiac tissue",
+   "granulocyte",
+   "hematopoietic precursor cell",
+   "hematopoietic stem cell",
+   "hepatocyte",
+   "intermediate monocyte",
+   "large intestine goblet cell",
+   "luminal epithelial cell of mammary gland",
+   "macrophage",
+   "mature NK T cell",
+   "mesenchymal stem cell",
+   "mesenchymal stem cell of adipose tissue",
+   "monocyte",
+   "natural killer cell",
+   "non-classical monocyte",
+   "pancreatic acinar cell",
+   "pancreatic ductal cell",
+   "plasma cell",
+   "smooth muscle cell"
+  ],
+  "deposited_obs_null": 0.5222,
+  "tissue_matched_within_atlas_floor": 0.03,
+  "spaces": {
+   "log1p_cp10k": {
+    "composition_matched": {
+     "obs_null": 0.5051571753669677,
+     "p_value": 9.999000099990002e-05,
+     "pca_k": 29,
+     "distance": 53.12858050479068,
+     "null_median": 105.17237623358673,
+     "excess_over_tissue_matched_floor": 0.48985275811027595,
+     "per_type_residual": {
+      "B cell": 9.538971191010434,
+      "CD4-positive, alpha-beta T cell": 7.3641146852011055,
+      "CD8-positive, alpha-beta T cell": 5.550694744097468,
+      "T cell": 14.47968656560099,
+      "adventitial cell": 11.629173732579346,
+      "basal cell": 8.672482405750221,
+      "classical monocyte": 6.483951641555433,
+      "endothelial cell": 7.447689110766642,
+      "enterocyte of epithelium of large intestine": 11.133306664648424,
+      "fibroblast": 7.868432626261373,
+      "fibroblast of cardiac tissue": 12.612262861959104,
+      "granulocyte": 10.25647962901199,
+      "hematopoietic precursor cell": 16.196198331810887,
+      "hematopoietic stem cell": 14.191912008813723,
+      "hepatocyte": 5.295685574374281,
+      "intermediate monocyte": 7.637319800506132,
+      "large intestine goblet cell": 8.434412294391466,
+      "luminal epithelial cell of mammary gland": 9.28966803203722,
+      "macrophage": 12.627124313398076,
+      "mature NK T cell": 8.39752438981542,
+      "mesenchymal stem cell": 9.74417550536425,
+      "mesenchymal stem cell of adipose tissue": 9.16737785830687,
+      "monocyte": 6.300019507151528,
+      "natural killer cell": 8.535632501265908,
+      "non-classical monocyte": 5.378772663168373,
+      "pancreatic acinar cell": 13.721456414258844,
+      "pancreatic ductal cell": 7.03042256895455,
+      "plasma cell": 11.16347962465276,
+      "smooth muscle cell": 7.653035148250149
+     }
+    },
+    "unweighted_shared_tissue": {
+     "obs_null": 0.48941307948574025,
+     "p_value": 9.999000099990002e-05,
+     "pca_k": 28,
+     "distance": 51.591866673483814,
+     "null_median": 105.41579053770879,
+     "excess_over_tissue_matched_floor": 0.47362173142859826,
+     "per_type_residual": {
+      "B cell": 10.403651927407052,
+      "CD4-positive, alpha-beta T cell": 9.293639240570945,
+      "CD8-positive, alpha-beta T cell": 4.696880435548726,
+      "T cell": 11.723658374378047,
+      "adventitial cell": 8.137113238349052,
+      "basal cell": 8.251956761486623,
+      "classical monocyte": 6.625293393705917,
+      "endothelial cell": 5.5482239498798185,
+      "enterocyte of epithelium of large intestine": 11.021628298973589,
+      "fibroblast": 6.711041815724559,
+      "fibroblast of cardiac tissue": 11.52042666492136,
+      "granulocyte": 8.671592553113545,
+      "hematopoietic precursor cell": 16.954522361541507,
+      "hematopoietic stem cell": 14.86968987085359,
+      "hepatocyte": 5.346337581983044,
+      "intermediate monocyte": 7.1221808903970665,
+      "large intestine goblet cell": 8.61349471809998,
+      "luminal epithelial cell of mammary gland": 8.512592150905341,
+      "macrophage": 10.560054638089037,
+      "mature NK T cell": 8.761695481718393,
+      "mesenchymal stem cell": 8.621759360916315,
+      "mesenchymal stem cell of adipose tissue": 10.704249233034266,
+      "monocyte": 8.575489514315302,
+      "natural killer cell": 9.261604301606207,
+      "non-classical monocyte": 4.994426777422217,
+      "pancreatic acinar cell": 13.926199963977023,
+      "pancreatic ductal cell": 7.437390108930778,
+      "plasma cell": 11.174712625016198,
+      "smooth muscle cell": 7.353714619389842
+     }
+    }
+   },
+   "log2_cpm1": {
+    "composition_matched": {
+     "obs_null": 0.6030393369656314,
+     "p_value": 9.999000099990002e-05,
+     "pca_k": 28,
+     "distance": 327.93274701034204,
+     "null_median": 543.7999263206136,
+     "excess_over_tissue_matched_floor": 0.5907622030573519,
+     "per_type_residual": {
+      "B cell": 53.737571916660876,
+      "CD4-positive, alpha-beta T cell": 41.522156099979846,
+      "CD8-positive, alpha-beta T cell": 27.980161205065933,
+      "T cell": 74.4162695938762,
+      "adventitial cell": 60.33017380694513,
+      "basal cell": 42.52232782736426,
+      "classical monocyte": 30.866633003728243,
+      "endothelial cell": 53.6892160437607,
+      "enterocyte of epithelium of large intestine": 94.72609051621225,
+      "fibroblast": 41.19685117139082,
+      "fibroblast of cardiac tissue": 58.285684294438525,
+      "granulocyte": 74.24990872295285,
+      "hematopoietic precursor cell": 92.64808431203045,
+      "hematopoietic stem cell": 87.66441797912309,
+      "hepatocyte": 39.20329131747599,
+      "intermediate monocyte": 56.63949302785277,
+      "large intestine goblet cell": 61.62396425504901,
+      "luminal epithelial cell of mammary gland": 53.58255553473936,
+      "macrophage": 62.32863374001591,
+      "mature NK T cell": 41.30239810117012,
+      "mesenchymal stem cell": 52.39461324983111,
+      "mesenchymal stem cell of adipose tissue": 50.84733912404739,
+      "monocyte": 33.7181919658986,
+      "natural killer cell": 45.2897779261644,
+      "non-classical monocyte": 22.55295146841639,
+      "pancreatic acinar cell": 115.30487465090668,
+      "pancreatic ductal cell": 70.77932076358212,
+      "plasma cell": 72.21115593162824,
+      "smooth muscle cell": 43.86364414348277
+     }
+    },
+    "unweighted_shared_tissue": {
+     "obs_null": 0.5887905741655128,
+     "p_value": 9.999000099990002e-05,
+     "pca_k": 27,
+     "distance": 321.38124791464395,
+     "null_median": 545.8328682828092,
+     "excess_over_tissue_matched_floor": 0.5760727568716627,
+     "per_type_residual": {
+      "B cell": 56.09702314609822,
+      "CD4-positive, alpha-beta T cell": 41.3430683421095,
+      "CD8-positive, alpha-beta T cell": 27.587577275329377,
+      "T cell": 68.66256307074974,
+      "adventitial cell": 40.55588290403108,
+      "basal cell": 40.72871844940549,
+      "classical monocyte": 35.49245592217915,
+      "endothelial cell": 44.08700410427628,
+      "enterocyte of epithelium of large intestine": 99.86945150066762,
+      "fibroblast": 42.919404329478944,
+      "fibroblast of cardiac tissue": 58.417188582720485,
+      "granulocyte": 66.01698233313415,
+      "hematopoietic precursor cell": 90.58958825281952,
+      "hematopoietic stem cell": 89.95205745281586,
+      "hepatocyte": 39.06969614834,
+      "intermediate monocyte": 48.95698901332264,
+      "large intestine goblet cell": 62.20207502243576,
+      "luminal epithelial cell of mammary gland": 50.850736830284795,
+      "macrophage": 57.1309213908141,
+      "mature NK T cell": 40.605033543777104,
+      "mesenchymal stem cell": 48.667913879530396,
+      "mesenchymal stem cell of adipose tissue": 53.34481793946245,
+      "monocyte": 41.32184423332271,
+      "natural killer cell": 48.1627113821758,
+      "non-classical monocyte": 26.419649154349052,
+      "pancreatic acinar cell": 118.00701516934944,
+      "pancreatic ductal cell": 71.30936133605142,
+      "plasma cell": 64.27959001129358,
+      "smooth muscle cell": 46.7950685065896
+     }
+    }
+   }
+  },
+  "mixtures": {
+   "B cell": {
+    "T_i": [
+     "adipose tissue",
+     "exocrine gland",
+     "heart",
+     "kidney",
+     "liver",
+     "lung",
+     "spleen"
+    ],
+    "p_a": {
+     "adipose tissue": 0.39636913767019666,
+     "exocrine gland": 0.11649016641452345,
+     "heart": 0.0030257186081694403,
+     "kidney": 0.01664145234493192,
+     "liver": 0.0045385779122541605,
+     "lung": 0.012102874432677761,
+     "spleen": 0.4508320726172466
+    },
+    "p_b": {
+     "adipose tissue": 0.0668421052631579,
+     "exocrine gland": 0.05,
+     "heart": 0.01263157894736842,
+     "kidney": 0.09631578947368422,
+     "liver": 0.008947368421052631,
+     "lung": 0.05052631578947368,
+     "spleen": 0.7147368421052631
+    },
+    "q": {
+     "adipose tissue": 0.2316056214666773,
+     "exocrine gland": 0.08324508320726173,
+     "heart": 0.00782864877776893,
+     "kidney": 0.05647862090930807,
+     "liver": 0.006742973166653395,
+     "lung": 0.03131459511107572,
+     "spleen": 0.5827844573612548
+    }
+   },
+   "CD4-positive, alpha-beta T cell": {
+    "T_i": [
+     "adipose tissue",
+     "bone marrow",
+     "liver",
+     "lung",
+     "spleen"
+    ],
+    "p_a": {
+     "adipose tissue": 0.6170731707317073,
+     "bone marrow": 0.11463414634146342,
+     "liver": 0.007317073170731708,
+     "lung": 0.11463414634146342,
+     "spleen": 0.14634146341463414
+    },
+    "p_b": {
+     "adipose tissue": 0.2178965717606043,
+     "bone marrow": 0.16269610691458455,
+     "liver": 0.02440441603718768,
+     "lung": 0.35444509006391633,
+     "spleen": 0.24055781522370714
+    },
+    "q": {
+     "adipose tissue": 0.4174848712461558,
+     "bone marrow": 0.138665126628024,
+     "liver": 0.015860744603959694,
+     "lung": 0.23453961820268987,
+     "spleen": 0.19344963931917064
+    }
+   },
+   "CD8-positive, alpha-beta T cell": {
+    "T_i": [
+     "adipose tissue",
+     "liver",
+     "lung",
+     "spleen"
+    ],
+    "p_a": {
+     "adipose tissue": 0.266260162601626,
+     "liver": 0.06910569105691057,
+     "lung": 0.10975609756097561,
+     "spleen": 0.5548780487804879
+    },
+    "p_b": {
+     "adipose tissue": 0.23366013071895425,
+     "liver": 0.034858387799564274,
+     "lung": 0.5386710239651417,
+     "spleen": 0.19281045751633988
+    },
+    "q": {
+     "adipose tissue": 0.24996014666029012,
+     "liver": 0.051982039428237425,
+     "lung": 0.32421356076305863,
+     "spleen": 0.37384425314841385
+    }
+   },
+   "T cell": {
+    "T_i": [
+     "adipose tissue",
+     "exocrine gland",
+     "heart",
+     "kidney",
+     "liver",
+     "musculature",
+     "respiratory system",
+     "skin of body",
+     "spleen"
+    ],
+    "p_a": {
+     "adipose tissue": 0.09739714525608732,
+     "exocrine gland": 0.09739714525608732,
+     "heart": 0.0025188916876574307,
+     "kidney": 0.006717044500419815,
+     "liver": 0.005877413937867338,
+     "musculature": 0.03526448362720403,
+     "respiratory system": 0.0041981528127623844,
+     "skin of body": 0.7069689336691856,
+     "spleen": 0.0436607892527288
+    },
+    "p_b": {
+     "adipose tissue": 0.07494866529774127,
+     "exocrine gland": 0.2510266940451745,
+     "heart": 0.011806981519507187,
+     "kidney": 0.12422997946611909,
+     "liver": 0.002566735112936345,
+     "musculature": 0.10780287474332649,
+     "respiratory system": 0.023613963039014373,
+     "skin of body": 0.007186858316221766,
+     "spleen": 0.3968172484599589
+    },
+    "q": {
+     "adipose tissue": 0.08617290527691429,
+     "exocrine gland": 0.17421191965063093,
+     "heart": 0.007162936603582309,
+     "kidney": 0.06547351198326945,
+     "liver": 0.004222074525401841,
+     "musculature": 0.07153367918526526,
+     "respiratory system": 0.01390605792588838,
+     "skin of body": 0.3570778959927037,
+     "spleen": 0.22023901885634387
+    }
+   },
+   "adventitial cell": {
+    "T_i": [
+     "lung"
+    ],
+    "p_a": {
+     "lung": 1.0
+    },
+    "p_b": {
+     "lung": 1.0
+    },
+    "q": {
+     "lung": 1.0
+    }
+   },
+   "basal cell": {
+    "T_i": [
+     "exocrine gland"
+    ],
+    "p_a": {
+     "exocrine gland": 1.0
+    },
+    "p_b": {
+     "exocrine gland": 1.0
+    },
+    "q": {
+     "exocrine gland": 1.0
+    }
+   },
+   "classical monocyte": {
+    "T_i": [
+     "lung"
+    ],
+    "p_a": {
+     "lung": 1.0
+    },
+    "p_b": {
+     "lung": 1.0
+    },
+    "q": {
+     "lung": 1.0
+    }
+   },
+   "endothelial cell": {
+    "T_i": [
+     "adipose tissue",
+     "exocrine gland",
+     "musculature",
+     "pancreas",
+     "respiratory system"
+    ],
+    "p_a": {
+     "adipose tissue": 0.42707240293809023,
+     "exocrine gland": 0.18677859391395593,
+     "musculature": 0.20776495278069254,
+     "pancreas": 0.14060860440713535,
+     "respiratory system": 0.03777544596012592
+    },
+    "p_b": {
+     "adipose tissue": 0.24665856622114216,
+     "exocrine gland": 0.053462940461725394,
+     "musculature": 0.6208991494532199,
+     "pancreas": 0.0212636695018226,
+     "respiratory system": 0.057715674362089915
+    },
+    "q": {
+     "adipose tissue": 0.3368654845796162,
+     "exocrine gland": 0.12012076718784066,
+     "musculature": 0.4143320511169562,
+     "pancreas": 0.08093613695447897,
+     "respiratory system": 0.04774556016110792
+    }
+   },
+   "enterocyte of epithelium of large intestine": {
+    "T_i": [
+     "large intestine"
+    ],
+    "p_a": {
+     "large intestine": 1.0
+    },
+    "p_b": {
+     "large intestine": 1.0
+    },
+    "q": {
+     "large intestine": 1.0
+    }
+   },
+   "fibroblast": {
+    "T_i": [
+     "endocrine gland",
+     "respiratory system",
+     "skin of body"
+    ],
+    "p_a": {
+     "endocrine gland": 0.032,
+     "respiratory system": 0.28,
+     "skin of body": 0.688
+    },
+    "p_b": {
+     "endocrine gland": 0.022655426765015807,
+     "respiratory system": 0.9720758693361433,
+     "skin of body": 0.005268703898840885
+    },
+    "q": {
+     "endocrine gland": 0.027327713382507904,
+     "respiratory system": 0.6260379346680717,
+     "skin of body": 0.34663435194942044
+    }
+   },
+   "fibroblast of cardiac tissue": {
+    "T_i": [
+     "heart"
+    ],
+    "p_a": {
+     "heart": 1.0
+    },
+    "p_b": {
+     "heart": 1.0
+    },
+    "q": {
+     "heart": 1.0
+    }
+   },
+   "granulocyte": {
+    "T_i": [
+     "bone marrow",
+     "respiratory system"
+    ],
+    "p_a": {
+     "bone marrow": 0.9421364985163204,
+     "respiratory system": 0.057863501483679525
+    },
+    "p_b": {
+     "bone marrow": 0.9717544812601847,
+     "respiratory system": 0.028245518739815317
+    },
+    "q": {
+     "bone marrow": 0.9569454898882526,
+     "respiratory system": 0.04305451011174742
+    }
+   },
+   "hematopoietic precursor cell": {
+    "T_i": [
+     "bone marrow"
+    ],
+    "p_a": {
+     "bone marrow": 1.0
+    },
+    "p_b": {
+     "bone marrow": 1.0
+    },
+    "q": {
+     "bone marrow": 1.0
+    }
+   },
+   "hematopoietic stem cell": {
+    "T_i": [
+     "bone marrow"
+    ],
+    "p_a": {
+     "bone marrow": 1.0
+    },
+    "p_b": {
+     "bone marrow": 1.0
+    },
+    "q": {
+     "bone marrow": 1.0
+    }
+   },
+   "hepatocyte": {
+    "T_i": [
+     "liver"
+    ],
+    "p_a": {
+     "liver": 1.0
+    },
+    "p_b": {
+     "liver": 1.0
+    },
+    "q": {
+     "liver": 1.0
+    }
+   },
+   "intermediate monocyte": {
+    "T_i": [
+     "lung"
+    ],
+    "p_a": {
+     "lung": 1.0
+    },
+    "p_b": {
+     "lung": 1.0
+    },
+    "q": {
+     "lung": 1.0
+    }
+   },
+   "large intestine goblet cell": {
+    "T_i": [
+     "large intestine"
+    ],
+    "p_a": {
+     "large intestine": 1.0
+    },
+    "p_b": {
+     "large intestine": 1.0
+    },
+    "q": {
+     "large intestine": 1.0
+    }
+   },
+   "luminal epithelial cell of mammary gland": {
+    "T_i": [
+     "exocrine gland"
+    ],
+    "p_a": {
+     "exocrine gland": 1.0
+    },
+    "p_b": {
+     "exocrine gland": 1.0
+    },
+    "q": {
+     "exocrine gland": 1.0
+    }
+   },
+   "macrophage": {
+    "T_i": [
+     "adipose tissue",
+     "bone marrow",
+     "endocrine gland",
+     "exocrine gland",
+     "heart",
+     "kidney",
+     "musculature",
+     "respiratory system",
+     "skin of body",
+     "spleen",
+     "vasculature"
+    ],
+    "p_a": {
+     "adipose tissue": 0.4297597042513863,
+     "bone marrow": 0.009242144177449169,
+     "endocrine gland": 0.0166358595194085,
+     "exocrine gland": 0.07208872458410351,
+     "heart": 0.08410351201478743,
+     "kidney": 0.013863216266173753,
+     "musculature": 0.08502772643253234,
+     "respiratory system": 0.014787430683918669,
+     "skin of body": 0.0988909426987061,
+     "spleen": 0.06007393715341959,
+     "vasculature": 0.11552680221811461
+    },
+    "p_b": {
+     "adipose tissue": 0.02632937532266391,
+     "bone marrow": 0.14713474445018068,
+     "endocrine gland": 0.04491481672689726,
+     "exocrine gland": 0.055240061951471346,
+     "heart": 0.00980898296334538,
+     "kidney": 0.15952503871966958,
+     "musculature": 0.30356220960247804,
+     "respiratory system": 0.09654104284976768,
+     "skin of body": 0.003097573567372225,
+     "spleen": 0.1486835312338668,
+     "vasculature": 0.005162622612287042
+    },
+    "q": {
+     "adipose tissue": 0.2280445397870251,
+     "bone marrow": 0.07818844431381493,
+     "endocrine gland": 0.030775338123152883,
+     "exocrine gland": 0.06366439326778743,
+     "heart": 0.046956247489066405,
+     "kidney": 0.08669412749292167,
+     "musculature": 0.19429496801750518,
+     "respiratory system": 0.05566423676684318,
+     "skin of body": 0.050994258133039164,
+     "spleen": 0.10437873419364319,
+     "vasculature": 0.06034471241520083
+    }
+   },
+   "mature NK T cell": {
+    "T_i": [
+     "liver",
+     "lung",
+     "spleen"
+    ],
+    "p_a": {
+     "liver": 0.39557399723374825,
+     "lung": 0.07745504840940526,
+     "spleen": 0.5269709543568465
+    },
+    "p_b": {
+     "liver": 0.04776269482151835,
+     "lung": 0.13976872800402212,
+     "spleen": 0.8124685771744595
+    },
+    "q": {
+     "liver": 0.2216683460276333,
+     "lung": 0.10861188820671369,
+     "spleen": 0.6697197657656531
+    }
+   },
+   "mesenchymal stem cell": {
+    "T_i": [
+     "musculature"
+    ],
+    "p_a": {
+     "musculature": 1.0
+    },
+    "p_b": {
+     "musculature": 1.0
+    },
+    "q": {
+     "musculature": 1.0
+    }
+   },
+   "mesenchymal stem cell of adipose tissue": {
+    "T_i": [
+     "adipose tissue"
+    ],
+    "p_a": {
+     "adipose tissue": 1.0
+    },
+    "p_b": {
+     "adipose tissue": 1.0
+    },
+    "q": {
+     "adipose tissue": 1.0
+    }
+   },
+   "monocyte": {
+    "T_i": [
+     "bone marrow",
+     "heart"
+    ],
+    "p_a": {
+     "bone marrow": 0.8681318681318682,
+     "heart": 0.13186813186813187
+    },
+    "p_b": {
+     "bone marrow": 0.6545,
+     "heart": 0.3455
+    },
+    "q": {
+     "bone marrow": 0.7613159340659341,
+     "heart": 0.23868406593406594
+    }
+   },
+   "natural killer cell": {
+    "T_i": [
+     "adipose tissue",
+     "bone marrow",
+     "kidney",
+     "liver",
+     "lung",
+     "spleen"
+    ],
+    "p_a": {
+     "adipose tissue": 0.1111111111111111,
+     "bone marrow": 0.13333333333333333,
+     "kidney": 0.033777777777777775,
+     "liver": 0.09866666666666667,
+     "lung": 0.12977777777777777,
+     "spleen": 0.49333333333333335
+    },
+    "p_b": {
+     "adipose tissue": 0.0755,
+     "bone marrow": 0.186,
+     "kidney": 0.018,
+     "liver": 0.1745,
+     "lung": 0.372,
+     "spleen": 0.174
+    },
+    "q": {
+     "adipose tissue": 0.09330555555555556,
+     "bone marrow": 0.15966666666666668,
+     "kidney": 0.025888888888888885,
+     "liver": 0.13658333333333333,
+     "lung": 0.2508888888888889,
+     "spleen": 0.33366666666666667
+    }
+   },
+   "non-classical monocyte": {
+    "T_i": [
+     "lung"
+    ],
+    "p_a": {
+     "lung": 1.0
+    },
+    "p_b": {
+     "lung": 1.0
+    },
+    "q": {
+     "lung": 1.0
+    }
+   },
+   "pancreatic acinar cell": {
+    "T_i": [
+     "pancreas"
+    ],
+    "p_a": {
+     "pancreas": 1.0
+    },
+    "p_b": {
+     "pancreas": 1.0
+    },
+    "q": {
+     "pancreas": 1.0
+    }
+   },
+   "pancreatic ductal cell": {
+    "T_i": [
+     "pancreas"
+    ],
+    "p_a": {
+     "pancreas": 1.0
+    },
+    "p_b": {
+     "pancreas": 1.0
+    },
+    "q": {
+     "pancreas": 1.0
+    }
+   },
+   "plasma cell": {
+    "T_i": [
+     "bone marrow",
+     "kidney",
+     "lung",
+     "spleen"
+    ],
+    "p_a": {
+     "bone marrow": 0.26405867970660146,
+     "kidney": 0.0024449877750611247,
+     "lung": 0.019559902200488997,
+     "spleen": 0.7139364303178484
+    },
+    "p_b": {
+     "bone marrow": 0.2703523693803159,
+     "kidney": 0.19744835965978128,
+     "lung": 0.04495747266099635,
+     "spleen": 0.48724179829890646
+    },
+    "q": {
+     "bone marrow": 0.2672055245434587,
+     "kidney": 0.0999466737174212,
+     "lung": 0.03225868743074267,
+     "spleen": 0.6005891143083775
+    }
+   },
+   "smooth muscle cell": {
+    "T_i": [
+     "heart",
+     "musculature"
+    ],
+    "p_a": {
+     "heart": 0.9434697855750487,
+     "musculature": 0.056530214424951264
+    },
+    "p_b": {
+     "heart": 0.3163145539906103,
+     "musculature": 0.6836854460093896
+    },
+    "q": {
+     "heart": 0.6298921697828295,
+     "musculature": 0.3701078302171704
+    }
+   }
+  },
+  "cross_rule": {
+   "composition_matched_obs_null_log1p": 0.5051571753669677,
+   "reading": "composition contributes little; the 0.52 stands, floored",
+   "species_excess_over_0.03_floor": 0.48985275811027595
+  }
+ },
+ "same_species": {
+  "tissue_mapping_sun2023_to_tms": {
+   "liver": "liver",
+   "spleen": "spleen",
+   "bone_marrow": "bone marrow",
+   "lung": "lung",
+   "kidney": "kidney",
+   "aorta": "vasculature"
+  },
+  "gates": {
+   "cellhint": {
+    "types_identical": true,
+    "n_types_rebuilt": 22,
+    "n_types_deposited": 22,
+    "max_abs_diff": 4.440892098500626e-16,
+    "per_type_max_abs_diff": {
+     "cardiac muscle cell": 4.440892098500626e-16,
+     "neuron": 4.440892098500626e-16,
+     "endothelial cell": 2.220446049250313e-16,
+     "epithelial cell": 4.440892098500626e-16,
+     "CD4-positive, alpha-beta T cell": 4.440892098500626e-16,
+     "fibroblast": 2.220446049250313e-16,
+     "oligodendrocyte": 4.440892098500626e-16,
+     "macrophage": 4.440892098500626e-16,
+     "CD8-positive, alpha-beta T cell": 4.440892098500626e-16,
+     "pericyte": 2.220446049250313e-16,
+     "natural killer cell": 4.440892098500626e-16,
+     "monocyte": 4.440892098500626e-16,
+     "B cell": 4.440892098500626e-16,
+     "T cell": 4.440892098500626e-16,
+     "hepatocyte": 4.440892098500626e-16,
+     "astrocyte": 4.440892098500626e-16,
+     "plasma cell": 4.440892098500626e-16,
+     "smooth muscle cell": 2.220446049250313e-16,
+     "myeloid dendritic cell": 4.440892098500626e-16,
+     "mast cell": 4.440892098500626e-16,
+     "cholangiocyte": 2.220446049250313e-16,
+     "neutrophil": 4.440892098500626e-16
+    },
+    "tolerance": 1e-05,
+    "passed": true
+   },
+   "sun2023": {
+    "types_identical": false,
+    "n_types_rebuilt": 16,
+    "n_types_deposited": 15,
+    "missing_vs_deposited": [],
+    "extra_vs_deposited": [
+     "hematopoietic stem cell"
+    ],
+    "max_abs_diff": 0.49037824818420406,
+    "per_type_max_abs_diff": {
+     "B cell": 0.018725812044448842,
+     "CD4-positive, alpha-beta T cell": 0.08627734981842039,
+     "CD8-positive, alpha-beta T cell": 0.030301789233398546,
+     "T cell": 0.01707320156402581,
+     "endothelial cell": 0.16846969349365237,
+     "epithelial cell": 0.44000197384191897,
+     "fibroblast": 0.13104199539184602,
+     "granulocyte": 0.025210800567932123,
+     "hepatocyte": 1.7184448264373486e-07,
+     "macrophage": 0.2607441234436034,
+     "monocyte": 0.013092279040527455,
+     "myeloid dendritic cell": 0.12115191522521984,
+     "natural killer cell": 0.40089198163146955,
+     "plasma cell": 0.029371304925537522,
+     "smooth muscle cell": 0.49037824818420406
+    },
+    "tolerance": 1e-05,
+    "passed": false
+   }
+  },
+  "ts_vs_cellhint": {
+   "pair": "TS vs CellHint",
+   "shared_tissues": [
+    "blood",
+    "colon",
+    "heart",
+    "kidney",
+    "large intestine",
+    "liver",
+    "lung",
+    "lymph node",
+    "pancreas",
+    "respiratory system",
+    "small intestine"
+   ],
+   "types_considered": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "T cell",
+    "endothelial cell",
+    "epithelial cell",
+    "fibroblast",
+    "hepatocyte",
+    "macrophage",
+    "monocyte",
+    "myeloid dendritic cell",
+    "natural killer cell",
+    "neutrophil",
+    "plasma cell",
+    "smooth muscle cell"
+   ],
+   "types": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "T cell",
+    "endothelial cell",
+    "fibroblast",
+    "hepatocyte",
+    "macrophage",
+    "monocyte",
+    "myeloid dendritic cell",
+    "natural killer cell",
+    "plasma cell",
+    "smooth muscle cell"
+   ],
+   "n_types": 13,
+   "per_type_tissues": {
+    "B cell": {
+     "T_i": [
+      "blood",
+      "colon",
+      "kidney",
+      "large intestine",
+      "liver",
+      "lung",
+      "lymph node",
+      "respiratory system",
+      "small intestine"
+     ],
+     "cells": [
+      1092,
+      22597
+     ]
+    },
+    "CD4-positive, alpha-beta T cell": {
+     "T_i": [
+      "blood",
+      "colon",
+      "large intestine",
+      "liver",
+      "lung",
+      "lymph node",
+      "respiratory system",
+      "small intestine"
+     ],
+     "cells": [
+      1141,
+      24577
+     ]
+    },
+    "CD8-positive, alpha-beta T cell": {
+     "T_i": [
+      "blood",
+      "colon",
+      "large intestine",
+      "liver",
+      "lung",
+      "lymph node",
+      "respiratory system",
+      "small intestine"
+     ],
+     "cells": [
+      762,
+      24308
+     ]
+    },
+    "T cell": {
+     "T_i": [
+      "heart",
+      "kidney",
+      "liver",
+      "lymph node"
+     ],
+     "cells": [
+      418,
+      14732
+     ]
+    },
+    "endothelial cell": {
+     "T_i": [
+      "heart",
+      "kidney",
+      "liver",
+      "lymph node",
+      "pancreas",
+      "respiratory system"
+     ],
+     "cells": [
+      312,
+      16077
+     ]
+    },
+    "epithelial cell": {
+     "T_i": [],
+     "cells": [
+      0,
+      0
+     ]
+    },
+    "fibroblast": {
+     "T_i": [
+      "colon",
+      "heart",
+      "large intestine",
+      "liver",
+      "respiratory system",
+      "small intestine"
+     ],
+     "cells": [
+      179,
+      7201
+     ]
+    },
+    "hepatocyte": {
+     "T_i": [
+      "liver"
+     ],
+     "cells": [
+      2000,
+      3568
+     ]
+    },
+    "macrophage": {
+     "T_i": [
+      "liver",
+      "lung",
+      "lymph node",
+      "pancreas",
+      "respiratory system",
+      "small intestine"
+     ],
+     "cells": [
+      691,
+      10876
+     ]
+    },
+    "monocyte": {
+     "T_i": [
+      "blood",
+      "colon",
+      "kidney",
+      "large intestine",
+      "liver",
+      "lung",
+      "lymph node",
+      "respiratory system",
+      "small intestine"
+     ],
+     "cells": [
+      985,
+      16295
+     ]
+    },
+    "myeloid dendritic cell": {
+     "T_i": [
+      "blood",
+      "colon",
+      "large intestine",
+      "liver",
+      "lung",
+      "lymph node",
+      "respiratory system",
+      "small intestine"
+     ],
+     "cells": [
+      264,
+      12819
+     ]
+    },
+    "natural killer cell": {
+     "T_i": [
+      "blood",
+      "heart",
+      "kidney",
+      "large intestine",
+      "liver",
+      "lung",
+      "lymph node",
+      "respiratory system",
+      "small intestine"
+     ],
+     "cells": [
+      979,
+      21616
+     ]
+    },
+    "neutrophil": {
+     "T_i": [
+      "liver"
+     ],
+     "cells": [
+      22,
+      2885
+     ]
+    },
+    "plasma cell": {
+     "T_i": [
+      "blood",
+      "colon",
+      "large intestine",
+      "liver",
+      "lung",
+      "lymph node",
+      "respiratory system",
+      "small intestine"
+     ],
+     "cells": [
+      888,
+      9493
+     ]
+    },
+    "smooth muscle cell": {
+     "T_i": [
+      "heart",
+      "respiratory system"
+     ],
+     "cells": [
+      498,
+      4914
+     ]
+    }
+   },
+   "mixtures": {
+    "B cell": {
+     "T_i": [
+      "blood",
+      "colon",
+      "kidney",
+      "large intestine",
+      "liver",
+      "lung",
+      "lymph node",
+      "respiratory system",
+      "small intestine"
+     ],
+     "p_a": {
+      "blood": 0.054945054945054944,
+      "colon": 0.023809523809523808,
+      "kidney": 0.010073260073260074,
+      "large intestine": 0.007326007326007326,
+      "liver": 0.0027472527472527475,
+      "lung": 0.007326007326007326,
+      "lymph node": 0.8736263736263736,
+      "respiratory system": 0.011904761904761904,
+      "small intestine": 0.008241758241758242
+     },
+     "p_b": {
+      "blood": 0.22117980262866752,
+      "colon": 0.19825640571757314,
+      "kidney": 0.045625525512236136,
+      "large intestine": 0.005443200424835155,
+      "liver": 0.09492410496968624,
+      "lung": 0.17626233570827987,
+      "lymph node": 0.21418772403416383,
+      "respiratory system": 0.03615524184626278,
+      "small intestine": 0.007965659158295349
+     },
+     "q": {
+      "blood": 0.13806242878686123,
+      "colon": 0.11103296476354847,
+      "kidney": 0.027849392792748104,
+      "large intestine": 0.006384603875421241,
+      "liver": 0.0488356788584695,
+      "lung": 0.0917941715171436,
+      "lymph node": 0.5439070488302687,
+      "respiratory system": 0.024030001875512342,
+      "small intestine": 0.008103708700026795
+     }
+    },
+    "CD4-positive, alpha-beta T cell": {
+     "T_i": [
+      "blood",
+      "colon",
+      "large intestine",
+      "liver",
+      "lung",
+      "lymph node",
+      "respiratory system",
+      "small intestine"
+     ],
+     "p_a": {
+      "blood": 0.08676599474145487,
+      "colon": 0.03242769500438212,
+      "large intestine": 0.04995617879053462,
+      "liver": 0.0026292725679228747,
+      "lung": 0.04119193689745837,
+      "lymph node": 0.6993865030674846,
+      "respiratory system": 0.0026292725679228747,
+      "small intestine": 0.08501314636283962
+     },
+     "p_b": {
+      "blood": 0.20340155429873458,
+      "colon": 0.19501973389754648,
+      "large intestine": 0.0042315986491435085,
+      "liver": 0.19229360784473287,
+      "lung": 0.18403385278919315,
+      "lymph node": 0.20327948895308623,
+      "respiratory system": 0.01660088700817838,
+      "small intestine": 0.0011392765593847907
+     },
+     "q": {
+      "blood": 0.14508377452009472,
+      "colon": 0.1137237144509643,
+      "large intestine": 0.027093888719839063,
+      "liver": 0.09746144020632787,
+      "lung": 0.11261289484332576,
+      "lymph node": 0.4513329960102854,
+      "respiratory system": 0.009615079788050627,
+      "small intestine": 0.04307621146111221
+     }
+    },
+    "CD8-positive, alpha-beta T cell": {
+     "T_i": [
+      "blood",
+      "colon",
+      "large intestine",
+      "liver",
+      "lung",
+      "lymph node",
+      "respiratory system",
+      "small intestine"
+     ],
+     "p_a": {
+      "blood": 0.17060367454068243,
+      "colon": 0.024934383202099737,
+      "large intestine": 0.06692913385826772,
+      "liver": 0.04461942257217848,
+      "lung": 0.07086614173228346,
+      "lymph node": 0.4776902887139108,
+      "respiratory system": 0.03543307086614173,
+      "small intestine": 0.1089238845144357
+     },
+     "p_b": {
+      "blood": 0.20524107289781143,
+      "colon": 0.1839312160605562,
+      "large intestine": 0.0010284679940760243,
+      "liver": 0.19141846305742966,
+      "lung": 0.17866545993088695,
+      "lymph node": 0.2043360210630245,
+      "respiratory system": 0.024354122099720255,
+      "small intestine": 0.011025176896494982
+     },
+     "q": {
+      "blood": 0.18792237371924692,
+      "colon": 0.10443279963132797,
+      "large intestine": 0.03397880092617187,
+      "liver": 0.11801894281480407,
+      "lung": 0.1247658008315852,
+      "lymph node": 0.3410131548884676,
+      "respiratory system": 0.029893596482930995,
+      "small intestine": 0.059974530705465344
+     }
+    },
+    "T cell": {
+     "T_i": [
+      "heart",
+      "kidney",
+      "liver",
+      "lymph node"
+     ],
+     "p_a": {
+      "heart": 0.007177033492822967,
+      "kidney": 0.019138755980861243,
+      "liver": 0.01674641148325359,
+      "lymph node": 0.9569377990430622
+     },
+     "p_b": {
+      "heart": 0.31978007059462393,
+      "kidney": 0.2576703774097203,
+      "liver": 0.3186261200108607,
+      "lymph node": 0.103923431984795
+     },
+     "q": {
+      "heart": 0.16347855204372344,
+      "kidney": 0.13840456669529078,
+      "liver": 0.16768626574705714,
+      "lymph node": 0.5304306155139286
+     }
+    },
+    "endothelial cell": {
+     "T_i": [
+      "heart",
+      "kidney",
+      "liver",
+      "lymph node",
+      "pancreas",
+      "respiratory system"
+     ],
+     "p_a": {
+      "heart": 0.05448717948717949,
+      "kidney": 0.01282051282051282,
+      "liver": 0.3717948717948718,
+      "lymph node": 0.016025641025641024,
+      "pancreas": 0.42948717948717946,
+      "respiratory system": 0.11538461538461539
+     },
+     "p_b": {
+      "heart": 0.2948933258692542,
+      "kidney": 0.22709460720283636,
+      "liver": 0.2761087267525036,
+      "lymph node": 0.04795670834110841,
+      "pancreas": 0.12483672326926665,
+      "respiratory system": 0.02910990856503079
+     },
+     "q": {
+      "heart": 0.17469025267821686,
+      "kidney": 0.1199575600116746,
+      "liver": 0.32395179927368767,
+      "lymph node": 0.031991174683374715,
+      "pancreas": 0.2771619513782231,
+      "respiratory system": 0.07224726197482309
+     }
+    },
+    "fibroblast": {
+     "T_i": [
+      "colon",
+      "heart",
+      "large intestine",
+      "liver",
+      "respiratory system",
+      "small intestine"
+     ],
+     "p_a": {
+      "colon": 0.17318435754189945,
+      "heart": 0.44692737430167595,
+      "large intestine": 0.12849162011173185,
+      "liver": 0.0111731843575419,
+      "respiratory system": 0.19553072625698323,
+      "small intestine": 0.0446927374301676
+     },
+     "p_b": {
+      "colon": 0.06124149423691154,
+      "heart": 0.6790723510623524,
+      "large intestine": 0.0012498264129981948,
+      "liver": 0.17261491459519512,
+      "respiratory system": 0.08207193445354811,
+      "small intestine": 0.003749479238994584
+     },
+     "q": {
+      "colon": 0.11721292588940549,
+      "heart": 0.5629998626820142,
+      "large intestine": 0.06487072326236502,
+      "liver": 0.0918940494763685,
+      "respiratory system": 0.13880133035526568,
+      "small intestine": 0.02422110833458109
+     }
+    },
+    "hepatocyte": {
+     "T_i": [
+      "liver"
+     ],
+     "p_a": {
+      "liver": 1.0
+     },
+     "p_b": {
+      "liver": 1.0
+     },
+     "q": {
+      "liver": 1.0
+     }
+    },
+    "macrophage": {
+     "T_i": [
+      "liver",
+      "lung",
+      "lymph node",
+      "pancreas",
+      "respiratory system",
+      "small intestine"
+     ],
+     "p_a": {
+      "liver": 0.1345875542691751,
+      "lung": 0.6801736613603473,
+      "lymph node": 0.085383502170767,
+      "pancreas": 0.06512301013024602,
+      "respiratory system": 0.023154848046309694,
+      "small intestine": 0.011577424023154847
+     },
+     "p_b": {
+      "liver": 0.44235012872379553,
+      "lung": 0.403641044501655,
+      "lymph node": 0.04928282456785583,
+      "pancreas": 0.04845531445384332,
+      "respiratory system": 0.036778227289444645,
+      "small intestine": 0.019492460463405664
+     },
+     "q": {
+      "liver": 0.28846884149648533,
+      "lung": 0.5419073529310011,
+      "lymph node": 0.06733316336931142,
+      "pancreas": 0.05678916229204467,
+      "respiratory system": 0.02996653766787717,
+      "small intestine": 0.015534942243280257
+     }
+    },
+    "monocyte": {
+     "T_i": [
+      "blood",
+      "colon",
+      "kidney",
+      "large intestine",
+      "liver",
+      "lung",
+      "lymph node",
+      "respiratory system",
+      "small intestine"
+     ],
+     "p_a": {
+      "blood": 0.7431472081218274,
+      "colon": 0.0020304568527918783,
+      "kidney": 0.0040609137055837565,
+      "large intestine": 0.0010152284263959391,
+      "liver": 0.13807106598984772,
+      "lung": 0.04365482233502538,
+      "lymph node": 0.05482233502538071,
+      "respiratory system": 0.006091370558375634,
+      "small intestine": 0.007106598984771574
+     },
+     "p_b": {
+      "blood": 0.30432648051549555,
+      "colon": 0.02908867750843817,
+      "kidney": 0.04841976066278,
+      "large intestine": 0.000368211107701749,
+      "liver": 0.30359005830009206,
+      "lung": 0.2477447069653268,
+      "lymph node": 0.011537281374654802,
+      "respiratory system": 0.053881558760355934,
+      "small intestine": 0.0010432648051549554
+     },
+     "q": {
+      "blood": 0.5237368443186615,
+      "colon": 0.015559567180615025,
+      "kidney": 0.026240337184181877,
+      "large intestine": 0.0006917197670488441,
+      "liver": 0.22083056214496988,
+      "lung": 0.1456997646501761,
+      "lymph node": 0.03317980820001776,
+      "respiratory system": 0.029986464659365785,
+      "small intestine": 0.0040749318949632645
+     }
+    },
+    "myeloid dendritic cell": {
+     "T_i": [
+      "blood",
+      "colon",
+      "large intestine",
+      "liver",
+      "lung",
+      "lymph node",
+      "respiratory system",
+      "small intestine"
+     ],
+     "p_a": {
+      "blood": 0.003787878787878788,
+      "colon": 0.13636363636363635,
+      "large intestine": 0.015151515151515152,
+      "liver": 0.21212121212121213,
+      "lung": 0.125,
+      "lymph node": 0.4621212121212121,
+      "respiratory system": 0.003787878787878788,
+      "small intestine": 0.041666666666666664
+     },
+     "p_b": {
+      "blood": 0.38989000702082843,
+      "colon": 0.08432795069818239,
+      "large intestine": 0.0005460644356034012,
+      "liver": 0.29269053748342305,
+      "lung": 0.15796864029955535,
+      "lymph node": 0.034636087058272876,
+      "respiratory system": 0.032295810905686874,
+      "small intestine": 0.007644902098447617
+     },
+     "q": {
+      "blood": 0.1968389429043536,
+      "colon": 0.11034579353090937,
+      "large intestine": 0.007848789793559276,
+      "liver": 0.2524058748023176,
+      "lung": 0.1414843201497777,
+      "lymph node": 0.24837864958974248,
+      "respiratory system": 0.018041844846782833,
+      "small intestine": 0.02465578438255714
+     }
+    },
+    "natural killer cell": {
+     "T_i": [
+      "blood",
+      "heart",
+      "kidney",
+      "large intestine",
+      "liver",
+      "lung",
+      "lymph node",
+      "respiratory system",
+      "small intestine"
+     ],
+     "p_a": {
+      "blood": 0.432073544433095,
+      "heart": 0.02349336057201226,
+      "kidney": 0.03881511746680286,
+      "large intestine": 0.0010214504596527069,
+      "liver": 0.11338100102145046,
+      "lung": 0.1491317671092952,
+      "lymph node": 0.21654749744637386,
+      "respiratory system": 0.007150153217568948,
+      "small intestine": 0.018386108273748723
+     },
+     "p_b": {
+      "blood": 0.23066247224278313,
+      "heart": 0.18130088823094004,
+      "kidney": 0.05773501110288675,
+      "large intestine": 0.0003238341968911917,
+      "liver": 0.20188749074759438,
+      "lung": 0.19619726128793485,
+      "lymph node": 0.10020355292376018,
+      "respiratory system": 0.03131939304219097,
+      "small intestine": 0.0003700962250185048
+     },
+     "q": {
+      "blood": 0.33136800833793906,
+      "heart": 0.10239712440147615,
+      "kidney": 0.04827506428484481,
+      "large intestine": 0.0006726423282719493,
+      "liver": 0.1576342458845224,
+      "lung": 0.17266451419861503,
+      "lymph node": 0.15837552518506703,
+      "respiratory system": 0.019234773129879958,
+      "small intestine": 0.009378102249383614
+     }
+    },
+    "plasma cell": {
+     "T_i": [
+      "blood",
+      "colon",
+      "large intestine",
+      "liver",
+      "lung",
+      "lymph node",
+      "respiratory system",
+      "small intestine"
+     ],
+     "p_a": {
+      "blood": 0.07094594594594594,
+      "colon": 0.21734234234234234,
+      "large intestine": 0.037162162162162164,
+      "liver": 0.060810810810810814,
+      "lung": 0.009009009009009009,
+      "lymph node": 0.5213963963963963,
+      "respiratory system": 0.02252252252252252,
+      "small intestine": 0.060810810810810814
+     },
+     "p_b": {
+      "blood": 0.058780153797535026,
+      "colon": 0.45317602443906035,
+      "large intestine": 0.0022121563257136837,
+      "liver": 0.18371431581165068,
+      "lung": 0.12367007268513641,
+      "lymph node": 0.15190140103233962,
+      "respiratory system": 0.01885599915727378,
+      "small intestine": 0.007689876751290425
+     },
+     "q": {
+      "blood": 0.06486304987174049,
+      "colon": 0.3352591833907014,
+      "large intestine": 0.019687159243937925,
+      "liver": 0.12226256331123075,
+      "lung": 0.0663395408470727,
+      "lymph node": 0.336648898714368,
+      "respiratory system": 0.020689260839898152,
+      "small intestine": 0.03425034378105062
+     }
+    },
+    "smooth muscle cell": {
+     "T_i": [
+      "heart",
+      "respiratory system"
+     ],
+     "p_a": {
+      "heart": 0.9718875502008032,
+      "respiratory system": 0.028112449799196786
+     },
+     "p_b": {
+      "heart": 0.9607244607244607,
+      "respiratory system": 0.03927553927553928
+     },
+     "q": {
+      "heart": 0.966306005462632,
+      "respiratory system": 0.03369399453736803
+     }
+    }
+   },
+   "composition_matched": {
+    "obs_null": 0.4582551720764029,
+    "p_value": 9.999000099990002e-05,
+    "pca_k": 12,
+    "distance": 27.85263597368143,
+    "null_median": 60.77975257208375,
+    "excess_over_tissue_matched_floor": 0.44150017739835345,
+    "per_type_residual": {
+     "B cell": 6.594556869769689,
+     "CD4-positive, alpha-beta T cell": 5.6071436090137015,
+     "CD8-positive, alpha-beta T cell": 4.69413366990413,
+     "T cell": 11.702472010277003,
+     "endothelial cell": 6.98568071808871,
+     "fibroblast": 8.225766647781654,
+     "hepatocyte": 9.633793479907316,
+     "macrophage": 5.348690963778445,
+     "monocyte": 6.290611882918184,
+     "myeloid dendritic cell": 12.054717685956957,
+     "natural killer cell": 4.436860157574262,
+     "plasma cell": 6.164937040812125,
+     "smooth muscle cell": 7.835605391826039
+    }
+   },
+   "unweighted_shared_tissue": {
+    "obs_null": 0.5006698302523568,
+    "p_value": 9.999000099990002e-05,
+    "pca_k": 12,
+    "distance": 31.604257887073516,
+    "null_median": 63.123951109943576,
+    "excess_over_tissue_matched_floor": 0.485226629126141,
+    "per_type_residual": {
+     "B cell": 5.53923819865759,
+     "CD4-positive, alpha-beta T cell": 6.082241681095451,
+     "CD8-positive, alpha-beta T cell": 4.976505221742282,
+     "T cell": 18.45629963406784,
+     "endothelial cell": 6.403368505955527,
+     "fibroblast": 10.9321740435992,
+     "hepatocyte": 10.197066695199702,
+     "macrophage": 6.511762501567889,
+     "monocyte": 6.960760727730943,
+     "myeloid dendritic cell": 8.46774704336185,
+     "natural killer cell": 6.3021626292198984,
+     "plasma cell": 5.38833088596705,
+     "smooth muscle cell": 8.363409678637924
+    }
+   },
+   "cross_species_on_same_types": {
+    "types": [
+     "B cell",
+     "CD4-positive, alpha-beta T cell",
+     "CD8-positive, alpha-beta T cell",
+     "T cell",
+     "endothelial cell",
+     "fibroblast",
+     "hepatocyte",
+     "macrophage",
+     "monocyte",
+     "natural killer cell",
+     "plasma cell",
+     "smooth muscle cell"
+    ],
+    "n_types": 12,
+    "obs_null": 0.3907698582670979,
+    "p_value": 9.999000099990002e-05,
+    "pca_k": 14,
+    "distance": 22.366092110800373,
+    "null_median": 57.235970578653905,
+    "excess_over_tissue_matched_floor": 0.37192768893515255,
+    "per_type_residual": {
+     "B cell": 5.554444706838925,
+     "CD4-positive, alpha-beta T cell": 6.373616401397113,
+     "CD8-positive, alpha-beta T cell": 5.018837444929164,
+     "T cell": 10.687686481396621,
+     "endothelial cell": 5.960272491836688,
+     "fibroblast": 5.805235904078315,
+     "hepatocyte": 2.1201812754501557,
+     "macrophage": 8.126082745104931,
+     "monocyte": 4.445020581747063,
+     "natural killer cell": 7.40716212579412,
+     "plasma cell": 6.8758453998906885,
+     "smooth muscle cell": 5.262732413766424
+    }
+   },
+   "rule": {
+    "same_species_composition_matched": 0.4582551720764029,
+    "cross_species_matched_types": 0.3907698582670979,
+    "cross_species_29_types": 0.5051571753669677,
+    "protocol_dominates_matched_types": true,
+    "protocol_dominates_vs_29_types": false
+   }
+  },
+  "tms_vs_sun2023": {
+   "pair": "TMS vs Sun2023",
+   "shared_tissues": [
+    "bone marrow",
+    "kidney",
+    "liver",
+    "lung",
+    "spleen",
+    "vasculature"
+   ],
+   "types_considered": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "T cell",
+    "endothelial cell",
+    "epithelial cell",
+    "fibroblast",
+    "granulocyte",
+    "hepatocyte",
+    "macrophage",
+    "monocyte",
+    "myeloid dendritic cell",
+    "natural killer cell",
+    "plasma cell",
+    "smooth muscle cell"
+   ],
+   "types": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "T cell",
+    "granulocyte",
+    "hepatocyte",
+    "macrophage",
+    "monocyte",
+    "myeloid dendritic cell",
+    "natural killer cell",
+    "plasma cell"
+   ],
+   "n_types": 11,
+   "per_type_tissues": {
+    "B cell": {
+     "T_i": [
+      "kidney",
+      "liver",
+      "lung",
+      "spleen"
+     ],
+     "cells": [
+      1654,
+      6203
+     ]
+    },
+    "CD4-positive, alpha-beta T cell": {
+     "T_i": [
+      "bone marrow",
+      "liver",
+      "lung",
+      "spleen"
+     ],
+     "cells": [
+      1346,
+      1299
+     ]
+    },
+    "CD8-positive, alpha-beta T cell": {
+     "T_i": [
+      "liver",
+      "lung",
+      "spleen"
+     ],
+     "cells": [
+      1407,
+      2114
+     ]
+    },
+    "T cell": {
+     "T_i": [
+      "kidney",
+      "liver",
+      "lung",
+      "spleen"
+     ],
+     "cells": [
+      1064,
+      2464
+     ]
+    },
+    "endothelial cell": {
+     "T_i": [],
+     "cells": [
+      0,
+      0
+     ]
+    },
+    "epithelial cell": {
+     "T_i": [],
+     "cells": [
+      0,
+      0
+     ]
+    },
+    "fibroblast": {
+     "T_i": [
+      "kidney"
+     ],
+     "cells": [
+      102,
+      13
+     ]
+    },
+    "granulocyte": {
+     "T_i": [
+      "bone marrow",
+      "spleen"
+     ],
+     "cells": [
+      1948,
+      6516
+     ]
+    },
+    "hepatocyte": {
+     "T_i": [
+      "liver"
+     ],
+     "cells": [
+      2000,
+      1417
+     ]
+    },
+    "macrophage": {
+     "T_i": [
+      "bone marrow",
+      "kidney",
+      "spleen",
+      "vasculature"
+     ],
+     "cells": [
+      892,
+      1372
+     ]
+    },
+    "monocyte": {
+     "T_i": [
+      "bone marrow"
+     ],
+     "cells": [
+      1309,
+      495
+     ]
+    },
+    "myeloid dendritic cell": {
+     "T_i": [
+      "lung"
+     ],
+     "cells": [
+      618,
+      476
+     ]
+    },
+    "natural killer cell": {
+     "T_i": [
+      "bone marrow",
+      "kidney",
+      "liver",
+      "lung",
+      "spleen"
+     ],
+     "cells": [
+      1849,
+      846
+     ]
+    },
+    "plasma cell": {
+     "T_i": [
+      "bone marrow",
+      "kidney",
+      "lung",
+      "spleen"
+     ],
+     "cells": [
+      1646,
+      136
+     ]
+    },
+    "smooth muscle cell": {
+     "T_i": [],
+     "cells": [
+      0,
+      0
+     ]
+    }
+   },
+   "mixtures": {
+    "B cell": {
+     "T_i": [
+      "kidney",
+      "liver",
+      "lung",
+      "spleen"
+     ],
+     "p_a": {
+      "kidney": 0.11064087061668681,
+      "liver": 0.010278113663845224,
+      "lung": 0.05804111245465538,
+      "spleen": 0.8210399032648126
+     },
+     "p_b": {
+      "kidney": 0.031758826374335,
+      "liver": 0.031113977107851038,
+      "lung": 0.28840883443495086,
+      "spleen": 0.6487183620828632
+     },
+     "q": {
+      "kidney": 0.0711998484955109,
+      "liver": 0.02069604538584813,
+      "lung": 0.17322497344480312,
+      "spleen": 0.7348791326738379
+     }
+    },
+    "CD4-positive, alpha-beta T cell": {
+     "T_i": [
+      "bone marrow",
+      "liver",
+      "lung",
+      "spleen"
+     ],
+     "p_a": {
+      "bone marrow": 0.20802377414561665,
+      "liver": 0.031203566121842496,
+      "lung": 0.45319465081723626,
+      "spleen": 0.3075780089153046
+     },
+     "p_b": {
+      "bone marrow": 0.04157043879907621,
+      "liver": 0.012317167051578136,
+      "lung": 0.36566589684372597,
+      "spleen": 0.5804464973056197
+     },
+     "q": {
+      "bone marrow": 0.12479710647234643,
+      "liver": 0.021760366586710315,
+      "lung": 0.40943027383048114,
+      "spleen": 0.44401225311046216
+     }
+    },
+    "CD8-positive, alpha-beta T cell": {
+     "T_i": [
+      "liver",
+      "lung",
+      "spleen"
+     ],
+     "p_a": {
+      "liver": 0.04548685145700071,
+      "lung": 0.7029140014214641,
+      "spleen": 0.2515991471215352
+     },
+     "p_b": {
+      "liver": 0.023178807947019868,
+      "lung": 0.5151371807000946,
+      "spleen": 0.4616840113528855
+     },
+     "q": {
+      "liver": 0.03433282970201029,
+      "lung": 0.6090255910607794,
+      "spleen": 0.35664157923721035
+     }
+    },
+    "T cell": {
+     "T_i": [
+      "kidney",
+      "liver",
+      "lung",
+      "spleen"
+     ],
+     "p_a": {
+      "kidney": 0.2274436090225564,
+      "liver": 0.004699248120300752,
+      "lung": 0.041353383458646614,
+      "spleen": 0.7265037593984962
+     },
+     "p_b": {
+      "kidney": 0.11647727272727272,
+      "liver": 0.024350649350649352,
+      "lung": 0.46631493506493504,
+      "spleen": 0.39285714285714285
+     },
+     "q": {
+      "kidney": 0.17196044087491455,
+      "liver": 0.014524948735475052,
+      "lung": 0.2538341592617908,
+      "spleen": 0.5596804511278195
+     }
+    },
+    "granulocyte": {
+     "T_i": [
+      "bone marrow",
+      "spleen"
+     ],
+     "p_a": {
+      "bone marrow": 0.9183778234086243,
+      "spleen": 0.08162217659137577
+     },
+     "p_b": {
+      "bone marrow": 0.9795887047268262,
+      "spleen": 0.020411295273173726
+     },
+     "q": {
+      "bone marrow": 0.9489832640677253,
+      "spleen": 0.05101673593227475
+     }
+    },
+    "hepatocyte": {
+     "T_i": [
+      "liver"
+     ],
+     "p_a": {
+      "liver": 1.0
+     },
+     "p_b": {
+      "liver": 1.0
+     },
+     "q": {
+      "liver": 1.0
+     }
+    },
+    "macrophage": {
+     "T_i": [
+      "bone marrow",
+      "kidney",
+      "spleen",
+      "vasculature"
+     ],
+     "p_a": {
+      "bone marrow": 0.3195067264573991,
+      "kidney": 0.34641255605381166,
+      "spleen": 0.32286995515695066,
+      "vasculature": 0.011210762331838564
+     },
+     "p_b": {
+      "bone marrow": 0.008746355685131196,
+      "kidney": 0.7879008746355685,
+      "spleen": 0.02040816326530612,
+      "vasculature": 0.18294460641399418
+     },
+     "q": {
+      "bone marrow": 0.16412654107126515,
+      "kidney": 0.56715671534469,
+      "spleen": 0.1716390592111284,
+      "vasculature": 0.09707768437291638
+     }
+    },
+    "monocyte": {
+     "T_i": [
+      "bone marrow"
+     ],
+     "p_a": {
+      "bone marrow": 1.0
+     },
+     "p_b": {
+      "bone marrow": 1.0
+     },
+     "q": {
+      "bone marrow": 1.0
+     }
+    },
+    "myeloid dendritic cell": {
+     "T_i": [
+      "lung"
+     ],
+     "p_a": {
+      "lung": 1.0
+     },
+     "p_b": {
+      "lung": 1.0
+     },
+     "q": {
+      "lung": 1.0
+     }
+    },
+    "natural killer cell": {
+     "T_i": [
+      "bone marrow",
+      "kidney",
+      "liver",
+      "lung",
+      "spleen"
+     ],
+     "p_a": {
+      "bone marrow": 0.20118983234180637,
+      "kidney": 0.019469983775013522,
+      "liver": 0.1887506760411033,
+      "lung": 0.40237966468361275,
+      "spleen": 0.18820984315846404
+     },
+     "p_b": {
+      "bone marrow": 0.08274231678486997,
+      "kidney": 0.0035460992907801418,
+      "liver": 0.057919621749408984,
+      "lung": 0.6903073286052009,
+      "spleen": 0.16548463356973994
+     },
+     "q": {
+      "bone marrow": 0.14196607456333818,
+      "kidney": 0.011508041532896831,
+      "liver": 0.12333514889525614,
+      "lung": 0.5463434966444068,
+      "spleen": 0.176847238364102
+     }
+    },
+    "plasma cell": {
+     "T_i": [
+      "bone marrow",
+      "kidney",
+      "lung",
+      "spleen"
+     ],
+     "p_a": {
+      "bone marrow": 0.2703523693803159,
+      "kidney": 0.19744835965978128,
+      "lung": 0.04495747266099635,
+      "spleen": 0.48724179829890646
+     },
+     "p_b": {
+      "bone marrow": 0.15441176470588236,
+      "kidney": 0.125,
+      "lung": 0.3235294117647059,
+      "spleen": 0.39705882352941174
+     },
+     "q": {
+      "bone marrow": 0.21238206704309914,
+      "kidney": 0.16122417982989062,
+      "lung": 0.18424344221285113,
+      "spleen": 0.44215031091415913
+     }
+    }
+   },
+   "composition_matched": {
+    "obs_null": 0.532511949123793,
+    "p_value": 9.999000099990002e-05,
+    "pca_k": 11,
+    "distance": 24.29905677405227,
+    "null_median": 45.63100755585763,
+    "excess_over_tissue_matched_floor": 0.5180535557977247,
+    "per_type_residual": {
+     "B cell": 1.8935674891885448,
+     "CD4-positive, alpha-beta T cell": 5.811045284330046,
+     "CD8-positive, alpha-beta T cell": 3.1502340344480757,
+     "T cell": 6.937052198112131,
+     "granulocyte": 4.394474338357623,
+     "hepatocyte": 14.916335823223726,
+     "macrophage": 8.482184786129189,
+     "monocyte": 9.214667241768868,
+     "myeloid dendritic cell": 4.9070724733354565,
+     "natural killer cell": 3.914221985837707,
+     "plasma cell": 7.548319221364395
+    }
+   },
+   "unweighted_shared_tissue": {
+    "obs_null": 0.5677172973873894,
+    "p_value": 0.00019998000199980003,
+    "pca_k": 11,
+    "distance": 26.49882914492179,
+    "null_median": 46.67609964830781,
+    "excess_over_tissue_matched_floor": 0.5543477292653499,
+    "per_type_residual": {
+     "B cell": 2.4078526935903914,
+     "CD4-positive, alpha-beta T cell": 6.1022052436949314,
+     "CD8-positive, alpha-beta T cell": 3.0110773682868706,
+     "T cell": 6.415681422463884,
+     "granulocyte": 4.751624650878345,
+     "hepatocyte": 15.096842802758886,
+     "macrophage": 10.712359561924739,
+     "monocyte": 9.306527775265462,
+     "myeloid dendritic cell": 7.062944334493854,
+     "natural killer cell": 5.1824520703763906,
+     "plasma cell": 8.962367399604181
+    }
+   },
+   "cross_species_on_same_types": {
+    "types": [
+     "B cell",
+     "CD4-positive, alpha-beta T cell",
+     "CD8-positive, alpha-beta T cell",
+     "T cell",
+     "granulocyte",
+     "hepatocyte",
+     "macrophage",
+     "monocyte",
+     "natural killer cell",
+     "plasma cell"
+    ],
+    "n_types": 10,
+    "obs_null": 0.3813961724597662,
+    "p_value": 9.999000099990002e-05,
+    "pca_k": 11,
+    "distance": 19.935543883887444,
+    "null_median": 52.26991072122115,
+    "excess_over_tissue_matched_floor": 0.36226409531934656,
+    "per_type_residual": {
+     "B cell": 5.533037743646932,
+     "CD4-positive, alpha-beta T cell": 6.8132949197001516,
+     "CD8-positive, alpha-beta T cell": 5.638082167385439,
+     "T cell": 10.813568675766327,
+     "granulocyte": 3.0478100836725313,
+     "hepatocyte": 3.529377661139408,
+     "macrophage": 7.573381183166775,
+     "monocyte": 4.615151637658014,
+     "natural killer cell": 6.5122749843158205,
+     "plasma cell": 5.371970955125389
+    }
+   },
+   "rule": {
+    "same_species_composition_matched": 0.532511949123793,
+    "cross_species_matched_types": 0.3813961724597662,
+    "cross_species_29_types": 0.5051571753669677,
+    "protocol_dominates_matched_types": true,
+    "protocol_dominates_vs_29_types": true
+   }
+  },
+  "reading": "protocol dominates even with composition controlled; the statistic needs a within-protocol requirement, not a caveat (ts_vs_cellhint, tms_vs_sun2023)"
+ }
+}

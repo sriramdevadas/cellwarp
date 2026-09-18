@@ -1,0 +1,131 @@
+{
+ "datasets": {
+  "Heart": {
+   "selected": 42229,
+   "after_qc": 40400,
+   "n_obs_dataset": 931012
+  },
+  "Hippocampus": {
+   "selected": 26898,
+   "after_qc": 26720,
+   "n_obs_dataset": 676845
+  },
+  "Blood": {
+   "selected": 35570,
+   "after_qc": 35472,
+   "n_obs_dataset": 335916
+  },
+  "Lung": {
+   "selected": 60534,
+   "after_qc": 59099,
+   "n_obs_dataset": 318426
+  },
+  "Intestine": {
+   "selected": 45372,
+   "after_qc": 37354,
+   "n_obs_dataset": 263275
+  },
+  "Liver": {
+   "selected": 56167,
+   "after_qc": 51394,
+   "n_obs_dataset": 259678
+  },
+  "Kidney": {
+   "selected": 32254,
+   "after_qc": 22591,
+   "n_obs_dataset": 194504
+  },
+  "Lymph_node": {
+   "selected": 22766,
+   "after_qc": 21950,
+   "n_obs_dataset": 124440
+  },
+  "Pancreas": {
+   "selected": 2657,
+   "after_qc": 2534,
+   "n_obs_dataset": 121916
+  }
+ },
+ "full_mapped_counts": {
+  "cardiac muscle cell": 323043,
+  "fibroblast": 212916,
+  "endothelial cell": 254245,
+  "pericyte": 122064,
+  "smooth muscle cell": 36468,
+  "T cell": 75400,
+  "neuron": 320058,
+  "natural killer cell": 118178,
+  "mast cell": 12307,
+  "oligodendrocyte": 196021,
+  "astrocyte": 65712,
+  "macrophage": 180113,
+  "CD4-positive, alpha-beta T cell": 223875,
+  "CD8-positive, alpha-beta T cell": 163757,
+  "monocyte": 108279,
+  "B cell": 77664,
+  "myeloid dendritic cell": 15568,
+  "plasma cell": 52004,
+  "epithelial cell": 230968,
+  "erythrocyte": 122,
+  "hepatocyte": 71243,
+  "cholangiocyte": 3631,
+  "neutrophil": 3002
+ },
+ "computation_counts": {
+  "fibroblast": 16537,
+  "cardiac muscle cell": 4868,
+  "smooth muscle cell": 12420,
+  "pericyte": 9065,
+  "neuron": 9903,
+  "endothelial cell": 28666,
+  "T cell": 24012,
+  "natural killer cell": 22213,
+  "mast cell": 9827,
+  "macrophage": 19599,
+  "oligodendrocyte": 4962,
+  "astrocyte": 4991,
+  "monocyte": 16295,
+  "myeloid dendritic cell": 13728,
+  "B cell": 22597,
+  "plasma cell": 9493,
+  "CD4-positive, alpha-beta T cell": 24577,
+  "CD8-positive, alpha-beta T cell": 24308,
+  "epithelial cell": 9537,
+  "erythrocyte": 40,
+  "cholangiocyte": 3423,
+  "hepatocyte": 3568,
+  "neutrophil": 2885
+ },
+ "gate": {
+  "types_identical": true,
+  "n_types_rebuilt": 22,
+  "n_types_deposited": 22,
+  "max_abs_diff": 4.440892098500626e-16,
+  "per_type_max_abs_diff": {
+   "cardiac muscle cell": 4.440892098500626e-16,
+   "neuron": 4.440892098500626e-16,
+   "endothelial cell": 2.220446049250313e-16,
+   "epithelial cell": 4.440892098500626e-16,
+   "CD4-positive, alpha-beta T cell": 4.440892098500626e-16,
+   "fibroblast": 2.220446049250313e-16,
+   "oligodendrocyte": 4.440892098500626e-16,
+   "macrophage": 4.440892098500626e-16,
+   "CD8-positive, alpha-beta T cell": 4.440892098500626e-16,
+   "pericyte": 2.220446049250313e-16,
+   "natural killer cell": 4.440892098500626e-16,
+   "monocyte": 4.440892098500626e-16,
+   "B cell": 4.440892098500626e-16,
+   "T cell": 4.440892098500626e-16,
+   "hepatocyte": 4.440892098500626e-16,
+   "astrocyte": 4.440892098500626e-16,
+   "plasma cell": 4.440892098500626e-16,
+   "smooth muscle cell": 2.220446049250313e-16,
+   "myeloid dendritic cell": 4.440892098500626e-16,
+   "mast cell": 4.440892098500626e-16,
+   "cholangiocyte": 2.220446049250313e-16,
+   "neutrophil": 4.440892098500626e-16
+  },
+  "tolerance": 1e-05,
+  "passed": true
+ }
+}
