@@ -1,0 +1,4355 @@
+{
+ "repository": "https://github.com/shekharlab/RetinaEvolution",
+ "commit": "6c99efe569b2ad744952e88a3a63b7e3fd23aa61",
+ "commit_date": "2024-05-09T22:05:49Z",
+ "class_of_variable": {
+  "RGC": "RGC",
+  "BC": "bipolar",
+  "AC": "amacrine",
+  "HC": "horizontal",
+  "Cone": "photoreceptor",
+  "Rod": "photoreceptor",
+  "PR": "photoreceptor",
+  "MG": "Muller glia",
+  "Other": "other"
+ },
+ "species_notebook": {
+  "human": "Human_Seurat_v3.Rmd",
+  "cynomolgus": "Macaque_Seurat.Rmd",
+  "marmoset": "Marmoset_Seurat.Rmd",
+  "treeshrew": "Tree_Shrew_Seurat.Rmd",
+  "mouse": "Mouse_Seurat.Rmd",
+  "deermouse": "Peromyscous_Seurat.Rmd",
+  "squirrel": "Squirrel_Seurat.Rmd",
+  "ferret": "Ferret_Seurat.Rmd",
+  "pig": "Pig_Seurat.Rmd",
+  "sheep": "Sheep_Seurat.Rmd",
+  "cow": "Cow_Seurat.Rmd",
+  "opossum": "Opossum_Seurat.Rmd",
+  "rhabdomys": "Rhabdomys_Seurat.Rmd"
+ },
+ "notebooks": {
+  "Species_Scripts/Chicken_Seurat.Rmd": {
+   "sha256": "894cefe38857e45082c0f085ae912f583d9fca4a1249f4d906f82886d531558b",
+   "blocks": [
+    [
+     {
+      "line": 94,
+      "variable": "BC_markers",
+      "verbatim": "BC_markers=c(\"VSX1\", \"VSX2\")",
+      "literal": true,
+      "genes": [
+       "VSX1",
+       "VSX2"
+      ]
+     },
+     {
+      "line": 95,
+      "variable": "AC_markers",
+      "verbatim": "AC_markers=c(\"PAX6\",\"SLC32A1\",\"GAD1\", \"GAD2\", \"SLC6A9\")",
+      "literal": true,
+      "genes": [
+       "PAX6",
+       "SLC32A1",
+       "GAD1",
+       "GAD2",
+       "SLC6A9"
+      ]
+     },
+     {
+      "line": 96,
+      "variable": "MG_markers",
+      "verbatim": "MG_markers=c(\"SLC1A3\",\"RLBP1\")",
+      "literal": true,
+      "genes": [
+       "SLC1A3",
+       "RLBP1"
+      ]
+     },
+     {
+      "line": 97,
+      "variable": "HC_markers",
+      "verbatim": "HC_markers=c(\"ONECUT1\", \"ONECUT2\",\"ONECUT3\")",
+      "literal": true,
+      "genes": [
+       "ONECUT1",
+       "ONECUT2",
+       "ONECUT3"
+      ]
+     },
+     {
+      "line": 98,
+      "variable": "Cone_markers",
+      "verbatim": "Cone_markers=c(\"ARR3\",\"RS1\", \"GNGT2\")",
+      "literal": true,
+      "genes": [
+       "ARR3",
+       "RS1",
+       "GNGT2"
+      ]
+     },
+     {
+      "line": 99,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers=c(\"RHO\", \"PDE6B\", \"PDC\")",
+      "literal": true,
+      "genes": [
+       "RHO",
+       "PDE6B",
+       "PDC"
+      ]
+     },
+     {
+      "line": 100,
+      "variable": "RGC_markers",
+      "verbatim": "RGC_markers= c(\"RBPMS\", \"POU4F1\", \"THY1\")",
+      "literal": true,
+      "genes": [
+       "RBPMS",
+       "POU4F1",
+       "THY1"
+      ]
+     }
+    ],
+    [
+     {
+      "line": 221,
+      "variable": "RGC_markers",
+      "verbatim": "RGC_markers <- readRDS(\"../Species_Markers/ChickenRGCmarkers.rds\")",
+      "literal": false,
+      "genes": []
+     }
+    ],
+    [
+     {
+      "line": 312,
+      "variable": "BC_markers",
+      "verbatim": "BC_markers <- readRDS(\"../Species_Markers/ChickenBCmarkers.rds\")",
+      "literal": false,
+      "genes": []
+     }
+    ]
+   ],
+   "first_block_lines": [
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100
+   ],
+   "gate_classes": {
+    "bipolar": [
+     "VSX1",
+     "VSX2"
+    ],
+    "amacrine": [
+     "PAX6",
+     "SLC32A1",
+     "GAD1",
+     "GAD2",
+     "SLC6A9"
+    ],
+    "Muller glia": [
+     "SLC1A3",
+     "RLBP1"
+    ],
+    "horizontal": [
+     "ONECUT1",
+     "ONECUT2",
+     "ONECUT3"
+    ],
+    "photoreceptor": [
+     "ARR3",
+     "RS1",
+     "GNGT2",
+     "RHO",
+     "PDE6B",
+     "PDC"
+    ],
+    "RGC": [
+     "RBPMS",
+     "POU4F1",
+     "THY1"
+    ]
+   }
+  },
+  "Species_Scripts/Cow_Seurat.Rmd": {
+   "sha256": "538e7fd17c22ee2701386070145ac0c7091cf65c132e3a81e64d306bee383505",
+   "blocks": [
+    [
+     {
+      "line": 115,
+      "variable": "RGC_markers",
+      "verbatim": "RGC_markers= c(\"RBPMS2\",\"RBPMS\", \"SLC17A6\", \"THY1\", \"NEFL\", \"NEFM\", \"SNCG\")",
+      "literal": true,
+      "genes": [
+       "RBPMS2",
+       "RBPMS",
+       "SLC17A6",
+       "THY1",
+       "NEFL",
+       "NEFM",
+       "SNCG"
+      ]
+     },
+     {
+      "line": 116,
+      "variable": "BC_markers",
+      "verbatim": "BC_markers=c(\"VSX2\", \"OTX2\", \"GRM6\", \"TRPM1\", \"VSX1\", \"CABP5\", \"GRIK1\", \"PRKCA\")",
+      "literal": true,
+      "genes": [
+       "VSX2",
+       "OTX2",
+       "GRM6",
+       "TRPM1",
+       "VSX1",
+       "CABP5",
+       "GRIK1",
+       "PRKCA"
+      ]
+     },
+     {
+      "line": 117,
+      "variable": "AC_markers",
+      "verbatim": "AC_markers=c(\"POU6F2\", \"TFAP2A\", \"TFAP2B\", \"TFAP2C\", \"GAD1\", \"GAD2\", \"SLC6A9\",  \"C1QL1\", \"C1QL2\")",
+      "literal": true,
+      "genes": [
+       "POU6F2",
+       "TFAP2A",
+       "TFAP2B",
+       "TFAP2C",
+       "GAD1",
+       "GAD2",
+       "SLC6A9",
+       "C1QL1",
+       "C1QL2"
+      ]
+     },
+     {
+      "line": 118,
+      "variable": "HC_markers",
+      "verbatim": "HC_markers=c(\"ONECUT1\", \"LHX1\", \"CALB1\", \"TPM3\")",
+      "literal": true,
+      "genes": [
+       "ONECUT1",
+       "LHX1",
+       "CALB1",
+       "TPM3"
+      ]
+     },
+     {
+      "line": 119,
+      "variable": "Cone_markers",
+      "verbatim": "Cone_markers=c(\"PDE6H\", \"CRX\", \"ARR3\")",
+      "literal": true,
+      "genes": [
+       "PDE6H",
+       "CRX",
+       "ARR3"
+      ]
+     },
+     {
+      "line": 120,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers=c(\"SAG\", \"PDC\", \"RHO\")",
+      "literal": true,
+      "genes": [
+       "SAG",
+       "PDC",
+       "RHO"
+      ]
+     },
+     {
+      "line": 121,
+      "variable": "MG_markers",
+      "verbatim": "MG_markers=c(\"SLC1A3\",\"RLBP1\", \"APOE\")",
+      "literal": true,
+      "genes": [
+       "SLC1A3",
+       "RLBP1",
+       "APOE"
+      ]
+     },
+     {
+      "line": 122,
+      "variable": "Other_markers",
+      "verbatim": "Other_markers=c(\"S100B\", \"GFAP\", \"C1QA\", \"C1QB\", \"CLDN5\", \"IGFBP7\")",
+      "literal": true,
+      "genes": [
+       "S100B",
+       "GFAP",
+       "C1QA",
+       "C1QB",
+       "CLDN5",
+       "IGFBP7"
+      ]
+     }
+    ]
+   ],
+   "first_block_lines": [
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122
+   ],
+   "gate_classes": {
+    "RGC": [
+     "RBPMS2",
+     "RBPMS",
+     "SLC17A6",
+     "THY1",
+     "NEFL",
+     "NEFM",
+     "SNCG"
+    ],
+    "bipolar": [
+     "VSX2",
+     "OTX2",
+     "GRM6",
+     "TRPM1",
+     "VSX1",
+     "CABP5",
+     "GRIK1",
+     "PRKCA"
+    ],
+    "amacrine": [
+     "POU6F2",
+     "TFAP2A",
+     "TFAP2B",
+     "TFAP2C",
+     "GAD1",
+     "GAD2",
+     "SLC6A9",
+     "C1QL1",
+     "C1QL2"
+    ],
+    "horizontal": [
+     "ONECUT1",
+     "LHX1",
+     "CALB1",
+     "TPM3"
+    ],
+    "photoreceptor": [
+     "PDE6H",
+     "CRX",
+     "ARR3",
+     "SAG",
+     "PDC",
+     "RHO"
+    ],
+    "Muller glia": [
+     "SLC1A3",
+     "RLBP1",
+     "APOE"
+    ],
+    "other": [
+     "S100B",
+     "GFAP",
+     "C1QA",
+     "C1QB",
+     "CLDN5",
+     "IGFBP7"
+    ]
+   }
+  },
+  "Species_Scripts/Ferret_Seurat.Rmd": {
+   "sha256": "f6ad72b50e7f6ad44774f72408e890038125576ca720fdddddea632416cc33e8",
+   "blocks": [
+    [
+     {
+      "line": 95,
+      "variable": "RGC_markers",
+      "verbatim": "RGC_markers= c(\"RBPMS\", \"SLC17A6\", \"POU6F2\")",
+      "literal": true,
+      "genes": [
+       "RBPMS",
+       "SLC17A6",
+       "POU6F2"
+      ]
+     },
+     {
+      "line": 96,
+      "variable": "BC_markers",
+      "verbatim": "BC_markers=c(\"VSX2\", \"CABP5\", \"GRIK1\", \"OTX2\", \"PRKCA\")",
+      "literal": true,
+      "genes": [
+       "VSX2",
+       "CABP5",
+       "GRIK1",
+       "OTX2",
+       "PRKCA"
+      ]
+     },
+     {
+      "line": 97,
+      "variable": "AC_markers",
+      "verbatim": "AC_markers=c(\"TFAP2A\", \"GAD2\", \"SLC6A9\")",
+      "literal": true,
+      "genes": [
+       "TFAP2A",
+       "GAD2",
+       "SLC6A9"
+      ]
+     },
+     {
+      "line": 98,
+      "variable": "HC_markers",
+      "verbatim": "HC_markers=c(\"ONECUT1\", \"LHX1\", \"CALB1\", \"TPM3\")",
+      "literal": true,
+      "genes": [
+       "ONECUT1",
+       "LHX1",
+       "CALB1",
+       "TPM3"
+      ]
+     },
+     {
+      "line": 99,
+      "variable": "Cone_markers",
+      "verbatim": "Cone_markers=c(\"PDE6H\", \"CRX\", \"ARR3\")",
+      "literal": true,
+      "genes": [
+       "PDE6H",
+       "CRX",
+       "ARR3"
+      ]
+     },
+     {
+      "line": 100,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers=c(\"SAG\", \"PDC\", \"RHO\")",
+      "literal": true,
+      "genes": [
+       "SAG",
+       "PDC",
+       "RHO"
+      ]
+     },
+     {
+      "line": 101,
+      "variable": "MG_markers",
+      "verbatim": "MG_markers=c(\"SLC1A3\",\"RLBP1\", \"APOE\")",
+      "literal": true,
+      "genes": [
+       "SLC1A3",
+       "RLBP1",
+       "APOE"
+      ]
+     }
+    ],
+    [
+     {
+      "line": 326,
+      "variable": "RGC_markers",
+      "verbatim": "RGC_markers <- readRDS()",
+      "literal": false,
+      "genes": []
+     }
+    ],
+    [
+     {
+      "line": 500,
+      "variable": "BC_markers",
+      "verbatim": "BC_markers=c(\"VSX2\", \"CABP5\", \"OTX2\", \"PRKCA\", \"TMEM215\")",
+      "literal": true,
+      "genes": [
+       "VSX2",
+       "CABP5",
+       "OTX2",
+       "PRKCA",
+       "TMEM215"
+      ]
+     },
+     {
+      "line": 501,
+      "variable": "AC_markers",
+      "verbatim": "AC_markers=c(\"TFAP2A\",\"TFAP2B\", \"GAD1\", \"C1QL1\", \"C1QL2\", \"SLC6A9\", \"PAX6\")",
+      "literal": true,
+      "genes": [
+       "TFAP2A",
+       "TFAP2B",
+       "GAD1",
+       "C1QL1",
+       "C1QL2",
+       "SLC6A9",
+       "PAX6"
+      ]
+     },
+     {
+      "line": 502,
+      "variable": "HC_markers",
+      "verbatim": "HC_markers=c(\"RET\", \"ONECUT1\",\"ONECUT2\", \"CALB1\", \"TPM3\", \"NRSN1\")",
+      "literal": true,
+      "genes": [
+       "RET",
+       "ONECUT1",
+       "ONECUT2",
+       "CALB1",
+       "TPM3",
+       "NRSN1"
+      ]
+     },
+     {
+      "line": 503,
+      "variable": "PR_markers",
+      "verbatim": "PR_markers=c(\"PDE6H\", \"CRX\", \"SAG\", \"PDC\", \"RHO\", \"ARR3\")",
+      "literal": true,
+      "genes": [
+       "PDE6H",
+       "CRX",
+       "SAG",
+       "PDC",
+       "RHO",
+       "ARR3"
+      ]
+     },
+     {
+      "line": 504,
+      "variable": "MG_markers",
+      "verbatim": "MG_markers=c(\"SLC1A3\",\"RLBP1\", \"GLUL\", \"APOE\")",
+      "literal": true,
+      "genes": [
+       "SLC1A3",
+       "RLBP1",
+       "GLUL",
+       "APOE"
+      ]
+     },
+     {
+      "line": 505,
+      "variable": "Other_markers",
+      "verbatim": "Other_markers = c(\"FN1\", \"GSN\",\"CLDN5\",\"RGS5\")",
+      "literal": true,
+      "genes": [
+       "FN1",
+       "GSN",
+       "CLDN5",
+       "RGS5"
+      ]
+     }
+    ],
+    [
+     {
+      "line": 525,
+      "variable": "BC_markers",
+      "verbatim": "BC_markers <- readRDS()",
+      "literal": false,
+      "genes": []
+     }
+    ],
+    [
+     {
+      "line": 545,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers <- c(\"RHO\" ,\"PDC\", \"NRL\", \"SAG\", \"GNAT1\")",
+      "literal": true,
+      "genes": [
+       "RHO",
+       "PDC",
+       "NRL",
+       "SAG",
+       "GNAT1"
+      ]
+     },
+     {
+      "line": 546,
+      "variable": "Cone_markers",
+      "verbatim": "Cone_markers <- c(\"ARR3\", \"PDE6H\",  \"GNAT2\",\"OPN1SW\")",
+      "literal": true,
+      "genes": [
+       "ARR3",
+       "PDE6H",
+       "GNAT2",
+       "OPN1SW"
+      ]
+     }
+    ]
+   ],
+   "first_block_lines": [
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101
+   ],
+   "gate_classes": {
+    "RGC": [
+     "RBPMS",
+     "SLC17A6",
+     "POU6F2"
+    ],
+    "bipolar": [
+     "VSX2",
+     "CABP5",
+     "GRIK1",
+     "OTX2",
+     "PRKCA"
+    ],
+    "amacrine": [
+     "TFAP2A",
+     "GAD2",
+     "SLC6A9"
+    ],
+    "horizontal": [
+     "ONECUT1",
+     "LHX1",
+     "CALB1",
+     "TPM3"
+    ],
+    "photoreceptor": [
+     "PDE6H",
+     "CRX",
+     "ARR3",
+     "SAG",
+     "PDC",
+     "RHO"
+    ],
+    "Muller glia": [
+     "SLC1A3",
+     "RLBP1",
+     "APOE"
+    ]
+   }
+  },
+  "Species_Scripts/Human_Seurat_v3.Rmd": {
+   "sha256": "9a810d448a2ab123d6b59a84283c6bec10222b7d36e942891d683be6d0539921",
+   "blocks": [
+    [
+     {
+      "line": 136,
+      "variable": "RGC_markers",
+      "verbatim": "RGC_markers= c(\"RBPMS\", \"RBPMS2\", \"SLC17A6\", \"POU6F2\", \"THY1\", \"NEFL\", \"NEFM\", \"SNCG\")",
+      "literal": true,
+      "genes": [
+       "RBPMS",
+       "RBPMS2",
+       "SLC17A6",
+       "POU6F2",
+       "THY1",
+       "NEFL",
+       "NEFM",
+       "SNCG"
+      ]
+     },
+     {
+      "line": 137,
+      "variable": "BC_markers",
+      "verbatim": "BC_markers= c(\"VSX2\", \"OTX2\", \"GRM6\", \"TRPM1\", \"VSX1\", \"CABP5\", \"GRIK1\", \"PRKCA\")",
+      "literal": true,
+      "genes": [
+       "VSX2",
+       "OTX2",
+       "GRM6",
+       "TRPM1",
+       "VSX1",
+       "CABP5",
+       "GRIK1",
+       "PRKCA"
+      ]
+     },
+     {
+      "line": 138,
+      "variable": "AC_markers",
+      "verbatim": "AC_markers= c(\"TFAP2A\", \"TFAP2B\", \"TFAP2C\", \"GAD1\", \"GAD2\",  \"SLC6A9\", \"C1QL1\", \"C1QL2\")",
+      "literal": true,
+      "genes": [
+       "TFAP2A",
+       "TFAP2B",
+       "TFAP2C",
+       "GAD1",
+       "GAD2",
+       "SLC6A9",
+       "C1QL1",
+       "C1QL2"
+      ]
+     },
+     {
+      "line": 139,
+      "variable": "HC_markers",
+      "verbatim": "HC_markers= c(\"ONECUT2\",\"ONECUT1\", \"LHX1\", \"CALB1\", \"TPM3\")",
+      "literal": true,
+      "genes": [
+       "ONECUT2",
+       "ONECUT1",
+       "LHX1",
+       "CALB1",
+       "TPM3"
+      ]
+     },
+     {
+      "line": 140,
+      "variable": "Cone_markers",
+      "verbatim": "Cone_markers= c(\"PDE6H\", \"CRX\", \"ARR3\")",
+      "literal": true,
+      "genes": [
+       "PDE6H",
+       "CRX",
+       "ARR3"
+      ]
+     },
+     {
+      "line": 141,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers= c(\"SAG\", \"PDC\", \"RHO\")",
+      "literal": true,
+      "genes": [
+       "SAG",
+       "PDC",
+       "RHO"
+      ]
+     },
+     {
+      "line": 142,
+      "variable": "MG_markers",
+      "verbatim": "MG_markers= c(\"SLC1A3\",\"RLBP1\", \"APOE\")",
+      "literal": true,
+      "genes": [
+       "SLC1A3",
+       "RLBP1",
+       "APOE"
+      ]
+     },
+     {
+      "line": 143,
+      "variable": "Other_markers",
+      "verbatim": "Other_markers= c(\"S100B\", \"GFAP\", \"C1QA\", \"C1QB\", \"CLDN5\", \"IGFBP7\")",
+      "literal": true,
+      "genes": [
+       "S100B",
+       "GFAP",
+       "C1QA",
+       "C1QB",
+       "CLDN5",
+       "IGFBP7"
+      ]
+     }
+    ],
+    [
+     {
+      "line": 683,
+      "variable": "PR_markers",
+      "verbatim": "PR_markers <- FindMarkers(Human, ident.1 = \"PR\", assay = \"RNA\", features = genes)",
+      "literal": false,
+      "genes": []
+     }
+    ],
+    [
+     {
+      "line": 686,
+      "variable": "PR_markers",
+      "verbatim": "PR_markers <- select(PR_markers, gene, p_val, avg_log2FC, pct.1, pct.2)",
+      "literal": false,
+      "genes": []
+     },
+     {
+      "line": 687,
+      "variable": "PR_markers",
+      "verbatim": "PR_markers <- PR_markers[order(-PR_markers$avg_log2FC),]",
+      "literal": false,
+      "genes": []
+     }
+    ],
+    [
+     {
+      "line": 694,
+      "variable": "PR_markers",
+      "verbatim": "PR_markers <- readRDS(\"../Human PR Surface Markers/full_DE.rds\")",
+      "literal": false,
+      "genes": []
+     }
+    ],
+    [
+     {
+      "line": 717,
+      "variable": "RGC_markers",
+      "verbatim": "RGC_markers= c(\"RBPMS\", \"SLC17A6\", \"POU6F2\")",
+      "literal": true,
+      "genes": [
+       "RBPMS",
+       "SLC17A6",
+       "POU6F2"
+      ]
+     }
+    ],
+    [
+     {
+      "line": 752,
+      "variable": "RGC_markers",
+      "verbatim": "RGC_markers= c(\"RBPMS2\",\"RBPMS\", \"SLC17A6\", \"POU6F2\", \"THY1\", \"NEFL\", \"NEFM\", \"SNCG\")",
+      "literal": true,
+      "genes": [
+       "RBPMS2",
+       "RBPMS",
+       "SLC17A6",
+       "POU6F2",
+       "THY1",
+       "NEFL",
+       "NEFM",
+       "SNCG"
+      ]
+     },
+     {
+      "line": 753,
+      "variable": "BC_markers",
+      "verbatim": "BC_markers=c(\"VSX2\", \"OTX2\", \"GRM6\", \"TRPM1\", \"VSX1\", \"CABP5\", \"GRIK1\", \"PRKCA\")",
+      "literal": true,
+      "genes": [
+       "VSX2",
+       "OTX2",
+       "GRM6",
+       "TRPM1",
+       "VSX1",
+       "CABP5",
+       "GRIK1",
+       "PRKCA"
+      ]
+     },
+     {
+      "line": 754,
+      "variable": "AC_markers",
+      "verbatim": "AC_markers=c(\"TFAP2A\", \"TFAP2B\", \"TFAP2C\", \"GAD1\", \"GAD2\", \"SLC6A9\", \"GRIK2\", \"C1QL1\", \"C1QL2\")",
+      "literal": true,
+      "genes": [
+       "TFAP2A",
+       "TFAP2B",
+       "TFAP2C",
+       "GAD1",
+       "GAD2",
+       "SLC6A9",
+       "GRIK2",
+       "C1QL1",
+       "C1QL2"
+      ]
+     },
+     {
+      "line": 755,
+      "variable": "HC_markers",
+      "verbatim": "HC_markers=c(\"ONECUT1\", \"LHX1\", \"CALB1\", \"TPM3\")",
+      "literal": true,
+      "genes": [
+       "ONECUT1",
+       "LHX1",
+       "CALB1",
+       "TPM3"
+      ]
+     },
+     {
+      "line": 756,
+      "variable": "Cone_markers",
+      "verbatim": "Cone_markers=c(\"PDE6H\", \"CRX\", \"ARR3\")",
+      "literal": true,
+      "genes": [
+       "PDE6H",
+       "CRX",
+       "ARR3"
+      ]
+     },
+     {
+      "line": 757,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers=c(\"SAG\", \"PDC\", \"RHO\")",
+      "literal": true,
+      "genes": [
+       "SAG",
+       "PDC",
+       "RHO"
+      ]
+     },
+     {
+      "line": 758,
+      "variable": "MG_markers",
+      "verbatim": "MG_markers=c(\"SLC1A3\",\"RLBP1\", \"APOE\")",
+      "literal": true,
+      "genes": [
+       "SLC1A3",
+       "RLBP1",
+       "APOE"
+      ]
+     },
+     {
+      "line": 759,
+      "variable": "Other_markers",
+      "verbatim": "Other_markers=c(\"S100B\", \"GFAP\", \"C1QA\", \"C1QB\", \"CLDN5\", \"IGFBP7\")",
+      "literal": true,
+      "genes": [
+       "S100B",
+       "GFAP",
+       "C1QA",
+       "C1QB",
+       "CLDN5",
+       "IGFBP7"
+      ]
+     }
+    ]
+   ],
+   "first_block_lines": [
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143
+   ],
+   "gate_classes": {
+    "RGC": [
+     "RBPMS",
+     "RBPMS2",
+     "SLC17A6",
+     "POU6F2",
+     "THY1",
+     "NEFL",
+     "NEFM",
+     "SNCG"
+    ],
+    "bipolar": [
+     "VSX2",
+     "OTX2",
+     "GRM6",
+     "TRPM1",
+     "VSX1",
+     "CABP5",
+     "GRIK1",
+     "PRKCA"
+    ],
+    "amacrine": [
+     "TFAP2A",
+     "TFAP2B",
+     "TFAP2C",
+     "GAD1",
+     "GAD2",
+     "SLC6A9",
+     "C1QL1",
+     "C1QL2"
+    ],
+    "horizontal": [
+     "ONECUT2",
+     "ONECUT1",
+     "LHX1",
+     "CALB1",
+     "TPM3"
+    ],
+    "photoreceptor": [
+     "PDE6H",
+     "CRX",
+     "ARR3",
+     "SAG",
+     "PDC",
+     "RHO"
+    ],
+    "Muller glia": [
+     "SLC1A3",
+     "RLBP1",
+     "APOE"
+    ],
+    "other": [
+     "S100B",
+     "GFAP",
+     "C1QA",
+     "C1QB",
+     "CLDN5",
+     "IGFBP7"
+    ]
+   }
+  },
+  "Species_Scripts/Lamprey_Seurat.Rmd": {
+   "sha256": "ebeea9b572ca25cd21b88c6b3ad63265e5326056e7c73451acc6ceaa78c6d87d",
+   "blocks": [
+    [
+     {
+      "line": 71,
+      "variable": "RGC_markers",
+      "verbatim": "RGC_markers= c(\"RBPMS\",\"RBPMS2\", \"SLC17A6\", \"POU6F2\", \"THY1\", \"NEFL\", \"NEFM\", \"SNCG\")",
+      "literal": true,
+      "genes": [
+       "RBPMS",
+       "RBPMS2",
+       "SLC17A6",
+       "POU6F2",
+       "THY1",
+       "NEFL",
+       "NEFM",
+       "SNCG"
+      ]
+     },
+     {
+      "line": 72,
+      "variable": "BC_markers",
+      "verbatim": "BC_markers=c(\"VSX2\", \"OTX2\", \"GRM6\", \"TRPM1\", \"VSX1\", \"CABP5\", \"GRIK1\", \"PRKCA\")",
+      "literal": true,
+      "genes": [
+       "VSX2",
+       "OTX2",
+       "GRM6",
+       "TRPM1",
+       "VSX1",
+       "CABP5",
+       "GRIK1",
+       "PRKCA"
+      ]
+     },
+     {
+      "line": 73,
+      "variable": "AC_markers",
+      "verbatim": "AC_markers=c(\"TFAP2A\", \"TFAP2B\", \"TFAP2C\", \"GAD1\", \"GAD2\", \"SLC6A9\", \"C1QL1\", \"C1QL2\")",
+      "literal": true,
+      "genes": [
+       "TFAP2A",
+       "TFAP2B",
+       "TFAP2C",
+       "GAD1",
+       "GAD2",
+       "SLC6A9",
+       "C1QL1",
+       "C1QL2"
+      ]
+     },
+     {
+      "line": 74,
+      "variable": "HC_markers",
+      "verbatim": "HC_markers=c(\"ONECUT1\", \"LHX1\", \"CALB1\", \"TPM3\")",
+      "literal": true,
+      "genes": [
+       "ONECUT1",
+       "LHX1",
+       "CALB1",
+       "TPM3"
+      ]
+     },
+     {
+      "line": 75,
+      "variable": "Cone_markers",
+      "verbatim": "Cone_markers=c(\"PDE6H\", \"CRX\", \"ARR3\")",
+      "literal": true,
+      "genes": [
+       "PDE6H",
+       "CRX",
+       "ARR3"
+      ]
+     },
+     {
+      "line": 76,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers=c(\"SAG\", \"PDC\", \"RHO\")",
+      "literal": true,
+      "genes": [
+       "SAG",
+       "PDC",
+       "RHO"
+      ]
+     },
+     {
+      "line": 77,
+      "variable": "MG_markers",
+      "verbatim": "MG_markers=c(\"SLC1A3\",\"RLBP1\", \"APOE\")",
+      "literal": true,
+      "genes": [
+       "SLC1A3",
+       "RLBP1",
+       "APOE"
+      ]
+     },
+     {
+      "line": 78,
+      "variable": "Other_markers",
+      "verbatim": "Other_markers=c(\"S100B\", \"GFAP\", \"C1QA\", \"C1QB\", \"CLDN5\", \"IGFBP7\")",
+      "literal": true,
+      "genes": [
+       "S100B",
+       "GFAP",
+       "C1QA",
+       "C1QB",
+       "CLDN5",
+       "IGFBP7"
+      ]
+     },
+     {
+      "line": 81,
+      "variable": "RGC_markers",
+      "verbatim": "RGC_markers= c(\"LOC116941015\", \"RBPMS\", \"SLC17A6\" )",
+      "literal": true,
+      "genes": [
+       "LOC116941015",
+       "RBPMS",
+       "SLC17A6"
+      ]
+     },
+     {
+      "line": 85,
+      "variable": "BC_markers",
+      "verbatim": "BC_markers=c(\"LOC116939504\", \"MSTRG.6810\", \"MSTRG.11002\")",
+      "literal": true,
+      "genes": [
+       "LOC116939504",
+       "MSTRG.6810",
+       "MSTRG.11002"
+      ]
+     },
+     {
+      "line": 87,
+      "variable": "AC_markers",
+      "verbatim": "AC_markers=c(\"TFAP2D\", \"MSTRG.3969\", \"LOC116946616\",\"LOC103091742\",  \"GAD1\", \"SLC6A9\")",
+      "literal": true,
+      "genes": [
+       "TFAP2D",
+       "MSTRG.3969",
+       "LOC116946616",
+       "LOC103091742",
+       "GAD1",
+       "SLC6A9"
+      ]
+     },
+     {
+      "line": 88,
+      "variable": "HC_markers",
+      "verbatim": "HC_markers=c(\"ONECUT1\", \"LHX1\")",
+      "literal": true,
+      "genes": [
+       "ONECUT1",
+       "LHX1"
+      ]
+     },
+     {
+      "line": 90,
+      "variable": "Cone_markers",
+      "verbatim": "Cone_markers=c(\"MSTRG.8796\",\"MSTRG.9291\")",
+      "literal": true,
+      "genes": [
+       "MSTRG.8796",
+       "MSTRG.9291"
+      ]
+     },
+     {
+      "line": 93,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers=c(\"MSTRG.9293\")",
+      "literal": true,
+      "genes": [
+       "MSTRG.9293"
+      ]
+     },
+     {
+      "line": 95,
+      "variable": "MG_markers",
+      "verbatim": "MG_markers=c(\"APOB\")",
+      "literal": true,
+      "genes": [
+       "APOB"
+      ]
+     },
+     {
+      "line": 96,
+      "variable": "Other_markers",
+      "verbatim": "Other_markers=c(\"LOC116952989\", \"IGFBP7\")",
+      "literal": true,
+      "genes": [
+       "LOC116952989",
+       "IGFBP7"
+      ]
+     }
+    ],
+    [
+     {
+      "line": 127,
+      "variable": "Cone_markers",
+      "verbatim": "Cone_markers=c(\"MSTRG.8796\",\"MSTRG.9291\")",
+      "literal": true,
+      "genes": [
+       "MSTRG.8796",
+       "MSTRG.9291"
+      ]
+     },
+     {
+      "line": 128,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers=c(\"MSTRG.9293\")",
+      "literal": true,
+      "genes": [
+       "MSTRG.9293"
+      ]
+     }
+    ],
+    [
+     {
+      "line": 335,
+      "variable": "BC_markers",
+      "verbatim": "BC_markers=c(\"LOC116939504\", \"MSTRG.6810\", \"MSTRG.11002\")",
+      "literal": true,
+      "genes": [
+       "LOC116939504",
+       "MSTRG.6810",
+       "MSTRG.11002"
+      ]
+     }
+    ]
+   ],
+   "first_block_lines": [
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    81,
+    85,
+    87,
+    88,
+    90,
+    93,
+    95,
+    96
+   ],
+   "gate_classes": {
+    "RGC": [
+     "RBPMS",
+     "RBPMS2",
+     "SLC17A6",
+     "POU6F2",
+     "THY1",
+     "NEFL",
+     "NEFM",
+     "SNCG",
+     "LOC116941015"
+    ],
+    "bipolar": [
+     "VSX2",
+     "OTX2",
+     "GRM6",
+     "TRPM1",
+     "VSX1",
+     "CABP5",
+     "GRIK1",
+     "PRKCA",
+     "LOC116939504",
+     "MSTRG.6810",
+     "MSTRG.11002"
+    ],
+    "amacrine": [
+     "TFAP2A",
+     "TFAP2B",
+     "TFAP2C",
+     "GAD1",
+     "GAD2",
+     "SLC6A9",
+     "C1QL1",
+     "C1QL2",
+     "TFAP2D",
+     "MSTRG.3969",
+     "LOC116946616",
+     "LOC103091742"
+    ],
+    "horizontal": [
+     "ONECUT1",
+     "LHX1",
+     "CALB1",
+     "TPM3"
+    ],
+    "photoreceptor": [
+     "PDE6H",
+     "CRX",
+     "ARR3",
+     "SAG",
+     "PDC",
+     "RHO",
+     "MSTRG.8796",
+     "MSTRG.9291",
+     "MSTRG.9293"
+    ],
+    "Muller glia": [
+     "SLC1A3",
+     "RLBP1",
+     "APOE",
+     "APOB"
+    ],
+    "other": [
+     "S100B",
+     "GFAP",
+     "C1QA",
+     "C1QB",
+     "CLDN5",
+     "IGFBP7",
+     "LOC116952989"
+    ]
+   }
+  },
+  "Species_Scripts/Lizard_Seurat.Rmd": {
+   "sha256": "c57175402885e6fd535e2c6a5985fa90a41da9ce55543f05751d5368f08bb530",
+   "blocks": [
+    [
+     {
+      "line": 102,
+      "variable": "RGC_markers",
+      "verbatim": "RGC_markers= tolower(c(\"RBPMS\", \"RBPMS2\", \"SLC17A6\", \"POU6F2\", \"THY1\", \"NEFL\", \"NEFM\", \"SNCG\"))",
+      "literal": false,
+      "genes": []
+     },
+     {
+      "line": 103,
+      "variable": "BC_markers",
+      "verbatim": "BC_markers=tolower(c(\"VSX2\", \"OTX2\", \"GRM6\", \"TRPM1\", \"VSX1\", \"CABP5\", \"GRIK1\", \"PRKCA\"))",
+      "literal": false,
+      "genes": []
+     },
+     {
+      "line": 104,
+      "variable": "AC_markers",
+      "verbatim": "AC_markers=tolower(c(\"TFAP2A\", \"TFAP2B\", \"TFAP2C\", \"GAD1\", \"GAD2\", \"SLC6A9\", \"C1QL1\", \"C1QL2\"))",
+      "literal": false,
+      "genes": []
+     },
+     {
+      "line": 105,
+      "variable": "HC_markers",
+      "verbatim": "HC_markers=tolower(c(\"ONECUT2\",\"ONECUT3\", \"LHX1\", \"CALB1\", \"TPM3\"))",
+      "literal": false,
+      "genes": []
+     },
+     {
+      "line": 106,
+      "variable": "Cone_markers",
+      "verbatim": "Cone_markers=tolower(c(\"PDE6H\", \"CRX\", \"ARR3\"))",
+      "literal": false,
+      "genes": []
+     },
+     {
+      "line": 107,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers=tolower(c(\"SAG\", \"PDC\", \"RHO\"))",
+      "literal": false,
+      "genes": []
+     },
+     {
+      "line": 108,
+      "variable": "MG_markers",
+      "verbatim": "MG_markers=tolower(c(\"SLC1A3\",\"RLBP1\", \"APOE\"))",
+      "literal": false,
+      "genes": []
+     },
+     {
+      "line": 109,
+      "variable": "Other_markers",
+      "verbatim": "Other_markers=tolower(c(\"S100B\", \"GFAP\", \"C1QA\", \"C1QB\", \"CLDN5\", \"IGFBP7\"))",
+      "literal": false,
+      "genes": []
+     }
+    ]
+   ],
+   "first_block_lines": [],
+   "gate_classes": {}
+  },
+  "Species_Scripts/Macaque_Seurat.Rmd": {
+   "sha256": "88dc355a5824e9f3c248f9f872d626986216f45ebcad79f4d96ddef6cec44d2c",
+   "blocks": [
+    [
+     {
+      "line": 134,
+      "variable": "RGC_markers",
+      "verbatim": "RGC_markers= c(\"RBPMS\", \"SLC17A6\", \"POU6F2\", \"SNCG\", \"SYT2\")",
+      "literal": true,
+      "genes": [
+       "RBPMS",
+       "SLC17A6",
+       "POU6F2",
+       "SNCG",
+       "SYT2"
+      ]
+     },
+     {
+      "line": 135,
+      "variable": "BC_markers",
+      "verbatim": "BC_markers=c(\"VSX2\", \"CABP5\", \"OTX2\", \"PRKCA\", \"TMEM215\")",
+      "literal": true,
+      "genes": [
+       "VSX2",
+       "CABP5",
+       "OTX2",
+       "PRKCA",
+       "TMEM215"
+      ]
+     },
+     {
+      "line": 136,
+      "variable": "AC_markers",
+      "verbatim": "AC_markers=c(\"TFAP2A\",\"TFAP2B\", \"GAD1\", \"C1QL1\", \"C1QL2\", \"SLC6A9\")",
+      "literal": true,
+      "genes": [
+       "TFAP2A",
+       "TFAP2B",
+       "GAD1",
+       "C1QL1",
+       "C1QL2",
+       "SLC6A9"
+      ]
+     },
+     {
+      "line": 137,
+      "variable": "HC_markers",
+      "verbatim": "HC_markers=c(\"RET\", \"ONECUT1\",\"ONECUT2\", \"CALB1\", \"TPM3\", \"NRSN1\")",
+      "literal": true,
+      "genes": [
+       "RET",
+       "ONECUT1",
+       "ONECUT2",
+       "CALB1",
+       "TPM3",
+       "NRSN1"
+      ]
+     },
+     {
+      "line": 138,
+      "variable": "PR_markers",
+      "verbatim": "PR_markers=c(\"PDE6H\", \"CRX\", \"SAG\", \"PDC\", \"RHO\", \"ARR3\")",
+      "literal": true,
+      "genes": [
+       "PDE6H",
+       "CRX",
+       "SAG",
+       "PDC",
+       "RHO",
+       "ARR3"
+      ]
+     },
+     {
+      "line": 139,
+      "variable": "MG_markers",
+      "verbatim": "MG_markers=c(\"SLC1A3\",\"RLBP1\", \"GLUL\", \"APOE\")",
+      "literal": true,
+      "genes": [
+       "SLC1A3",
+       "RLBP1",
+       "GLUL",
+       "APOE"
+      ]
+     },
+     {
+      "line": 140,
+      "variable": "Other_markers",
+      "verbatim": "Other_markers = c(\"FN1\", \"GSN\",\"CLDN5\",\"RGS5\")",
+      "literal": true,
+      "genes": [
+       "FN1",
+       "GSN",
+       "CLDN5",
+       "RGS5"
+      ]
+     }
+    ]
+   ],
+   "first_block_lines": [
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140
+   ],
+   "gate_classes": {
+    "RGC": [
+     "RBPMS",
+     "SLC17A6",
+     "POU6F2",
+     "SNCG",
+     "SYT2"
+    ],
+    "bipolar": [
+     "VSX2",
+     "CABP5",
+     "OTX2",
+     "PRKCA",
+     "TMEM215"
+    ],
+    "amacrine": [
+     "TFAP2A",
+     "TFAP2B",
+     "GAD1",
+     "C1QL1",
+     "C1QL2",
+     "SLC6A9"
+    ],
+    "horizontal": [
+     "RET",
+     "ONECUT1",
+     "ONECUT2",
+     "CALB1",
+     "TPM3",
+     "NRSN1"
+    ],
+    "photoreceptor": [
+     "PDE6H",
+     "CRX",
+     "SAG",
+     "PDC",
+     "RHO",
+     "ARR3"
+    ],
+    "Muller glia": [
+     "SLC1A3",
+     "RLBP1",
+     "GLUL",
+     "APOE"
+    ],
+    "other": [
+     "FN1",
+     "GSN",
+     "CLDN5",
+     "RGS5"
+    ]
+   }
+  },
+  "Species_Scripts/Marmoset_Seurat.Rmd": {
+   "sha256": "5bcc5a258675a419f08b203e044919d93a3a08ae955ad9eb0c657608ccfb74cd",
+   "blocks": [
+    [
+     {
+      "line": 111,
+      "variable": "RGC_markers",
+      "verbatim": "RGC_markers= c(\"RBPMS\", \"SLC17A6\", \"POU6F2\")",
+      "literal": true,
+      "genes": [
+       "RBPMS",
+       "SLC17A6",
+       "POU6F2"
+      ]
+     },
+     {
+      "line": 112,
+      "variable": "BC_markers",
+      "verbatim": "BC_markers=c(\"VSX2\", \"CABP5\", \"GRIK1\", \"OTX2\", \"PRKCA\")",
+      "literal": true,
+      "genes": [
+       "VSX2",
+       "CABP5",
+       "GRIK1",
+       "OTX2",
+       "PRKCA"
+      ]
+     },
+     {
+      "line": 113,
+      "variable": "AC_markers",
+      "verbatim": "AC_markers=c(\"TFAP2A\",\"GAD1\", \"GAD2\", \"SLC6A9\")",
+      "literal": true,
+      "genes": [
+       "TFAP2A",
+       "GAD1",
+       "GAD2",
+       "SLC6A9"
+      ]
+     },
+     {
+      "line": 114,
+      "variable": "HC_markers",
+      "verbatim": "HC_markers=c(\"ONECUT1\", \"LHX1\", \"CALB1\", \"TPM3\")",
+      "literal": true,
+      "genes": [
+       "ONECUT1",
+       "LHX1",
+       "CALB1",
+       "TPM3"
+      ]
+     },
+     {
+      "line": 115,
+      "variable": "Cone_markers",
+      "verbatim": "Cone_markers=c(\"PDE6H\", \"CRX\")",
+      "literal": true,
+      "genes": [
+       "PDE6H",
+       "CRX"
+      ]
+     },
+     {
+      "line": 116,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers=c(\"SAG\", \"PDC\", \"RHO\", \"ARR3\")",
+      "literal": true,
+      "genes": [
+       "SAG",
+       "PDC",
+       "RHO",
+       "ARR3"
+      ]
+     },
+     {
+      "line": 117,
+      "variable": "MG_markers",
+      "verbatim": "MG_markers=c(\"SLC1A3\",\"RLBP1\", \"GLUL\", \"APOE\")",
+      "literal": true,
+      "genes": [
+       "SLC1A3",
+       "RLBP1",
+       "GLUL",
+       "APOE"
+      ]
+     },
+     {
+      "line": 118,
+      "variable": "Other_markers",
+      "verbatim": "Other_markers = c(\"FN1\", \"GSN\",\"CLDN5\",\"RGS5\")",
+      "literal": true,
+      "genes": [
+       "FN1",
+       "GSN",
+       "CLDN5",
+       "RGS5"
+      ]
+     }
+    ],
+    [
+     {
+      "line": 412,
+      "variable": "RGC_markers",
+      "verbatim": "RGC_markers <- readRDS()",
+      "literal": false,
+      "genes": []
+     }
+    ],
+    [
+     {
+      "line": 575,
+      "variable": "BC_markers",
+      "verbatim": "BC_markers <- readRDS()",
+      "literal": false,
+      "genes": []
+     }
+    ],
+    [
+     {
+      "line": 624,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers <- c(\"RHO\" ,\"PDC\", \"NRL\", \"SAG\", \"GNAT1\", \"GNGT1\")",
+      "literal": true,
+      "genes": [
+       "RHO",
+       "PDC",
+       "NRL",
+       "SAG",
+       "GNAT1",
+       "GNGT1"
+      ]
+     },
+     {
+      "line": 625,
+      "variable": "Cone_markers",
+      "verbatim": "Cone_markers <- c(\"ARR3\", \"PDE6H\", \"GNAT2\",\"GNGT2\",\"OPN1SW\")",
+      "literal": true,
+      "genes": [
+       "ARR3",
+       "PDE6H",
+       "GNAT2",
+       "GNGT2",
+       "OPN1SW"
+      ]
+     }
+    ],
+    [
+     {
+      "line": 1021,
+      "variable": "RGC_markers",
+      "verbatim": "RGC_markers= c(\"RBPMS\", \"SLC17A6\", \"POU6F2\")",
+      "literal": true,
+      "genes": [
+       "RBPMS",
+       "SLC17A6",
+       "POU6F2"
+      ]
+     },
+     {
+      "line": 1022,
+      "variable": "BC_markers",
+      "verbatim": "BC_markers=c(\"VSX2\", \"CABP5\", \"GRIK1\", \"OTX2\", \"PRKCA\")",
+      "literal": true,
+      "genes": [
+       "VSX2",
+       "CABP5",
+       "GRIK1",
+       "OTX2",
+       "PRKCA"
+      ]
+     },
+     {
+      "line": 1023,
+      "variable": "AC_markers",
+      "verbatim": "AC_markers=c(\"TFAP2A\",\"GAD1\", \"GAD2\", \"SLC6A9\")",
+      "literal": true,
+      "genes": [
+       "TFAP2A",
+       "GAD1",
+       "GAD2",
+       "SLC6A9"
+      ]
+     },
+     {
+      "line": 1024,
+      "variable": "HC_markers",
+      "verbatim": "HC_markers=c(\"ONECUT1\", \"LHX1\", \"CALB1\", \"TPM3\")",
+      "literal": true,
+      "genes": [
+       "ONECUT1",
+       "LHX1",
+       "CALB1",
+       "TPM3"
+      ]
+     },
+     {
+      "line": 1025,
+      "variable": "Cone_markers",
+      "verbatim": "Cone_markers=c(\"PDE6H\", \"CRX\")",
+      "literal": true,
+      "genes": [
+       "PDE6H",
+       "CRX"
+      ]
+     },
+     {
+      "line": 1026,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers=c(\"SAG\", \"PDC\", \"RHO\", \"ARR3\")",
+      "literal": true,
+      "genes": [
+       "SAG",
+       "PDC",
+       "RHO",
+       "ARR3"
+      ]
+     },
+     {
+      "line": 1027,
+      "variable": "MG_markers",
+      "verbatim": "MG_markers=c(\"SLC1A3\",\"RLBP1\", \"GLUL\", \"APOE\")",
+      "literal": true,
+      "genes": [
+       "SLC1A3",
+       "RLBP1",
+       "GLUL",
+       "APOE"
+      ]
+     },
+     {
+      "line": 1028,
+      "variable": "Other_markers",
+      "verbatim": "Other_markers = c(\"FN1\", \"GSN\",\"CLDN5\",\"RGS5\")",
+      "literal": true,
+      "genes": [
+       "FN1",
+       "GSN",
+       "CLDN5",
+       "RGS5"
+      ]
+     }
+    ],
+    [
+     {
+      "line": 1139,
+      "variable": "RGC_markers",
+      "verbatim": "RGC_markers= c(\"RBPMS\", \"SLC17A6\", \"POU6F2\")",
+      "literal": true,
+      "genes": [
+       "RBPMS",
+       "SLC17A6",
+       "POU6F2"
+      ]
+     },
+     {
+      "line": 1140,
+      "variable": "BC_markers",
+      "verbatim": "BC_markers=c(\"VSX2\", \"CABP5\", \"GRIK1\", \"OTX2\", \"PRKCA\")",
+      "literal": true,
+      "genes": [
+       "VSX2",
+       "CABP5",
+       "GRIK1",
+       "OTX2",
+       "PRKCA"
+      ]
+     },
+     {
+      "line": 1141,
+      "variable": "AC_markers",
+      "verbatim": "AC_markers=c(\"TFAP2A\",\"GAD1\", \"GAD2\", \"SLC6A9\")",
+      "literal": true,
+      "genes": [
+       "TFAP2A",
+       "GAD1",
+       "GAD2",
+       "SLC6A9"
+      ]
+     },
+     {
+      "line": 1142,
+      "variable": "HC_markers",
+      "verbatim": "HC_markers=c(\"ONECUT1\", \"LHX1\", \"CALB1\", \"TPM3\")",
+      "literal": true,
+      "genes": [
+       "ONECUT1",
+       "LHX1",
+       "CALB1",
+       "TPM3"
+      ]
+     },
+     {
+      "line": 1143,
+      "variable": "Cone_markers",
+      "verbatim": "Cone_markers=c(\"PDE6H\", \"CRX\")",
+      "literal": true,
+      "genes": [
+       "PDE6H",
+       "CRX"
+      ]
+     },
+     {
+      "line": 1144,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers=c(\"SAG\", \"PDC\", \"RHO\", \"ARR3\")",
+      "literal": true,
+      "genes": [
+       "SAG",
+       "PDC",
+       "RHO",
+       "ARR3"
+      ]
+     },
+     {
+      "line": 1145,
+      "variable": "MG_markers",
+      "verbatim": "MG_markers=c(\"SLC1A3\",\"RLBP1\", \"GLUL\", \"APOE\")",
+      "literal": true,
+      "genes": [
+       "SLC1A3",
+       "RLBP1",
+       "GLUL",
+       "APOE"
+      ]
+     },
+     {
+      "line": 1146,
+      "variable": "Other_markers",
+      "verbatim": "Other_markers = c(\"FN1\", \"GSN\",\"CLDN5\",\"RGS5\")",
+      "literal": true,
+      "genes": [
+       "FN1",
+       "GSN",
+       "CLDN5",
+       "RGS5"
+      ]
+     }
+    ]
+   ],
+   "first_block_lines": [
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118
+   ],
+   "gate_classes": {
+    "RGC": [
+     "RBPMS",
+     "SLC17A6",
+     "POU6F2"
+    ],
+    "bipolar": [
+     "VSX2",
+     "CABP5",
+     "GRIK1",
+     "OTX2",
+     "PRKCA"
+    ],
+    "amacrine": [
+     "TFAP2A",
+     "GAD1",
+     "GAD2",
+     "SLC6A9"
+    ],
+    "horizontal": [
+     "ONECUT1",
+     "LHX1",
+     "CALB1",
+     "TPM3"
+    ],
+    "photoreceptor": [
+     "PDE6H",
+     "CRX",
+     "SAG",
+     "PDC",
+     "RHO",
+     "ARR3"
+    ],
+    "Muller glia": [
+     "SLC1A3",
+     "RLBP1",
+     "GLUL",
+     "APOE"
+    ],
+    "other": [
+     "FN1",
+     "GSN",
+     "CLDN5",
+     "RGS5"
+    ]
+   }
+  },
+  "Species_Scripts/Mouse_Seurat.Rmd": {
+   "sha256": "23fe0b54d320d1c4622fea7ffafd751d5e6d8ffb130a68e40c2f2bdd13f874c4",
+   "blocks": [
+    [
+     {
+      "line": 129,
+      "variable": "RGC_markers",
+      "verbatim": "RGC_markers= c(\"RBPMS\", \"SLC17A6\", \"POU6F2\")",
+      "literal": true,
+      "genes": [
+       "RBPMS",
+       "SLC17A6",
+       "POU6F2"
+      ]
+     },
+     {
+      "line": 130,
+      "variable": "BC_markers",
+      "verbatim": "BC_markers=c(\"VSX2\", \"CABP5\", \"GRIK1\", \"OTX2\", \"PRKCA\")",
+      "literal": true,
+      "genes": [
+       "VSX2",
+       "CABP5",
+       "GRIK1",
+       "OTX2",
+       "PRKCA"
+      ]
+     },
+     {
+      "line": 131,
+      "variable": "AC_markers",
+      "verbatim": "AC_markers=c(\"TFAP2A\", \"GAD2\", \"SLC6A9\")",
+      "literal": true,
+      "genes": [
+       "TFAP2A",
+       "GAD2",
+       "SLC6A9"
+      ]
+     },
+     {
+      "line": 132,
+      "variable": "HC_markers",
+      "verbatim": "HC_markers=c(\"ONECUT1\", \"LHX1\", \"CALB1\", \"TPM3\")",
+      "literal": true,
+      "genes": [
+       "ONECUT1",
+       "LHX1",
+       "CALB1",
+       "TPM3"
+      ]
+     },
+     {
+      "line": 133,
+      "variable": "Cone_markers",
+      "verbatim": "Cone_markers=c(\"PDE6H\", \"CRX\", \"ARR3\")",
+      "literal": true,
+      "genes": [
+       "PDE6H",
+       "CRX",
+       "ARR3"
+      ]
+     },
+     {
+      "line": 134,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers=c(\"SAG\", \"PDC\", \"RHO\")",
+      "literal": true,
+      "genes": [
+       "SAG",
+       "PDC",
+       "RHO"
+      ]
+     },
+     {
+      "line": 135,
+      "variable": "MG_markers",
+      "verbatim": "MG_markers=c(\"SLC1A3\",\"RLBP1\",  \"APOE\")",
+      "literal": true,
+      "genes": [
+       "SLC1A3",
+       "RLBP1",
+       "APOE"
+      ]
+     }
+    ],
+    [
+     {
+      "line": 167,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers <- c(\"RHO\" ,\"PDC\", \"NRL\", \"SAG\", \"GNAT1\", \"GNGT1\")",
+      "literal": true,
+      "genes": [
+       "RHO",
+       "PDC",
+       "NRL",
+       "SAG",
+       "GNAT1",
+       "GNGT1"
+      ]
+     },
+     {
+      "line": 168,
+      "variable": "Cone_markers",
+      "verbatim": "Cone_markers <- c(\"ARR3\", \"PDE6H\", \"GNAT2\",\"GNGT2\",\"OPN1SW\",\"OPN1MW\")",
+      "literal": true,
+      "genes": [
+       "ARR3",
+       "PDE6H",
+       "GNAT2",
+       "GNGT2",
+       "OPN1SW",
+       "OPN1MW"
+      ]
+     }
+    ],
+    [
+     {
+      "line": 711,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers <- c(\"RHO\" ,\"PDC\", \"NRL\", \"SAG\", \"GNAT1\", \"GNGT1\")",
+      "literal": true,
+      "genes": [
+       "RHO",
+       "PDC",
+       "NRL",
+       "SAG",
+       "GNAT1",
+       "GNGT1"
+      ]
+     },
+     {
+      "line": 712,
+      "variable": "Cone_markers",
+      "verbatim": "Cone_markers <- c(\"ARR3\", \"PDE6H\", \"GNAT2\",\"GNGT2\",\"OPN1SW\",\"OPN1MW\")",
+      "literal": true,
+      "genes": [
+       "ARR3",
+       "PDE6H",
+       "GNAT2",
+       "GNGT2",
+       "OPN1SW",
+       "OPN1MW"
+      ]
+     }
+    ]
+   ],
+   "first_block_lines": [
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135
+   ],
+   "gate_classes": {
+    "RGC": [
+     "RBPMS",
+     "SLC17A6",
+     "POU6F2"
+    ],
+    "bipolar": [
+     "VSX2",
+     "CABP5",
+     "GRIK1",
+     "OTX2",
+     "PRKCA"
+    ],
+    "amacrine": [
+     "TFAP2A",
+     "GAD2",
+     "SLC6A9"
+    ],
+    "horizontal": [
+     "ONECUT1",
+     "LHX1",
+     "CALB1",
+     "TPM3"
+    ],
+    "photoreceptor": [
+     "PDE6H",
+     "CRX",
+     "ARR3",
+     "SAG",
+     "PDC",
+     "RHO"
+    ],
+    "Muller glia": [
+     "SLC1A3",
+     "RLBP1",
+     "APOE"
+    ]
+   }
+  },
+  "Species_Scripts/Opossum_Seurat.Rmd": {
+   "sha256": "1f1f8eab247e71aa8d220005e58488ad98627261f456626f989276cdeec1954a",
+   "blocks": [
+    [
+     {
+      "line": 116,
+      "variable": "RGC_markers",
+      "verbatim": "RGC_markers= c(\"ENSMODG00000019006\", \"SLC17A6\", \"POU6F2\", \"THY1\", \"NEFL\", \"NEFM\", \"SNCG\")",
+      "literal": true,
+      "genes": [
+       "ENSMODG00000019006",
+       "SLC17A6",
+       "POU6F2",
+       "THY1",
+       "NEFL",
+       "NEFM",
+       "SNCG"
+      ]
+     },
+     {
+      "line": 119,
+      "variable": "BC_markers",
+      "verbatim": "BC_markers= c(\"VSX2\", \"OTX2\", \"TRPM1\", \"ENSMODG00000006374\", \"CABP5\", \"ENSMODG00000020977\", \"ENSMODG00000004147\", \"GRM6\")",
+      "literal": true,
+      "genes": [
+       "VSX2",
+       "OTX2",
+       "TRPM1",
+       "ENSMODG00000006374",
+       "CABP5",
+       "ENSMODG00000020977",
+       "ENSMODG00000004147",
+       "GRM6"
+      ]
+     },
+     {
+      "line": 122,
+      "variable": "AC_markers",
+      "verbatim": "AC_markers= c(\"ENSMODG00000010299\" ,\"ENSMODG00000018831\", \"ENSMODG00000016445\", \"ENSMODG00000008529\",\"ENSMODG00000008626\", \"SLC6A9\", \"C1QL1\", \"C1QL2\")",
+      "literal": true,
+      "genes": [
+       "ENSMODG00000010299",
+       "ENSMODG00000018831",
+       "ENSMODG00000016445",
+       "ENSMODG00000008529",
+       "ENSMODG00000008626",
+       "SLC6A9",
+       "C1QL1",
+       "C1QL2"
+      ]
+     },
+     {
+      "line": 125,
+      "variable": "HC_markers",
+      "verbatim": "HC_markers= c(\"ENSMODG00000001801\", \"ENSMODG00000020448\",\"ENSMODG00000004149\", \"LHX1\", \"CALB1\", \"TPM3\")",
+      "literal": true,
+      "genes": [
+       "ENSMODG00000001801",
+       "ENSMODG00000020448",
+       "ENSMODG00000004149",
+       "LHX1",
+       "CALB1",
+       "TPM3"
+      ]
+     },
+     {
+      "line": 126,
+      "variable": "Cone_markers",
+      "verbatim": "Cone_markers= c(\"PDE6H\", \"CRX\", \"ARR3\")",
+      "literal": true,
+      "genes": [
+       "PDE6H",
+       "CRX",
+       "ARR3"
+      ]
+     },
+     {
+      "line": 127,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers= c(\"SAG\", \"PDC\", \"ENSMODG00000006488\")",
+      "literal": true,
+      "genes": [
+       "SAG",
+       "PDC",
+       "ENSMODG00000006488"
+      ]
+     },
+     {
+      "line": 128,
+      "variable": "MG_markers",
+      "verbatim": "MG_markers= c(\"SLC1A3\",\"RLBP1\", \"APOE\")",
+      "literal": true,
+      "genes": [
+       "SLC1A3",
+       "RLBP1",
+       "APOE"
+      ]
+     },
+     {
+      "line": 129,
+      "variable": "Other_markers",
+      "verbatim": "Other_markers= c(\"S100B\", \"GFAP\", \"C1QA\", \"C1QB\", \"CLDN5\", \"IGFBP7\")",
+      "literal": true,
+      "genes": [
+       "S100B",
+       "GFAP",
+       "C1QA",
+       "C1QB",
+       "CLDN5",
+       "IGFBP7"
+      ]
+     }
+    ],
+    [
+     {
+      "line": 260,
+      "variable": "RGC_markers",
+      "verbatim": "RGC_markers= c(\"RBPMS2\",\"RBPMS\", \"SLC17A6\", \"THY1\", \"NEFL\", \"NEFM\", \"SNCG\")",
+      "literal": true,
+      "genes": [
+       "RBPMS2",
+       "RBPMS",
+       "SLC17A6",
+       "THY1",
+       "NEFL",
+       "NEFM",
+       "SNCG"
+      ]
+     },
+     {
+      "line": 261,
+      "variable": "BC_markers",
+      "verbatim": "BC_markers=c(\"VSX2\", \"OTX2\", \"GRM6\", \"TRPM1\", \"VSX1\", \"CABP5\", \"GRIK1\", \"PRKCA\")",
+      "literal": true,
+      "genes": [
+       "VSX2",
+       "OTX2",
+       "GRM6",
+       "TRPM1",
+       "VSX1",
+       "CABP5",
+       "GRIK1",
+       "PRKCA"
+      ]
+     },
+     {
+      "line": 262,
+      "variable": "AC_markers",
+      "verbatim": "AC_markers=c(\"POU6F2\", \"TFAP2A\", \"TFAP2B\", \"TFAP2C\", \"GAD1\", \"GAD2\", \"SLC6A9\",  \"C1QL1\", \"C1QL2\")",
+      "literal": true,
+      "genes": [
+       "POU6F2",
+       "TFAP2A",
+       "TFAP2B",
+       "TFAP2C",
+       "GAD1",
+       "GAD2",
+       "SLC6A9",
+       "C1QL1",
+       "C1QL2"
+      ]
+     },
+     {
+      "line": 263,
+      "variable": "HC_markers",
+      "verbatim": "HC_markers=c(\"ONECUT1\", \"ONECUT2\", \"LHX1\", \"CALB1\", \"TPM3\")",
+      "literal": true,
+      "genes": [
+       "ONECUT1",
+       "ONECUT2",
+       "LHX1",
+       "CALB1",
+       "TPM3"
+      ]
+     },
+     {
+      "line": 264,
+      "variable": "Cone_markers",
+      "verbatim": "Cone_markers=c(\"PDE6H\", \"CRX\", \"ARR3\")",
+      "literal": true,
+      "genes": [
+       "PDE6H",
+       "CRX",
+       "ARR3"
+      ]
+     },
+     {
+      "line": 265,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers=c(\"SAG\", \"PDC\", \"RHO\")",
+      "literal": true,
+      "genes": [
+       "SAG",
+       "PDC",
+       "RHO"
+      ]
+     },
+     {
+      "line": 266,
+      "variable": "MG_markers",
+      "verbatim": "MG_markers=c(\"SLC1A3\",\"RLBP1\", \"APOE\")",
+      "literal": true,
+      "genes": [
+       "SLC1A3",
+       "RLBP1",
+       "APOE"
+      ]
+     },
+     {
+      "line": 267,
+      "variable": "Other_markers",
+      "verbatim": "Other_markers=c(\"S100B\", \"GFAP\", \"C1QA\", \"C1QB\", \"CLDN5\", \"IGFBP7\")",
+      "literal": true,
+      "genes": [
+       "S100B",
+       "GFAP",
+       "C1QA",
+       "C1QB",
+       "CLDN5",
+       "IGFBP7"
+      ]
+     }
+    ]
+   ],
+   "first_block_lines": [
+    116,
+    119,
+    122,
+    125,
+    126,
+    127,
+    128,
+    129
+   ],
+   "gate_classes": {
+    "RGC": [
+     "ENSMODG00000019006",
+     "SLC17A6",
+     "POU6F2",
+     "THY1",
+     "NEFL",
+     "NEFM",
+     "SNCG"
+    ],
+    "bipolar": [
+     "VSX2",
+     "OTX2",
+     "TRPM1",
+     "ENSMODG00000006374",
+     "CABP5",
+     "ENSMODG00000020977",
+     "ENSMODG00000004147",
+     "GRM6"
+    ],
+    "amacrine": [
+     "ENSMODG00000010299",
+     "ENSMODG00000018831",
+     "ENSMODG00000016445",
+     "ENSMODG00000008529",
+     "ENSMODG00000008626",
+     "SLC6A9",
+     "C1QL1",
+     "C1QL2"
+    ],
+    "horizontal": [
+     "ENSMODG00000001801",
+     "ENSMODG00000020448",
+     "ENSMODG00000004149",
+     "LHX1",
+     "CALB1",
+     "TPM3"
+    ],
+    "photoreceptor": [
+     "PDE6H",
+     "CRX",
+     "ARR3",
+     "SAG",
+     "PDC",
+     "ENSMODG00000006488"
+    ],
+    "Muller glia": [
+     "SLC1A3",
+     "RLBP1",
+     "APOE"
+    ],
+    "other": [
+     "S100B",
+     "GFAP",
+     "C1QA",
+     "C1QB",
+     "CLDN5",
+     "IGFBP7"
+    ]
+   }
+  },
+  "Species_Scripts/Peromyscous_Seurat.Rmd": {
+   "sha256": "015cdd1859664c7e28d527417ac024493017b2a074426d6ebf6ccb9c609da57a",
+   "blocks": [
+    [
+     {
+      "line": 99,
+      "variable": "RGC_markers",
+      "verbatim": "RGC_markers= c(\"RBPMS\", \"SLC17A6\")",
+      "literal": true,
+      "genes": [
+       "RBPMS",
+       "SLC17A6"
+      ]
+     },
+     {
+      "line": 100,
+      "variable": "BC_markers",
+      "verbatim": "BC_markers=c(\"VSX2\", \"OTX2\")",
+      "literal": true,
+      "genes": [
+       "VSX2",
+       "OTX2"
+      ]
+     },
+     {
+      "line": 101,
+      "variable": "AC_markers",
+      "verbatim": "AC_markers = c(\"TFAP2A\", \"GAD1\", \"GAD2\", \"SLC6A9\")",
+      "literal": true,
+      "genes": [
+       "TFAP2A",
+       "GAD1",
+       "GAD2",
+       "SLC6A9"
+      ]
+     },
+     {
+      "line": 102,
+      "variable": "HC_markers",
+      "verbatim": "HC_markers=c(\"ONECUT1\",\"ONECUT2\")",
+      "literal": true,
+      "genes": [
+       "ONECUT1",
+       "ONECUT2"
+      ]
+     },
+     {
+      "line": 103,
+      "variable": "Cone_markers",
+      "verbatim": "Cone_markers = c(\"ARR3\", \"OPN1SW\", \"OPN1MW\")",
+      "literal": true,
+      "genes": [
+       "ARR3",
+       "OPN1SW",
+       "OPN1MW"
+      ]
+     },
+     {
+      "line": 104,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers = c(\"RHO\", \"PDC\")",
+      "literal": true,
+      "genes": [
+       "RHO",
+       "PDC"
+      ]
+     },
+     {
+      "line": 105,
+      "variable": "MG_markers",
+      "verbatim": "MG_markers = c(\"GLUL\", \"APOE\", \"RLBP1\")",
+      "literal": true,
+      "genes": [
+       "GLUL",
+       "APOE",
+       "RLBP1"
+      ]
+     }
+    ],
+    [
+     {
+      "line": 191,
+      "variable": "RGC_markers",
+      "verbatim": "RGC_markers= c(\"RBPMS\", \"SLC17A6\")",
+      "literal": true,
+      "genes": [
+       "RBPMS",
+       "SLC17A6"
+      ]
+     },
+     {
+      "line": 192,
+      "variable": "BC_markers",
+      "verbatim": "BC_markers=c(\"VSX2\", \"OTX2\")",
+      "literal": true,
+      "genes": [
+       "VSX2",
+       "OTX2"
+      ]
+     },
+     {
+      "line": 193,
+      "variable": "AC_markers",
+      "verbatim": "AC_markers = c(\"TFAP2A\", \"GAD1\", \"GAD2\", \"SLC6A9\")",
+      "literal": true,
+      "genes": [
+       "TFAP2A",
+       "GAD1",
+       "GAD2",
+       "SLC6A9"
+      ]
+     },
+     {
+      "line": 194,
+      "variable": "HC_markers",
+      "verbatim": "HC_markers=c(\"ONECUT1\",\"ONECUT2\")",
+      "literal": true,
+      "genes": [
+       "ONECUT1",
+       "ONECUT2"
+      ]
+     },
+     {
+      "line": 195,
+      "variable": "Cone_markers",
+      "verbatim": "Cone_markers = c(\"ARR3\", \"OPN1SW\", \"OPN1MW\")",
+      "literal": true,
+      "genes": [
+       "ARR3",
+       "OPN1SW",
+       "OPN1MW"
+      ]
+     },
+     {
+      "line": 196,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers = c(\"RHO\", \"PDC\")",
+      "literal": true,
+      "genes": [
+       "RHO",
+       "PDC"
+      ]
+     },
+     {
+      "line": 197,
+      "variable": "MG_markers",
+      "verbatim": "MG_markers = c(\"GLUL\", \"APOE\", \"RLBP1\")",
+      "literal": true,
+      "genes": [
+       "GLUL",
+       "APOE",
+       "RLBP1"
+      ]
+     }
+    ],
+    [
+     {
+      "line": 416,
+      "variable": "RGC_markers",
+      "verbatim": "RGC_markers= c(\"RBPMS\", \"SLC17A6\")",
+      "literal": true,
+      "genes": [
+       "RBPMS",
+       "SLC17A6"
+      ]
+     },
+     {
+      "line": 417,
+      "variable": "BC_markers",
+      "verbatim": "BC_markers=c(\"VSX2\", \"OTX2\")",
+      "literal": true,
+      "genes": [
+       "VSX2",
+       "OTX2"
+      ]
+     },
+     {
+      "line": 418,
+      "variable": "AC_markers",
+      "verbatim": "AC_markers = c(\"TFAP2A\", \"GAD1\", \"GAD2\", \"SLC6A9\")",
+      "literal": true,
+      "genes": [
+       "TFAP2A",
+       "GAD1",
+       "GAD2",
+       "SLC6A9"
+      ]
+     },
+     {
+      "line": 419,
+      "variable": "HC_markers",
+      "verbatim": "HC_markers=c(\"ONECUT1\",\"ONECUT2\")",
+      "literal": true,
+      "genes": [
+       "ONECUT1",
+       "ONECUT2"
+      ]
+     },
+     {
+      "line": 420,
+      "variable": "Cone_markers",
+      "verbatim": "Cone_markers = c(\"ARR3\", \"OPN1SW\", \"OPN1MW\")",
+      "literal": true,
+      "genes": [
+       "ARR3",
+       "OPN1SW",
+       "OPN1MW"
+      ]
+     },
+     {
+      "line": 421,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers = c(\"RHO\", \"PDC\")",
+      "literal": true,
+      "genes": [
+       "RHO",
+       "PDC"
+      ]
+     },
+     {
+      "line": 422,
+      "variable": "MG_markers",
+      "verbatim": "MG_markers = c(\"GLUL\", \"APOE\", \"RLBP1\")",
+      "literal": true,
+      "genes": [
+       "GLUL",
+       "APOE",
+       "RLBP1"
+      ]
+     }
+    ],
+    [
+     {
+      "line": 442,
+      "variable": "BC_markers",
+      "verbatim": "BC_markers <- readRDS()",
+      "literal": false,
+      "genes": []
+     }
+    ],
+    [
+     {
+      "line": 575,
+      "variable": "BC_markers",
+      "verbatim": "BC_markers=c(\"VSX2\", \"CABP5\", \"OTX2\", \"PRKCA\", \"TMEM215\")",
+      "literal": true,
+      "genes": [
+       "VSX2",
+       "CABP5",
+       "OTX2",
+       "PRKCA",
+       "TMEM215"
+      ]
+     },
+     {
+      "line": 576,
+      "variable": "AC_markers",
+      "verbatim": "AC_markers=c(\"TFAP2A\",\"TFAP2B\", \"GAD1\", \"C1QL1\", \"C1QL2\", \"SLC6A9\", \"PAX6\")",
+      "literal": true,
+      "genes": [
+       "TFAP2A",
+       "TFAP2B",
+       "GAD1",
+       "C1QL1",
+       "C1QL2",
+       "SLC6A9",
+       "PAX6"
+      ]
+     },
+     {
+      "line": 577,
+      "variable": "HC_markers",
+      "verbatim": "HC_markers=c(\"RET\", \"ONECUT1\",\"ONECUT2\", \"CALB1\", \"TPM3\", \"NRSN1\")",
+      "literal": true,
+      "genes": [
+       "RET",
+       "ONECUT1",
+       "ONECUT2",
+       "CALB1",
+       "TPM3",
+       "NRSN1"
+      ]
+     },
+     {
+      "line": 578,
+      "variable": "PR_markers",
+      "verbatim": "PR_markers=c(\"PDE6H\", \"CRX\", \"SAG\", \"PDC\", \"RHO\", \"ARR3\")",
+      "literal": true,
+      "genes": [
+       "PDE6H",
+       "CRX",
+       "SAG",
+       "PDC",
+       "RHO",
+       "ARR3"
+      ]
+     },
+     {
+      "line": 579,
+      "variable": "MG_markers",
+      "verbatim": "MG_markers=c(\"SLC1A3\",\"RLBP1\", \"GLUL\", \"APOE\")",
+      "literal": true,
+      "genes": [
+       "SLC1A3",
+       "RLBP1",
+       "GLUL",
+       "APOE"
+      ]
+     },
+     {
+      "line": 580,
+      "variable": "Other_markers",
+      "verbatim": "Other_markers = c(\"FN1\", \"GSN\",\"CLDN5\",\"RGS5\")",
+      "literal": true,
+      "genes": [
+       "FN1",
+       "GSN",
+       "CLDN5",
+       "RGS5"
+      ]
+     }
+    ],
+    [
+     {
+      "line": 664,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers <- c(\"RHO\" ,\"PDC\", \"NRL\", \"SAG\", \"GNAT1\", \"GNGT1\")",
+      "literal": true,
+      "genes": [
+       "RHO",
+       "PDC",
+       "NRL",
+       "SAG",
+       "GNAT1",
+       "GNGT1"
+      ]
+     },
+     {
+      "line": 665,
+      "variable": "Cone_markers",
+      "verbatim": "Cone_markers <- c(\"ARR3\", \"PDE6H\", \"GNAT2\",\"GNGT2\",\"OPN1SW\",\"OPN1MW\")",
+      "literal": true,
+      "genes": [
+       "ARR3",
+       "PDE6H",
+       "GNAT2",
+       "GNGT2",
+       "OPN1SW",
+       "OPN1MW"
+      ]
+     }
+    ]
+   ],
+   "first_block_lines": [
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105
+   ],
+   "gate_classes": {
+    "RGC": [
+     "RBPMS",
+     "SLC17A6"
+    ],
+    "bipolar": [
+     "VSX2",
+     "OTX2"
+    ],
+    "amacrine": [
+     "TFAP2A",
+     "GAD1",
+     "GAD2",
+     "SLC6A9"
+    ],
+    "horizontal": [
+     "ONECUT1",
+     "ONECUT2"
+    ],
+    "photoreceptor": [
+     "ARR3",
+     "OPN1SW",
+     "OPN1MW",
+     "RHO",
+     "PDC"
+    ],
+    "Muller glia": [
+     "GLUL",
+     "APOE",
+     "RLBP1"
+    ]
+   }
+  },
+  "Species_Scripts/Pig_Seurat.Rmd": {
+   "sha256": "2a1fb13ebce8aeb35c8b019565cd08f33e8aad00dd6381c33dd96199c4c3202a",
+   "blocks": [
+    [
+     {
+      "line": 114,
+      "variable": "RGC_markers",
+      "verbatim": "RGC_markers= c(\"RBPMS\", \"SLC17A6\", \"POU6F2\")",
+      "literal": true,
+      "genes": [
+       "RBPMS",
+       "SLC17A6",
+       "POU6F2"
+      ]
+     },
+     {
+      "line": 115,
+      "variable": "BC_markers",
+      "verbatim": "BC_markers=c(\"VSX2\", \"CABP5\", \"GRIK1\")",
+      "literal": true,
+      "genes": [
+       "VSX2",
+       "CABP5",
+       "GRIK1"
+      ]
+     },
+     {
+      "line": 116,
+      "variable": "AC_markers",
+      "verbatim": "AC_markers=c(\"TFAP2A\",\"GAD1\", \"GAD2\", \"SLC6A9\")",
+      "literal": true,
+      "genes": [
+       "TFAP2A",
+       "GAD1",
+       "GAD2",
+       "SLC6A9"
+      ]
+     },
+     {
+      "line": 117,
+      "variable": "HC_markers",
+      "verbatim": "HC_markers=c(\"ONECUT1\", \"LHX1\",\"ONECUT2\")",
+      "literal": true,
+      "genes": [
+       "ONECUT1",
+       "LHX1",
+       "ONECUT2"
+      ]
+     },
+     {
+      "line": 118,
+      "variable": "Cone_markers",
+      "verbatim": "Cone_markers=c(\"CRX\", \"ARR3\")",
+      "literal": true,
+      "genes": [
+       "CRX",
+       "ARR3"
+      ]
+     },
+     {
+      "line": 119,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers=c(\"SAG\", \"PDC\", \"RHO\")",
+      "literal": true,
+      "genes": [
+       "SAG",
+       "PDC",
+       "RHO"
+      ]
+     },
+     {
+      "line": 120,
+      "variable": "MG_markers",
+      "verbatim": "MG_markers=c(\"SLC1A3\",\"RLBP1\", \"APOE\")",
+      "literal": true,
+      "genes": [
+       "SLC1A3",
+       "RLBP1",
+       "APOE"
+      ]
+     }
+    ],
+    [
+     {
+      "line": 368,
+      "variable": "RGC_markers",
+      "verbatim": "RGC_markers <- readRDS()",
+      "literal": false,
+      "genes": []
+     }
+    ],
+    [
+     {
+      "line": 527,
+      "variable": "BC_markers",
+      "verbatim": "BC_markers=c(\"VSX2\", \"CABP5\", \"OTX2\", \"PRKCA\", \"TMEM215\")",
+      "literal": true,
+      "genes": [
+       "VSX2",
+       "CABP5",
+       "OTX2",
+       "PRKCA",
+       "TMEM215"
+      ]
+     },
+     {
+      "line": 528,
+      "variable": "AC_markers",
+      "verbatim": "AC_markers=c(\"TFAP2A\",\"TFAP2B\", \"GAD1\", \"C1QL1\", \"C1QL2\", \"SLC6A9\", \"PAX6\")",
+      "literal": true,
+      "genes": [
+       "TFAP2A",
+       "TFAP2B",
+       "GAD1",
+       "C1QL1",
+       "C1QL2",
+       "SLC6A9",
+       "PAX6"
+      ]
+     },
+     {
+      "line": 529,
+      "variable": "HC_markers",
+      "verbatim": "HC_markers=c(\"RET\", \"ONECUT1\",\"ONECUT2\", \"CALB1\", \"TPM3\", \"NRSN1\")",
+      "literal": true,
+      "genes": [
+       "RET",
+       "ONECUT1",
+       "ONECUT2",
+       "CALB1",
+       "TPM3",
+       "NRSN1"
+      ]
+     },
+     {
+      "line": 530,
+      "variable": "PR_markers",
+      "verbatim": "PR_markers=c(\"PDE6H\", \"CRX\", \"SAG\", \"PDC\", \"RHO\", \"ARR3\")",
+      "literal": true,
+      "genes": [
+       "PDE6H",
+       "CRX",
+       "SAG",
+       "PDC",
+       "RHO",
+       "ARR3"
+      ]
+     },
+     {
+      "line": 531,
+      "variable": "MG_markers",
+      "verbatim": "MG_markers=c(\"SLC1A3\",\"RLBP1\", \"GLUL\", \"APOE\")",
+      "literal": true,
+      "genes": [
+       "SLC1A3",
+       "RLBP1",
+       "GLUL",
+       "APOE"
+      ]
+     },
+     {
+      "line": 532,
+      "variable": "Other_markers",
+      "verbatim": "Other_markers = c(\"FN1\", \"GSN\",\"CLDN5\",\"RGS5\")",
+      "literal": true,
+      "genes": [
+       "FN1",
+       "GSN",
+       "CLDN5",
+       "RGS5"
+      ]
+     }
+    ],
+    [
+     {
+      "line": 574,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers <- c(\"RHO\" ,\"PDC\", \"NRL\", \"SAG\", \"GNGT1\")",
+      "literal": true,
+      "genes": [
+       "RHO",
+       "PDC",
+       "NRL",
+       "SAG",
+       "GNGT1"
+      ]
+     },
+     {
+      "line": 575,
+      "variable": "Cone_markers",
+      "verbatim": "Cone_markers <- c(\"ARR3\", \"GNAT2\",\"OPN1SW\")",
+      "literal": true,
+      "genes": [
+       "ARR3",
+       "GNAT2",
+       "OPN1SW"
+      ]
+     }
+    ]
+   ],
+   "first_block_lines": [
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120
+   ],
+   "gate_classes": {
+    "RGC": [
+     "RBPMS",
+     "SLC17A6",
+     "POU6F2"
+    ],
+    "bipolar": [
+     "VSX2",
+     "CABP5",
+     "GRIK1"
+    ],
+    "amacrine": [
+     "TFAP2A",
+     "GAD1",
+     "GAD2",
+     "SLC6A9"
+    ],
+    "horizontal": [
+     "ONECUT1",
+     "LHX1",
+     "ONECUT2"
+    ],
+    "photoreceptor": [
+     "CRX",
+     "ARR3",
+     "SAG",
+     "PDC",
+     "RHO"
+    ],
+    "Muller glia": [
+     "SLC1A3",
+     "RLBP1",
+     "APOE"
+    ]
+   }
+  },
+  "Species_Scripts/Rhabdomys_Seurat.Rmd": {
+   "sha256": "dcbf02e61e8cb2fa3f7a9cbbfb94b4920eaee149b552333e18f0b4264cd5e6bb",
+   "blocks": [
+    [
+     {
+      "line": 93,
+      "variable": "RGC_markers",
+      "verbatim": "RGC_markers= c(\"RBPMS\",\"RBPMS2\", \"SLC17A6\", \"POU6F2\", \"THY1\", \"NEFL\", \"NEFM\", \"SNCG\")",
+      "literal": true,
+      "genes": [
+       "RBPMS",
+       "RBPMS2",
+       "SLC17A6",
+       "POU6F2",
+       "THY1",
+       "NEFL",
+       "NEFM",
+       "SNCG"
+      ]
+     },
+     {
+      "line": 94,
+      "variable": "BC_markers",
+      "verbatim": "BC_markers= c(\"VSX2\", \"OTX2\", \"TRPM1\", \"CABP5\", \"GRIK1\", \"PRKCA\", \"GRM6\")",
+      "literal": true,
+      "genes": [
+       "VSX2",
+       "OTX2",
+       "TRPM1",
+       "CABP5",
+       "GRIK1",
+       "PRKCA",
+       "GRM6"
+      ]
+     },
+     {
+      "line": 95,
+      "variable": "AC_markers",
+      "verbatim": "AC_markers= c(\"TFAP2A\" ,\"TFAP2B\", \"TFAP2C\", \"GAD1\",\"GAD2\", \"SLC6A9\", \"C1QL1\", \"C1QL2\")",
+      "literal": true,
+      "genes": [
+       "TFAP2A",
+       "TFAP2B",
+       "TFAP2C",
+       "GAD1",
+       "GAD2",
+       "SLC6A9",
+       "C1QL1",
+       "C1QL2"
+      ]
+     },
+     {
+      "line": 96,
+      "variable": "HC_markers",
+      "verbatim": "HC_markers= c(\"ONECUT1\", \"ONECUT2\",\"ONECUT3\", \"LHX1\", \"CALB1\", \"TPM3\")",
+      "literal": true,
+      "genes": [
+       "ONECUT1",
+       "ONECUT2",
+       "ONECUT3",
+       "LHX1",
+       "CALB1",
+       "TPM3"
+      ]
+     },
+     {
+      "line": 97,
+      "variable": "Cone_markers",
+      "verbatim": "Cone_markers= c(\"PDE6H\", \"CRX\", \"ARR3\")",
+      "literal": true,
+      "genes": [
+       "PDE6H",
+       "CRX",
+       "ARR3"
+      ]
+     },
+     {
+      "line": 98,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers= c(\"SAG\", \"PDC\", \"RHO\")",
+      "literal": true,
+      "genes": [
+       "SAG",
+       "PDC",
+       "RHO"
+      ]
+     },
+     {
+      "line": 99,
+      "variable": "MG_markers",
+      "verbatim": "MG_markers= c(\"SLC1A3\",\"RLBP1\", \"APOE\")",
+      "literal": true,
+      "genes": [
+       "SLC1A3",
+       "RLBP1",
+       "APOE"
+      ]
+     },
+     {
+      "line": 100,
+      "variable": "Other_markers",
+      "verbatim": "Other_markers= c(\"S100B\", \"GFAP\", \"C1QA\", \"C1QB\", \"CLDN5\", \"IGFBP7\")",
+      "literal": true,
+      "genes": [
+       "S100B",
+       "GFAP",
+       "C1QA",
+       "C1QB",
+       "CLDN5",
+       "IGFBP7"
+      ]
+     }
+    ]
+   ],
+   "first_block_lines": [
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100
+   ],
+   "gate_classes": {
+    "RGC": [
+     "RBPMS",
+     "RBPMS2",
+     "SLC17A6",
+     "POU6F2",
+     "THY1",
+     "NEFL",
+     "NEFM",
+     "SNCG"
+    ],
+    "bipolar": [
+     "VSX2",
+     "OTX2",
+     "TRPM1",
+     "CABP5",
+     "GRIK1",
+     "PRKCA",
+     "GRM6"
+    ],
+    "amacrine": [
+     "TFAP2A",
+     "TFAP2B",
+     "TFAP2C",
+     "GAD1",
+     "GAD2",
+     "SLC6A9",
+     "C1QL1",
+     "C1QL2"
+    ],
+    "horizontal": [
+     "ONECUT1",
+     "ONECUT2",
+     "ONECUT3",
+     "LHX1",
+     "CALB1",
+     "TPM3"
+    ],
+    "photoreceptor": [
+     "PDE6H",
+     "CRX",
+     "ARR3",
+     "SAG",
+     "PDC",
+     "RHO"
+    ],
+    "Muller glia": [
+     "SLC1A3",
+     "RLBP1",
+     "APOE"
+    ],
+    "other": [
+     "S100B",
+     "GFAP",
+     "C1QA",
+     "C1QB",
+     "CLDN5",
+     "IGFBP7"
+    ]
+   }
+  },
+  "Species_Scripts/Sheep_Seurat.Rmd": {
+   "sha256": "213563e1ca0ed56dc03b8589dff6df497fe296692221877a68a99bc00ca484bc",
+   "blocks": [
+    [
+     {
+      "line": 108,
+      "variable": "RGC_markers",
+      "verbatim": "RGC_markers= c(\"RBPMS\", \"RBPMS2\", \"SLC17A6\", \"THY1\", \"NEFL\", \"NEFM\", \"SNCG\")",
+      "literal": true,
+      "genes": [
+       "RBPMS",
+       "RBPMS2",
+       "SLC17A6",
+       "THY1",
+       "NEFL",
+       "NEFM",
+       "SNCG"
+      ]
+     },
+     {
+      "line": 109,
+      "variable": "BC_markers",
+      "verbatim": "BC_markers=c(\"VSX2\", \"OTX2\", \"GRM6\", \"TRPM1\", \"VSX1\", \"CABP5\", \"GRIK1\", \"PRKCA\")",
+      "literal": true,
+      "genes": [
+       "VSX2",
+       "OTX2",
+       "GRM6",
+       "TRPM1",
+       "VSX1",
+       "CABP5",
+       "GRIK1",
+       "PRKCA"
+      ]
+     },
+     {
+      "line": 110,
+      "variable": "AC_markers",
+      "verbatim": "AC_markers=c( \"POU6F2\",\"TFAP2A\", \"TFAP2B\", \"TFAP2C\", \"GAD1\", \"GAD2\", \"SLC6A9\", \"C1QL1\", \"C1QL2\")",
+      "literal": true,
+      "genes": [
+       "POU6F2",
+       "TFAP2A",
+       "TFAP2B",
+       "TFAP2C",
+       "GAD1",
+       "GAD2",
+       "SLC6A9",
+       "C1QL1",
+       "C1QL2"
+      ]
+     },
+     {
+      "line": 111,
+      "variable": "HC_markers",
+      "verbatim": "HC_markers=c(\"ONECUT1\", \"LHX1\", \"CALB1\", \"TPM3\")",
+      "literal": true,
+      "genes": [
+       "ONECUT1",
+       "LHX1",
+       "CALB1",
+       "TPM3"
+      ]
+     },
+     {
+      "line": 112,
+      "variable": "Cone_markers",
+      "verbatim": "Cone_markers=c(\"PDE6H\", \"CRX\", \"ARR3\")",
+      "literal": true,
+      "genes": [
+       "PDE6H",
+       "CRX",
+       "ARR3"
+      ]
+     },
+     {
+      "line": 113,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers=c(\"SAG\", \"PDC\", \"RHO\")",
+      "literal": true,
+      "genes": [
+       "SAG",
+       "PDC",
+       "RHO"
+      ]
+     },
+     {
+      "line": 114,
+      "variable": "MG_markers",
+      "verbatim": "MG_markers=c(\"SLC1A3\",\"RLBP1\", \"APOE\")",
+      "literal": true,
+      "genes": [
+       "SLC1A3",
+       "RLBP1",
+       "APOE"
+      ]
+     },
+     {
+      "line": 115,
+      "variable": "Other_markers",
+      "verbatim": "Other_markers=c(\"S100B\", \"GFAP\", \"C1QA\", \"C1QB\", \"CLDN5\", \"IGFBP7\")",
+      "literal": true,
+      "genes": [
+       "S100B",
+       "GFAP",
+       "C1QA",
+       "C1QB",
+       "CLDN5",
+       "IGFBP7"
+      ]
+     }
+    ]
+   ],
+   "first_block_lines": [
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115
+   ],
+   "gate_classes": {
+    "RGC": [
+     "RBPMS",
+     "RBPMS2",
+     "SLC17A6",
+     "THY1",
+     "NEFL",
+     "NEFM",
+     "SNCG"
+    ],
+    "bipolar": [
+     "VSX2",
+     "OTX2",
+     "GRM6",
+     "TRPM1",
+     "VSX1",
+     "CABP5",
+     "GRIK1",
+     "PRKCA"
+    ],
+    "amacrine": [
+     "POU6F2",
+     "TFAP2A",
+     "TFAP2B",
+     "TFAP2C",
+     "GAD1",
+     "GAD2",
+     "SLC6A9",
+     "C1QL1",
+     "C1QL2"
+    ],
+    "horizontal": [
+     "ONECUT1",
+     "LHX1",
+     "CALB1",
+     "TPM3"
+    ],
+    "photoreceptor": [
+     "PDE6H",
+     "CRX",
+     "ARR3",
+     "SAG",
+     "PDC",
+     "RHO"
+    ],
+    "Muller glia": [
+     "SLC1A3",
+     "RLBP1",
+     "APOE"
+    ],
+    "other": [
+     "S100B",
+     "GFAP",
+     "C1QA",
+     "C1QB",
+     "CLDN5",
+     "IGFBP7"
+    ]
+   }
+  },
+  "Species_Scripts/Squirrel_Seurat.Rmd": {
+   "sha256": "313efc174f8c286310b81c58203bae74ec9dcf9a9999f64ed96f51f0e39a13e7",
+   "blocks": [
+    [
+     {
+      "line": 74,
+      "variable": "RGC_markers",
+      "verbatim": "RGC_markers= c(\"RBPMS\", \"POU4F1\", \"THY1\")",
+      "literal": true,
+      "genes": [
+       "RBPMS",
+       "POU4F1",
+       "THY1"
+      ]
+     },
+     {
+      "line": 75,
+      "variable": "BC_markers",
+      "verbatim": "BC_markers=c(\"VSX1\", \"VSX2\", \"OTX2\", \"GRIK1\", \"GRIK2\",\"PRKCA\")",
+      "literal": true,
+      "genes": [
+       "VSX1",
+       "VSX2",
+       "OTX2",
+       "GRIK1",
+       "GRIK2",
+       "PRKCA"
+      ]
+     },
+     {
+      "line": 76,
+      "variable": "AC_markers",
+      "verbatim": "AC_markers=c(\"TFAP2A\",\"TFAP2B\", \"GAD1\", \"GAD2\", \"SLC6A9\")",
+      "literal": true,
+      "genes": [
+       "TFAP2A",
+       "TFAP2B",
+       "GAD1",
+       "GAD2",
+       "SLC6A9"
+      ]
+     },
+     {
+      "line": 77,
+      "variable": "MG_markers",
+      "verbatim": "MG_markers=c(\"SLC1A3\",\"RLBP1\", \"GLUL\", \"CLU\")",
+      "literal": true,
+      "genes": [
+       "SLC1A3",
+       "RLBP1",
+       "GLUL",
+       "CLU"
+      ]
+     },
+     {
+      "line": 78,
+      "variable": "HC_markers",
+      "verbatim": "HC_markers=c(\"ONECUT1\", \"ONECUT2\",\"ONECUT3\")",
+      "literal": true,
+      "genes": [
+       "ONECUT1",
+       "ONECUT2",
+       "ONECUT3"
+      ]
+     },
+     {
+      "line": 79,
+      "variable": "Cone_markers",
+      "verbatim": "Cone_markers=c(\"OPN1SW\", \"RS1\", \"GNGT2\")",
+      "literal": true,
+      "genes": [
+       "OPN1SW",
+       "RS1",
+       "GNGT2"
+      ]
+     },
+     {
+      "line": 80,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers=c(\"RHO\", \"PDE6B\", \"PDC\")",
+      "literal": true,
+      "genes": [
+       "RHO",
+       "PDE6B",
+       "PDC"
+      ]
+     }
+    ],
+    [
+     {
+      "line": 101,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers <- c(\"RHO\" ,\"PDC\", \"NRL\", \"SAG\", \"GNAT1\", \"GNGT1\")",
+      "literal": true,
+      "genes": [
+       "RHO",
+       "PDC",
+       "NRL",
+       "SAG",
+       "GNAT1",
+       "GNGT1"
+      ]
+     },
+     {
+      "line": 102,
+      "variable": "Cone_markers",
+      "verbatim": "Cone_markers <- c(\"ARR3\", \"PDE6H\", \"GNAT2\",\"GNGT2\",\"OPN1SW\",\"OPN1MW\")",
+      "literal": true,
+      "genes": [
+       "ARR3",
+       "PDE6H",
+       "GNAT2",
+       "GNGT2",
+       "OPN1SW",
+       "OPN1MW"
+      ]
+     }
+    ],
+    [
+     {
+      "line": 222,
+      "variable": "RGC_markers",
+      "verbatim": "RGC_markers= c(\"RBPMS\", \"POU4F1\", \"THY1\")",
+      "literal": true,
+      "genes": [
+       "RBPMS",
+       "POU4F1",
+       "THY1"
+      ]
+     },
+     {
+      "line": 223,
+      "variable": "BC_markers",
+      "verbatim": "BC_markers=c(\"VSX1\", \"VSX2\", \"OTX2\", \"GRIK1\", \"GRIK2\",\"PRKCA\")",
+      "literal": true,
+      "genes": [
+       "VSX1",
+       "VSX2",
+       "OTX2",
+       "GRIK1",
+       "GRIK2",
+       "PRKCA"
+      ]
+     },
+     {
+      "line": 224,
+      "variable": "AC_markers",
+      "verbatim": "AC_markers=c(\"TFAP2A\",\"TFAP2B\", \"GAD1\", \"GAD2\")",
+      "literal": true,
+      "genes": [
+       "TFAP2A",
+       "TFAP2B",
+       "GAD1",
+       "GAD2"
+      ]
+     },
+     {
+      "line": 225,
+      "variable": "MG_markers",
+      "verbatim": "MG_markers=c(\"SLC1A3\",\"RLBP1\", \"GLUL\", \"CLU\")",
+      "literal": true,
+      "genes": [
+       "SLC1A3",
+       "RLBP1",
+       "GLUL",
+       "CLU"
+      ]
+     },
+     {
+      "line": 226,
+      "variable": "HC_markers",
+      "verbatim": "HC_markers=c(\"ONECUT1\", \"ONECUT2\",\"ONECUT3\")",
+      "literal": true,
+      "genes": [
+       "ONECUT1",
+       "ONECUT2",
+       "ONECUT3"
+      ]
+     },
+     {
+      "line": 227,
+      "variable": "Cone_markers",
+      "verbatim": "Cone_markers=c(\"RS1\", \"GNGT2\")",
+      "literal": true,
+      "genes": [
+       "RS1",
+       "GNGT2"
+      ]
+     },
+     {
+      "line": 228,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers=c(\"RHO\", \"PDE6B\", \"PDC\")",
+      "literal": true,
+      "genes": [
+       "RHO",
+       "PDE6B",
+       "PDC"
+      ]
+     }
+    ],
+    [
+     {
+      "line": 374,
+      "variable": "RGC_markers",
+      "verbatim": "RGC_markers= c(\"RBPMS\", \"POU4F1\", \"THY1\")",
+      "literal": true,
+      "genes": [
+       "RBPMS",
+       "POU4F1",
+       "THY1"
+      ]
+     },
+     {
+      "line": 375,
+      "variable": "BC_markers",
+      "verbatim": "BC_markers=c(\"VSX1\", \"VSX2\", \"OTX2\", \"GRIK1\", \"GRIK2\",\"PRKCA\", \"GRM6\",\"TRPM1\",\"CABP5\")",
+      "literal": true,
+      "genes": [
+       "VSX1",
+       "VSX2",
+       "OTX2",
+       "GRIK1",
+       "GRIK2",
+       "PRKCA",
+       "GRM6",
+       "TRPM1",
+       "CABP5"
+      ]
+     },
+     {
+      "line": 376,
+      "variable": "AC_markers",
+      "verbatim": "AC_markers=c(\"TFAP2A\",\"TFAP2B\", \"GAD1\", \"GAD2\")",
+      "literal": true,
+      "genes": [
+       "TFAP2A",
+       "TFAP2B",
+       "GAD1",
+       "GAD2"
+      ]
+     },
+     {
+      "line": 377,
+      "variable": "MG_markers",
+      "verbatim": "MG_markers=c(\"SLC1A3\",\"RLBP1\", \"GLUL\", \"CLU\")",
+      "literal": true,
+      "genes": [
+       "SLC1A3",
+       "RLBP1",
+       "GLUL",
+       "CLU"
+      ]
+     },
+     {
+      "line": 378,
+      "variable": "HC_markers",
+      "verbatim": "HC_markers=c(\"ONECUT1\", \"ONECUT2\",\"ONECUT3\")",
+      "literal": true,
+      "genes": [
+       "ONECUT1",
+       "ONECUT2",
+       "ONECUT3"
+      ]
+     },
+     {
+      "line": 379,
+      "variable": "Cone_markers",
+      "verbatim": "Cone_markers=c(\"RS1\", \"GNGT2\")",
+      "literal": true,
+      "genes": [
+       "RS1",
+       "GNGT2"
+      ]
+     },
+     {
+      "line": 380,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers=c(\"RHO\", \"PDE6B\", \"PDC\")",
+      "literal": true,
+      "genes": [
+       "RHO",
+       "PDE6B",
+       "PDC"
+      ]
+     }
+    ]
+   ],
+   "first_block_lines": [
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80
+   ],
+   "gate_classes": {
+    "RGC": [
+     "RBPMS",
+     "POU4F1",
+     "THY1"
+    ],
+    "bipolar": [
+     "VSX1",
+     "VSX2",
+     "OTX2",
+     "GRIK1",
+     "GRIK2",
+     "PRKCA"
+    ],
+    "amacrine": [
+     "TFAP2A",
+     "TFAP2B",
+     "GAD1",
+     "GAD2",
+     "SLC6A9"
+    ],
+    "Muller glia": [
+     "SLC1A3",
+     "RLBP1",
+     "GLUL",
+     "CLU"
+    ],
+    "horizontal": [
+     "ONECUT1",
+     "ONECUT2",
+     "ONECUT3"
+    ],
+    "photoreceptor": [
+     "OPN1SW",
+     "RS1",
+     "GNGT2",
+     "RHO",
+     "PDE6B",
+     "PDC"
+    ]
+   }
+  },
+  "Species_Scripts/Tree_Shrew_Seurat.Rmd": {
+   "sha256": "1d4424df49da8eb62146f851aefb5e816a683eaf5a72369a7ada5ac2599a0d49",
+   "blocks": [
+    [
+     {
+      "line": 99,
+      "variable": "RGC_markers",
+      "verbatim": "RGC_markers= c(\"RBPMS\", \"RBPMS2\", \"SLC17A6\", \"POU6F2\", \"THY1\", \"NEFL\", \"NEFM\", \"SNCG\")",
+      "literal": true,
+      "genes": [
+       "RBPMS",
+       "RBPMS2",
+       "SLC17A6",
+       "POU6F2",
+       "THY1",
+       "NEFL",
+       "NEFM",
+       "SNCG"
+      ]
+     },
+     {
+      "line": 100,
+      "variable": "BC_markers",
+      "verbatim": "BC_markers= c(\"VSX2\", \"OTX2\", \"GRM6\", \"TRPM1\", \"VSX1\", \"CABP5\", \"GRIK1\", \"PRKCA\")",
+      "literal": true,
+      "genes": [
+       "VSX2",
+       "OTX2",
+       "GRM6",
+       "TRPM1",
+       "VSX1",
+       "CABP5",
+       "GRIK1",
+       "PRKCA"
+      ]
+     },
+     {
+      "line": 101,
+      "variable": "AC_markers",
+      "verbatim": "AC_markers= c(\"TFAP2A\", \"TFAP2B\", \"TFAP2C\", \"GAD1\",\"GAD2-AS-1\", \"GAD2-AS-2\",  \"SLC6A9\", \"C1QL1\", \"C1QL2\")",
+      "literal": true,
+      "genes": [
+       "TFAP2A",
+       "TFAP2B",
+       "TFAP2C",
+       "GAD1",
+       "GAD2-AS-1",
+       "GAD2-AS-2",
+       "SLC6A9",
+       "C1QL1",
+       "C1QL2"
+      ]
+     },
+     {
+      "line": 102,
+      "variable": "HC_markers",
+      "verbatim": "HC_markers= c(\"ONECUT2\",\"ONECUT1\", \"LHX1\", \"CALB1\", \"TPM3\")",
+      "literal": true,
+      "genes": [
+       "ONECUT2",
+       "ONECUT1",
+       "LHX1",
+       "CALB1",
+       "TPM3"
+      ]
+     },
+     {
+      "line": 103,
+      "variable": "Cone_markers",
+      "verbatim": "Cone_markers= c(\"PDE6H\", \"CRX\", \"ARR3\")",
+      "literal": true,
+      "genes": [
+       "PDE6H",
+       "CRX",
+       "ARR3"
+      ]
+     },
+     {
+      "line": 104,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers= c(\"SAG\", \"PDC\", \"RHO\")",
+      "literal": true,
+      "genes": [
+       "SAG",
+       "PDC",
+       "RHO"
+      ]
+     },
+     {
+      "line": 105,
+      "variable": "MG_markers",
+      "verbatim": "MG_markers= c(\"SLC1A3\",\"RLBP1\", \"APOE\")",
+      "literal": true,
+      "genes": [
+       "SLC1A3",
+       "RLBP1",
+       "APOE"
+      ]
+     },
+     {
+      "line": 106,
+      "variable": "Other_markers",
+      "verbatim": "Other_markers= c(\"S100B\", \"GFAP\", \"C1QA\", \"C1QB\", \"CLDN5\", \"IGFBP7\")",
+      "literal": true,
+      "genes": [
+       "S100B",
+       "GFAP",
+       "C1QA",
+       "C1QB",
+       "CLDN5",
+       "IGFBP7"
+      ]
+     }
+    ]
+   ],
+   "first_block_lines": [
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106
+   ],
+   "gate_classes": {
+    "RGC": [
+     "RBPMS",
+     "RBPMS2",
+     "SLC17A6",
+     "POU6F2",
+     "THY1",
+     "NEFL",
+     "NEFM",
+     "SNCG"
+    ],
+    "bipolar": [
+     "VSX2",
+     "OTX2",
+     "GRM6",
+     "TRPM1",
+     "VSX1",
+     "CABP5",
+     "GRIK1",
+     "PRKCA"
+    ],
+    "amacrine": [
+     "TFAP2A",
+     "TFAP2B",
+     "TFAP2C",
+     "GAD1",
+     "GAD2-AS-1",
+     "GAD2-AS-2",
+     "SLC6A9",
+     "C1QL1",
+     "C1QL2"
+    ],
+    "horizontal": [
+     "ONECUT2",
+     "ONECUT1",
+     "LHX1",
+     "CALB1",
+     "TPM3"
+    ],
+    "photoreceptor": [
+     "PDE6H",
+     "CRX",
+     "ARR3",
+     "SAG",
+     "PDC",
+     "RHO"
+    ],
+    "Muller glia": [
+     "SLC1A3",
+     "RLBP1",
+     "APOE"
+    ],
+    "other": [
+     "S100B",
+     "GFAP",
+     "C1QA",
+     "C1QB",
+     "CLDN5",
+     "IGFBP7"
+    ]
+   }
+  },
+  "Species_Scripts/Zebrafish_Seurat.Rmd": {
+   "sha256": "daacf06fefd34e52b1f8c93243af30b9004f551aa8f9237d3166cb62486991ad",
+   "blocks": [
+    [
+     {
+      "line": 144,
+      "variable": "RGC_markers",
+      "verbatim": "RGC_markers= c(\"RBPMS2B\", \"POU6F2\", \"THY1\")",
+      "literal": true,
+      "genes": [
+       "RBPMS2B",
+       "POU6F2",
+       "THY1"
+      ]
+     },
+     {
+      "line": 145,
+      "variable": "BC_markers",
+      "verbatim": "BC_markers=c(\"VSX2\", \"PRKCA\", \"OTX2\",\"VSX1\")",
+      "literal": true,
+      "genes": [
+       "VSX2",
+       "PRKCA",
+       "OTX2",
+       "VSX1"
+      ]
+     },
+     {
+      "line": 146,
+      "variable": "AC_markers",
+      "verbatim": "AC_markers=c(\"TFAP2A\",\"GAD2\", \"SLC6A9\")",
+      "literal": true,
+      "genes": [
+       "TFAP2A",
+       "GAD2",
+       "SLC6A9"
+      ]
+     },
+     {
+      "line": 147,
+      "variable": "HC_markers",
+      "verbatim": "HC_markers=c(\"ONECUT1\", \"CALB1\", \"TPM3\")",
+      "literal": true,
+      "genes": [
+       "ONECUT1",
+       "CALB1",
+       "TPM3"
+      ]
+     },
+     {
+      "line": 148,
+      "variable": "Cone_markers",
+      "verbatim": "Cone_markers=c(\"ARR3A\",\"PDE6H\")",
+      "literal": true,
+      "genes": [
+       "ARR3A",
+       "PDE6H"
+      ]
+     },
+     {
+      "line": 149,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers=c(\"RHO\")",
+      "literal": true,
+      "genes": [
+       "RHO"
+      ]
+     },
+     {
+      "line": 150,
+      "variable": "MG_markers",
+      "verbatim": "MG_markers=c(\"GLULA\", \"APOEB\")",
+      "literal": true,
+      "genes": [
+       "GLULA",
+       "APOEB"
+      ]
+     }
+    ],
+    [
+     {
+      "line": 215,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers <- c(\"RHO\" ,\"PDC\", \"NRL\", \"SAG\", \"GNAT1\", \"GNGT1\")",
+      "literal": true,
+      "genes": [
+       "RHO",
+       "PDC",
+       "NRL",
+       "SAG",
+       "GNAT1",
+       "GNGT1"
+      ]
+     },
+     {
+      "line": 216,
+      "variable": "Cone_markers",
+      "verbatim": "Cone_markers <- c(\"ARR3A\", \"ARR3B\", \"PDE6H\", \"GNAT2\",\"GNGT2\",\"OPN1SW\",\"OPN1MW\")",
+      "literal": true,
+      "genes": [
+       "ARR3A",
+       "ARR3B",
+       "PDE6H",
+       "GNAT2",
+       "GNGT2",
+       "OPN1SW",
+       "OPN1MW"
+      ]
+     }
+    ],
+    [
+     {
+      "line": 303,
+      "variable": "RGC_markers",
+      "verbatim": "RGC_markers= c(\"RBPMS2B\", \"POU6F2\", \"THY1\", \"SLC17A6\", \"ROBO2\")",
+      "literal": true,
+      "genes": [
+       "RBPMS2B",
+       "POU6F2",
+       "THY1",
+       "SLC17A6",
+       "ROBO2"
+      ]
+     },
+     {
+      "line": 304,
+      "variable": "BC_markers",
+      "verbatim": "BC_markers=c(\"CABP5A\", \"VSX1\",\"VSX2\",\"CABP5\", \"OTX2\", \"PRKCA\", \"GRIK1\")",
+      "literal": true,
+      "genes": [
+       "CABP5A",
+       "VSX1",
+       "VSX2",
+       "CABP5",
+       "OTX2",
+       "PRKCA",
+       "GRIK1"
+      ]
+     },
+     {
+      "line": 305,
+      "variable": "AC_markers",
+      "verbatim": "AC_markers=c(\"TFAP2A\",\"TFAP2B\", \"ONECUT2\",\"GAD1\", \"GAD2\", \"SLC6A9\")",
+      "literal": true,
+      "genes": [
+       "TFAP2A",
+       "TFAP2B",
+       "ONECUT2",
+       "GAD1",
+       "GAD2",
+       "SLC6A9"
+      ]
+     },
+     {
+      "line": 306,
+      "variable": "HC_markers",
+      "verbatim": "HC_markers=c(\"ONECUT1\", \"CALB1\")",
+      "literal": true,
+      "genes": [
+       "ONECUT1",
+       "CALB1"
+      ]
+     },
+     {
+      "line": 307,
+      "variable": "PR_markers",
+      "verbatim": "PR_markers=c(\"PDE6H\",\"ARR3A\", \"ARR3B\", \"RHO\")",
+      "literal": true,
+      "genes": [
+       "PDE6H",
+       "ARR3A",
+       "ARR3B",
+       "RHO"
+      ]
+     },
+     {
+      "line": 308,
+      "variable": "MG_markers",
+      "verbatim": "MG_markers=c(\"APOEA\", \"APOEB\",\"GLULA\",\"GLULB\",\"GLULC\",\"RLBP1A\", \"RLBP1B\", \"CRABP1A\", \"CRABP1B\", \"DKK3A\", \"DKK3B\", \"CRYM\", \"C1QA\", \"C1QB\")",
+      "literal": true,
+      "genes": [
+       "APOEA",
+       "APOEB",
+       "GLULA",
+       "GLULB",
+       "GLULC",
+       "RLBP1A",
+       "RLBP1B",
+       "CRABP1A",
+       "CRABP1B",
+       "DKK3A",
+       "DKK3B",
+       "CRYM",
+       "C1QA",
+       "C1QB"
+      ]
+     }
+    ],
+    [
+     {
+      "line": 383,
+      "variable": "RGC_markers",
+      "verbatim": "RGC_markers= c(\"RBPMS2B\", \"ROBO2\")",
+      "literal": true,
+      "genes": [
+       "RBPMS2B",
+       "ROBO2"
+      ]
+     },
+     {
+      "line": 384,
+      "variable": "BC_markers",
+      "verbatim": "BC_markers=c(\"CABP5A\", \"VSX1\")",
+      "literal": true,
+      "genes": [
+       "CABP5A",
+       "VSX1"
+      ]
+     },
+     {
+      "line": 385,
+      "variable": "AC_markers",
+      "verbatim": "AC_markers=c(\"TFAP2A\",\"TFAP2B\",\"GAD2\", \"SLC6A9\")",
+      "literal": true,
+      "genes": [
+       "TFAP2A",
+       "TFAP2B",
+       "GAD2",
+       "SLC6A9"
+      ]
+     },
+     {
+      "line": 386,
+      "variable": "HC_markers",
+      "verbatim": "HC_markers=c(\"ONECUT1\", \"ONECUT2\")",
+      "literal": true,
+      "genes": [
+       "ONECUT1",
+       "ONECUT2"
+      ]
+     },
+     {
+      "line": 387,
+      "variable": "PR_markers",
+      "verbatim": "PR_markers=c(\"PDE6H\",\"ARR3A\", \"ARR3B\", \"RHO\")",
+      "literal": true,
+      "genes": [
+       "PDE6H",
+       "ARR3A",
+       "ARR3B",
+       "RHO"
+      ]
+     }
+    ],
+    [
+     {
+      "line": 448,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers <- FindAllMarkers(Mouse_BC, only.pos = TRUE, assay = \"RNA\")",
+      "literal": false,
+      "genes": []
+     }
+    ],
+    [
+     {
+      "line": 526,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers <- FindAllMarkers(BC_mouse, only.pos = TRUE, assay = \"RNA\")",
+      "literal": false,
+      "genes": []
+     }
+    ],
+    [
+     {
+      "line": 581,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers <- FindAllMarkers(BC_Chicken, only.pos = TRUE, assay = \"RNA\")",
+      "literal": false,
+      "genes": []
+     }
+    ],
+    [
+     {
+      "line": 823,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers <- c(\"RHO\" , \"NRL\", \"GNAT1\", \"GNGT1\")",
+      "literal": true,
+      "genes": [
+       "RHO",
+       "NRL",
+       "GNAT1",
+       "GNGT1"
+      ]
+     },
+     {
+      "line": 824,
+      "variable": "Cone_markers",
+      "verbatim": "Cone_markers <- c(\"PDE6H\", \"GNAT2\")",
+      "literal": true,
+      "genes": [
+       "PDE6H",
+       "GNAT2"
+      ]
+     }
+    ],
+    [
+     {
+      "line": 841,
+      "variable": "RGC_markers",
+      "verbatim": "RGC_markers= c(\"RBPMS2B\", \"POU6F2\", \"THY1\")",
+      "literal": true,
+      "genes": [
+       "RBPMS2B",
+       "POU6F2",
+       "THY1"
+      ]
+     },
+     {
+      "line": 842,
+      "variable": "BC_markers",
+      "verbatim": "BC_markers=c(\"VSX2\", \"PRKCA\", \"OTX2\",\"VSX1\")",
+      "literal": true,
+      "genes": [
+       "VSX2",
+       "PRKCA",
+       "OTX2",
+       "VSX1"
+      ]
+     },
+     {
+      "line": 843,
+      "variable": "AC_markers",
+      "verbatim": "AC_markers=c(\"TFAP2A\",\"GAD2\", \"SLC6A9\")",
+      "literal": true,
+      "genes": [
+       "TFAP2A",
+       "GAD2",
+       "SLC6A9"
+      ]
+     },
+     {
+      "line": 844,
+      "variable": "HC_markers",
+      "verbatim": "HC_markers=c(\"ONECUT1\", \"CALB1\", \"TPM3\")",
+      "literal": true,
+      "genes": [
+       "ONECUT1",
+       "CALB1",
+       "TPM3"
+      ]
+     },
+     {
+      "line": 845,
+      "variable": "Cone_markers",
+      "verbatim": "Cone_markers=c(\"ARR3A\",\"PDE6H\")",
+      "literal": true,
+      "genes": [
+       "ARR3A",
+       "PDE6H"
+      ]
+     },
+     {
+      "line": 846,
+      "variable": "Rod_markers",
+      "verbatim": "Rod_markers=c(\"RHO\")",
+      "literal": true,
+      "genes": [
+       "RHO"
+      ]
+     },
+     {
+      "line": 847,
+      "variable": "MG_markers",
+      "verbatim": "MG_markers=c(\"GLULA\", \"APOEB\")",
+      "literal": true,
+      "genes": [
+       "GLULA",
+       "APOEB"
+      ]
+     }
+    ]
+   ],
+   "first_block_lines": [
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150
+   ],
+   "gate_classes": {
+    "RGC": [
+     "RBPMS2B",
+     "POU6F2",
+     "THY1"
+    ],
+    "bipolar": [
+     "VSX2",
+     "PRKCA",
+     "OTX2",
+     "VSX1"
+    ],
+    "amacrine": [
+     "TFAP2A",
+     "GAD2",
+     "SLC6A9"
+    ],
+    "horizontal": [
+     "ONECUT1",
+     "CALB1",
+     "TPM3"
+    ],
+    "photoreceptor": [
+     "ARR3A",
+     "PDE6H",
+     "RHO"
+    ],
+    "Muller glia": [
+     "GLULA",
+     "APOEB"
+    ]
+   }
+  }
+ }
+}
