@@ -1,0 +1,153 @@
+{
+ "n_genespace": 7219,
+ "dropped_species": {
+  "cynomolgus": "GEO GSE118480 holds raw reads only; the processed matrix is on SCP212 (account needed)",
+  "mouse": "GEO GSE137400 (RGC) holds raw reads only and GSE81905 (BC) aligned BAMs only; processed matrices are on SCP509 and SCP3 (account needed)"
+ },
+ "species": {
+  "human": {
+   "cells": 184808,
+   "geo_rows": 60671,
+   "rows_mapped_by_id": 0,
+   "rows_mapped_by_name": 34737,
+   "genespace_recovered": 6797,
+   "recovery": 0.9415431500207785,
+   "rows_merged": 0,
+   "retained": true,
+   "names_dropped_as_ambiguous": 10616,
+   "files": [
+    "GSE237204_Human_count_mat_1.csv.gz",
+    "GSE237204_Human_count_mat_2.csv.gz",
+    "GSE237204_Human_count_mat_3.csv.gz",
+    "GSE237204_Human_count_mat_4.csv.gz"
+   ]
+  },
+  "marmoset": {
+   "cells": 64000,
+   "geo_rows": 27665,
+   "rows_mapped_by_id": 0,
+   "rows_mapped_by_name": 13965,
+   "genespace_recovered": 6682,
+   "recovery": 0.9256129657847347,
+   "rows_merged": 0,
+   "retained": true,
+   "names_dropped_as_ambiguous": 2046,
+   "files": [
+    "GSE237206_Marmoset_count_mat.csv.gz"
+   ]
+  },
+  "treeshrew": {
+   "cells": 81902,
+   "geo_rows": 76871,
+   "rows_mapped_by_id": 0,
+   "rows_mapped_by_name": 8785,
+   "genespace_recovered": 5349,
+   "recovery": 0.74096135198781,
+   "rows_merged": 0,
+   "retained": false,
+   "names_dropped_as_ambiguous": 12,
+   "files": [
+    "GSE237213_Tree_shrew_count_mat.csv.gz"
+   ]
+  },
+  "deermouse": {
+   "cells": 47167,
+   "geo_rows": 24281,
+   "rows_mapped_by_id": 1240,
+   "rows_mapped_by_name": 13277,
+   "genespace_recovered": 6854,
+   "recovery": 0.9494389804682088,
+   "rows_merged": 3,
+   "retained": true,
+   "names_dropped_as_ambiguous": 311,
+   "files": [
+    "GSE237208_Peromyscus_count_mat.csv.gz"
+   ]
+  },
+  "squirrel": {
+   "cells": 23999,
+   "geo_rows": 25201,
+   "rows_mapped_by_id": 1561,
+   "rows_mapped_by_name": 14138,
+   "genespace_recovered": 7127,
+   "recovery": 0.987255852611165,
+   "rows_merged": 1,
+   "retained": true,
+   "names_dropped_as_ambiguous": 446,
+   "files": [
+    "GSE237212_Squirrel_count_mat.csv.gz"
+   ]
+  },
+  "ferret": {
+   "cells": 64000,
+   "geo_rows": 32057,
+   "rows_mapped_by_id": 1269,
+   "rows_mapped_by_name": 14010,
+   "genespace_recovered": 7044,
+   "recovery": 0.9757584152929769,
+   "rows_merged": 0,
+   "retained": true,
+   "names_dropped_as_ambiguous": 443,
+   "files": [
+    "GSE237203_Ferret_count_mat.csv.gz"
+   ]
+  },
+  "pig": {
+   "cells": 88000,
+   "geo_rows": 25880,
+   "rows_mapped_by_id": 1232,
+   "rows_mapped_by_name": 14118,
+   "genespace_recovered": 6929,
+   "recovery": 0.959828231056933,
+   "rows_merged": 4,
+   "retained": true,
+   "names_dropped_as_ambiguous": 360,
+   "files": [
+    "GSE237209_Pig_count_mat.csv.gz"
+   ]
+  },
+  "sheep": {
+   "cells": 74111,
+   "geo_rows": 20477,
+   "rows_mapped_by_id": 5,
+   "rows_mapped_by_name": 13552,
+   "genespace_recovered": 6427,
+   "recovery": 0.8902895137830724,
+   "rows_merged": 0,
+   "retained": true,
+   "names_dropped_as_ambiguous": 648,
+   "files": [
+    "GSE237211_Sheep_count_mat.csv.gz"
+   ]
+  },
+  "cow": {
+   "cells": 92649,
+   "geo_rows": 21861,
+   "rows_mapped_by_id": 200,
+   "rows_mapped_by_name": 15370,
+   "genespace_recovered": 7113,
+   "recovery": 0.9853165258346032,
+   "rows_merged": 11,
+   "retained": true,
+   "names_dropped_as_ambiguous": 365,
+   "files": [
+    "GSE237202_Cow_count_mat.csv.gz"
+   ]
+  },
+  "opossum": {
+   "cells": 90328,
+   "geo_rows": 21380,
+   "rows_mapped_by_id": 2357,
+   "rows_mapped_by_name": 11308,
+   "genespace_recovered": 7136,
+   "recovery": 0.9885025626818119,
+   "rows_merged": 0,
+   "retained": true,
+   "names_dropped_as_ambiguous": 160,
+   "files": [
+    "GSE237207_Opossum_count_mat.csv.gz"
+   ]
+  }
+ },
+ "runtime_sec": 15541.5
+}

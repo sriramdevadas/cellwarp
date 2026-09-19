@@ -1,0 +1,104 @@
+{
+ "types": [
+  "Astro_1",
+  "Chandelier_1",
+  "L2/3 IT_1",
+  "L2/3 IT_2",
+  "L2/3 IT_3",
+  "L4 IT_1",
+  "L4 IT_2",
+  "L5 IT_1",
+  "L5 IT_2",
+  "L5/6 NP_1",
+  "L6 CT_1",
+  "L6 IT Car3_1",
+  "L6 IT Car3_2",
+  "L6 IT_1",
+  "L6b_2",
+  "Lamp5_1",
+  "Lamp5_2",
+  "Lamp5_Lhx6_1",
+  "Micro-PVM_1",
+  "OPC_2",
+  "Oligo_1",
+  "Pax6_1",
+  "Pvalb_2",
+  "Pvalb_4",
+  "Sncg_2",
+  "Sst_2",
+  "Sst_3",
+  "Sst_4",
+  "Sst_5",
+  "Sst_6",
+  "Sst_7",
+  "Sst_8",
+  "Sst_9",
+  "Vip_1",
+  "Vip_2",
+  "Vip_3",
+  "Vip_5",
+  "Vip_7",
+  "Vip_8"
+ ],
+ "species": {
+  "human": {
+   "nuclei_in_types": 136524,
+   "donors": [
+    "H18.30.001",
+    "H18.30.002",
+    "H19.30.001",
+    "H19.30.002",
+    "H200.1023"
+   ],
+   "all_nuclei": 141782
+  },
+  "chimp": {
+   "nuclei_in_types": 105544,
+   "donors": [
+    "C19.32.001",
+    "C19.32.002",
+    "C19.32.003",
+    "C19.32.004",
+    "C19.32.005",
+    "C19.32.006",
+    "C19.32.007"
+   ],
+   "all_nuclei": 109096
+  },
+  "gorilla": {
+   "nuclei_in_types": 131188,
+   "donors": [
+    "G19.32.001",
+    "G19.32.002",
+    "G20.32.001",
+    "G20.32.002"
+   ],
+   "all_nuclei": 135568
+  },
+  "rhesus": {
+   "nuclei_in_types": 87100,
+   "donors": [
+    "Q19.26.010",
+    "Q19.26.011",
+    "Q19.26.015"
+   ],
+   "all_nuclei": 89136
+  },
+  "marmoset": {
+   "nuclei_in_types": 72974,
+   "donors": [
+    "bi005",
+    "bi006",
+    "bi007"
+   ],
+   "all_nuclei": 75861
+  }
+ },
+ "check_human_rhesus_obs_null": {
+  "here": 0.1564497099758519,
+  "g4": 0.1564497099758519,
+  "abs_diff": 0.0
+ },
+ "cache_sha256": "d6764cb1a6efe8375bee31b7ceca483c2009a2c3f6629d847cb16c357a629f9a",
+ "runtime_sec": 107.0
+}
