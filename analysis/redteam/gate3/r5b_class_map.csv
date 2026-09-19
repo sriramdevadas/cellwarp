@@ -1,0 +1,241 @@
+tissue,dataset,type,class,rule
+MTG,jorstad,Astro_1,astrocyte,subclass Astro
+MTG,jorstad,Chandelier_1,inhibitory_neuron,subclass Chandelier (GABAergic)
+MTG,jorstad,Endo_1,vascular,subclass Endo
+MTG,jorstad,L2/3 IT_1,excitatory_neuron,subclass L2/3 IT (glutamatergic)
+MTG,jorstad,L2/3 IT_2,excitatory_neuron,subclass L2/3 IT (glutamatergic)
+MTG,jorstad,L2/3 IT_3,excitatory_neuron,subclass L2/3 IT (glutamatergic)
+MTG,jorstad,L4 IT_1,excitatory_neuron,subclass L4 IT (glutamatergic)
+MTG,jorstad,L4 IT_2,excitatory_neuron,subclass L4 IT (glutamatergic)
+MTG,jorstad,L5 ET_1,excitatory_neuron,subclass L5 ET (glutamatergic)
+MTG,jorstad,L5 ET_2,excitatory_neuron,subclass L5 ET (glutamatergic)
+MTG,jorstad,L5 IT_1,excitatory_neuron,subclass L5 IT (glutamatergic)
+MTG,jorstad,L5 IT_2,excitatory_neuron,subclass L5 IT (glutamatergic)
+MTG,jorstad,L5/6 NP_1,excitatory_neuron,subclass L5/6 NP (glutamatergic)
+MTG,jorstad,L5/6 NP_2,excitatory_neuron,subclass L5/6 NP (glutamatergic)
+MTG,jorstad,L6 CT_1,excitatory_neuron,subclass L6 CT (glutamatergic)
+MTG,jorstad,L6 CT_2,excitatory_neuron,subclass L6 CT (glutamatergic)
+MTG,jorstad,L6 IT Car3_1,excitatory_neuron,subclass L6 IT Car3 (glutamatergic)
+MTG,jorstad,L6 IT Car3_2,excitatory_neuron,subclass L6 IT Car3 (glutamatergic)
+MTG,jorstad,L6 IT_1,excitatory_neuron,subclass L6 IT (glutamatergic)
+MTG,jorstad,L6b_1,excitatory_neuron,subclass L6b (glutamatergic)
+MTG,jorstad,L6b_2,excitatory_neuron,subclass L6b (glutamatergic)
+MTG,jorstad,L6b_3,excitatory_neuron,subclass L6b (glutamatergic)
+MTG,jorstad,Lamp5_1,inhibitory_neuron,subclass Lamp5 (GABAergic)
+MTG,jorstad,Lamp5_2,inhibitory_neuron,subclass Lamp5 (GABAergic)
+MTG,jorstad,Lamp5_Lhx6_1,inhibitory_neuron,subclass Lamp5_Lhx6 (GABAergic)
+MTG,jorstad,Micro-PVM_1,microglia,subclass Micro-PVM
+MTG,jorstad,OPC_1,OPC,subclass OPC
+MTG,jorstad,OPC_2,OPC,subclass OPC
+MTG,jorstad,Oligo_1,oligodendrocyte,subclass Oligo
+MTG,jorstad,Pax6_1,inhibitory_neuron,subclass Pax6 (GABAergic)
+MTG,jorstad,Pax6_2,inhibitory_neuron,subclass Pax6 (GABAergic)
+MTG,jorstad,Pvalb_1,inhibitory_neuron,subclass Pvalb (GABAergic)
+MTG,jorstad,Pvalb_2,inhibitory_neuron,subclass Pvalb (GABAergic)
+MTG,jorstad,Pvalb_3,inhibitory_neuron,subclass Pvalb (GABAergic)
+MTG,jorstad,Pvalb_4,inhibitory_neuron,subclass Pvalb (GABAergic)
+MTG,jorstad,Sncg_1,inhibitory_neuron,subclass Sncg (GABAergic)
+MTG,jorstad,Sncg_2,inhibitory_neuron,subclass Sncg (GABAergic)
+MTG,jorstad,Sncg_3,inhibitory_neuron,subclass Sncg (GABAergic)
+MTG,jorstad,Sst Chodl_1,inhibitory_neuron,subclass Sst Chodl (GABAergic)
+MTG,jorstad,Sst_1,inhibitory_neuron,subclass Sst (GABAergic)
+MTG,jorstad,Sst_2,inhibitory_neuron,subclass Sst (GABAergic)
+MTG,jorstad,Sst_3,inhibitory_neuron,subclass Sst (GABAergic)
+MTG,jorstad,Sst_4,inhibitory_neuron,subclass Sst (GABAergic)
+MTG,jorstad,Sst_5,inhibitory_neuron,subclass Sst (GABAergic)
+MTG,jorstad,Sst_6,inhibitory_neuron,subclass Sst (GABAergic)
+MTG,jorstad,Sst_7,inhibitory_neuron,subclass Sst (GABAergic)
+MTG,jorstad,Sst_8,inhibitory_neuron,subclass Sst (GABAergic)
+MTG,jorstad,Sst_9,inhibitory_neuron,subclass Sst (GABAergic)
+MTG,jorstad,VLMC_1,vascular,subclass VLMC
+MTG,jorstad,Vip_1,inhibitory_neuron,subclass Vip (GABAergic)
+MTG,jorstad,Vip_2,inhibitory_neuron,subclass Vip (GABAergic)
+MTG,jorstad,Vip_3,inhibitory_neuron,subclass Vip (GABAergic)
+MTG,jorstad,Vip_4,inhibitory_neuron,subclass Vip (GABAergic)
+MTG,jorstad,Vip_5,inhibitory_neuron,subclass Vip (GABAergic)
+MTG,jorstad,Vip_6,inhibitory_neuron,subclass Vip (GABAergic)
+MTG,jorstad,Vip_7,inhibitory_neuron,subclass Vip (GABAergic)
+MTG,jorstad,Vip_8,inhibitory_neuron,subclass Vip (GABAergic)
+basal_ganglia,hmba,AMY-SLEA-BNST D1 GABA,inhibitory_neuron,Subpallium GABA / F M GABA / F GABA
+basal_ganglia,hmba,AMY-SLEA-BNST GABA,inhibitory_neuron,Subpallium GABA / F M GABA / F GABA
+basal_ganglia,hmba,Astrocyte,astrocyte,Nonneuron / Astro-Epen / Astrocyte
+basal_ganglia,hmba,B cells,excluded,Nonneuron / Immune / Lymphocyte
+basal_ganglia,hmba,BAM,microglia,Nonneuron / Immune / Macrophage
+basal_ganglia,hmba,BF SKOR1 Glut,excitatory_neuron,Glut Sero Dopa / F M Glut / F Glut
+basal_ganglia,hmba,COP,oligodendrocyte,Nonneuron / OPC-Oligo / COP
+basal_ganglia,hmba,Endo,vascular,Nonneuron / Vascular / Endo
+basal_ganglia,hmba,Ependymal,excluded,Nonneuron / Astro-Epen / Ependymal
+basal_ganglia,hmba,GPe MEIS2-SOX6 GABA,inhibitory_neuron,Subpallium GABA / CN LGE GABA / CN MEIS2 GABA
+basal_ganglia,hmba,GPe SOX6-CTXND1 GABA,inhibitory_neuron,Subpallium GABA / F M GABA / CN LHX8 GABA
+basal_ganglia,hmba,GPe-NDB-SI LHX6-LHX8-GBX1 GABA,inhibitory_neuron,Subpallium GABA / F M GABA / CN LHX8 GABA
+basal_ganglia,hmba,GPi Core,inhibitory_neuron,Subpallium GABA / F M GABA / CN ONECUT1 GABA
+basal_ganglia,hmba,GPi Shell,excluded,Subpallium GABA-Glut / CN GABA-Glut / CN GABA-Glut
+basal_ganglia,hmba,GPin-BF Cholinergic GABA,inhibitory_neuron,Subpallium GABA / CN MGE GABA / CN Cholinergic GABA
+basal_ganglia,hmba,ImAstro,astrocyte,Nonneuron / Astro-Epen / Astrocyte
+basal_ganglia,hmba,ImOligo,oligodendrocyte,Nonneuron / OPC-Oligo / Oligodendrocyte
+basal_ganglia,hmba,LAMP5-CXCL14 GABA,inhibitory_neuron,Subpallium GABA / CN CGE GABA / CN LAMP5-CXCL14 GABA
+basal_ganglia,hmba,LAMP5-LHX6 GABA,inhibitory_neuron,Subpallium GABA / CN MGE GABA / CN LAMP5-LHX6 GABA
+basal_ganglia,hmba,Microglia,microglia,Nonneuron / Immune / Microglia
+basal_ganglia,hmba,Monocyte,excluded,Nonneuron / Immune / Monocyte
+basal_ganglia,hmba,OB Dopa-GABA,inhibitory_neuron,Subpallium GABA / Cx GABA / ACx MEIS2 GABA
+basal_ganglia,hmba,OB FRMD7 GABA,inhibitory_neuron,Subpallium GABA / Cx GABA / ACx MEIS2 GABA
+basal_ganglia,hmba,OPC,OPC,Nonneuron / OPC-Oligo / OPC
+basal_ganglia,hmba,OT D1 ICj,inhibitory_neuron,Subpallium GABA / CN LGE GABA / OT Granular GABA
+basal_ganglia,hmba,Oligo OPALIN,oligodendrocyte,Nonneuron / OPC-Oligo / Oligodendrocyte
+basal_ganglia,hmba,Oligo PLEKHG1,oligodendrocyte,Nonneuron / OPC-Oligo / Oligodendrocyte
+basal_ganglia,hmba,Pericyte,vascular,Nonneuron / Vascular / Pericyte
+basal_ganglia,hmba,SMC,vascular,Nonneuron / Vascular / SMC
+basal_ganglia,hmba,SN EBF2 GABA,inhibitory_neuron,Subpallium GABA / F M GABA / SN PAX7 GABA
+basal_ganglia,hmba,SN GATA3-PAX8 GABA,inhibitory_neuron,Subpallium GABA / F M GABA / F M GATA3 GABA
+basal_ganglia,hmba,SN GATA3-PVALB GABA,inhibitory_neuron,Subpallium GABA / F M GABA / F M GATA3 GABA
+basal_ganglia,hmba,SN SEMA5A GABA,inhibitory_neuron,Subpallium GABA / F M GABA / SN PAX7 GABA
+basal_ganglia,hmba,SN SOX6 Dopa,excluded,Glut Sero Dopa / M Dopa / M Dopa
+basal_ganglia,hmba,SN-VTR CALB1 Dopa,excluded,Glut Sero Dopa / M Dopa / M Dopa
+basal_ganglia,hmba,SN-VTR GAD2 Dopa,excluded,Glut Sero Dopa / M Dopa / M Dopa
+basal_ganglia,hmba,SN-VTR-HTH GATA3-TCF7L2 GABA,inhibitory_neuron,Subpallium GABA / F M GABA / F M GATA3 GABA
+basal_ganglia,hmba,STH PVALB-PITX2 Glut,excitatory_neuron,Glut Sero Dopa / F M Glut / F Glut
+basal_ganglia,hmba,STR Cholinergic GABA,inhibitory_neuron,Subpallium GABA / CN MGE GABA / CN Cholinergic GABA
+basal_ganglia,hmba,STR D1D2 Hybrid MSN,inhibitory_neuron,Subpallium GABA / CN LGE GABA / STR Hybrid MSN
+basal_ganglia,hmba,STR FS PTHLH-PVALB GABA,inhibitory_neuron,Subpallium GABA / CN MGE GABA / CN ST18 GABA
+basal_ganglia,hmba,STR LYPD6-RSPO2 GABA,inhibitory_neuron,Subpallium GABA / CN MGE GABA / STR RSPO2 GABA
+basal_ganglia,hmba,STR SST-ADARB2 GABA,inhibitory_neuron,Subpallium GABA / CN MGE GABA / STR SST GABA
+basal_ganglia,hmba,STR SST-CHODL GABA,inhibitory_neuron,Subpallium GABA / CN MGE GABA / STR SST-CHODL GABA
+basal_ganglia,hmba,STR SST-RSPO2 GABA,inhibitory_neuron,Subpallium GABA / CN MGE GABA / STR RSPO2 GABA
+basal_ganglia,hmba,STR TAC3-PLPP4 GABA,inhibitory_neuron,Subpallium GABA / CN MGE GABA / CN ST18 GABA
+basal_ganglia,hmba,STR-BF TAC3-PLPP4-LHX8 GABA,inhibitory_neuron,Subpallium GABA / CN MGE GABA / CN ST18 GABA
+basal_ganglia,hmba,STRd Cholinergic GABA,inhibitory_neuron,Subpallium GABA / CN MGE GABA / CN Cholinergic GABA
+basal_ganglia,hmba,STRd D1 Matrix MSN,inhibitory_neuron,Subpallium GABA / CN LGE GABA / STR D1 MSN
+basal_ganglia,hmba,STRd D1 Striosome MSN,inhibitory_neuron,Subpallium GABA / CN LGE GABA / STR D1 MSN
+basal_ganglia,hmba,STRd D2 Matrix MSN,inhibitory_neuron,Subpallium GABA / CN LGE GABA / STR D2 MSN
+basal_ganglia,hmba,STRd D2 StrioMat Hybrid MSN,inhibitory_neuron,Subpallium GABA / CN LGE GABA / STR D2 MSN
+basal_ganglia,hmba,STRd D2 Striosome MSN,inhibitory_neuron,Subpallium GABA / CN LGE GABA / STR D2 MSN
+basal_ganglia,hmba,STRv D1 MSN,inhibitory_neuron,Subpallium GABA / CN LGE GABA / STR D1 MSN
+basal_ganglia,hmba,STRv D1 NUDAP MSN,inhibitory_neuron,Subpallium GABA / CN LGE GABA / STR Hybrid MSN
+basal_ganglia,hmba,STRv D2 MSN,inhibitory_neuron,Subpallium GABA / CN LGE GABA / STR D2 MSN
+basal_ganglia,hmba,T cells,excluded,Nonneuron / Immune / Lymphocyte
+basal_ganglia,hmba,VIP GABA,inhibitory_neuron,Subpallium GABA / CN CGE GABA / CN VIP GABA
+basal_ganglia,hmba,VLMC,vascular,Nonneuron / Vascular / VLMC
+basal_ganglia,hmba,VTR-HTH Glut,excitatory_neuron,Glut Sero Dopa / F M Glut / F M Glut
+basal_ganglia,hmba,ZI-HTH GABA,inhibitory_neuron,Subpallium GABA / F M GABA / F GABA
+retina,hahn2023,AC:oAC1 [A2],inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,AC:oAC10,inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,AC:oAC11,inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,AC:oAC12,inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,AC:oAC13 [A17],inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,AC:oAC14 [A17],inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,AC:oAC15,inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,AC:oAC16*,inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,AC:oAC17*,inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,AC:oAC18 [nNOS],inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,AC:oAC19 [CA2],inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,AC:oAC2 [VG3],excluded,AC orthotype whose label declares a non-GABA/glycine phenotype
+retina,hahn2023,AC:oAC20 [NPY],inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,AC:oAC21*,inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,AC:oAC22*,inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,AC:oAC23*,inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,AC:oAC24,inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,AC:oAC25,inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,AC:oAC26,inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,AC:oAC27,inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,AC:oAC28,inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,AC:oAC29,inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,AC:oAC3,inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,AC:oAC30 [PDGFRA],inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,AC:oAC31,inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,AC:oAC32,inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,AC:oAC33 [VIP],inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,AC:oAC34,inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,AC:oAC35,inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,AC:oAC36* [nGnG-ga],excluded,AC orthotype whose label declares a non-GABA/glycine phenotype
+retina,hahn2023,AC:oAC37* [CRH],inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,AC:oAC38* [nNOS],inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,AC:oAC39* [CA1],inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,AC:oAC4,inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,AC:oAC40 [nNOS],inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,AC:oAC41,inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,AC:oAC42* [SAC],inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,AC:oAC5,inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,AC:oAC6 [A8],inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,AC:oAC7 [SEG],inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,AC:oAC8 [nGnG-gl],excluded,AC orthotype whose label declares a non-GABA/glycine phenotype
+retina,hahn2023,AC:oAC9,inhibitory_neuron,AC orthotype (GABAergic or glycinergic class)
+retina,hahn2023,BC:BC1A,excitatory_neuron,BC orthotype (glutamatergic class)
+retina,hahn2023,BC:BC1B,excitatory_neuron,BC orthotype (glutamatergic class)
+retina,hahn2023,BC:BC2,excitatory_neuron,BC orthotype (glutamatergic class)
+retina,hahn2023,BC:BC3A,excitatory_neuron,BC orthotype (glutamatergic class)
+retina,hahn2023,BC:BC3B,excitatory_neuron,BC orthotype (glutamatergic class)
+retina,hahn2023,BC:BC4,excitatory_neuron,BC orthotype (glutamatergic class)
+retina,hahn2023,BC:BC5A,excitatory_neuron,BC orthotype (glutamatergic class)
+retina,hahn2023,BC:BC5B,excitatory_neuron,BC orthotype (glutamatergic class)
+retina,hahn2023,BC:BC5C,excitatory_neuron,BC orthotype (glutamatergic class)
+retina,hahn2023,BC:BC5D,excitatory_neuron,BC orthotype (glutamatergic class)
+retina,hahn2023,BC:BC6,excitatory_neuron,BC orthotype (glutamatergic class)
+retina,hahn2023,BC:BC7,excitatory_neuron,BC orthotype (glutamatergic class)
+retina,hahn2023,BC:BC8/9,excitatory_neuron,BC orthotype (glutamatergic class)
+retina,hahn2023,BC:RBC,excitatory_neuron,BC orthotype (glutamatergic class)
+retina,hahn2023,RGC:1,excitatory_neuron,RGC orthotype (glutamatergic class)
+retina,hahn2023,RGC:10,excitatory_neuron,RGC orthotype (glutamatergic class)
+retina,hahn2023,RGC:11,excitatory_neuron,RGC orthotype (glutamatergic class)
+retina,hahn2023,RGC:12,excitatory_neuron,RGC orthotype (glutamatergic class)
+retina,hahn2023,RGC:13,excitatory_neuron,RGC orthotype (glutamatergic class)
+retina,hahn2023,RGC:14,excitatory_neuron,RGC orthotype (glutamatergic class)
+retina,hahn2023,RGC:15,excitatory_neuron,RGC orthotype (glutamatergic class)
+retina,hahn2023,RGC:16,excitatory_neuron,RGC orthotype (glutamatergic class)
+retina,hahn2023,RGC:17,excitatory_neuron,RGC orthotype (glutamatergic class)
+retina,hahn2023,RGC:18,excitatory_neuron,RGC orthotype (glutamatergic class)
+retina,hahn2023,RGC:19,excitatory_neuron,RGC orthotype (glutamatergic class)
+retina,hahn2023,RGC:2,excitatory_neuron,RGC orthotype (glutamatergic class)
+retina,hahn2023,RGC:20,excitatory_neuron,RGC orthotype (glutamatergic class)
+retina,hahn2023,RGC:21,excitatory_neuron,RGC orthotype (glutamatergic class)
+retina,hahn2023,RGC:3,excitatory_neuron,RGC orthotype (glutamatergic class)
+retina,hahn2023,RGC:4,excitatory_neuron,RGC orthotype (glutamatergic class)
+retina,hahn2023,RGC:5,excitatory_neuron,RGC orthotype (glutamatergic class)
+retina,hahn2023,RGC:6,excitatory_neuron,RGC orthotype (glutamatergic class)
+retina,hahn2023,RGC:7,excitatory_neuron,RGC orthotype (glutamatergic class)
+retina,hahn2023,RGC:8,excitatory_neuron,RGC orthotype (glutamatergic class)
+retina,hahn2023,RGC:9,excitatory_neuron,RGC orthotype (glutamatergic class)
+striatum,buyukkahraman2026,Astrocyte,astrocyte,Astrocyte
+striatum,buyukkahraman2026,CCK_VIP+,inhibitory_neuron,SPN or striatal interneuron (GABAergic)
+striatum,buyukkahraman2026,CCK_VIP-,inhibitory_neuron,SPN or striatal interneuron (GABAergic)
+striatum,buyukkahraman2026,CHAT,inhibitory_neuron,SPN or striatal interneuron (GABAergic)
+striatum,buyukkahraman2026,COP,oligodendrocyte,COP
+striatum,buyukkahraman2026,D1 SPN_matrix,inhibitory_neuron,SPN or striatal interneuron (GABAergic)
+striatum,buyukkahraman2026,D1 SPN_striosome,inhibitory_neuron,SPN or striatal interneuron (GABAergic)
+striatum,buyukkahraman2026,D2 SPN_matrix,inhibitory_neuron,SPN or striatal interneuron (GABAergic)
+striatum,buyukkahraman2026,D2 SPN_striosome,inhibitory_neuron,SPN or striatal interneuron (GABAergic)
+striatum,buyukkahraman2026,FOXP2_EYA2,inhibitory_neuron,SPN or striatal interneuron (GABAergic)
+striatum,buyukkahraman2026,FOXP2_TSHZ2_BAT,inhibitory_neuron,SPN or striatal interneuron (GABAergic)
+striatum,buyukkahraman2026,LMO3_BAT,inhibitory_neuron,SPN or striatal interneuron (GABAergic)
+striatum,buyukkahraman2026,MOL,oligodendrocyte,MOL
+striatum,buyukkahraman2026,Microglia,microglia,Microglia
+striatum,buyukkahraman2026,OPC,OPC,OPC
+striatum,buyukkahraman2026,PDGFD,inhibitory_neuron,SPN or striatal interneuron (GABAergic)
+striatum,buyukkahraman2026,PDGFD_PTHLH_PVALB+,inhibitory_neuron,SPN or striatal interneuron (GABAergic)
+striatum,buyukkahraman2026,PDGFD_PTHLH_PVALB-,inhibitory_neuron,SPN or striatal interneuron (GABAergic)
+striatum,buyukkahraman2026,SST_NPY,inhibitory_neuron,SPN or striatal interneuron (GABAergic)
+striatum,buyukkahraman2026,TAC3,inhibitory_neuron,SPN or striatal interneuron (GABAergic)
+striatum,buyukkahraman2026,TH,inhibitory_neuron,SPN or striatal interneuron (GABAergic)
+striatum,buyukkahraman2026,eSPN,inhibitory_neuron,SPN or striatal interneuron (GABAergic)
+M1,bakken2021,Astro,astrocyte,subclass Astro
+M1,bakken2021,Endo,vascular,subclass Endo
+M1,bakken2021,L2/3 IT,excitatory_neuron,subclass L2/3 IT (glutamatergic)
+M1,bakken2021,L5 ET,excitatory_neuron,subclass L5 ET (glutamatergic)
+M1,bakken2021,L5 IT,excitatory_neuron,subclass L5 IT (glutamatergic)
+M1,bakken2021,L5/6 NP,excitatory_neuron,subclass L5/6 NP (glutamatergic)
+M1,bakken2021,L6 CT,excitatory_neuron,subclass L6 CT (glutamatergic)
+M1,bakken2021,L6 IT,excitatory_neuron,subclass L6 IT (glutamatergic)
+M1,bakken2021,L6 IT Car3,excitatory_neuron,subclass L6 IT Car3 (glutamatergic)
+M1,bakken2021,L6b,excitatory_neuron,subclass L6b (glutamatergic)
+M1,bakken2021,Lamp5,inhibitory_neuron,subclass Lamp5 (GABAergic)
+M1,bakken2021,Meis2,inhibitory_neuron,subclass Meis2
+M1,bakken2021,Micro-PVM,microglia,subclass Micro-PVM
+M1,bakken2021,OPC,OPC,subclass OPC
+M1,bakken2021,Oligo,oligodendrocyte,subclass Oligo
+M1,bakken2021,Peri,vascular,subclass Peri
+M1,bakken2021,Pvalb,inhibitory_neuron,subclass Pvalb (GABAergic)
+M1,bakken2021,SMC,vascular,subclass SMC
+M1,bakken2021,Sncg,inhibitory_neuron,subclass Sncg (GABAergic)
+M1,bakken2021,Sst,inhibitory_neuron,subclass Sst (GABAergic)
+M1,bakken2021,Sst Chodl,inhibitory_neuron,subclass Sst Chodl (GABAergic)
+M1,bakken2021,VLMC,vascular,subclass VLMC
+M1,bakken2021,Vip,inhibitory_neuron,subclass Vip (GABAergic)

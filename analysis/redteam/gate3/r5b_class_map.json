@@ -1,0 +1,129 @@
+{
+ "classes": [
+  "astrocyte",
+  "oligodendrocyte",
+  "OPC",
+  "microglia",
+  "vascular",
+  "excitatory_neuron",
+  "inhibitory_neuron"
+ ],
+ "non_neuronal": [
+  "astrocyte",
+  "oligodendrocyte",
+  "OPC",
+  "microglia",
+  "vascular"
+ ],
+ "neuronal": [
+  "excitatory_neuron",
+  "inhibitory_neuron"
+ ],
+ "datasets": {
+  "bakken2021": {
+   "types": 23,
+   "by_class": {
+    "astrocyte": 1,
+    "oligodendrocyte": 1,
+    "OPC": 1,
+    "microglia": 1,
+    "vascular": 4,
+    "excitatory_neuron": 8,
+    "inhibitory_neuron": 7,
+    "excluded": 0
+   },
+   "classes_present": [
+    "astrocyte",
+    "oligodendrocyte",
+    "OPC",
+    "microglia",
+    "vascular",
+    "excitatory_neuron",
+    "inhibitory_neuron"
+   ]
+  },
+  "buyukkahraman2026": {
+   "types": 22,
+   "by_class": {
+    "astrocyte": 1,
+    "oligodendrocyte": 2,
+    "OPC": 1,
+    "microglia": 1,
+    "vascular": 0,
+    "excitatory_neuron": 0,
+    "inhibitory_neuron": 17,
+    "excluded": 0
+   },
+   "classes_present": [
+    "astrocyte",
+    "oligodendrocyte",
+    "OPC",
+    "microglia",
+    "inhibitory_neuron"
+   ]
+  },
+  "hahn2023": {
+   "types": 77,
+   "by_class": {
+    "astrocyte": 0,
+    "oligodendrocyte": 0,
+    "OPC": 0,
+    "microglia": 0,
+    "vascular": 0,
+    "excitatory_neuron": 35,
+    "inhibitory_neuron": 39,
+    "excluded": 3
+   },
+   "classes_present": [
+    "excitatory_neuron",
+    "inhibitory_neuron"
+   ]
+  },
+  "hmba": {
+   "types": 61,
+   "by_class": {
+    "astrocyte": 2,
+    "oligodendrocyte": 4,
+    "OPC": 1,
+    "microglia": 2,
+    "vascular": 4,
+    "excitatory_neuron": 3,
+    "inhibitory_neuron": 37,
+    "excluded": 8
+   },
+   "classes_present": [
+    "astrocyte",
+    "oligodendrocyte",
+    "OPC",
+    "microglia",
+    "vascular",
+    "excitatory_neuron",
+    "inhibitory_neuron"
+   ]
+  },
+  "jorstad": {
+   "types": 57,
+   "by_class": {
+    "astrocyte": 1,
+    "oligodendrocyte": 1,
+    "OPC": 2,
+    "microglia": 1,
+    "vascular": 2,
+    "excitatory_neuron": 19,
+    "inhibitory_neuron": 31,
+    "excluded": 0
+   },
+   "classes_present": [
+    "astrocyte",
+    "oligodendrocyte",
+    "OPC",
+    "microglia",
+    "vascular",
+    "excitatory_neuron",
+    "inhibitory_neuron"
+   ]
+  }
+ },
+ "built_from": "type names and each atlas's hierarchy only; no expression or divergence value was read",
+ "note": "R5b's analysis tissues are MTG, basal ganglia and the approved R1 tissue; the candidate-tissue rows are fixed now so that no mapping is chosen after a rate is seen"
+}

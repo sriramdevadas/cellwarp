@@ -1,0 +1,1862 @@
+{
+ "source": "TimeTree pairwise API, https://timetree.org/api/pairwise/<taxid>/<taxid> (query() from gate2)",
+ "accessed": "2026-09-18",
+ "taxa": {
+  "human": 9606,
+  "chimp": 9598,
+  "rhesus": 9544,
+  "cynomolgus": 9541,
+  "marmoset": 9483,
+  "mouse_lemur": 30608,
+  "treeshrew": 37347,
+  "mouse": 10090,
+  "rat": 10116,
+  "deermouse": 10042,
+  "rhabdomys": 121573,
+  "squirrel": 43179,
+  "ferret": 9669,
+  "pig": 9823,
+  "sheep": 9940,
+  "cow": 9913,
+  "opossum": 13616,
+  "bat": 89673
+ },
+ "pairs": {
+  "human-chimp": {
+   "precomputed_age": 6.4,
+   "precomputed_ci_low": 6.0,
+   "precomputed_ci_high": 6.5,
+   "adjusted_age": 0.0,
+   "all_total": 95.0,
+   "scientific_names": [
+    "Homo sapiens",
+    "Pan troglodytes"
+   ],
+   "symmetric": true
+  },
+  "human-rhesus": {
+   "precomputed_age": 28.82,
+   "precomputed_ci_low": 26.8,
+   "precomputed_ci_high": 30.6,
+   "adjusted_age": 0.0,
+   "all_total": 83.0,
+   "scientific_names": [
+    "Homo sapiens",
+    "Macaca mulatta"
+   ],
+   "symmetric": true
+  },
+  "human-cynomolgus": {
+   "precomputed_age": 28.82,
+   "precomputed_ci_low": 26.8,
+   "precomputed_ci_high": 30.6,
+   "adjusted_age": 0.0,
+   "all_total": 83.0,
+   "scientific_names": [
+    "Homo sapiens",
+    "Macaca fascicularis"
+   ],
+   "symmetric": true
+  },
+  "human-marmoset": {
+   "precomputed_age": 42.9,
+   "precomputed_ci_low": 40.0,
+   "precomputed_ci_high": 44.2,
+   "adjusted_age": 0.0,
+   "all_total": 68.0,
+   "scientific_names": [
+    "Homo sapiens",
+    "Callithrix jacchus"
+   ],
+   "symmetric": true
+  },
+  "human-mouse_lemur": {
+   "precomputed_age": 73.75492,
+   "precomputed_ci_low": 71.4,
+   "precomputed_ci_high": 77.5,
+   "adjusted_age": 0.0,
+   "all_total": 50.0,
+   "scientific_names": [
+    "Homo sapiens",
+    "Microcebus murinus"
+   ],
+   "symmetric": true
+  },
+  "human-treeshrew": {
+   "precomputed_age": 84.73,
+   "precomputed_ci_low": 74.6,
+   "precomputed_ci_high": 86.53,
+   "adjusted_age": 84.73,
+   "all_total": 20.0,
+   "scientific_names": [
+    "Homo sapiens",
+    "Tupaia belangeri"
+   ],
+   "symmetric": true
+  },
+  "human-mouse": {
+   "precomputed_age": 87.2,
+   "precomputed_ci_low": 81.33807,
+   "precomputed_ci_high": 91.0,
+   "adjusted_age": 0.0,
+   "all_total": 75.0,
+   "scientific_names": [
+    "Homo sapiens",
+    "Mus musculus"
+   ],
+   "symmetric": true
+  },
+  "human-rat": {
+   "precomputed_age": 87.2,
+   "precomputed_ci_low": 81.33807,
+   "precomputed_ci_high": 91.0,
+   "adjusted_age": 0.0,
+   "all_total": 75.0,
+   "scientific_names": [
+    "Homo sapiens",
+    "Rattus norvegicus"
+   ],
+   "symmetric": true
+  },
+  "human-deermouse": {
+   "precomputed_age": 87.2,
+   "precomputed_ci_low": 81.33807,
+   "precomputed_ci_high": 91.0,
+   "adjusted_age": 0.0,
+   "all_total": 75.0,
+   "scientific_names": [
+    "Homo sapiens",
+    "Peromyscus maniculatus"
+   ],
+   "symmetric": true
+  },
+  "human-rhabdomys": {
+   "precomputed_age": 87.2,
+   "precomputed_ci_low": 81.33807,
+   "precomputed_ci_high": 91.0,
+   "adjusted_age": 0.0,
+   "all_total": 75.0,
+   "scientific_names": [
+    "Homo sapiens",
+    "Rhabdomys pumilio"
+   ],
+   "symmetric": true
+  },
+  "human-squirrel": {
+   "precomputed_age": 87.2,
+   "precomputed_ci_low": 81.33807,
+   "precomputed_ci_high": 91.0,
+   "adjusted_age": 0.0,
+   "all_total": 75.0,
+   "scientific_names": [
+    "Homo sapiens",
+    "Ictidomys tridecemlineatus"
+   ],
+   "symmetric": true
+  },
+  "human-ferret": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Homo sapiens",
+    "Mustela putorius furo"
+   ],
+   "symmetric": true
+  },
+  "human-pig": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Homo sapiens",
+    "Sus scrofa"
+   ],
+   "symmetric": true
+  },
+  "human-sheep": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Homo sapiens",
+    "Ovis aries"
+   ],
+   "symmetric": true
+  },
+  "human-cow": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Homo sapiens",
+    "Bos taurus"
+   ],
+   "symmetric": true
+  },
+  "human-opossum": {
+   "precomputed_age": 160.0,
+   "precomputed_ci_low": 147.1,
+   "precomputed_ci_high": 164.32615,
+   "adjusted_age": 0.0,
+   "all_total": 45.0,
+   "scientific_names": [
+    "Homo sapiens",
+    "Monodelphis domestica"
+   ],
+   "symmetric": true
+  },
+  "human-bat": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Homo sapiens",
+    "Phyllostomus discolor"
+   ],
+   "symmetric": true
+  },
+  "chimp-rhesus": {
+   "precomputed_age": 28.82,
+   "precomputed_ci_low": 26.8,
+   "precomputed_ci_high": 30.6,
+   "adjusted_age": 0.0,
+   "all_total": 83.0,
+   "scientific_names": [
+    "Pan troglodytes",
+    "Macaca mulatta"
+   ],
+   "symmetric": true
+  },
+  "chimp-cynomolgus": {
+   "precomputed_age": 28.82,
+   "precomputed_ci_low": 26.8,
+   "precomputed_ci_high": 30.6,
+   "adjusted_age": 0.0,
+   "all_total": 83.0,
+   "scientific_names": [
+    "Pan troglodytes",
+    "Macaca fascicularis"
+   ],
+   "symmetric": true
+  },
+  "chimp-marmoset": {
+   "precomputed_age": 42.9,
+   "precomputed_ci_low": 40.0,
+   "precomputed_ci_high": 44.2,
+   "adjusted_age": 0.0,
+   "all_total": 68.0,
+   "scientific_names": [
+    "Pan troglodytes",
+    "Callithrix jacchus"
+   ],
+   "symmetric": true
+  },
+  "chimp-mouse_lemur": {
+   "precomputed_age": 73.75492,
+   "precomputed_ci_low": 71.4,
+   "precomputed_ci_high": 77.5,
+   "adjusted_age": 0.0,
+   "all_total": 50.0,
+   "scientific_names": [
+    "Pan troglodytes",
+    "Microcebus murinus"
+   ],
+   "symmetric": true
+  },
+  "chimp-treeshrew": {
+   "precomputed_age": 84.73,
+   "precomputed_ci_low": 74.6,
+   "precomputed_ci_high": 86.53,
+   "adjusted_age": 84.73,
+   "all_total": 20.0,
+   "scientific_names": [
+    "Pan troglodytes",
+    "Tupaia belangeri"
+   ],
+   "symmetric": true
+  },
+  "chimp-mouse": {
+   "precomputed_age": 87.2,
+   "precomputed_ci_low": 81.33807,
+   "precomputed_ci_high": 91.0,
+   "adjusted_age": 0.0,
+   "all_total": 75.0,
+   "scientific_names": [
+    "Pan troglodytes",
+    "Mus musculus"
+   ],
+   "symmetric": true
+  },
+  "chimp-rat": {
+   "precomputed_age": 87.2,
+   "precomputed_ci_low": 81.33807,
+   "precomputed_ci_high": 91.0,
+   "adjusted_age": 0.0,
+   "all_total": 75.0,
+   "scientific_names": [
+    "Pan troglodytes",
+    "Rattus norvegicus"
+   ],
+   "symmetric": true
+  },
+  "chimp-deermouse": {
+   "precomputed_age": 87.2,
+   "precomputed_ci_low": 81.33807,
+   "precomputed_ci_high": 91.0,
+   "adjusted_age": 0.0,
+   "all_total": 75.0,
+   "scientific_names": [
+    "Pan troglodytes",
+    "Peromyscus maniculatus"
+   ],
+   "symmetric": true
+  },
+  "chimp-rhabdomys": {
+   "precomputed_age": 87.2,
+   "precomputed_ci_low": 81.33807,
+   "precomputed_ci_high": 91.0,
+   "adjusted_age": 0.0,
+   "all_total": 75.0,
+   "scientific_names": [
+    "Pan troglodytes",
+    "Rhabdomys pumilio"
+   ],
+   "symmetric": true
+  },
+  "chimp-squirrel": {
+   "precomputed_age": 87.2,
+   "precomputed_ci_low": 81.33807,
+   "precomputed_ci_high": 91.0,
+   "adjusted_age": 0.0,
+   "all_total": 75.0,
+   "scientific_names": [
+    "Pan troglodytes",
+    "Ictidomys tridecemlineatus"
+   ],
+   "symmetric": true
+  },
+  "chimp-ferret": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Pan troglodytes",
+    "Mustela putorius furo"
+   ],
+   "symmetric": true
+  },
+  "chimp-pig": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Pan troglodytes",
+    "Sus scrofa"
+   ],
+   "symmetric": true
+  },
+  "chimp-sheep": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Pan troglodytes",
+    "Ovis aries"
+   ],
+   "symmetric": true
+  },
+  "chimp-cow": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Pan troglodytes",
+    "Bos taurus"
+   ],
+   "symmetric": true
+  },
+  "chimp-opossum": {
+   "precomputed_age": 160.0,
+   "precomputed_ci_low": 147.1,
+   "precomputed_ci_high": 164.32615,
+   "adjusted_age": 0.0,
+   "all_total": 45.0,
+   "scientific_names": [
+    "Pan troglodytes",
+    "Monodelphis domestica"
+   ],
+   "symmetric": true
+  },
+  "chimp-bat": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Pan troglodytes",
+    "Phyllostomus discolor"
+   ],
+   "symmetric": true
+  },
+  "rhesus-cynomolgus": {
+   "precomputed_age": 2.91591,
+   "precomputed_ci_low": 1.92,
+   "precomputed_ci_high": 4.0353,
+   "adjusted_age": 3.31741,
+   "all_total": 15.0,
+   "scientific_names": [
+    "Macaca mulatta",
+    "Macaca fascicularis"
+   ],
+   "symmetric": true
+  },
+  "rhesus-marmoset": {
+   "precomputed_age": 42.9,
+   "precomputed_ci_low": 40.0,
+   "precomputed_ci_high": 44.2,
+   "adjusted_age": 0.0,
+   "all_total": 68.0,
+   "scientific_names": [
+    "Macaca mulatta",
+    "Callithrix jacchus"
+   ],
+   "symmetric": true
+  },
+  "rhesus-mouse_lemur": {
+   "precomputed_age": 73.75492,
+   "precomputed_ci_low": 71.4,
+   "precomputed_ci_high": 77.5,
+   "adjusted_age": 0.0,
+   "all_total": 50.0,
+   "scientific_names": [
+    "Macaca mulatta",
+    "Microcebus murinus"
+   ],
+   "symmetric": true
+  },
+  "rhesus-treeshrew": {
+   "precomputed_age": 84.73,
+   "precomputed_ci_low": 74.6,
+   "precomputed_ci_high": 86.53,
+   "adjusted_age": 84.73,
+   "all_total": 20.0,
+   "scientific_names": [
+    "Macaca mulatta",
+    "Tupaia belangeri"
+   ],
+   "symmetric": true
+  },
+  "rhesus-mouse": {
+   "precomputed_age": 87.2,
+   "precomputed_ci_low": 81.33807,
+   "precomputed_ci_high": 91.0,
+   "adjusted_age": 0.0,
+   "all_total": 75.0,
+   "scientific_names": [
+    "Macaca mulatta",
+    "Mus musculus"
+   ],
+   "symmetric": true
+  },
+  "rhesus-rat": {
+   "precomputed_age": 87.2,
+   "precomputed_ci_low": 81.33807,
+   "precomputed_ci_high": 91.0,
+   "adjusted_age": 0.0,
+   "all_total": 75.0,
+   "scientific_names": [
+    "Macaca mulatta",
+    "Rattus norvegicus"
+   ],
+   "symmetric": true
+  },
+  "rhesus-deermouse": {
+   "precomputed_age": 87.2,
+   "precomputed_ci_low": 81.33807,
+   "precomputed_ci_high": 91.0,
+   "adjusted_age": 0.0,
+   "all_total": 75.0,
+   "scientific_names": [
+    "Macaca mulatta",
+    "Peromyscus maniculatus"
+   ],
+   "symmetric": true
+  },
+  "rhesus-rhabdomys": {
+   "precomputed_age": 87.2,
+   "precomputed_ci_low": 81.33807,
+   "precomputed_ci_high": 91.0,
+   "adjusted_age": 0.0,
+   "all_total": 75.0,
+   "scientific_names": [
+    "Macaca mulatta",
+    "Rhabdomys pumilio"
+   ],
+   "symmetric": true
+  },
+  "rhesus-squirrel": {
+   "precomputed_age": 87.2,
+   "precomputed_ci_low": 81.33807,
+   "precomputed_ci_high": 91.0,
+   "adjusted_age": 0.0,
+   "all_total": 75.0,
+   "scientific_names": [
+    "Macaca mulatta",
+    "Ictidomys tridecemlineatus"
+   ],
+   "symmetric": true
+  },
+  "rhesus-ferret": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Macaca mulatta",
+    "Mustela putorius furo"
+   ],
+   "symmetric": true
+  },
+  "rhesus-pig": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Macaca mulatta",
+    "Sus scrofa"
+   ],
+   "symmetric": true
+  },
+  "rhesus-sheep": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Macaca mulatta",
+    "Ovis aries"
+   ],
+   "symmetric": true
+  },
+  "rhesus-cow": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Macaca mulatta",
+    "Bos taurus"
+   ],
+   "symmetric": true
+  },
+  "rhesus-opossum": {
+   "precomputed_age": 160.0,
+   "precomputed_ci_low": 147.1,
+   "precomputed_ci_high": 164.32615,
+   "adjusted_age": 0.0,
+   "all_total": 45.0,
+   "scientific_names": [
+    "Macaca mulatta",
+    "Monodelphis domestica"
+   ],
+   "symmetric": true
+  },
+  "rhesus-bat": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Macaca mulatta",
+    "Phyllostomus discolor"
+   ],
+   "symmetric": true
+  },
+  "cynomolgus-marmoset": {
+   "precomputed_age": 42.9,
+   "precomputed_ci_low": 40.0,
+   "precomputed_ci_high": 44.2,
+   "adjusted_age": 0.0,
+   "all_total": 68.0,
+   "scientific_names": [
+    "Macaca fascicularis",
+    "Callithrix jacchus"
+   ],
+   "symmetric": true
+  },
+  "cynomolgus-mouse_lemur": {
+   "precomputed_age": 73.75492,
+   "precomputed_ci_low": 71.4,
+   "precomputed_ci_high": 77.5,
+   "adjusted_age": 0.0,
+   "all_total": 50.0,
+   "scientific_names": [
+    "Macaca fascicularis",
+    "Microcebus murinus"
+   ],
+   "symmetric": true
+  },
+  "cynomolgus-treeshrew": {
+   "precomputed_age": 84.73,
+   "precomputed_ci_low": 74.6,
+   "precomputed_ci_high": 86.53,
+   "adjusted_age": 84.73,
+   "all_total": 20.0,
+   "scientific_names": [
+    "Macaca fascicularis",
+    "Tupaia belangeri"
+   ],
+   "symmetric": true
+  },
+  "cynomolgus-mouse": {
+   "precomputed_age": 87.2,
+   "precomputed_ci_low": 81.33807,
+   "precomputed_ci_high": 91.0,
+   "adjusted_age": 0.0,
+   "all_total": 75.0,
+   "scientific_names": [
+    "Macaca fascicularis",
+    "Mus musculus"
+   ],
+   "symmetric": true
+  },
+  "cynomolgus-rat": {
+   "precomputed_age": 87.2,
+   "precomputed_ci_low": 81.33807,
+   "precomputed_ci_high": 91.0,
+   "adjusted_age": 0.0,
+   "all_total": 75.0,
+   "scientific_names": [
+    "Macaca fascicularis",
+    "Rattus norvegicus"
+   ],
+   "symmetric": true
+  },
+  "cynomolgus-deermouse": {
+   "precomputed_age": 87.2,
+   "precomputed_ci_low": 81.33807,
+   "precomputed_ci_high": 91.0,
+   "adjusted_age": 0.0,
+   "all_total": 75.0,
+   "scientific_names": [
+    "Macaca fascicularis",
+    "Peromyscus maniculatus"
+   ],
+   "symmetric": true
+  },
+  "cynomolgus-rhabdomys": {
+   "precomputed_age": 87.2,
+   "precomputed_ci_low": 81.33807,
+   "precomputed_ci_high": 91.0,
+   "adjusted_age": 0.0,
+   "all_total": 75.0,
+   "scientific_names": [
+    "Macaca fascicularis",
+    "Rhabdomys pumilio"
+   ],
+   "symmetric": true
+  },
+  "cynomolgus-squirrel": {
+   "precomputed_age": 87.2,
+   "precomputed_ci_low": 81.33807,
+   "precomputed_ci_high": 91.0,
+   "adjusted_age": 0.0,
+   "all_total": 75.0,
+   "scientific_names": [
+    "Macaca fascicularis",
+    "Ictidomys tridecemlineatus"
+   ],
+   "symmetric": true
+  },
+  "cynomolgus-ferret": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Macaca fascicularis",
+    "Mustela putorius furo"
+   ],
+   "symmetric": true
+  },
+  "cynomolgus-pig": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Macaca fascicularis",
+    "Sus scrofa"
+   ],
+   "symmetric": true
+  },
+  "cynomolgus-sheep": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Macaca fascicularis",
+    "Ovis aries"
+   ],
+   "symmetric": true
+  },
+  "cynomolgus-cow": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Macaca fascicularis",
+    "Bos taurus"
+   ],
+   "symmetric": true
+  },
+  "cynomolgus-opossum": {
+   "precomputed_age": 160.0,
+   "precomputed_ci_low": 147.1,
+   "precomputed_ci_high": 164.32615,
+   "adjusted_age": 0.0,
+   "all_total": 45.0,
+   "scientific_names": [
+    "Macaca fascicularis",
+    "Monodelphis domestica"
+   ],
+   "symmetric": true
+  },
+  "cynomolgus-bat": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Macaca fascicularis",
+    "Phyllostomus discolor"
+   ],
+   "symmetric": true
+  },
+  "marmoset-mouse_lemur": {
+   "precomputed_age": 73.75492,
+   "precomputed_ci_low": 71.4,
+   "precomputed_ci_high": 77.5,
+   "adjusted_age": 0.0,
+   "all_total": 50.0,
+   "scientific_names": [
+    "Callithrix jacchus",
+    "Microcebus murinus"
+   ],
+   "symmetric": true
+  },
+  "marmoset-treeshrew": {
+   "precomputed_age": 84.73,
+   "precomputed_ci_low": 74.6,
+   "precomputed_ci_high": 86.53,
+   "adjusted_age": 84.73,
+   "all_total": 20.0,
+   "scientific_names": [
+    "Callithrix jacchus",
+    "Tupaia belangeri"
+   ],
+   "symmetric": true
+  },
+  "marmoset-mouse": {
+   "precomputed_age": 87.2,
+   "precomputed_ci_low": 81.33807,
+   "precomputed_ci_high": 91.0,
+   "adjusted_age": 0.0,
+   "all_total": 75.0,
+   "scientific_names": [
+    "Callithrix jacchus",
+    "Mus musculus"
+   ],
+   "symmetric": true
+  },
+  "marmoset-rat": {
+   "precomputed_age": 87.2,
+   "precomputed_ci_low": 81.33807,
+   "precomputed_ci_high": 91.0,
+   "adjusted_age": 0.0,
+   "all_total": 75.0,
+   "scientific_names": [
+    "Callithrix jacchus",
+    "Rattus norvegicus"
+   ],
+   "symmetric": true
+  },
+  "marmoset-deermouse": {
+   "precomputed_age": 87.2,
+   "precomputed_ci_low": 81.33807,
+   "precomputed_ci_high": 91.0,
+   "adjusted_age": 0.0,
+   "all_total": 75.0,
+   "scientific_names": [
+    "Callithrix jacchus",
+    "Peromyscus maniculatus"
+   ],
+   "symmetric": true
+  },
+  "marmoset-rhabdomys": {
+   "precomputed_age": 87.2,
+   "precomputed_ci_low": 81.33807,
+   "precomputed_ci_high": 91.0,
+   "adjusted_age": 0.0,
+   "all_total": 75.0,
+   "scientific_names": [
+    "Callithrix jacchus",
+    "Rhabdomys pumilio"
+   ],
+   "symmetric": true
+  },
+  "marmoset-squirrel": {
+   "precomputed_age": 87.2,
+   "precomputed_ci_low": 81.33807,
+   "precomputed_ci_high": 91.0,
+   "adjusted_age": 0.0,
+   "all_total": 75.0,
+   "scientific_names": [
+    "Callithrix jacchus",
+    "Ictidomys tridecemlineatus"
+   ],
+   "symmetric": true
+  },
+  "marmoset-ferret": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Callithrix jacchus",
+    "Mustela putorius furo"
+   ],
+   "symmetric": true
+  },
+  "marmoset-pig": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Callithrix jacchus",
+    "Sus scrofa"
+   ],
+   "symmetric": true
+  },
+  "marmoset-sheep": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Callithrix jacchus",
+    "Ovis aries"
+   ],
+   "symmetric": true
+  },
+  "marmoset-cow": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Callithrix jacchus",
+    "Bos taurus"
+   ],
+   "symmetric": true
+  },
+  "marmoset-opossum": {
+   "precomputed_age": 160.0,
+   "precomputed_ci_low": 147.1,
+   "precomputed_ci_high": 164.32615,
+   "adjusted_age": 0.0,
+   "all_total": 45.0,
+   "scientific_names": [
+    "Callithrix jacchus",
+    "Monodelphis domestica"
+   ],
+   "symmetric": true
+  },
+  "marmoset-bat": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Callithrix jacchus",
+    "Phyllostomus discolor"
+   ],
+   "symmetric": true
+  },
+  "mouse_lemur-treeshrew": {
+   "precomputed_age": 84.73,
+   "precomputed_ci_low": 74.6,
+   "precomputed_ci_high": 86.53,
+   "adjusted_age": 84.73,
+   "all_total": 20.0,
+   "scientific_names": [
+    "Microcebus murinus",
+    "Tupaia belangeri"
+   ],
+   "symmetric": true
+  },
+  "mouse_lemur-mouse": {
+   "precomputed_age": 87.2,
+   "precomputed_ci_low": 81.33807,
+   "precomputed_ci_high": 91.0,
+   "adjusted_age": 0.0,
+   "all_total": 75.0,
+   "scientific_names": [
+    "Microcebus murinus",
+    "Mus musculus"
+   ],
+   "symmetric": true
+  },
+  "mouse_lemur-rat": {
+   "precomputed_age": 87.2,
+   "precomputed_ci_low": 81.33807,
+   "precomputed_ci_high": 91.0,
+   "adjusted_age": 0.0,
+   "all_total": 75.0,
+   "scientific_names": [
+    "Microcebus murinus",
+    "Rattus norvegicus"
+   ],
+   "symmetric": true
+  },
+  "mouse_lemur-deermouse": {
+   "precomputed_age": 87.2,
+   "precomputed_ci_low": 81.33807,
+   "precomputed_ci_high": 91.0,
+   "adjusted_age": 0.0,
+   "all_total": 75.0,
+   "scientific_names": [
+    "Microcebus murinus",
+    "Peromyscus maniculatus"
+   ],
+   "symmetric": true
+  },
+  "mouse_lemur-rhabdomys": {
+   "precomputed_age": 87.2,
+   "precomputed_ci_low": 81.33807,
+   "precomputed_ci_high": 91.0,
+   "adjusted_age": 0.0,
+   "all_total": 75.0,
+   "scientific_names": [
+    "Microcebus murinus",
+    "Rhabdomys pumilio"
+   ],
+   "symmetric": true
+  },
+  "mouse_lemur-squirrel": {
+   "precomputed_age": 87.2,
+   "precomputed_ci_low": 81.33807,
+   "precomputed_ci_high": 91.0,
+   "adjusted_age": 0.0,
+   "all_total": 75.0,
+   "scientific_names": [
+    "Microcebus murinus",
+    "Ictidomys tridecemlineatus"
+   ],
+   "symmetric": true
+  },
+  "mouse_lemur-ferret": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Microcebus murinus",
+    "Mustela putorius furo"
+   ],
+   "symmetric": true
+  },
+  "mouse_lemur-pig": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Microcebus murinus",
+    "Sus scrofa"
+   ],
+   "symmetric": true
+  },
+  "mouse_lemur-sheep": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Microcebus murinus",
+    "Ovis aries"
+   ],
+   "symmetric": true
+  },
+  "mouse_lemur-cow": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Microcebus murinus",
+    "Bos taurus"
+   ],
+   "symmetric": true
+  },
+  "mouse_lemur-opossum": {
+   "precomputed_age": 160.0,
+   "precomputed_ci_low": 147.1,
+   "precomputed_ci_high": 164.32615,
+   "adjusted_age": 0.0,
+   "all_total": 45.0,
+   "scientific_names": [
+    "Microcebus murinus",
+    "Monodelphis domestica"
+   ],
+   "symmetric": true
+  },
+  "mouse_lemur-bat": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Microcebus murinus",
+    "Phyllostomus discolor"
+   ],
+   "symmetric": true
+  },
+  "treeshrew-mouse": {
+   "precomputed_age": 87.2,
+   "precomputed_ci_low": 81.33807,
+   "precomputed_ci_high": 91.0,
+   "adjusted_age": 0.0,
+   "all_total": 75.0,
+   "scientific_names": [
+    "Tupaia belangeri",
+    "Mus musculus"
+   ],
+   "symmetric": true
+  },
+  "treeshrew-rat": {
+   "precomputed_age": 87.2,
+   "precomputed_ci_low": 81.33807,
+   "precomputed_ci_high": 91.0,
+   "adjusted_age": 0.0,
+   "all_total": 75.0,
+   "scientific_names": [
+    "Tupaia belangeri",
+    "Rattus norvegicus"
+   ],
+   "symmetric": true
+  },
+  "treeshrew-deermouse": {
+   "precomputed_age": 87.2,
+   "precomputed_ci_low": 81.33807,
+   "precomputed_ci_high": 91.0,
+   "adjusted_age": 0.0,
+   "all_total": 75.0,
+   "scientific_names": [
+    "Tupaia belangeri",
+    "Peromyscus maniculatus"
+   ],
+   "symmetric": true
+  },
+  "treeshrew-rhabdomys": {
+   "precomputed_age": 87.2,
+   "precomputed_ci_low": 81.33807,
+   "precomputed_ci_high": 91.0,
+   "adjusted_age": 0.0,
+   "all_total": 75.0,
+   "scientific_names": [
+    "Tupaia belangeri",
+    "Rhabdomys pumilio"
+   ],
+   "symmetric": true
+  },
+  "treeshrew-squirrel": {
+   "precomputed_age": 87.2,
+   "precomputed_ci_low": 81.33807,
+   "precomputed_ci_high": 91.0,
+   "adjusted_age": 0.0,
+   "all_total": 75.0,
+   "scientific_names": [
+    "Tupaia belangeri",
+    "Ictidomys tridecemlineatus"
+   ],
+   "symmetric": true
+  },
+  "treeshrew-ferret": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Tupaia belangeri",
+    "Mustela putorius furo"
+   ],
+   "symmetric": true
+  },
+  "treeshrew-pig": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Tupaia belangeri",
+    "Sus scrofa"
+   ],
+   "symmetric": true
+  },
+  "treeshrew-sheep": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Tupaia belangeri",
+    "Ovis aries"
+   ],
+   "symmetric": true
+  },
+  "treeshrew-cow": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Tupaia belangeri",
+    "Bos taurus"
+   ],
+   "symmetric": true
+  },
+  "treeshrew-opossum": {
+   "precomputed_age": 160.0,
+   "precomputed_ci_low": 147.1,
+   "precomputed_ci_high": 164.32615,
+   "adjusted_age": 0.0,
+   "all_total": 45.0,
+   "scientific_names": [
+    "Tupaia belangeri",
+    "Monodelphis domestica"
+   ],
+   "symmetric": true
+  },
+  "treeshrew-bat": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Tupaia belangeri",
+    "Phyllostomus discolor"
+   ],
+   "symmetric": true
+  },
+  "mouse-rat": {
+   "precomputed_age": 13.098,
+   "precomputed_ci_low": 12.2,
+   "precomputed_ci_high": 14.16224,
+   "adjusted_age": 11.64917,
+   "all_total": 48.0,
+   "scientific_names": [
+    "Mus musculus",
+    "Rattus norvegicus"
+   ],
+   "symmetric": true
+  },
+  "mouse-deermouse": {
+   "precomputed_age": 26.89475,
+   "precomputed_ci_low": 24.21707,
+   "precomputed_ci_high": 32.97,
+   "adjusted_age": 26.17238,
+   "all_total": 38.0,
+   "scientific_names": [
+    "Mus musculus",
+    "Peromyscus maniculatus"
+   ],
+   "symmetric": true
+  },
+  "mouse-rhabdomys": {
+   "precomputed_age": 10.95337,
+   "precomputed_ci_low": 10.04165,
+   "precomputed_ci_high": 19.55871,
+   "adjusted_age": 10.05224,
+   "all_total": 13.0,
+   "scientific_names": [
+    "Mus musculus",
+    "Rhabdomys pumilio"
+   ],
+   "symmetric": true
+  },
+  "mouse-squirrel": {
+   "precomputed_age": 68.77,
+   "precomputed_ci_low": 64.4193,
+   "precomputed_ci_high": 74.04,
+   "adjusted_age": 70.2025,
+   "all_total": 37.0,
+   "scientific_names": [
+    "Mus musculus",
+    "Ictidomys tridecemlineatus"
+   ],
+   "symmetric": true
+  },
+  "mouse-ferret": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Mus musculus",
+    "Mustela putorius furo"
+   ],
+   "symmetric": true
+  },
+  "mouse-pig": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Mus musculus",
+    "Sus scrofa"
+   ],
+   "symmetric": true
+  },
+  "mouse-sheep": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Mus musculus",
+    "Ovis aries"
+   ],
+   "symmetric": true
+  },
+  "mouse-cow": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Mus musculus",
+    "Bos taurus"
+   ],
+   "symmetric": true
+  },
+  "mouse-opossum": {
+   "precomputed_age": 160.0,
+   "precomputed_ci_low": 147.1,
+   "precomputed_ci_high": 164.32615,
+   "adjusted_age": 0.0,
+   "all_total": 45.0,
+   "scientific_names": [
+    "Mus musculus",
+    "Monodelphis domestica"
+   ],
+   "symmetric": true
+  },
+  "mouse-bat": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Mus musculus",
+    "Phyllostomus discolor"
+   ],
+   "symmetric": true
+  },
+  "rat-deermouse": {
+   "precomputed_age": 26.89475,
+   "precomputed_ci_low": 24.21707,
+   "precomputed_ci_high": 32.97,
+   "adjusted_age": 26.17238,
+   "all_total": 38.0,
+   "scientific_names": [
+    "Rattus norvegicus",
+    "Peromyscus maniculatus"
+   ],
+   "symmetric": true
+  },
+  "rat-rhabdomys": {
+   "precomputed_age": 13.098,
+   "precomputed_ci_low": 12.2,
+   "precomputed_ci_high": 14.16224,
+   "adjusted_age": 11.64917,
+   "all_total": 48.0,
+   "scientific_names": [
+    "Rattus norvegicus",
+    "Rhabdomys pumilio"
+   ],
+   "symmetric": true
+  },
+  "rat-squirrel": {
+   "precomputed_age": 68.77,
+   "precomputed_ci_low": 64.4193,
+   "precomputed_ci_high": 74.04,
+   "adjusted_age": 70.2025,
+   "all_total": 37.0,
+   "scientific_names": [
+    "Rattus norvegicus",
+    "Ictidomys tridecemlineatus"
+   ],
+   "symmetric": true
+  },
+  "rat-ferret": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Rattus norvegicus",
+    "Mustela putorius furo"
+   ],
+   "symmetric": true
+  },
+  "rat-pig": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Rattus norvegicus",
+    "Sus scrofa"
+   ],
+   "symmetric": true
+  },
+  "rat-sheep": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Rattus norvegicus",
+    "Ovis aries"
+   ],
+   "symmetric": true
+  },
+  "rat-cow": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Rattus norvegicus",
+    "Bos taurus"
+   ],
+   "symmetric": true
+  },
+  "rat-opossum": {
+   "precomputed_age": 160.0,
+   "precomputed_ci_low": 147.1,
+   "precomputed_ci_high": 164.32615,
+   "adjusted_age": 0.0,
+   "all_total": 45.0,
+   "scientific_names": [
+    "Rattus norvegicus",
+    "Monodelphis domestica"
+   ],
+   "symmetric": true
+  },
+  "rat-bat": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Rattus norvegicus",
+    "Phyllostomus discolor"
+   ],
+   "symmetric": true
+  },
+  "deermouse-rhabdomys": {
+   "precomputed_age": 26.89475,
+   "precomputed_ci_low": 24.21707,
+   "precomputed_ci_high": 32.97,
+   "adjusted_age": 26.17238,
+   "all_total": 38.0,
+   "scientific_names": [
+    "Peromyscus maniculatus",
+    "Rhabdomys pumilio"
+   ],
+   "symmetric": true
+  },
+  "deermouse-squirrel": {
+   "precomputed_age": 68.77,
+   "precomputed_ci_low": 64.4193,
+   "precomputed_ci_high": 74.04,
+   "adjusted_age": 70.2025,
+   "all_total": 37.0,
+   "scientific_names": [
+    "Peromyscus maniculatus",
+    "Ictidomys tridecemlineatus"
+   ],
+   "symmetric": true
+  },
+  "deermouse-ferret": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Peromyscus maniculatus",
+    "Mustela putorius furo"
+   ],
+   "symmetric": true
+  },
+  "deermouse-pig": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Peromyscus maniculatus",
+    "Sus scrofa"
+   ],
+   "symmetric": true
+  },
+  "deermouse-sheep": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Peromyscus maniculatus",
+    "Ovis aries"
+   ],
+   "symmetric": true
+  },
+  "deermouse-cow": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Peromyscus maniculatus",
+    "Bos taurus"
+   ],
+   "symmetric": true
+  },
+  "deermouse-opossum": {
+   "precomputed_age": 160.0,
+   "precomputed_ci_low": 147.1,
+   "precomputed_ci_high": 164.32615,
+   "adjusted_age": 0.0,
+   "all_total": 45.0,
+   "scientific_names": [
+    "Peromyscus maniculatus",
+    "Monodelphis domestica"
+   ],
+   "symmetric": true
+  },
+  "deermouse-bat": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Peromyscus maniculatus",
+    "Phyllostomus discolor"
+   ],
+   "symmetric": true
+  },
+  "rhabdomys-squirrel": {
+   "precomputed_age": 68.77,
+   "precomputed_ci_low": 64.4193,
+   "precomputed_ci_high": 74.04,
+   "adjusted_age": 70.2025,
+   "all_total": 37.0,
+   "scientific_names": [
+    "Rhabdomys pumilio",
+    "Ictidomys tridecemlineatus"
+   ],
+   "symmetric": true
+  },
+  "rhabdomys-ferret": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Rhabdomys pumilio",
+    "Mustela putorius furo"
+   ],
+   "symmetric": true
+  },
+  "rhabdomys-pig": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Rhabdomys pumilio",
+    "Sus scrofa"
+   ],
+   "symmetric": true
+  },
+  "rhabdomys-sheep": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Rhabdomys pumilio",
+    "Ovis aries"
+   ],
+   "symmetric": true
+  },
+  "rhabdomys-cow": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Rhabdomys pumilio",
+    "Bos taurus"
+   ],
+   "symmetric": true
+  },
+  "rhabdomys-opossum": {
+   "precomputed_age": 160.0,
+   "precomputed_ci_low": 147.1,
+   "precomputed_ci_high": 164.32615,
+   "adjusted_age": 0.0,
+   "all_total": 45.0,
+   "scientific_names": [
+    "Rhabdomys pumilio",
+    "Monodelphis domestica"
+   ],
+   "symmetric": true
+  },
+  "rhabdomys-bat": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Rhabdomys pumilio",
+    "Phyllostomus discolor"
+   ],
+   "symmetric": true
+  },
+  "squirrel-ferret": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Ictidomys tridecemlineatus",
+    "Mustela putorius furo"
+   ],
+   "symmetric": true
+  },
+  "squirrel-pig": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Ictidomys tridecemlineatus",
+    "Sus scrofa"
+   ],
+   "symmetric": true
+  },
+  "squirrel-sheep": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Ictidomys tridecemlineatus",
+    "Ovis aries"
+   ],
+   "symmetric": true
+  },
+  "squirrel-cow": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Ictidomys tridecemlineatus",
+    "Bos taurus"
+   ],
+   "symmetric": true
+  },
+  "squirrel-opossum": {
+   "precomputed_age": 160.0,
+   "precomputed_ci_low": 147.1,
+   "precomputed_ci_high": 164.32615,
+   "adjusted_age": 0.0,
+   "all_total": 45.0,
+   "scientific_names": [
+    "Ictidomys tridecemlineatus",
+    "Monodelphis domestica"
+   ],
+   "symmetric": true
+  },
+  "squirrel-bat": {
+   "precomputed_age": 94.0,
+   "precomputed_ci_low": 91.5,
+   "precomputed_ci_high": 97.4,
+   "adjusted_age": 0.0,
+   "all_total": 63.0,
+   "scientific_names": [
+    "Ictidomys tridecemlineatus",
+    "Phyllostomus discolor"
+   ],
+   "symmetric": true
+  },
+  "ferret-pig": {
+   "precomputed_age": 76.0,
+   "precomputed_ci_low": 72.76,
+   "precomputed_ci_high": 78.34,
+   "adjusted_age": 0.0,
+   "all_total": 31.0,
+   "scientific_names": [
+    "Mustela putorius furo",
+    "Sus scrofa"
+   ],
+   "symmetric": true
+  },
+  "ferret-sheep": {
+   "precomputed_age": 76.0,
+   "precomputed_ci_low": 72.76,
+   "precomputed_ci_high": 78.34,
+   "adjusted_age": 0.0,
+   "all_total": 31.0,
+   "scientific_names": [
+    "Mustela putorius furo",
+    "Ovis aries"
+   ],
+   "symmetric": true
+  },
+  "ferret-cow": {
+   "precomputed_age": 76.0,
+   "precomputed_ci_low": 72.76,
+   "precomputed_ci_high": 78.34,
+   "adjusted_age": 0.0,
+   "all_total": 31.0,
+   "scientific_names": [
+    "Mustela putorius furo",
+    "Bos taurus"
+   ],
+   "symmetric": true
+  },
+  "ferret-opossum": {
+   "precomputed_age": 160.0,
+   "precomputed_ci_low": 147.1,
+   "precomputed_ci_high": 164.32615,
+   "adjusted_age": 0.0,
+   "all_total": 45.0,
+   "scientific_names": [
+    "Mustela putorius furo",
+    "Monodelphis domestica"
+   ],
+   "symmetric": true
+  },
+  "ferret-bat": {
+   "precomputed_age": 81.026045,
+   "precomputed_ci_low": 68.4,
+   "precomputed_ci_high": 82.6,
+   "adjusted_age": 81.02605,
+   "all_total": 18.0,
+   "scientific_names": [
+    "Mustela putorius furo",
+    "Phyllostomus discolor"
+   ],
+   "symmetric": true
+  },
+  "pig-sheep": {
+   "precomputed_age": 61.84265,
+   "precomputed_ci_low": 52.0,
+   "precomputed_ci_high": 63.9418,
+   "adjusted_age": 61.84265,
+   "all_total": 25.0,
+   "scientific_names": [
+    "Sus scrofa",
+    "Ovis aries"
+   ],
+   "symmetric": true
+  },
+  "pig-cow": {
+   "precomputed_age": 61.84265,
+   "precomputed_ci_low": 52.0,
+   "precomputed_ci_high": 63.9418,
+   "adjusted_age": 61.84265,
+   "all_total": 25.0,
+   "scientific_names": [
+    "Sus scrofa",
+    "Bos taurus"
+   ],
+   "symmetric": true
+  },
+  "pig-opossum": {
+   "precomputed_age": 160.0,
+   "precomputed_ci_low": 147.1,
+   "precomputed_ci_high": 164.32615,
+   "adjusted_age": 0.0,
+   "all_total": 45.0,
+   "scientific_names": [
+    "Sus scrofa",
+    "Monodelphis domestica"
+   ],
+   "symmetric": true
+  },
+  "pig-bat": {
+   "precomputed_age": 81.026045,
+   "precomputed_ci_low": 68.4,
+   "precomputed_ci_high": 82.6,
+   "adjusted_age": 81.02605,
+   "all_total": 18.0,
+   "scientific_names": [
+    "Sus scrofa",
+    "Phyllostomus discolor"
+   ],
+   "symmetric": true
+  },
+  "sheep-cow": {
+   "precomputed_age": 24.6,
+   "precomputed_ci_low": 19.0902,
+   "precomputed_ci_high": 30.82,
+   "adjusted_age": 21.62563,
+   "all_total": 27.0,
+   "scientific_names": [
+    "Ovis aries",
+    "Bos taurus"
+   ],
+   "symmetric": true
+  },
+  "sheep-opossum": {
+   "precomputed_age": 160.0,
+   "precomputed_ci_low": 147.1,
+   "precomputed_ci_high": 164.32615,
+   "adjusted_age": 0.0,
+   "all_total": 45.0,
+   "scientific_names": [
+    "Ovis aries",
+    "Monodelphis domestica"
+   ],
+   "symmetric": true
+  },
+  "sheep-bat": {
+   "precomputed_age": 81.026045,
+   "precomputed_ci_low": 68.4,
+   "precomputed_ci_high": 82.6,
+   "adjusted_age": 81.02605,
+   "all_total": 18.0,
+   "scientific_names": [
+    "Ovis aries",
+    "Phyllostomus discolor"
+   ],
+   "symmetric": true
+  },
+  "cow-opossum": {
+   "precomputed_age": 160.0,
+   "precomputed_ci_low": 147.1,
+   "precomputed_ci_high": 164.32615,
+   "adjusted_age": 0.0,
+   "all_total": 45.0,
+   "scientific_names": [
+    "Bos taurus",
+    "Monodelphis domestica"
+   ],
+   "symmetric": true
+  },
+  "cow-bat": {
+   "precomputed_age": 81.026045,
+   "precomputed_ci_low": 68.4,
+   "precomputed_ci_high": 82.6,
+   "adjusted_age": 81.02605,
+   "all_total": 18.0,
+   "scientific_names": [
+    "Bos taurus",
+    "Phyllostomus discolor"
+   ],
+   "symmetric": true
+  },
+  "opossum-bat": {
+   "precomputed_age": 160.0,
+   "precomputed_ci_low": 147.1,
+   "precomputed_ci_high": 164.32615,
+   "adjusted_age": 0.0,
+   "all_total": 45.0,
+   "scientific_names": [
+    "Monodelphis domestica",
+    "Phyllostomus discolor"
+   ],
+   "symmetric": true
+  }
+ }
+}
