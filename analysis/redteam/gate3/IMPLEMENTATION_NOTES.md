@@ -451,3 +451,51 @@ cell names, with library and animal IDs. It cites the use and offers attribution
    rule's own words.
 
 pytest runs before and after, and every stop point is committed.
+
+## Addendum: the AC labels (the user's ruling), before step 2 used any label
+
+Recorded before any R1-T label was used: before step 2's join, any class gate, any classifier and the recount.
+R1-T step 1 (species and gene space) had run; it reads no label.
+
+**The ruling** (the user's answer to whether SCP3480's AC labels count as "supplied"), verbatim:
+
+> Option 1, with three conditions recorded before the recount: Provenance. Record in IMPLEMENTATION_NOTES.md how
+> the labels were obtained (the public plotting endpoint, the date, no login, the study ID), and commit the label
+> file with its md5. The ruling's condition existed to avoid account creation, not to exclude publicly served data;
+> that purpose is met. Primary and sensitivity, fixed now. R1's qualification and the R1/R4/R5a statistics use BC +
+> RGC + AC as the primary type set; BC + RGC only is reported as a sensitivity, with the count table shown both
+> ways. If the two disagree on whether the series qualifies, the primary decides, and the disagreement is reported.
+> Same gates. AC orthotypes go through the class-gate check (≥ 0.95 of labelled AC cells gating as amacrine per
+> species) and the per-orthotype F1 ≥ 0.90 admission like the others. In any paper, they are cited to Tommasini et
+> al. 2026, not Hahn et al. 2023.
+
+**How it is applied.**
+
+1. **Provenance.**
+   - **Source.** Broad Single Cell Portal study SCP3480, "Retinal orthotypes (BC, AC, RGC)", retrieved 2026-09-18
+     (Step 0) with no login and no account.
+   - **Endpoint.** The portal's public plotting endpoint:
+     `https://singlecell.broadinstitute.org/single_cell/api/v1/studies/SCP3480/clusters/<C>_cluster.txt?annotation_name=<A>&annotation_type=group&annotation_scope=study&subsample=all`,
+     for C ∈ {BC, AC, RGC} and A ∈ {orthotype, donor_id, biosample_id, species__ontology_label}.
+   - **The committed label file.** `r1t_scp3480_labels.csv.gz`, rebuilt from the cached responses by
+     `r1t_labels.py`. md5 `12779d252abe0ada1d3a937bc1220983`, SHA-256 in `r1t_labels.json`. It holds 163,991 cells:
+     AC 64,685, RGC 60,940 and BC 38,366.
+   - **Check.** Its BC and RGC labels equal the paper's Source Data on every shared cell.
+2. **Primary and sensitivity.**
+   - **Primary.** BC + RGC + AC. It decides R1's qualification, and R1, R4 and R5a on the retina set use it.
+   - **Sensitivity.** BC + RGC only, with every count table shown both ways.
+   - **Disagreement.** If the two disagree on whether the series qualifies, the primary decides and the
+     disagreement is reported.
+3. **Same gates.**
+   - AC orthotypes pass the class-gate check: ≥ 0.95 of a species' labelled AC cells must gate as amacrine.
+   - They are admitted per orthotype on held-out F1 ≥ 0.90 with ≥ 30 training cells, like the others.
+   - A species failing the AC check is dropped from the primary. For the BC + RGC sensitivity, its BC and RGC checks
+     alone decide.
+4. **Citation.** AC orthotypes are cited to Tommasini et al. 2026 (Science Advances), not Hahn et al. 2023.
+
+**R1-T step 1 facts** (`r1t_step1_genespace.json`), recorded here because they fix the species entering step 2:
+- **Retained, recovery ≥ 0.85:** nine species. Human 0.942, marmoset 0.926, deer mouse 0.949, squirrel 0.987,
+  ferret 0.976, pig 0.960, sheep 0.890, cow 0.985, opossum 0.989.
+- **Tree shrew:** recovery 0.741, not retained.
+- **Cynomolgus and mouse:** dropped. GEO holds no processed per-cell matrix for either (GSE118480 and GSE137400
+  hold raw reads; GSE81905 holds aligned BAMs), and the portal copies need an account.

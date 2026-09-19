@@ -1,0 +1,32 @@
+{
+ "provenance": {
+  "study": "SCP3480",
+  "retrieved": "2026-09-18",
+  "login": false,
+  "endpoint": "https://singlecell.broadinstitute.org/single_cell/api/v1/studies/SCP3480/clusters/<C>_cluster.txt?annotation_name=<A>&annotation_type=group&annotation_scope=study&subsample=all",
+  "sources": {
+   "BC, RGC": "Hahn et al. 2023, Nature 624:415",
+   "AC": "Tommasini et al. 2026, Science Advances"
+  }
+ },
+ "md5": "12779d252abe0ada1d3a937bc1220983",
+ "sha256": "242c20f1b39ff1aae2c73c7206d22c9feda1c40aa3678ef7388e68dc9fec119b",
+ "cells": 163991,
+ "cells_by_class": {
+  "AC": 64685,
+  "RGC": 60940,
+  "BC": 38366
+ },
+ "source_data_check": {
+  "BC": {
+   "source_data_cells": 38366,
+   "shared": 38366,
+   "agreement": 1.0
+  },
+  "RGC": {
+   "source_data_cells": 61161,
+   "shared": 60940,
+   "agreement": 1.0
+  }
+ }
+}
