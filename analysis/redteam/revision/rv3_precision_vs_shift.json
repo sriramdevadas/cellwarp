@@ -1,0 +1,2112 @@
+{
+ "test": "RV3",
+ "plan": "analysis/redteam/revision/PLAN.md, section RV3",
+ "step1_reproduction_gate": {
+  "rho": -0.40984061443448605,
+  "p": 0.07271158302435936,
+  "n": 20,
+  "rho_3dp": "-0.410",
+  "p_3dp": "0.073",
+  "expected": {
+   "rho": "-0.410",
+   "p": "0.073",
+   "n": 20
+  },
+  "passed": true
+ },
+ "step1_definition": {
+  "statistic": "Spearman rho between bootstrap_CI_width and mean_rank_shift (scipy.stats.spearmanr, two-sided p)",
+  "bootstrap_CI_width": "ci_width of analysis/bootstrap_rankings/bootstrap_summary.csv (column bootstrap_CI_width of the master table)",
+  "replication_columns_entering_mean_rank_shift": [
+   "Sun2023",
+   "PanSci",
+   "CellHint",
+   "CellHint_harmonized",
+   "Pan_Census",
+   "Macaque",
+   "Mouse_lemur"
+  ],
+  "replication_side_sources": {
+   "Sun2023": {
+    "file": "output/validation/sun2023_replication_expanded/ranking_comparison.csv",
+    "column": "sun2023_residual"
+   },
+   "PanSci": {
+    "file": "output/validation/pansci_replication/ranking_comparison.csv",
+    "column": "pansci_residual"
+   },
+   "CellHint": {
+    "file": "output/validation/cellhint_replication/ranking_comparison.csv",
+    "column": "cellhint_residual"
+   },
+   "CellHint_harmonized": {
+    "file": "analysis/harmonized_replication/harmonized_residuals_cellhint.csv",
+    "column": "residual_magnitude"
+   },
+   "Pan_Census": {
+    "file": "analysis/census_replication/ranking_comparison.csv",
+    "column": "replication_residual"
+   },
+   "Mouse_lemur": {
+    "file": "analysis/mouse_lemur/per_type_residuals.csv",
+    "column": "residual_magnitude"
+   },
+   "Macaque": {
+    "file": "output/macaque_pipeline/reconstruction_qu12_results.json",
+    "column": "per_type_residuals_ranked[].magnitude"
+   }
+  },
+  "types_per_column": {
+   "Sun2023": 15,
+   "PanSci": 16,
+   "CellHint": 15,
+   "CellHint_harmonized": 12,
+   "Pan_Census": 22,
+   "Macaque": 12,
+   "Mouse_lemur": 15
+  },
+  "primary_rank_as_deposited": "for every one of the seven columns: the residual of the 35-type primary fit (output/phase2/scaled_35types/residuals_ranked.csv, residual_magnitude), re-ranked among the types that column shares with the primary; rank 1 = largest residual; Series.rank(ascending=False).astype(int). The primary is not re-fitted on the shared types.",
+  "replication_rank": "the replication's residuals ranked the same way among the same shared types",
+  "rank_shift": "|primary subset rank - replication rank| per type and column",
+  "mean_rank_shift": "mean of rank_shift over the columns in which the type is present",
+  "inclusion_rule": "n_replications_present >= 2 (types present in at least two of the seven columns): 20 of 35 types",
+  "types_by_n_replications_present": {
+   "0": 8,
+   "1": 7,
+   "2": 4,
+   "3": 1,
+   "4": 2,
+   "5": 3,
+   "6": 4,
+   "7": 6
+  },
+  "note_on_CellHint_columns": "CellHint (15 types) uses output/validation/cellhint_replication/ranking_comparison.csv; its residuals are identical to harmonized_residuals_cellhint_level0.csv (the level-0, unharmonized run). CellHint_harmonized (12 types) is the harmonized, restricted set and is not one of the four pooled comparisons.",
+  "mirror_checked_against_master_table": {
+   "primary_rank_equal": true,
+   "n_replications_present_equal": true,
+   "max_abs_diff_mean_rank_shift": 0.0,
+   "nan_pattern_equal": true,
+   "replication_rank_columns_equal": {
+    "Sun2023": true,
+    "PanSci": true,
+    "CellHint": true,
+    "CellHint_harmonized": true,
+    "Pan_Census": true,
+    "Macaque": true,
+    "Mouse_lemur": true
+   },
+   "all_equal": true
+  }
+ },
+ "deposited_statistic_with_intervals": {
+  "label": "deposited definition (projected primary ranks)",
+  "rho": -0.40984061443448605,
+  "p": 0.07271158302435936,
+  "n": 20,
+  "rho_3dp": "-0.410",
+  "p_3dp": "0.073",
+  "fisher_ci95": [
+   -0.7349015780980114,
+   0.06835634284424205
+  ],
+  "fisher_se": 0.25708776253851295,
+  "fisher_ci_excludes_zero": false,
+  "bootstrap_over_types": {
+   "ci95_percentile": [
+    -0.7934758142256425,
+    0.12473106907548623
+   ],
+   "n_resamples": 10000,
+   "n_undefined_resamples": 0,
+   "median": -0.41236309148208183,
+   "fraction_below_zero": 0.9399,
+   "seed": 42,
+   "generator": "numpy.random.default_rng(42)"
+  },
+  "types": [
+   "stromal cell",
+   "epithelial cell",
+   "T cell",
+   "neutrophil",
+   "myeloid leukocyte",
+   "plasma cell",
+   "mesenchymal stem cell",
+   "CD4-positive, alpha-beta T cell",
+   "macrophage",
+   "B cell",
+   "myeloid dendritic cell",
+   "monocyte",
+   "natural killer cell",
+   "mature NK T cell",
+   "granulocyte",
+   "fibroblast",
+   "smooth muscle cell",
+   "hepatocyte",
+   "endothelial cell",
+   "CD8-positive, alpha-beta T cell"
+  ]
+ },
+ "step2_v8_refits_recomputed": {
+  "Sun2023": {
+   "max_abs_diff_refit_here_vs_source": 0.0,
+   "pca_k": 17,
+   "matched_n_rho_recomputed": 0.189,
+   "matched_n_rho_in_v8_json": 0.189,
+   "replication_residuals_equal_to_deposited_column": true
+  },
+  "PanSci": {
+   "max_abs_diff_refit_here_vs_source": 0.0,
+   "pca_k": 17,
+   "matched_n_rho_recomputed": 0.141,
+   "matched_n_rho_in_v8_json": 0.141,
+   "replication_residuals_equal_to_deposited_column": true
+  },
+  "CellHint": {
+   "max_abs_diff_refit_here_vs_source": 3.108624468950438e-14,
+   "pca_k": 17,
+   "matched_n_rho_recomputed": -0.139,
+   "matched_n_rho_in_v8_json": -0.139,
+   "replication_residuals_equal_to_deposited_column": true
+  },
+  "Pan_Census": {
+   "max_abs_diff_refit_here_vs_source": 0.0,
+   "pca_k": 23,
+   "matched_n_rho_recomputed": -0.292,
+   "matched_n_rho_in_v8_json": -0.292,
+   "replication_residuals_equal_to_deposited_column": true
+  }
+ },
+ "step2_matched_n_ranks_used": {
+  "Sun2023": {
+   "sources": {
+    "primary_matched_n": "analysis/redteam/gate1/followup/v8_matched_n_reruns.json rows.Sun2023.primary_matched_n_residuals",
+    "replication": "output/validation/sun2023_replication_expanded/ranking_comparison.csv:sun2023_residual",
+    "v8_row": "Sun2023"
+   },
+   "n_types": 15,
+   "per_type": {
+    "B cell": {
+     "primary_matched_n_residual": 5.6030671145341895,
+     "primary_matched_n_rank": 10,
+     "replication_residual": 4.269456033139181,
+     "replication_rank": 10,
+     "rank_shift_matched_n": 0,
+     "primary_projected_rank_deposited": 6,
+     "replication_rank_deposited": 10,
+     "rank_shift_deposited": 4
+    },
+    "CD4-positive, alpha-beta T cell": {
+     "primary_matched_n_residual": 8.142999798992768,
+     "primary_matched_n_rank": 5,
+     "replication_residual": 4.125279927979678,
+     "replication_rank": 11,
+     "rank_shift_matched_n": 6,
+     "primary_projected_rank_deposited": 4,
+     "replication_rank_deposited": 11,
+     "rank_shift_deposited": 7
+    },
+    "CD8-positive, alpha-beta T cell": {
+     "primary_matched_n_residual": 3.447321602668982,
+     "primary_matched_n_rank": 14,
+     "replication_residual": 2.326762152349724,
+     "replication_rank": 14,
+     "rank_shift_matched_n": 0,
+     "primary_projected_rank_deposited": 15,
+     "replication_rank_deposited": 14,
+     "rank_shift_deposited": 1
+    },
+    "T cell": {
+     "primary_matched_n_residual": 9.152797152168459,
+     "primary_matched_n_rank": 3,
+     "replication_residual": 6.20780906541533,
+     "replication_rank": 5,
+     "rank_shift_matched_n": 2,
+     "primary_projected_rank_deposited": 2,
+     "replication_rank_deposited": 5,
+     "rank_shift_deposited": 3
+    },
+    "endothelial cell": {
+     "primary_matched_n_residual": 4.877645686666516,
+     "primary_matched_n_rank": 11,
+     "replication_residual": 18.168193575679275,
+     "replication_rank": 2,
+     "rank_shift_matched_n": 9,
+     "primary_projected_rank_deposited": 14,
+     "replication_rank_deposited": 2,
+     "rank_shift_deposited": 12
+    },
+    "epithelial cell": {
+     "primary_matched_n_residual": 13.638388807375035,
+     "primary_matched_n_rank": 1,
+     "replication_residual": 5.223856613750728,
+     "replication_rank": 7,
+     "rank_shift_matched_n": 6,
+     "primary_projected_rank_deposited": 1,
+     "replication_rank_deposited": 7,
+     "rank_shift_deposited": 6
+    },
+    "fibroblast": {
+     "primary_matched_n_residual": 6.185848182186441,
+     "primary_matched_n_rank": 7,
+     "replication_residual": 1.9898006247839384,
+     "replication_rank": 15,
+     "rank_shift_matched_n": 8,
+     "primary_projected_rank_deposited": 11,
+     "replication_rank_deposited": 15,
+     "rank_shift_deposited": 4
+    },
+    "granulocyte": {
+     "primary_matched_n_residual": 3.6902236943978335,
+     "primary_matched_n_rank": 13,
+     "replication_residual": 4.080632170349923,
+     "replication_rank": 12,
+     "rank_shift_matched_n": 1,
+     "primary_projected_rank_deposited": 10,
+     "replication_rank_deposited": 12,
+     "rank_shift_deposited": 2
+    },
+    "hepatocyte": {
+     "primary_matched_n_residual": 3.001161676710137,
+     "primary_matched_n_rank": 15,
+     "replication_residual": 23.177261363622353,
+     "replication_rank": 1,
+     "rank_shift_matched_n": 14,
+     "primary_projected_rank_deposited": 13,
+     "replication_rank_deposited": 1,
+     "rank_shift_deposited": 12
+    },
+    "macrophage": {
+     "primary_matched_n_residual": 10.26580876237963,
+     "primary_matched_n_rank": 2,
+     "replication_residual": 8.589969836429654,
+     "replication_rank": 3,
+     "rank_shift_matched_n": 1,
+     "primary_projected_rank_deposited": 5,
+     "replication_rank_deposited": 3,
+     "rank_shift_deposited": 2
+    },
+    "monocyte": {
+     "primary_matched_n_residual": 5.88560216590444,
+     "primary_matched_n_rank": 9,
+     "replication_residual": 7.445728161604463,
+     "replication_rank": 4,
+     "rank_shift_matched_n": 5,
+     "primary_projected_rank_deposited": 8,
+     "replication_rank_deposited": 4,
+     "rank_shift_deposited": 4
+    },
+    "myeloid dendritic cell": {
+     "primary_matched_n_residual": 8.378194720721009,
+     "primary_matched_n_rank": 4,
+     "replication_residual": 6.060828849517454,
+     "replication_rank": 6,
+     "rank_shift_matched_n": 2,
+     "primary_projected_rank_deposited": 7,
+     "replication_rank_deposited": 6,
+     "rank_shift_deposited": 1
+    },
+    "natural killer cell": {
+     "primary_matched_n_residual": 7.147539083776458,
+     "primary_matched_n_rank": 6,
+     "replication_residual": 4.783493163030204,
+     "replication_rank": 8,
+     "rank_shift_matched_n": 2,
+     "primary_projected_rank_deposited": 9,
+     "replication_rank_deposited": 8,
+     "rank_shift_deposited": 1
+    },
+    "plasma cell": {
+     "primary_matched_n_residual": 5.982601356864283,
+     "primary_matched_n_rank": 8,
+     "replication_residual": 4.77190454532354,
+     "replication_rank": 9,
+     "rank_shift_matched_n": 1,
+     "primary_projected_rank_deposited": 3,
+     "replication_rank_deposited": 9,
+     "rank_shift_deposited": 6
+    },
+    "smooth muscle cell": {
+     "primary_matched_n_residual": 4.266747055111273,
+     "primary_matched_n_rank": 12,
+     "replication_residual": 2.4450403097846114,
+     "replication_rank": 13,
+     "rank_shift_matched_n": 1,
+     "primary_projected_rank_deposited": 12,
+     "replication_rank_deposited": 13,
+     "rank_shift_deposited": 1
+    }
+   },
+   "replication_ranks_unchanged": true,
+   "n_types_whose_primary_rank_changed": 13,
+   "n_types_whose_shift_changed": 13
+  },
+  "PanSci": {
+   "sources": {
+    "primary_matched_n": "analysis/redteam/gate1/followup/v8_matched_n_reruns.json rows.PanSci.primary_matched_n_residuals",
+    "replication": "output/validation/pansci_replication/ranking_comparison.csv:pansci_residual",
+    "v8_row": "PanSci"
+   },
+   "n_types": 16,
+   "per_type": {
+    "B cell": {
+     "primary_matched_n_residual": 6.218148474633001,
+     "primary_matched_n_rank": 10,
+     "replication_residual": 8.62350077679567,
+     "replication_rank": 7,
+     "rank_shift_matched_n": 3,
+     "primary_projected_rank_deposited": 7,
+     "replication_rank_deposited": 7,
+     "rank_shift_deposited": 0
+    },
+    "CD4-positive, alpha-beta T cell": {
+     "primary_matched_n_residual": 7.73923487968069,
+     "primary_matched_n_rank": 6,
+     "replication_residual": 3.866996379734432,
+     "replication_rank": 16,
+     "rank_shift_matched_n": 10,
+     "primary_projected_rank_deposited": 5,
+     "replication_rank_deposited": 16,
+     "rank_shift_deposited": 11
+    },
+    "CD8-positive, alpha-beta T cell": {
+     "primary_matched_n_residual": 3.3485302426770502,
+     "primary_matched_n_rank": 15,
+     "replication_residual": 4.968464897433978,
+     "replication_rank": 14,
+     "rank_shift_matched_n": 1,
+     "primary_projected_rank_deposited": 16,
+     "replication_rank_deposited": 14,
+     "rank_shift_deposited": 2
+    },
+    "T cell": {
+     "primary_matched_n_residual": 8.773355644833286,
+     "primary_matched_n_rank": 3,
+     "replication_residual": 5.551132918780452,
+     "replication_rank": 13,
+     "rank_shift_matched_n": 10,
+     "primary_projected_rank_deposited": 2,
+     "replication_rank_deposited": 13,
+     "rank_shift_deposited": 11
+    },
+    "endothelial cell": {
+     "primary_matched_n_residual": 4.896733560996022,
+     "primary_matched_n_rank": 12,
+     "replication_residual": 6.223893458227744,
+     "replication_rank": 11,
+     "rank_shift_matched_n": 1,
+     "primary_projected_rank_deposited": 15,
+     "replication_rank_deposited": 11,
+     "rank_shift_deposited": 4
+    },
+    "epithelial cell": {
+     "primary_matched_n_residual": 16.084540023637487,
+     "primary_matched_n_rank": 1,
+     "replication_residual": 12.007298019037552,
+     "replication_rank": 4,
+     "rank_shift_matched_n": 3,
+     "primary_projected_rank_deposited": 1,
+     "replication_rank_deposited": 4,
+     "rank_shift_deposited": 3
+    },
+    "fibroblast": {
+     "primary_matched_n_residual": 5.378450774099635,
+     "primary_matched_n_rank": 11,
+     "replication_residual": 14.052042085896906,
+     "replication_rank": 2,
+     "rank_shift_matched_n": 9,
+     "primary_projected_rank_deposited": 12,
+     "replication_rank_deposited": 2,
+     "rank_shift_deposited": 10
+    },
+    "granulocyte": {
+     "primary_matched_n_residual": 4.38417024933731,
+     "primary_matched_n_rank": 14,
+     "replication_residual": 17.354719835196942,
+     "replication_rank": 1,
+     "rank_shift_matched_n": 13,
+     "primary_projected_rank_deposited": 11,
+     "replication_rank_deposited": 1,
+     "rank_shift_deposited": 10
+    },
+    "hepatocyte": {
+     "primary_matched_n_residual": 2.4833714302623897,
+     "primary_matched_n_rank": 16,
+     "replication_residual": 4.2170879307212275,
+     "replication_rank": 15,
+     "rank_shift_matched_n": 1,
+     "primary_projected_rank_deposited": 14,
+     "replication_rank_deposited": 15,
+     "rank_shift_deposited": 1
+    },
+    "large intestine goblet cell": {
+     "primary_matched_n_residual": 7.27762005450816,
+     "primary_matched_n_rank": 7,
+     "replication_residual": 8.010279431816203,
+     "replication_rank": 9,
+     "rank_shift_matched_n": 2,
+     "primary_projected_rank_deposited": 8,
+     "replication_rank_deposited": 9,
+     "rank_shift_deposited": 1
+    },
+    "macrophage": {
+     "primary_matched_n_residual": 9.885103360626859,
+     "primary_matched_n_rank": 2,
+     "replication_residual": 11.825373588115824,
+     "replication_rank": 5,
+     "rank_shift_matched_n": 3,
+     "primary_projected_rank_deposited": 6,
+     "replication_rank_deposited": 5,
+     "rank_shift_deposited": 1
+    },
+    "monocyte": {
+     "primary_matched_n_residual": 6.641863342397731,
+     "primary_matched_n_rank": 9,
+     "replication_residual": 7.924947139601907,
+     "replication_rank": 10,
+     "rank_shift_matched_n": 1,
+     "primary_projected_rank_deposited": 10,
+     "replication_rank_deposited": 10,
+     "rank_shift_deposited": 0
+    },
+    "myeloid dendritic cell": {
+     "primary_matched_n_residual": 8.191122524624502,
+     "primary_matched_n_rank": 5,
+     "replication_residual": 5.661268685492085,
+     "replication_rank": 12,
+     "rank_shift_matched_n": 7,
+     "primary_projected_rank_deposited": 9,
+     "replication_rank_deposited": 12,
+     "rank_shift_deposited": 3
+    },
+    "myeloid leukocyte": {
+     "primary_matched_n_residual": 8.266915297894446,
+     "primary_matched_n_rank": 4,
+     "replication_residual": 13.339465872432667,
+     "replication_rank": 3,
+     "rank_shift_matched_n": 1,
+     "primary_projected_rank_deposited": 3,
+     "replication_rank_deposited": 3,
+     "rank_shift_deposited": 0
+    },
+    "plasma cell": {
+     "primary_matched_n_residual": 6.773658188852812,
+     "primary_matched_n_rank": 8,
+     "replication_residual": 8.499469415474387,
+     "replication_rank": 8,
+     "rank_shift_matched_n": 0,
+     "primary_projected_rank_deposited": 4,
+     "replication_rank_deposited": 8,
+     "rank_shift_deposited": 4
+    },
+    "smooth muscle cell": {
+     "primary_matched_n_residual": 4.439417956736068,
+     "primary_matched_n_rank": 13,
+     "replication_residual": 8.684906407577353,
+     "replication_rank": 6,
+     "rank_shift_matched_n": 7,
+     "primary_projected_rank_deposited": 13,
+     "replication_rank_deposited": 6,
+     "rank_shift_deposited": 7
+    }
+   },
+   "replication_ranks_unchanged": true,
+   "n_types_whose_primary_rank_changed": 14,
+   "n_types_whose_shift_changed": 13
+  },
+  "CellHint": {
+   "sources": {
+    "primary_matched_n": "analysis/harmonized_replication/harmonized_residuals_primary_level0.csv",
+    "replication": "analysis/harmonized_replication/harmonized_residuals_cellhint_level0.csv",
+    "v8_row": "CellHint (Level 0, deposited)"
+   },
+   "n_types": 15,
+   "per_type": {
+    "B cell": {
+     "primary_matched_n_residual": 5.5296576870090925,
+     "primary_matched_n_rank": 11,
+     "replication_residual": 5.153071573117836,
+     "replication_rank": 12,
+     "rank_shift_matched_n": 1,
+     "primary_projected_rank_deposited": 7,
+     "replication_rank_deposited": 12,
+     "rank_shift_deposited": 5
+    },
+    "CD4-positive, alpha-beta T cell": {
+     "primary_matched_n_residual": 8.268488439010225,
+     "primary_matched_n_rank": 5,
+     "replication_residual": 9.476759641484726,
+     "replication_rank": 4,
+     "rank_shift_matched_n": 1,
+     "primary_projected_rank_deposited": 5,
+     "replication_rank_deposited": 4,
+     "rank_shift_deposited": 1
+    },
+    "CD8-positive, alpha-beta T cell": {
+     "primary_matched_n_residual": 3.577917390907779,
+     "primary_matched_n_rank": 15,
+     "replication_residual": 6.2970353485104145,
+     "replication_rank": 8,
+     "rank_shift_matched_n": 7,
+     "primary_projected_rank_deposited": 15,
+     "replication_rank_deposited": 8,
+     "rank_shift_deposited": 7
+    },
+    "T cell": {
+     "primary_matched_n_residual": 8.809438174972204,
+     "primary_matched_n_rank": 3,
+     "replication_residual": 5.749046757408019,
+     "replication_rank": 11,
+     "rank_shift_matched_n": 8,
+     "primary_projected_rank_deposited": 2,
+     "replication_rank_deposited": 11,
+     "rank_shift_deposited": 9
+    },
+    "endothelial cell": {
+     "primary_matched_n_residual": 5.363407329172398,
+     "primary_matched_n_rank": 12,
+     "replication_residual": 5.770897265062862,
+     "replication_rank": 10,
+     "rank_shift_matched_n": 2,
+     "primary_projected_rank_deposited": 14,
+     "replication_rank_deposited": 10,
+     "rank_shift_deposited": 4
+    },
+    "epithelial cell": {
+     "primary_matched_n_residual": 13.49733926597369,
+     "primary_matched_n_rank": 1,
+     "replication_residual": 3.04790400545272,
+     "replication_rank": 14,
+     "rank_shift_matched_n": 13,
+     "primary_projected_rank_deposited": 1,
+     "replication_rank_deposited": 14,
+     "rank_shift_deposited": 13
+    },
+    "fibroblast": {
+     "primary_matched_n_residual": 6.489010309051845,
+     "primary_matched_n_rank": 8,
+     "replication_residual": 9.87455856889657,
+     "replication_rank": 2,
+     "rank_shift_matched_n": 6,
+     "primary_projected_rank_deposited": 11,
+     "replication_rank_deposited": 2,
+     "rank_shift_deposited": 9
+    },
+    "hepatocyte": {
+     "primary_matched_n_residual": 3.783900791066533,
+     "primary_matched_n_rank": 14,
+     "replication_residual": 10.601407356937456,
+     "replication_rank": 1,
+     "rank_shift_matched_n": 13,
+     "primary_projected_rank_deposited": 13,
+     "replication_rank_deposited": 1,
+     "rank_shift_deposited": 12
+    },
+    "macrophage": {
+     "primary_matched_n_residual": 10.29682964370092,
+     "primary_matched_n_rank": 2,
+     "replication_residual": 8.395758639145297,
+     "replication_rank": 5,
+     "rank_shift_matched_n": 3,
+     "primary_projected_rank_deposited": 6,
+     "replication_rank_deposited": 5,
+     "rank_shift_deposited": 1
+    },
+    "monocyte": {
+     "primary_matched_n_residual": 6.616551683949548,
+     "primary_matched_n_rank": 7,
+     "replication_residual": 7.996128079850854,
+     "replication_rank": 6,
+     "rank_shift_matched_n": 1,
+     "primary_projected_rank_deposited": 9,
+     "replication_rank_deposited": 6,
+     "rank_shift_deposited": 3
+    },
+    "myeloid dendritic cell": {
+     "primary_matched_n_residual": 8.800200509243602,
+     "primary_matched_n_rank": 4,
+     "replication_residual": 9.847800467838177,
+     "replication_rank": 3,
+     "rank_shift_matched_n": 1,
+     "primary_projected_rank_deposited": 8,
+     "replication_rank_deposited": 3,
+     "rank_shift_deposited": 5
+    },
+    "natural killer cell": {
+     "primary_matched_n_residual": 7.01292286255478,
+     "primary_matched_n_rank": 6,
+     "replication_residual": 3.0411804536326623,
+     "replication_rank": 15,
+     "rank_shift_matched_n": 9,
+     "primary_projected_rank_deposited": 10,
+     "replication_rank_deposited": 15,
+     "rank_shift_deposited": 5
+    },
+    "neutrophil": {
+     "primary_matched_n_residual": 6.171821185749318,
+     "primary_matched_n_rank": 9,
+     "replication_residual": 4.40017103622249,
+     "replication_rank": 13,
+     "rank_shift_matched_n": 4,
+     "primary_projected_rank_deposited": 3,
+     "replication_rank_deposited": 13,
+     "rank_shift_deposited": 10
+    },
+    "plasma cell": {
+     "primary_matched_n_residual": 6.005653416908236,
+     "primary_matched_n_rank": 10,
+     "replication_residual": 5.863024242140228,
+     "replication_rank": 9,
+     "rank_shift_matched_n": 1,
+     "primary_projected_rank_deposited": 4,
+     "replication_rank_deposited": 9,
+     "rank_shift_deposited": 5
+    },
+    "smooth muscle cell": {
+     "primary_matched_n_residual": 4.436516670841749,
+     "primary_matched_n_rank": 13,
+     "replication_residual": 7.503897188826186,
+     "replication_rank": 7,
+     "rank_shift_matched_n": 6,
+     "primary_projected_rank_deposited": 12,
+     "replication_rank_deposited": 7,
+     "rank_shift_deposited": 5
+    }
+   },
+   "replication_ranks_unchanged": true,
+   "n_types_whose_primary_rank_changed": 12,
+   "n_types_whose_shift_changed": 12
+  },
+  "Pan_Census": {
+   "sources": {
+    "primary_matched_n": "analysis/redteam/gate1/followup/v8_matched_n_reruns.json rows.pan-Census.primary_matched_n_residuals",
+    "replication": "analysis/census_replication/replication_residuals.csv:residual_magnitude",
+    "v8_row": "pan-Census"
+   },
+   "n_types": 22,
+   "per_type": {
+    "B cell": {
+     "primary_matched_n_residual": 7.251806854735516,
+     "primary_matched_n_rank": 12,
+     "replication_residual": 9.532312367785703,
+     "replication_rank": 12,
+     "rank_shift_matched_n": 0,
+     "primary_projected_rank_deposited": 12,
+     "replication_rank_deposited": 12,
+     "rank_shift_deposited": 0
+    },
+    "CD4-positive, alpha-beta T cell": {
+     "primary_matched_n_residual": 10.823024913576022,
+     "primary_matched_n_rank": 3,
+     "replication_residual": 11.637380459576177,
+     "replication_rank": 9,
+     "rank_shift_matched_n": 6,
+     "primary_projected_rank_deposited": 10,
+     "replication_rank_deposited": 9,
+     "rank_shift_deposited": 1
+    },
+    "CD8-positive, alpha-beta T cell": {
+     "primary_matched_n_residual": 4.584217587188148,
+     "primary_matched_n_rank": 21,
+     "replication_residual": 11.40887261445079,
+     "replication_rank": 10,
+     "rank_shift_matched_n": 11,
+     "primary_projected_rank_deposited": 22,
+     "replication_rank_deposited": 10,
+     "rank_shift_deposited": 12
+    },
+    "T cell": {
+     "primary_matched_n_residual": 9.776475015759814,
+     "primary_matched_n_rank": 5,
+     "replication_residual": 11.168719144924085,
+     "replication_rank": 11,
+     "rank_shift_matched_n": 6,
+     "primary_projected_rank_deposited": 4,
+     "replication_rank_deposited": 11,
+     "rank_shift_deposited": 7
+    },
+    "basal cell": {
+     "primary_matched_n_residual": 8.101815133475398,
+     "primary_matched_n_rank": 9,
+     "replication_residual": 6.20986433601364,
+     "replication_rank": 22,
+     "rank_shift_matched_n": 13,
+     "primary_projected_rank_deposited": 3,
+     "replication_rank_deposited": 22,
+     "rank_shift_deposited": 19
+    },
+    "endothelial cell": {
+     "primary_matched_n_residual": 5.081022763058143,
+     "primary_matched_n_rank": 19,
+     "replication_residual": 8.709031168237178,
+     "replication_rank": 17,
+     "rank_shift_matched_n": 2,
+     "primary_projected_rank_deposited": 21,
+     "replication_rank_deposited": 17,
+     "rank_shift_deposited": 4
+    },
+    "epithelial cell": {
+     "primary_matched_n_residual": 14.248883758895703,
+     "primary_matched_n_rank": 1,
+     "replication_residual": 9.284447533959195,
+     "replication_rank": 13,
+     "rank_shift_matched_n": 12,
+     "primary_projected_rank_deposited": 2,
+     "replication_rank_deposited": 13,
+     "rank_shift_deposited": 11
+    },
+    "fibroblast": {
+     "primary_matched_n_residual": 7.024356710435947,
+     "primary_matched_n_rank": 14,
+     "replication_residual": 9.040557683266032,
+     "replication_rank": 15,
+     "rank_shift_matched_n": 1,
+     "primary_projected_rank_deposited": 17,
+     "replication_rank_deposited": 15,
+     "rank_shift_deposited": 2
+    },
+    "fibroblast of cardiac tissue": {
+     "primary_matched_n_residual": 5.952266020079934,
+     "primary_matched_n_rank": 16,
+     "replication_residual": 25.401465264385937,
+     "replication_rank": 1,
+     "rank_shift_matched_n": 15,
+     "primary_projected_rank_deposited": 6,
+     "replication_rank_deposited": 1,
+     "rank_shift_deposited": 5
+    },
+    "granulocyte": {
+     "primary_matched_n_residual": 5.208476365763043,
+     "primary_matched_n_rank": 18,
+     "replication_residual": 15.463599063982846,
+     "replication_rank": 6,
+     "rank_shift_matched_n": 12,
+     "primary_projected_rank_deposited": 16,
+     "replication_rank_deposited": 6,
+     "rank_shift_deposited": 10
+    },
+    "hepatocyte": {
+     "primary_matched_n_residual": 3.298782600302921,
+     "primary_matched_n_rank": 22,
+     "replication_residual": 16.217812187441673,
+     "replication_rank": 5,
+     "rank_shift_matched_n": 17,
+     "primary_projected_rank_deposited": 20,
+     "replication_rank_deposited": 5,
+     "rank_shift_deposited": 15
+    },
+    "macrophage": {
+     "primary_matched_n_residual": 9.352512216319015,
+     "primary_matched_n_rank": 6,
+     "replication_residual": 7.552092297240031,
+     "replication_rank": 20,
+     "rank_shift_matched_n": 14,
+     "primary_projected_rank_deposited": 11,
+     "replication_rank_deposited": 20,
+     "rank_shift_deposited": 9
+    },
+    "mature NK T cell": {
+     "primary_matched_n_residual": 7.086735673245453,
+     "primary_matched_n_rank": 13,
+     "replication_residual": 17.25811126814268,
+     "replication_rank": 4,
+     "rank_shift_matched_n": 9,
+     "primary_projected_rank_deposited": 15,
+     "replication_rank_deposited": 4,
+     "rank_shift_deposited": 11
+    },
+    "mesenchymal stem cell": {
+     "primary_matched_n_residual": 10.108169868429345,
+     "primary_matched_n_rank": 4,
+     "replication_residual": 9.168971997877389,
+     "replication_rank": 14,
+     "rank_shift_matched_n": 10,
+     "primary_projected_rank_deposited": 9,
+     "replication_rank_deposited": 14,
+     "rank_shift_deposited": 5
+    },
+    "monocyte": {
+     "primary_matched_n_residual": 8.066136356833143,
+     "primary_matched_n_rank": 10,
+     "replication_residual": 8.195670515853564,
+     "replication_rank": 18,
+     "rank_shift_matched_n": 8,
+     "primary_projected_rank_deposited": 13,
+     "replication_rank_deposited": 18,
+     "rank_shift_deposited": 5
+    },
+    "myeloid leukocyte": {
+     "primary_matched_n_residual": 8.20891529711967,
+     "primary_matched_n_rank": 8,
+     "replication_residual": 14.706115311114218,
+     "replication_rank": 7,
+     "rank_shift_matched_n": 1,
+     "primary_projected_rank_deposited": 7,
+     "replication_rank_deposited": 7,
+     "rank_shift_deposited": 0
+    },
+    "natural killer cell": {
+     "primary_matched_n_residual": 6.7806272214510495,
+     "primary_matched_n_rank": 15,
+     "replication_residual": 8.730979572505834,
+     "replication_rank": 16,
+     "rank_shift_matched_n": 1,
+     "primary_projected_rank_deposited": 14,
+     "replication_rank_deposited": 16,
+     "rank_shift_deposited": 2
+    },
+    "neutrophil": {
+     "primary_matched_n_residual": 7.752157807120003,
+     "primary_matched_n_rank": 11,
+     "replication_residual": 18.49965113341275,
+     "replication_rank": 2,
+     "rank_shift_matched_n": 9,
+     "primary_projected_rank_deposited": 5,
+     "replication_rank_deposited": 2,
+     "rank_shift_deposited": 3
+    },
+    "pancreatic ductal cell": {
+     "primary_matched_n_residual": 4.609846096642732,
+     "primary_matched_n_rank": 20,
+     "replication_residual": 17.848396959631042,
+     "replication_rank": 3,
+     "rank_shift_matched_n": 17,
+     "primary_projected_rank_deposited": 18,
+     "replication_rank_deposited": 3,
+     "rank_shift_deposited": 15
+    },
+    "plasma cell": {
+     "primary_matched_n_residual": 8.233690431534368,
+     "primary_matched_n_rank": 7,
+     "replication_residual": 12.09024519668958,
+     "replication_rank": 8,
+     "rank_shift_matched_n": 1,
+     "primary_projected_rank_deposited": 8,
+     "replication_rank_deposited": 8,
+     "rank_shift_deposited": 0
+    },
+    "smooth muscle cell": {
+     "primary_matched_n_residual": 5.942874329878978,
+     "primary_matched_n_rank": 17,
+     "replication_residual": 6.321043768568404,
+     "replication_rank": 21,
+     "rank_shift_matched_n": 4,
+     "primary_projected_rank_deposited": 19,
+     "replication_rank_deposited": 21,
+     "rank_shift_deposited": 2
+    },
+    "stromal cell": {
+     "primary_matched_n_residual": 12.192140439925643,
+     "primary_matched_n_rank": 2,
+     "replication_residual": 7.7897320113780335,
+     "replication_rank": 19,
+     "rank_shift_matched_n": 17,
+     "primary_projected_rank_deposited": 1,
+     "replication_rank_deposited": 19,
+     "rank_shift_deposited": 18
+    }
+   },
+   "replication_ranks_unchanged": true,
+   "n_types_whose_primary_rank_changed": 21,
+   "n_types_whose_shift_changed": 21
+  }
+ },
+ "step2_columns_left_as_deposited": [
+  "CellHint_harmonized",
+  "Macaque",
+  "Mouse_lemur"
+ ],
+ "step2_primary_recomputation": {
+  "label": "primary recomputation: matched-n ranks in the four pooled comparisons, three columns as deposited",
+  "rho": -0.33221063732711825,
+  "p": 0.15241617228561113,
+  "n": 20,
+  "rho_3dp": "-0.332",
+  "p_3dp": "0.152",
+  "fisher_ci95": [
+   -0.6906480805134868,
+   0.15725580717007082
+  ],
+  "fisher_se": 0.25708776253851295,
+  "fisher_ci_excludes_zero": false,
+  "bootstrap_over_types": {
+   "ci95_percentile": [
+    -0.7472557219319851,
+    0.18626265646647752
+   ],
+   "n_resamples": 10000,
+   "n_undefined_resamples": 0,
+   "median": -0.3366695589800498,
+   "fraction_below_zero": 0.8957,
+   "seed": 42,
+   "generator": "numpy.random.default_rng(42)"
+  },
+  "types": [
+   "stromal cell",
+   "epithelial cell",
+   "T cell",
+   "neutrophil",
+   "myeloid leukocyte",
+   "plasma cell",
+   "mesenchymal stem cell",
+   "CD4-positive, alpha-beta T cell",
+   "macrophage",
+   "B cell",
+   "myeloid dendritic cell",
+   "monocyte",
+   "natural killer cell",
+   "mature NK T cell",
+   "granulocyte",
+   "fibroblast",
+   "smooth muscle cell",
+   "hepatocyte",
+   "endothelial cell",
+   "CD8-positive, alpha-beta T cell"
+  ]
+ },
+ "reading_rule": {
+  "applied_to": "Fisher interval of the primary recomputation",
+  "rho": -0.33221063732711825,
+  "fisher_ci95": [
+   -0.6906480805134868,
+   0.15725580717007082
+  ],
+  "branch": 2,
+  "branch_condition": "interval includes zero and rho <= -0.30"
+ },
+ "step3_sensitivity_four_pooled_only": {
+  "note": "labelled sensitivity, no rule: mean rank shift over the four pooled comparisons only",
+  "A_matched_n__inclusion_rule_reapplied_to_the_four": {
+   "label": "four pooled comparisons, matched-n ranks, types present in at least two of the four",
+   "rho": -0.16005751215533298,
+   "p": 0.5394505277709438,
+   "n": 17,
+   "rho_3dp": "-0.160",
+   "p_3dp": "0.539",
+   "fisher_ci95": [
+    -0.6148594731762236,
+    0.374636730274511
+   ],
+   "fisher_se": 0.28329691642716986,
+   "fisher_ci_excludes_zero": false,
+   "bootstrap_over_types": {
+    "ci95_percentile": [
+     -0.6141788661793111,
+     0.38839301086140365
+    ],
+    "n_resamples": 10000,
+    "n_undefined_resamples": 0,
+    "median": -0.1567735407349325,
+    "fraction_below_zero": 0.7187,
+    "seed": 42,
+    "generator": "numpy.random.default_rng(42)"
+   },
+   "types": [
+    "epithelial cell",
+    "T cell",
+    "neutrophil",
+    "myeloid leukocyte",
+    "plasma cell",
+    "CD4-positive, alpha-beta T cell",
+    "macrophage",
+    "B cell",
+    "myeloid dendritic cell",
+    "monocyte",
+    "natural killer cell",
+    "granulocyte",
+    "fibroblast",
+    "smooth muscle cell",
+    "hepatocyte",
+    "endothelial cell",
+    "CD8-positive, alpha-beta T cell"
+   ]
+  },
+  "B_matched_n__the_deposited_20_types_with_at_least_one_of_the_four": {
+   "label": "four pooled comparisons, matched-n ranks, the deposited 20 types that have at least one of the four",
+   "rho": -0.285404327600617,
+   "p": 0.22255893164645177,
+   "n": 20,
+   "rho_3dp": "-0.285",
+   "p_3dp": "0.223",
+   "fisher_ci95": [
+    -0.6626023756555388,
+    0.20727937613365222
+   ],
+   "fisher_se": 0.25708776253851295,
+   "fisher_ci_excludes_zero": false,
+   "bootstrap_over_types": {
+    "ci95_percentile": [
+     -0.6549089696469856,
+     0.18738503673431775
+    ],
+    "n_resamples": 10000,
+    "n_undefined_resamples": 0,
+    "median": -0.2918138934877451,
+    "fraction_below_zero": 0.8854,
+    "seed": 42,
+    "generator": "numpy.random.default_rng(42)"
+   },
+   "types": [
+    "stromal cell",
+    "epithelial cell",
+    "T cell",
+    "neutrophil",
+    "myeloid leukocyte",
+    "plasma cell",
+    "mesenchymal stem cell",
+    "CD4-positive, alpha-beta T cell",
+    "macrophage",
+    "B cell",
+    "myeloid dendritic cell",
+    "monocyte",
+    "natural killer cell",
+    "mature NK T cell",
+    "granulocyte",
+    "fibroblast",
+    "smooth muscle cell",
+    "hepatocyte",
+    "endothelial cell",
+    "CD8-positive, alpha-beta T cell"
+   ]
+  },
+  "context_deposited_ranks__inclusion_rule_reapplied_to_the_four": {
+   "label": "four pooled comparisons, deposited (projected) ranks, types present in at least two of the four",
+   "rho": -0.36105996928063483,
+   "p": 0.1544862618318439,
+   "n": 17,
+   "rho_3dp": "-0.361",
+   "p_3dp": "0.154",
+   "fisher_ci95": [
+    -0.7321547325836506,
+    0.17531745356417783
+   ],
+   "fisher_se": 0.28329691642716986,
+   "fisher_ci_excludes_zero": false,
+   "bootstrap_over_types": {
+    "ci95_percentile": [
+     -0.7410552321473236,
+     0.17563084070603432
+    ],
+    "n_resamples": 10000,
+    "n_undefined_resamples": 0,
+    "median": -0.357219421097928,
+    "fraction_below_zero": 0.9113,
+    "seed": 42,
+    "generator": "numpy.random.default_rng(42)"
+   },
+   "types": [
+    "epithelial cell",
+    "T cell",
+    "neutrophil",
+    "myeloid leukocyte",
+    "plasma cell",
+    "CD4-positive, alpha-beta T cell",
+    "macrophage",
+    "B cell",
+    "myeloid dendritic cell",
+    "monocyte",
+    "natural killer cell",
+    "granulocyte",
+    "fibroblast",
+    "smooth muscle cell",
+    "hepatocyte",
+    "endothelial cell",
+    "CD8-positive, alpha-beta T cell"
+   ]
+  },
+  "context_deposited_ranks__the_deposited_20_types_with_at_least_one_of_the_four": {
+   "label": "four pooled comparisons, deposited (projected) ranks, the deposited 20 types that have at least one of the four",
+   "rho": -0.37459154034397213,
+   "p": 0.10368562173399214,
+   "n": 20,
+   "rho_3dp": "-0.375",
+   "p_3dp": "0.104",
+   "fisher_ci95": [
+    -0.7151449556133299,
+    0.1096862056430103
+   ],
+   "fisher_se": 0.25708776253851295,
+   "fisher_ci_excludes_zero": false,
+   "bootstrap_over_types": {
+    "ci95_percentile": [
+     -0.731542773371237,
+     0.11104724914502936
+    ],
+    "n_resamples": 10000,
+    "n_undefined_resamples": 0,
+    "median": -0.38033222941234124,
+    "fraction_below_zero": 0.9403,
+    "seed": 42,
+    "generator": "numpy.random.default_rng(42)"
+   },
+   "types": [
+    "stromal cell",
+    "epithelial cell",
+    "T cell",
+    "neutrophil",
+    "myeloid leukocyte",
+    "plasma cell",
+    "mesenchymal stem cell",
+    "CD4-positive, alpha-beta T cell",
+    "macrophage",
+    "B cell",
+    "myeloid dendritic cell",
+    "monocyte",
+    "natural killer cell",
+    "mature NK T cell",
+    "granulocyte",
+    "fibroblast",
+    "smooth muscle cell",
+    "hepatocyte",
+    "endothelial cell",
+    "CD8-positive, alpha-beta T cell"
+   ]
+  }
+ },
+ "per_type": {
+  "stromal cell": {
+   "bootstrap_CI_width": 0.0,
+   "n_replications_present": 2,
+   "included": true,
+   "mean_rank_shift_deposited": 9.5,
+   "mean_rank_shift_matched_n": 9.0,
+   "n_of_the_four_pooled_present": 1,
+   "mean_rank_shift_four_pooled_matched_n": 17.0,
+   "rank_shifts_deposited": {
+    "Sun2023": null,
+    "PanSci": null,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": 18,
+    "Macaque": 1,
+    "Mouse_lemur": null
+   },
+   "rank_shifts_matched_n": {
+    "Sun2023": null,
+    "PanSci": null,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": 17,
+    "Macaque": 1,
+    "Mouse_lemur": null
+   }
+  },
+  "epithelial cell": {
+   "bootstrap_CI_width": 0.0,
+   "n_replications_present": 5,
+   "included": true,
+   "mean_rank_shift_deposited": 7.0,
+   "mean_rank_shift_matched_n": 7.2,
+   "n_of_the_four_pooled_present": 4,
+   "mean_rank_shift_four_pooled_matched_n": 8.5,
+   "rank_shifts_deposited": {
+    "Sun2023": 6,
+    "PanSci": 3,
+    "CellHint": 13,
+    "CellHint_harmonized": null,
+    "Pan_Census": 11,
+    "Macaque": 2,
+    "Mouse_lemur": null
+   },
+   "rank_shifts_matched_n": {
+    "Sun2023": 6,
+    "PanSci": 3,
+    "CellHint": 13,
+    "CellHint_harmonized": null,
+    "Pan_Census": 12,
+    "Macaque": 2,
+    "Mouse_lemur": null
+   }
+  },
+  "hematopoietic precursor cell": {
+   "bootstrap_CI_width": 0.0,
+   "n_replications_present": 0,
+   "included": false,
+   "mean_rank_shift_deposited": null,
+   "mean_rank_shift_matched_n": null,
+   "n_of_the_four_pooled_present": 0,
+   "mean_rank_shift_four_pooled_matched_n": null,
+   "rank_shifts_deposited": {
+    "Sun2023": null,
+    "PanSci": null,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": null,
+    "Macaque": null,
+    "Mouse_lemur": null
+   },
+   "rank_shifts_matched_n": {
+    "Sun2023": null,
+    "PanSci": null,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": null,
+    "Macaque": null,
+    "Mouse_lemur": null
+   }
+  },
+  "hematopoietic stem cell": {
+   "bootstrap_CI_width": 0.0,
+   "n_replications_present": 0,
+   "included": false,
+   "mean_rank_shift_deposited": null,
+   "mean_rank_shift_matched_n": null,
+   "n_of_the_four_pooled_present": 0,
+   "mean_rank_shift_four_pooled_matched_n": null,
+   "rank_shifts_deposited": {
+    "Sun2023": null,
+    "PanSci": null,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": null,
+    "Macaque": null,
+    "Mouse_lemur": null
+   },
+   "rank_shifts_matched_n": {
+    "Sun2023": null,
+    "PanSci": null,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": null,
+    "Macaque": null,
+    "Mouse_lemur": null
+   }
+  },
+  "pancreatic acinar cell": {
+   "bootstrap_CI_width": 1.0,
+   "n_replications_present": 1,
+   "included": false,
+   "mean_rank_shift_deposited": 10.0,
+   "mean_rank_shift_matched_n": 10.0,
+   "n_of_the_four_pooled_present": 0,
+   "mean_rank_shift_four_pooled_matched_n": null,
+   "rank_shifts_deposited": {
+    "Sun2023": null,
+    "PanSci": null,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": null,
+    "Macaque": null,
+    "Mouse_lemur": 10
+   },
+   "rank_shifts_matched_n": {
+    "Sun2023": null,
+    "PanSci": null,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": null,
+    "Macaque": null,
+    "Mouse_lemur": 10
+   }
+  },
+  "basal cell": {
+   "bootstrap_CI_width": 1.0,
+   "n_replications_present": 1,
+   "included": false,
+   "mean_rank_shift_deposited": 19.0,
+   "mean_rank_shift_matched_n": 13.0,
+   "n_of_the_four_pooled_present": 1,
+   "mean_rank_shift_four_pooled_matched_n": 13.0,
+   "rank_shifts_deposited": {
+    "Sun2023": null,
+    "PanSci": null,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": 19,
+    "Macaque": null,
+    "Mouse_lemur": null
+   },
+   "rank_shifts_matched_n": {
+    "Sun2023": null,
+    "PanSci": null,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": 13,
+    "Macaque": null,
+    "Mouse_lemur": null
+   }
+  },
+  "T cell": {
+   "bootstrap_CI_width": 4.0,
+   "n_replications_present": 5,
+   "included": true,
+   "mean_rank_shift_deposited": 6.2,
+   "mean_rank_shift_matched_n": 5.4,
+   "n_of_the_four_pooled_present": 4,
+   "mean_rank_shift_four_pooled_matched_n": 6.5,
+   "rank_shifts_deposited": {
+    "Sun2023": 3,
+    "PanSci": 11,
+    "CellHint": 9,
+    "CellHint_harmonized": null,
+    "Pan_Census": 7,
+    "Macaque": null,
+    "Mouse_lemur": 1
+   },
+   "rank_shifts_matched_n": {
+    "Sun2023": 2,
+    "PanSci": 10,
+    "CellHint": 8,
+    "CellHint_harmonized": null,
+    "Pan_Census": 6,
+    "Macaque": null,
+    "Mouse_lemur": 1
+   }
+  },
+  "neutrophil": {
+   "bootstrap_CI_width": 4.0,
+   "n_replications_present": 4,
+   "included": true,
+   "mean_rank_shift_deposited": 3.75,
+   "mean_rank_shift_matched_n": 3.75,
+   "n_of_the_four_pooled_present": 2,
+   "mean_rank_shift_four_pooled_matched_n": 6.5,
+   "rank_shifts_deposited": {
+    "Sun2023": null,
+    "PanSci": null,
+    "CellHint": 10,
+    "CellHint_harmonized": null,
+    "Pan_Census": 3,
+    "Macaque": 0,
+    "Mouse_lemur": 2
+   },
+   "rank_shifts_matched_n": {
+    "Sun2023": null,
+    "PanSci": null,
+    "CellHint": 4,
+    "CellHint_harmonized": null,
+    "Pan_Census": 9,
+    "Macaque": 0,
+    "Mouse_lemur": 2
+   }
+  },
+  "fibroblast of cardiac tissue": {
+   "bootstrap_CI_width": 5.0,
+   "n_replications_present": 1,
+   "included": false,
+   "mean_rank_shift_deposited": 5.0,
+   "mean_rank_shift_matched_n": 15.0,
+   "n_of_the_four_pooled_present": 1,
+   "mean_rank_shift_four_pooled_matched_n": 15.0,
+   "rank_shifts_deposited": {
+    "Sun2023": null,
+    "PanSci": null,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": 5,
+    "Macaque": null,
+    "Mouse_lemur": null
+   },
+   "rank_shifts_matched_n": {
+    "Sun2023": null,
+    "PanSci": null,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": 15,
+    "Macaque": null,
+    "Mouse_lemur": null
+   }
+  },
+  "myeloid leukocyte": {
+   "bootstrap_CI_width": 5.0,
+   "n_replications_present": 2,
+   "included": true,
+   "mean_rank_shift_deposited": 0.0,
+   "mean_rank_shift_matched_n": 1.0,
+   "n_of_the_four_pooled_present": 2,
+   "mean_rank_shift_four_pooled_matched_n": 1.0,
+   "rank_shifts_deposited": {
+    "Sun2023": null,
+    "PanSci": 0,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": 0,
+    "Macaque": null,
+    "Mouse_lemur": null
+   },
+   "rank_shifts_matched_n": {
+    "Sun2023": null,
+    "PanSci": 1,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": 1,
+    "Macaque": null,
+    "Mouse_lemur": null
+   }
+  },
+  "mesenchymal stem cell of adipose tissue": {
+   "bootstrap_CI_width": 5.0,
+   "n_replications_present": 0,
+   "included": false,
+   "mean_rank_shift_deposited": null,
+   "mean_rank_shift_matched_n": null,
+   "n_of_the_four_pooled_present": 0,
+   "mean_rank_shift_four_pooled_matched_n": null,
+   "rank_shifts_deposited": {
+    "Sun2023": null,
+    "PanSci": null,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": null,
+    "Macaque": null,
+    "Mouse_lemur": null
+   },
+   "rank_shifts_matched_n": {
+    "Sun2023": null,
+    "PanSci": null,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": null,
+    "Macaque": null,
+    "Mouse_lemur": null
+   }
+  },
+  "plasma cell": {
+   "bootstrap_CI_width": 3.0,
+   "n_replications_present": 7,
+   "included": true,
+   "mean_rank_shift_deposited": 5.428571428571429,
+   "mean_rank_shift_matched_n": 3.7142857142857144,
+   "n_of_the_four_pooled_present": 4,
+   "mean_rank_shift_four_pooled_matched_n": 0.75,
+   "rank_shifts_deposited": {
+    "Sun2023": 6,
+    "PanSci": 4,
+    "CellHint": 5,
+    "CellHint_harmonized": 7,
+    "Pan_Census": 0,
+    "Macaque": 6,
+    "Mouse_lemur": 10
+   },
+   "rank_shifts_matched_n": {
+    "Sun2023": 1,
+    "PanSci": 0,
+    "CellHint": 1,
+    "CellHint_harmonized": 7,
+    "Pan_Census": 1,
+    "Macaque": 6,
+    "Mouse_lemur": 10
+   }
+  },
+  "mesenchymal stem cell": {
+   "bootstrap_CI_width": 2.0,
+   "n_replications_present": 2,
+   "included": true,
+   "mean_rank_shift_deposited": 3.0,
+   "mean_rank_shift_matched_n": 5.5,
+   "n_of_the_four_pooled_present": 1,
+   "mean_rank_shift_four_pooled_matched_n": 10.0,
+   "rank_shifts_deposited": {
+    "Sun2023": null,
+    "PanSci": null,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": 5,
+    "Macaque": null,
+    "Mouse_lemur": 1
+   },
+   "rank_shifts_matched_n": {
+    "Sun2023": null,
+    "PanSci": null,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": 10,
+    "Macaque": null,
+    "Mouse_lemur": 1
+   }
+  },
+  "CD4-positive, alpha-beta T cell": {
+   "bootstrap_CI_width": 3.0,
+   "n_replications_present": 6,
+   "included": true,
+   "mean_rank_shift_deposited": 4.0,
+   "mean_rank_shift_matched_n": 4.5,
+   "n_of_the_four_pooled_present": 4,
+   "mean_rank_shift_four_pooled_matched_n": 5.75,
+   "rank_shifts_deposited": {
+    "Sun2023": 7,
+    "PanSci": 11,
+    "CellHint": 1,
+    "CellHint_harmonized": 2,
+    "Pan_Census": 1,
+    "Macaque": null,
+    "Mouse_lemur": 2
+   },
+   "rank_shifts_matched_n": {
+    "Sun2023": 6,
+    "PanSci": 10,
+    "CellHint": 1,
+    "CellHint_harmonized": 2,
+    "Pan_Census": 6,
+    "Macaque": null,
+    "Mouse_lemur": 2
+   }
+  },
+  "classical monocyte": {
+   "bootstrap_CI_width": 4.0,
+   "n_replications_present": 0,
+   "included": false,
+   "mean_rank_shift_deposited": null,
+   "mean_rank_shift_matched_n": null,
+   "n_of_the_four_pooled_present": 0,
+   "mean_rank_shift_four_pooled_matched_n": null,
+   "rank_shifts_deposited": {
+    "Sun2023": null,
+    "PanSci": null,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": null,
+    "Macaque": null,
+    "Mouse_lemur": null
+   },
+   "rank_shifts_matched_n": {
+    "Sun2023": null,
+    "PanSci": null,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": null,
+    "Macaque": null,
+    "Mouse_lemur": null
+   }
+  },
+  "macrophage": {
+   "bootstrap_CI_width": 5.0,
+   "n_replications_present": 7,
+   "included": true,
+   "mean_rank_shift_deposited": 2.857142857142857,
+   "mean_rank_shift_matched_n": 4.0,
+   "n_of_the_four_pooled_present": 4,
+   "mean_rank_shift_four_pooled_matched_n": 5.25,
+   "rank_shifts_deposited": {
+    "Sun2023": 2,
+    "PanSci": 1,
+    "CellHint": 1,
+    "CellHint_harmonized": 2,
+    "Pan_Census": 9,
+    "Macaque": 0,
+    "Mouse_lemur": 5
+   },
+   "rank_shifts_matched_n": {
+    "Sun2023": 1,
+    "PanSci": 3,
+    "CellHint": 3,
+    "CellHint_harmonized": 2,
+    "Pan_Census": 14,
+    "Macaque": 0,
+    "Mouse_lemur": 5
+   }
+  },
+  "B cell": {
+   "bootstrap_CI_width": 3.0,
+   "n_replications_present": 7,
+   "included": true,
+   "mean_rank_shift_deposited": 2.857142857142857,
+   "mean_rank_shift_matched_n": 2.142857142857143,
+   "n_of_the_four_pooled_present": 4,
+   "mean_rank_shift_four_pooled_matched_n": 1.0,
+   "rank_shifts_deposited": {
+    "Sun2023": 4,
+    "PanSci": 0,
+    "CellHint": 5,
+    "CellHint_harmonized": 6,
+    "Pan_Census": 0,
+    "Macaque": 1,
+    "Mouse_lemur": 4
+   },
+   "rank_shifts_matched_n": {
+    "Sun2023": 0,
+    "PanSci": 3,
+    "CellHint": 1,
+    "CellHint_harmonized": 6,
+    "Pan_Census": 0,
+    "Macaque": 1,
+    "Mouse_lemur": 4
+   }
+  },
+  "luminal epithelial cell of mammary gland": {
+   "bootstrap_CI_width": 3.0,
+   "n_replications_present": 0,
+   "included": false,
+   "mean_rank_shift_deposited": null,
+   "mean_rank_shift_matched_n": null,
+   "n_of_the_four_pooled_present": 0,
+   "mean_rank_shift_four_pooled_matched_n": null,
+   "rank_shifts_deposited": {
+    "Sun2023": null,
+    "PanSci": null,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": null,
+    "Macaque": null,
+    "Mouse_lemur": null
+   },
+   "rank_shifts_matched_n": {
+    "Sun2023": null,
+    "PanSci": null,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": null,
+    "Macaque": null,
+    "Mouse_lemur": null
+   }
+  },
+  "large intestine goblet cell": {
+   "bootstrap_CI_width": 4.0,
+   "n_replications_present": 1,
+   "included": false,
+   "mean_rank_shift_deposited": 1.0,
+   "mean_rank_shift_matched_n": 2.0,
+   "n_of_the_four_pooled_present": 1,
+   "mean_rank_shift_four_pooled_matched_n": 2.0,
+   "rank_shifts_deposited": {
+    "Sun2023": null,
+    "PanSci": 1,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": null,
+    "Macaque": null,
+    "Mouse_lemur": null
+   },
+   "rank_shifts_matched_n": {
+    "Sun2023": null,
+    "PanSci": 2,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": null,
+    "Macaque": null,
+    "Mouse_lemur": null
+   }
+  },
+  "enterocyte of epithelium of large intestine": {
+   "bootstrap_CI_width": 2.0,
+   "n_replications_present": 1,
+   "included": false,
+   "mean_rank_shift_deposited": 0.0,
+   "mean_rank_shift_matched_n": 0.0,
+   "n_of_the_four_pooled_present": 0,
+   "mean_rank_shift_four_pooled_matched_n": null,
+   "rank_shifts_deposited": {
+    "Sun2023": null,
+    "PanSci": null,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": null,
+    "Macaque": null,
+    "Mouse_lemur": 0
+   },
+   "rank_shifts_matched_n": {
+    "Sun2023": null,
+    "PanSci": null,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": null,
+    "Macaque": null,
+    "Mouse_lemur": 0
+   }
+  },
+  "myeloid dendritic cell": {
+   "bootstrap_CI_width": 7.0,
+   "n_replications_present": 4,
+   "included": true,
+   "mean_rank_shift_deposited": 2.75,
+   "mean_rank_shift_matched_n": 3.0,
+   "n_of_the_four_pooled_present": 3,
+   "mean_rank_shift_four_pooled_matched_n": 3.3333333333333335,
+   "rank_shifts_deposited": {
+    "Sun2023": 1,
+    "PanSci": 3,
+    "CellHint": 5,
+    "CellHint_harmonized": 2,
+    "Pan_Census": null,
+    "Macaque": null,
+    "Mouse_lemur": null
+   },
+   "rank_shifts_matched_n": {
+    "Sun2023": 2,
+    "PanSci": 7,
+    "CellHint": 1,
+    "CellHint_harmonized": 2,
+    "Pan_Census": null,
+    "Macaque": null,
+    "Mouse_lemur": null
+   }
+  },
+  "monocyte": {
+   "bootstrap_CI_width": 4.024999999999999,
+   "n_replications_present": 7,
+   "included": true,
+   "mean_rank_shift_deposited": 3.0,
+   "mean_rank_shift_matched_n": 3.4285714285714284,
+   "n_of_the_four_pooled_present": 4,
+   "mean_rank_shift_four_pooled_matched_n": 3.75,
+   "rank_shifts_deposited": {
+    "Sun2023": 4,
+    "PanSci": 0,
+    "CellHint": 3,
+    "CellHint_harmonized": 1,
+    "Pan_Census": 5,
+    "Macaque": 1,
+    "Mouse_lemur": 7
+   },
+   "rank_shifts_matched_n": {
+    "Sun2023": 5,
+    "PanSci": 1,
+    "CellHint": 1,
+    "CellHint_harmonized": 1,
+    "Pan_Census": 8,
+    "Macaque": 1,
+    "Mouse_lemur": 7
+   }
+  },
+  "natural killer cell": {
+   "bootstrap_CI_width": 3.0,
+   "n_replications_present": 5,
+   "included": true,
+   "mean_rank_shift_deposited": 3.4,
+   "mean_rank_shift_matched_n": 4.2,
+   "n_of_the_four_pooled_present": 3,
+   "mean_rank_shift_four_pooled_matched_n": 4.0,
+   "rank_shifts_deposited": {
+    "Sun2023": 1,
+    "PanSci": null,
+    "CellHint": 5,
+    "CellHint_harmonized": 5,
+    "Pan_Census": 2,
+    "Macaque": null,
+    "Mouse_lemur": 4
+   },
+   "rank_shifts_matched_n": {
+    "Sun2023": 2,
+    "PanSci": null,
+    "CellHint": 9,
+    "CellHint_harmonized": 5,
+    "Pan_Census": 1,
+    "Macaque": null,
+    "Mouse_lemur": 4
+   }
+  },
+  "intermediate monocyte": {
+   "bootstrap_CI_width": 3.0,
+   "n_replications_present": 0,
+   "included": false,
+   "mean_rank_shift_deposited": null,
+   "mean_rank_shift_matched_n": null,
+   "n_of_the_four_pooled_present": 0,
+   "mean_rank_shift_four_pooled_matched_n": null,
+   "rank_shifts_deposited": {
+    "Sun2023": null,
+    "PanSci": null,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": null,
+    "Macaque": null,
+    "Mouse_lemur": null
+   },
+   "rank_shifts_matched_n": {
+    "Sun2023": null,
+    "PanSci": null,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": null,
+    "Macaque": null,
+    "Mouse_lemur": null
+   }
+  },
+  "mature NK T cell": {
+   "bootstrap_CI_width": 4.0,
+   "n_replications_present": 2,
+   "included": true,
+   "mean_rank_shift_deposited": 6.5,
+   "mean_rank_shift_matched_n": 5.5,
+   "n_of_the_four_pooled_present": 1,
+   "mean_rank_shift_four_pooled_matched_n": 9.0,
+   "rank_shifts_deposited": {
+    "Sun2023": null,
+    "PanSci": null,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": 11,
+    "Macaque": null,
+    "Mouse_lemur": 2
+   },
+   "rank_shifts_matched_n": {
+    "Sun2023": null,
+    "PanSci": null,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": 9,
+    "Macaque": null,
+    "Mouse_lemur": 2
+   }
+  },
+  "adventitial cell": {
+   "bootstrap_CI_width": 3.0249999999999986,
+   "n_replications_present": 0,
+   "included": false,
+   "mean_rank_shift_deposited": null,
+   "mean_rank_shift_matched_n": null,
+   "n_of_the_four_pooled_present": 0,
+   "mean_rank_shift_four_pooled_matched_n": null,
+   "rank_shifts_deposited": {
+    "Sun2023": null,
+    "PanSci": null,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": null,
+    "Macaque": null,
+    "Mouse_lemur": null
+   },
+   "rank_shifts_matched_n": {
+    "Sun2023": null,
+    "PanSci": null,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": null,
+    "Macaque": null,
+    "Mouse_lemur": null
+   }
+  },
+  "granulocyte": {
+   "bootstrap_CI_width": 7.0,
+   "n_replications_present": 3,
+   "included": true,
+   "mean_rank_shift_deposited": 7.333333333333333,
+   "mean_rank_shift_matched_n": 8.666666666666666,
+   "n_of_the_four_pooled_present": 3,
+   "mean_rank_shift_four_pooled_matched_n": 8.666666666666666,
+   "rank_shifts_deposited": {
+    "Sun2023": 2,
+    "PanSci": 10,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": 10,
+    "Macaque": null,
+    "Mouse_lemur": null
+   },
+   "rank_shifts_matched_n": {
+    "Sun2023": 1,
+    "PanSci": 13,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": 12,
+    "Macaque": null,
+    "Mouse_lemur": null
+   }
+  },
+  "fibroblast": {
+   "bootstrap_CI_width": 2.0,
+   "n_replications_present": 7,
+   "included": true,
+   "mean_rank_shift_deposited": 4.857142857142857,
+   "mean_rank_shift_matched_n": 4.714285714285714,
+   "n_of_the_four_pooled_present": 4,
+   "mean_rank_shift_four_pooled_matched_n": 6.0,
+   "rank_shifts_deposited": {
+    "Sun2023": 4,
+    "PanSci": 10,
+    "CellHint": 9,
+    "CellHint_harmonized": 6,
+    "Pan_Census": 2,
+    "Macaque": 1,
+    "Mouse_lemur": 2
+   },
+   "rank_shifts_matched_n": {
+    "Sun2023": 8,
+    "PanSci": 9,
+    "CellHint": 6,
+    "CellHint_harmonized": 6,
+    "Pan_Census": 1,
+    "Macaque": 1,
+    "Mouse_lemur": 2
+   }
+  },
+  "bladder urothelial cell": {
+   "bootstrap_CI_width": 2.0,
+   "n_replications_present": 1,
+   "included": false,
+   "mean_rank_shift_deposited": 3.0,
+   "mean_rank_shift_matched_n": 3.0,
+   "n_of_the_four_pooled_present": 0,
+   "mean_rank_shift_four_pooled_matched_n": null,
+   "rank_shifts_deposited": {
+    "Sun2023": null,
+    "PanSci": null,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": null,
+    "Macaque": 3,
+    "Mouse_lemur": null
+   },
+   "rank_shifts_matched_n": {
+    "Sun2023": null,
+    "PanSci": null,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": null,
+    "Macaque": 3,
+    "Mouse_lemur": null
+   }
+  },
+  "pancreatic ductal cell": {
+   "bootstrap_CI_width": 1.0,
+   "n_replications_present": 1,
+   "included": false,
+   "mean_rank_shift_deposited": 15.0,
+   "mean_rank_shift_matched_n": 17.0,
+   "n_of_the_four_pooled_present": 1,
+   "mean_rank_shift_four_pooled_matched_n": 17.0,
+   "rank_shifts_deposited": {
+    "Sun2023": null,
+    "PanSci": null,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": 15,
+    "Macaque": null,
+    "Mouse_lemur": null
+   },
+   "rank_shifts_matched_n": {
+    "Sun2023": null,
+    "PanSci": null,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": 17,
+    "Macaque": null,
+    "Mouse_lemur": null
+   }
+  },
+  "smooth muscle cell": {
+   "bootstrap_CI_width": 1.0,
+   "n_replications_present": 6,
+   "included": true,
+   "mean_rank_shift_deposited": 3.1666666666666665,
+   "mean_rank_shift_matched_n": 3.6666666666666665,
+   "n_of_the_four_pooled_present": 4,
+   "mean_rank_shift_four_pooled_matched_n": 4.5,
+   "rank_shifts_deposited": {
+    "Sun2023": 1,
+    "PanSci": 7,
+    "CellHint": 5,
+    "CellHint_harmonized": 3,
+    "Pan_Census": 2,
+    "Macaque": 1,
+    "Mouse_lemur": null
+   },
+   "rank_shifts_matched_n": {
+    "Sun2023": 1,
+    "PanSci": 7,
+    "CellHint": 6,
+    "CellHint_harmonized": 3,
+    "Pan_Census": 4,
+    "Macaque": 1,
+    "Mouse_lemur": null
+   }
+  },
+  "hepatocyte": {
+   "bootstrap_CI_width": 2.0,
+   "n_replications_present": 6,
+   "included": true,
+   "mean_rank_shift_deposited": 9.833333333333334,
+   "mean_rank_shift_matched_n": 10.666666666666666,
+   "n_of_the_four_pooled_present": 4,
+   "mean_rank_shift_four_pooled_matched_n": 11.25,
+   "rank_shifts_deposited": {
+    "Sun2023": 12,
+    "PanSci": 1,
+    "CellHint": 12,
+    "CellHint_harmonized": 9,
+    "Pan_Census": 15,
+    "Macaque": 10,
+    "Mouse_lemur": null
+   },
+   "rank_shifts_matched_n": {
+    "Sun2023": 14,
+    "PanSci": 1,
+    "CellHint": 13,
+    "CellHint_harmonized": 9,
+    "Pan_Census": 17,
+    "Macaque": 10,
+    "Mouse_lemur": null
+   }
+  },
+  "endothelial cell": {
+   "bootstrap_CI_width": 2.0,
+   "n_replications_present": 7,
+   "included": true,
+   "mean_rank_shift_deposited": 6.0,
+   "mean_rank_shift_matched_n": 4.571428571428571,
+   "n_of_the_four_pooled_present": 4,
+   "mean_rank_shift_four_pooled_matched_n": 3.5,
+   "rank_shifts_deposited": {
+    "Sun2023": 12,
+    "PanSci": 4,
+    "CellHint": 4,
+    "CellHint_harmonized": 2,
+    "Pan_Census": 4,
+    "Macaque": 4,
+    "Mouse_lemur": 12
+   },
+   "rank_shifts_matched_n": {
+    "Sun2023": 9,
+    "PanSci": 1,
+    "CellHint": 2,
+    "CellHint_harmonized": 2,
+    "Pan_Census": 2,
+    "Macaque": 4,
+    "Mouse_lemur": 12
+   }
+  },
+  "non-classical monocyte": {
+   "bootstrap_CI_width": 2.0,
+   "n_replications_present": 0,
+   "included": false,
+   "mean_rank_shift_deposited": null,
+   "mean_rank_shift_matched_n": null,
+   "n_of_the_four_pooled_present": 0,
+   "mean_rank_shift_four_pooled_matched_n": null,
+   "rank_shifts_deposited": {
+    "Sun2023": null,
+    "PanSci": null,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": null,
+    "Macaque": null,
+    "Mouse_lemur": null
+   },
+   "rank_shifts_matched_n": {
+    "Sun2023": null,
+    "PanSci": null,
+    "CellHint": null,
+    "CellHint_harmonized": null,
+    "Pan_Census": null,
+    "Macaque": null,
+    "Mouse_lemur": null
+   }
+  },
+  "CD8-positive, alpha-beta T cell": {
+   "bootstrap_CI_width": 0.0,
+   "n_replications_present": 6,
+   "included": true,
+   "mean_rank_shift_deposited": 4.166666666666667,
+   "mean_rank_shift_matched_n": 3.6666666666666665,
+   "n_of_the_four_pooled_present": 4,
+   "mean_rank_shift_four_pooled_matched_n": 4.75,
+   "rank_shifts_deposited": {
+    "Sun2023": 1,
+    "PanSci": 2,
+    "CellHint": 7,
+    "CellHint_harmonized": 1,
+    "Pan_Census": 12,
+    "Macaque": null,
+    "Mouse_lemur": 2
+   },
+   "rank_shifts_matched_n": {
+    "Sun2023": 0,
+    "PanSci": 1,
+    "CellHint": 7,
+    "CellHint_harmonized": 1,
+    "Pan_Census": 11,
+    "Macaque": null,
+    "Mouse_lemur": 2
+   }
+  }
+ }
+}

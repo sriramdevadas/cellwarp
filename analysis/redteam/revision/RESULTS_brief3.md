@@ -319,3 +319,107 @@ type name is in the JSON (`step2_sweep.<linkage>[].groups`).
 ### Verdict
 
 **RV2: gate passed (6 of 6 rows; all 20 deposited runs reproduced exactly). Correlation linkage has p < 0.05 at every K from 1 to 15, so the "significant at every K from 1 to 15" wording condition is met, and it does not fail at any K ≤ 10, so the bar on a robustness-to-linkage claim is not triggered. First failures: Ward at K = 15 (9 non-singleton groups, log10 permutations 9.08), correlation linkage at K = 20 (4 non-singleton groups, log10 permutations 8.16).**
+
+---
+
+## RV3: within-atlas precision against cross-atlas rank shift, at matched n
+
+Script `rv3_precision_vs_shift.py`, output `rv3_precision_vs_shift.json`. Deposited data plus the V8
+refits. Run time 5 s.
+
+### Rule (quoted from PLAN.md)
+
+> Reading rule (fixed), applied to the Fisher interval of the primary recomputation.
+> - Interval excludes zero and rho < 0: the manuscript states that the types ranked most precisely
+>   within an atlas shift most across atlases.
+> - Interval includes zero and rho <= -0.30: the present "suggestive" wording stays, with the
+>   interval.
+> - Interval includes zero and rho > -0.30: the directional sentence is removed from Results, the
+>   Fig 4B legend, the S3 Fig caption and S1 Text, and the panel is described as showing no detectable
+>   relation, with the interval.
+> - Interval excludes zero and rho > 0: the manuscript states that precisely ranked types shift less,
+>   and the sentence "Precision within a dataset buys nothing across datasets" is removed.
+> In every case the recomputed value replaces -0.41 wherever it appears, including S13 row T59.
+
+### Step 1. Reproduction gate: passed
+
+From `analysis/cross_reference/master_ranking_table.csv` alone: **ρ = −0.410 (−0.40984), p = 0.073
+(0.07271), n = 20.** Expected −0.410, 0.073, 20.
+
+The exact definition, read from `cross_reference_analysis.py` and checked by rebuilding every column
+from the underlying files (all seven rank columns, the presence counts and `mean_rank_shift` equal the
+deposited table; max |Δ| = 0):
+
+- **Statistic.** Spearman ρ (scipy, two-sided p) between `bootstrap_CI_width` (the `ci_width` of
+  `analysis/bootstrap_rankings/bootstrap_summary.csv`) and `mean_rank_shift`.
+- **Replication columns entering `mean_rank_shift`: seven.** Sun2023 (15 types), PanSci (16),
+  CellHint (15), CellHint_harmonized (12), Pan_Census (22), Macaque (12), Mouse_lemur (15).
+- **How the primary rank is expressed, in all seven columns as deposited:** the residual from the
+  35-type primary fit (`output/phase2/scaled_35types/residuals_ranked.csv`), re-ranked among the types
+  that column shares with the primary. The primary is not re-fitted on the shared types. Rank 1 is the
+  largest residual. The replication's residuals are ranked the same way among the same types.
+- **Rank shift** = |primary rank − replication rank| per type and column; `mean_rank_shift` = the mean
+  over the columns in which the type is present.
+- **Inclusion rule that gives n = 20:** types present in at least two of the seven columns. Of the 35
+  types, 8 are in no column and 7 are in one; the other 20 are in two (4 types), three (1), four (2),
+  five (3), six (4) or seven (6).
+- The CellHint column is the level-0 (unharmonized) run: its residuals are identical to
+  `harmonized_residuals_cellhint_level0.csv`. CellHint_harmonized is the restricted 12-type set and is
+  not one of the four pooled comparisons.
+
+### Step 2. Primary recomputation
+
+One substitution: in Sun2023, PanSci, CellHint level 0 and pan-Census, the primary side is the primary
+re-fitted on that comparison's matched types (the V8 refits; for CellHint level 0 the deposited
+`harmonized_residuals_primary_level0.csv` that V8's gate reproduces), and the replication side is the
+residual table V8 correlates against. CellHint_harmonized, Macaque and Mouse_lemur, the CI widths and
+the inclusion rule are as deposited.
+
+Checks on the substitution: the V8 refits were recomputed through the V8 script's own `rerun()` and
+equal the stored values (max |Δ| 0 for three, 3.1e-14 for CellHint level 0), and they give V8's ρ
+(0.189, 0.141, −0.139, −0.292). In all four comparisons the replication residuals are identical to the
+ones the deposited table used, so the replication ranks do not move; only the primary ranks do.
+
+| Comparison | Types | Types whose primary rank changed | Types whose rank shift changed |
+|---|---:|---:|---:|
+| Sun2023 | 15 | 13 | 13 |
+| PanSci | 16 | 14 | 13 |
+| CellHint level 0 | 15 | 12 | 12 |
+| pan-Census | 22 | 21 | 21 |
+
+The matched-n per-type ranks used are in the JSON (`step2_matched_n_ranks_used`), with the deposited
+ranks beside them; the per-type mean shifts before and after are in `per_type`.
+
+| | ρ | p | n | Fisher 95% interval (SE 1.06/√(n−3) = 0.257) | Percentile bootstrap over types (10,000, seed 42) |
+|---|---:|---:|---:|---|---|
+| Deposited definition (gate value) | −0.410 | 0.073 | 20 | [−0.735, +0.068] | [−0.793, +0.125] |
+| **Primary recomputation, matched n** | **−0.332** | **0.152** | **20** | **[−0.691, +0.157]** | [−0.747, +0.186] |
+
+Full precision: ρ = −0.33221, p = 0.15240. No bootstrap resample was undefined; 89.6% of resampled ρ
+are below zero (94.0% for the deposited definition).
+
+### Step 3. Sensitivity (labelled as such; no rule reads it)
+
+The same statistic with `mean_rank_shift` taken over the four pooled comparisons only, at matched n.
+PLAN.md does not say how the inclusion rule carries over to four columns, so both readings are given.
+
+| Four pooled comparisons only | ρ | p | n | Fisher 95% interval | Percentile bootstrap |
+|---|---:|---:|---:|---|---|
+| A. Inclusion rule re-applied: types in at least two of the four | −0.160 | 0.540 | 17 | [−0.615, +0.375] | [−0.614, +0.388] |
+| B. The deposited 20 types (each has at least one of the four) | −0.285 | 0.223 | 20 | [−0.663, +0.207] | [−0.655, +0.187] |
+| Context: A with the deposited (projected) ranks | −0.361 | 0.155 | 17 | [−0.732, +0.175] | [−0.741, +0.176] |
+| Context: B with the deposited (projected) ranks | −0.375 | 0.104 | 20 | [−0.715, +0.110] | [−0.732, +0.111] |
+
+### Notes for the adviser (facts; no rule reads them)
+
+1. The primary recomputation is 0.032 inside the −0.30 line of the rule (−0.332). Both sensitivity
+   readings are on the other side of it (−0.160 and −0.285). The rule is fixed on the primary
+   recomputation and is applied to it below.
+2. In the primary recomputation three of the seven columns (CellHint_harmonized, Macaque, Mouse_lemur)
+   still rank the primary by projection from the 35-type fit, as PLAN.md specifies. They carry 36 of the
+   100 type-by-column rank shifts that enter the 20 types' means.
+3. Every interval in both tables includes zero.
+
+### Verdict
+
+**RV3: gate passed (−0.410, p = 0.073, n = 20). Primary recomputation ρ = −0.332, p = 0.152, n = 20, Fisher interval [−0.691, +0.157]: second branch of the rule (interval includes zero and ρ ≤ −0.30). The recomputed value −0.332 replaces −0.41 wherever it appears, including S13 row T59.**
