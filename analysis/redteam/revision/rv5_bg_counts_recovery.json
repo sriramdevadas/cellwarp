@@ -1,0 +1,2309 @@
+{
+ "test": "RV5: integer counts recovered from the basal-ganglia matrix (a gate)",
+ "plan": "analysis/redteam/revision/PLAN.md, brief 4 block (commit 11b1ca7) and amendment 1 to RV5 (commit 4e783e3)",
+ "script": "analysis/redteam/revision/rv5_bg_counts_recovery.py",
+ "seed": 42,
+ "stages_missing": [],
+ "stage_order_as_run": [
+  "provenance",
+  "recover",
+  "gate (original conditions)",
+  "mirror",
+  "pbcheck",
+  "collect",
+  "-- amendment 1 committed (4e783e3) --",
+  "verify",
+  "gate (rerun, amended conditions added)",
+  "collect"
+ ],
+ "tolerances": {
+  "i_as_registered": 0.001,
+  "i_fraction_of_nuclei_as_registered": 0.9999,
+  "i_a_amended": 0.25,
+  "ii_relative": 0.001,
+  "iii_spearman": 0.99,
+  "iv": 0.0001
+ },
+ "provenance": {
+  "file": "~/cellwarp_plans/cellwarp-basal-ganglia/analysis/hmba_data/aligned_log2_20250630.h5ad",
+  "bytes": 15810211358,
+  "mtime": "2025-10-22 18:45:26",
+  "sha256": "5345d7003a8dc8d10eef2bd47769a363599fca02b48f5ddb19674c2adb6af35e",
+  "md5": "f59d4120ddd157ba0ca002c553e28d36",
+  "shape": [
+   1896133,
+   16630
+  ],
+  "layout": {
+   "X_encoding": "csr_matrix",
+   "data_dtype": "float32",
+   "nnz": 6659444242,
+   "layers": [],
+   "has_raw": false,
+   "uns_keys": []
+  },
+  "repository": {
+   "path": "~/cellwarp_plans/cellwarp-basal-ganglia",
+   "head": "bf562d2b9e180a702d5830277bb9b96c1a21bf9b",
+   "h5ad_tracked_in_git": false,
+   "recorded_md5": [
+    "f59d4120ddd157ba0ca002c553e28d36"
+   ],
+   "recorded_bytes": [
+    15810211358
+   ],
+   "recorded_sha256": null,
+   "md5_matches": true,
+   "bytes_match": true,
+   "source_and_checksum_lines": [
+    {
+     "file": "~/cellwarp_plans/cellwarp-basal-ganglia/README.md",
+     "line": 143,
+     "text": "Dataset      HMBA-BG (Human-Mammalian Brain - Basal Ganglia), BICAN / HMBA consortium"
+    },
+    {
+     "file": "~/cellwarp_plans/cellwarp-basal-ganglia/README.md",
+     "line": 144,
+     "text": "Component    HMBA-10XMultiome-BG-Aligned"
+    },
+    {
+     "file": "~/cellwarp_plans/cellwarp-basal-ganglia/README.md",
+     "line": 145,
+     "text": "Taxonomy     HMBA-BG-taxonomy-CCN20250428"
+    },
+    {
+     "file": "~/cellwarp_plans/cellwarp-basal-ganglia/README.md",
+     "line": 146,
+     "text": "Version      20250630"
+    },
+    {
+     "file": "~/cellwarp_plans/cellwarp-basal-ganglia/README.md",
+     "line": 147,
+     "text": "Bucket       s3://allen-brain-cell-atlas/"
+    },
+    {
+     "file": "~/cellwarp_plans/cellwarp-basal-ganglia/README.md",
+     "line": 148,
+     "text": "Registry     https://registry.opendata.aws/allen-hmba-releases/"
+    },
+    {
+     "file": "~/cellwarp_plans/cellwarp-basal-ganglia/README.md",
+     "line": 149,
+     "text": "Licence      CC BY-NC 4.0"
+    },
+    {
+     "file": "~/cellwarp_plans/cellwarp-basal-ganglia/README.md",
+     "line": 150,
+     "text": "h5ad         aligned_log2_20250630.h5ad"
+    },
+    {
+     "file": "~/cellwarp_plans/cellwarp-basal-ganglia/README.md",
+     "line": 151,
+     "text": "             15810211358 bytes, md5 f59d4120ddd157ba0ca002c553e28d36"
+    },
+    {
+     "file": "~/cellwarp_plans/cellwarp-basal-ganglia/README.md",
+     "line": 154,
+     "text": "The atlas is **not redistributed** in this deposit. The identifiers and the hash"
+    },
+    {
+     "file": "~/cellwarp_plans/cellwarp-basal-ganglia/README.md",
+     "line": 204,
+     "text": "md5 recorded for it in DEPOSIT_DATA_MANIFEST.md, so the gap is documented rather than closed."
+    },
+    {
+     "file": "~/cellwarp_plans/cellwarp-basal-ganglia/README.md",
+     "line": 270,
+     "text": "expression matrix itself is not redistributed in any form."
+    },
+    {
+     "file": "~/cellwarp_plans/cellwarp-basal-ganglia/DEPOSIT_DATA_MANIFEST.md",
+     "line": 11,
+     "text": "## Source data, not redistributed"
+    },
+    {
+     "file": "~/cellwarp_plans/cellwarp-basal-ganglia/DEPOSIT_DATA_MANIFEST.md",
+     "line": 17,
+     "text": "Dataset      HMBA-BG (Human-Mammalian Brain - Basal Ganglia), BICAN / HMBA consortium"
+    },
+    {
+     "file": "~/cellwarp_plans/cellwarp-basal-ganglia/DEPOSIT_DATA_MANIFEST.md",
+     "line": 18,
+     "text": "Component    HMBA-10XMultiome-BG-Aligned"
+    },
+    {
+     "file": "~/cellwarp_plans/cellwarp-basal-ganglia/DEPOSIT_DATA_MANIFEST.md",
+     "line": 19,
+     "text": "Taxonomy     HMBA-BG-taxonomy-CCN20250428"
+    },
+    {
+     "file": "~/cellwarp_plans/cellwarp-basal-ganglia/DEPOSIT_DATA_MANIFEST.md",
+     "line": 20,
+     "text": "Version      20250630"
+    },
+    {
+     "file": "~/cellwarp_plans/cellwarp-basal-ganglia/DEPOSIT_DATA_MANIFEST.md",
+     "line": 21,
+     "text": "Bucket       s3://allen-brain-cell-atlas/"
+    },
+    {
+     "file": "~/cellwarp_plans/cellwarp-basal-ganglia/DEPOSIT_DATA_MANIFEST.md",
+     "line": 22,
+     "text": "Registry     https://registry.opendata.aws/allen-hmba-releases/"
+    },
+    {
+     "file": "~/cellwarp_plans/cellwarp-basal-ganglia/DEPOSIT_DATA_MANIFEST.md",
+     "line": 23,
+     "text": "Licence      CC BY-NC 4.0"
+    },
+    {
+     "file": "~/cellwarp_plans/cellwarp-basal-ganglia/DEPOSIT_DATA_MANIFEST.md",
+     "line": 25,
+     "text": "File         aligned_log2_20250630.h5ad"
+    },
+    {
+     "file": "~/cellwarp_plans/cellwarp-basal-ganglia/DEPOSIT_DATA_MANIFEST.md",
+     "line": 26,
+     "text": "Size         15810211358 bytes"
+    },
+    {
+     "file": "~/cellwarp_plans/cellwarp-basal-ganglia/DEPOSIT_DATA_MANIFEST.md",
+     "line": 27,
+     "text": "md5          f59d4120ddd157ba0ca002c553e28d36"
+    },
+    {
+     "file": "~/cellwarp_plans/cellwarp-basal-ganglia/DEPOSIT_DATA_MANIFEST.md",
+     "line": 31,
+     "text": "analysis used. No acquisition command is documented here, because none was recorded at the time; the"
+    }
+   ]
+  },
+  "counts_file_in_same_release": {
+   "pattern": "(?i)aligned-raw|aligned_raw|raw\\.h5ad|raw counts|raw count|counts file|count matri|integer counts",
+   "files_searched": 84,
+   "hits": [
+    {
+     "file": "~/cellwarpnext/cellwarp/analysis/redteam/gate2/FEASIBILITY.md",
+     "line": 115,
+     "text": "  - If raw counts are wanted, the same release has `HMBA-10xMultiome-BG-Aligned-raw.h5ad`, 17.16 GB,"
+    }
+   ]
+  },
+  "seconds": 22.4,
+  "peak_rss_gib": 0.14
+ },
+ "recover": {
+  "nuclei": 1896133,
+  "genes": 16630,
+  "stored_values": 6659444242,
+  "rows_per_block": 16384,
+  "global": {
+   "n_values": 6659444242,
+   "n_abs_gt_1e-3": 3727974,
+   "n_abs_gt_1e-2": 6573,
+   "n_abs_gt_0.1": 0,
+   "n_abs_gt_0.25": 0,
+   "max_abs_dev": 0.05295400523664284,
+   "k_at_max_abs_dev": 5417,
+   "smallest_k_with_abs_gt_1e-3": 42,
+   "min_x": 6.1263298988342285,
+   "by_count_bin": [
+    {
+     "k_from": 1,
+     "k_below": 2,
+     "values": 3108336299,
+     "values_abs_dev_gt_1e-3": 0
+    },
+    {
+     "k_from": 2,
+     "k_below": 10,
+     "values": 3031157490,
+     "values_abs_dev_gt_1e-3": 0
+    },
+    {
+     "k_from": 10,
+     "k_below": 50,
+     "values": 465639119,
+     "values_abs_dev_gt_1e-3": 329
+    },
+    {
+     "k_from": 50,
+     "k_below": 100,
+     "values": 36770346,
+     "values_abs_dev_gt_1e-3": 279596
+    },
+    {
+     "k_from": 100,
+     "k_below": 300,
+     "values": 15846217,
+     "values_abs_dev_gt_1e-3": 2376819
+    },
+    {
+     "k_from": 300,
+     "k_below": 1000,
+     "values": 1657695,
+     "values_abs_dev_gt_1e-3": 1038420
+    },
+    {
+     "k_from": 1000,
+     "k_below": 10000,
+     "values": 37076,
+     "values_abs_dev_gt_1e-3": 32810
+    },
+    {
+     "k_from": 10000,
+     "k_below": 65536,
+     "values": 0,
+     "values_abs_dev_gt_1e-3": 0
+    }
+   ],
+   "values_at_or_above_65535": 0,
+   "sum_of_counts_hist": 28111261081,
+   "share_of_values_by_count": {
+    "1": 0.46675611147792834,
+    "2": 0.18762217109948437,
+    "3": 0.09767958081208303,
+    "4": 0.05853401542752942,
+    "5": 0.03839129088093655
+   }
+  },
+  "counts_file": "~/cellwarpnext/cellwarp/data/revision/rv5/aligned_counts_20250630.h5ad",
+  "counts_file_bytes": 14117004666,
+  "counts_dtype": "int32",
+  "seconds": 381.8,
+  "peak_rss_gib": 7.4
+ },
+ "verify": {
+  "what": "the counts file read back in full; forward transform (CPM over the 16,630 genes, ln(1 + CPM), rescaled to sum 1e6, log2(1 + .), float64, cast to float32) compared with the deposit's stored float32 values by bit pattern",
+  "indptr_identical_to_deposit": true,
+  "nuclei": 1896133,
+  "stored_values": 6659444242,
+  "values_not_reproduced_bit_for_bit": 0,
+  "nuclei_with_a_value_not_reproduced": 0,
+  "max_abs_err_before_the_float32_cast": 4.7683715109769764e-07,
+  "smallest_count": 1,
+  "largest_count": 5560,
+  "nuclei_whose_obs_total_count_differs_from_the_row_sum": 0,
+  "nuclei_whose_obs_n_genes_detected_differs_from_the_stored_nonzeros": 0,
+  "seconds_data_pass": 137.4,
+  "indices_counts_file_vs_deposit": {
+   "chunks": 332973,
+   "chunks_whose_raw_bytes_differ": 0
+  },
+  "indices_mirror_vs_deposit": {
+   "chunks": 332973,
+   "chunks_whose_raw_bytes_differ": 0
+  },
+  "indptr_mirror_identical_to_deposit": true,
+  "seconds_index_comparison": 9.8,
+  "seconds": 147.3,
+  "peak_rss_gib": 9.04
+ },
+ "gate": {
+  "nuclei": 1896133,
+  "metadata_rows_aligned_by": "position (cell_label equal row for row)",
+  "metadata_feature_matrix_label": [
+   "HMBA-10xMultiome-BG-Aligned"
+  ],
+  "metadata_dataset_label": [
+   "HMBA-10xMultiome-BG-Aligned"
+  ],
+  "fewer_than_two_levels": {
+   "nuclei": 0,
+   "two_levels_but_no_root_for_a": 0,
+   "treatment": "a cannot be solved from two levels, so the nucleus fails (i) by definition; its counts are written as 0 in the counts file and it is not in the mirror",
+   "by_species": {}
+  },
+  "i_ii": {
+   "relative": {
+    "definition": "|k - n| / n <= 0.001 for every stored value, n = round(k) >= 1",
+    "nuclei_passing_i": 1896133,
+    "fraction_passing_i": 1.0,
+    "i_holds": true,
+    "of_those_failing_ii": 0,
+    "nuclei_passing_i_and_ii": 1896133,
+    "fraction_passing_i_and_ii": 1.0,
+    "a_times_total_range_in_those_nuclei": [
+     999957.385052769,
+     1000042.5531570113
+    ],
+    "ii_holds": true,
+    "nuclei_failing_i_or_ii": 0,
+    "failing_by_species": {},
+    "failing_by_species_and_type": {},
+    "gate_passes": true
+   },
+   "absolute": {
+    "definition": "|k - n| <= 0.001 for every stored value, n = round(k) >= 1",
+    "nuclei_passing_i": 1119193,
+    "fraction_passing_i": 0.5902502619805678,
+    "i_holds": false,
+    "of_those_failing_ii": 0,
+    "nuclei_passing_i_and_ii": 1119193,
+    "fraction_passing_i_and_ii": 0.5902502619805678,
+    "a_times_total_range_in_those_nuclei": [
+     999957.385052769,
+     1000042.3988779167
+    ],
+    "ii_holds": true,
+    "nuclei_failing_i_or_ii": 776940,
+    "failing_by_species": {
+     "Human": 456858,
+     "Macaque": 224008,
+     "Marmoset": 96074
+    },
+    "failing_by_species_and_type": {
+     "Human|AMY-SLEA-BNST D1 GABA": 145,
+     "Human|AMY-SLEA-BNST GABA": 1449,
+     "Human|Astrocyte": 34964,
+     "Human|B cells": 3,
+     "Human|BAM": 181,
+     "Human|BF SKOR1 Glut": 1532,
+     "Human|COP": 421,
+     "Human|Endo": 752,
+     "Human|Ependymal": 2364,
+     "Human|GPe MEIS2-SOX6 GABA": 3108,
+     "Human|GPe SOX6-CTXND1 GABA": 2470,
+     "Human|GPe-NDB-SI LHX6-LHX8-GBX1 GABA": 2338,
+     "Human|GPi Core": 1608,
+     "Human|GPi Shell": 324,
+     "Human|GPin-BF Cholinergic GABA": 303,
+     "Human|ImAstro": 923,
+     "Human|ImOligo": 1014,
+     "Human|LAMP5-CXCL14 GABA": 2019,
+     "Human|LAMP5-LHX6 GABA": 785,
+     "Human|Microglia": 7241,
+     "Human|Monocyte": 22,
+     "Human|OB Dopa-GABA": 34,
+     "Human|OB FRMD7 GABA": 365,
+     "Human|OPC": 5922,
+     "Human|OT D1 ICj": 1386,
+     "Human|Oligo OPALIN": 43731,
+     "Human|Oligo PLEKHG1": 20955,
+     "Human|Pericyte": 687,
+     "Human|SMC": 88,
+     "Human|SN EBF2 GABA": 367,
+     "Human|SN GATA3-PVALB GABA": 34,
+     "Human|SN SEMA5A GABA": 325,
+     "Human|SN SOX6 Dopa": 880,
+     "Human|SN-VTR CALB1 Dopa": 85,
+     "Human|SN-VTR GAD2 Dopa": 105,
+     "Human|SN-VTR-HTH GATA3-TCF7L2 GABA": 1469,
+     "Human|STH PVALB-PITX2 Glut": 1964,
+     "Human|STR Cholinergic GABA": 131,
+     "Human|STR D1D2 Hybrid MSN": 20373,
+     "Human|STR FS PTHLH-PVALB GABA": 10337,
+     "Human|STR LYPD6-RSPO2 GABA": 1324,
+     "Human|STR SST-ADARB2 GABA": 233,
+     "Human|STR SST-CHODL GABA": 3092,
+     "Human|STR SST-RSPO2 GABA": 1217,
+     "Human|STR TAC3-PLPP4 GABA": 5025,
+     "Human|STR-BF TAC3-PLPP4-LHX8 GABA": 1305,
+     "Human|STRd Cholinergic GABA": 184,
+     "Human|STRd D1 Matrix MSN": 75783,
+     "Human|STRd D1 Striosome MSN": 25652,
+     "Human|STRd D2 Matrix MSN": 71964,
+     "Human|STRd D2 StrioMat Hybrid MSN": 6036,
+     "Human|STRd D2 Striosome MSN": 21191,
+     "Human|STRv D1 MSN": 26891,
+     "Human|STRv D1 NUDAP MSN": 10467,
+     "Human|STRv D2 MSN": 24811,
+     "Human|T cells": 66,
+     "Human|VIP GABA": 4409,
+     "Human|VLMC": 1345,
+     "Human|VTR-HTH Glut": 1398,
+     "Human|ZI-HTH GABA": 1261,
+     "Macaque|AMY-SLEA-BNST D1 GABA": 143,
+     "Macaque|AMY-SLEA-BNST GABA": 924,
+     "Macaque|Astrocyte": 7646,
+     "Macaque|BAM": 17,
+     "Macaque|BF SKOR1 Glut": 872,
+     "Macaque|COP": 103,
+     "Macaque|Endo": 91,
+     "Macaque|Ependymal": 140,
+     "Macaque|GPe MEIS2-SOX6 GABA": 1078,
+     "Macaque|GPe SOX6-CTXND1 GABA": 1557,
+     "Macaque|GPe-NDB-SI LHX6-LHX8-GBX1 GABA": 2863,
+     "Macaque|GPi Core": 1787,
+     "Macaque|GPi Shell": 268,
+     "Macaque|GPin-BF Cholinergic GABA": 859,
+     "Macaque|ImAstro": 225,
+     "Macaque|ImOligo": 661,
+     "Macaque|LAMP5-CXCL14 GABA": 881,
+     "Macaque|LAMP5-LHX6 GABA": 609,
+     "Macaque|Microglia": 1409,
+     "Macaque|Monocyte": 7,
+     "Macaque|OB Dopa-GABA": 85,
+     "Macaque|OB FRMD7 GABA": 182,
+     "Macaque|OPC": 613,
+     "Macaque|OT D1 ICj": 1220,
+     "Macaque|Oligo OPALIN": 5474,
+     "Macaque|Oligo PLEKHG1": 7579,
+     "Macaque|Pericyte": 15,
+     "Macaque|SMC": 5,
+     "Macaque|SN GATA3-PAX8 GABA": 887,
+     "Macaque|SN GATA3-PVALB GABA": 542,
+     "Macaque|SN SOX6 Dopa": 3135,
+     "Macaque|SN-VTR CALB1 Dopa": 86,
+     "Macaque|SN-VTR GAD2 Dopa": 56,
+     "Macaque|SN-VTR-HTH GATA3-TCF7L2 GABA": 761,
+     "Macaque|STH PVALB-PITX2 Glut": 2992,
+     "Macaque|STR Cholinergic GABA": 208,
+     "Macaque|STR D1D2 Hybrid MSN": 10941,
+     "Macaque|STR FS PTHLH-PVALB GABA": 5953,
+     "Macaque|STR LYPD6-RSPO2 GABA": 744,
+     "Macaque|STR SST-ADARB2 GABA": 53,
+     "Macaque|STR SST-CHODL GABA": 1844,
+     "Macaque|STR SST-RSPO2 GABA": 971,
+     "Macaque|STR TAC3-PLPP4 GABA": 2328,
+     "Macaque|STR-BF TAC3-PLPP4-LHX8 GABA": 224,
+     "Macaque|STRd Cholinergic GABA": 790,
+     "Macaque|STRd D1 Matrix MSN": 39734,
+     "Macaque|STRd D1 Striosome MSN": 13007,
+     "Macaque|STRd D2 Matrix MSN": 48434,
+     "Macaque|STRd D2 StrioMat Hybrid MSN": 3391,
+     "Macaque|STRd D2 Striosome MSN": 13179,
+     "Macaque|STRv D1 MSN": 15140,
+     "Macaque|STRv D1 NUDAP MSN": 5601,
+     "Macaque|STRv D2 MSN": 11103,
+     "Macaque|T cells": 2,
+     "Macaque|VIP GABA": 1776,
+     "Macaque|VLMC": 213,
+     "Macaque|VTR-HTH Glut": 1328,
+     "Macaque|ZI-HTH GABA": 1272,
+     "Marmoset|AMY-SLEA-BNST GABA": 763,
+     "Marmoset|Astrocyte": 4688,
+     "Marmoset|BAM": 24,
+     "Marmoset|BF SKOR1 Glut": 238,
+     "Marmoset|COP": 195,
+     "Marmoset|Endo": 29,
+     "Marmoset|Ependymal": 63,
+     "Marmoset|GPe MEIS2-SOX6 GABA": 164,
+     "Marmoset|GPe SOX6-CTXND1 GABA": 295,
+     "Marmoset|GPe-NDB-SI LHX6-LHX8-GBX1 GABA": 920,
+     "Marmoset|GPi Core": 147,
+     "Marmoset|GPi Shell": 37,
+     "Marmoset|GPin-BF Cholinergic GABA": 246,
+     "Marmoset|ImOligo": 525,
+     "Marmoset|LAMP5-CXCL14 GABA": 1488,
+     "Marmoset|LAMP5-LHX6 GABA": 1704,
+     "Marmoset|Microglia": 310,
+     "Marmoset|OB Dopa-GABA": 7,
+     "Marmoset|OB FRMD7 GABA": 109,
+     "Marmoset|OPC": 655,
+     "Marmoset|OT D1 ICj": 241,
+     "Marmoset|Oligo OPALIN": 10121,
+     "Marmoset|Oligo PLEKHG1": 1547,
+     "Marmoset|Pericyte": 27,
+     "Marmoset|SMC": 2,
+     "Marmoset|SN EBF2 GABA": 176,
+     "Marmoset|SN GATA3-PAX8 GABA": 398,
+     "Marmoset|SN GATA3-PVALB GABA": 94,
+     "Marmoset|SN SEMA5A GABA": 94,
+     "Marmoset|SN SOX6 Dopa": 456,
+     "Marmoset|SN-VTR CALB1 Dopa": 435,
+     "Marmoset|SN-VTR GAD2 Dopa": 233,
+     "Marmoset|SN-VTR-HTH GATA3-TCF7L2 GABA": 1290,
+     "Marmoset|STH PVALB-PITX2 Glut": 515,
+     "Marmoset|STR Cholinergic GABA": 120,
+     "Marmoset|STR D1D2 Hybrid MSN": 2747,
+     "Marmoset|STR FS PTHLH-PVALB GABA": 2180,
+     "Marmoset|STR LYPD6-RSPO2 GABA": 2292,
+     "Marmoset|STR SST-ADARB2 GABA": 81,
+     "Marmoset|STR SST-CHODL GABA": 735,
+     "Marmoset|STR SST-RSPO2 GABA": 2594,
+     "Marmoset|STR TAC3-PLPP4 GABA": 393,
+     "Marmoset|STR-BF TAC3-PLPP4-LHX8 GABA": 141,
+     "Marmoset|STRd Cholinergic GABA": 311,
+     "Marmoset|STRd D1 Matrix MSN": 14032,
+     "Marmoset|STRd D1 Striosome MSN": 2749,
+     "Marmoset|STRd D2 Matrix MSN": 13821,
+     "Marmoset|STRd D2 StrioMat Hybrid MSN": 537,
+     "Marmoset|STRd D2 Striosome MSN": 2278,
+     "Marmoset|STRv D1 MSN": 5488,
+     "Marmoset|STRv D1 NUDAP MSN": 3201,
+     "Marmoset|STRv D2 MSN": 5376,
+     "Marmoset|VIP GABA": 3727,
+     "Marmoset|VLMC": 108,
+     "Marmoset|VTR-HTH Glut": 2065,
+     "Marmoset|ZI-HTH GABA": 2862
+    },
+    "gate_passes": false
+   }
+  },
+  "deviation": {
+   "max_rel_dev_per_nucleus": {
+    "n": 1896133,
+    "min": 5.030428904136257e-07,
+    "p1": 2.625446290233159e-06,
+    "p5": 2.9819674000844893e-06,
+    "p25": 4.5081167314720005e-06,
+    "median": 6.772068245987207e-06,
+    "p75": 9.99619083117409e-06,
+    "p95": 1.617475606999012e-05,
+    "p99": 2.008004951769523e-05,
+    "max": 3.297029693361223e-05,
+    "mean": 7.757236959688386e-06
+   },
+   "max_abs_dev_per_nucleus": {
+    "n": 1896133,
+    "min": 5.533471794549882e-06,
+    "p1": 5.6827991874257576e-05,
+    "p5": 0.00011503074659984238,
+    "p25": 0.00036668781411464124,
+    "median": 0.0007861084040854394,
+    "p75": 0.0015599980923468593,
+    "p95": 0.0037713924809395388,
+    "p99": 0.007013894542287721,
+    "max": 0.05295400523664284,
+    "mean": 0.0012274142090592445
+   },
+   "nuclei_max_abs_dev_le": {
+    "0.001": 1119193,
+    "0.01": 1890321,
+    "0.1": 1896133,
+    "0.25": 1896133,
+    "0.49": 1896133
+   },
+   "min_k_overall": 1.0,
+   "max_k_overall": 5560.0,
+   "max_k_per_nucleus": {
+    "n": 1896133,
+    "min": 7.0,
+    "p1": 20.0,
+    "p5": 30.0,
+    "p25": 67.0,
+    "median": 140.0,
+    "p75": 275.0,
+    "p95": 664.0,
+    "p99": 1132.0,
+    "max": 5560.0,
+    "mean": 214.67974292942532
+   },
+   "nuclei_with_max_k_ge_50": 1593443,
+   "row_sum_of_w": [
+    999999.687937565,
+    1000000.3050675221
+   ],
+   "refined_a_values_whose_rounding_changes": 0,
+   "refined_a_max_abs_dev_per_nucleus": {
+    "n": 1896133,
+    "min": 6.218659189372033e-06,
+    "p1": 3.316096464317297e-05,
+    "p5": 5.3139916639111105e-05,
+    "p25": 0.00012680205181681004,
+    "median": 0.00027096112128788263,
+    "p75": 0.0005521164472384044,
+    "p95": 0.0013749417422900475,
+    "p99": 0.0024399399487901917,
+    "max": 0.015291509078451782,
+    "mean": 0.00043492299052027054
+   },
+   "a": {
+    "n": 1896133,
+    "min": 10.701736792608175,
+    "p1": 14.63816526272361,
+    "p5": 22.763506032692664,
+    "p25": 49.87511740620405,
+    "median": 98.32834082447633,
+    "p75": 215.6610712362546,
+    "p95": 426.99426474777886,
+    "p99": 527.1569729047952,
+    "max": 817.6578169798541,
+    "mean": 148.11555836602489
+   },
+   "rho": {
+    "n": 1896133,
+    "min": 1.1032454833767438,
+    "p1": 1.1104094103947084,
+    "p5": 1.1142046077809755,
+    "p25": 1.1284480900089164,
+    "median": 1.1496381412978858,
+    "p75": 1.1738878987857493,
+    "p95": 1.2120738548595964,
+    "p99": 1.2402619757720943,
+    "max": 1.2640439488048052,
+    "mean": 1.1540796297564222
+   }
+  },
+  "forward_all_nuclei": {
+   "max_abs_err": 4.7683715109769764e-07,
+   "nuclei_with_err_gt_1e-4": 0,
+   "stored_values_not_reproduced_bit_for_bit_as_float32": 0,
+   "nuclei_with_any_value_not_bit_exact": 0,
+   "float32_spacing_at_x_in_8_16": 9.5367431640625e-07
+  },
+  "iii": {
+   "by_species": {
+    "Human": {
+     "nuclei": 1034819,
+     "nuclei_with_umi_count": 1034819,
+     "spearman": 0.9997641358471343,
+     "pearson": 0.9996927991724267,
+     "total_over_umi_count": {
+      "median": 0.8636019579149216,
+      "p5": 0.8312406935932076,
+      "p95": 0.8906386701662292,
+      "max": 0.9285079928952042,
+      "nuclei_with_total_above_umi_count": 0
+     }
+    },
+    "Macaque": {
+     "nuclei": 548281,
+     "nuclei_with_umi_count": 548281,
+     "spearman": 0.999851517436229,
+     "pearson": 0.9997052610502957,
+     "total_over_umi_count": {
+      "median": 0.9208103130755064,
+      "p5": 0.8949107732980833,
+      "p95": 0.9339324006943736,
+      "max": 0.9636781609195403,
+      "nuclei_with_total_above_umi_count": 0
+     }
+    },
+    "Marmoset": {
+     "nuclei": 313033,
+     "nuclei_with_umi_count": 0
+    }
+   },
+   "threshold": 0.99,
+   "holds": true
+  },
+  "iv": {
+   "sample": 10000,
+   "seed": 42,
+   "sample_by_species": {
+    "Human": 5563,
+    "Macaque": 2825,
+    "Marmoset": 1612
+   },
+   "values": 35077866,
+   "max_abs_err": 4.768339891825235e-07,
+   "nuclei_with_err_gt_tol": 0,
+   "values_not_bit_exact": 0,
+   "tolerance": 0.0001,
+   "holds": true,
+   "note": "forward transform: CPM over the 16,630 genes, ln(1 + CPM), rescaled to sum 1e6, log2(1 + .), in float64, from the counts read back from the counts file, against the float32 values stored in the deposit's file"
+  },
+  "reference_implementation_check": {
+   "nuclei": 600,
+   "values": 2005860,
+   "values_with_a_different_count": 0,
+   "max_rel_diff_in_a": 1.466894608243974e-07
+  },
+  "amended_gate": {
+   "i_a": {
+    "definition": "in every nucleus, every stored value inverts to a number less than 0.25 from the nearest integer >= 1",
+    "nuclei_passing": 1896133,
+    "of": 1896133,
+    "largest_deviation": 0.05295400523664284,
+    "largest_count_in_the_nucleus_with_the_largest_deviation": 5417.0,
+    "smallest_recovered_integer": 1.0,
+    "margin_to_0.25": 0.19704599476335716,
+    "holds": true
+   },
+   "i_b": {
+    "definition": "the forward transform of the recovered integer counts reproduces every stored value of the file bit for bit in float32, over all nuclei",
+    "during_recovery": {
+     "stored_values": 6659444242,
+     "values_not_reproduced": 0,
+     "nuclei_with_a_value_not_reproduced": 0
+    },
+    "read_back_from_the_counts_file": {
+     "nuclei": 1896133,
+     "stored_values": 6659444242,
+     "values_not_reproduced_bit_for_bit": 0,
+     "nuclei_with_a_value_not_reproduced": 0,
+     "max_abs_err_before_the_float32_cast": 4.7683715109769764e-07
+    },
+    "holds": true
+   },
+   "ii": {
+    "definition": "in those nuclei a x (sum of k) is within 0.1% of 1,000,000",
+    "nuclei": 1896133,
+    "failing": 0,
+    "a_times_total_range": [
+     999957.385052769,
+     1000042.5531570113
+    ],
+    "largest_relative_distance_from_1e6": 4.2614947231012223e-05,
+    "holds": true
+   },
+   "iii": {
+    "spearman": {
+     "Human": 0.9997641358471343,
+     "Macaque": 0.999851517436229
+    },
+    "holds": true
+   },
+   "iv": {
+    "max_abs_err": 4.768339891825235e-07,
+    "sample": 10000,
+    "holds": true
+   },
+   "nuclei_failing_i_a_i_b_or_ii": 0,
+   "failing_by_species_and_type": {},
+   "passes": true
+  },
+  "registered_i_absolute_reading_detail": {
+   "by_largest_count_in_the_nucleus": [
+    {
+     "largest_count_from": 1,
+     "below": 42,
+     "nuclei": 215816,
+     "pass_with_a_from_the_two_lowest_levels": 215816,
+     "pass_with_a_from_the_counts": 215816
+    },
+    {
+     "largest_count_from": 42,
+     "below": 100,
+     "nuclei": 506148,
+     "pass_with_a_from_the_two_lowest_levels": 446070,
+     "pass_with_a_from_the_counts": 506148
+    },
+    {
+     "largest_count_from": 100,
+     "below": 300,
+     "nuclei": 753410,
+     "pass_with_a_from_the_two_lowest_levels": 389159,
+     "pass_with_a_from_the_counts": 753400
+    },
+    {
+     "largest_count_from": 300,
+     "below": 1000,
+     "nuclei": 390700,
+     "pass_with_a_from_the_two_lowest_levels": 67916,
+     "pass_with_a_from_the_counts": 235677
+    },
+    {
+     "largest_count_from": 1000,
+     "below": 1000000000,
+     "nuclei": 30059,
+     "pass_with_a_from_the_two_lowest_levels": 232,
+     "pass_with_a_from_the_counts": 963
+    }
+   ],
+   "with_a_from_the_counts": {
+    "nuclei_passing": 1712004,
+    "fraction": 0.9028923603987695,
+    "largest_deviation": 0.015291509078451782
+   },
+   "float32": {
+    "spacing_of_stored_values_for_x_in_8_to_16": 9.5367431640625e-07,
+    "median_a": 98.32834082447633,
+    "x_of_one_count_min_median_max": [
+     6.1263298988342285,
+     8.049169540405273,
+     10.11679744720459
+    ],
+    "count_at_which_half_a_spacing_moves_the_inverted_value_by_0.001_at_the_median_a": 295,
+    "note": "half a spacing dx of the stored x moves the inverted count by dx * ln2 * ln(1 + a*k) * (1 + a*k) / a"
+   }
+  },
+  "distribution_by_species": {
+   "Human": {
+    "total_count": {
+     "n": 1034819,
+     "min": 1316.0,
+     "p1": 1879.0,
+     "p5": 2449.0,
+     "p25": 5082.0,
+     "median": 10772.0,
+     "p75": 24022.5,
+     "p95": 51481.09999999998,
+     "p99": 73398.81999999995,
+     "max": 89923.0,
+     "mean": 16998.127578832627
+    },
+    "genes_detected": {
+     "n": 1034819,
+     "min": 853.0,
+     "p1": 1144.0,
+     "p5": 1378.0,
+     "p25": 2190.0,
+     "median": 3436.0,
+     "p75": 5191.0,
+     "p95": 6649.0,
+     "p99": 7412.0,
+     "max": 9541.0,
+     "mean": 3719.9966023043644
+    }
+   },
+   "Macaque": {
+    "total_count": {
+     "n": 548281,
+     "min": 1223.0,
+     "p1": 1951.0,
+     "p5": 2400.0,
+     "p25": 4575.0,
+     "median": 10498.0,
+     "p75": 17965.0,
+     "p95": 32370.0,
+     "p99": 52059.19999999995,
+     "max": 93443.0,
+     "mean": 13003.320266432724
+    },
+    "genes_detected": {
+     "n": 548281,
+     "min": 889.0,
+     "p1": 1100.0,
+     "p5": 1298.0,
+     "p25": 2019.0,
+     "median": 3341.0,
+     "p75": 4418.0,
+     "p95": 5748.0,
+     "p99": 7148.199999999953,
+     "max": 9189.0,
+     "mean": 3343.767730415608
+    }
+   },
+   "Marmoset": {
+    "total_count": {
+     "n": 313033,
+     "min": 1703.0,
+     "p1": 1875.0,
+     "p5": 2122.0,
+     "p25": 3593.0,
+     "median": 7941.0,
+     "p75": 15228.0,
+     "p95": 28382.0,
+     "p99": 46095.399999999965,
+     "max": 92099.0,
+     "mean": 10835.28656403638
+    },
+    "genes_detected": {
+     "n": 313033,
+     "min": 857.0,
+     "p1": 1010.0,
+     "p5": 1160.0,
+     "p25": 1723.0,
+     "median": 3027.0,
+     "p75": 4291.0,
+     "p95": 5634.0,
+     "p99": 6784.0,
+     "max": 9414.0,
+     "mean": 3119.78853028275
+    }
+   },
+   "all": {
+    "total_count": {
+     "n": 1896133,
+     "min": 1223.0,
+     "p1": 1897.0,
+     "p5": 2342.0,
+     "p25": 4637.0,
+     "median": 10170.0,
+     "p75": 20050.0,
+     "p95": 43930.0,
+     "p99": 68314.67999999993,
+     "max": 93443.0,
+     "mean": 14825.574514551457
+    },
+    "genes_detected": {
+     "n": 1896133,
+     "min": 853.0,
+     "p1": 1093.0,
+     "p5": 1297.0,
+     "p25": 2065.0,
+     "median": 3338.0,
+     "p75": 4772.0,
+     "p95": 6396.0,
+     "p99": 7308.0,
+     "max": 9541.0,
+     "mean": 3512.118739560991
+    }
+   }
+  },
+  "per_species_and_type": [
+   {
+    "species": "Human",
+    "type": "AMY-SLEA-BNST D1 GABA",
+    "nuclei": 188,
+    "median_total_count": 36290.5,
+    "median_genes_detected": 5939.5
+   },
+   {
+    "species": "Human",
+    "type": "AMY-SLEA-BNST GABA",
+    "nuclei": 2199,
+    "median_total_count": 26635.0,
+    "median_genes_detected": 5495.0
+   },
+   {
+    "species": "Human",
+    "type": "Astrocyte",
+    "nuclei": 136684,
+    "median_total_count": 5764.0,
+    "median_genes_detected": 2480.0
+   },
+   {
+    "species": "Human",
+    "type": "B cells",
+    "nuclei": 94,
+    "median_total_count": 2955.5,
+    "median_genes_detected": 1502.0
+   },
+   {
+    "species": "Human",
+    "type": "BAM",
+    "nuclei": 3486,
+    "median_total_count": 4434.5,
+    "median_genes_detected": 2061.5
+   },
+   {
+    "species": "Human",
+    "type": "BF SKOR1 Glut",
+    "nuclei": 1907,
+    "median_total_count": 43109.0,
+    "median_genes_detected": 6603.0
+   },
+   {
+    "species": "Human",
+    "type": "COP",
+    "nuclei": 711,
+    "median_total_count": 7927.0,
+    "median_genes_detected": 2800.0
+   },
+   {
+    "species": "Human",
+    "type": "Endo",
+    "nuclei": 7671,
+    "median_total_count": 5458.0,
+    "median_genes_detected": 2335.0
+   },
+   {
+    "species": "Human",
+    "type": "Ependymal",
+    "nuclei": 11063,
+    "median_total_count": 8186.0,
+    "median_genes_detected": 3061.0
+   },
+   {
+    "species": "Human",
+    "type": "GPe MEIS2-SOX6 GABA",
+    "nuclei": 4072,
+    "median_total_count": 37039.0,
+    "median_genes_detected": 6379.5
+   },
+   {
+    "species": "Human",
+    "type": "GPe SOX6-CTXND1 GABA",
+    "nuclei": 3329,
+    "median_total_count": 37444.0,
+    "median_genes_detected": 6584.0
+   },
+   {
+    "species": "Human",
+    "type": "GPe-NDB-SI LHX6-LHX8-GBX1 GABA",
+    "nuclei": 2927,
+    "median_total_count": 44176.0,
+    "median_genes_detected": 6758.0
+   },
+   {
+    "species": "Human",
+    "type": "GPi Core",
+    "nuclei": 1993,
+    "median_total_count": 51942.0,
+    "median_genes_detected": 7114.0
+   },
+   {
+    "species": "Human",
+    "type": "GPi Shell",
+    "nuclei": 427,
+    "median_total_count": 57126.0,
+    "median_genes_detected": 7539.0
+   },
+   {
+    "species": "Human",
+    "type": "GPin-BF Cholinergic GABA",
+    "nuclei": 469,
+    "median_total_count": 25498.0,
+    "median_genes_detected": 5470.0
+   },
+   {
+    "species": "Human",
+    "type": "ImAstro",
+    "nuclei": 6336,
+    "median_total_count": 8573.0,
+    "median_genes_detected": 3426.5
+   },
+   {
+    "species": "Human",
+    "type": "ImOligo",
+    "nuclei": 5146,
+    "median_total_count": 5891.5,
+    "median_genes_detected": 2560.0
+   },
+   {
+    "species": "Human",
+    "type": "LAMP5-CXCL14 GABA",
+    "nuclei": 4536,
+    "median_total_count": 16604.5,
+    "median_genes_detected": 4397.5
+   },
+   {
+    "species": "Human",
+    "type": "LAMP5-LHX6 GABA",
+    "nuclei": 1279,
+    "median_total_count": 22685.0,
+    "median_genes_detected": 4984.0
+   },
+   {
+    "species": "Human",
+    "type": "Microglia",
+    "nuclei": 80593,
+    "median_total_count": 3773.0,
+    "median_genes_detected": 1850.0
+   },
+   {
+    "species": "Human",
+    "type": "Monocyte",
+    "nuclei": 242,
+    "median_total_count": 3971.5,
+    "median_genes_detected": 1879.5
+   },
+   {
+    "species": "Human",
+    "type": "OB Dopa-GABA",
+    "nuclei": 65,
+    "median_total_count": 11687.0,
+    "median_genes_detected": 3475.0
+   },
+   {
+    "species": "Human",
+    "type": "OB FRMD7 GABA",
+    "nuclei": 881,
+    "median_total_count": 9827.0,
+    "median_genes_detected": 3235.0
+   },
+   {
+    "species": "Human",
+    "type": "OPC",
+    "nuclei": 29344,
+    "median_total_count": 6371.0,
+    "median_genes_detected": 2498.0
+   },
+   {
+    "species": "Human",
+    "type": "OT D1 ICj",
+    "nuclei": 2578,
+    "median_total_count": 15924.5,
+    "median_genes_detected": 4199.5
+   },
+   {
+    "species": "Human",
+    "type": "Oligo OPALIN",
+    "nuclei": 145491,
+    "median_total_count": 4805.0,
+    "median_genes_detected": 1956.0
+   },
+   {
+    "species": "Human",
+    "type": "Oligo PLEKHG1",
+    "nuclei": 56371,
+    "median_total_count": 8088.0,
+    "median_genes_detected": 2778.0
+   },
+   {
+    "species": "Human",
+    "type": "Pericyte",
+    "nuclei": 5625,
+    "median_total_count": 5062.0,
+    "median_genes_detected": 2253.0
+   },
+   {
+    "species": "Human",
+    "type": "SMC",
+    "nuclei": 844,
+    "median_total_count": 3793.5,
+    "median_genes_detected": 1776.0
+   },
+   {
+    "species": "Human",
+    "type": "SN EBF2 GABA",
+    "nuclei": 483,
+    "median_total_count": 41016.0,
+    "median_genes_detected": 6568.0
+   },
+   {
+    "species": "Human",
+    "type": "SN GATA3-PVALB GABA",
+    "nuclei": 42,
+    "median_total_count": 54470.5,
+    "median_genes_detected": 8405.0
+   },
+   {
+    "species": "Human",
+    "type": "SN SEMA5A GABA",
+    "nuclei": 393,
+    "median_total_count": 39743.0,
+    "median_genes_detected": 6276.0
+   },
+   {
+    "species": "Human",
+    "type": "SN SOX6 Dopa",
+    "nuclei": 2335,
+    "median_total_count": 5217.0,
+    "median_genes_detected": 2180.0
+   },
+   {
+    "species": "Human",
+    "type": "SN-VTR CALB1 Dopa",
+    "nuclei": 108,
+    "median_total_count": 29910.5,
+    "median_genes_detected": 5709.5
+   },
+   {
+    "species": "Human",
+    "type": "SN-VTR GAD2 Dopa",
+    "nuclei": 212,
+    "median_total_count": 17944.0,
+    "median_genes_detected": 4955.5
+   },
+   {
+    "species": "Human",
+    "type": "SN-VTR-HTH GATA3-TCF7L2 GABA",
+    "nuclei": 1951,
+    "median_total_count": 46537.0,
+    "median_genes_detected": 6766.0
+   },
+   {
+    "species": "Human",
+    "type": "STH PVALB-PITX2 Glut",
+    "nuclei": 2406,
+    "median_total_count": 30769.5,
+    "median_genes_detected": 5897.5
+   },
+   {
+    "species": "Human",
+    "type": "STR Cholinergic GABA",
+    "nuclei": 159,
+    "median_total_count": 42073.0,
+    "median_genes_detected": 6456.0
+   },
+   {
+    "species": "Human",
+    "type": "STR D1D2 Hybrid MSN",
+    "nuclei": 27505,
+    "median_total_count": 23514.0,
+    "median_genes_detected": 4975.0
+   },
+   {
+    "species": "Human",
+    "type": "STR FS PTHLH-PVALB GABA",
+    "nuclei": 14721,
+    "median_total_count": 25446.0,
+    "median_genes_detected": 5599.0
+   },
+   {
+    "species": "Human",
+    "type": "STR LYPD6-RSPO2 GABA",
+    "nuclei": 1731,
+    "median_total_count": 29733.0,
+    "median_genes_detected": 5649.0
+   },
+   {
+    "species": "Human",
+    "type": "STR SST-ADARB2 GABA",
+    "nuclei": 279,
+    "median_total_count": 38827.0,
+    "median_genes_detected": 6401.0
+   },
+   {
+    "species": "Human",
+    "type": "STR SST-CHODL GABA",
+    "nuclei": 4345,
+    "median_total_count": 26924.0,
+    "median_genes_detected": 5665.0
+   },
+   {
+    "species": "Human",
+    "type": "STR SST-RSPO2 GABA",
+    "nuclei": 2034,
+    "median_total_count": 16140.5,
+    "median_genes_detected": 4339.0
+   },
+   {
+    "species": "Human",
+    "type": "STR TAC3-PLPP4 GABA",
+    "nuclei": 14340,
+    "median_total_count": 16348.5,
+    "median_genes_detected": 4773.0
+   },
+   {
+    "species": "Human",
+    "type": "STR-BF TAC3-PLPP4-LHX8 GABA",
+    "nuclei": 2683,
+    "median_total_count": 23322.0,
+    "median_genes_detected": 5470.0
+   },
+   {
+    "species": "Human",
+    "type": "STRd Cholinergic GABA",
+    "nuclei": 258,
+    "median_total_count": 26181.5,
+    "median_genes_detected": 5107.5
+   },
+   {
+    "species": "Human",
+    "type": "STRd D1 Matrix MSN",
+    "nuclei": 122353,
+    "median_total_count": 24939.0,
+    "median_genes_detected": 5280.0
+   },
+   {
+    "species": "Human",
+    "type": "STRd D1 Striosome MSN",
+    "nuclei": 36816,
+    "median_total_count": 28095.5,
+    "median_genes_detected": 5552.0
+   },
+   {
+    "species": "Human",
+    "type": "STRd D2 Matrix MSN",
+    "nuclei": 131276,
+    "median_total_count": 19329.0,
+    "median_genes_detected": 4727.0
+   },
+   {
+    "species": "Human",
+    "type": "STRd D2 StrioMat Hybrid MSN",
+    "nuclei": 7627,
+    "median_total_count": 30200.0,
+    "median_genes_detected": 5520.0
+   },
+   {
+    "species": "Human",
+    "type": "STRd D2 Striosome MSN",
+    "nuclei": 31146,
+    "median_total_count": 22095.0,
+    "median_genes_detected": 4973.0
+   },
+   {
+    "species": "Human",
+    "type": "STRv D1 MSN",
+    "nuclei": 38739,
+    "median_total_count": 26845.0,
+    "median_genes_detected": 5526.0
+   },
+   {
+    "species": "Human",
+    "type": "STRv D1 NUDAP MSN",
+    "nuclei": 14982,
+    "median_total_count": 19091.5,
+    "median_genes_detected": 4624.5
+   },
+   {
+    "species": "Human",
+    "type": "STRv D2 MSN",
+    "nuclei": 37591,
+    "median_total_count": 24072.0,
+    "median_genes_detected": 5258.0
+   },
+   {
+    "species": "Human",
+    "type": "T cells",
+    "nuclei": 2765,
+    "median_total_count": 2929.0,
+    "median_genes_detected": 1550.0
+   },
+   {
+    "species": "Human",
+    "type": "VIP GABA",
+    "nuclei": 7244,
+    "median_total_count": 16633.0,
+    "median_genes_detected": 4478.0
+   },
+   {
+    "species": "Human",
+    "type": "VLMC",
+    "nuclei": 7486,
+    "median_total_count": 4896.0,
+    "median_genes_detected": 2274.0
+   },
+   {
+    "species": "Human",
+    "type": "VTR-HTH Glut",
+    "nuclei": 2292,
+    "median_total_count": 29497.5,
+    "median_genes_detected": 5927.0
+   },
+   {
+    "species": "Human",
+    "type": "ZI-HTH GABA",
+    "nuclei": 1966,
+    "median_total_count": 30881.0,
+    "median_genes_detected": 6110.5
+   },
+   {
+    "species": "Macaque",
+    "type": "AMY-SLEA-BNST D1 GABA",
+    "nuclei": 479,
+    "median_total_count": 12035.0,
+    "median_genes_detected": 3951.0
+   },
+   {
+    "species": "Macaque",
+    "type": "AMY-SLEA-BNST GABA",
+    "nuclei": 3295,
+    "median_total_count": 13302.0,
+    "median_genes_detected": 4269.0
+   },
+   {
+    "species": "Macaque",
+    "type": "Astrocyte",
+    "nuclei": 39886,
+    "median_total_count": 4671.0,
+    "median_genes_detected": 2167.0
+   },
+   {
+    "species": "Macaque",
+    "type": "BAM",
+    "nuclei": 603,
+    "median_total_count": 3448.0,
+    "median_genes_detected": 1731.0
+   },
+   {
+    "species": "Macaque",
+    "type": "BF SKOR1 Glut",
+    "nuclei": 2509,
+    "median_total_count": 13657.0,
+    "median_genes_detected": 4375.0
+   },
+   {
+    "species": "Macaque",
+    "type": "COP",
+    "nuclei": 185,
+    "median_total_count": 7498.0,
+    "median_genes_detected": 2515.0
+   },
+   {
+    "species": "Macaque",
+    "type": "Endo",
+    "nuclei": 2954,
+    "median_total_count": 3656.0,
+    "median_genes_detected": 1807.5
+   },
+   {
+    "species": "Macaque",
+    "type": "Ependymal",
+    "nuclei": 1699,
+    "median_total_count": 5188.0,
+    "median_genes_detected": 2389.0
+   },
+   {
+    "species": "Macaque",
+    "type": "GPe MEIS2-SOX6 GABA",
+    "nuclei": 2008,
+    "median_total_count": 19328.5,
+    "median_genes_detected": 4758.0
+   },
+   {
+    "species": "Macaque",
+    "type": "GPe SOX6-CTXND1 GABA",
+    "nuclei": 3029,
+    "median_total_count": 24335.0,
+    "median_genes_detected": 5242.0
+   },
+   {
+    "species": "Macaque",
+    "type": "GPe-NDB-SI LHX6-LHX8-GBX1 GABA",
+    "nuclei": 5669,
+    "median_total_count": 18035.0,
+    "median_genes_detected": 4800.0
+   },
+   {
+    "species": "Macaque",
+    "type": "GPi Core",
+    "nuclei": 2579,
+    "median_total_count": 36313.0,
+    "median_genes_detected": 6440.0
+   },
+   {
+    "species": "Macaque",
+    "type": "GPi Shell",
+    "nuclei": 487,
+    "median_total_count": 32897.0,
+    "median_genes_detected": 6637.0
+   },
+   {
+    "species": "Macaque",
+    "type": "GPin-BF Cholinergic GABA",
+    "nuclei": 1572,
+    "median_total_count": 24500.5,
+    "median_genes_detected": 5598.0
+   },
+   {
+    "species": "Macaque",
+    "type": "ImAstro",
+    "nuclei": 1544,
+    "median_total_count": 7229.0,
+    "median_genes_detected": 3109.0
+   },
+   {
+    "species": "Macaque",
+    "type": "ImOligo",
+    "nuclei": 4249,
+    "median_total_count": 6417.0,
+    "median_genes_detected": 2705.0
+   },
+   {
+    "species": "Macaque",
+    "type": "LAMP5-CXCL14 GABA",
+    "nuclei": 2512,
+    "median_total_count": 10235.0,
+    "median_genes_detected": 3387.0
+   },
+   {
+    "species": "Macaque",
+    "type": "LAMP5-LHX6 GABA",
+    "nuclei": 1532,
+    "median_total_count": 11579.5,
+    "median_genes_detected": 3767.5
+   },
+   {
+    "species": "Macaque",
+    "type": "Microglia",
+    "nuclei": 40908,
+    "median_total_count": 2873.0,
+    "median_genes_detected": 1521.0
+   },
+   {
+    "species": "Macaque",
+    "type": "Monocyte",
+    "nuclei": 371,
+    "median_total_count": 3008.0,
+    "median_genes_detected": 1703.0
+   },
+   {
+    "species": "Macaque",
+    "type": "OB Dopa-GABA",
+    "nuclei": 273,
+    "median_total_count": 7579.0,
+    "median_genes_detected": 2881.0
+   },
+   {
+    "species": "Macaque",
+    "type": "OB FRMD7 GABA",
+    "nuclei": 415,
+    "median_total_count": 6529.0,
+    "median_genes_detected": 2482.0
+   },
+   {
+    "species": "Macaque",
+    "type": "OPC",
+    "nuclei": 7347,
+    "median_total_count": 4323.0,
+    "median_genes_detected": 1963.0
+   },
+   {
+    "species": "Macaque",
+    "type": "OT D1 ICj",
+    "nuclei": 3473,
+    "median_total_count": 7748.0,
+    "median_genes_detected": 2895.0
+   },
+   {
+    "species": "Macaque",
+    "type": "Oligo OPALIN",
+    "nuclei": 43465,
+    "median_total_count": 3263.0,
+    "median_genes_detected": 1517.0
+   },
+   {
+    "species": "Macaque",
+    "type": "Oligo PLEKHG1",
+    "nuclei": 36421,
+    "median_total_count": 4141.0,
+    "median_genes_detected": 1858.0
+   },
+   {
+    "species": "Macaque",
+    "type": "Pericyte",
+    "nuclei": 809,
+    "median_total_count": 2559.0,
+    "median_genes_detected": 1436.0
+   },
+   {
+    "species": "Macaque",
+    "type": "SMC",
+    "nuclei": 157,
+    "median_total_count": 2885.0,
+    "median_genes_detected": 1589.0
+   },
+   {
+    "species": "Macaque",
+    "type": "SN GATA3-PAX8 GABA",
+    "nuclei": 1365,
+    "median_total_count": 32594.0,
+    "median_genes_detected": 6372.0
+   },
+   {
+    "species": "Macaque",
+    "type": "SN GATA3-PVALB GABA",
+    "nuclei": 907,
+    "median_total_count": 32571.0,
+    "median_genes_detected": 6419.0
+   },
+   {
+    "species": "Macaque",
+    "type": "SN SOX6 Dopa",
+    "nuclei": 3770,
+    "median_total_count": 42196.5,
+    "median_genes_detected": 6541.0
+   },
+   {
+    "species": "Macaque",
+    "type": "SN-VTR CALB1 Dopa",
+    "nuclei": 110,
+    "median_total_count": 33156.5,
+    "median_genes_detected": 6376.0
+   },
+   {
+    "species": "Macaque",
+    "type": "SN-VTR GAD2 Dopa",
+    "nuclei": 136,
+    "median_total_count": 18803.5,
+    "median_genes_detected": 4894.0
+   },
+   {
+    "species": "Macaque",
+    "type": "SN-VTR-HTH GATA3-TCF7L2 GABA",
+    "nuclei": 1445,
+    "median_total_count": 24494.0,
+    "median_genes_detected": 5707.0
+   },
+   {
+    "species": "Macaque",
+    "type": "STH PVALB-PITX2 Glut",
+    "nuclei": 4176,
+    "median_total_count": 28953.5,
+    "median_genes_detected": 5922.0
+   },
+   {
+    "species": "Macaque",
+    "type": "STR Cholinergic GABA",
+    "nuclei": 416,
+    "median_total_count": 19644.0,
+    "median_genes_detected": 4945.0
+   },
+   {
+    "species": "Macaque",
+    "type": "STR D1D2 Hybrid MSN",
+    "nuclei": 18050,
+    "median_total_count": 13978.5,
+    "median_genes_detected": 3815.0
+   },
+   {
+    "species": "Macaque",
+    "type": "STR FS PTHLH-PVALB GABA",
+    "nuclei": 13378,
+    "median_total_count": 13436.5,
+    "median_genes_detected": 4021.5
+   },
+   {
+    "species": "Macaque",
+    "type": "STR LYPD6-RSPO2 GABA",
+    "nuclei": 1178,
+    "median_total_count": 15630.5,
+    "median_genes_detected": 4353.5
+   },
+   {
+    "species": "Macaque",
+    "type": "STR SST-ADARB2 GABA",
+    "nuclei": 286,
+    "median_total_count": 9975.0,
+    "median_genes_detected": 3736.5
+   },
+   {
+    "species": "Macaque",
+    "type": "STR SST-CHODL GABA",
+    "nuclei": 4314,
+    "median_total_count": 13800.5,
+    "median_genes_detected": 3921.0
+   },
+   {
+    "species": "Macaque",
+    "type": "STR SST-RSPO2 GABA",
+    "nuclei": 1834,
+    "median_total_count": 14109.5,
+    "median_genes_detected": 4036.5
+   },
+   {
+    "species": "Macaque",
+    "type": "STR TAC3-PLPP4 GABA",
+    "nuclei": 10481,
+    "median_total_count": 9034.0,
+    "median_genes_detected": 3331.0
+   },
+   {
+    "species": "Macaque",
+    "type": "STR-BF TAC3-PLPP4-LHX8 GABA",
+    "nuclei": 1204,
+    "median_total_count": 8808.5,
+    "median_genes_detected": 3392.5
+   },
+   {
+    "species": "Macaque",
+    "type": "STRd Cholinergic GABA",
+    "nuclei": 1004,
+    "median_total_count": 27951.0,
+    "median_genes_detected": 5440.0
+   },
+   {
+    "species": "Macaque",
+    "type": "STRd D1 Matrix MSN",
+    "nuclei": 67381,
+    "median_total_count": 16272.0,
+    "median_genes_detected": 4116.0
+   },
+   {
+    "species": "Macaque",
+    "type": "STRd D1 Striosome MSN",
+    "nuclei": 21223,
+    "median_total_count": 16595.0,
+    "median_genes_detected": 4142.0
+   },
+   {
+    "species": "Macaque",
+    "type": "STRd D2 Matrix MSN",
+    "nuclei": 83269,
+    "median_total_count": 14963.0,
+    "median_genes_detected": 3901.0
+   },
+   {
+    "species": "Macaque",
+    "type": "STRd D2 StrioMat Hybrid MSN",
+    "nuclei": 4782,
+    "median_total_count": 17543.5,
+    "median_genes_detected": 4188.5
+   },
+   {
+    "species": "Macaque",
+    "type": "STRd D2 Striosome MSN",
+    "nuclei": 20040,
+    "median_total_count": 16178.0,
+    "median_genes_detected": 4078.0
+   },
+   {
+    "species": "Macaque",
+    "type": "STRv D1 MSN",
+    "nuclei": 30594,
+    "median_total_count": 13966.5,
+    "median_genes_detected": 3826.0
+   },
+   {
+    "species": "Macaque",
+    "type": "STRv D1 NUDAP MSN",
+    "nuclei": 11524,
+    "median_total_count": 10129.0,
+    "median_genes_detected": 3463.0
+   },
+   {
+    "species": "Macaque",
+    "type": "STRv D2 MSN",
+    "nuclei": 21392,
+    "median_total_count": 14102.5,
+    "median_genes_detected": 3939.5
+   },
+   {
+    "species": "Macaque",
+    "type": "T cells",
+    "nuclei": 267,
+    "median_total_count": 2393.0,
+    "median_genes_detected": 1387.0
+   },
+   {
+    "species": "Macaque",
+    "type": "VIP GABA",
+    "nuclei": 3426,
+    "median_total_count": 9943.5,
+    "median_genes_detected": 3467.0
+   },
+   {
+    "species": "Macaque",
+    "type": "VLMC",
+    "nuclei": 1321,
+    "median_total_count": 4895.0,
+    "median_genes_detected": 2298.0
+   },
+   {
+    "species": "Macaque",
+    "type": "VTR-HTH Glut",
+    "nuclei": 4064,
+    "median_total_count": 15485.0,
+    "median_genes_detected": 4628.5
+   },
+   {
+    "species": "Macaque",
+    "type": "ZI-HTH GABA",
+    "nuclei": 4514,
+    "median_total_count": 16678.5,
+    "median_genes_detected": 4818.5
+   },
+   {
+    "species": "Marmoset",
+    "type": "AMY-SLEA-BNST GABA",
+    "nuclei": 2183,
+    "median_total_count": 17313.0,
+    "median_genes_detected": 4813.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "Astrocyte",
+    "nuclei": 26192,
+    "median_total_count": 4477.5,
+    "median_genes_detected": 2119.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "BAM",
+    "nuclei": 416,
+    "median_total_count": 3153.5,
+    "median_genes_detected": 1623.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "BF SKOR1 Glut",
+    "nuclei": 555,
+    "median_total_count": 18739.0,
+    "median_genes_detected": 4977.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "COP",
+    "nuclei": 421,
+    "median_total_count": 6211.0,
+    "median_genes_detected": 2335.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "Endo",
+    "nuclei": 525,
+    "median_total_count": 3394.0,
+    "median_genes_detected": 1882.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "Ependymal",
+    "nuclei": 1420,
+    "median_total_count": 4363.0,
+    "median_genes_detected": 2232.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "GPe MEIS2-SOX6 GABA",
+    "nuclei": 316,
+    "median_total_count": 19444.0,
+    "median_genes_detected": 5093.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "GPe SOX6-CTXND1 GABA",
+    "nuclei": 587,
+    "median_total_count": 23766.0,
+    "median_genes_detected": 5698.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "GPe-NDB-SI LHX6-LHX8-GBX1 GABA",
+    "nuclei": 1500,
+    "median_total_count": 23144.0,
+    "median_genes_detected": 5478.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "GPi Core",
+    "nuclei": 297,
+    "median_total_count": 30960.0,
+    "median_genes_detected": 6461.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "GPi Shell",
+    "nuclei": 131,
+    "median_total_count": 21236.0,
+    "median_genes_detected": 5682.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "GPin-BF Cholinergic GABA",
+    "nuclei": 340,
+    "median_total_count": 35408.5,
+    "median_genes_detected": 6463.5
+   },
+   {
+    "species": "Marmoset",
+    "type": "ImOligo",
+    "nuclei": 3151,
+    "median_total_count": 7254.0,
+    "median_genes_detected": 2982.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "LAMP5-CXCL14 GABA",
+    "nuclei": 3068,
+    "median_total_count": 10144.5,
+    "median_genes_detected": 3460.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "LAMP5-LHX6 GABA",
+    "nuclei": 3474,
+    "median_total_count": 11310.5,
+    "median_genes_detected": 3753.5
+   },
+   {
+    "species": "Marmoset",
+    "type": "Microglia",
+    "nuclei": 11261,
+    "median_total_count": 2858.0,
+    "median_genes_detected": 1563.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "OB Dopa-GABA",
+    "nuclei": 65,
+    "median_total_count": 5120.0,
+    "median_genes_detected": 2438.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "OB FRMD7 GABA",
+    "nuclei": 288,
+    "median_total_count": 5176.5,
+    "median_genes_detected": 2261.5
+   },
+   {
+    "species": "Marmoset",
+    "type": "OPC",
+    "nuclei": 13692,
+    "median_total_count": 3637.0,
+    "median_genes_detected": 1792.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "OT D1 ICj",
+    "nuclei": 1145,
+    "median_total_count": 5973.0,
+    "median_genes_detected": 2477.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "Oligo OPALIN",
+    "nuclei": 65164,
+    "median_total_count": 3076.0,
+    "median_genes_detected": 1448.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "Oligo PLEKHG1",
+    "nuclei": 9527,
+    "median_total_count": 3802.0,
+    "median_genes_detected": 1787.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "Pericyte",
+    "nuclei": 361,
+    "median_total_count": 2689.0,
+    "median_genes_detected": 1474.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "SMC",
+    "nuclei": 49,
+    "median_total_count": 2889.0,
+    "median_genes_detected": 1541.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "SN EBF2 GABA",
+    "nuclei": 533,
+    "median_total_count": 10245.0,
+    "median_genes_detected": 3504.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "SN GATA3-PAX8 GABA",
+    "nuclei": 970,
+    "median_total_count": 21737.0,
+    "median_genes_detected": 5735.5
+   },
+   {
+    "species": "Marmoset",
+    "type": "SN GATA3-PVALB GABA",
+    "nuclei": 188,
+    "median_total_count": 31694.0,
+    "median_genes_detected": 6419.5
+   },
+   {
+    "species": "Marmoset",
+    "type": "SN SEMA5A GABA",
+    "nuclei": 244,
+    "median_total_count": 9548.0,
+    "median_genes_detected": 3262.5
+   },
+   {
+    "species": "Marmoset",
+    "type": "SN SOX6 Dopa",
+    "nuclei": 688,
+    "median_total_count": 28708.5,
+    "median_genes_detected": 5827.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "SN-VTR CALB1 Dopa",
+    "nuclei": 940,
+    "median_total_count": 17902.0,
+    "median_genes_detected": 4794.5
+   },
+   {
+    "species": "Marmoset",
+    "type": "SN-VTR GAD2 Dopa",
+    "nuclei": 476,
+    "median_total_count": 14215.5,
+    "median_genes_detected": 4321.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "SN-VTR-HTH GATA3-TCF7L2 GABA",
+    "nuclei": 3504,
+    "median_total_count": 15476.5,
+    "median_genes_detected": 4633.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "STH PVALB-PITX2 Glut",
+    "nuclei": 1472,
+    "median_total_count": 17768.5,
+    "median_genes_detected": 4874.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "STR Cholinergic GABA",
+    "nuclei": 245,
+    "median_total_count": 23214.0,
+    "median_genes_detected": 5528.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "STR D1D2 Hybrid MSN",
+    "nuclei": 5946,
+    "median_total_count": 13700.0,
+    "median_genes_detected": 3945.5
+   },
+   {
+    "species": "Marmoset",
+    "type": "STR FS PTHLH-PVALB GABA",
+    "nuclei": 3864,
+    "median_total_count": 14409.5,
+    "median_genes_detected": 4416.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "STR LYPD6-RSPO2 GABA",
+    "nuclei": 4173,
+    "median_total_count": 12076.0,
+    "median_genes_detected": 3839.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "STR SST-ADARB2 GABA",
+    "nuclei": 220,
+    "median_total_count": 14145.0,
+    "median_genes_detected": 4330.5
+   },
+   {
+    "species": "Marmoset",
+    "type": "STR SST-CHODL GABA",
+    "nuclei": 1716,
+    "median_total_count": 13163.0,
+    "median_genes_detected": 4152.5
+   },
+   {
+    "species": "Marmoset",
+    "type": "STR SST-RSPO2 GABA",
+    "nuclei": 5978,
+    "median_total_count": 11053.5,
+    "median_genes_detected": 3647.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "STR TAC3-PLPP4 GABA",
+    "nuclei": 2663,
+    "median_total_count": 8273.0,
+    "median_genes_detected": 3366.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "STR-BF TAC3-PLPP4-LHX8 GABA",
+    "nuclei": 712,
+    "median_total_count": 9263.5,
+    "median_genes_detected": 3563.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "STRd Cholinergic GABA",
+    "nuclei": 503,
+    "median_total_count": 30735.0,
+    "median_genes_detected": 6085.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "STRd D1 Matrix MSN",
+    "nuclei": 31781,
+    "median_total_count": 15107.0,
+    "median_genes_detected": 4239.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "STRd D1 Striosome MSN",
+    "nuclei": 6989,
+    "median_total_count": 13800.0,
+    "median_genes_detected": 4053.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "STRd D2 Matrix MSN",
+    "nuclei": 30452,
+    "median_total_count": 14501.0,
+    "median_genes_detected": 4129.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "STRd D2 StrioMat Hybrid MSN",
+    "nuclei": 1074,
+    "median_total_count": 16439.5,
+    "median_genes_detected": 4389.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "STRd D2 Striosome MSN",
+    "nuclei": 5461,
+    "median_total_count": 13242.0,
+    "median_genes_detected": 4007.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "STRv D1 MSN",
+    "nuclei": 12423,
+    "median_total_count": 15691.0,
+    "median_genes_detected": 4354.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "STRv D1 NUDAP MSN",
+    "nuclei": 8444,
+    "median_total_count": 8968.0,
+    "median_genes_detected": 3225.5
+   },
+   {
+    "species": "Marmoset",
+    "type": "STRv D2 MSN",
+    "nuclei": 12145,
+    "median_total_count": 14203.0,
+    "median_genes_detected": 4150.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "VIP GABA",
+    "nuclei": 7902,
+    "median_total_count": 8861.5,
+    "median_genes_detected": 3285.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "VLMC",
+    "nuclei": 1204,
+    "median_total_count": 3360.5,
+    "median_genes_detected": 1824.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "VTR-HTH Glut",
+    "nuclei": 6159,
+    "median_total_count": 14969.0,
+    "median_genes_detected": 4567.0
+   },
+   {
+    "species": "Marmoset",
+    "type": "ZI-HTH GABA",
+    "nuclei": 7836,
+    "median_total_count": 18314.5,
+    "median_genes_detected": 4983.0
+   }
+  ],
+  "donors_by_species": {
+   "Human": 10,
+   "Macaque": 8,
+   "Marmoset": 4
+  },
+  "counts_file_opens_with_anndata": {
+   "shape": [
+    1896133,
+    16630
+   ],
+   "obs_columns": [
+    "cell_barcode",
+    "barcoded_cell_sample_label",
+    "donor_label",
+    "library_label",
+    "alignment_job_id",
+    "total_count",
+    "n_genes_detected",
+    "cpm_of_one_count",
+    "a_times_total_count",
+    "max_abs_dev_from_integer",
+    "max_rel_dev_from_integer"
+   ],
+   "X_dtype": "int32",
+   "first_1000_rows_sum_equals_obs_total": true
+  },
+  "seconds": 14.9,
+  "peak_rss_gib": 1.9
+ },
+ "mirror": {
+  "mirror": "~/cellwarpnext/cellwarp/data/revision/bg_mirror_counts_log1p",
+  "tree": {
+   "scripts": {
+    "bg_common.py": "d6c44229e920d16c10bcfe4ffe695858da00258ee680d2f7eef6cd4df569ac24",
+    "block1_w1a.py": "d733a7cad77727a322fdb7ef9f7d6deb30e9c735b02b3e87d78040cedcd00f6a",
+    "build_pseudobulk.py": "77315fa268826976abc0dfb83de1a3bf4865ec78544f5a383918f4f530589bf3",
+    "gate1_layer1.py": "aec1e36af59f570cba6c92665a1346cc362a514f9543b273b17a34b5c1b87f31",
+    "l2resid_analyze.py": "62d957ea25a7eb508177dcbef9322695b3d35ef70e809e686d67f8b216ec571f",
+    "l2resid_assemble.py": "41bc66d0b6cfd2f34efc042818ae06203474f15a0c77eb955407e48e4a7dba83",
+    "l2resid_humanmouse.py": "385c1b0a5ef48cd5658028848d31fd23f987d36e2278ab4552862ddadb72b678",
+    "l2resid_stream.py": "b33db2a7fba16312a7f2a5823731ed670fb698c06c0d634a36c0d6d4e907871b",
+    "layer2_analyze.py": "39708fed6121b446b168783fa21f12ff6eb514df452f39db8892638153877130",
+    "layer2_analyze_donorsubset.py": "d9476c902474a6ab0b84be698d464de54ff8a97ee0c7dbe6c25ea3b705ba0746",
+    "layer2_covariance.py": "81f2f1dff941e3464aa21da06741360135b9409fdf2ccdfb9b936e1dd7904061",
+    "layer2_covariance_donorsubset.py": "3d65cc684cb38c1c9cf43535cda06c6823dae2af6b839c6557dfacbe02967980",
+    "layer2_length_regression.py": "73272f4b0861882869c578490dafa0d5225645b0ff82518a65df987a34f4eb82",
+    "layer2_lowN_robustness.py": "fd8d22a6df170fc678d6fef0326030e48d72d320b464918cf353052707ff6902",
+    "ontology_restriction.py": "3b5a960de92045c34fca162c39129f62114cda06652093e9a2c4fa2f673dcb1f",
+    "test_resid_algebra.py": "79b46b60d3aa7933084f09ddf5f4ecfbc37b23d9faf988b623e4a3fb3ab40319"
+   },
+   "n_scripts": 16,
+   "identical_to_the_scripts_gate3_r3_ran": true
+  },
+  "h5ad": "~/cellwarpnext/cellwarp/data/revision/bg_mirror_counts_log1p/analysis/hmba_data/aligned_log2_20250630.h5ad",
+  "h5ad_bytes": 21157363403,
+  "h5ad_sha256": "4093548c055a0b3fdb21380e9a82c94dac1fe7d6ea1f8224f1b2fd74770be9d7",
+  "file_name_note": "the deposit's file name (aligned_log2_...) is kept so the unmodified scripts find it; the content is log1p CP10K of the recovered counts",
+  "built_with": "scanpy.pp.normalize_total(target_sum=10_000) then scanpy.pp.log1p, on float32 counts, block by block",
+  "scanpy": "1.12",
+  "nuclei": 1896133,
+  "nuclei_dropped": 0,
+  "stored_values": 6659444242,
+  "checks": {
+   "max_abs_diff_vs_float64_reference": 3.4322407227449503e-07,
+   "expm1_row_sum_min": 9999.998698314905,
+   "expm1_row_sum_max": 10000.001273524518,
+   "value_min": 0.10166911035776138,
+   "value_max": 7.973328590393066
+  },
+  "uns_has_log1p_key": false,
+  "pseudobulk_sums": {
+   "file": "~/cellwarpnext/cellwarp/data/revision/rv5/pseudobulk_counts_log1p.npz",
+   "sha256": "5ef326a51cce91c638722db1f5b274e484fea6ff564f010a2a6f6c6b8e90ad21",
+   "donors": 22,
+   "groups": 61,
+   "counts_identical_to_deposit": true,
+   "mirror_files": [
+    "analysis/hmba_data/pseudobulk_recon.npz",
+    "analysis/hmba_data/pseudobulk.npz"
+   ],
+   "acc_dtype_in_mirror": "float32"
+  },
+  "seconds": 257.4,
+  "peak_rss_gib": 6.86
+ },
+ "pbcheck": {
+  "script": "analysis/bg/build_pseudobulk.py (byte-identical copy of the deposit's)",
+  "script_sha256": "77315fa268826976abc0dfb83de1a3bf4865ec78544f5a383918f4f530589bf3",
+  "log": "~/cellwarpnext/cellwarp/data/revision/rv5/logs/pbcheck__build_pseudobulk.log",
+  "donors_groups_identical": true,
+  "counts_identical": true,
+  "nuclei_counted": 1896133,
+  "acc_identical_as_float32": true,
+  "acc_max_abs_diff_vs_mirror_float32": 0.0,
+  "acc_max_rel_diff_vs_mirror_float32": 0.0,
+  "acc_max_rel_diff_vs_rv5_float64_sums": 5.960459859014859e-08,
+  "seconds": 144.4,
+  "child_peak_rss_gib": 6.86
+ },
+ "gate_summary": {
+  "amended_gate": {
+   "i_a": {
+    "nuclei_passing": 1896133,
+    "of": 1896133,
+    "largest_deviation": 0.05295400523664284,
+    "holds": true
+   },
+   "i_b": {
+    "values_not_reproduced_during_recovery": 0,
+    "values_not_reproduced_on_read_back": 0,
+    "stored_values": 6659444242,
+    "holds": true
+   },
+   "ii": {
+    "failing": 0,
+    "a_times_total_range": [
+     999957.385052769,
+     1000042.5531570113
+    ],
+    "holds": true
+   },
+   "iii": {
+    "spearman": {
+     "Human": 0.9997641358471343,
+     "Macaque": 0.999851517436229
+    },
+    "holds": true
+   },
+   "iv": {
+    "max_abs_err": 4.768339891825235e-07,
+    "sample": 10000,
+    "holds": true
+   },
+   "nuclei_dropped": 0,
+   "passes": true
+  },
+  "i_relative_reading": {
+   "nuclei_passing_i": 1896133,
+   "fraction_passing_i": 1.0,
+   "i_holds": true
+  },
+  "i_absolute_reading": {
+   "nuclei_passing_i": 1119193,
+   "fraction_passing_i": 0.5902502619805678,
+   "i_holds": false
+  },
+  "ii_relative_reading": {
+   "of_those_failing_ii": 0,
+   "a_times_total_range_in_those_nuclei": [
+    999957.385052769,
+    1000042.5531570113
+   ],
+   "ii_holds": true
+  },
+  "ii_absolute_reading": {
+   "of_those_failing_ii": 0,
+   "a_times_total_range_in_those_nuclei": [
+    999957.385052769,
+    1000042.3988779167
+   ],
+   "ii_holds": true
+  },
+  "iii": {
+   "Human": 0.9997641358471343,
+   "Macaque": 0.999851517436229
+  },
+  "iii_holds": true,
+  "iv_max_abs_err": 4.768339891825235e-07,
+  "iv_holds": true,
+  "gate_passes_relative_reading": true,
+  "gate_passes_absolute_reading": false
+ }
+}
