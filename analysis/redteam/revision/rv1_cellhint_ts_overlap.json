@@ -1,0 +1,2393 @@
+{
+ "test": "RV1",
+ "plan": "analysis/redteam/revision/PLAN.md, section RV1",
+ "census": {
+  "census_version": "2025-11-08",
+  "summary": {
+   "census_schema_version": "2.4.0",
+   "census_build_date": "2025-11-08",
+   "dataset_schema_version": "7.0.0",
+   "total_cell_count": "217768036",
+   "unique_cell_count": "125463259"
+  },
+  "cellxgene_census": "1.17.0",
+  "tiledbsoma": "2.3.0",
+  "obs_columns_read": [
+   "soma_joinid",
+   "dataset_id",
+   "donor_id",
+   "sex",
+   "tissue",
+   "assay"
+  ],
+  "obs_read_seconds": {
+   "obs_cellhint_Heart": 5.6,
+   "obs_cellhint_Hippocampus": 2.7,
+   "obs_cellhint_Blood": 2.4,
+   "obs_cellhint_Lung": 0.9,
+   "obs_cellhint_Intestine": 1.6,
+   "obs_cellhint_Liver": 0.8,
+   "obs_cellhint_Kidney": 1.3,
+   "obs_cellhint_Lymph_node": 1.4,
+   "obs_cellhint_Pancreas": 1.2,
+   "obs_tabula_sapiens_all_cells": 1.6,
+   "obs_cellhint_excluded_Skeletal_muscle": 1.1,
+   "obs_cellhint_excluded_Spleen": 1.1,
+   "obs_cellhint_excluded_Bone_marrow": 1.4
+  }
+ },
+ "step1_code_that_implements_ts_independent_subset": {
+  "docstring_tissue_statement": {
+   "file": "scripts/33_cellhint_replication.py",
+   "lines": [
+    11,
+    17
+   ],
+   "text": [
+    "CellHint (Xu et al., Cell 2023) harmonizes cell-type annotations across 38",
+    "datasets covering 12 tissues and 3.7M human cells from CELLxGENE. We use 9",
+    "tissues that are independent of Tabula Sapiens data: blood, heart,",
+    "hippocampus, intestine, kidney, liver, lung, lymph node, pancreas.",
+    "",
+    "Three tissues are excluded because they include Tabula Sapiens cells:",
+    "bone marrow, skeletal muscle, spleen."
+   ]
+  },
+  "dataset_list_and_exclusions": {
+   "file": "scripts/33_cellhint_replication.py",
+   "lines": [
+    106,
+    126
+   ],
+   "text": [
+    "# 9 TS-independent CellHint tissue dataset IDs (Census IDs)",
+    "# Collection ID (Discover): 854c0855-23ad-4362-8b77-6b1639e7a9fc",
+    "# Census collection_name: \"Automatic cell-type harmonization and integration",
+    "#   across Human Cell Atlas datasets\"",
+    "# NOTE: Census dataset_ids differ from Discover API dataset ids.",
+    "TS_INDEPENDENT_DATASETS = {",
+    "    \"Heart\": \"364bd0c7-f7fd-48ed-99c1-ae26872b1042\",",
+    "    \"Hippocampus\": \"74014ef8-d2d0-4cbc-8ba2-037f30753ffd\",",
+    "    \"Blood\": \"d86edd6a-4b5d-437a-ad80-1fd976a5e23a\",",
+    "    \"Lung\": \"493a8b60-d676-44d1-b022-d14c1ad0b36c\",",
+    "    \"Intestine\": \"cbec7853-d996-4493-bbf8-5d82857a4e51\",",
+    "    \"Liver\": \"1d89d081-f43d-401a-be76-bd6ef9259f4e\",",
+    "    \"Kidney\": \"f95d8919-1f2a-405f-8776-bfecc0ab0f3f\",",
+    "    \"Lymph_node\": \"ec062e17-ed4b-41a5-b13a-4712b6de5543\",",
+    "    \"Pancreas\": \"31f657dc-1875-4c4b-a5ca-ce63b3ef3a82\",",
+    "}",
+    "",
+    "# Excluded tissues (contain Tabula Sapiens data):",
+    "#   Skeletal_muscle: 15d374d6-0dfd-4d8e-ade7-81f73dc921ee",
+    "#   Spleen:          72f4798d-ba94-48ec-be01-9bb8a1f11f56",
+    "#   Bone_marrow:     a20e2f2a-e171-450a-8ddc-8935c2977ad6"
+   ]
+  },
+  "ts_donor_list_for_the_scripts_own_check": {
+   "file": "scripts/33_cellhint_replication.py",
+   "lines": [
+    305,
+    316
+   ],
+   "text": [
+    "    # --- Load TS donor list for exclusion verification ---",
+    "    print(\"\\nLoading Tabula Sapiens donor list for overlap check...\")",
+    "    ts_donors = set()",
+    "    if HUMAN_QC_PATH.exists():",
+    "        human_qc = ad.read_h5ad(HUMAN_QC_PATH, backed=\"r\")",
+    "        if \"donor_id\" in human_qc.obs.columns:",
+    "            ts_donors = set(human_qc.obs[\"donor_id\"].unique())",
+    "            print(f\"  TS donors: {len(ts_donors)}\")",
+    "        human_qc.file.close()",
+    "        del human_qc",
+    "    else:",
+    "        print(f\"  WARNING: {HUMAN_QC_PATH} not found, cannot verify donor overlap\")"
+   ]
+  },
+  "the_scripts_own_donor_check": {
+   "file": "scripts/33_cellhint_replication.py",
+   "lines": [
+    394,
+    405
+   ],
+   "text": [
+    "        # 2. Check donor overlap with Tabula Sapiens",
+    "        if ts_donors and \"donor_id\" in obs_df.columns:",
+    "            ch_donors = set(obs_df[\"donor_id\"].dropna().unique())",
+    "            overlap = ts_donors & ch_donors",
+    "            if overlap:",
+    "                print(",
+    "                    f\"  *** WARNING: {len(overlap)} donors overlap with TS: \"",
+    "                    f\"{sorted(overlap)[:5]} ***\"",
+    "                )",
+    "                ts_donor_overlaps[tissue] = sorted(overlap)",
+    "            else:",
+    "                print(f\"  Donor overlap with TS: 0 (clean)\")"
+   ]
+  },
+  "per_dataset_obs_filter": {
+   "file": "scripts/33_cellhint_replication.py",
+   "lines": [
+    381,
+    387
+   ],
+   "text": [
+    "        try:",
+    "            obs_df = cellxgene_census.get_obs(",
+    "                census,",
+    "                \"Homo sapiens\",",
+    "                value_filter=f\"dataset_id == '{ds_id}'\",",
+    "                column_names=[\"soma_joinid\", \"cell_type\", \"tissue\", \"donor_id\"],",
+    "            )"
+   ]
+  },
+  "label_written_to_the_result_file": {
+   "file": "scripts/33_cellhint_replication.py",
+   "lines": [
+    818,
+    823
+   ],
+   "text": [
+    "        \"dataset\": {",
+    "            \"name\": \"CellHint (Xu et al., Cell 2023)\",",
+    "            \"source\": \"CELLxGENE Census (TS-independent subset)\",",
+    "            \"n_tissues\": 9,",
+    "            \"ts_independent\": True,",
+    "        },"
+   ]
+  },
+  "summary": "The subset is a hard-coded list of nine Census dataset_id values (TS_INDEPENDENT_DATASETS); each dataset is read whole with the filter dataset_id == '<id>'. Three CellHint datasets are left out by not being in the list; the comment gives the reason. No filter on donor_id, collection or is_primary_data is applied to the cells. The script's own donor check compares against the donors in data/phase1/human_qc.h5ad if that file exists; it warns and skips otherwise, and only prints and records overlaps, it removes nothing. The strings 'TS-independent subset' and ts_independent = True in cellhint_replication.json are literals.",
+  "human_qc_h5ad_exists_on_this_machine": false
+ },
+ "step1_source_datasets": [
+  {
+   "dataset_id": "364bd0c7-f7fd-48ed-99c1-ae26872b1042",
+   "dataset_title": "Heart",
+   "collection_id": "854c0855-23ad-4362-8b77-6b1639e7a9fc",
+   "collection_name": "Automatic cell-type harmonization and integration across Human Cell Atlas datasets",
+   "collection_doi": "10.1016/j.cell.2023.11.026",
+   "collection_doi_label": "Xu et al. (2023) Cell",
+   "dataset_version_id": "ae536414-6fb1-4935-b6b6-b81c3d7d4811",
+   "citation": "Publication: https://doi.org/10.1016/j.cell.2023.11.026 Dataset Version: https://datasets.cellxgene.cziscience.com/ae536414-6fb1-4935-b6b6-b81c3d7d4811.h5ad curated and distributed by CZ CELLxGENE Discover in Collection: https://cellxgene.cziscience.com/collections/854c0855-23ad-4362-8b77-6b1639e7a9fc",
+   "dataset_total_cell_count": 931012,
+   "script_label": "Heart",
+   "cells_in_dataset_census_obs": 931012,
+   "donors_in_dataset_census_obs": 50,
+   "cells_selected_before_qc": 42229,
+   "cells_used_after_qc": 40400,
+   "cells_used_in_the_15_matched_types": 22982,
+   "donors_among_cells_used": 50,
+   "soma_joinid_range_of_dataset": [
+    82379239,
+    83310250
+   ],
+   "soma_joinid_range_is_one_contiguous_block": true,
+   "in_tabula_sapiens_collection": false
+  },
+  {
+   "dataset_id": "74014ef8-d2d0-4cbc-8ba2-037f30753ffd",
+   "dataset_title": "Hippocampus",
+   "collection_id": "854c0855-23ad-4362-8b77-6b1639e7a9fc",
+   "collection_name": "Automatic cell-type harmonization and integration across Human Cell Atlas datasets",
+   "collection_doi": "10.1016/j.cell.2023.11.026",
+   "collection_doi_label": "Xu et al. (2023) Cell",
+   "dataset_version_id": "f5d29727-b197-4ff6-8012-692d3121d865",
+   "citation": "Publication: https://doi.org/10.1016/j.cell.2023.11.026 Dataset Version: https://datasets.cellxgene.cziscience.com/f5d29727-b197-4ff6-8012-692d3121d865.h5ad curated and distributed by CZ CELLxGENE Discover in Collection: https://cellxgene.cziscience.com/collections/854c0855-23ad-4362-8b77-6b1639e7a9fc",
+   "dataset_total_cell_count": 676845,
+   "script_label": "Hippocampus",
+   "cells_in_dataset_census_obs": 676845,
+   "donors_in_dataset_census_obs": 17,
+   "cells_selected_before_qc": 26898,
+   "cells_used_after_qc": 26720,
+   "cells_used_in_the_15_matched_types": 11086,
+   "donors_among_cells_used": 17,
+   "soma_joinid_range_of_dataset": [
+    122905232,
+    123582076
+   ],
+   "soma_joinid_range_is_one_contiguous_block": true,
+   "in_tabula_sapiens_collection": false
+  },
+  {
+   "dataset_id": "d86edd6a-4b5d-437a-ad80-1fd976a5e23a",
+   "dataset_title": "Blood",
+   "collection_id": "854c0855-23ad-4362-8b77-6b1639e7a9fc",
+   "collection_name": "Automatic cell-type harmonization and integration across Human Cell Atlas datasets",
+   "collection_doi": "10.1016/j.cell.2023.11.026",
+   "collection_doi_label": "Xu et al. (2023) Cell",
+   "dataset_version_id": "d80b69a7-4b37-4c00-8d46-e0c311c6d850",
+   "citation": "Publication: https://doi.org/10.1016/j.cell.2023.11.026 Dataset Version: https://datasets.cellxgene.cziscience.com/d80b69a7-4b37-4c00-8d46-e0c311c6d850.h5ad curated and distributed by CZ CELLxGENE Discover in Collection: https://cellxgene.cziscience.com/collections/854c0855-23ad-4362-8b77-6b1639e7a9fc",
+   "dataset_total_cell_count": 335916,
+   "script_label": "Blood",
+   "cells_in_dataset_census_obs": 335916,
+   "donors_in_dataset_census_obs": 65,
+   "cells_selected_before_qc": 35570,
+   "cells_used_after_qc": 35472,
+   "cells_used_in_the_15_matched_types": 35472,
+   "donors_among_cells_used": 65,
+   "soma_joinid_range_of_dataset": [
+    42711131,
+    43047046
+   ],
+   "soma_joinid_range_is_one_contiguous_block": true,
+   "in_tabula_sapiens_collection": false
+  },
+  {
+   "dataset_id": "493a8b60-d676-44d1-b022-d14c1ad0b36c",
+   "dataset_title": "Lung",
+   "collection_id": "854c0855-23ad-4362-8b77-6b1639e7a9fc",
+   "collection_name": "Automatic cell-type harmonization and integration across Human Cell Atlas datasets",
+   "collection_doi": "10.1016/j.cell.2023.11.026",
+   "collection_doi_label": "Xu et al. (2023) Cell",
+   "dataset_version_id": "018a8104-6273-4114-b24d-efd15478cea8",
+   "citation": "Publication: https://doi.org/10.1016/j.cell.2023.11.026 Dataset Version: https://datasets.cellxgene.cziscience.com/018a8104-6273-4114-b24d-efd15478cea8.h5ad curated and distributed by CZ CELLxGENE Discover in Collection: https://cellxgene.cziscience.com/collections/854c0855-23ad-4362-8b77-6b1639e7a9fc",
+   "dataset_total_cell_count": 318426,
+   "script_label": "Lung",
+   "cells_in_dataset_census_obs": 318426,
+   "donors_in_dataset_census_obs": 43,
+   "cells_selected_before_qc": 60534,
+   "cells_used_after_qc": 59099,
+   "cells_used_in_the_15_matched_types": 51432,
+   "donors_among_cells_used": 43,
+   "soma_joinid_range_of_dataset": [
+    51213796,
+    51532221
+   ],
+   "soma_joinid_range_is_one_contiguous_block": true,
+   "in_tabula_sapiens_collection": false
+  },
+  {
+   "dataset_id": "cbec7853-d996-4493-bbf8-5d82857a4e51",
+   "dataset_title": "Intestine",
+   "collection_id": "854c0855-23ad-4362-8b77-6b1639e7a9fc",
+   "collection_name": "Automatic cell-type harmonization and integration across Human Cell Atlas datasets",
+   "collection_doi": "10.1016/j.cell.2023.11.026",
+   "collection_doi_label": "Xu et al. (2023) Cell",
+   "dataset_version_id": "14f8def5-649c-4e40-bcc7-e4004e30933d",
+   "citation": "Publication: https://doi.org/10.1016/j.cell.2023.11.026 Dataset Version: https://datasets.cellxgene.cziscience.com/14f8def5-649c-4e40-bcc7-e4004e30933d.h5ad curated and distributed by CZ CELLxGENE Discover in Collection: https://cellxgene.cziscience.com/collections/854c0855-23ad-4362-8b77-6b1639e7a9fc",
+   "dataset_total_cell_count": 263275,
+   "script_label": "Intestine",
+   "cells_in_dataset_census_obs": 263275,
+   "donors_in_dataset_census_obs": 26,
+   "cells_selected_before_qc": 45372,
+   "cells_used_after_qc": 37354,
+   "cells_used_in_the_15_matched_types": 34486,
+   "donors_among_cells_used": 26,
+   "soma_joinid_range_of_dataset": [
+    35712308,
+    35975582
+   ],
+   "soma_joinid_range_is_one_contiguous_block": true,
+   "in_tabula_sapiens_collection": false
+  },
+  {
+   "dataset_id": "1d89d081-f43d-401a-be76-bd6ef9259f4e",
+   "dataset_title": "Liver",
+   "collection_id": "854c0855-23ad-4362-8b77-6b1639e7a9fc",
+   "collection_name": "Automatic cell-type harmonization and integration across Human Cell Atlas datasets",
+   "collection_doi": "10.1016/j.cell.2023.11.026",
+   "collection_doi_label": "Xu et al. (2023) Cell",
+   "dataset_version_id": "6e7d3489-8aa7-4e6a-befe-ec5ad5a72286",
+   "citation": "Publication: https://doi.org/10.1016/j.cell.2023.11.026 Dataset Version: https://datasets.cellxgene.cziscience.com/6e7d3489-8aa7-4e6a-befe-ec5ad5a72286.h5ad curated and distributed by CZ CELLxGENE Discover in Collection: https://cellxgene.cziscience.com/collections/854c0855-23ad-4362-8b77-6b1639e7a9fc",
+   "dataset_total_cell_count": 259678,
+   "script_label": "Liver",
+   "cells_in_dataset_census_obs": 259678,
+   "donors_in_dataset_census_obs": 36,
+   "cells_selected_before_qc": 56167,
+   "cells_used_after_qc": 51394,
+   "cells_used_in_the_15_matched_types": 47971,
+   "donors_among_cells_used": 36,
+   "soma_joinid_range_of_dataset": [
+    38197593,
+    38457270
+   ],
+   "soma_joinid_range_is_one_contiguous_block": true,
+   "in_tabula_sapiens_collection": false
+  },
+  {
+   "dataset_id": "f95d8919-1f2a-405f-8776-bfecc0ab0f3f",
+   "dataset_title": "Kidney",
+   "collection_id": "854c0855-23ad-4362-8b77-6b1639e7a9fc",
+   "collection_name": "Automatic cell-type harmonization and integration across Human Cell Atlas datasets",
+   "collection_doi": "10.1016/j.cell.2023.11.026",
+   "collection_doi_label": "Xu et al. (2023) Cell",
+   "dataset_version_id": "26d15fe5-5e25-4649-bdf1-07814871ffd1",
+   "citation": "Publication: https://doi.org/10.1016/j.cell.2023.11.026 Dataset Version: https://datasets.cellxgene.cziscience.com/26d15fe5-5e25-4649-bdf1-07814871ffd1.h5ad curated and distributed by CZ CELLxGENE Discover in Collection: https://cellxgene.cziscience.com/collections/854c0855-23ad-4362-8b77-6b1639e7a9fc",
+   "dataset_total_cell_count": 194504,
+   "script_label": "Kidney",
+   "cells_in_dataset_census_obs": 194504,
+   "donors_in_dataset_census_obs": 62,
+   "cells_selected_before_qc": 32254,
+   "cells_used_after_qc": 22591,
+   "cells_used_in_the_15_matched_types": 22591,
+   "donors_among_cells_used": 62,
+   "soma_joinid_range_of_dataset": [
+    30579029,
+    30773532
+   ],
+   "soma_joinid_range_is_one_contiguous_block": true,
+   "in_tabula_sapiens_collection": false
+  },
+  {
+   "dataset_id": "ec062e17-ed4b-41a5-b13a-4712b6de5543",
+   "dataset_title": "Lymph_node",
+   "collection_id": "854c0855-23ad-4362-8b77-6b1639e7a9fc",
+   "collection_name": "Automatic cell-type harmonization and integration across Human Cell Atlas datasets",
+   "collection_doi": "10.1016/j.cell.2023.11.026",
+   "collection_doi_label": "Xu et al. (2023) Cell",
+   "dataset_version_id": "5e271d25-febb-41f8-8b18-72cfa2139494",
+   "citation": "Publication: https://doi.org/10.1016/j.cell.2023.11.026 Dataset Version: https://datasets.cellxgene.cziscience.com/5e271d25-febb-41f8-8b18-72cfa2139494.h5ad curated and distributed by CZ CELLxGENE Discover in Collection: https://cellxgene.cziscience.com/collections/854c0855-23ad-4362-8b77-6b1639e7a9fc",
+   "dataset_total_cell_count": 124440,
+   "script_label": "Lymph_node",
+   "cells_in_dataset_census_obs": 124440,
+   "donors_in_dataset_census_obs": 22,
+   "cells_selected_before_qc": 22766,
+   "cells_used_after_qc": 21950,
+   "cells_used_in_the_15_matched_types": 21881,
+   "donors_among_cells_used": 22,
+   "soma_joinid_range_of_dataset": [
+    23953281,
+    24077720
+   ],
+   "soma_joinid_range_is_one_contiguous_block": true,
+   "in_tabula_sapiens_collection": false
+  },
+  {
+   "dataset_id": "31f657dc-1875-4c4b-a5ca-ce63b3ef3a82",
+   "dataset_title": "Pancreas",
+   "collection_id": "854c0855-23ad-4362-8b77-6b1639e7a9fc",
+   "collection_name": "Automatic cell-type harmonization and integration across Human Cell Atlas datasets",
+   "collection_doi": "10.1016/j.cell.2023.11.026",
+   "collection_doi_label": "Xu et al. (2023) Cell",
+   "dataset_version_id": "72e6a74d-8804-4305-81d7-a12b93f2ac0d",
+   "citation": "Publication: https://doi.org/10.1016/j.cell.2023.11.026 Dataset Version: https://datasets.cellxgene.cziscience.com/72e6a74d-8804-4305-81d7-a12b93f2ac0d.h5ad curated and distributed by CZ CELLxGENE Discover in Collection: https://cellxgene.cziscience.com/collections/854c0855-23ad-4362-8b77-6b1639e7a9fc",
+   "dataset_total_cell_count": 121916,
+   "script_label": "Pancreas",
+   "cells_in_dataset_census_obs": 121916,
+   "donors_in_dataset_census_obs": 20,
+   "cells_selected_before_qc": 2657,
+   "cells_used_after_qc": 2534,
+   "cells_used_in_the_15_matched_types": 2534,
+   "donors_among_cells_used": 18,
+   "soma_joinid_range_of_dataset": [
+    20492585,
+    20614500
+   ],
+   "soma_joinid_range_is_one_contiguous_block": true,
+   "in_tabula_sapiens_collection": false
+  }
+ ],
+ "step1_deposited_inventory_field_ts_donor_overlaps": {},
+ "step1_matched_types": [
+  "B cell",
+  "CD4-positive, alpha-beta T cell",
+  "CD8-positive, alpha-beta T cell",
+  "T cell",
+  "endothelial cell",
+  "epithelial cell",
+  "fibroblast",
+  "hepatocyte",
+  "macrophage",
+  "monocyte",
+  "myeloid dendritic cell",
+  "natural killer cell",
+  "neutrophil",
+  "plasma cell",
+  "smooth muscle cell"
+ ],
+ "consistency_of_on_disk_cells_with_census": {
+  "used_cells": 297514,
+  "used_cells_found_in_census_obs_of_the_nine": 297514,
+  "donor_id_on_disk_equals_census": true,
+  "dataset_on_disk_equals_census": true,
+  "primary_cells": 62708,
+  "primary_cells_found_in_ts_all_cells_obs": 62708,
+  "primary_cells_dataset_ids": {
+   "53d208b0-2cfd-4366-9866-c3c6114081bc": 62708
+  }
+ },
+ "step2_collection_test": {
+  "tabula_sapiens_dataset": {
+   "dataset_id": "53d208b0-2cfd-4366-9866-c3c6114081bc",
+   "dataset_title": "Tabula Sapiens - All Cells",
+   "collection_id": "e5f58829-1a66-40b5-a624-9046778e74f5",
+   "collection_name": "Tabula Sapiens",
+   "collection_doi": "10.1126/science.abl4896",
+   "collection_doi_label": "The Tabula Sapiens Consortium* et al. (2022) Science",
+   "dataset_version_id": "5a495302-b7cd-4bf9-853e-95627b00bb03",
+   "citation": "Publication: https://doi.org/10.1126/science.abl4896 Dataset Version: https://datasets.cellxgene.cziscience.com/5a495302-b7cd-4bf9-853e-95627b00bb03.h5ad curated and distributed by CZ CELLxGENE Discover in Collection: https://cellxgene.cziscience.com/collections/e5f58829-1a66-40b5-a624-9046778e74f5",
+   "dataset_total_cell_count": 1136218
+  },
+  "tabula_sapiens_collection_id": "e5f58829-1a66-40b5-a624-9046778e74f5",
+  "tabula_sapiens_collection_name": "Tabula Sapiens",
+  "n_datasets_in_tabula_sapiens_collection": 35,
+  "datasets_in_tabula_sapiens_collection": [
+   {
+    "dataset_id": "53d208b0-2cfd-4366-9866-c3c6114081bc",
+    "dataset_title": "Tabula Sapiens - All Cells",
+    "dataset_total_cell_count": 1136218
+   },
+   {
+    "dataset_id": "e5c63d94-593c-4338-a489-e1048599e751",
+    "dataset_title": "Tabula Sapiens - Bladder",
+    "dataset_total_cell_count": 66385
+   },
+   {
+    "dataset_id": "983d5ec9-40e8-4512-9e65-a572a9c486cb",
+    "dataset_title": "Tabula Sapiens - Blood",
+    "dataset_total_cell_count": 85233
+   },
+   {
+    "dataset_id": "4f1555bc-4664-46c3-a606-78d34dd10d92",
+    "dataset_title": "Tabula Sapiens - Bone_Marrow",
+    "dataset_total_cell_count": 27112
+   },
+   {
+    "dataset_id": "d45aca3a-ddb8-4185-a462-eff1e0c7af2e",
+    "dataset_title": "Tabula Sapiens - Ear",
+    "dataset_total_cell_count": 3055
+   },
+   {
+    "dataset_id": "5a11f879-d1ef-458a-910c-9b0bdfca5ebf",
+    "dataset_title": "Tabula Sapiens - Endothelium",
+    "dataset_total_cell_count": 73195
+   },
+   {
+    "dataset_id": "97a17473-e2b1-4f31-a544-44a60773e2dd",
+    "dataset_title": "Tabula Sapiens - Epithelium",
+    "dataset_total_cell_count": 228032
+   },
+   {
+    "dataset_id": "a0754256-f44b-4c4a-962c-a552e47d3fdc",
+    "dataset_title": "Tabula Sapiens - Eye",
+    "dataset_total_cell_count": 34273
+   },
+   {
+    "dataset_id": "5e5e7a2f-8f1c-42ac-90dc-b4f80f38e84c",
+    "dataset_title": "Tabula Sapiens - Fat",
+    "dataset_total_cell_count": 94415
+   },
+   {
+    "dataset_id": "b806712d-18b0-454c-a0fe-9909159e07c7",
+    "dataset_title": "Tabula Sapiens - Germline",
+    "dataset_total_cell_count": 7276
+   },
+   {
+    "dataset_id": "e6a11140-2545-46bc-929e-da243eed2cae",
+    "dataset_title": "Tabula Sapiens - Heart",
+    "dataset_total_cell_count": 25832
+   },
+   {
+    "dataset_id": "c5d88abe-f23a-45fa-a534-788985e93dad",
+    "dataset_title": "Tabula Sapiens - Immune",
+    "dataset_total_cell_count": 592317
+   },
+   {
+    "dataset_id": "2423ce2c-3149-4cca-a2ff-cf682ea29b5f",
+    "dataset_title": "Tabula Sapiens - Kidney",
+    "dataset_total_cell_count": 11376
+   },
+   {
+    "dataset_id": "7357cee7-9f7f-4ab0-8cec-90de8f047e38",
+    "dataset_title": "Tabula Sapiens - Large_Intestine",
+    "dataset_total_cell_count": 30084
+   },
+   {
+    "dataset_id": "6d41668c-168c-4500-b06a-4674ccf3e19d",
+    "dataset_title": "Tabula Sapiens - Liver",
+    "dataset_total_cell_count": 22214
+   },
+   {
+    "dataset_id": "0d2ee4ac-05ee-40b2-afb6-ebb584caa867",
+    "dataset_title": "Tabula Sapiens - Lung",
+    "dataset_total_cell_count": 65847
+   },
+   {
+    "dataset_id": "18eb630b-a754-4111-8cd4-c24ec80aa5ec",
+    "dataset_title": "Tabula Sapiens - Lymph_Node",
+    "dataset_total_cell_count": 129062
+   },
+   {
+    "dataset_id": "2ba40233-8576-4dec-a5f1-2adfa115e2dc",
+    "dataset_title": "Tabula Sapiens - Mammary",
+    "dataset_total_cell_count": 30936
+   },
+   {
+    "dataset_id": "1c9eb291-6d31-47e1-96b2-129b5e1ae64f",
+    "dataset_title": "Tabula Sapiens - Muscle",
+    "dataset_total_cell_count": 46772
+   },
+   {
+    "dataset_id": "6e4acdae-59ef-452b-a6d4-260cba368586",
+    "dataset_title": "Tabula Sapiens - Neural",
+    "dataset_total_cell_count": 2685
+   },
+   {
+    "dataset_id": "bb78adbb-1428-4468-bad0-63602bb974e9",
+    "dataset_title": "Tabula Sapiens - Ovary",
+    "dataset_total_cell_count": 48951
+   },
+   {
+    "dataset_id": "ff45e623-7f5f-46e3-b47d-56be0341f66b",
+    "dataset_title": "Tabula Sapiens - Pancreas",
+    "dataset_total_cell_count": 14140
+   },
+   {
+    "dataset_id": "d77ec7d6-ef2e-49d6-9e79-05b7f8881484",
+    "dataset_title": "Tabula Sapiens - Prostate",
+    "dataset_total_cell_count": 21030
+   },
+   {
+    "dataset_id": "f01bdd17-4902-40f5-86e3-240d66dd2587",
+    "dataset_title": "Tabula Sapiens - Salivary_Gland",
+    "dataset_total_cell_count": 39821
+   },
+   {
+    "dataset_id": "0041b9c3-6a49-4bf7-8514-9bc7190067a7",
+    "dataset_title": "Tabula Sapiens - Skin",
+    "dataset_total_cell_count": 17786
+   },
+   {
+    "dataset_id": "a357414d-2042-4eb5-95f0-c58604a18bdd",
+    "dataset_title": "Tabula Sapiens - Small_Intestine",
+    "dataset_total_cell_count": 42036
+   },
+   {
+    "dataset_id": "cee11228-9f0b-4e57-afe2-cfe15ee56312",
+    "dataset_title": "Tabula Sapiens - Spleen",
+    "dataset_total_cell_count": 70448
+   },
+   {
+    "dataset_id": "9ba03780-4b13-44bc-a7d3-ce532ea0a856",
+    "dataset_title": "Tabula Sapiens - Stomach",
+    "dataset_total_cell_count": 33064
+   },
+   {
+    "dataset_id": "a68b64d8-aee3-4947-81b7-36b8fe5a44d2",
+    "dataset_title": "Tabula Sapiens - Stromal",
+    "dataset_total_cell_count": 232684
+   },
+   {
+    "dataset_id": "ec6ef004-5f30-4a40-b282-980cca20a561",
+    "dataset_title": "Tabula Sapiens - Testis",
+    "dataset_total_cell_count": 7513
+   },
+   {
+    "dataset_id": "0ced5e76-6040-47ff-8a72-93847965afc0",
+    "dataset_title": "Tabula Sapiens - Thymus",
+    "dataset_total_cell_count": 42729
+   },
+   {
+    "dataset_id": "55cf0ea3-9d2b-4294-871e-bb4b49a79fc7",
+    "dataset_title": "Tabula Sapiens - Tongue",
+    "dataset_total_cell_count": 38754
+   },
+   {
+    "dataset_id": "d8732da6-8d1d-42d9-b625-f2416c30054b",
+    "dataset_title": "Tabula Sapiens - Trachea",
+    "dataset_total_cell_count": 22671
+   },
+   {
+    "dataset_id": "6ec405bb-4727-4c6d-ab4e-01fe489af7ea",
+    "dataset_title": "Tabula Sapiens - Uterus",
+    "dataset_total_cell_count": 22029
+   },
+   {
+    "dataset_id": "a2d4d33e-4c62-4361-b80a-9be53d2e50e8",
+    "dataset_title": "Tabula Sapiens - Vasculature",
+    "dataset_total_cell_count": 42650
+   }
+  ],
+  "cellhint_collection_ids_of_the_nine": [
+   "854c0855-23ad-4362-8b77-6b1639e7a9fc"
+  ],
+  "cellhint_collection_names_of_the_nine": [
+   "Automatic cell-type harmonization and integration across Human Cell Atlas datasets"
+  ],
+  "cellhint_datasets_in_tabula_sapiens_collection": [],
+  "n_cellhint_datasets_in_tabula_sapiens_collection": 0,
+  "any_dataset_id_shared_between_the_nine_and_the_ts_collection": false
+ },
+ "step3_donor_test": {
+  "definition": "exact string equality of donor_id; the PLAN test is the cells used (level B; level A is its subset that enters the 15-type comparison) against every cell of the Tabula Sapiens dataset",
+  "tabula_sapiens_all_cells": {
+   "cells": 1136218,
+   "distinct_donor_id": 24,
+   "donor_ids": [
+    "TSP1",
+    "TSP10",
+    "TSP11",
+    "TSP12",
+    "TSP13",
+    "TSP14",
+    "TSP15",
+    "TSP17",
+    "TSP19",
+    "TSP2",
+    "TSP20",
+    "TSP21",
+    "TSP25",
+    "TSP26",
+    "TSP27",
+    "TSP28",
+    "TSP3",
+    "TSP30",
+    "TSP4",
+    "TSP5",
+    "TSP6",
+    "TSP7",
+    "TSP8",
+    "TSP9"
+   ],
+   "sex_by_donor": {
+    "TSP1": [
+     "female"
+    ],
+    "TSP10": [
+     "male"
+    ],
+    "TSP11": [
+     "male"
+    ],
+    "TSP12": [
+     "male"
+    ],
+    "TSP13": [
+     "male"
+    ],
+    "TSP14": [
+     "male"
+    ],
+    "TSP15": [
+     "male"
+    ],
+    "TSP17": [
+     "male"
+    ],
+    "TSP19": [
+     "female"
+    ],
+    "TSP2": [
+     "female"
+    ],
+    "TSP20": [
+     "female"
+    ],
+    "TSP21": [
+     "female"
+    ],
+    "TSP25": [
+     "male"
+    ],
+    "TSP26": [
+     "female"
+    ],
+    "TSP27": [
+     "female"
+    ],
+    "TSP28": [
+     "female"
+    ],
+    "TSP3": [
+     "female"
+    ],
+    "TSP30": [
+     "female"
+    ],
+    "TSP4": [
+     "female"
+    ],
+    "TSP5": [
+     "female"
+    ],
+    "TSP6": [
+     "male"
+    ],
+    "TSP7": [
+     "female"
+    ],
+    "TSP8": [
+     "male"
+    ],
+    "TSP9": [
+     "male"
+    ]
+   },
+   "cells_by_donor": {
+    "TSP1": 46507,
+    "TSP10": 25123,
+    "TSP11": 2552,
+    "TSP12": 12047,
+    "TSP13": 461,
+    "TSP14": 213530,
+    "TSP15": 6048,
+    "TSP17": 2114,
+    "TSP19": 7888,
+    "TSP2": 146849,
+    "TSP20": 9575,
+    "TSP21": 158024,
+    "TSP25": 178610,
+    "TSP26": 13537,
+    "TSP27": 137422,
+    "TSP28": 21791,
+    "TSP3": 4228,
+    "TSP30": 20066,
+    "TSP4": 26122,
+    "TSP5": 2876,
+    "TSP6": 12606,
+    "TSP7": 61205,
+    "TSP8": 19980,
+    "TSP9": 7057
+   },
+   "assay_counts": {
+    "10x 3' v3": 1025717,
+    "10x 5' v2": 67331,
+    "Smart-seq2": 41501,
+    "Smart-seq3": 1669
+   }
+  },
+  "tabula_sapiens_primary_cells": {
+   "cells": 62708,
+   "distinct_donor_id": 24,
+   "donor_ids": [
+    "TSP1",
+    "TSP10",
+    "TSP11",
+    "TSP12",
+    "TSP13",
+    "TSP14",
+    "TSP15",
+    "TSP17",
+    "TSP19",
+    "TSP2",
+    "TSP20",
+    "TSP21",
+    "TSP25",
+    "TSP26",
+    "TSP27",
+    "TSP28",
+    "TSP3",
+    "TSP30",
+    "TSP4",
+    "TSP5",
+    "TSP6",
+    "TSP7",
+    "TSP8",
+    "TSP9"
+   ],
+   "all_in_ts_all_cells_donors": true
+  },
+  "cellhint_levels": {
+   "A_cells_used_in_the_15_matched_types": {
+    "cellhint_cells": 250435,
+    "cellhint_distinct_donor_id": 320,
+    "shared_with_ts_all_cells_dataset": [],
+    "n_shared_with_ts_all_cells_dataset": 0,
+    "shared_with_ts_primary_cells": [],
+    "n_shared_with_ts_primary_cells": 0,
+    "extra_matches_after_label_normalisation": []
+   },
+   "B_cells_used_after_qc_all_22_types": {
+    "cellhint_cells": 297514,
+    "cellhint_distinct_donor_id": 320,
+    "shared_with_ts_all_cells_dataset": [],
+    "n_shared_with_ts_all_cells_dataset": 0,
+    "shared_with_ts_primary_cells": [],
+    "n_shared_with_ts_primary_cells": 0,
+    "extra_matches_after_label_normalisation": []
+   },
+   "C_cells_selected_before_qc": {
+    "cellhint_cells": 324447,
+    "cellhint_distinct_donor_id": 321,
+    "shared_with_ts_all_cells_dataset": [],
+    "n_shared_with_ts_all_cells_dataset": 0,
+    "shared_with_ts_primary_cells": [],
+    "n_shared_with_ts_primary_cells": 0,
+    "extra_matches_after_label_normalisation": []
+   },
+   "D_every_cell_of_the_nine_datasets": {
+    "cellhint_cells": 3226012,
+    "cellhint_distinct_donor_id": 322,
+    "shared_with_ts_all_cells_dataset": [],
+    "n_shared_with_ts_all_cells_dataset": 0,
+    "shared_with_ts_primary_cells": [],
+    "n_shared_with_ts_primary_cells": 0,
+    "extra_matches_after_label_normalisation": []
+   }
+  },
+  "cellhint_donor_ids_of_cells_used": [
+   "001C",
+   "002C",
+   "003C",
+   "034C",
+   "065C",
+   "081C",
+   "084C",
+   "092C",
+   "098C",
+   "1",
+   "1221",
+   "133C",
+   "1372C",
+   "137C",
+   "1600",
+   "160C",
+   "1666",
+   "1681",
+   "1702",
+   "1708",
+   "1723",
+   "18-142",
+   "18-162",
+   "18-312",
+   "192C",
+   "2",
+   "20-649_N",
+   "20-668_N",
+   "20-687_N",
+   "20-688_N",
+   "208C",
+   "218C",
+   "21_015",
+   "21_016",
+   "21_019",
+   "21_020",
+   "222C",
+   "226C",
+   "244C",
+   "253C",
+   "290b",
+   "296C",
+   "298c",
+   "3",
+   "301",
+   "302C",
+   "304",
+   "308",
+   "309",
+   "310",
+   "311",
+   "315",
+   "325",
+   "343B",
+   "3499",
+   "3504",
+   "3535",
+   "356C",
+   "3593",
+   "3613",
+   "367C",
+   "368C",
+   "388C",
+   "396C",
+   "439C",
+   "454C",
+   "465C",
+   "483C",
+   "484C",
+   "56-ref",
+   "57-ref",
+   "582C",
+   "621B",
+   "637C",
+   "640C",
+   "A26 (386C)",
+   "A29 (390C)",
+   "A30 (398B)",
+   "A31",
+   "A32 (411C)",
+   "A33 (414C)",
+   "A34 (417C)",
+   "A35",
+   "A36",
+   "A37",
+   "A38 (432C)",
+   "A39 (440C)",
+   "A40",
+   "A43",
+   "A44",
+   "A47",
+   "A52",
+   "AFES365",
+   "AFES448",
+   "AN1",
+   "AN11",
+   "AN12",
+   "AN13",
+   "AN14",
+   "AN2",
+   "AN3",
+   "AN5",
+   "AN6",
+   "AN7",
+   "AN9",
+   "BP1",
+   "C41",
+   "C58",
+   "C70",
+   "C72",
+   "CV0902",
+   "CV0904",
+   "CV0911",
+   "CV0915",
+   "CV0917",
+   "CV0926",
+   "CV0929",
+   "CV0934",
+   "CV0939",
+   "CV0940",
+   "CV0944",
+   "Case56",
+   "Case57",
+   "Case67",
+   "Case76",
+   "Case82",
+   "D1",
+   "D11",
+   "D2",
+   "D28",
+   "D29",
+   "D3",
+   "D30",
+   "D31",
+   "D4",
+   "D496",
+   "D5",
+   "D503",
+   "D6",
+   "D7",
+   "Donor 1",
+   "Donor 2",
+   "Donor 3",
+   "Donor1",
+   "Donor2",
+   "H02",
+   "H04",
+   "H06",
+   "H07",
+   "H10",
+   "H11",
+   "H13",
+   "H14",
+   "H16",
+   "H18",
+   "H18.30.002",
+   "H19.30.001",
+   "H19.30.002",
+   "H2",
+   "H21",
+   "H22",
+   "H23",
+   "H25",
+   "H3",
+   "H30",
+   "H33",
+   "H37",
+   "H38",
+   "H4",
+   "H5",
+   "H6",
+   "H7",
+   "HCA_29_ref",
+   "HCA_51_ref",
+   "HCA_54_ref",
+   "HCA_55_ref",
+   "HDCM5",
+   "HDCM7",
+   "HPAP022",
+   "HPAP026",
+   "HPAP035",
+   "HPAP036",
+   "HPAP037",
+   "HPAP040",
+   "HSB179",
+   "HSB181",
+   "HSB231",
+   "HSB237",
+   "HSB282",
+   "HSB628",
+   "H_ZC-11-292",
+   "KRP446",
+   "KRP460",
+   "KRP461",
+   "KRP462",
+   "MH8919176",
+   "MH8919177",
+   "MH8919178",
+   "MH8919179",
+   "MH8919226",
+   "MH8919227",
+   "MH8919282",
+   "MH8919283",
+   "MH8919332",
+   "MH8919333",
+   "N10",
+   "N11",
+   "N13",
+   "N15",
+   "N16",
+   "N17",
+   "N18",
+   "N20",
+   "N21",
+   "N46",
+   "N51",
+   "N8",
+   "P-HC001",
+   "P-HC002",
+   "P-HC003",
+   "P-HC004",
+   "P-HC005",
+   "P-HC006",
+   "P-HC007",
+   "P-HC008",
+   "P-HC009",
+   "P-HC010",
+   "P-HC011",
+   "P-HC012",
+   "P-HC013",
+   "P-HC014",
+   "P-HC015",
+   "P-HC016",
+   "P-HC017",
+   "P-HC018",
+   "P-HC019",
+   "P-HC020",
+   "P-HC021",
+   "P-HC022",
+   "P-HC023",
+   "P-HC024",
+   "P-HC025",
+   "P1",
+   "P17",
+   "P1TLH",
+   "P2TLH",
+   "P3TLH",
+   "P4TLH",
+   "P5TLH",
+   "P7",
+   "P8",
+   "PRE018-1",
+   "PRE019",
+   "PRE027",
+   "PRE038",
+   "PRE055-1",
+   "PRE062-1",
+   "PRE98sc",
+   "PRECISE-943776",
+   "PRECISE-945420",
+   "PRECISE165536-000-003N",
+   "PRECISE_023_N",
+   "PapRCC",
+   "R237",
+   "R239",
+   "R266",
+   "RCC1",
+   "RCC2",
+   "RCC3",
+   "Sample1153-EO1",
+   "Sample1153-EO2",
+   "Sample1153-EO3",
+   "Sample1157-EO1",
+   "Sample1157-EO2",
+   "Sample1157-EO3",
+   "Sample1158-EO1",
+   "Sample1158-EO2",
+   "Sample1158-EO3",
+   "Sample1162-EO1",
+   "Sample1162-EO2",
+   "TUM_13",
+   "TUM_25",
+   "TUM_C1",
+   "TWCM-10-68",
+   "TWCM-11-103",
+   "TWCM-11-104",
+   "TWCM-11-192",
+   "TWCM-11-256",
+   "TWCM-11-264",
+   "TWCM-11-41",
+   "TWCM-11-42",
+   "TWCM-11-74",
+   "TWCM-11-78",
+   "TWCM-11-82",
+   "TWCM-13-1",
+   "TWCM-13-101",
+   "TWCM-13-104",
+   "TWCM-13-132",
+   "TWCM-13-152",
+   "TWCM-13-168",
+   "TWCM-13-192",
+   "TWCM-13-36",
+   "TWCM-13-80",
+   "TWCM-13-96",
+   "TWCM-14-173",
+   "TxK1",
+   "TxK2",
+   "TxK3",
+   "TxK4",
+   "VHL_RCC",
+   "control_1",
+   "control_2",
+   "control_3",
+   "donor1",
+   "donor2",
+   "donor3",
+   "healthy_4",
+   "healthy_5",
+   "newcastle65",
+   "newcastle74"
+  ],
+  "cellhint_donor_ids_of_the_nine_datasets": [
+   "001C",
+   "002C",
+   "003C",
+   "034C",
+   "065C",
+   "081C",
+   "084C",
+   "092C",
+   "098C",
+   "1",
+   "1221",
+   "133C",
+   "1372C",
+   "137C",
+   "1600",
+   "160C",
+   "1666",
+   "1681",
+   "1702",
+   "1708",
+   "1723",
+   "18-142",
+   "18-162",
+   "18-312",
+   "192C",
+   "2",
+   "20-649_N",
+   "20-668_N",
+   "20-687_N",
+   "20-688_N",
+   "208C",
+   "218C",
+   "21_015",
+   "21_016",
+   "21_019",
+   "21_020",
+   "222C",
+   "226C",
+   "244C",
+   "253C",
+   "290b",
+   "296C",
+   "298c",
+   "3",
+   "301",
+   "302C",
+   "304",
+   "308",
+   "309",
+   "310",
+   "311",
+   "315",
+   "325",
+   "343B",
+   "3499",
+   "3504",
+   "3535",
+   "356C",
+   "3593",
+   "3613",
+   "367C",
+   "368C",
+   "388C",
+   "396C",
+   "439C",
+   "454C",
+   "465C",
+   "483C",
+   "484C",
+   "56-ref",
+   "57-ref",
+   "582C",
+   "621B",
+   "637C",
+   "640C",
+   "A26 (386C)",
+   "A29 (390C)",
+   "A30 (398B)",
+   "A31",
+   "A32 (411C)",
+   "A33 (414C)",
+   "A34 (417C)",
+   "A35",
+   "A36",
+   "A37",
+   "A38 (432C)",
+   "A39 (440C)",
+   "A40",
+   "A43",
+   "A44",
+   "A47",
+   "A52",
+   "AFES365",
+   "AFES448",
+   "AN1",
+   "AN11",
+   "AN12",
+   "AN13",
+   "AN14",
+   "AN2",
+   "AN3",
+   "AN5",
+   "AN6",
+   "AN7",
+   "AN9",
+   "BP1",
+   "C41",
+   "C58",
+   "C70",
+   "C72",
+   "CV0902",
+   "CV0904",
+   "CV0911",
+   "CV0915",
+   "CV0917",
+   "CV0926",
+   "CV0929",
+   "CV0934",
+   "CV0939",
+   "CV0940",
+   "CV0944",
+   "Case56",
+   "Case57",
+   "Case67",
+   "Case76",
+   "Case82",
+   "D1",
+   "D11",
+   "D2",
+   "D28",
+   "D29",
+   "D3",
+   "D30",
+   "D31",
+   "D4",
+   "D496",
+   "D5",
+   "D503",
+   "D6",
+   "D7",
+   "Donor 1",
+   "Donor 2",
+   "Donor 3",
+   "Donor1",
+   "Donor2",
+   "H02",
+   "H04",
+   "H06",
+   "H07",
+   "H10",
+   "H11",
+   "H13",
+   "H14",
+   "H16",
+   "H18",
+   "H18.30.002",
+   "H19.30.001",
+   "H19.30.002",
+   "H2",
+   "H21",
+   "H22",
+   "H23",
+   "H25",
+   "H3",
+   "H30",
+   "H33",
+   "H37",
+   "H38",
+   "H4",
+   "H5",
+   "H6",
+   "H7",
+   "HCA_29_ref",
+   "HCA_51_ref",
+   "HCA_54_ref",
+   "HCA_55_ref",
+   "HDCM5",
+   "HDCM7",
+   "HPAP022",
+   "HPAP026",
+   "HPAP035",
+   "HPAP036",
+   "HPAP037",
+   "HPAP040",
+   "HSB179",
+   "HSB181",
+   "HSB231",
+   "HSB237",
+   "HSB282",
+   "HSB628",
+   "H_ZC-11-292",
+   "KRP446",
+   "KRP460",
+   "KRP461",
+   "KRP462",
+   "MH8919176",
+   "MH8919177",
+   "MH8919178",
+   "MH8919179",
+   "MH8919226",
+   "MH8919227",
+   "MH8919282",
+   "MH8919283",
+   "MH8919332",
+   "MH8919333",
+   "N10",
+   "N11",
+   "N13",
+   "N15",
+   "N16",
+   "N17",
+   "N18",
+   "N20",
+   "N21",
+   "N46",
+   "N51",
+   "N8",
+   "P-HC001",
+   "P-HC002",
+   "P-HC003",
+   "P-HC004",
+   "P-HC005",
+   "P-HC006",
+   "P-HC007",
+   "P-HC008",
+   "P-HC009",
+   "P-HC010",
+   "P-HC011",
+   "P-HC012",
+   "P-HC013",
+   "P-HC014",
+   "P-HC015",
+   "P-HC016",
+   "P-HC017",
+   "P-HC018",
+   "P-HC019",
+   "P-HC020",
+   "P-HC021",
+   "P-HC022",
+   "P-HC023",
+   "P-HC024",
+   "P-HC025",
+   "P1",
+   "P17",
+   "P1TLH",
+   "P2TLH",
+   "P3TLH",
+   "P4TLH",
+   "P5TLH",
+   "P7",
+   "P8",
+   "PRE018-1",
+   "PRE019",
+   "PRE027",
+   "PRE038",
+   "PRE055-1",
+   "PRE062-1",
+   "PRE98sc",
+   "PRECISE-943776",
+   "PRECISE-945420",
+   "PRECISE165536-000-003N",
+   "PRECISE_023_N",
+   "PapRCC",
+   "R229",
+   "R237",
+   "R239",
+   "R245",
+   "R266",
+   "RCC1",
+   "RCC2",
+   "RCC3",
+   "Sample1153-EO1",
+   "Sample1153-EO2",
+   "Sample1153-EO3",
+   "Sample1157-EO1",
+   "Sample1157-EO2",
+   "Sample1157-EO3",
+   "Sample1158-EO1",
+   "Sample1158-EO2",
+   "Sample1158-EO3",
+   "Sample1162-EO1",
+   "Sample1162-EO2",
+   "TUM_13",
+   "TUM_25",
+   "TUM_C1",
+   "TWCM-10-68",
+   "TWCM-11-103",
+   "TWCM-11-104",
+   "TWCM-11-192",
+   "TWCM-11-256",
+   "TWCM-11-264",
+   "TWCM-11-41",
+   "TWCM-11-42",
+   "TWCM-11-74",
+   "TWCM-11-78",
+   "TWCM-11-82",
+   "TWCM-13-1",
+   "TWCM-13-101",
+   "TWCM-13-104",
+   "TWCM-13-132",
+   "TWCM-13-152",
+   "TWCM-13-168",
+   "TWCM-13-192",
+   "TWCM-13-36",
+   "TWCM-13-80",
+   "TWCM-13-96",
+   "TWCM-14-173",
+   "TxK1",
+   "TxK2",
+   "TxK3",
+   "TxK4",
+   "VHL_RCC",
+   "control_1",
+   "control_2",
+   "control_3",
+   "donor1",
+   "donor2",
+   "donor3",
+   "healthy_4",
+   "healthy_5",
+   "newcastle65",
+   "newcastle74"
+  ],
+  "shared_donor_ids_cells_used_vs_ts_dataset": [],
+  "shared_donor_ids_whole_nine_datasets_vs_ts_dataset": [],
+  "per_shared_id": {}
+ },
+ "step4_cell_test": {
+  "soma_joinid_recoverable_for_the_cells_used": true,
+  "how_recovered": "suffix of the obs index of cellhint_cells.h5ad (prep4_cellhint.py writes '<tissue>_<soma_joinid>'); checked against Census obs",
+  "cells_used": 297514,
+  "ts_all_cells_soma_joinid": 1136218,
+  "shared_soma_joinid_cells_used_vs_ts_dataset": 0,
+  "shared_soma_joinid_selected_before_qc_vs_ts_dataset": 0,
+  "shared_soma_joinid_whole_nine_datasets_vs_ts_dataset": 0,
+  "shared_soma_joinid_cells_used_vs_primary_cells": 0,
+  "ts_all_cells_soma_joinid_range": [
+   155072689,
+   156208906
+  ],
+  "ts_range_is_one_contiguous_block": true,
+  "limit_of_this_test": "soma_joinid is the row number of the Census obs table and every row carries one dataset_id, so the rows of two different datasets cannot share a soma_joinid. Each dataset read here is one contiguous block of soma_joinid. The intersection is therefore empty by construction; it shows that no Census row is counted on both sides, not that no biological cell was deposited twice."
+ },
+ "step5_manuscript_run_vs_gate2_rebuild": {
+  "rebuild_imports_the_scripts_dataset_list": true,
+  "deposited_inventory_tissues_found": [
+   "Heart",
+   "Hippocampus",
+   "Blood",
+   "Lung",
+   "Intestine",
+   "Liver",
+   "Kidney",
+   "Lymph_node",
+   "Pancreas"
+  ],
+  "script_list_tissues": [
+   "Heart",
+   "Hippocampus",
+   "Blood",
+   "Lung",
+   "Intestine",
+   "Liver",
+   "Kidney",
+   "Lymph_node",
+   "Pancreas"
+  ],
+  "inventory_equals_script_list": true,
+  "inventory_total_cells_per_dataset": {
+   "Heart": 931012,
+   "Hippocampus": 676845,
+   "Blood": 335916,
+   "Lung": 318426,
+   "Intestine": 263275,
+   "Liver": 259678,
+   "Kidney": 194504,
+   "Lymph_node": 124440,
+   "Pancreas": 121916
+  },
+  "rebuild_total_cells_per_dataset": {
+   "Heart": 931012,
+   "Hippocampus": 676845,
+   "Blood": 335916,
+   "Lung": 318426,
+   "Intestine": 263275,
+   "Liver": 259678,
+   "Kidney": 194504,
+   "Lymph_node": 124440,
+   "Pancreas": 121916
+  },
+  "inventory_qc_cells_per_dataset": {
+   "Heart": 40400,
+   "Hippocampus": 26720,
+   "Blood": 35472,
+   "Lung": 59099,
+   "Intestine": 37354,
+   "Liver": 51394,
+   "Kidney": 22591,
+   "Lymph_node": 21950,
+   "Pancreas": 2534
+  },
+  "rebuild_qc_cells_per_dataset": {
+   "Heart": 40400,
+   "Hippocampus": 26720,
+   "Blood": 35472,
+   "Lung": 59099,
+   "Intestine": 37354,
+   "Liver": 51394,
+   "Kidney": 22591,
+   "Lymph_node": 21950,
+   "Pancreas": 2534
+  },
+  "inventory_total_computation_cells": 297514,
+  "rebuild_centroid_gate": {
+   "types_identical": true,
+   "n_types_rebuilt": 22,
+   "max_abs_diff": 4.440892098500626e-16,
+   "tolerance": 1e-05,
+   "passed": true
+  },
+  "per_dataset_counts_identical": true,
+  "datasets_differ": false
+ },
+ "control_excluded_datasets": {
+  "note": "addition to PLAN.md, read by no rule: the donor test on the three datasets the script excludes",
+  "datasets": {
+   "Skeletal_muscle": {
+    "dataset_id": "15d374d6-0dfd-4d8e-ade7-81f73dc921ee",
+    "dataset_title": "Skeletal_muscle",
+    "collection_id": "854c0855-23ad-4362-8b77-6b1639e7a9fc",
+    "collection_name": "Automatic cell-type harmonization and integration across Human Cell Atlas datasets",
+    "collection_doi": "10.1016/j.cell.2023.11.026",
+    "collection_doi_label": "Xu et al. (2023) Cell",
+    "dataset_version_id": "d7fe3c09-aa67-4e91-95d9-5e3212a533e1",
+    "citation": "Publication: https://doi.org/10.1016/j.cell.2023.11.026 Dataset Version: https://datasets.cellxgene.cziscience.com/d7fe3c09-aa67-4e91-95d9-5e3212a533e1.h5ad curated and distributed by CZ CELLxGENE Discover in Collection: https://cellxgene.cziscience.com/collections/854c0855-23ad-4362-8b77-6b1639e7a9fc",
+    "dataset_total_cell_count": 201575,
+    "cells": 201575,
+    "distinct_donor_id": 32,
+    "donor_ids": [
+     "15organ",
+     "HM1",
+     "HM10",
+     "HM11",
+     "HM12",
+     "HM13",
+     "HM15",
+     "HM2",
+     "HM21",
+     "HM22",
+     "HM23",
+     "HM3",
+     "HM4",
+     "HM5",
+     "HM6",
+     "HM7",
+     "HM8",
+     "HM9",
+     "TSP1",
+     "TSP14",
+     "TSP2",
+     "TSP4",
+     "hu01_061419",
+     "hu02_062419",
+     "hu03_062719",
+     "hu04_080619",
+     "hu05_111418",
+     "hu06_120518",
+     "hu07_021219",
+     "hu08_092618",
+     "hu09_092718",
+     "hu10_101018"
+    ],
+    "in_tabula_sapiens_collection": false,
+    "shared_with_ts_all_cells_dataset": [
+     "TSP1",
+     "TSP14",
+     "TSP2",
+     "TSP4"
+    ],
+    "n_shared": 4,
+    "cells_of_shared_donors_in_this_dataset": 30734,
+    "extra_matches_after_label_normalisation": [],
+    "per_shared_id": {
+     "TSP1": {
+      "cellhint_excluded_dataset": {
+       "cells": 3760,
+       "datasets": {
+        "CellHint Skeletal_muscle (excluded)": 3760
+       },
+       "tissue": {
+        "muscle tissue": 3760
+       },
+       "sex": {
+        "female": 3760
+       },
+       "assay": {
+        "10x 3' v3": 2512,
+        "Smart-seq2": 1248
+       }
+      },
+      "tabula_sapiens_all_cells": {
+       "cells": 46507,
+       "datasets": {
+        "Tabula Sapiens - All Cells": 46507
+       },
+       "tissue": {
+        "lung": 16484,
+        "bladder organ": 14498,
+        "exocrine pancreas": 5821,
+        "blood": 4448,
+        "muscle of abdomen": 4035,
+        "endocrine pancreas": 1221
+       },
+       "sex": {
+        "female": 46507
+       },
+       "assay": {
+        "10x 3' v3": 43540,
+        "Smart-seq2": 2967
+       }
+      },
+      "compatibility_cellhint_vs_ts": {
+       "sex_values_equal": true,
+       "assays_of_first_side_all_present_on_second": true,
+       "tissue_labels_of_first_side_present_on_second": [],
+       "tissue_labels_of_first_side_absent_on_second": [
+        "muscle tissue"
+       ]
+      }
+     },
+     "TSP14": {
+      "cellhint_excluded_dataset": {
+       "cells": 8383,
+       "datasets": {
+        "CellHint Skeletal_muscle (excluded)": 8383
+       },
+       "tissue": {
+        "muscle of abdomen": 6142,
+        "muscle of pelvic diaphragm": 2241
+       },
+       "sex": {
+        "male": 8383
+       },
+       "assay": {
+        "10x 3' v3": 8383
+       }
+      },
+      "tabula_sapiens_all_cells": {
+       "cells": 213530,
+       "datasets": {
+        "Tabula Sapiens - All Cells": 213530
+       },
+       "tissue": {
+        "lymph node": 30643,
+        "spleen": 21463,
+        "blood": 20303,
+        "thymus": 19889,
+        "lung": 12999,
+        "bone marrow": 11925,
+        "parotid gland": 11687,
+        "small intestine": 10981,
+        "large intestine": 9931,
+        "sublingual gland": 7246,
+        "liver": 7025,
+        "muscle of abdomen": 6242,
+        "coronary artery": 5878,
+        "posterior part of tongue": 4744,
+        "anterior part of tongue": 4734,
+        "adipose tissue": 4532,
+        "subcutaneous adipose tissue": 4113,
+        "prostate gland": 3994,
+        "bladder organ": 3686,
+        "vasculature": 2915,
+        "muscle of pelvic diaphragm": 2373,
+        "skin of chest": 2229,
+        "skin of abdomen": 1960,
+        "inguinal lymph node": 458,
+        "trachea": 329,
+        "abdominal aorta": 276,
+        "inferior vena cava": 255,
+        "left coronary artery": 237,
+        "thoracic aorta": 216,
+        "heart": 138,
+        "mesenteric lymph node": 129
+       },
+       "sex": {
+        "male": 213530
+       },
+       "assay": {
+        "10x 3' v3": 161802,
+        "10x 5' v2": 39338,
+        "Smart-seq2": 12390
+       }
+      },
+      "compatibility_cellhint_vs_ts": {
+       "sex_values_equal": true,
+       "assays_of_first_side_all_present_on_second": true,
+       "tissue_labels_of_first_side_present_on_second": [
+        "muscle of abdomen",
+        "muscle of pelvic diaphragm"
+       ],
+       "tissue_labels_of_first_side_absent_on_second": []
+      }
+     },
+     "TSP2": {
+      "cellhint_excluded_dataset": {
+       "cells": 16347,
+       "datasets": {
+        "CellHint Skeletal_muscle (excluded)": 16347
+       },
+       "tissue": {
+        "rectus abdominis muscle": 10784,
+        "muscle of pelvic diaphragm": 4442,
+        "muscle tissue": 1121
+       },
+       "sex": {
+        "female": 16347
+       },
+       "assay": {
+        "10x 3' v3": 14797,
+        "Smart-seq2": 1550
+       }
+      },
+      "tabula_sapiens_all_cells": {
+       "cells": 146849,
+       "datasets": {
+        "Tabula Sapiens - All Cells": 146849
+       },
+       "tissue": {
+        "lung": 24648,
+        "blood": 12949,
+        "thymus": 12907,
+        "muscle of abdomen": 12498,
+        "bladder organ": 11486,
+        "kidney": 11224,
+        "lymph node": 10343,
+        "trachea": 9577,
+        "aorta": 9304,
+        "spleen": 8948,
+        "muscle of pelvic diaphragm": 6476,
+        "bone marrow": 4129,
+        "duodenum": 4028,
+        "sigmoid colon": 2517,
+        "ascending colon": 1949,
+        "inguinal lymph node": 665,
+        "jejunum": 620,
+        "small intestine": 573,
+        "large intestine": 456,
+        "skin of abdomen": 401,
+        "skin of chest": 385,
+        "cardiac ventricle": 303,
+        "subcutaneous adipose tissue": 196,
+        "cortex of kidney": 152,
+        "adipose tissue": 115
+       },
+       "sex": {
+        "female": 146849
+       },
+       "assay": {
+        "10x 3' v3": 133237,
+        "Smart-seq2": 11026,
+        "10x 5' v2": 2586
+       }
+      },
+      "compatibility_cellhint_vs_ts": {
+       "sex_values_equal": true,
+       "assays_of_first_side_all_present_on_second": true,
+       "tissue_labels_of_first_side_present_on_second": [
+        "muscle of pelvic diaphragm"
+       ],
+       "tissue_labels_of_first_side_absent_on_second": [
+        "muscle tissue",
+        "rectus abdominis muscle"
+       ]
+      }
+     },
+     "TSP4": {
+      "cellhint_excluded_dataset": {
+       "cells": 2244,
+       "datasets": {
+        "CellHint Skeletal_muscle (excluded)": 2244
+       },
+       "tissue": {
+        "muscle of pelvic diaphragm": 1131,
+        "rectus abdominis muscle": 1113
+       },
+       "sex": {
+        "female": 2244
+       },
+       "assay": {
+        "Smart-seq2": 2244
+       }
+      },
+      "tabula_sapiens_all_cells": {
+       "cells": 26122,
+       "datasets": {
+        "Tabula Sapiens - All Cells": 26122
+       },
+       "tissue": {
+        "mammary gland": 12397,
+        "myometrium": 6085,
+        "endometrium": 4692,
+        "muscle of pelvic diaphragm": 1062,
+        "muscle of abdomen": 1051,
+        "uterus": 672,
+        "tongue": 163
+       },
+       "sex": {
+        "female": 26122
+       },
+       "assay": {
+        "10x 3' v3": 22785,
+        "Smart-seq2": 3337
+       }
+      },
+      "compatibility_cellhint_vs_ts": {
+       "sex_values_equal": true,
+       "assays_of_first_side_all_present_on_second": true,
+       "tissue_labels_of_first_side_present_on_second": [
+        "muscle of pelvic diaphragm"
+       ],
+       "tissue_labels_of_first_side_absent_on_second": [
+        "rectus abdominis muscle"
+       ]
+      }
+     }
+    }
+   },
+   "Spleen": {
+    "dataset_id": "72f4798d-ba94-48ec-be01-9bb8a1f11f56",
+    "dataset_title": "Spleen",
+    "collection_id": "854c0855-23ad-4362-8b77-6b1639e7a9fc",
+    "collection_name": "Automatic cell-type harmonization and integration across Human Cell Atlas datasets",
+    "collection_doi": "10.1016/j.cell.2023.11.026",
+    "collection_doi_label": "Xu et al. (2023) Cell",
+    "dataset_version_id": "0430f6a9-80d1-4eae-b99d-d42c29e40bb5",
+    "citation": "Publication: https://doi.org/10.1016/j.cell.2023.11.026 Dataset Version: https://datasets.cellxgene.cziscience.com/0430f6a9-80d1-4eae-b99d-d42c29e40bb5.h5ad curated and distributed by CZ CELLxGENE Discover in Collection: https://cellxgene.cziscience.com/collections/854c0855-23ad-4362-8b77-6b1639e7a9fc",
+    "dataset_total_cell_count": 200664,
+    "cells": 200664,
+    "distinct_donor_id": 21,
+    "donor_ids": [
+     "15organ",
+     "284C",
+     "302C",
+     "325C",
+     "337C",
+     "356C",
+     "582C",
+     "621B",
+     "637C",
+     "640C",
+     "A29 (390C)",
+     "A31",
+     "A35",
+     "A36",
+     "A37",
+     "A52",
+     "D496",
+     "D503",
+     "TSP14",
+     "TSP2",
+     "TSP7"
+    ],
+    "in_tabula_sapiens_collection": false,
+    "shared_with_ts_all_cells_dataset": [
+     "TSP14",
+     "TSP2",
+     "TSP7"
+    ],
+    "n_shared": 3,
+    "cells_of_shared_donors_in_this_dataset": 34004,
+    "extra_matches_after_label_normalisation": [],
+    "per_shared_id": {
+     "TSP14": {
+      "cellhint_excluded_dataset": {
+       "cells": 18964,
+       "datasets": {
+        "CellHint Spleen (excluded)": 18964
+       },
+       "tissue": {
+        "spleen": 18964
+       },
+       "sex": {
+        "male": 18964
+       },
+       "assay": {
+        "10x 3' v3": 10935,
+        "10x 5' v2": 8029
+       }
+      },
+      "tabula_sapiens_all_cells": {
+       "cells": 213530,
+       "datasets": {
+        "Tabula Sapiens - All Cells": 213530
+       },
+       "tissue": {
+        "lymph node": 30643,
+        "spleen": 21463,
+        "blood": 20303,
+        "thymus": 19889,
+        "lung": 12999,
+        "bone marrow": 11925,
+        "parotid gland": 11687,
+        "small intestine": 10981,
+        "large intestine": 9931,
+        "sublingual gland": 7246,
+        "liver": 7025,
+        "muscle of abdomen": 6242,
+        "coronary artery": 5878,
+        "posterior part of tongue": 4744,
+        "anterior part of tongue": 4734,
+        "adipose tissue": 4532,
+        "subcutaneous adipose tissue": 4113,
+        "prostate gland": 3994,
+        "bladder organ": 3686,
+        "vasculature": 2915,
+        "muscle of pelvic diaphragm": 2373,
+        "skin of chest": 2229,
+        "skin of abdomen": 1960,
+        "inguinal lymph node": 458,
+        "trachea": 329,
+        "abdominal aorta": 276,
+        "inferior vena cava": 255,
+        "left coronary artery": 237,
+        "thoracic aorta": 216,
+        "heart": 138,
+        "mesenteric lymph node": 129
+       },
+       "sex": {
+        "male": 213530
+       },
+       "assay": {
+        "10x 3' v3": 161802,
+        "10x 5' v2": 39338,
+        "Smart-seq2": 12390
+       }
+      },
+      "compatibility_cellhint_vs_ts": {
+       "sex_values_equal": true,
+       "assays_of_first_side_all_present_on_second": true,
+       "tissue_labels_of_first_side_present_on_second": [
+        "spleen"
+       ],
+       "tissue_labels_of_first_side_absent_on_second": []
+      }
+     },
+     "TSP2": {
+      "cellhint_excluded_dataset": {
+       "cells": 7679,
+       "datasets": {
+        "CellHint Spleen (excluded)": 7679
+       },
+       "tissue": {
+        "spleen": 7679
+       },
+       "sex": {
+        "female": 7679
+       },
+       "assay": {
+        "10x 3' v3": 6698,
+        "Smart-seq2": 981
+       }
+      },
+      "tabula_sapiens_all_cells": {
+       "cells": 146849,
+       "datasets": {
+        "Tabula Sapiens - All Cells": 146849
+       },
+       "tissue": {
+        "lung": 24648,
+        "blood": 12949,
+        "thymus": 12907,
+        "muscle of abdomen": 12498,
+        "bladder organ": 11486,
+        "kidney": 11224,
+        "lymph node": 10343,
+        "trachea": 9577,
+        "aorta": 9304,
+        "spleen": 8948,
+        "muscle of pelvic diaphragm": 6476,
+        "bone marrow": 4129,
+        "duodenum": 4028,
+        "sigmoid colon": 2517,
+        "ascending colon": 1949,
+        "inguinal lymph node": 665,
+        "jejunum": 620,
+        "small intestine": 573,
+        "large intestine": 456,
+        "skin of abdomen": 401,
+        "skin of chest": 385,
+        "cardiac ventricle": 303,
+        "subcutaneous adipose tissue": 196,
+        "cortex of kidney": 152,
+        "adipose tissue": 115
+       },
+       "sex": {
+        "female": 146849
+       },
+       "assay": {
+        "10x 3' v3": 133237,
+        "Smart-seq2": 11026,
+        "10x 5' v2": 2586
+       }
+      },
+      "compatibility_cellhint_vs_ts": {
+       "sex_values_equal": true,
+       "assays_of_first_side_all_present_on_second": true,
+       "tissue_labels_of_first_side_present_on_second": [
+        "spleen"
+       ],
+       "tissue_labels_of_first_side_absent_on_second": []
+      }
+     },
+     "TSP7": {
+      "cellhint_excluded_dataset": {
+       "cells": 7361,
+       "datasets": {
+        "CellHint Spleen (excluded)": 7361
+       },
+       "tissue": {
+        "spleen": 7361
+       },
+       "sex": {
+        "female": 7361
+       },
+       "assay": {
+        "10x 3' v3": 6194,
+        "Smart-seq2": 1167
+       }
+      },
+      "tabula_sapiens_all_cells": {
+       "cells": 61205,
+       "datasets": {
+        "Tabula Sapiens - All Cells": 61205
+       },
+       "tissue": {
+        "blood": 20383,
+        "inguinal lymph node": 9704,
+        "spleen": 9347,
+        "parotid gland": 9327,
+        "posterior part of tongue": 7121,
+        "lymph node": 4830,
+        "anterior part of tongue": 493
+       },
+       "sex": {
+        "female": 61205
+       },
+       "assay": {
+        "10x 3' v3": 56829,
+        "Smart-seq2": 4376
+       }
+      },
+      "compatibility_cellhint_vs_ts": {
+       "sex_values_equal": true,
+       "assays_of_first_side_all_present_on_second": true,
+       "tissue_labels_of_first_side_present_on_second": [
+        "spleen"
+       ],
+       "tissue_labels_of_first_side_absent_on_second": []
+      }
+     }
+    }
+   },
+   "Bone_marrow": {
+    "dataset_id": "a20e2f2a-e171-450a-8ddc-8935c2977ad6",
+    "dataset_title": "Bone_marrow",
+    "collection_id": "854c0855-23ad-4362-8b77-6b1639e7a9fc",
+    "collection_name": "Automatic cell-type harmonization and integration across Human Cell Atlas datasets",
+    "collection_doi": "10.1016/j.cell.2023.11.026",
+    "collection_doi_label": "Xu et al. (2023) Cell",
+    "dataset_version_id": "ad9529a3-0937-4177-9732-31dee15188c1",
+    "citation": "Publication: https://doi.org/10.1016/j.cell.2023.11.026 Dataset Version: https://datasets.cellxgene.cziscience.com/ad9529a3-0937-4177-9732-31dee15188c1.h5ad curated and distributed by CZ CELLxGENE Discover in Collection: https://cellxgene.cziscience.com/collections/854c0855-23ad-4362-8b77-6b1639e7a9fc",
+    "dataset_total_cell_count": 66613,
+    "cells": 66613,
+    "distinct_donor_id": 17,
+    "donor_ids": [
+     "15organ",
+     "621B",
+     "637C",
+     "640C",
+     "A29 (390C)",
+     "A31",
+     "A35",
+     "A36",
+     "A37",
+     "Adult1",
+     "D496",
+     "D503",
+     "TSP11",
+     "TSP13",
+     "TSP14",
+     "TSP2",
+     "paed2"
+    ],
+    "in_tabula_sapiens_collection": false,
+    "shared_with_ts_all_cells_dataset": [
+     "TSP11",
+     "TSP13",
+     "TSP14",
+     "TSP2"
+    ],
+    "n_shared": 4,
+    "cells_of_shared_donors_in_this_dataset": 12293,
+    "extra_matches_after_label_normalisation": [],
+    "per_shared_id": {
+     "TSP11": {
+      "cellhint_excluded_dataset": {
+       "cells": 2487,
+       "datasets": {
+        "CellHint Bone_marrow (excluded)": 2487
+       },
+       "tissue": {
+        "bone marrow": 2487
+       },
+       "sex": {
+        "male": 2487
+       },
+       "assay": {
+        "10x 5' v2": 1456,
+        "Smart-seq2": 1031
+       }
+      },
+      "tabula_sapiens_all_cells": {
+       "cells": 2552,
+       "datasets": {
+        "Tabula Sapiens - All Cells": 2552
+       },
+       "tissue": {
+        "bone marrow": 2552
+       },
+       "sex": {
+        "male": 2552
+       },
+       "assay": {
+        "10x 5' v2": 1566,
+        "Smart-seq2": 986
+       }
+      },
+      "compatibility_cellhint_vs_ts": {
+       "sex_values_equal": true,
+       "assays_of_first_side_all_present_on_second": true,
+       "tissue_labels_of_first_side_present_on_second": [
+        "bone marrow"
+       ],
+       "tissue_labels_of_first_side_absent_on_second": []
+      }
+     },
+     "TSP13": {
+      "cellhint_excluded_dataset": {
+       "cells": 536,
+       "datasets": {
+        "CellHint Bone_marrow (excluded)": 536
+       },
+       "tissue": {
+        "bone marrow": 536
+       },
+       "sex": {
+        "male": 536
+       },
+       "assay": {
+        "Smart-seq2": 536
+       }
+      },
+      "tabula_sapiens_all_cells": {
+       "cells": 461,
+       "datasets": {
+        "Tabula Sapiens - All Cells": 461
+       },
+       "tissue": {
+        "bone marrow": 461
+       },
+       "sex": {
+        "male": 461
+       },
+       "assay": {
+        "Smart-seq2": 461
+       }
+      },
+      "compatibility_cellhint_vs_ts": {
+       "sex_values_equal": true,
+       "assays_of_first_side_all_present_on_second": true,
+       "tissue_labels_of_first_side_present_on_second": [
+        "bone marrow"
+       ],
+       "tissue_labels_of_first_side_absent_on_second": []
+      }
+     },
+     "TSP14": {
+      "cellhint_excluded_dataset": {
+       "cells": 5853,
+       "datasets": {
+        "CellHint Bone_marrow (excluded)": 5853
+       },
+       "tissue": {
+        "bone marrow": 5853
+       },
+       "sex": {
+        "male": 5853
+       },
+       "assay": {
+        "10x 3' v3": 4457,
+        "10x 5' v2": 1396
+       }
+      },
+      "tabula_sapiens_all_cells": {
+       "cells": 213530,
+       "datasets": {
+        "Tabula Sapiens - All Cells": 213530
+       },
+       "tissue": {
+        "lymph node": 30643,
+        "spleen": 21463,
+        "blood": 20303,
+        "thymus": 19889,
+        "lung": 12999,
+        "bone marrow": 11925,
+        "parotid gland": 11687,
+        "small intestine": 10981,
+        "large intestine": 9931,
+        "sublingual gland": 7246,
+        "liver": 7025,
+        "muscle of abdomen": 6242,
+        "coronary artery": 5878,
+        "posterior part of tongue": 4744,
+        "anterior part of tongue": 4734,
+        "adipose tissue": 4532,
+        "subcutaneous adipose tissue": 4113,
+        "prostate gland": 3994,
+        "bladder organ": 3686,
+        "vasculature": 2915,
+        "muscle of pelvic diaphragm": 2373,
+        "skin of chest": 2229,
+        "skin of abdomen": 1960,
+        "inguinal lymph node": 458,
+        "trachea": 329,
+        "abdominal aorta": 276,
+        "inferior vena cava": 255,
+        "left coronary artery": 237,
+        "thoracic aorta": 216,
+        "heart": 138,
+        "mesenteric lymph node": 129
+       },
+       "sex": {
+        "male": 213530
+       },
+       "assay": {
+        "10x 3' v3": 161802,
+        "10x 5' v2": 39338,
+        "Smart-seq2": 12390
+       }
+      },
+      "compatibility_cellhint_vs_ts": {
+       "sex_values_equal": true,
+       "assays_of_first_side_all_present_on_second": true,
+       "tissue_labels_of_first_side_present_on_second": [
+        "bone marrow"
+       ],
+       "tissue_labels_of_first_side_absent_on_second": []
+      }
+     },
+     "TSP2": {
+      "cellhint_excluded_dataset": {
+       "cells": 3417,
+       "datasets": {
+        "CellHint Bone_marrow (excluded)": 3417
+       },
+       "tissue": {
+        "bone marrow": 3417
+       },
+       "sex": {
+        "female": 3417
+       },
+       "assay": {
+        "10x 3' v3": 1997,
+        "Smart-seq2": 719,
+        "10x 5' v2": 701
+       }
+      },
+      "tabula_sapiens_all_cells": {
+       "cells": 146849,
+       "datasets": {
+        "Tabula Sapiens - All Cells": 146849
+       },
+       "tissue": {
+        "lung": 24648,
+        "blood": 12949,
+        "thymus": 12907,
+        "muscle of abdomen": 12498,
+        "bladder organ": 11486,
+        "kidney": 11224,
+        "lymph node": 10343,
+        "trachea": 9577,
+        "aorta": 9304,
+        "spleen": 8948,
+        "muscle of pelvic diaphragm": 6476,
+        "bone marrow": 4129,
+        "duodenum": 4028,
+        "sigmoid colon": 2517,
+        "ascending colon": 1949,
+        "inguinal lymph node": 665,
+        "jejunum": 620,
+        "small intestine": 573,
+        "large intestine": 456,
+        "skin of abdomen": 401,
+        "skin of chest": 385,
+        "cardiac ventricle": 303,
+        "subcutaneous adipose tissue": 196,
+        "cortex of kidney": 152,
+        "adipose tissue": 115
+       },
+       "sex": {
+        "female": 146849
+       },
+       "assay": {
+        "10x 3' v3": 133237,
+        "Smart-seq2": 11026,
+        "10x 5' v2": 2586
+       }
+      },
+      "compatibility_cellhint_vs_ts": {
+       "sex_values_equal": true,
+       "assays_of_first_side_all_present_on_second": true,
+       "tissue_labels_of_first_side_present_on_second": [
+        "bone marrow"
+       ],
+       "tissue_labels_of_first_side_absent_on_second": []
+      }
+     }
+    }
+   }
+  },
+  "shared_donor_ids_any_excluded_dataset": [
+   "TSP1",
+   "TSP11",
+   "TSP13",
+   "TSP14",
+   "TSP2",
+   "TSP4",
+   "TSP7"
+  ],
+  "n_donor_dataset_pairs": 11,
+  "n_pairs_sex_values_equal": 11,
+  "n_pairs_cellhint_assays_all_present_in_ts": 11
+ },
+ "reading_rule_inputs": {
+  "any_source_dataset_in_tabula_sapiens_collection": false,
+  "n_shared_donor_id_cells_used_vs_ts_dataset": 0,
+  "n_shared_donor_id_whole_nine_datasets_vs_ts_dataset": 0,
+  "n_shared_soma_joinid_cells_used_vs_ts_dataset": 0,
+  "branch": "no dataset in the Tabula Sapiens collection, no shared donor_id, no shared soma_joinid"
+ },
+ "runtime_sec": 32.6
+}
