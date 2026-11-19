@@ -193,3 +193,21 @@ If they are not log1p CP10K of counts, do not recompute them here: report it.
 
 Reading rule (fixed). G2's and C3's rules as registered in gate2/PLAN.md, applied to the new
 values. The manuscript reports the new values for the basal-ganglia designs.
+
+2026-11-19. Brief 4, amendment 1 to RV5. Written by the adviser after the RV5 numbers were seen
+and before RV6 or RV7 ran.
+
+Condition (i) as registered asked that every stored value invert "to within 0.001 of an integer".
+That tolerance is absolute, and float32 storage cannot resolve a count above about 42 to 0.001. The
+condition therefore fails for a reason unrelated to whether the values come from integer counts
+(59.03% of nuclei pass it; the largest deviation is 0.053, at a count of 5,417).
+
+Condition (i) is replaced by two conditions that test what the gate is for, exact recovery:
+(i-a) in every nucleus, every stored value inverts to a number less than 0.25 from the nearest
+      integer >= 1, so that rounding is never ambiguous;
+(i-b) the forward transform applied to the recovered integer counts reproduces every stored value
+      of the file exactly (bit for bit in float32), over all nuclei and not a sample.
+Conditions (ii), (iii) and (iv) stand as registered.
+
+RV5 is a gate on data recovery. It reads no manuscript claim, and no RV6 or RV7 result existed when
+this amendment was written.
