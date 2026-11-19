@@ -1,0 +1,124 @@
+centroid_set,centroid_file,cell_type,cells_behind_centroid,cells_before_subsampling,source,in_primary_35,in_sun2023,in_pansci,in_cellhint
+Tabula Sapiens,output/phase2/scaled_35types/centroids_human_35.csv,B cell,2000,114495,prep1d_primary_cells.json selection (cells used; all cells matching the filter),True,True,True,True
+Tabula Sapiens,output/phase2/scaled_35types/centroids_human_35.csv,"CD4-positive, alpha-beta T cell",2000,97130,prep1d_primary_cells.json selection (cells used; all cells matching the filter),True,True,True,True
+Tabula Sapiens,output/phase2/scaled_35types/centroids_human_35.csv,"CD8-positive, alpha-beta T cell",2000,76277,prep1d_primary_cells.json selection (cells used; all cells matching the filter),True,True,True,True
+Tabula Sapiens,output/phase2/scaled_35types/centroids_human_35.csv,T cell,2000,6290,prep1d_primary_cells.json selection (cells used; all cells matching the filter),True,True,True,True
+Tabula Sapiens,output/phase2/scaled_35types/centroids_human_35.csv,adventitial cell,1045,1045,prep1d_primary_cells.json selection (cells used; all cells matching the filter),True,False,False,False
+Tabula Sapiens,output/phase2/scaled_35types/centroids_human_35.csv,basal cell,2000,33526,prep1d_primary_cells.json selection (cells used; all cells matching the filter),True,False,False,False
+Tabula Sapiens,output/phase2/scaled_35types/centroids_human_35.csv,bladder urothelial cell,2000,27241,prep1d_primary_cells.json selection (cells used; all cells matching the filter),True,False,False,False
+Tabula Sapiens,output/phase2/scaled_35types/centroids_human_35.csv,classical monocyte,2000,18200,prep1d_primary_cells.json selection (cells used; all cells matching the filter),True,False,False,False
+Tabula Sapiens,output/phase2/scaled_35types/centroids_human_35.csv,endothelial cell,2000,33703,prep1d_primary_cells.json selection (cells used; all cells matching the filter),True,True,True,True
+Tabula Sapiens,output/phase2/scaled_35types/centroids_human_35.csv,enterocyte of epithelium of large intestine,2000,4567,prep1d_primary_cells.json selection (cells used; all cells matching the filter),True,False,False,False
+Tabula Sapiens,output/phase2/scaled_35types/centroids_human_35.csv,epithelial cell,1675,1675,prep1d_primary_cells.json selection (cells used; all cells matching the filter),True,True,True,True
+Tabula Sapiens,output/phase2/scaled_35types/centroids_human_35.csv,fibroblast,2000,83338,prep1d_primary_cells.json selection (cells used; all cells matching the filter),True,True,True,True
+Tabula Sapiens,output/phase2/scaled_35types/centroids_human_35.csv,fibroblast of cardiac tissue,1947,1947,prep1d_primary_cells.json selection (cells used; all cells matching the filter),True,False,False,False
+Tabula Sapiens,output/phase2/scaled_35types/centroids_human_35.csv,granulocyte,769,769,prep1d_primary_cells.json selection (cells used; all cells matching the filter),True,True,True,False
+Tabula Sapiens,output/phase2/scaled_35types/centroids_human_35.csv,hematopoietic precursor cell,2000,2140,prep1d_primary_cells.json selection (cells used; all cells matching the filter),True,False,False,False
+Tabula Sapiens,output/phase2/scaled_35types/centroids_human_35.csv,hematopoietic stem cell,858,858,prep1d_primary_cells.json selection (cells used; all cells matching the filter),True,False,False,False
+Tabula Sapiens,output/phase2/scaled_35types/centroids_human_35.csv,hepatocyte,2000,7414,prep1d_primary_cells.json selection (cells used; all cells matching the filter),True,True,True,True
+Tabula Sapiens,output/phase2/scaled_35types/centroids_human_35.csv,intermediate monocyte,2000,5478,prep1d_primary_cells.json selection (cells used; all cells matching the filter),True,False,False,False
+Tabula Sapiens,output/phase2/scaled_35types/centroids_human_35.csv,large intestine goblet cell,1557,1557,prep1d_primary_cells.json selection (cells used; all cells matching the filter),True,False,True,False
+Tabula Sapiens,output/phase2/scaled_35types/centroids_human_35.csv,luminal epithelial cell of mammary gland,2000,15432,prep1d_primary_cells.json selection (cells used; all cells matching the filter),True,False,False,False
+Tabula Sapiens,output/phase2/scaled_35types/centroids_human_35.csv,macrophage,2000,69072,prep1d_primary_cells.json selection (cells used; all cells matching the filter),True,True,True,True
+Tabula Sapiens,output/phase2/scaled_35types/centroids_human_35.csv,mature NK T cell,2000,5394,prep1d_primary_cells.json selection (cells used; all cells matching the filter),True,False,False,False
+Tabula Sapiens,output/phase2/scaled_35types/centroids_human_35.csv,mesenchymal stem cell,2000,23499,prep1d_primary_cells.json selection (cells used; all cells matching the filter),True,False,False,False
+Tabula Sapiens,output/phase2/scaled_35types/centroids_human_35.csv,mesenchymal stem cell of adipose tissue,2000,3777,prep1d_primary_cells.json selection (cells used; all cells matching the filter),True,False,False,False
+Tabula Sapiens,output/phase2/scaled_35types/centroids_human_35.csv,monocyte,2000,25753,prep1d_primary_cells.json selection (cells used; all cells matching the filter),True,True,True,True
+Tabula Sapiens,output/phase2/scaled_35types/centroids_human_35.csv,myeloid dendritic cell,571,571,prep1d_primary_cells.json selection (cells used; all cells matching the filter),True,True,True,True
+Tabula Sapiens,output/phase2/scaled_35types/centroids_human_35.csv,myeloid leukocyte,1002,1002,prep1d_primary_cells.json selection (cells used; all cells matching the filter),True,False,True,False
+Tabula Sapiens,output/phase2/scaled_35types/centroids_human_35.csv,natural killer cell,2000,14231,prep1d_primary_cells.json selection (cells used; all cells matching the filter),True,True,False,True
+Tabula Sapiens,output/phase2/scaled_35types/centroids_human_35.csv,neutrophil,2000,69539,prep1d_primary_cells.json selection (cells used; all cells matching the filter),True,False,False,True
+Tabula Sapiens,output/phase2/scaled_35types/centroids_human_35.csv,non-classical monocyte,1284,1284,prep1d_primary_cells.json selection (cells used; all cells matching the filter),True,False,False,False
+Tabula Sapiens,output/phase2/scaled_35types/centroids_human_35.csv,pancreatic acinar cell,2000,5482,prep1d_primary_cells.json selection (cells used; all cells matching the filter),True,False,False,False
+Tabula Sapiens,output/phase2/scaled_35types/centroids_human_35.csv,pancreatic ductal cell,2000,2721,prep1d_primary_cells.json selection (cells used; all cells matching the filter),True,False,False,False
+Tabula Sapiens,output/phase2/scaled_35types/centroids_human_35.csv,plasma cell,2000,27349,prep1d_primary_cells.json selection (cells used; all cells matching the filter),True,True,True,True
+Tabula Sapiens,output/phase2/scaled_35types/centroids_human_35.csv,smooth muscle cell,2000,18425,prep1d_primary_cells.json selection (cells used; all cells matching the filter),True,True,True,True
+Tabula Sapiens,output/phase2/scaled_35types/centroids_human_35.csv,stromal cell,2000,3458,prep1d_primary_cells.json selection (cells used; all cells matching the filter),True,False,False,False
+Tabula Muris Senis,output/phase2/scaled_35types/centroids_mouse_35.csv,B cell,2000,,prepV2_tms_cells.json selection,True,True,True,True
+Tabula Muris Senis,output/phase2/scaled_35types/centroids_mouse_35.csv,"CD4-positive, alpha-beta T cell",1721,,prepV2_tms_cells.json selection,True,True,True,True
+Tabula Muris Senis,output/phase2/scaled_35types/centroids_mouse_35.csv,"CD8-positive, alpha-beta T cell",1940,,prepV2_tms_cells.json selection,True,True,True,True
+Tabula Muris Senis,output/phase2/scaled_35types/centroids_mouse_35.csv,T cell,2000,,prepV2_tms_cells.json selection,True,True,True,True
+Tabula Muris Senis,output/phase2/scaled_35types/centroids_mouse_35.csv,adventitial cell,815,,prepV2_tms_cells.json selection,True,False,False,False
+Tabula Muris Senis,output/phase2/scaled_35types/centroids_mouse_35.csv,basal cell,2000,,prepV2_tms_cells.json selection,True,False,False,False
+Tabula Muris Senis,output/phase2/scaled_35types/centroids_mouse_35.csv,bladder urothelial cell,2000,,prepV2_tms_cells.json selection,True,False,False,False
+Tabula Muris Senis,output/phase2/scaled_35types/centroids_mouse_35.csv,classical monocyte,2000,,prepV2_tms_cells.json selection,True,False,False,False
+Tabula Muris Senis,output/phase2/scaled_35types/centroids_mouse_35.csv,endothelial cell,2000,,prepV2_tms_cells.json selection,True,True,True,True
+Tabula Muris Senis,output/phase2/scaled_35types/centroids_mouse_35.csv,enterocyte of epithelium of large intestine,2000,,prepV2_tms_cells.json selection,True,False,False,False
+Tabula Muris Senis,output/phase2/scaled_35types/centroids_mouse_35.csv,epithelial cell,764,,prepV2_tms_cells.json selection,True,True,True,True
+Tabula Muris Senis,output/phase2/scaled_35types/centroids_mouse_35.csv,fibroblast,2000,,prepV2_tms_cells.json selection,True,True,True,True
+Tabula Muris Senis,output/phase2/scaled_35types/centroids_mouse_35.csv,fibroblast of cardiac tissue,2000,,prepV2_tms_cells.json selection,True,False,False,False
+Tabula Muris Senis,output/phase2/scaled_35types/centroids_mouse_35.csv,granulocyte,2000,,prepV2_tms_cells.json selection,True,True,True,False
+Tabula Muris Senis,output/phase2/scaled_35types/centroids_mouse_35.csv,hematopoietic precursor cell,2000,,prepV2_tms_cells.json selection,True,False,False,False
+Tabula Muris Senis,output/phase2/scaled_35types/centroids_mouse_35.csv,hematopoietic stem cell,2000,,prepV2_tms_cells.json selection,True,False,False,False
+Tabula Muris Senis,output/phase2/scaled_35types/centroids_mouse_35.csv,hepatocyte,2000,,prepV2_tms_cells.json selection,True,True,True,True
+Tabula Muris Senis,output/phase2/scaled_35types/centroids_mouse_35.csv,intermediate monocyte,1761,,prepV2_tms_cells.json selection,True,False,False,False
+Tabula Muris Senis,output/phase2/scaled_35types/centroids_mouse_35.csv,large intestine goblet cell,1745,,prepV2_tms_cells.json selection,True,False,True,False
+Tabula Muris Senis,output/phase2/scaled_35types/centroids_mouse_35.csv,luminal epithelial cell of mammary gland,2000,,prepV2_tms_cells.json selection,True,False,False,False
+Tabula Muris Senis,output/phase2/scaled_35types/centroids_mouse_35.csv,macrophage,2000,,prepV2_tms_cells.json selection,True,True,True,True
+Tabula Muris Senis,output/phase2/scaled_35types/centroids_mouse_35.csv,mature NK T cell,2000,,prepV2_tms_cells.json selection,True,False,False,False
+Tabula Muris Senis,output/phase2/scaled_35types/centroids_mouse_35.csv,mesenchymal stem cell,2000,,prepV2_tms_cells.json selection,True,False,False,False
+Tabula Muris Senis,output/phase2/scaled_35types/centroids_mouse_35.csv,mesenchymal stem cell of adipose tissue,2000,,prepV2_tms_cells.json selection,True,False,False,False
+Tabula Muris Senis,output/phase2/scaled_35types/centroids_mouse_35.csv,monocyte,2000,,prepV2_tms_cells.json selection,True,True,True,True
+Tabula Muris Senis,output/phase2/scaled_35types/centroids_mouse_35.csv,myeloid dendritic cell,618,,prepV2_tms_cells.json selection,True,True,True,True
+Tabula Muris Senis,output/phase2/scaled_35types/centroids_mouse_35.csv,myeloid leukocyte,516,,prepV2_tms_cells.json selection,True,False,True,False
+Tabula Muris Senis,output/phase2/scaled_35types/centroids_mouse_35.csv,natural killer cell,2000,,prepV2_tms_cells.json selection,True,True,False,True
+Tabula Muris Senis,output/phase2/scaled_35types/centroids_mouse_35.csv,neutrophil,705,,prepV2_tms_cells.json selection,True,False,False,True
+Tabula Muris Senis,output/phase2/scaled_35types/centroids_mouse_35.csv,non-classical monocyte,1159,,prepV2_tms_cells.json selection,True,False,False,False
+Tabula Muris Senis,output/phase2/scaled_35types/centroids_mouse_35.csv,pancreatic acinar cell,2000,,prepV2_tms_cells.json selection,True,False,False,False
+Tabula Muris Senis,output/phase2/scaled_35types/centroids_mouse_35.csv,pancreatic ductal cell,651,,prepV2_tms_cells.json selection,True,False,False,False
+Tabula Muris Senis,output/phase2/scaled_35types/centroids_mouse_35.csv,plasma cell,1646,,prepV2_tms_cells.json selection,True,True,True,True
+Tabula Muris Senis,output/phase2/scaled_35types/centroids_mouse_35.csv,smooth muscle cell,1704,,prepV2_tms_cells.json selection,True,True,True,True
+Tabula Muris Senis,output/phase2/scaled_35types/centroids_mouse_35.csv,stromal cell,2000,,prepV2_tms_cells.json selection,True,False,False,False
+Sun2023,data/centroids/sun2023_15type_centroids.csv,B cell,16125,,sun2023_expanded.json cell_count_audit.n_cells_YC (PASS),True,True,True,True
+Sun2023,data/centroids/sun2023_15type_centroids.csv,"CD4-positive, alpha-beta T cell",1978,,sun2023_expanded.json cell_count_audit.n_cells_YC (PASS),True,True,True,True
+Sun2023,data/centroids/sun2023_15type_centroids.csv,"CD8-positive, alpha-beta T cell",4611,,sun2023_expanded.json cell_count_audit.n_cells_YC (PASS),True,True,True,True
+Sun2023,data/centroids/sun2023_15type_centroids.csv,T cell,4422,,sun2023_expanded.json cell_count_audit.n_cells_YC (PASS),True,True,True,True
+Sun2023,data/centroids/sun2023_15type_centroids.csv,endothelial cell,6639,,sun2023_expanded.json cell_count_audit.n_cells_YC (PASS),True,True,True,True
+Sun2023,data/centroids/sun2023_15type_centroids.csv,epithelial cell,1443,,sun2023_expanded.json cell_count_audit.n_cells_YC (PASS),True,True,True,True
+Sun2023,data/centroids/sun2023_15type_centroids.csv,fibroblast,2832,,sun2023_expanded.json cell_count_audit.n_cells_YC (PASS),True,True,True,True
+Sun2023,data/centroids/sun2023_15type_centroids.csv,granulocyte,8819,,sun2023_expanded.json cell_count_audit.n_cells_YC (PASS),True,True,True,False
+Sun2023,data/centroids/sun2023_15type_centroids.csv,hepatocyte,1417,,sun2023_expanded.json cell_count_audit.n_cells_YC (PASS),True,True,True,True
+Sun2023,data/centroids/sun2023_15type_centroids.csv,macrophage,2148,,sun2023_expanded.json cell_count_audit.n_cells_YC (PASS),True,True,True,True
+Sun2023,data/centroids/sun2023_15type_centroids.csv,monocyte,2655,,sun2023_expanded.json cell_count_audit.n_cells_YC (PASS),True,True,True,True
+Sun2023,data/centroids/sun2023_15type_centroids.csv,myeloid dendritic cell,1503,,sun2023_expanded.json cell_count_audit.n_cells_YC (PASS),True,True,True,True
+Sun2023,data/centroids/sun2023_15type_centroids.csv,natural killer cell,1130,,sun2023_expanded.json cell_count_audit.n_cells_YC (PASS),True,True,False,True
+Sun2023,data/centroids/sun2023_15type_centroids.csv,plasma cell,1208,,sun2023_expanded.json cell_count_audit.n_cells_YC (PASS),True,True,True,True
+Sun2023,data/centroids/sun2023_15type_centroids.csv,smooth muscle cell,513,,sun2023_expanded.json cell_count_audit.n_cells_YC (PASS),True,True,True,True
+PanSci,data/centroids/pansci_16type_centroids.csv,B cell,59604,,"pansci_replication.json cell_count_audit.n_cells (PASS; lung(44,756), colon(11,073), liver(3,775))",True,True,True,True
+PanSci,data/centroids/pansci_16type_centroids.csv,"CD4-positive, alpha-beta T cell",1617,,"pansci_replication.json cell_count_audit.n_cells (PASS; lung(1,341), colon(222), liver(54))",True,True,True,True
+PanSci,data/centroids/pansci_16type_centroids.csv,"CD8-positive, alpha-beta T cell",1316,,"pansci_replication.json cell_count_audit.n_cells (PASS; lung(1,143), colon(151), liver(22))",True,True,True,True
+PanSci,data/centroids/pansci_16type_centroids.csv,T cell,38652,,"pansci_replication.json cell_count_audit.n_cells (PASS; lung(30,155), colon(4,769), liver(3,728))",True,True,True,True
+PanSci,data/centroids/pansci_16type_centroids.csv,endothelial cell,98013,,"pansci_replication.json cell_count_audit.n_cells (PASS; lung(75,215), liver(22,798))",True,True,True,True
+PanSci,data/centroids/pansci_16type_centroids.csv,epithelial cell,205149,,"pansci_replication.json cell_count_audit.n_cells (PASS; lung(123,240), colon(81,909))",True,True,True,True
+PanSci,data/centroids/pansci_16type_centroids.csv,fibroblast,38345,,"pansci_replication.json cell_count_audit.n_cells (PASS; colon(20,272), lung(18,073))",True,True,True,True
+PanSci,data/centroids/pansci_16type_centroids.csv,granulocyte,3116,,"pansci_replication.json cell_count_audit.n_cells (PASS; lung(3,116))",True,True,True,False
+PanSci,data/centroids/pansci_16type_centroids.csv,hepatocyte,292135,,"pansci_replication.json cell_count_audit.n_cells (PASS; liver(292,135))",True,True,True,True
+PanSci,data/centroids/pansci_16type_centroids.csv,large intestine goblet cell,37359,,"pansci_replication.json cell_count_audit.n_cells (PASS; colon(37,359))",True,False,True,False
+PanSci,data/centroids/pansci_16type_centroids.csv,macrophage,30784,,"pansci_replication.json cell_count_audit.n_cells (PASS; lung(30,784))",True,True,True,True
+PanSci,data/centroids/pansci_16type_centroids.csv,monocyte,18377,,"pansci_replication.json cell_count_audit.n_cells (PASS; lung(18,377))",True,True,True,True
+PanSci,data/centroids/pansci_16type_centroids.csv,myeloid dendritic cell,7756,,"pansci_replication.json cell_count_audit.n_cells (PASS; lung(7,493), colon(263))",True,True,True,True
+PanSci,data/centroids/pansci_16type_centroids.csv,myeloid leukocyte,21661,,"pansci_replication.json cell_count_audit.n_cells (PASS; liver(15,611), colon(6,050))",True,False,True,False
+PanSci,data/centroids/pansci_16type_centroids.csv,plasma cell,3791,,"pansci_replication.json cell_count_audit.n_cells (PASS; colon(3,290), lung(501))",True,True,True,True
+PanSci,data/centroids/pansci_16type_centroids.csv,smooth muscle cell,15930,,"pansci_replication.json cell_count_audit.n_cells (PASS; lung(10,886), colon(5,044))",True,True,True,True
+CellHint,output/validation/cellhint_replication/centroids_cellhint.csv,cardiac muscle cell,4868,323043,cellhint_inventory.json cell_count_audit (computation cells; all mapped cells),False,False,False,True
+CellHint,output/validation/cellhint_replication/centroids_cellhint.csv,neuron,9903,320058,cellhint_inventory.json cell_count_audit (computation cells; all mapped cells),False,False,False,True
+CellHint,output/validation/cellhint_replication/centroids_cellhint.csv,endothelial cell,28666,254245,cellhint_inventory.json cell_count_audit (computation cells; all mapped cells),True,True,True,True
+CellHint,output/validation/cellhint_replication/centroids_cellhint.csv,epithelial cell,9537,230968,cellhint_inventory.json cell_count_audit (computation cells; all mapped cells),True,True,True,True
+CellHint,output/validation/cellhint_replication/centroids_cellhint.csv,"CD4-positive, alpha-beta T cell",24577,223875,cellhint_inventory.json cell_count_audit (computation cells; all mapped cells),True,True,True,True
+CellHint,output/validation/cellhint_replication/centroids_cellhint.csv,fibroblast,16537,212916,cellhint_inventory.json cell_count_audit (computation cells; all mapped cells),True,True,True,True
+CellHint,output/validation/cellhint_replication/centroids_cellhint.csv,oligodendrocyte,4962,196021,cellhint_inventory.json cell_count_audit (computation cells; all mapped cells),False,False,False,True
+CellHint,output/validation/cellhint_replication/centroids_cellhint.csv,macrophage,19599,180113,cellhint_inventory.json cell_count_audit (computation cells; all mapped cells),True,True,True,True
+CellHint,output/validation/cellhint_replication/centroids_cellhint.csv,"CD8-positive, alpha-beta T cell",24308,163757,cellhint_inventory.json cell_count_audit (computation cells; all mapped cells),True,True,True,True
+CellHint,output/validation/cellhint_replication/centroids_cellhint.csv,pericyte,9065,122064,cellhint_inventory.json cell_count_audit (computation cells; all mapped cells),False,False,False,True
+CellHint,output/validation/cellhint_replication/centroids_cellhint.csv,natural killer cell,22213,118178,cellhint_inventory.json cell_count_audit (computation cells; all mapped cells),True,True,False,True
+CellHint,output/validation/cellhint_replication/centroids_cellhint.csv,monocyte,16295,108279,cellhint_inventory.json cell_count_audit (computation cells; all mapped cells),True,True,True,True
+CellHint,output/validation/cellhint_replication/centroids_cellhint.csv,B cell,22597,77664,cellhint_inventory.json cell_count_audit (computation cells; all mapped cells),True,True,True,True
+CellHint,output/validation/cellhint_replication/centroids_cellhint.csv,T cell,24012,75400,cellhint_inventory.json cell_count_audit (computation cells; all mapped cells),True,True,True,True
+CellHint,output/validation/cellhint_replication/centroids_cellhint.csv,hepatocyte,3568,71243,cellhint_inventory.json cell_count_audit (computation cells; all mapped cells),True,True,True,True
+CellHint,output/validation/cellhint_replication/centroids_cellhint.csv,astrocyte,4991,65712,cellhint_inventory.json cell_count_audit (computation cells; all mapped cells),False,False,False,True
+CellHint,output/validation/cellhint_replication/centroids_cellhint.csv,plasma cell,9493,52004,cellhint_inventory.json cell_count_audit (computation cells; all mapped cells),True,True,True,True
+CellHint,output/validation/cellhint_replication/centroids_cellhint.csv,smooth muscle cell,12420,36468,cellhint_inventory.json cell_count_audit (computation cells; all mapped cells),True,True,True,True
+CellHint,output/validation/cellhint_replication/centroids_cellhint.csv,myeloid dendritic cell,13728,15568,cellhint_inventory.json cell_count_audit (computation cells; all mapped cells),True,True,True,True
+CellHint,output/validation/cellhint_replication/centroids_cellhint.csv,mast cell,9827,12307,cellhint_inventory.json cell_count_audit (computation cells; all mapped cells),False,False,False,True
+CellHint,output/validation/cellhint_replication/centroids_cellhint.csv,cholangiocyte,3423,3631,cellhint_inventory.json cell_count_audit (computation cells; all mapped cells),False,False,False,True
+CellHint,output/validation/cellhint_replication/centroids_cellhint.csv,neutrophil,2885,3002,cellhint_inventory.json cell_count_audit (computation cells; all mapped cells),True,False,False,True

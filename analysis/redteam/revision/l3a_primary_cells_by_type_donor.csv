@@ -1,0 +1,1489 @@
+species,cell_type,donor_id,animal_or_donor,assay,cells
+human,B cell,TSP1,TSP1,10x 3' v3,18
+human,B cell,TSP10,TSP10,10x 3' v3,13
+human,B cell,TSP10,TSP10,Smart-seq2,1
+human,B cell,TSP11,TSP11,10x 5' v2,1
+human,B cell,TSP14,TSP14,10x 3' v3,132
+human,B cell,TSP14,TSP14,10x 5' v2,78
+human,B cell,TSP14,TSP14,Smart-seq2,4
+human,B cell,TSP15,TSP15,10x 3' v3,1
+human,B cell,TSP19,TSP19,10x 3' v3,2
+human,B cell,TSP2,TSP2,10x 3' v3,199
+human,B cell,TSP2,TSP2,10x 5' v2,1
+human,B cell,TSP2,TSP2,Smart-seq2,22
+human,B cell,TSP20,TSP20,10x 3' v3,25
+human,B cell,TSP20,TSP20,Smart-seq2,3
+human,B cell,TSP21,TSP21,10x 3' v3,378
+human,B cell,TSP21,TSP21,10x 5' v2,129
+human,B cell,TSP25,TSP25,10x 3' v3,411
+human,B cell,TSP25,TSP25,10x 5' v2,54
+human,B cell,TSP27,TSP27,10x 3' v3,235
+human,B cell,TSP4,TSP4,10x 3' v3,1
+human,B cell,TSP6,TSP6,10x 3' v3,10
+human,B cell,TSP7,TSP7,10x 3' v3,261
+human,B cell,TSP7,TSP7,Smart-seq2,20
+human,B cell,TSP8,TSP8,10x 3' v3,1
+human,"CD4-positive, alpha-beta T cell",TSP1,TSP1,10x 3' v3,32
+human,"CD4-positive, alpha-beta T cell",TSP1,TSP1,Smart-seq2,3
+human,"CD4-positive, alpha-beta T cell",TSP10,TSP10,10x 3' v3,13
+human,"CD4-positive, alpha-beta T cell",TSP10,TSP10,Smart-seq2,2
+human,"CD4-positive, alpha-beta T cell",TSP11,TSP11,10x 5' v2,5
+human,"CD4-positive, alpha-beta T cell",TSP11,TSP11,Smart-seq2,2
+human,"CD4-positive, alpha-beta T cell",TSP14,TSP14,10x 3' v3,340
+human,"CD4-positive, alpha-beta T cell",TSP14,TSP14,10x 5' v2,159
+human,"CD4-positive, alpha-beta T cell",TSP14,TSP14,Smart-seq2,15
+human,"CD4-positive, alpha-beta T cell",TSP15,TSP15,10x 3' v3,4
+human,"CD4-positive, alpha-beta T cell",TSP15,TSP15,Smart-seq2,1
+human,"CD4-positive, alpha-beta T cell",TSP17,TSP17,10x 3' v3,1
+human,"CD4-positive, alpha-beta T cell",TSP19,TSP19,10x 3' v3,2
+human,"CD4-positive, alpha-beta T cell",TSP2,TSP2,10x 3' v3,217
+human,"CD4-positive, alpha-beta T cell",TSP2,TSP2,10x 5' v2,9
+human,"CD4-positive, alpha-beta T cell",TSP2,TSP2,Smart-seq2,16
+human,"CD4-positive, alpha-beta T cell",TSP20,TSP20,10x 3' v3,104
+human,"CD4-positive, alpha-beta T cell",TSP21,TSP21,10x 3' v3,282
+human,"CD4-positive, alpha-beta T cell",TSP21,TSP21,10x 5' v2,70
+human,"CD4-positive, alpha-beta T cell",TSP25,TSP25,10x 3' v3,328
+human,"CD4-positive, alpha-beta T cell",TSP25,TSP25,10x 5' v2,25
+human,"CD4-positive, alpha-beta T cell",TSP26,TSP26,10x 3' v3,15
+human,"CD4-positive, alpha-beta T cell",TSP27,TSP27,10x 3' v3,195
+human,"CD4-positive, alpha-beta T cell",TSP3,TSP3,Smart-seq2,1
+human,"CD4-positive, alpha-beta T cell",TSP4,TSP4,10x 3' v3,20
+human,"CD4-positive, alpha-beta T cell",TSP4,TSP4,Smart-seq2,3
+human,"CD4-positive, alpha-beta T cell",TSP5,TSP5,10x 3' v3,3
+human,"CD4-positive, alpha-beta T cell",TSP6,TSP6,10x 3' v3,3
+human,"CD4-positive, alpha-beta T cell",TSP7,TSP7,10x 3' v3,110
+human,"CD4-positive, alpha-beta T cell",TSP7,TSP7,Smart-seq2,16
+human,"CD4-positive, alpha-beta T cell",TSP8,TSP8,10x 3' v3,4
+human,"CD8-positive, alpha-beta T cell",TSP1,TSP1,10x 3' v3,60
+human,"CD8-positive, alpha-beta T cell",TSP1,TSP1,Smart-seq2,3
+human,"CD8-positive, alpha-beta T cell",TSP10,TSP10,10x 3' v3,48
+human,"CD8-positive, alpha-beta T cell",TSP10,TSP10,Smart-seq2,3
+human,"CD8-positive, alpha-beta T cell",TSP11,TSP11,10x 5' v2,14
+human,"CD8-positive, alpha-beta T cell",TSP11,TSP11,Smart-seq2,3
+human,"CD8-positive, alpha-beta T cell",TSP13,TSP13,Smart-seq2,2
+human,"CD8-positive, alpha-beta T cell",TSP14,TSP14,10x 3' v3,427
+human,"CD8-positive, alpha-beta T cell",TSP14,TSP14,10x 5' v2,122
+human,"CD8-positive, alpha-beta T cell",TSP14,TSP14,Smart-seq2,5
+human,"CD8-positive, alpha-beta T cell",TSP15,TSP15,10x 3' v3,4
+human,"CD8-positive, alpha-beta T cell",TSP17,TSP17,10x 3' v3,3
+human,"CD8-positive, alpha-beta T cell",TSP19,TSP19,10x 3' v3,23
+human,"CD8-positive, alpha-beta T cell",TSP2,TSP2,10x 3' v3,234
+human,"CD8-positive, alpha-beta T cell",TSP2,TSP2,10x 5' v2,1
+human,"CD8-positive, alpha-beta T cell",TSP2,TSP2,Smart-seq2,29
+human,"CD8-positive, alpha-beta T cell",TSP20,TSP20,10x 3' v3,17
+human,"CD8-positive, alpha-beta T cell",TSP21,TSP21,10x 3' v3,236
+human,"CD8-positive, alpha-beta T cell",TSP21,TSP21,10x 5' v2,52
+human,"CD8-positive, alpha-beta T cell",TSP25,TSP25,10x 3' v3,209
+human,"CD8-positive, alpha-beta T cell",TSP25,TSP25,10x 5' v2,20
+human,"CD8-positive, alpha-beta T cell",TSP26,TSP26,10x 3' v3,18
+human,"CD8-positive, alpha-beta T cell",TSP27,TSP27,10x 3' v3,174
+human,"CD8-positive, alpha-beta T cell",TSP28,TSP28,10x 3' v3,2
+human,"CD8-positive, alpha-beta T cell",TSP3,TSP3,Smart-seq2,1
+human,"CD8-positive, alpha-beta T cell",TSP30,TSP30,10x 3' v3,1
+human,"CD8-positive, alpha-beta T cell",TSP4,TSP4,10x 3' v3,66
+human,"CD8-positive, alpha-beta T cell",TSP4,TSP4,Smart-seq2,14
+human,"CD8-positive, alpha-beta T cell",TSP5,TSP5,10x 3' v3,1
+human,"CD8-positive, alpha-beta T cell",TSP6,TSP6,10x 3' v3,16
+human,"CD8-positive, alpha-beta T cell",TSP7,TSP7,10x 3' v3,117
+human,"CD8-positive, alpha-beta T cell",TSP7,TSP7,Smart-seq2,10
+human,"CD8-positive, alpha-beta T cell",TSP8,TSP8,10x 3' v3,38
+human,"CD8-positive, alpha-beta T cell",TSP8,TSP8,Smart-seq2,5
+human,"CD8-positive, alpha-beta T cell",TSP9,TSP9,10x 3' v3,22
+human,T cell,TSP1,TSP1,10x 3' v3,29
+human,T cell,TSP10,TSP10,10x 3' v3,297
+human,T cell,TSP10,TSP10,Smart-seq2,1
+human,T cell,TSP14,TSP14,10x 3' v3,247
+human,T cell,TSP14,TSP14,10x 5' v2,5
+human,T cell,TSP14,TSP14,Smart-seq2,26
+human,T cell,TSP15,TSP15,10x 3' v3,1
+human,T cell,TSP15,TSP15,Smart-seq2,5
+human,T cell,TSP17,TSP17,10x 3' v3,3
+human,T cell,TSP19,TSP19,10x 3' v3,3
+human,T cell,TSP2,TSP2,10x 3' v3,252
+human,T cell,TSP2,TSP2,Smart-seq2,22
+human,T cell,TSP20,TSP20,10x 3' v3,4
+human,T cell,TSP20,TSP20,Smart-seq2,1
+human,T cell,TSP21,TSP21,10x 3' v3,423
+human,T cell,TSP21,TSP21,10x 5' v2,9
+human,T cell,TSP25,TSP25,10x 3' v3,327
+human,T cell,TSP25,TSP25,10x 5' v2,5
+human,T cell,TSP27,TSP27,10x 3' v3,51
+human,T cell,TSP28,TSP28,10x 3' v3,1
+human,T cell,TSP4,TSP4,10x 3' v3,23
+human,T cell,TSP4,TSP4,Smart-seq2,9
+human,T cell,TSP5,TSP5,Smart-seq2,2
+human,T cell,TSP6,TSP6,10x 3' v3,3
+human,T cell,TSP7,TSP7,10x 3' v3,248
+human,T cell,TSP8,TSP8,Smart-seq2,3
+human,adventitial cell,TSP1,TSP1,10x 3' v3,38
+human,adventitial cell,TSP1,TSP1,Smart-seq2,44
+human,adventitial cell,TSP14,TSP14,10x 3' v3,190
+human,adventitial cell,TSP14,TSP14,Smart-seq2,30
+human,adventitial cell,TSP2,TSP2,10x 3' v3,11
+human,adventitial cell,TSP2,TSP2,Smart-seq2,258
+human,adventitial cell,TSP25,TSP25,10x 3' v3,141
+human,adventitial cell,TSP4,TSP4,Smart-seq2,4
+human,adventitial cell,TSP7,TSP7,10x 3' v3,215
+human,adventitial cell,TSP7,TSP7,Smart-seq2,114
+human,basal cell,TSP1,TSP1,10x 3' v3,5
+human,basal cell,TSP14,TSP14,10x 3' v3,295
+human,basal cell,TSP14,TSP14,Smart-seq2,33
+human,basal cell,TSP2,TSP2,10x 3' v3,674
+human,basal cell,TSP2,TSP2,Smart-seq2,12
+human,basal cell,TSP21,TSP21,10x 3' v3,23
+human,basal cell,TSP25,TSP25,10x 3' v3,296
+human,basal cell,TSP27,TSP27,10x 3' v3,393
+human,basal cell,TSP4,TSP4,10x 3' v3,40
+human,basal cell,TSP4,TSP4,Smart-seq2,14
+human,basal cell,TSP6,TSP6,10x 3' v3,36
+human,basal cell,TSP7,TSP7,10x 3' v3,137
+human,basal cell,TSP7,TSP7,Smart-seq2,42
+human,bladder urothelial cell,TSP1,TSP1,10x 3' v3,193
+human,bladder urothelial cell,TSP1,TSP1,Smart-seq2,14
+human,bladder urothelial cell,TSP14,TSP14,10x 3' v3,74
+human,bladder urothelial cell,TSP14,TSP14,Smart-seq2,22
+human,bladder urothelial cell,TSP2,TSP2,10x 3' v3,62
+human,bladder urothelial cell,TSP2,TSP2,Smart-seq2,9
+human,bladder urothelial cell,TSP21,TSP21,10x 3' v3,747
+human,bladder urothelial cell,TSP25,TSP25,10x 3' v3,272
+human,bladder urothelial cell,TSP27,TSP27,10x 3' v3,607
+human,classical monocyte,TSP1,TSP1,10x 3' v3,53
+human,classical monocyte,TSP1,TSP1,Smart-seq2,9
+human,classical monocyte,TSP10,TSP10,10x 3' v3,179
+human,classical monocyte,TSP14,TSP14,10x 3' v3,273
+human,classical monocyte,TSP14,TSP14,10x 5' v2,128
+human,classical monocyte,TSP14,TSP14,Smart-seq2,35
+human,classical monocyte,TSP17,TSP17,10x 3' v3,7
+human,classical monocyte,TSP19,TSP19,10x 3' v3,18
+human,classical monocyte,TSP2,TSP2,10x 3' v3,297
+human,classical monocyte,TSP2,TSP2,Smart-seq2,25
+human,classical monocyte,TSP21,TSP21,10x 3' v3,350
+human,classical monocyte,TSP21,TSP21,10x 5' v2,85
+human,classical monocyte,TSP25,TSP25,10x 3' v3,29
+human,classical monocyte,TSP25,TSP25,10x 5' v2,5
+human,classical monocyte,TSP27,TSP27,10x 3' v3,56
+human,classical monocyte,TSP30,TSP30,10x 3' v3,1
+human,classical monocyte,TSP6,TSP6,10x 3' v3,13
+human,classical monocyte,TSP7,TSP7,10x 3' v3,333
+human,classical monocyte,TSP7,TSP7,Smart-seq2,47
+human,classical monocyte,TSP8,TSP8,10x 3' v3,24
+human,classical monocyte,TSP9,TSP9,10x 3' v3,33
+human,endothelial cell,TSP1,TSP1,10x 3' v3,41
+human,endothelial cell,TSP1,TSP1,Smart-seq2,2
+human,endothelial cell,TSP10,TSP10,10x 3' v3,172
+human,endothelial cell,TSP10,TSP10,Smart-seq2,17
+human,endothelial cell,TSP14,TSP14,10x 3' v3,237
+human,endothelial cell,TSP14,TSP14,10x 5' v2,1
+human,endothelial cell,TSP14,TSP14,Smart-seq2,34
+human,endothelial cell,TSP17,TSP17,10x 3' v3,12
+human,endothelial cell,TSP19,TSP19,10x 3' v3,51
+human,endothelial cell,TSP2,TSP2,10x 3' v3,265
+human,endothelial cell,TSP2,TSP2,Smart-seq2,33
+human,endothelial cell,TSP21,TSP21,10x 3' v3,262
+human,endothelial cell,TSP25,TSP25,10x 3' v3,204
+human,endothelial cell,TSP27,TSP27,10x 3' v3,120
+human,endothelial cell,TSP28,TSP28,10x 3' v3,22
+human,endothelial cell,TSP28,TSP28,Smart-seq3,1
+human,endothelial cell,TSP30,TSP30,10x 3' v3,58
+human,endothelial cell,TSP30,TSP30,Smart-seq3,1
+human,endothelial cell,TSP4,TSP4,10x 3' v3,206
+human,endothelial cell,TSP4,TSP4,Smart-seq2,6
+human,endothelial cell,TSP6,TSP6,10x 3' v3,48
+human,endothelial cell,TSP6,TSP6,Smart-seq2,3
+human,endothelial cell,TSP7,TSP7,10x 3' v3,50
+human,endothelial cell,TSP7,TSP7,Smart-seq2,2
+human,endothelial cell,TSP8,TSP8,10x 3' v3,44
+human,endothelial cell,TSP9,TSP9,10x 3' v3,108
+human,enterocyte of epithelium of large intestine,TSP14,TSP14,Smart-seq2,227
+human,enterocyte of epithelium of large intestine,TSP2,TSP2,10x 3' v3,965
+human,enterocyte of epithelium of large intestine,TSP2,TSP2,Smart-seq2,172
+human,enterocyte of epithelium of large intestine,TSP25,TSP25,10x 3' v3,266
+human,enterocyte of epithelium of large intestine,TSP26,TSP26,10x 3' v3,2
+human,enterocyte of epithelium of large intestine,TSP27,TSP27,10x 3' v3,368
+human,epithelial cell,TSP1,TSP1,10x 3' v3,6
+human,epithelial cell,TSP14,TSP14,10x 3' v3,18
+human,epithelial cell,TSP2,TSP2,10x 3' v3,31
+human,epithelial cell,TSP2,TSP2,Smart-seq2,2
+human,epithelial cell,TSP20,TSP20,10x 3' v3,14
+human,epithelial cell,TSP20,TSP20,Smart-seq2,5
+human,epithelial cell,TSP21,TSP21,10x 3' v3,5
+human,epithelial cell,TSP25,TSP25,10x 3' v3,693
+human,epithelial cell,TSP27,TSP27,10x 3' v3,892
+human,epithelial cell,TSP28,TSP28,Smart-seq2,9
+human,fibroblast,TSP1,TSP1,10x 3' v3,81
+human,fibroblast,TSP1,TSP1,Smart-seq2,3
+human,fibroblast,TSP10,TSP10,10x 3' v3,209
+human,fibroblast,TSP10,TSP10,Smart-seq2,2
+human,fibroblast,TSP14,TSP14,10x 3' v3,278
+human,fibroblast,TSP14,TSP14,Smart-seq2,22
+human,fibroblast,TSP15,TSP15,10x 3' v3,2
+human,fibroblast,TSP2,TSP2,10x 3' v3,109
+human,fibroblast,TSP2,TSP2,Smart-seq2,12
+human,fibroblast,TSP21,TSP21,10x 3' v3,386
+human,fibroblast,TSP25,TSP25,10x 3' v3,545
+human,fibroblast,TSP26,TSP26,10x 3' v3,4
+human,fibroblast,TSP27,TSP27,10x 3' v3,220
+human,fibroblast,TSP4,TSP4,10x 3' v3,50
+human,fibroblast,TSP4,TSP4,Smart-seq2,7
+human,fibroblast,TSP5,TSP5,10x 3' v3,1
+human,fibroblast,TSP6,TSP6,10x 3' v3,28
+human,fibroblast,TSP6,TSP6,Smart-seq2,1
+human,fibroblast,TSP7,TSP7,10x 3' v3,25
+human,fibroblast,TSP7,TSP7,Smart-seq2,2
+human,fibroblast,TSP8,TSP8,10x 3' v3,10
+human,fibroblast,TSP9,TSP9,10x 3' v3,3
+human,fibroblast of cardiac tissue,TSP12,TSP12,10x 3' v3,249
+human,fibroblast of cardiac tissue,TSP12,TSP12,Smart-seq2,48
+human,fibroblast of cardiac tissue,TSP14,TSP14,Smart-seq2,1
+human,fibroblast of cardiac tissue,TSP2,TSP2,10x 3' v3,10
+human,fibroblast of cardiac tissue,TSP21,TSP21,10x 3' v3,238
+human,fibroblast of cardiac tissue,TSP25,TSP25,10x 3' v3,227
+human,fibroblast of cardiac tissue,TSP27,TSP27,10x 3' v3,1174
+human,granulocyte,TSP11,TSP11,10x 5' v2,1
+human,granulocyte,TSP11,TSP11,Smart-seq2,38
+human,granulocyte,TSP13,TSP13,Smart-seq2,17
+human,granulocyte,TSP14,TSP14,Smart-seq2,93
+human,granulocyte,TSP2,TSP2,Smart-seq2,14
+human,granulocyte,TSP21,TSP21,10x 3' v3,5
+human,granulocyte,TSP25,TSP25,10x 3' v3,485
+human,granulocyte,TSP25,TSP25,10x 5' v2,2
+human,granulocyte,TSP27,TSP27,10x 3' v3,97
+human,granulocyte,TSP4,TSP4,10x 3' v3,1
+human,granulocyte,TSP6,TSP6,10x 3' v3,16
+human,hematopoietic precursor cell,TSP10,TSP10,10x 3' v3,13
+human,hematopoietic precursor cell,TSP11,TSP11,10x 5' v2,55
+human,hematopoietic precursor cell,TSP14,TSP14,10x 3' v3,626
+human,hematopoietic precursor cell,TSP14,TSP14,10x 5' v2,181
+human,hematopoietic precursor cell,TSP17,TSP17,10x 3' v3,16
+human,hematopoietic precursor cell,TSP19,TSP19,10x 3' v3,19
+human,hematopoietic precursor cell,TSP2,TSP2,10x 3' v3,147
+human,hematopoietic precursor cell,TSP2,TSP2,10x 5' v2,48
+human,hematopoietic precursor cell,TSP21,TSP21,10x 3' v3,211
+human,hematopoietic precursor cell,TSP21,TSP21,10x 5' v2,19
+human,hematopoietic precursor cell,TSP25,TSP25,10x 3' v3,342
+human,hematopoietic precursor cell,TSP25,TSP25,10x 5' v2,117
+human,hematopoietic precursor cell,TSP27,TSP27,10x 3' v3,159
+human,hematopoietic precursor cell,TSP28,TSP28,10x 3' v3,1
+human,hematopoietic precursor cell,TSP6,TSP6,10x 3' v3,1
+human,hematopoietic precursor cell,TSP7,TSP7,10x 3' v3,41
+human,hematopoietic precursor cell,TSP8,TSP8,10x 3' v3,4
+human,hematopoietic stem cell,TSP1,TSP1,10x 3' v3,2
+human,hematopoietic stem cell,TSP10,TSP10,10x 3' v3,10
+human,hematopoietic stem cell,TSP11,TSP11,10x 5' v2,40
+human,hematopoietic stem cell,TSP11,TSP11,Smart-seq2,51
+human,hematopoietic stem cell,TSP13,TSP13,Smart-seq2,71
+human,hematopoietic stem cell,TSP14,TSP14,10x 3' v3,96
+human,hematopoietic stem cell,TSP14,TSP14,10x 5' v2,98
+human,hematopoietic stem cell,TSP14,TSP14,Smart-seq2,87
+human,hematopoietic stem cell,TSP2,TSP2,10x 3' v3,136
+human,hematopoietic stem cell,TSP2,TSP2,10x 5' v2,73
+human,hematopoietic stem cell,TSP2,TSP2,Smart-seq2,62
+human,hematopoietic stem cell,TSP21,TSP21,10x 3' v3,16
+human,hematopoietic stem cell,TSP21,TSP21,10x 5' v2,12
+human,hematopoietic stem cell,TSP25,TSP25,10x 3' v3,41
+human,hematopoietic stem cell,TSP25,TSP25,10x 5' v2,35
+human,hematopoietic stem cell,TSP27,TSP27,10x 3' v3,10
+human,hematopoietic stem cell,TSP7,TSP7,10x 3' v3,18
+human,hepatocyte,TSP14,TSP14,10x 3' v3,1455
+human,hepatocyte,TSP14,TSP14,Smart-seq2,1
+human,hepatocyte,TSP17,TSP17,10x 3' v3,5
+human,hepatocyte,TSP19,TSP19,10x 3' v3,298
+human,hepatocyte,TSP6,TSP6,10x 3' v3,238
+human,hepatocyte,TSP6,TSP6,Smart-seq2,3
+human,intermediate monocyte,TSP1,TSP1,10x 3' v3,84
+human,intermediate monocyte,TSP10,TSP10,10x 3' v3,10
+human,intermediate monocyte,TSP11,TSP11,10x 5' v2,15
+human,intermediate monocyte,TSP14,TSP14,10x 3' v3,285
+human,intermediate monocyte,TSP14,TSP14,10x 5' v2,59
+human,intermediate monocyte,TSP15,TSP15,10x 3' v3,1
+human,intermediate monocyte,TSP17,TSP17,10x 3' v3,12
+human,intermediate monocyte,TSP19,TSP19,10x 3' v3,71
+human,intermediate monocyte,TSP2,TSP2,10x 3' v3,741
+human,intermediate monocyte,TSP2,TSP2,10x 5' v2,2
+human,intermediate monocyte,TSP2,TSP2,Smart-seq2,5
+human,intermediate monocyte,TSP21,TSP21,10x 3' v3,396
+human,intermediate monocyte,TSP21,TSP21,10x 5' v2,8
+human,intermediate monocyte,TSP25,TSP25,10x 3' v3,126
+human,intermediate monocyte,TSP25,TSP25,10x 5' v2,5
+human,intermediate monocyte,TSP27,TSP27,10x 3' v3,11
+human,intermediate monocyte,TSP5,TSP5,10x 3' v3,2
+human,intermediate monocyte,TSP6,TSP6,10x 3' v3,113
+human,intermediate monocyte,TSP7,TSP7,10x 3' v3,30
+human,intermediate monocyte,TSP7,TSP7,Smart-seq2,4
+human,intermediate monocyte,TSP8,TSP8,10x 3' v3,1
+human,intermediate monocyte,TSP9,TSP9,10x 3' v3,19
+human,large intestine goblet cell,TSP14,TSP14,10x 3' v3,595
+human,large intestine goblet cell,TSP14,TSP14,Smart-seq2,1
+human,large intestine goblet cell,TSP2,TSP2,10x 3' v3,354
+human,large intestine goblet cell,TSP25,TSP25,10x 3' v3,206
+human,large intestine goblet cell,TSP27,TSP27,10x 3' v3,401
+human,luminal epithelial cell of mammary gland,TSP27,TSP27,10x 3' v3,1367
+human,luminal epithelial cell of mammary gland,TSP4,TSP4,10x 3' v3,618
+human,luminal epithelial cell of mammary gland,TSP4,TSP4,Smart-seq2,15
+human,macrophage,TSP1,TSP1,10x 3' v3,297
+human,macrophage,TSP1,TSP1,Smart-seq2,4
+human,macrophage,TSP10,TSP10,10x 3' v3,102
+human,macrophage,TSP10,TSP10,Smart-seq2,4
+human,macrophage,TSP11,TSP11,10x 5' v2,1
+human,macrophage,TSP12,TSP12,Smart-seq2,1
+human,macrophage,TSP14,TSP14,10x 3' v3,193
+human,macrophage,TSP14,TSP14,10x 5' v2,22
+human,macrophage,TSP14,TSP14,Smart-seq2,30
+human,macrophage,TSP15,TSP15,10x 3' v3,5
+human,macrophage,TSP17,TSP17,10x 3' v3,11
+human,macrophage,TSP19,TSP19,10x 3' v3,57
+human,macrophage,TSP2,TSP2,10x 3' v3,295
+human,macrophage,TSP2,TSP2,10x 5' v2,5
+human,macrophage,TSP2,TSP2,Smart-seq2,26
+human,macrophage,TSP20,TSP20,10x 3' v3,6
+human,macrophage,TSP20,TSP20,Smart-seq2,1
+human,macrophage,TSP21,TSP21,10x 3' v3,216
+human,macrophage,TSP21,TSP21,10x 5' v2,6
+human,macrophage,TSP25,TSP25,10x 3' v3,457
+human,macrophage,TSP25,TSP25,10x 5' v2,4
+human,macrophage,TSP27,TSP27,10x 3' v3,97
+human,macrophage,TSP28,TSP28,10x 3' v3,1
+human,macrophage,TSP30,TSP30,10x 3' v3,5
+human,macrophage,TSP4,TSP4,10x 3' v3,26
+human,macrophage,TSP4,TSP4,Smart-seq2,7
+human,macrophage,TSP5,TSP5,10x 3' v3,1
+human,macrophage,TSP6,TSP6,10x 3' v3,34
+human,macrophage,TSP7,TSP7,10x 3' v3,30
+human,macrophage,TSP8,TSP8,10x 3' v3,11
+human,macrophage,TSP9,TSP9,10x 3' v3,45
+human,mature NK T cell,TSP1,TSP1,10x 3' v3,46
+human,mature NK T cell,TSP1,TSP1,Smart-seq2,32
+human,mature NK T cell,TSP10,TSP10,10x 3' v3,51
+human,mature NK T cell,TSP10,TSP10,Smart-seq2,2
+human,mature NK T cell,TSP11,TSP11,10x 5' v2,6
+human,mature NK T cell,TSP14,TSP14,10x 3' v3,88
+human,mature NK T cell,TSP14,TSP14,10x 5' v2,63
+human,mature NK T cell,TSP14,TSP14,Smart-seq2,5
+human,mature NK T cell,TSP15,TSP15,10x 3' v3,8
+human,mature NK T cell,TSP17,TSP17,10x 3' v3,152
+human,mature NK T cell,TSP19,TSP19,10x 3' v3,70
+human,mature NK T cell,TSP2,TSP2,10x 3' v3,215
+human,mature NK T cell,TSP2,TSP2,Smart-seq2,20
+human,mature NK T cell,TSP20,TSP20,10x 3' v3,1
+human,mature NK T cell,TSP21,TSP21,10x 3' v3,178
+human,mature NK T cell,TSP21,TSP21,10x 5' v2,29
+human,mature NK T cell,TSP25,TSP25,10x 3' v3,334
+human,mature NK T cell,TSP25,TSP25,10x 5' v2,17
+human,mature NK T cell,TSP26,TSP26,10x 3' v3,3
+human,mature NK T cell,TSP27,TSP27,10x 3' v3,110
+human,mature NK T cell,TSP30,TSP30,10x 3' v3,1
+human,mature NK T cell,TSP4,TSP4,10x 3' v3,54
+human,mature NK T cell,TSP5,TSP5,10x 3' v3,6
+human,mature NK T cell,TSP6,TSP6,10x 3' v3,63
+human,mature NK T cell,TSP7,TSP7,10x 3' v3,256
+human,mature NK T cell,TSP7,TSP7,Smart-seq2,26
+human,mature NK T cell,TSP8,TSP8,10x 3' v3,164
+human,mesenchymal stem cell,TSP1,TSP1,10x 3' v3,63
+human,mesenchymal stem cell,TSP1,TSP1,Smart-seq2,35
+human,mesenchymal stem cell,TSP14,TSP14,10x 3' v3,372
+human,mesenchymal stem cell,TSP14,TSP14,Smart-seq2,2
+human,mesenchymal stem cell,TSP2,TSP2,10x 3' v3,667
+human,mesenchymal stem cell,TSP2,TSP2,Smart-seq2,29
+human,mesenchymal stem cell,TSP25,TSP25,10x 3' v3,158
+human,mesenchymal stem cell,TSP27,TSP27,10x 3' v3,609
+human,mesenchymal stem cell,TSP4,TSP4,Smart-seq2,65
+human,mesenchymal stem cell of adipose tissue,TSP10,TSP10,10x 3' v3,37
+human,mesenchymal stem cell of adipose tissue,TSP10,TSP10,Smart-seq2,1
+human,mesenchymal stem cell of adipose tissue,TSP14,TSP14,10x 3' v3,100
+human,mesenchymal stem cell of adipose tissue,TSP14,TSP14,Smart-seq2,18
+human,mesenchymal stem cell of adipose tissue,TSP2,TSP2,10x 3' v3,2
+human,mesenchymal stem cell of adipose tissue,TSP21,TSP21,10x 3' v3,280
+human,mesenchymal stem cell of adipose tissue,TSP25,TSP25,10x 3' v3,1520
+human,mesenchymal stem cell of adipose tissue,TSP27,TSP27,10x 3' v3,42
+human,monocyte,TSP1,TSP1,10x 3' v3,208
+human,monocyte,TSP1,TSP1,Smart-seq2,3
+human,monocyte,TSP10,TSP10,10x 3' v3,4
+human,monocyte,TSP11,TSP11,10x 5' v2,16
+human,monocyte,TSP11,TSP11,Smart-seq2,11
+human,monocyte,TSP12,TSP12,10x 3' v3,1
+human,monocyte,TSP13,TSP13,Smart-seq2,4
+human,monocyte,TSP14,TSP14,10x 3' v3,111
+human,monocyte,TSP14,TSP14,10x 5' v2,32
+human,monocyte,TSP14,TSP14,Smart-seq2,27
+human,monocyte,TSP15,TSP15,10x 3' v3,1
+human,monocyte,TSP17,TSP17,10x 3' v3,10
+human,monocyte,TSP19,TSP19,10x 3' v3,33
+human,monocyte,TSP2,TSP2,10x 3' v3,764
+human,monocyte,TSP2,TSP2,10x 5' v2,31
+human,monocyte,TSP2,TSP2,Smart-seq2,53
+human,monocyte,TSP21,TSP21,10x 3' v3,155
+human,monocyte,TSP21,TSP21,10x 5' v2,13
+human,monocyte,TSP25,TSP25,10x 3' v3,226
+human,monocyte,TSP25,TSP25,10x 5' v2,45
+human,monocyte,TSP26,TSP26,10x 3' v3,2
+human,monocyte,TSP27,TSP27,10x 3' v3,120
+human,monocyte,TSP3,TSP3,Smart-seq2,1
+human,monocyte,TSP30,TSP30,10x 3' v3,1
+human,monocyte,TSP5,TSP5,10x 3' v3,1
+human,monocyte,TSP6,TSP6,10x 3' v3,84
+human,monocyte,TSP6,TSP6,Smart-seq2,1
+human,monocyte,TSP7,TSP7,10x 3' v3,40
+human,monocyte,TSP9,TSP9,10x 3' v3,2
+human,myeloid dendritic cell,TSP1,TSP1,10x 3' v3,4
+human,myeloid dendritic cell,TSP1,TSP1,Smart-seq2,33
+human,myeloid dendritic cell,TSP10,TSP10,10x 3' v3,1
+human,myeloid dendritic cell,TSP10,TSP10,Smart-seq2,41
+human,myeloid dendritic cell,TSP11,TSP11,10x 5' v2,6
+human,myeloid dendritic cell,TSP14,TSP14,10x 3' v3,18
+human,myeloid dendritic cell,TSP14,TSP14,10x 5' v2,14
+human,myeloid dendritic cell,TSP14,TSP14,Smart-seq2,20
+human,myeloid dendritic cell,TSP15,TSP15,Smart-seq2,1
+human,myeloid dendritic cell,TSP17,TSP17,10x 3' v3,5
+human,myeloid dendritic cell,TSP2,TSP2,10x 3' v3,69
+human,myeloid dendritic cell,TSP2,TSP2,10x 5' v2,14
+human,myeloid dendritic cell,TSP2,TSP2,Smart-seq2,78
+human,myeloid dendritic cell,TSP21,TSP21,10x 3' v3,25
+human,myeloid dendritic cell,TSP21,TSP21,10x 5' v2,16
+human,myeloid dendritic cell,TSP25,TSP25,10x 3' v3,13
+human,myeloid dendritic cell,TSP25,TSP25,10x 5' v2,8
+human,myeloid dendritic cell,TSP26,TSP26,10x 3' v3,8
+human,myeloid dendritic cell,TSP27,TSP27,10x 3' v3,73
+human,myeloid dendritic cell,TSP28,TSP28,10x 3' v3,1
+human,myeloid dendritic cell,TSP3,TSP3,Smart-seq2,18
+human,myeloid dendritic cell,TSP4,TSP4,Smart-seq2,4
+human,myeloid dendritic cell,TSP5,TSP5,Smart-seq2,9
+human,myeloid dendritic cell,TSP6,TSP6,10x 3' v3,48
+human,myeloid dendritic cell,TSP6,TSP6,Smart-seq2,3
+human,myeloid dendritic cell,TSP7,TSP7,10x 3' v3,35
+human,myeloid dendritic cell,TSP7,TSP7,Smart-seq2,6
+human,myeloid leukocyte,TSP14,TSP14,10x 3' v3,13
+human,myeloid leukocyte,TSP2,TSP2,10x 3' v3,2
+human,myeloid leukocyte,TSP21,TSP21,10x 3' v3,634
+human,myeloid leukocyte,TSP25,TSP25,10x 3' v3,3
+human,myeloid leukocyte,TSP26,TSP26,10x 3' v3,111
+human,myeloid leukocyte,TSP27,TSP27,10x 3' v3,225
+human,myeloid leukocyte,TSP3,TSP3,10x 3' v3,10
+human,myeloid leukocyte,TSP5,TSP5,10x 3' v3,4
+human,natural killer cell,TSP1,TSP1,10x 3' v3,30
+human,natural killer cell,TSP1,TSP1,Smart-seq2,3
+human,natural killer cell,TSP10,TSP10,10x 3' v3,73
+human,natural killer cell,TSP10,TSP10,Smart-seq2,16
+human,natural killer cell,TSP11,TSP11,10x 5' v2,7
+human,natural killer cell,TSP11,TSP11,Smart-seq2,2
+human,natural killer cell,TSP12,TSP12,10x 3' v3,3
+human,natural killer cell,TSP14,TSP14,10x 3' v3,179
+human,natural killer cell,TSP14,TSP14,10x 5' v2,121
+human,natural killer cell,TSP14,TSP14,Smart-seq2,22
+human,natural killer cell,TSP15,TSP15,10x 3' v3,3
+human,natural killer cell,TSP17,TSP17,10x 3' v3,11
+human,natural killer cell,TSP19,TSP19,10x 3' v3,32
+human,natural killer cell,TSP2,TSP2,10x 3' v3,394
+human,natural killer cell,TSP2,TSP2,10x 5' v2,5
+human,natural killer cell,TSP2,TSP2,Smart-seq2,45
+human,natural killer cell,TSP20,TSP20,10x 3' v3,10
+human,natural killer cell,TSP21,TSP21,10x 3' v3,215
+human,natural killer cell,TSP21,TSP21,10x 5' v2,31
+human,natural killer cell,TSP25,TSP25,10x 3' v3,222
+human,natural killer cell,TSP25,TSP25,10x 5' v2,44
+human,natural killer cell,TSP27,TSP27,10x 3' v3,145
+human,natural killer cell,TSP4,TSP4,Smart-seq2,2
+human,natural killer cell,TSP5,TSP5,10x 3' v3,1
+human,natural killer cell,TSP6,TSP6,10x 3' v3,61
+human,natural killer cell,TSP6,TSP6,Smart-seq2,2
+human,natural killer cell,TSP7,TSP7,10x 3' v3,301
+human,natural killer cell,TSP7,TSP7,Smart-seq2,13
+human,natural killer cell,TSP8,TSP8,10x 3' v3,1
+human,natural killer cell,TSP9,TSP9,10x 3' v3,6
+human,neutrophil,TSP1,TSP1,10x 3' v3,13
+human,neutrophil,TSP1,TSP1,Smart-seq2,2
+human,neutrophil,TSP10,TSP10,10x 3' v3,7
+human,neutrophil,TSP11,TSP11,10x 5' v2,1
+human,neutrophil,TSP11,TSP11,Smart-seq2,5
+human,neutrophil,TSP14,TSP14,10x 3' v3,696
+human,neutrophil,TSP14,TSP14,10x 5' v2,159
+human,neutrophil,TSP14,TSP14,Smart-seq2,15
+human,neutrophil,TSP17,TSP17,10x 3' v3,5
+human,neutrophil,TSP19,TSP19,10x 3' v3,2
+human,neutrophil,TSP2,TSP2,10x 3' v3,8
+human,neutrophil,TSP2,TSP2,Smart-seq2,11
+human,neutrophil,TSP21,TSP21,10x 3' v3,378
+human,neutrophil,TSP25,TSP25,10x 3' v3,236
+human,neutrophil,TSP25,TSP25,10x 5' v2,2
+human,neutrophil,TSP27,TSP27,10x 3' v3,133
+human,neutrophil,TSP28,TSP28,10x 3' v3,1
+human,neutrophil,TSP4,TSP4,10x 3' v3,4
+human,neutrophil,TSP6,TSP6,10x 3' v3,42
+human,neutrophil,TSP6,TSP6,Smart-seq2,10
+human,neutrophil,TSP7,TSP7,10x 3' v3,141
+human,neutrophil,TSP7,TSP7,Smart-seq2,3
+human,neutrophil,TSP8,TSP8,10x 3' v3,126
+human,non-classical monocyte,TSP1,TSP1,10x 3' v3,216
+human,non-classical monocyte,TSP1,TSP1,Smart-seq2,36
+human,non-classical monocyte,TSP10,TSP10,10x 3' v3,5
+human,non-classical monocyte,TSP11,TSP11,10x 5' v2,5
+human,non-classical monocyte,TSP14,TSP14,10x 3' v3,40
+human,non-classical monocyte,TSP14,TSP14,10x 5' v2,27
+human,non-classical monocyte,TSP14,TSP14,Smart-seq2,26
+human,non-classical monocyte,TSP15,TSP15,10x 3' v3,1
+human,non-classical monocyte,TSP17,TSP17,10x 3' v3,46
+human,non-classical monocyte,TSP2,TSP2,10x 3' v3,602
+human,non-classical monocyte,TSP2,TSP2,10x 5' v2,28
+human,non-classical monocyte,TSP2,TSP2,Smart-seq2,12
+human,non-classical monocyte,TSP21,TSP21,10x 3' v3,89
+human,non-classical monocyte,TSP21,TSP21,10x 5' v2,9
+human,non-classical monocyte,TSP25,TSP25,10x 3' v3,27
+human,non-classical monocyte,TSP25,TSP25,10x 5' v2,5
+human,non-classical monocyte,TSP27,TSP27,10x 3' v3,10
+human,non-classical monocyte,TSP6,TSP6,10x 3' v3,71
+human,non-classical monocyte,TSP7,TSP7,10x 3' v3,25
+human,non-classical monocyte,TSP7,TSP7,Smart-seq2,3
+human,non-classical monocyte,TSP9,TSP9,10x 3' v3,1
+human,pancreatic acinar cell,TSP1,TSP1,10x 3' v3,1735
+human,pancreatic acinar cell,TSP9,TSP9,10x 3' v3,265
+human,pancreatic ductal cell,TSP1,TSP1,10x 3' v3,1270
+human,pancreatic ductal cell,TSP27,TSP27,10x 3' v3,11
+human,pancreatic ductal cell,TSP9,TSP9,10x 3' v3,719
+human,plasma cell,TSP1,TSP1,10x 3' v3,47
+human,plasma cell,TSP1,TSP1,Smart-seq2,8
+human,plasma cell,TSP10,TSP10,10x 3' v3,5
+human,plasma cell,TSP10,TSP10,Smart-seq2,1
+human,plasma cell,TSP11,TSP11,10x 5' v2,11
+human,plasma cell,TSP11,TSP11,Smart-seq2,18
+human,plasma cell,TSP13,TSP13,Smart-seq2,4
+human,plasma cell,TSP14,TSP14,10x 3' v3,273
+human,plasma cell,TSP14,TSP14,10x 5' v2,205
+human,plasma cell,TSP14,TSP14,Smart-seq2,43
+human,plasma cell,TSP15,TSP15,10x 3' v3,1
+human,plasma cell,TSP17,TSP17,10x 3' v3,24
+human,plasma cell,TSP19,TSP19,10x 3' v3,30
+human,plasma cell,TSP2,TSP2,10x 3' v3,96
+human,plasma cell,TSP2,TSP2,10x 5' v2,5
+human,plasma cell,TSP2,TSP2,Smart-seq2,20
+human,plasma cell,TSP20,TSP20,10x 3' v3,60
+human,plasma cell,TSP20,TSP20,Smart-seq2,5
+human,plasma cell,TSP21,TSP21,10x 3' v3,154
+human,plasma cell,TSP21,TSP21,10x 5' v2,23
+human,plasma cell,TSP25,TSP25,10x 3' v3,145
+human,plasma cell,TSP25,TSP25,10x 5' v2,112
+human,plasma cell,TSP26,TSP26,10x 3' v3,77
+human,plasma cell,TSP27,TSP27,10x 3' v3,499
+human,plasma cell,TSP28,TSP28,10x 3' v3,1
+human,plasma cell,TSP30,TSP30,10x 3' v3,1
+human,plasma cell,TSP4,TSP4,10x 3' v3,18
+human,plasma cell,TSP4,TSP4,Smart-seq2,1
+human,plasma cell,TSP6,TSP6,10x 3' v3,18
+human,plasma cell,TSP7,TSP7,10x 3' v3,81
+human,plasma cell,TSP7,TSP7,Smart-seq2,13
+human,plasma cell,TSP9,TSP9,10x 3' v3,1
+human,smooth muscle cell,TSP1,TSP1,10x 3' v3,62
+human,smooth muscle cell,TSP10,TSP10,10x 3' v3,20
+human,smooth muscle cell,TSP10,TSP10,Smart-seq2,3
+human,smooth muscle cell,TSP12,TSP12,10x 3' v3,53
+human,smooth muscle cell,TSP12,TSP12,Smart-seq2,2
+human,smooth muscle cell,TSP14,TSP14,10x 3' v3,250
+human,smooth muscle cell,TSP14,TSP14,10x 5' v2,86
+human,smooth muscle cell,TSP14,TSP14,Smart-seq2,17
+human,smooth muscle cell,TSP15,TSP15,10x 3' v3,13
+human,smooth muscle cell,TSP2,TSP2,10x 3' v3,257
+human,smooth muscle cell,TSP2,TSP2,Smart-seq2,5
+human,smooth muscle cell,TSP21,TSP21,10x 3' v3,658
+human,smooth muscle cell,TSP21,TSP21,10x 5' v2,12
+human,smooth muscle cell,TSP25,TSP25,10x 3' v3,287
+human,smooth muscle cell,TSP27,TSP27,10x 3' v3,75
+human,smooth muscle cell,TSP28,TSP28,Smart-seq2,22
+human,smooth muscle cell,TSP28,TSP28,Smart-seq3,9
+human,smooth muscle cell,TSP30,TSP30,Smart-seq2,42
+human,smooth muscle cell,TSP30,TSP30,Smart-seq3,80
+human,smooth muscle cell,TSP4,TSP4,Smart-seq2,3
+human,smooth muscle cell,TSP6,TSP6,10x 3' v3,8
+human,smooth muscle cell,TSP6,TSP6,Smart-seq2,2
+human,smooth muscle cell,TSP8,TSP8,10x 3' v3,34
+human,stromal cell,TSP10,TSP10,Smart-seq2,2
+human,stromal cell,TSP14,TSP14,10x 3' v3,34
+human,stromal cell,TSP14,TSP14,10x 5' v2,24
+human,stromal cell,TSP14,TSP14,Smart-seq2,1
+human,stromal cell,TSP15,TSP15,Smart-seq2,1
+human,stromal cell,TSP21,TSP21,10x 3' v3,20
+human,stromal cell,TSP25,TSP25,10x 3' v3,677
+human,stromal cell,TSP28,TSP28,Smart-seq2,654
+human,stromal cell,TSP28,TSP28,Smart-seq3,475
+human,stromal cell,TSP30,TSP30,Smart-seq2,97
+human,stromal cell,TSP30,TSP30,Smart-seq3,11
+human,stromal cell,TSP5,TSP5,Smart-seq2,1
+human,stromal cell,TSP7,TSP7,10x 3' v3,3
+mouse,B cell,1-M-62,1mo-M-62,10x 3' v2,17
+mouse,B cell,1-M-63,1mo-M-63,10x 3' v2,125
+mouse,B cell,18-F-50,18mo-F-50,10x 3' v2,133
+mouse,B cell,18-F-51,18mo-F-51,10x 3' v2,140
+mouse,B cell,18-M-52,18mo-M-52,10x 3' v2,20
+mouse,B cell,18-M-53,18mo-M-53,10x 3' v2,6
+mouse,B cell,18_45_M,18mo-M-45,Smart-seq2,28
+mouse,B cell,18_46_F,18mo-F-46,Smart-seq2,20
+mouse,B cell,18_47_F,18mo-F-47,Smart-seq2,28
+mouse,B cell,18_53_M,18mo-M-53,Smart-seq2,26
+mouse,B cell,21-F-54,21mo-F-54,10x 3' v2,134
+mouse,B cell,21-F-55,21mo-F-55,10x 3' v2,184
+mouse,B cell,24-M-58,24mo-M-58,10x 3' v2,175
+mouse,B cell,24-M-59,24mo-M-59,10x 3' v2,111
+mouse,B cell,24-M-60,24mo-M-60,10x 3' v2,8
+mouse,B cell,24-M-61,24mo-M-61,10x 3' v2,7
+mouse,B cell,24_58_M,24mo-M-58,Smart-seq2,30
+mouse,B cell,24_59_M,24mo-M-59,Smart-seq2,11
+mouse,B cell,24_60_M,24mo-M-60,Smart-seq2,24
+mouse,B cell,24_61_M,24mo-M-61,Smart-seq2,23
+mouse,B cell,3-F-56,3mo-F-56,10x 3' v2,192
+mouse,B cell,3-F-57,3mo-F-57,10x 3' v2,45
+mouse,B cell,3-M-5/6,pooled:3-M-5/6,10x 3' v2,2
+mouse,B cell,3-M-7/8,pooled:3-M-7/8,10x 3' v2,1
+mouse,B cell,3-M-8,3mo-M-8,10x 3' v2,81
+mouse,B cell,30-M-2,30mo-M-2,10x 3' v2,3
+mouse,B cell,30-M-3,30mo-M-3,10x 3' v2,28
+mouse,B cell,30-M-4,30mo-M-4,10x 3' v2,128
+mouse,B cell,30-M-5,30mo-M-5,10x 3' v2,136
+mouse,B cell,3_10_M,3mo-M-10,Smart-seq2,17
+mouse,B cell,3_11_M,3mo-M-11,Smart-seq2,23
+mouse,B cell,3_38_F,3mo-F-38,Smart-seq2,19
+mouse,B cell,3_39_F,3mo-F-39,Smart-seq2,25
+mouse,B cell,3_56_F,3mo-F-56,Smart-seq2,4
+mouse,B cell,3_8_M,3mo-M-8,Smart-seq2,26
+mouse,B cell,3_9_M,3mo-M-9,Smart-seq2,20
+mouse,"CD4-positive, alpha-beta T cell",1-M-62,1mo-M-62,10x 3' v2,48
+mouse,"CD4-positive, alpha-beta T cell",1-M-63,1mo-M-63,10x 3' v2,95
+mouse,"CD4-positive, alpha-beta T cell",18-F-50,18mo-F-50,10x 3' v2,5
+mouse,"CD4-positive, alpha-beta T cell",18-F-51,18mo-F-51,10x 3' v2,33
+mouse,"CD4-positive, alpha-beta T cell",18-M-52,18mo-M-52,10x 3' v2,11
+mouse,"CD4-positive, alpha-beta T cell",18-M-53,18mo-M-53,10x 3' v2,23
+mouse,"CD4-positive, alpha-beta T cell",18_45_M,18mo-M-45,Smart-seq2,81
+mouse,"CD4-positive, alpha-beta T cell",18_46_F,18mo-F-46,Smart-seq2,95
+mouse,"CD4-positive, alpha-beta T cell",18_47_F,18mo-F-47,Smart-seq2,152
+mouse,"CD4-positive, alpha-beta T cell",18_53_M,18mo-M-53,Smart-seq2,59
+mouse,"CD4-positive, alpha-beta T cell",21-F-54,21mo-F-54,10x 3' v2,50
+mouse,"CD4-positive, alpha-beta T cell",21-F-55,21mo-F-55,10x 3' v2,57
+mouse,"CD4-positive, alpha-beta T cell",24_58_M,24mo-M-58,Smart-seq2,147
+mouse,"CD4-positive, alpha-beta T cell",24_59_M,24mo-M-59,Smart-seq2,152
+mouse,"CD4-positive, alpha-beta T cell",24_60_M,24mo-M-60,Smart-seq2,87
+mouse,"CD4-positive, alpha-beta T cell",24_61_M,24mo-M-61,Smart-seq2,34
+mouse,"CD4-positive, alpha-beta T cell",3-F-56,3mo-F-56,10x 3' v2,14
+mouse,"CD4-positive, alpha-beta T cell",3-F-57,3mo-F-57,10x 3' v2,108
+mouse,"CD4-positive, alpha-beta T cell",3-M-7/8,pooled:3-M-7/8,10x 3' v2,1
+mouse,"CD4-positive, alpha-beta T cell",30-M-2,30mo-M-2,10x 3' v2,1
+mouse,"CD4-positive, alpha-beta T cell",30-M-3,30mo-M-3,10x 3' v2,76
+mouse,"CD4-positive, alpha-beta T cell",30-M-4,30mo-M-4,10x 3' v2,22
+mouse,"CD4-positive, alpha-beta T cell",30-M-5,30mo-M-5,10x 3' v2,7
+mouse,"CD4-positive, alpha-beta T cell",3_10_M,3mo-M-10,Smart-seq2,38
+mouse,"CD4-positive, alpha-beta T cell",3_11_M,3mo-M-11,Smart-seq2,61
+mouse,"CD4-positive, alpha-beta T cell",3_38_F,3mo-F-38,Smart-seq2,57
+mouse,"CD4-positive, alpha-beta T cell",3_39_F,3mo-F-39,Smart-seq2,54
+mouse,"CD4-positive, alpha-beta T cell",3_56_F,3mo-F-56,Smart-seq2,20
+mouse,"CD4-positive, alpha-beta T cell",3_8_M,3mo-M-8,Smart-seq2,57
+mouse,"CD4-positive, alpha-beta T cell",3_9_M,3mo-M-9,Smart-seq2,76
+mouse,"CD8-positive, alpha-beta T cell",1-M-62,1mo-M-62,10x 3' v2,16
+mouse,"CD8-positive, alpha-beta T cell",1-M-63,1mo-M-63,10x 3' v2,22
+mouse,"CD8-positive, alpha-beta T cell",18-F-50,18mo-F-50,10x 3' v2,12
+mouse,"CD8-positive, alpha-beta T cell",18-F-51,18mo-F-51,10x 3' v2,57
+mouse,"CD8-positive, alpha-beta T cell",18-M-52,18mo-M-52,10x 3' v2,79
+mouse,"CD8-positive, alpha-beta T cell",18-M-53,18mo-M-53,10x 3' v2,86
+mouse,"CD8-positive, alpha-beta T cell",18_45_M,18mo-M-45,Smart-seq2,67
+mouse,"CD8-positive, alpha-beta T cell",18_46_F,18mo-F-46,Smart-seq2,134
+mouse,"CD8-positive, alpha-beta T cell",18_47_F,18mo-F-47,Smart-seq2,143
+mouse,"CD8-positive, alpha-beta T cell",18_53_M,18mo-M-53,Smart-seq2,79
+mouse,"CD8-positive, alpha-beta T cell",21-F-54,21mo-F-54,10x 3' v2,198
+mouse,"CD8-positive, alpha-beta T cell",21-F-55,21mo-F-55,10x 3' v2,137
+mouse,"CD8-positive, alpha-beta T cell",24_58_M,24mo-M-58,Smart-seq2,74
+mouse,"CD8-positive, alpha-beta T cell",24_59_M,24mo-M-59,Smart-seq2,125
+mouse,"CD8-positive, alpha-beta T cell",24_60_M,24mo-M-60,Smart-seq2,112
+mouse,"CD8-positive, alpha-beta T cell",24_61_M,24mo-M-61,Smart-seq2,85
+mouse,"CD8-positive, alpha-beta T cell",3-F-56,3mo-F-56,10x 3' v2,9
+mouse,"CD8-positive, alpha-beta T cell",3-F-57,3mo-F-57,10x 3' v2,61
+mouse,"CD8-positive, alpha-beta T cell",30-M-2,30mo-M-2,10x 3' v2,2
+mouse,"CD8-positive, alpha-beta T cell",30-M-3,30mo-M-3,10x 3' v2,76
+mouse,"CD8-positive, alpha-beta T cell",30-M-4,30mo-M-4,10x 3' v2,77
+mouse,"CD8-positive, alpha-beta T cell",30-M-5,30mo-M-5,10x 3' v2,38
+mouse,"CD8-positive, alpha-beta T cell",3_10_M,3mo-M-10,Smart-seq2,21
+mouse,"CD8-positive, alpha-beta T cell",3_11_M,3mo-M-11,Smart-seq2,37
+mouse,"CD8-positive, alpha-beta T cell",3_38_F,3mo-F-38,Smart-seq2,50
+mouse,"CD8-positive, alpha-beta T cell",3_39_F,3mo-F-39,Smart-seq2,45
+mouse,"CD8-positive, alpha-beta T cell",3_56_F,3mo-F-56,Smart-seq2,20
+mouse,"CD8-positive, alpha-beta T cell",3_8_M,3mo-M-8,Smart-seq2,36
+mouse,"CD8-positive, alpha-beta T cell",3_9_M,3mo-M-9,Smart-seq2,42
+mouse,T cell,1-M-62,1mo-M-62,10x 3' v2,26
+mouse,T cell,1-M-63,1mo-M-63,10x 3' v2,141
+mouse,T cell,18-F-50,18mo-F-50,10x 3' v2,125
+mouse,T cell,18-F-51,18mo-F-51,10x 3' v2,126
+mouse,T cell,18-M-52,18mo-M-52,10x 3' v2,21
+mouse,T cell,18-M-53,18mo-M-53,10x 3' v2,5
+mouse,T cell,18_45_M,18mo-M-45,Smart-seq2,8
+mouse,T cell,18_46_F,18mo-F-46,Smart-seq2,16
+mouse,T cell,18_47_F,18mo-F-47,Smart-seq2,18
+mouse,T cell,18_53_M,18mo-M-53,Smart-seq2,7
+mouse,T cell,21-F-54,21mo-F-54,10x 3' v2,131
+mouse,T cell,21-F-55,21mo-F-55,10x 3' v2,169
+mouse,T cell,24-M-58,24mo-M-58,10x 3' v2,138
+mouse,T cell,24-M-59,24mo-M-59,10x 3' v2,103
+mouse,T cell,24-M-60,24mo-M-60,10x 3' v2,30
+mouse,T cell,24-M-61,24mo-M-61,10x 3' v2,9
+mouse,T cell,24_58_M,24mo-M-58,Smart-seq2,15
+mouse,T cell,24_59_M,24mo-M-59,Smart-seq2,18
+mouse,T cell,24_60_M,24mo-M-60,Smart-seq2,22
+mouse,T cell,24_61_M,24mo-M-61,Smart-seq2,23
+mouse,T cell,3-F-56,3mo-F-56,10x 3' v2,315
+mouse,T cell,3-F-57,3mo-F-57,10x 3' v2,196
+mouse,T cell,3-M-8,3mo-M-8,10x 3' v2,76
+mouse,T cell,30-M-2,30mo-M-2,10x 3' v2,6
+mouse,T cell,30-M-3,30mo-M-3,10x 3' v2,45
+mouse,T cell,30-M-4,30mo-M-4,10x 3' v2,88
+mouse,T cell,30-M-5,30mo-M-5,10x 3' v2,64
+mouse,T cell,3_10_M,3mo-M-10,Smart-seq2,8
+mouse,T cell,3_11_M,3mo-M-11,Smart-seq2,4
+mouse,T cell,3_38_F,3mo-F-38,Smart-seq2,8
+mouse,T cell,3_39_F,3mo-F-39,Smart-seq2,11
+mouse,T cell,3_56_F,3mo-F-56,Smart-seq2,4
+mouse,T cell,3_8_M,3mo-M-8,Smart-seq2,14
+mouse,T cell,3_9_M,3mo-M-9,Smart-seq2,10
+mouse,adventitial cell,1-M-62,1mo-M-62,10x 3' v2,20
+mouse,adventitial cell,1-M-63,1mo-M-63,10x 3' v2,9
+mouse,adventitial cell,18-F-50,18mo-F-50,10x 3' v2,2
+mouse,adventitial cell,18-F-51,18mo-F-51,10x 3' v2,23
+mouse,adventitial cell,18-M-52,18mo-M-52,10x 3' v2,16
+mouse,adventitial cell,18-M-53,18mo-M-53,10x 3' v2,15
+mouse,adventitial cell,18_45_M,18mo-M-45,Smart-seq2,54
+mouse,adventitial cell,18_46_F,18mo-F-46,Smart-seq2,19
+mouse,adventitial cell,18_47_F,18mo-F-47,Smart-seq2,7
+mouse,adventitial cell,18_53_M,18mo-M-53,Smart-seq2,18
+mouse,adventitial cell,21-F-54,21mo-F-54,10x 3' v2,14
+mouse,adventitial cell,21-F-55,21mo-F-55,10x 3' v2,29
+mouse,adventitial cell,24_58_M,24mo-M-58,Smart-seq2,8
+mouse,adventitial cell,24_59_M,24mo-M-59,Smart-seq2,19
+mouse,adventitial cell,24_60_M,24mo-M-60,Smart-seq2,15
+mouse,adventitial cell,24_61_M,24mo-M-61,Smart-seq2,9
+mouse,adventitial cell,3-F-56,3mo-F-56,10x 3' v2,8
+mouse,adventitial cell,3-F-57,3mo-F-57,10x 3' v2,9
+mouse,adventitial cell,3-M-5/6,pooled:3-M-5/6,10x 3' v2,95
+mouse,adventitial cell,3-M-7/8,pooled:3-M-7/8,10x 3' v2,263
+mouse,adventitial cell,30-M-2,30mo-M-2,10x 3' v2,3
+mouse,adventitial cell,30-M-3,30mo-M-3,10x 3' v2,6
+mouse,adventitial cell,30-M-4,30mo-M-4,10x 3' v2,10
+mouse,adventitial cell,30-M-5,30mo-M-5,10x 3' v2,4
+mouse,adventitial cell,3_10_M,3mo-M-10,Smart-seq2,21
+mouse,adventitial cell,3_11_M,3mo-M-11,Smart-seq2,23
+mouse,adventitial cell,3_38_F,3mo-F-38,Smart-seq2,2
+mouse,adventitial cell,3_39_F,3mo-F-39,Smart-seq2,5
+mouse,adventitial cell,3_8_M,3mo-M-8,Smart-seq2,45
+mouse,adventitial cell,3_9_M,3mo-M-9,Smart-seq2,44
+mouse,basal cell,18-F-50,18mo-F-50,10x 3' v2,167
+mouse,basal cell,18-F-51,18mo-F-51,10x 3' v2,85
+mouse,basal cell,18_46_F,18mo-F-46,Smart-seq2,106
+mouse,basal cell,18_47_F,18mo-F-47,Smart-seq2,117
+mouse,basal cell,21-F-54,21mo-F-54,10x 3' v2,164
+mouse,basal cell,21-F-55,21mo-F-55,10x 3' v2,224
+mouse,basal cell,21_48_F,21mo-F-48,Smart-seq2,82
+mouse,basal cell,21_54_F,21mo-F-54,Smart-seq2,102
+mouse,basal cell,21_55_F,21mo-F-55,Smart-seq2,94
+mouse,basal cell,3-F-56,3mo-F-56,10x 3' v2,147
+mouse,basal cell,3-F-57,3mo-F-57,10x 3' v2,67
+mouse,basal cell,3_38_F,3mo-F-38,Smart-seq2,210
+mouse,basal cell,3_39_F,3mo-F-39,Smart-seq2,177
+mouse,basal cell,3_56_F,3mo-F-56,Smart-seq2,135
+mouse,basal cell,3_57_F,3mo-F-57,Smart-seq2,123
+mouse,bladder urothelial cell,1-M-63,1mo-M-63,10x 3' v2,43
+mouse,bladder urothelial cell,18-M-52,18mo-M-52,10x 3' v2,430
+mouse,bladder urothelial cell,18_45_M,18mo-M-45,Smart-seq2,42
+mouse,bladder urothelial cell,18_47_F,18mo-F-47,Smart-seq2,41
+mouse,bladder urothelial cell,18_53_M,18mo-M-53,Smart-seq2,38
+mouse,bladder urothelial cell,24-M-58,24mo-M-58,10x 3' v2,255
+mouse,bladder urothelial cell,24-M-59,24mo-M-59,10x 3' v2,267
+mouse,bladder urothelial cell,24-M-60,24mo-M-60,10x 3' v2,226
+mouse,bladder urothelial cell,24_58_M,24mo-M-58,Smart-seq2,46
+mouse,bladder urothelial cell,24_59_M,24mo-M-59,Smart-seq2,38
+mouse,bladder urothelial cell,24_60_M,24mo-M-60,Smart-seq2,1
+mouse,bladder urothelial cell,24_61_M,24mo-M-61,Smart-seq2,10
+mouse,bladder urothelial cell,3-F-56,3mo-F-56,10x 3' v2,84
+mouse,bladder urothelial cell,3-M-8,3mo-M-8,10x 3' v2,12
+mouse,bladder urothelial cell,3-M-9,3mo-M-9,10x 3' v2,261
+mouse,bladder urothelial cell,3_10_M,3mo-M-10,Smart-seq2,77
+mouse,bladder urothelial cell,3_38_F,3mo-F-38,Smart-seq2,15
+mouse,bladder urothelial cell,3_39_F,3mo-F-39,Smart-seq2,18
+mouse,bladder urothelial cell,3_56_F,3mo-F-56,Smart-seq2,23
+mouse,bladder urothelial cell,3_8_M,3mo-M-8,Smart-seq2,37
+mouse,bladder urothelial cell,3_9_M,3mo-M-9,Smart-seq2,36
+mouse,classical monocyte,1-M-62,1mo-M-62,10x 3' v2,55
+mouse,classical monocyte,1-M-63,1mo-M-63,10x 3' v2,78
+mouse,classical monocyte,18-F-50,18mo-F-50,10x 3' v2,11
+mouse,classical monocyte,18-F-51,18mo-F-51,10x 3' v2,34
+mouse,classical monocyte,18-M-52,18mo-M-52,10x 3' v2,131
+mouse,classical monocyte,18-M-53,18mo-M-53,10x 3' v2,84
+mouse,classical monocyte,18_45_M,18mo-M-45,Smart-seq2,7
+mouse,classical monocyte,18_46_F,18mo-F-46,Smart-seq2,2
+mouse,classical monocyte,18_47_F,18mo-F-47,Smart-seq2,3
+mouse,classical monocyte,18_53_M,18mo-M-53,Smart-seq2,6
+mouse,classical monocyte,21-F-54,21mo-F-54,10x 3' v2,25
+mouse,classical monocyte,21-F-55,21mo-F-55,10x 3' v2,29
+mouse,classical monocyte,24_58_M,24mo-M-58,Smart-seq2,3
+mouse,classical monocyte,24_59_M,24mo-M-59,Smart-seq2,6
+mouse,classical monocyte,24_60_M,24mo-M-60,Smart-seq2,5
+mouse,classical monocyte,24_61_M,24mo-M-61,Smart-seq2,1
+mouse,classical monocyte,3-F-56,3mo-F-56,10x 3' v2,9
+mouse,classical monocyte,3-F-57,3mo-F-57,10x 3' v2,17
+mouse,classical monocyte,3-M-7/8,pooled:3-M-7/8,10x 3' v2,2
+mouse,classical monocyte,30-M-2,30mo-M-2,10x 3' v2,1300
+mouse,classical monocyte,30-M-3,30mo-M-3,10x 3' v2,145
+mouse,classical monocyte,30-M-4,30mo-M-4,10x 3' v2,19
+mouse,classical monocyte,30-M-5,30mo-M-5,10x 3' v2,9
+mouse,classical monocyte,3_10_M,3mo-M-10,Smart-seq2,6
+mouse,classical monocyte,3_11_M,3mo-M-11,Smart-seq2,5
+mouse,classical monocyte,3_38_F,3mo-F-38,Smart-seq2,2
+mouse,classical monocyte,3_39_F,3mo-F-39,Smart-seq2,2
+mouse,classical monocyte,3_8_M,3mo-M-8,Smart-seq2,3
+mouse,classical monocyte,3_9_M,3mo-M-9,Smart-seq2,1
+mouse,endothelial cell,1-M-62,1mo-M-62,10x 3' v2,98
+mouse,endothelial cell,1-M-63,1mo-M-63,10x 3' v2,110
+mouse,endothelial cell,18-F-50,18mo-F-50,10x 3' v2,96
+mouse,endothelial cell,18-F-51,18mo-F-51,10x 3' v2,20
+mouse,endothelial cell,18-M-52,18mo-M-52,10x 3' v2,94
+mouse,endothelial cell,18-M-53,18mo-M-53,10x 3' v2,50
+mouse,endothelial cell,18_45_M,18mo-M-45,Smart-seq2,68
+mouse,endothelial cell,18_46_F,18mo-F-46,Smart-seq2,99
+mouse,endothelial cell,18_47_F,18mo-F-47,Smart-seq2,80
+mouse,endothelial cell,18_53_M,18mo-M-53,Smart-seq2,32
+mouse,endothelial cell,21-F-54,21mo-F-54,10x 3' v2,74
+mouse,endothelial cell,21-F-55,21mo-F-55,10x 3' v2,87
+mouse,endothelial cell,21_48_F,21mo-F-48,Smart-seq2,1
+mouse,endothelial cell,24-M-58,24mo-M-58,10x 3' v2,51
+mouse,endothelial cell,24-M-59,24mo-M-59,10x 3' v2,57
+mouse,endothelial cell,24-M-60,24mo-M-60,10x 3' v2,56
+mouse,endothelial cell,24-M-61,24mo-M-61,10x 3' v2,88
+mouse,endothelial cell,24_58_M,24mo-M-58,Smart-seq2,21
+mouse,endothelial cell,24_59_M,24mo-M-59,Smart-seq2,29
+mouse,endothelial cell,24_60_M,24mo-M-60,Smart-seq2,60
+mouse,endothelial cell,24_61_M,24mo-M-61,Smart-seq2,20
+mouse,endothelial cell,3-F-56,3mo-F-56,10x 3' v2,63
+mouse,endothelial cell,3-F-57,3mo-F-57,10x 3' v2,62
+mouse,endothelial cell,3-M-5/6,pooled:3-M-5/6,10x 3' v2,42
+mouse,endothelial cell,3-M-7/8,pooled:3-M-7/8,10x 3' v2,13
+mouse,endothelial cell,3-M-8,3mo-M-8,10x 3' v2,1
+mouse,endothelial cell,3-M-9,3mo-M-9,10x 3' v2,3
+mouse,endothelial cell,30-M-2,30mo-M-2,10x 3' v2,1
+mouse,endothelial cell,30-M-4,30mo-M-4,10x 3' v2,50
+mouse,endothelial cell,30-M-5,30mo-M-5,10x 3' v2,212
+mouse,endothelial cell,3_10_M,3mo-M-10,Smart-seq2,42
+mouse,endothelial cell,3_11_M,3mo-M-11,Smart-seq2,49
+mouse,endothelial cell,3_38_F,3mo-F-38,Smart-seq2,60
+mouse,endothelial cell,3_39_F,3mo-F-39,Smart-seq2,34
+mouse,endothelial cell,3_56_F,3mo-F-56,Smart-seq2,10
+mouse,endothelial cell,3_8_M,3mo-M-8,Smart-seq2,27
+mouse,endothelial cell,3_9_M,3mo-M-9,Smart-seq2,40
+mouse,enterocyte of epithelium of large intestine,18_45_M,18mo-M-45,Smart-seq2,125
+mouse,enterocyte of epithelium of large intestine,18_46_F,18mo-F-46,Smart-seq2,138
+mouse,enterocyte of epithelium of large intestine,18_47_F,18mo-F-47,Smart-seq2,91
+mouse,enterocyte of epithelium of large intestine,18_53_M,18mo-M-53,Smart-seq2,110
+mouse,enterocyte of epithelium of large intestine,24_58_M,24mo-M-58,Smart-seq2,73
+mouse,enterocyte of epithelium of large intestine,24_59_M,24mo-M-59,Smart-seq2,74
+mouse,enterocyte of epithelium of large intestine,24_60_M,24mo-M-60,Smart-seq2,80
+mouse,enterocyte of epithelium of large intestine,24_61_M,24mo-M-61,Smart-seq2,57
+mouse,enterocyte of epithelium of large intestine,30-M-2,30mo-M-2,10x 3' v2,266
+mouse,enterocyte of epithelium of large intestine,30-M-4,30mo-M-4,10x 3' v2,122
+mouse,enterocyte of epithelium of large intestine,30-M-5,30mo-M-5,10x 3' v2,225
+mouse,enterocyte of epithelium of large intestine,3_10_M,3mo-M-10,Smart-seq2,82
+mouse,enterocyte of epithelium of large intestine,3_11_M,3mo-M-11,Smart-seq2,53
+mouse,enterocyte of epithelium of large intestine,3_38_F,3mo-F-38,Smart-seq2,76
+mouse,enterocyte of epithelium of large intestine,3_39_F,3mo-F-39,Smart-seq2,124
+mouse,enterocyte of epithelium of large intestine,3_56_F,3mo-F-56,Smart-seq2,96
+mouse,enterocyte of epithelium of large intestine,3_8_M,3mo-M-8,Smart-seq2,90
+mouse,enterocyte of epithelium of large intestine,3_9_M,3mo-M-9,Smart-seq2,118
+mouse,epithelial cell,18-F-50,18mo-F-50,10x 3' v2,71
+mouse,epithelial cell,18-M-52,18mo-M-52,10x 3' v2,18
+mouse,epithelial cell,18-M-53,18mo-M-53,10x 3' v2,1
+mouse,epithelial cell,18_45_M,18mo-M-45,Smart-seq2,2
+mouse,epithelial cell,18_46_F,18mo-F-46,Smart-seq2,17
+mouse,epithelial cell,18_47_F,18mo-F-47,Smart-seq2,51
+mouse,epithelial cell,18_53_M,18mo-M-53,Smart-seq2,6
+mouse,epithelial cell,21-F-54,21mo-F-54,10x 3' v2,34
+mouse,epithelial cell,21-F-55,21mo-F-55,10x 3' v2,16
+mouse,epithelial cell,24_58_M,24mo-M-58,Smart-seq2,138
+mouse,epithelial cell,24_59_M,24mo-M-59,Smart-seq2,101
+mouse,epithelial cell,24_60_M,24mo-M-60,Smart-seq2,3
+mouse,epithelial cell,24_61_M,24mo-M-61,Smart-seq2,30
+mouse,epithelial cell,3-M-5/6,pooled:3-M-5/6,10x 3' v2,193
+mouse,epithelial cell,30-M-5,30mo-M-5,10x 3' v2,5
+mouse,epithelial cell,3_10_M,3mo-M-10,Smart-seq2,18
+mouse,epithelial cell,3_11_M,3mo-M-11,Smart-seq2,4
+mouse,epithelial cell,3_38_F,3mo-F-38,Smart-seq2,34
+mouse,epithelial cell,3_39_F,3mo-F-39,Smart-seq2,2
+mouse,epithelial cell,3_56_F,3mo-F-56,Smart-seq2,4
+mouse,epithelial cell,3_8_M,3mo-M-8,Smart-seq2,5
+mouse,epithelial cell,3_9_M,3mo-M-9,Smart-seq2,11
+mouse,fibroblast,1-M-62,1mo-M-62,10x 3' v2,4
+mouse,fibroblast,1-M-63,1mo-M-63,10x 3' v2,4
+mouse,fibroblast,18-F-51,18mo-F-51,10x 3' v2,2
+mouse,fibroblast,18-M-52,18mo-M-52,10x 3' v2,23
+mouse,fibroblast,18_45_M,18mo-M-45,Smart-seq2,87
+mouse,fibroblast,18_46_F,18mo-F-46,Smart-seq2,45
+mouse,fibroblast,18_47_F,18mo-F-47,Smart-seq2,74
+mouse,fibroblast,18_53_M,18mo-M-53,Smart-seq2,8
+mouse,fibroblast,21-F-54,21mo-F-54,10x 3' v2,5
+mouse,fibroblast,21-F-55,21mo-F-55,10x 3' v2,3
+mouse,fibroblast,24_58_M,24mo-M-58,Smart-seq2,77
+mouse,fibroblast,24_59_M,24mo-M-59,Smart-seq2,67
+mouse,fibroblast,24_60_M,24mo-M-60,Smart-seq2,57
+mouse,fibroblast,24_61_M,24mo-M-61,Smart-seq2,57
+mouse,fibroblast,3-F-57,3mo-F-57,10x 3' v2,3
+mouse,fibroblast,3-M-5/6,pooled:3-M-5/6,10x 3' v2,493
+mouse,fibroblast,3-M-7/8,pooled:3-M-7/8,10x 3' v2,582
+mouse,fibroblast,3-M-8,3mo-M-8,10x 3' v2,2
+mouse,fibroblast,3-M-9,3mo-M-9,10x 3' v2,4
+mouse,fibroblast,30-M-2,30mo-M-2,10x 3' v2,34
+mouse,fibroblast,30-M-3,30mo-M-3,10x 3' v2,12
+mouse,fibroblast,30-M-4,30mo-M-4,10x 3' v2,5
+mouse,fibroblast,30-M-5,30mo-M-5,10x 3' v2,1
+mouse,fibroblast,3_10_M,3mo-M-10,Smart-seq2,65
+mouse,fibroblast,3_38_F,3mo-F-38,Smart-seq2,63
+mouse,fibroblast,3_39_F,3mo-F-39,Smart-seq2,73
+mouse,fibroblast,3_8_M,3mo-M-8,Smart-seq2,62
+mouse,fibroblast,3_9_M,3mo-M-9,Smart-seq2,88
+mouse,fibroblast of cardiac tissue,1-M-63,1mo-M-63,10x 3' v2,84
+mouse,fibroblast of cardiac tissue,18-F-50,18mo-F-50,10x 3' v2,79
+mouse,fibroblast of cardiac tissue,18-M-52,18mo-M-52,10x 3' v2,7
+mouse,fibroblast of cardiac tissue,18-M-53,18mo-M-53,10x 3' v2,24
+mouse,fibroblast of cardiac tissue,18_45_M,18mo-M-45,Smart-seq2,30
+mouse,fibroblast of cardiac tissue,18_46_F,18mo-F-46,Smart-seq2,96
+mouse,fibroblast of cardiac tissue,18_47_F,18mo-F-47,Smart-seq2,108
+mouse,fibroblast of cardiac tissue,18_53_M,18mo-M-53,Smart-seq2,66
+mouse,fibroblast of cardiac tissue,21-F-54,21mo-F-54,10x 3' v2,46
+mouse,fibroblast of cardiac tissue,21-F-55,21mo-F-55,10x 3' v2,54
+mouse,fibroblast of cardiac tissue,24-M-58,24mo-M-58,10x 3' v2,33
+mouse,fibroblast of cardiac tissue,24-M-59,24mo-M-59,10x 3' v2,30
+mouse,fibroblast of cardiac tissue,24_58_M,24mo-M-58,Smart-seq2,91
+mouse,fibroblast of cardiac tissue,24_59_M,24mo-M-59,Smart-seq2,62
+mouse,fibroblast of cardiac tissue,24_60_M,24mo-M-60,Smart-seq2,41
+mouse,fibroblast of cardiac tissue,24_61_M,24mo-M-61,Smart-seq2,63
+mouse,fibroblast of cardiac tissue,3-F-56,3mo-F-56,10x 3' v2,54
+mouse,fibroblast of cardiac tissue,30-M-2,30mo-M-2,10x 3' v2,329
+mouse,fibroblast of cardiac tissue,30-M-3,30mo-M-3,10x 3' v2,14
+mouse,fibroblast of cardiac tissue,3_10_M,3mo-M-10,Smart-seq2,38
+mouse,fibroblast of cardiac tissue,3_11_M,3mo-M-11,Smart-seq2,49
+mouse,fibroblast of cardiac tissue,3_38_F,3mo-F-38,Smart-seq2,141
+mouse,fibroblast of cardiac tissue,3_39_F,3mo-F-39,Smart-seq2,194
+mouse,fibroblast of cardiac tissue,3_56_F,3mo-F-56,Smart-seq2,107
+mouse,fibroblast of cardiac tissue,3_8_M,3mo-M-8,Smart-seq2,98
+mouse,fibroblast of cardiac tissue,3_9_M,3mo-M-9,Smart-seq2,62
+mouse,granulocyte,1-M-62,1mo-M-62,10x 3' v2,41
+mouse,granulocyte,1-M-63,1mo-M-63,10x 3' v2,42
+mouse,granulocyte,18-F-50,18mo-F-50,10x 3' v2,30
+mouse,granulocyte,18-F-51,18mo-F-51,10x 3' v2,47
+mouse,granulocyte,18-M-52,18mo-M-52,10x 3' v2,108
+mouse,granulocyte,18-M-53,18mo-M-53,10x 3' v2,43
+mouse,granulocyte,18_45_M,18mo-M-45,Smart-seq2,37
+mouse,granulocyte,18_46_F,18mo-F-46,Smart-seq2,38
+mouse,granulocyte,18_47_F,18mo-F-47,Smart-seq2,40
+mouse,granulocyte,18_53_M,18mo-M-53,Smart-seq2,45
+mouse,granulocyte,21-F-54,21mo-F-54,10x 3' v2,103
+mouse,granulocyte,21-F-55,21mo-F-55,10x 3' v2,93
+mouse,granulocyte,24-M-58,24mo-M-58,10x 3' v2,81
+mouse,granulocyte,24-M-59,24mo-M-59,10x 3' v2,73
+mouse,granulocyte,24-M-60,24mo-M-60,10x 3' v2,95
+mouse,granulocyte,24-M-61,24mo-M-61,10x 3' v2,93
+mouse,granulocyte,24_58_M,24mo-M-58,Smart-seq2,33
+mouse,granulocyte,24_59_M,24mo-M-59,Smart-seq2,33
+mouse,granulocyte,24_60_M,24mo-M-60,Smart-seq2,34
+mouse,granulocyte,24_61_M,24mo-M-61,Smart-seq2,30
+mouse,granulocyte,3-F-56,3mo-F-56,10x 3' v2,46
+mouse,granulocyte,3-F-57,3mo-F-57,10x 3' v2,46
+mouse,granulocyte,3-M-5/6,pooled:3-M-5/6,10x 3' v2,31
+mouse,granulocyte,3-M-7/8,pooled:3-M-7/8,10x 3' v2,15
+mouse,granulocyte,30-M-2,30mo-M-2,10x 3' v2,335
+mouse,granulocyte,30-M-3,30mo-M-3,10x 3' v2,169
+mouse,granulocyte,30-M-4,30mo-M-4,10x 3' v2,6
+mouse,granulocyte,30-M-5,30mo-M-5,10x 3' v2,120
+mouse,granulocyte,3_10_M,3mo-M-10,Smart-seq2,32
+mouse,granulocyte,3_38_F,3mo-F-38,Smart-seq2,20
+mouse,granulocyte,3_39_F,3mo-F-39,Smart-seq2,8
+mouse,granulocyte,3_8_M,3mo-M-8,Smart-seq2,19
+mouse,granulocyte,3_9_M,3mo-M-9,Smart-seq2,14
+mouse,hematopoietic precursor cell,1-M-62,1mo-M-62,10x 3' v2,64
+mouse,hematopoietic precursor cell,1-M-63,1mo-M-63,10x 3' v2,86
+mouse,hematopoietic precursor cell,18-F-50,18mo-F-50,10x 3' v2,95
+mouse,hematopoietic precursor cell,18-F-51,18mo-F-51,10x 3' v2,100
+mouse,hematopoietic precursor cell,18-M-52,18mo-M-52,10x 3' v2,96
+mouse,hematopoietic precursor cell,18-M-53,18mo-M-53,10x 3' v2,20
+mouse,hematopoietic precursor cell,21-F-54,21mo-F-54,10x 3' v2,156
+mouse,hematopoietic precursor cell,21-F-55,21mo-F-55,10x 3' v2,166
+mouse,hematopoietic precursor cell,24-M-58,24mo-M-58,10x 3' v2,148
+mouse,hematopoietic precursor cell,24-M-59,24mo-M-59,10x 3' v2,149
+mouse,hematopoietic precursor cell,24-M-60,24mo-M-60,10x 3' v2,102
+mouse,hematopoietic precursor cell,24-M-61,24mo-M-61,10x 3' v2,56
+mouse,hematopoietic precursor cell,3-F-56,3mo-F-56,10x 3' v2,151
+mouse,hematopoietic precursor cell,3-F-57,3mo-F-57,10x 3' v2,120
+mouse,hematopoietic precursor cell,30-M-2,30mo-M-2,10x 3' v2,134
+mouse,hematopoietic precursor cell,30-M-3,30mo-M-3,10x 3' v2,175
+mouse,hematopoietic precursor cell,30-M-5,30mo-M-5,10x 3' v2,182
+mouse,hematopoietic stem cell,18_45_M,18mo-M-45,Smart-seq2,2
+mouse,hematopoietic stem cell,18_46_F,18mo-F-46,Smart-seq2,155
+mouse,hematopoietic stem cell,18_47_F,18mo-F-47,Smart-seq2,140
+mouse,hematopoietic stem cell,18_53_M,18mo-M-53,Smart-seq2,192
+mouse,hematopoietic stem cell,24_58_M,24mo-M-58,Smart-seq2,138
+mouse,hematopoietic stem cell,24_59_M,24mo-M-59,Smart-seq2,153
+mouse,hematopoietic stem cell,24_60_M,24mo-M-60,Smart-seq2,220
+mouse,hematopoietic stem cell,24_61_M,24mo-M-61,Smart-seq2,172
+mouse,hematopoietic stem cell,30-M-2,30mo-M-2,10x 3' v2,20
+mouse,hematopoietic stem cell,30-M-5,30mo-M-5,10x 3' v2,3
+mouse,hematopoietic stem cell,3_10_M,3mo-M-10,Smart-seq2,189
+mouse,hematopoietic stem cell,3_38_F,3mo-F-38,Smart-seq2,115
+mouse,hematopoietic stem cell,3_39_F,3mo-F-39,Smart-seq2,125
+mouse,hematopoietic stem cell,3_8_M,3mo-M-8,Smart-seq2,201
+mouse,hematopoietic stem cell,3_9_M,3mo-M-9,Smart-seq2,175
+mouse,hepatocyte,1-M-62,1mo-M-62,10x 3' v2,219
+mouse,hepatocyte,1-M-63,1mo-M-63,10x 3' v2,431
+mouse,hepatocyte,18-F-51,18mo-F-51,10x 3' v2,102
+mouse,hepatocyte,18_45_M,18mo-M-45,Smart-seq2,43
+mouse,hepatocyte,18_46_F,18mo-F-46,Smart-seq2,32
+mouse,hepatocyte,18_53_M,18mo-M-53,Smart-seq2,115
+mouse,hepatocyte,21-F-54,21mo-F-54,10x 3' v2,131
+mouse,hepatocyte,24-M-58,24mo-M-58,10x 3' v2,42
+mouse,hepatocyte,24_58_M,24mo-M-58,Smart-seq2,126
+mouse,hepatocyte,24_59_M,24mo-M-59,Smart-seq2,56
+mouse,hepatocyte,3-F-56,3mo-F-56,10x 3' v2,184
+mouse,hepatocyte,3-F-57,3mo-F-57,10x 3' v2,84
+mouse,hepatocyte,3-M-8/9,pooled:3-M-8/9,10x 3' v2,229
+mouse,hepatocyte,30-M-3,30mo-M-3,10x 3' v2,1
+mouse,hepatocyte,30-M-5,30mo-M-5,10x 3' v2,14
+mouse,hepatocyte,3_11_M,3mo-M-11,Smart-seq2,80
+mouse,hepatocyte,3_56_F,3mo-F-56,Smart-seq2,29
+mouse,hepatocyte,3_57_F,3mo-F-57,Smart-seq2,40
+mouse,hepatocyte,3_9_M,3mo-M-9,Smart-seq2,42
+mouse,intermediate monocyte,1-M-62,1mo-M-62,10x 3' v2,50
+mouse,intermediate monocyte,1-M-63,1mo-M-63,10x 3' v2,61
+mouse,intermediate monocyte,18-F-50,18mo-F-50,10x 3' v2,5
+mouse,intermediate monocyte,18-F-51,18mo-F-51,10x 3' v2,37
+mouse,intermediate monocyte,18-M-52,18mo-M-52,10x 3' v2,23
+mouse,intermediate monocyte,18-M-53,18mo-M-53,10x 3' v2,30
+mouse,intermediate monocyte,18_46_F,18mo-F-46,Smart-seq2,1
+mouse,intermediate monocyte,21-F-54,21mo-F-54,10x 3' v2,5
+mouse,intermediate monocyte,21-F-55,21mo-F-55,10x 3' v2,14
+mouse,intermediate monocyte,3-F-56,3mo-F-56,10x 3' v2,10
+mouse,intermediate monocyte,3-F-57,3mo-F-57,10x 3' v2,19
+mouse,intermediate monocyte,30-M-2,30mo-M-2,10x 3' v2,1346
+mouse,intermediate monocyte,30-M-3,30mo-M-3,10x 3' v2,104
+mouse,intermediate monocyte,30-M-4,30mo-M-4,10x 3' v2,28
+mouse,intermediate monocyte,30-M-5,30mo-M-5,10x 3' v2,17
+mouse,intermediate monocyte,3_10_M,3mo-M-10,Smart-seq2,2
+mouse,intermediate monocyte,3_39_F,3mo-F-39,Smart-seq2,2
+mouse,intermediate monocyte,3_8_M,3mo-M-8,Smart-seq2,4
+mouse,intermediate monocyte,3_9_M,3mo-M-9,Smart-seq2,3
+mouse,large intestine goblet cell,18_45_M,18mo-M-45,Smart-seq2,72
+mouse,large intestine goblet cell,18_46_F,18mo-F-46,Smart-seq2,127
+mouse,large intestine goblet cell,18_47_F,18mo-F-47,Smart-seq2,83
+mouse,large intestine goblet cell,18_53_M,18mo-M-53,Smart-seq2,109
+mouse,large intestine goblet cell,24_58_M,24mo-M-58,Smart-seq2,209
+mouse,large intestine goblet cell,24_59_M,24mo-M-59,Smart-seq2,136
+mouse,large intestine goblet cell,24_60_M,24mo-M-60,Smart-seq2,87
+mouse,large intestine goblet cell,24_61_M,24mo-M-61,Smart-seq2,72
+mouse,large intestine goblet cell,30-M-2,30mo-M-2,10x 3' v2,1
+mouse,large intestine goblet cell,30-M-4,30mo-M-4,10x 3' v2,19
+mouse,large intestine goblet cell,30-M-5,30mo-M-5,10x 3' v2,138
+mouse,large intestine goblet cell,3_10_M,3mo-M-10,Smart-seq2,63
+mouse,large intestine goblet cell,3_11_M,3mo-M-11,Smart-seq2,34
+mouse,large intestine goblet cell,3_38_F,3mo-F-38,Smart-seq2,208
+mouse,large intestine goblet cell,3_39_F,3mo-F-39,Smart-seq2,89
+mouse,large intestine goblet cell,3_56_F,3mo-F-56,Smart-seq2,212
+mouse,large intestine goblet cell,3_8_M,3mo-M-8,Smart-seq2,46
+mouse,large intestine goblet cell,3_9_M,3mo-M-9,Smart-seq2,40
+mouse,luminal epithelial cell of mammary gland,18-F-50,18mo-F-50,10x 3' v2,414
+mouse,luminal epithelial cell of mammary gland,18-F-51,18mo-F-51,10x 3' v2,317
+mouse,luminal epithelial cell of mammary gland,18_46_F,18mo-F-46,Smart-seq2,56
+mouse,luminal epithelial cell of mammary gland,18_47_F,18mo-F-47,Smart-seq2,47
+mouse,luminal epithelial cell of mammary gland,21-F-54,21mo-F-54,10x 3' v2,167
+mouse,luminal epithelial cell of mammary gland,21-F-55,21mo-F-55,10x 3' v2,191
+mouse,luminal epithelial cell of mammary gland,21_48_F,21mo-F-48,Smart-seq2,38
+mouse,luminal epithelial cell of mammary gland,21_54_F,21mo-F-54,Smart-seq2,40
+mouse,luminal epithelial cell of mammary gland,21_55_F,21mo-F-55,Smart-seq2,39
+mouse,luminal epithelial cell of mammary gland,3-F-56,3mo-F-56,10x 3' v2,176
+mouse,luminal epithelial cell of mammary gland,3-F-57,3mo-F-57,10x 3' v2,175
+mouse,luminal epithelial cell of mammary gland,3_38_F,3mo-F-38,Smart-seq2,112
+mouse,luminal epithelial cell of mammary gland,3_39_F,3mo-F-39,Smart-seq2,105
+mouse,luminal epithelial cell of mammary gland,3_56_F,3mo-F-56,Smart-seq2,73
+mouse,luminal epithelial cell of mammary gland,3_57_F,3mo-F-57,Smart-seq2,50
+mouse,macrophage,1-M-62,1mo-M-62,10x 3' v2,50
+mouse,macrophage,1-M-63,1mo-M-63,10x 3' v2,67
+mouse,macrophage,18-F-50,18mo-F-50,10x 3' v2,60
+mouse,macrophage,18-F-51,18mo-F-51,10x 3' v2,80
+mouse,macrophage,18-M-52,18mo-M-52,10x 3' v2,112
+mouse,macrophage,18-M-53,18mo-M-53,10x 3' v2,61
+mouse,macrophage,18_45_M,18mo-M-45,Smart-seq2,45
+mouse,macrophage,18_46_F,18mo-F-46,Smart-seq2,76
+mouse,macrophage,18_47_F,18mo-F-47,Smart-seq2,35
+mouse,macrophage,18_53_M,18mo-M-53,Smart-seq2,36
+mouse,macrophage,21-F-54,21mo-F-54,10x 3' v2,103
+mouse,macrophage,21-F-55,21mo-F-55,10x 3' v2,90
+mouse,macrophage,24-M-58,24mo-M-58,10x 3' v2,88
+mouse,macrophage,24-M-59,24mo-M-59,10x 3' v2,144
+mouse,macrophage,24-M-60,24mo-M-60,10x 3' v2,22
+mouse,macrophage,24-M-61,24mo-M-61,10x 3' v2,27
+mouse,macrophage,24_58_M,24mo-M-58,Smart-seq2,29
+mouse,macrophage,24_59_M,24mo-M-59,Smart-seq2,27
+mouse,macrophage,24_60_M,24mo-M-60,Smart-seq2,94
+mouse,macrophage,24_61_M,24mo-M-61,Smart-seq2,48
+mouse,macrophage,3-F-56,3mo-F-56,10x 3' v2,81
+mouse,macrophage,3-F-57,3mo-F-57,10x 3' v2,77
+mouse,macrophage,3-M-5/6,pooled:3-M-5/6,10x 3' v2,71
+mouse,macrophage,3-M-7/8,pooled:3-M-7/8,10x 3' v2,22
+mouse,macrophage,3-M-8,3mo-M-8,10x 3' v2,20
+mouse,macrophage,3-M-9,3mo-M-9,10x 3' v2,9
+mouse,macrophage,30-M-2,30mo-M-2,10x 3' v2,84
+mouse,macrophage,30-M-3,30mo-M-3,10x 3' v2,81
+mouse,macrophage,30-M-4,30mo-M-4,10x 3' v2,62
+mouse,macrophage,30-M-5,30mo-M-5,10x 3' v2,66
+mouse,macrophage,3_10_M,3mo-M-10,Smart-seq2,22
+mouse,macrophage,3_11_M,3mo-M-11,Smart-seq2,5
+mouse,macrophage,3_38_F,3mo-F-38,Smart-seq2,26
+mouse,macrophage,3_39_F,3mo-F-39,Smart-seq2,21
+mouse,macrophage,3_56_F,3mo-F-56,Smart-seq2,10
+mouse,macrophage,3_8_M,3mo-M-8,Smart-seq2,25
+mouse,macrophage,3_9_M,3mo-M-9,Smart-seq2,24
+mouse,mature NK T cell,1-M-62,1mo-M-62,10x 3' v2,6
+mouse,mature NK T cell,1-M-63,1mo-M-63,10x 3' v2,83
+mouse,mature NK T cell,18-F-50,18mo-F-50,10x 3' v2,134
+mouse,mature NK T cell,18-F-51,18mo-F-51,10x 3' v2,199
+mouse,mature NK T cell,18-M-52,18mo-M-52,10x 3' v2,1
+mouse,mature NK T cell,18-M-53,18mo-M-53,10x 3' v2,29
+mouse,mature NK T cell,18_45_M,18mo-M-45,Smart-seq2,4
+mouse,mature NK T cell,18_46_F,18mo-F-46,Smart-seq2,42
+mouse,mature NK T cell,18_47_F,18mo-F-47,Smart-seq2,1
+mouse,mature NK T cell,18_53_M,18mo-M-53,Smart-seq2,5
+mouse,mature NK T cell,21-F-54,21mo-F-54,10x 3' v2,154
+mouse,mature NK T cell,21-F-55,21mo-F-55,10x 3' v2,180
+mouse,mature NK T cell,24-M-58,24mo-M-58,10x 3' v2,90
+mouse,mature NK T cell,24-M-59,24mo-M-59,10x 3' v2,86
+mouse,mature NK T cell,24_58_M,24mo-M-58,Smart-seq2,18
+mouse,mature NK T cell,24_59_M,24mo-M-59,Smart-seq2,12
+mouse,mature NK T cell,24_60_M,24mo-M-60,Smart-seq2,6
+mouse,mature NK T cell,3-F-56,3mo-F-56,10x 3' v2,160
+mouse,mature NK T cell,3-F-57,3mo-F-57,10x 3' v2,5
+mouse,mature NK T cell,3-M-8,3mo-M-8,10x 3' v2,48
+mouse,mature NK T cell,30-M-2,30mo-M-2,10x 3' v2,7
+mouse,mature NK T cell,30-M-3,30mo-M-3,10x 3' v2,189
+mouse,mature NK T cell,30-M-4,30mo-M-4,10x 3' v2,302
+mouse,mature NK T cell,30-M-5,30mo-M-5,10x 3' v2,218
+mouse,mature NK T cell,3_11_M,3mo-M-11,Smart-seq2,17
+mouse,mature NK T cell,3_38_F,3mo-F-38,Smart-seq2,1
+mouse,mature NK T cell,3_9_M,3mo-M-9,Smart-seq2,3
+mouse,mesenchymal stem cell,1-M-62,1mo-M-62,10x 3' v2,136
+mouse,mesenchymal stem cell,1-M-63,1mo-M-63,10x 3' v2,128
+mouse,mesenchymal stem cell,18-F-50,18mo-F-50,10x 3' v2,57
+mouse,mesenchymal stem cell,18-F-51,18mo-F-51,10x 3' v2,29
+mouse,mesenchymal stem cell,18-M-52,18mo-M-52,10x 3' v2,159
+mouse,mesenchymal stem cell,18-M-53,18mo-M-53,10x 3' v2,123
+mouse,mesenchymal stem cell,18_45_M,18mo-M-45,Smart-seq2,9
+mouse,mesenchymal stem cell,18_46_F,18mo-F-46,Smart-seq2,16
+mouse,mesenchymal stem cell,18_47_F,18mo-F-47,Smart-seq2,15
+mouse,mesenchymal stem cell,18_53_M,18mo-M-53,Smart-seq2,6
+mouse,mesenchymal stem cell,21-F-54,21mo-F-54,10x 3' v2,126
+mouse,mesenchymal stem cell,21-F-55,21mo-F-55,10x 3' v2,154
+mouse,mesenchymal stem cell,24-M-58,24mo-M-58,10x 3' v2,112
+mouse,mesenchymal stem cell,24-M-59,24mo-M-59,10x 3' v2,112
+mouse,mesenchymal stem cell,24-M-60,24mo-M-60,10x 3' v2,94
+mouse,mesenchymal stem cell,24-M-61,24mo-M-61,10x 3' v2,77
+mouse,mesenchymal stem cell,24_58_M,24mo-M-58,Smart-seq2,19
+mouse,mesenchymal stem cell,24_59_M,24mo-M-59,Smart-seq2,18
+mouse,mesenchymal stem cell,24_60_M,24mo-M-60,Smart-seq2,17
+mouse,mesenchymal stem cell,24_61_M,24mo-M-61,Smart-seq2,9
+mouse,mesenchymal stem cell,3-F-56,3mo-F-56,10x 3' v2,87
+mouse,mesenchymal stem cell,3-F-57,3mo-F-57,10x 3' v2,84
+mouse,mesenchymal stem cell,3-M-5/6,pooled:3-M-5/6,10x 3' v2,127
+mouse,mesenchymal stem cell,3-M-7/8,pooled:3-M-7/8,10x 3' v2,82
+mouse,mesenchymal stem cell,30-M-4,30mo-M-4,10x 3' v2,87
+mouse,mesenchymal stem cell,30-M-5,30mo-M-5,10x 3' v2,48
+mouse,mesenchymal stem cell,3_10_M,3mo-M-10,Smart-seq2,8
+mouse,mesenchymal stem cell,3_11_M,3mo-M-11,Smart-seq2,12
+mouse,mesenchymal stem cell,3_38_F,3mo-F-38,Smart-seq2,20
+mouse,mesenchymal stem cell,3_39_F,3mo-F-39,Smart-seq2,20
+mouse,mesenchymal stem cell,3_8_M,3mo-M-8,Smart-seq2,6
+mouse,mesenchymal stem cell,3_9_M,3mo-M-9,Smart-seq2,3
+mouse,mesenchymal stem cell of adipose tissue,18-F-50,18mo-F-50,10x 3' v2,102
+mouse,mesenchymal stem cell of adipose tissue,18-M-52,18mo-M-52,10x 3' v2,153
+mouse,mesenchymal stem cell of adipose tissue,18-M-53,18mo-M-53,10x 3' v2,32
+mouse,mesenchymal stem cell of adipose tissue,18_45_M,18mo-M-45,Smart-seq2,89
+mouse,mesenchymal stem cell of adipose tissue,18_46_F,18mo-F-46,Smart-seq2,120
+mouse,mesenchymal stem cell of adipose tissue,18_47_F,18mo-F-47,Smart-seq2,102
+mouse,mesenchymal stem cell of adipose tissue,18_53_M,18mo-M-53,Smart-seq2,78
+mouse,mesenchymal stem cell of adipose tissue,21-F-54,21mo-F-54,10x 3' v2,49
+mouse,mesenchymal stem cell of adipose tissue,21-F-55,21mo-F-55,10x 3' v2,38
+mouse,mesenchymal stem cell of adipose tissue,24_58_M,24mo-M-58,Smart-seq2,73
+mouse,mesenchymal stem cell of adipose tissue,24_59_M,24mo-M-59,Smart-seq2,90
+mouse,mesenchymal stem cell of adipose tissue,24_60_M,24mo-M-60,Smart-seq2,140
+mouse,mesenchymal stem cell of adipose tissue,24_61_M,24mo-M-61,Smart-seq2,88
+mouse,mesenchymal stem cell of adipose tissue,30-M-5,30mo-M-5,10x 3' v2,211
+mouse,mesenchymal stem cell of adipose tissue,3_10_M,3mo-M-10,Smart-seq2,45
+mouse,mesenchymal stem cell of adipose tissue,3_11_M,3mo-M-11,Smart-seq2,107
+mouse,mesenchymal stem cell of adipose tissue,3_38_F,3mo-F-38,Smart-seq2,78
+mouse,mesenchymal stem cell of adipose tissue,3_39_F,3mo-F-39,Smart-seq2,109
+mouse,mesenchymal stem cell of adipose tissue,3_56_F,3mo-F-56,Smart-seq2,87
+mouse,mesenchymal stem cell of adipose tissue,3_8_M,3mo-M-8,Smart-seq2,95
+mouse,mesenchymal stem cell of adipose tissue,3_9_M,3mo-M-9,Smart-seq2,114
+mouse,monocyte,1-M-62,1mo-M-62,10x 3' v2,70
+mouse,monocyte,1-M-63,1mo-M-63,10x 3' v2,84
+mouse,monocyte,18-F-50,18mo-F-50,10x 3' v2,84
+mouse,monocyte,18-F-51,18mo-F-51,10x 3' v2,97
+mouse,monocyte,18-M-52,18mo-M-52,10x 3' v2,48
+mouse,monocyte,18-M-53,18mo-M-53,10x 3' v2,5
+mouse,monocyte,18_46_F,18mo-F-46,Smart-seq2,71
+mouse,monocyte,18_47_F,18mo-F-47,Smart-seq2,39
+mouse,monocyte,18_53_M,18mo-M-53,Smart-seq2,71
+mouse,monocyte,21-F-54,21mo-F-54,10x 3' v2,119
+mouse,monocyte,21-F-55,21mo-F-55,10x 3' v2,88
+mouse,monocyte,24-M-58,24mo-M-58,10x 3' v2,82
+mouse,monocyte,24-M-59,24mo-M-59,10x 3' v2,64
+mouse,monocyte,24-M-60,24mo-M-60,10x 3' v2,38
+mouse,monocyte,24-M-61,24mo-M-61,10x 3' v2,46
+mouse,monocyte,24_58_M,24mo-M-58,Smart-seq2,65
+mouse,monocyte,24_59_M,24mo-M-59,Smart-seq2,68
+mouse,monocyte,24_60_M,24mo-M-60,Smart-seq2,51
+mouse,monocyte,24_61_M,24mo-M-61,Smart-seq2,57
+mouse,monocyte,3-F-56,3mo-F-56,10x 3' v2,129
+mouse,monocyte,3-F-57,3mo-F-57,10x 3' v2,140
+mouse,monocyte,30-M-2,30mo-M-2,10x 3' v2,32
+mouse,monocyte,30-M-3,30mo-M-3,10x 3' v2,28
+mouse,monocyte,30-M-5,30mo-M-5,10x 3' v2,155
+mouse,monocyte,3_10_M,3mo-M-10,Smart-seq2,35
+mouse,monocyte,3_10_M/3_11_M,pooled:3_10_M/3_11_M,Smart-seq2,4
+mouse,monocyte,3_11_M,3mo-M-11,Smart-seq2,29
+mouse,monocyte,3_38_F,3mo-F-38,Smart-seq2,13
+mouse,monocyte,3_39_F,3mo-F-39,Smart-seq2,58
+mouse,monocyte,3_56_F,3mo-F-56,Smart-seq2,26
+mouse,monocyte,3_8_M,3mo-M-8,Smart-seq2,48
+mouse,monocyte,3_9_M,3mo-M-9,Smart-seq2,56
+mouse,myeloid dendritic cell,1-M-62,1mo-M-62,10x 3' v2,21
+mouse,myeloid dendritic cell,1-M-63,1mo-M-63,10x 3' v2,25
+mouse,myeloid dendritic cell,18-F-50,18mo-F-50,10x 3' v2,5
+mouse,myeloid dendritic cell,18-F-51,18mo-F-51,10x 3' v2,17
+mouse,myeloid dendritic cell,18-M-52,18mo-M-52,10x 3' v2,10
+mouse,myeloid dendritic cell,18-M-53,18mo-M-53,10x 3' v2,16
+mouse,myeloid dendritic cell,18_45_M,18mo-M-45,Smart-seq2,47
+mouse,myeloid dendritic cell,18_46_F,18mo-F-46,Smart-seq2,23
+mouse,myeloid dendritic cell,18_47_F,18mo-F-47,Smart-seq2,22
+mouse,myeloid dendritic cell,18_53_M,18mo-M-53,Smart-seq2,16
+mouse,myeloid dendritic cell,21-F-54,21mo-F-54,10x 3' v2,15
+mouse,myeloid dendritic cell,21-F-55,21mo-F-55,10x 3' v2,27
+mouse,myeloid dendritic cell,24_58_M,24mo-M-58,Smart-seq2,37
+mouse,myeloid dendritic cell,24_59_M,24mo-M-59,Smart-seq2,54
+mouse,myeloid dendritic cell,24_60_M,24mo-M-60,Smart-seq2,40
+mouse,myeloid dendritic cell,24_61_M,24mo-M-61,Smart-seq2,82
+mouse,myeloid dendritic cell,3-F-56,3mo-F-56,10x 3' v2,11
+mouse,myeloid dendritic cell,3-F-57,3mo-F-57,10x 3' v2,19
+mouse,myeloid dendritic cell,3-M-5/6,pooled:3-M-5/6,10x 3' v2,1
+mouse,myeloid dendritic cell,3-M-7/8,pooled:3-M-7/8,10x 3' v2,8
+mouse,myeloid dendritic cell,30-M-2,30mo-M-2,10x 3' v2,1
+mouse,myeloid dendritic cell,30-M-3,30mo-M-3,10x 3' v2,35
+mouse,myeloid dendritic cell,30-M-4,30mo-M-4,10x 3' v2,27
+mouse,myeloid dendritic cell,30-M-5,30mo-M-5,10x 3' v2,7
+mouse,myeloid dendritic cell,3_38_F,3mo-F-38,Smart-seq2,24
+mouse,myeloid dendritic cell,3_39_F,3mo-F-39,Smart-seq2,26
+mouse,myeloid dendritic cell,3_8_M,3mo-M-8,Smart-seq2,1
+mouse,myeloid dendritic cell,3_9_M,3mo-M-9,Smart-seq2,1
+mouse,myeloid leukocyte,1-M-62,1mo-M-62,10x 3' v2,1
+mouse,myeloid leukocyte,1-M-63,1mo-M-63,10x 3' v2,34
+mouse,myeloid leukocyte,18-F-51,18mo-F-51,10x 3' v2,40
+mouse,myeloid leukocyte,18_45_M,18mo-M-45,Smart-seq2,13
+mouse,myeloid leukocyte,18_46_F,18mo-F-46,Smart-seq2,53
+mouse,myeloid leukocyte,18_53_M,18mo-M-53,Smart-seq2,10
+mouse,myeloid leukocyte,21-F-54,21mo-F-54,10x 3' v2,4
+mouse,myeloid leukocyte,24-M-59,24mo-M-59,10x 3' v2,5
+mouse,myeloid leukocyte,24_58_M,24mo-M-58,Smart-seq2,22
+mouse,myeloid leukocyte,24_59_M,24mo-M-59,Smart-seq2,94
+mouse,myeloid leukocyte,30-M-3,30mo-M-3,10x 3' v2,177
+mouse,myeloid leukocyte,30-M-4,30mo-M-4,10x 3' v2,12
+mouse,myeloid leukocyte,30-M-5,30mo-M-5,10x 3' v2,34
+mouse,myeloid leukocyte,3_11_M,3mo-M-11,Smart-seq2,12
+mouse,myeloid leukocyte,3_9_M,3mo-M-9,Smart-seq2,5
+mouse,natural killer cell,1-M-62,1mo-M-62,10x 3' v2,40
+mouse,natural killer cell,1-M-63,1mo-M-63,10x 3' v2,225
+mouse,natural killer cell,18-F-50,18mo-F-50,10x 3' v2,52
+mouse,natural killer cell,18-F-51,18mo-F-51,10x 3' v2,125
+mouse,natural killer cell,18-M-52,18mo-M-52,10x 3' v2,33
+mouse,natural killer cell,18-M-53,18mo-M-53,10x 3' v2,22
+mouse,natural killer cell,18_45_M,18mo-M-45,Smart-seq2,54
+mouse,natural killer cell,18_46_F,18mo-F-46,Smart-seq2,79
+mouse,natural killer cell,18_47_F,18mo-F-47,Smart-seq2,31
+mouse,natural killer cell,18_53_M,18mo-M-53,Smart-seq2,25
+mouse,natural killer cell,21-F-54,21mo-F-54,10x 3' v2,128
+mouse,natural killer cell,21-F-55,21mo-F-55,10x 3' v2,96
+mouse,natural killer cell,24-M-58,24mo-M-58,10x 3' v2,30
+mouse,natural killer cell,24-M-59,24mo-M-59,10x 3' v2,39
+mouse,natural killer cell,24-M-61,24mo-M-61,10x 3' v2,1
+mouse,natural killer cell,24_58_M,24mo-M-58,Smart-seq2,84
+mouse,natural killer cell,24_59_M,24mo-M-59,Smart-seq2,28
+mouse,natural killer cell,24_60_M,24mo-M-60,Smart-seq2,34
+mouse,natural killer cell,24_61_M,24mo-M-61,Smart-seq2,8
+mouse,natural killer cell,3-F-56,3mo-F-56,10x 3' v2,78
+mouse,natural killer cell,3-F-57,3mo-F-57,10x 3' v2,115
+mouse,natural killer cell,3-M-5/6,pooled:3-M-5/6,10x 3' v2,41
+mouse,natural killer cell,3-M-7/8,pooled:3-M-7/8,10x 3' v2,162
+mouse,natural killer cell,3-M-8,3mo-M-8,10x 3' v2,29
+mouse,natural killer cell,30-M-2,30mo-M-2,10x 3' v2,20
+mouse,natural killer cell,30-M-3,30mo-M-3,10x 3' v2,105
+mouse,natural killer cell,30-M-4,30mo-M-4,10x 3' v2,28
+mouse,natural killer cell,30-M-5,30mo-M-5,10x 3' v2,90
+mouse,natural killer cell,3_10_M,3mo-M-10,Smart-seq2,27
+mouse,natural killer cell,3_11_M,3mo-M-11,Smart-seq2,9
+mouse,natural killer cell,3_38_F,3mo-F-38,Smart-seq2,16
+mouse,natural killer cell,3_39_F,3mo-F-39,Smart-seq2,56
+mouse,natural killer cell,3_56_F,3mo-F-56,Smart-seq2,20
+mouse,natural killer cell,3_8_M,3mo-M-8,Smart-seq2,39
+mouse,natural killer cell,3_9_M,3mo-M-9,Smart-seq2,31
+mouse,neutrophil,1-M-62,1mo-M-62,10x 3' v2,13
+mouse,neutrophil,1-M-63,1mo-M-63,10x 3' v2,51
+mouse,neutrophil,18-F-50,18mo-F-50,10x 3' v2,3
+mouse,neutrophil,18-F-51,18mo-F-51,10x 3' v2,7
+mouse,neutrophil,18-M-52,18mo-M-52,10x 3' v2,307
+mouse,neutrophil,18-M-53,18mo-M-53,10x 3' v2,96
+mouse,neutrophil,18_45_M,18mo-M-45,Smart-seq2,11
+mouse,neutrophil,18_46_F,18mo-F-46,Smart-seq2,20
+mouse,neutrophil,18_47_F,18mo-F-47,Smart-seq2,12
+mouse,neutrophil,18_53_M,18mo-M-53,Smart-seq2,32
+mouse,neutrophil,21-F-54,21mo-F-54,10x 3' v2,12
+mouse,neutrophil,21-F-55,21mo-F-55,10x 3' v2,17
+mouse,neutrophil,24_58_M,24mo-M-58,Smart-seq2,22
+mouse,neutrophil,24_59_M,24mo-M-59,Smart-seq2,5
+mouse,neutrophil,24_60_M,24mo-M-60,Smart-seq2,17
+mouse,neutrophil,24_61_M,24mo-M-61,Smart-seq2,1
+mouse,neutrophil,3-F-56,3mo-F-56,10x 3' v2,3
+mouse,neutrophil,3-F-57,3mo-F-57,10x 3' v2,19
+mouse,neutrophil,3-M-5/6,pooled:3-M-5/6,10x 3' v2,2
+mouse,neutrophil,30-M-3,30mo-M-3,10x 3' v2,12
+mouse,neutrophil,30-M-4,30mo-M-4,10x 3' v2,2
+mouse,neutrophil,30-M-5,30mo-M-5,10x 3' v2,8
+mouse,neutrophil,3_10_M,3mo-M-10,Smart-seq2,5
+mouse,neutrophil,3_11_M,3mo-M-11,Smart-seq2,5
+mouse,neutrophil,3_38_F,3mo-F-38,Smart-seq2,8
+mouse,neutrophil,3_39_F,3mo-F-39,Smart-seq2,10
+mouse,neutrophil,3_8_M,3mo-M-8,Smart-seq2,1
+mouse,neutrophil,3_9_M,3mo-M-9,Smart-seq2,4
+mouse,non-classical monocyte,1-M-62,1mo-M-62,10x 3' v2,80
+mouse,non-classical monocyte,1-M-63,1mo-M-63,10x 3' v2,77
+mouse,non-classical monocyte,18-F-50,18mo-F-50,10x 3' v2,41
+mouse,non-classical monocyte,18-F-51,18mo-F-51,10x 3' v2,62
+mouse,non-classical monocyte,18-M-52,18mo-M-52,10x 3' v2,45
+mouse,non-classical monocyte,18-M-53,18mo-M-53,10x 3' v2,39
+mouse,non-classical monocyte,18_45_M,18mo-M-45,Smart-seq2,7
+mouse,non-classical monocyte,18_46_F,18mo-F-46,Smart-seq2,11
+mouse,non-classical monocyte,18_47_F,18mo-F-47,Smart-seq2,12
+mouse,non-classical monocyte,18_53_M,18mo-M-53,Smart-seq2,6
+mouse,non-classical monocyte,21-F-54,21mo-F-54,10x 3' v2,74
+mouse,non-classical monocyte,21-F-55,21mo-F-55,10x 3' v2,120
+mouse,non-classical monocyte,24_58_M,24mo-M-58,Smart-seq2,4
+mouse,non-classical monocyte,24_59_M,24mo-M-59,Smart-seq2,22
+mouse,non-classical monocyte,24_60_M,24mo-M-60,Smart-seq2,6
+mouse,non-classical monocyte,24_61_M,24mo-M-61,Smart-seq2,25
+mouse,non-classical monocyte,3-F-56,3mo-F-56,10x 3' v2,47
+mouse,non-classical monocyte,3-F-57,3mo-F-57,10x 3' v2,113
+mouse,non-classical monocyte,3-M-5/6,pooled:3-M-5/6,10x 3' v2,9
+mouse,non-classical monocyte,3-M-7/8,pooled:3-M-7/8,10x 3' v2,16
+mouse,non-classical monocyte,30-M-3,30mo-M-3,10x 3' v2,155
+mouse,non-classical monocyte,30-M-4,30mo-M-4,10x 3' v2,67
+mouse,non-classical monocyte,30-M-5,30mo-M-5,10x 3' v2,65
+mouse,non-classical monocyte,3_10_M,3mo-M-10,Smart-seq2,13
+mouse,non-classical monocyte,3_11_M,3mo-M-11,Smart-seq2,2
+mouse,non-classical monocyte,3_38_F,3mo-F-38,Smart-seq2,6
+mouse,non-classical monocyte,3_39_F,3mo-F-39,Smart-seq2,4
+mouse,non-classical monocyte,3_8_M,3mo-M-8,Smart-seq2,18
+mouse,non-classical monocyte,3_9_M,3mo-M-9,Smart-seq2,13
+mouse,pancreatic acinar cell,18-F-50,18mo-F-50,10x 3' v2,9
+mouse,pancreatic acinar cell,18-M-52,18mo-M-52,10x 3' v2,5
+mouse,pancreatic acinar cell,18_45_M,18mo-M-45,Smart-seq2,36
+mouse,pancreatic acinar cell,18_47_F,18mo-F-47,Smart-seq2,94
+mouse,pancreatic acinar cell,21-F-54,21mo-F-54,10x 3' v2,88
+mouse,pancreatic acinar cell,21-F-55,21mo-F-55,10x 3' v2,25
+mouse,pancreatic acinar cell,24-M-60,24mo-M-60,10x 3' v2,15
+mouse,pancreatic acinar cell,24_60_M,24mo-M-60,Smart-seq2,85
+mouse,pancreatic acinar cell,24_61_M,24mo-M-61,Smart-seq2,71
+mouse,pancreatic acinar cell,30-M-2,30mo-M-2,10x 3' v2,1371
+mouse,pancreatic acinar cell,30-M-4,30mo-M-4,10x 3' v2,4
+mouse,pancreatic acinar cell,30-M-5,30mo-M-5,10x 3' v2,53
+mouse,pancreatic acinar cell,3_10_M,3mo-M-10,Smart-seq2,28
+mouse,pancreatic acinar cell,3_38_F,3mo-F-38,Smart-seq2,48
+mouse,pancreatic acinar cell,3_39_F,3mo-F-39,Smart-seq2,25
+mouse,pancreatic acinar cell,3_8_M,3mo-M-8,Smart-seq2,43
+mouse,pancreatic ductal cell,18-F-50,18mo-F-50,10x 3' v2,13
+mouse,pancreatic ductal cell,18-M-52,18mo-M-52,10x 3' v2,38
+mouse,pancreatic ductal cell,18_45_M,18mo-M-45,Smart-seq2,35
+mouse,pancreatic ductal cell,18_47_F,18mo-F-47,Smart-seq2,43
+mouse,pancreatic ductal cell,21-F-54,21mo-F-54,10x 3' v2,12
+mouse,pancreatic ductal cell,21-F-55,21mo-F-55,10x 3' v2,4
+mouse,pancreatic ductal cell,24-M-60,24mo-M-60,10x 3' v2,23
+mouse,pancreatic ductal cell,24_60_M,24mo-M-60,Smart-seq2,53
+mouse,pancreatic ductal cell,24_61_M,24mo-M-61,Smart-seq2,19
+mouse,pancreatic ductal cell,30-M-2,30mo-M-2,10x 3' v2,208
+mouse,pancreatic ductal cell,30-M-4,30mo-M-4,10x 3' v2,29
+mouse,pancreatic ductal cell,30-M-5,30mo-M-5,10x 3' v2,11
+mouse,pancreatic ductal cell,3_10_M,3mo-M-10,Smart-seq2,58
+mouse,pancreatic ductal cell,3_38_F,3mo-F-38,Smart-seq2,28
+mouse,pancreatic ductal cell,3_39_F,3mo-F-39,Smart-seq2,29
+mouse,pancreatic ductal cell,3_8_M,3mo-M-8,Smart-seq2,48
+mouse,plasma cell,1-M-62,1mo-M-62,10x 3' v2,12
+mouse,plasma cell,1-M-63,1mo-M-63,10x 3' v2,16
+mouse,plasma cell,18-F-50,18mo-F-50,10x 3' v2,66
+mouse,plasma cell,18-F-51,18mo-F-51,10x 3' v2,90
+mouse,plasma cell,18-M-52,18mo-M-52,10x 3' v2,2
+mouse,plasma cell,18-M-53,18mo-M-53,10x 3' v2,6
+mouse,plasma cell,18_45_M,18mo-M-45,Smart-seq2,2
+mouse,plasma cell,18_46_F,18mo-F-46,Smart-seq2,7
+mouse,plasma cell,18_47_F,18mo-F-47,Smart-seq2,5
+mouse,plasma cell,18_53_M,18mo-M-53,Smart-seq2,2
+mouse,plasma cell,21-F-54,21mo-F-54,10x 3' v2,91
+mouse,plasma cell,21-F-55,21mo-F-55,10x 3' v2,131
+mouse,plasma cell,24-M-58,24mo-M-58,10x 3' v2,173
+mouse,plasma cell,24-M-59,24mo-M-59,10x 3' v2,254
+mouse,plasma cell,24-M-60,24mo-M-60,10x 3' v2,44
+mouse,plasma cell,24-M-61,24mo-M-61,10x 3' v2,9
+mouse,plasma cell,24_58_M,24mo-M-58,Smart-seq2,4
+mouse,plasma cell,24_59_M,24mo-M-59,Smart-seq2,5
+mouse,plasma cell,3-F-56,3mo-F-56,10x 3' v2,28
+mouse,plasma cell,3-F-57,3mo-F-57,10x 3' v2,28
+mouse,plasma cell,3-M-7/8,pooled:3-M-7/8,10x 3' v2,1
+mouse,plasma cell,3-M-8,3mo-M-8,10x 3' v2,10
+mouse,plasma cell,30-M-2,30mo-M-2,10x 3' v2,162
+mouse,plasma cell,30-M-3,30mo-M-3,10x 3' v2,162
+mouse,plasma cell,30-M-4,30mo-M-4,10x 3' v2,193
+mouse,plasma cell,30-M-5,30mo-M-5,10x 3' v2,143
+mouse,smooth muscle cell,1-M-62,1mo-M-62,10x 3' v2,181
+mouse,smooth muscle cell,1-M-63,1mo-M-63,10x 3' v2,293
+mouse,smooth muscle cell,18-F-50,18mo-F-50,10x 3' v2,81
+mouse,smooth muscle cell,18-F-51,18mo-F-51,10x 3' v2,38
+mouse,smooth muscle cell,18-M-52,18mo-M-52,10x 3' v2,91
+mouse,smooth muscle cell,18-M-53,18mo-M-53,10x 3' v2,67
+mouse,smooth muscle cell,18_46_F,18mo-F-46,Smart-seq2,2
+mouse,smooth muscle cell,18_47_F,18mo-F-47,Smart-seq2,3
+mouse,smooth muscle cell,18_53_M,18mo-M-53,Smart-seq2,3
+mouse,smooth muscle cell,21-F-54,21mo-F-54,10x 3' v2,46
+mouse,smooth muscle cell,21-F-55,21mo-F-55,10x 3' v2,68
+mouse,smooth muscle cell,24-M-58,24mo-M-58,10x 3' v2,66
+mouse,smooth muscle cell,24-M-59,24mo-M-59,10x 3' v2,53
+mouse,smooth muscle cell,24-M-60,24mo-M-60,10x 3' v2,57
+mouse,smooth muscle cell,24-M-61,24mo-M-61,10x 3' v2,75
+mouse,smooth muscle cell,24_58_M,24mo-M-58,Smart-seq2,14
+mouse,smooth muscle cell,24_59_M,24mo-M-59,Smart-seq2,5
+mouse,smooth muscle cell,24_60_M,24mo-M-60,Smart-seq2,3
+mouse,smooth muscle cell,24_61_M,24mo-M-61,Smart-seq2,8
+mouse,smooth muscle cell,3-F-56,3mo-F-56,10x 3' v2,72
+mouse,smooth muscle cell,3-F-57,3mo-F-57,10x 3' v2,53
+mouse,smooth muscle cell,30-M-2,30mo-M-2,10x 3' v2,215
+mouse,smooth muscle cell,30-M-3,30mo-M-3,10x 3' v2,1
+mouse,smooth muscle cell,30-M-4,30mo-M-4,10x 3' v2,63
+mouse,smooth muscle cell,30-M-5,30mo-M-5,10x 3' v2,81
+mouse,smooth muscle cell,3_10_M,3mo-M-10,Smart-seq2,3
+mouse,smooth muscle cell,3_10_M/3_11_M,pooled:3_10_M/3_11_M,Smart-seq2,1
+mouse,smooth muscle cell,3_11_M,3mo-M-11,Smart-seq2,6
+mouse,smooth muscle cell,3_38_F,3mo-F-38,Smart-seq2,10
+mouse,smooth muscle cell,3_39_F,3mo-F-39,Smart-seq2,15
+mouse,smooth muscle cell,3_56_F,3mo-F-56,Smart-seq2,11
+mouse,smooth muscle cell,3_8_M,3mo-M-8,Smart-seq2,4
+mouse,smooth muscle cell,3_9_M,3mo-M-9,Smart-seq2,15
+mouse,stromal cell,18-F-50,18mo-F-50,10x 3' v2,183
+mouse,stromal cell,18-F-51,18mo-F-51,10x 3' v2,162
+mouse,stromal cell,18_46_F,18mo-F-46,Smart-seq2,14
+mouse,stromal cell,18_47_F,18mo-F-47,Smart-seq2,21
+mouse,stromal cell,21-F-54,21mo-F-54,10x 3' v2,634
+mouse,stromal cell,21-F-55,21mo-F-55,10x 3' v2,379
+mouse,stromal cell,21_48_F,21mo-F-48,Smart-seq2,6
+mouse,stromal cell,21_54_F,21mo-F-54,Smart-seq2,6
+mouse,stromal cell,21_55_F,21mo-F-55,Smart-seq2,2
+mouse,stromal cell,3-F-56,3mo-F-56,10x 3' v2,179
+mouse,stromal cell,3-F-57,3mo-F-57,10x 3' v2,244
+mouse,stromal cell,3_38_F,3mo-F-38,Smart-seq2,82
+mouse,stromal cell,3_39_F,3mo-F-39,Smart-seq2,60
+mouse,stromal cell,3_56_F,3mo-F-56,Smart-seq2,17
+mouse,stromal cell,3_57_F,3mo-F-57,Smart-seq2,11

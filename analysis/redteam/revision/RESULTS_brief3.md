@@ -395,7 +395,7 @@ ranks beside them; the per-type mean shifts before and after are in `per_type`.
 | Deposited definition (gate value) | −0.410 | 0.073 | 20 | [−0.735, +0.068] | [−0.793, +0.125] |
 | **Primary recomputation, matched n** | **−0.332** | **0.152** | **20** | **[−0.691, +0.157]** | [−0.747, +0.186] |
 
-Full precision: ρ = −0.33221, p = 0.15240. No bootstrap resample was undefined; 89.6% of resampled ρ
+Full precision: ρ = −0.33221, p = 0.15242. No bootstrap resample was undefined; 89.6% of resampled ρ
 are below zero (94.0% for the deposited definition).
 
 ### Step 3. Sensitivity (labelled as such; no rule reads it)
@@ -405,9 +405,9 @@ PLAN.md does not say how the inclusion rule carries over to four columns, so bot
 
 | Four pooled comparisons only | ρ | p | n | Fisher 95% interval | Percentile bootstrap |
 |---|---:|---:|---:|---|---|
-| A. Inclusion rule re-applied: types in at least two of the four | −0.160 | 0.540 | 17 | [−0.615, +0.375] | [−0.614, +0.388] |
+| A. Inclusion rule re-applied: types in at least two of the four | −0.160 | 0.539 | 17 | [−0.615, +0.375] | [−0.614, +0.388] |
 | B. The deposited 20 types (each has at least one of the four) | −0.285 | 0.223 | 20 | [−0.663, +0.207] | [−0.655, +0.187] |
-| Context: A with the deposited (projected) ranks | −0.361 | 0.155 | 17 | [−0.732, +0.175] | [−0.741, +0.176] |
+| Context: A with the deposited (projected) ranks | −0.361 | 0.154 | 17 | [−0.732, +0.175] | [−0.741, +0.176] |
 | Context: B with the deposited (projected) ranks | −0.375 | 0.104 | 20 | [−0.715, +0.110] | [−0.732, +0.111] |
 
 ### Notes for the adviser (facts; no rule reads them)
@@ -541,3 +541,38 @@ silences on this platform; the determinant printed is +1.0000 and every number a
 ### Verdict
 
 **RV4: gate passed. All six mean S are within 2e-16 of the deposited values, all six label-shuffle p-values are identical to the deposited ones (four at the permutation floor), and 25 of 35 types have a ribosomal-protein rank-1 driver. Pass branch: the major 3 sensitivity runs for the primary pair can run on this machine, from the Gate 1 cells, through this script (13 s, 3.1 GiB).**
+
+---
+
+## Summary, closing checks and commits
+
+| Item | Reproduction gate | Verdict |
+|---|---|---|
+| RV1 | none | First branch: no CellHint source dataset in the Tabula Sapiens collection, no shared `donor_id`, no shared `soma_joinid`. No rerun |
+| RV2 | passed, 6 of 6 rows | Correlation linkage: p < 0.05 at every K from 1 to 15, no failure at K ≤ 10. First failures: Ward K = 15 (9 non-singleton groups, log10 permutations 9.08); correlation linkage K = 20 (4 groups, 8.16) |
+| RV3 | passed (−0.410, 0.073, 20) | Second branch: ρ = −0.332, Fisher interval [−0.691, +0.157] includes zero and ρ ≤ −0.30. −0.332 replaces −0.41, including in S13 row T59 |
+| RV4 | passed | Pass branch: the primary-pair Layer 2 runs can be done on this machine from the Gate 1 cells through `rv4_layer2_primary_gate.py` (13 s, 3.1 GiB) |
+
+Nothing was stopped. No stop point of the brief was reached.
+
+**Checks after the last change.** Run after every analysis file was final: `195 passed in 1.77s`
+(pytest) and `232/232 passed | 0 failed | 0 errors` (`reproduce/validate.py`), the same as before the
+first change (`195 passed in 2.41s`, `232/232`). `md5sum -c reproduce/MANUSCRIPT_MD5`: 3 of 3 OK.
+`git diff d0636e8` outside `analysis/redteam/revision/`: no file changed. Only this section, one
+bullet of `IMPLEMENTATION_NOTES.md` and the command log were written after these checks.
+
+**Commits on `plosone-revision`** (local branch cut from `redteam-gate3` at `d0636e8`; no push, no tag,
+no rebase):
+
+| Commit | Content |
+|---|---|
+| `677dbb4` | `PLAN.md`, alone, before any script |
+| `612efe1` | RV1: script, JSON, results section |
+| `01d5918` | RV2: script, JSON, results section |
+| `c3774d8` | RV3: script, JSON, results section |
+| `0345957` | RV4: script, JSON, results section |
+| the commit that adds this section | `LOOKUPS_brief3.md`, the three `l2_*.csv`, six `l3*.csv`, `IMPLEMENTATION_NOTES.md`, `COMMANDS_brief3.log`, this section, and three p-values in the RV3 section corrected in the last digit (0.539, 0.154, 0.15242) |
+
+One finding outside RV1 to RV4 is reported in `LOOKUPS_brief3.md`, L3(b): the basal-ganglia deposit's
+values are a second log transform of renormalised log(1 + CPM), so neither "log2(CPM + 1)" nor the Gate
+3 "log1p CP10K" describes them. It touches no number in this file.

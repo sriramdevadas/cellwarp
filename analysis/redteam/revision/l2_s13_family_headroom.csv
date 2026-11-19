@@ -1,0 +1,56 @@
+id,description,raw_p_as_printed,raw_p_kind,raw_p_used,bonferroni_p_k55_as_printed,recomputed_min_1_55_x_raw_p,floor_0.05_over_raw_p,largest_k_with_k_x_p_strictly_below_0.05,raw_p_below_0.05,status_as_printed,note
+T01,"Primary Procrustes coherence (human-mouse, 35 types, 1M perms)",< 1e-6,upper bound,1e-06,< 5.5e-5,5.5e-05,50000,49999,yes,Confirmatory,"printed as a bound; the figures below use the bound, so the true headroom is at least this"
+T02,Lineage-stratified permutation (within-block labels),0.0001,exact,0.0001,0.0055,0.0055,500,499,yes,Confirmatory,"0.0001 is the printed 10,000-permutation floor; if so the exact p is 1/10001 and floor(0.05/p) = 500 with 500*p = 0.049995"
+T05,Independent PCA sensitivity (1M perms),< 1e-6,upper bound,1e-06,< 5.5e-5,5.5e-05,50000,49999,yes,Confirmatory,"printed as a bound; the figures below use the bound, so the true headroom is at least this"
+T06,Independent vs joint PCA ranking correlation,< 1e-13,upper bound,1e-13,< 5.5e-12,5.5e-12,500000000000,499999999999,yes,Confirmatory,"printed as a bound; the figures below use the bound, so the true headroom is at least this"
+T07,Mantel test — pairwise distance conservation (Pearson),< 0.001,upper bound,0.001,< 0.055,0.055,50,49,yes,Confirmatory,"printed as a bound; the figures below use the bound, so the true headroom is at least this"
+T08,Mantel test — pairwise distance conservation (Spearman),< 0.001,upper bound,0.001,< 0.055,0.055,50,49,yes,Confirmatory,"printed as a bound; the figures below use the bound, so the true headroom is at least this"
+T11,Donor-split delta (cross-species minus within-species),CI excludes 0 (resampling design; see Methods),no p-value,,direction-robust (100/100; resampling),,,,,Confirmatory,no raw p printed (resampling interval)
+T12,Human–macaque Procrustes coherence (12 types),0.0043,exact,0.0043,0.2365,0.2365,11,11,yes,Confirmatory,
+T13,Human-mouse lemur Procrustes coherence (15 types),0.0001,exact,0.0001,0.0055,0.0055,500,499,yes,Confirmatory,"0.0001 is the printed 10,000-permutation floor; if so the exact p is 1/10001 and floor(0.05/p) = 500 with 500*p = 0.049995"
+T14,Macaque no-immune sensitivity (7 non-immune types),0.013,exact,0.013,0.715,0.715,3,3,yes,Confirmatory,
+T15,Macaque ranking correlation,0.649,exact,0.649,1,1,0,0,no,Confirmatory,
+T16,Human-vs-human within-species control (6 types),0.0088,exact,0.0088,0.484,0.484,5,5,yes,Confirmatory,
+T17,Human-vs-mouse matched-scale control (6 types),0.0035,exact,0.0035,0.1925,0.1925,14,14,yes,Confirmatory,
+T19,Sun2023 replication (15 types),0.0001,exact,0.0001,0.0055,0.0055,500,499,yes,Confirmatory,"0.0001 is the printed 10,000-permutation floor; if so the exact p is 1/10001 and floor(0.05/p) = 500 with 500*p = 0.049995"
+T20,PanSci replication (16 types),0.0001,exact,0.0001,0.0055,0.0055,500,499,yes,Confirmatory,"0.0001 is the printed 10,000-permutation floor; if so the exact p is 1/10001 and floor(0.05/p) = 500 with 500*p = 0.049995"
+T21,CellHint replication (15 types),0.0001,exact,0.0001,0.0055,0.0055,500,499,yes,Confirmatory,"0.0001 is the printed 10,000-permutation floor; if so the exact p is 1/10001 and floor(0.05/p) = 500 with 500*p = 0.049995"
+T22,Pan-Census replication (22 types),0.0001,exact,0.0001,0.0055,0.0055,500,499,yes,Confirmatory,"0.0001 is the printed 10,000-permutation floor; if so the exact p is 1/10001 and floor(0.05/p) = 500 with 500*p = 0.049995"
+T23,Andrews liver non-replication,0.116,exact,0.116,1,1,0,0,no,Confirmatory,
+T24,MCA × HCA non-replication (17 types),0.542,exact,0.542,1,1,0,0,no,Confirmatory,
+T25,Sun2023 ranking correlation,0.603,exact,0.603,1,1,0,0,no,Confirmatory,
+T26,PanSci ranking correlation,0.471,exact,0.471,1,1,0,0,no,Confirmatory,
+T27,CellHint ranking correlation (matched 15-type baseline),0.621,exact,0.621,1,1,0,0,no,Confirmatory,
+T28,Pan-Census ranking correlation,0.817,exact,0.817,1,1,0,0,no,Confirmatory,
+T30,"Layer 2 (ellipsoid orientation, post-rotation) significance",0.0001,exact,0.0001,0.0055,0.0055,500,499,yes,Confirmatory,"0.0001 is the printed 10,000-permutation floor; if so the exact p is 1/10001 and floor(0.05/p) = 500 with 500*p = 0.049995"
+T31,Layer 1 vs Layer 2 per-type independence,0.123,exact,0.123,1,1,0,0,no,Exploratory,
+T32,Eigenvalue profile similarity permutation,0.866,exact,0.866,1,1,0,0,no,Exploratory (not carried),
+T33,Eigenvalue conservation vs Procrustes residual (post-hoc),0.019,exact,0.019,1,1,2,2,yes,Exploratory (not carried),
+T34,"Overall 500-gene identity-set CellMarker enrichment (primary 16,959-gene background)",2.1e-13,exact,2.1e-13,1.155e-11,1.155e-11,238095238095,238095238095,yes,Exploratory (respecified),
+T35,Overall 500-gene identity-set CellMarker enrichment (expression-matched background),1.15e-12,exact,1.15e-12,6.325e-11,6.325e-11,43478260869,43478260869,yes,Exploratory,
+T36,Cell count vs Procrustes residual,0.768,exact,0.768,1,1,0,0,no,Confirmatory,
+T37,"Cell count vs Procrustes residual (partial, lineage control)",0.732,exact,0.732,1,1,0,0,no,Confirmatory,
+T38,L1000 ranking preservation,8.9e-11,exact,8.9e-11,4.895e-09,4.895e-09,561797752,561797752,yes,Confirmatory,
+T39,L1000 vs random baseline,0.031,exact,0.031,1,1,1,1,yes,Confirmatory,
+T40,Progenitor/stem cell status vs Procrustes residual,0.01,exact,0.01,0.55,0.55,5,4,yes,Exploratory,
+T41,Progenitor status (10x-only restriction),0.119,exact,0.119,1,1,0,0,no,Exploratory,
+T42,Null 1: Housekeeping gene ratio,0.337,exact,0.337,1,1,0,0,no,Confirmatory,
+T43,Null 2: TF network complexity,0.185,exact,0.185,1,1,0,0,no,Confirmatory,
+T44,Null 3: Niche adaptation gene sets (0/6 sig),0.045–1.0 (0/6 sig after FDR),"range, smallest used",0.045,1,1,1,1,yes,Confirmatory,raw p printed as a range over sub-tests; the smallest is used
+T45,Null 4: Within-type expression variance,0.828,exact,0.828,1,1,0,0,no,Confirmatory,
+T46,Null 5: Inter-donor expression variance,0.469,exact,0.469,1,1,0,0,no,Confirmatory,
+T47,Null 6: Expression-level confounds,all p > 0.2 (11 sub-tests),lower bound,0.2,1,1,0,0,no,Confirmatory,printed as 'all p > x'; every sub-test p exceeds the figure used
+T48,Null 7: PPI network centrality (best of 27),0.090 (best; FDR q=0.756),one of several,0.09,1,1,0,0,no,Exploratory,printed with a qualifier; the leading number is used
+T49,Null 8: Promoter phastCons conservation,0.74,exact,0.74,1,1,0,0,no,Exploratory,
+T50,Null 9: H3K27ac enhancer conservation,0.397,exact,0.397,1,1,0,0,no,Exploratory,
+T51,Null 10: Drug target conservation,0.319,exact,0.319,1,1,0,0,no,Exploratory,
+T52,Drug target exploratory (negative trend),0.059,exact,0.059,1,1,0,0,no,Exploratory,
+T53,SAMap vs CellWarp Procrustes residual correlation,0.153,exact,0.153,1,1,0,0,no,Confirmatory,
+T58,CellHint tissue count vs rank reversal magnitude,0.044,exact,0.044,1,1,1,1,yes,Exploratory,
+T59,Bootstrap CI width vs cross-atlas rank shift,0.073,exact,0.073,1,1,0,0,no,Exploratory,
+T60,Mouse Smart-seq2 fraction vs Procrustes residual,0.812,exact,0.812,1,1,0,0,no,Confirmatory,
+T61,Human Smart-seq2 fraction vs Procrustes residual,0.636,exact,0.636,1,1,0,0,no,Confirmatory,
+T66,"Layer 2 PanSci replication (Krzanowski S, k=5, post-rotation)",0.0001,exact,0.0001,0.0055,0.0055,500,499,yes,Confirmatory,"0.0001 is the printed 10,000-permutation floor; if so the exact p is 1/10001 and floor(0.05/p) = 500 with 500*p = 0.049995"
+T67,Marker-similarity-stratified null (Ward K = 15),0.0859,exact,0.0859,1,1,0,0,no,Confirmatory,
+T68,Per-type residual vs marker-distinctness,0.4355,exact,0.4355,1,1,0,0,no,Exploratory,
+T69,"Layer 2 PanSci replication (Krzanowski S, k=5, pre-rotation)",0.0001,exact,0.0001,0.0055,0.0055,500,499,yes,Confirmatory,"0.0001 is the printed 10,000-permutation floor; if so the exact p is 1/10001 and floor(0.05/p) = 500 with 500*p = 0.049995"

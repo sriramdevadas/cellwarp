@@ -1,0 +1,71 @@
+species,cell_type,cells,donor_ids,cells_per_donor_id_min,cells_per_donor_id_median,cells_per_donor_id_max,donor_ids_with_ge50_cells,animals_or_donors,animals_or_donors_with_ge50_cells,assays,tissue_general_n
+human,B cell,2000,15,1,18.0,507,6,15,6,10x 3' v3=1687; 10x 5' v2=263; Smart-seq2=50,20
+human,"CD4-positive, alpha-beta T cell",2000,19,1,15.0,514,7,19,7,10x 3' v3=1673; 10x 5' v2=268; Smart-seq2=59,24
+human,"CD8-positive, alpha-beta T cell",2000,23,1,22.0,554,9,23,9,10x 3' v3=1716; 10x 5' v2=209; Smart-seq2=75,28
+human,T cell,2000,17,1,29.0,432,7,17,7,10x 3' v3=1912; Smart-seq2=69; 10x 5' v2=19,19
+human,adventitial cell,1045,6,4,180.5,329,5,6,5,10x 3' v3=595; Smart-seq2=450,3
+human,basal cell,2000,9,5,179.0,686,6,9,6,10x 3' v3=1899; Smart-seq2=101,4
+human,bladder urothelial cell,2000,6,71,239.5,747,6,6,6,10x 3' v3=1955; Smart-seq2=45,1
+human,classical monocyte,2000,14,1,45.0,436,7,14,7,10x 3' v3=1666; 10x 5' v2=218; Smart-seq2=116,11
+human,endothelial cell,2000,16,12,83.5,298,12,16,12,10x 3' v3=1900; Smart-seq2=97; Smart-seq3=2; 10x 5' v2=1,19
+human,enterocyte of epithelium of large intestine,2000,5,2,266.0,1137,4,5,4,10x 3' v3=1601; Smart-seq2=399,2
+human,epithelial cell,1675,8,5,18.5,892,2,8,2,10x 3' v3=1659; Smart-seq2=16,5
+human,fibroblast,2000,15,1,57.0,545,8,15,8,10x 3' v3=1951; Smart-seq2=49,20
+human,fibroblast of cardiac tissue,1947,6,1,232.5,1174,4,6,4,10x 3' v3=1898; Smart-seq2=49,1
+human,granulocyte,769,9,1,17.0,487,3,9,3,10x 3' v3=604; Smart-seq2=162; 10x 5' v2=3,4
+human,hematopoietic precursor cell,2000,13,1,41.0,807,6,13,6,10x 3' v3=1580; 10x 5' v2=420,9
+human,hematopoietic stem cell,858,10,2,49.5,281,5,10,5,10x 3' v3=329; Smart-seq2=271; 10x 5' v2=258,3
+human,hepatocyte,2000,4,5,269.5,1456,3,4,3,10x 3' v3=1996; Smart-seq2=4,1
+human,intermediate monocyte,2000,16,1,26.5,748,7,16,7,10x 3' v3=1902; 10x 5' v2=89; Smart-seq2=9,15
+human,large intestine goblet cell,1557,4,206,377.5,596,4,4,4,10x 3' v3=1556; Smart-seq2=1,2
+human,luminal epithelial cell of mammary gland,2000,2,633,1000.0,1367,2,2,2,10x 3' v3=1985; Smart-seq2=15,1
+human,macrophage,2000,21,1,33.0,461,8,21,8,10x 3' v3=1889; Smart-seq2=73; 10x 5' v2=38,27
+human,mature NK T cell,2000,19,1,70.0,351,13,19,13,10x 3' v3=1800; 10x 5' v2=115; Smart-seq2=85,22
+human,mesenchymal stem cell,2000,6,65,266.0,696,6,6,6,10x 3' v3=1869; Smart-seq2=131,2
+human,mesenchymal stem cell of adipose tissue,2000,6,2,80.0,1520,3,6,3,10x 3' v3=1981; Smart-seq2=19,1
+human,monocyte,2000,20,1,18.5,848,7,20,7,10x 3' v3=1763; 10x 5' v2=137; Smart-seq2=100,24
+human,myeloid dendritic cell,571,17,1,21.0,161,4,17,4,10x 3' v3=300; Smart-seq2=213; 10x 5' v2=58,19
+human,myeloid leukocyte,1002,8,2,11.5,634,3,8,3,10x 3' v3=1002,3
+human,natural killer cell,2000,19,1,32.0,444,8,19,8,10x 3' v3=1687; 10x 5' v2=208; Smart-seq2=105,22
+human,neutrophil,2000,15,1,19.0,870,7,15,7,10x 3' v3=1792; 10x 5' v2=162; Smart-seq2=46,22
+human,non-classical monocyte,1284,13,1,32.0,642,5,13,5,10x 3' v3=1133; Smart-seq2=77; 10x 5' v2=74,14
+human,pancreatic acinar cell,2000,2,265,1000.0,1735,2,2,2,10x 3' v3=2000,1
+human,pancreatic ductal cell,2000,3,11,719.0,1270,2,3,2,10x 3' v3=2000,1
+human,plasma cell,2000,20,1,29.5,521,9,20,9,10x 3' v3=1531; 10x 5' v2=356; Smart-seq2=113,25
+human,smooth muscle cell,2000,14,3,58.5,670,8,14,8,10x 3' v3=1717; 10x 5' v2=98; Smart-seq2=96; Smart-seq3=89,12
+human,stromal cell,2000,9,1,20.0,1129,4,9,4,Smart-seq2=756; 10x 3' v3=734; Smart-seq3=486; 10x 5' v2=24,7
+mouse,B cell,2000,36,1,25.5,192,11,29,11,10x 3' v2=1676; Smart-seq2=324,8
+mouse,"CD4-positive, alpha-beta T cell",1721,30,1,55.5,152,17,28,17,Smart-seq2=1170; 10x 3' v2=551,5
+mouse,"CD8-positive, alpha-beta T cell",1940,29,2,61.0,198,17,27,16,Smart-seq2=1070; 10x 3' v2=870,5
+mouse,T cell,2000,34,4,21.5,315,12,27,13,10x 3' v2=1814; Smart-seq2=186,11
+mouse,adventitial cell,815,30,2,15.0,263,3,29,3,10x 3' v2=526; Smart-seq2=289,1
+mouse,basal cell,2000,15,67,123.0,224,15,11,11,Smart-seq2=1146; 10x 3' v2=854,1
+mouse,bladder urothelial cell,2000,21,1,41.0,430,7,15,7,10x 3' v2=1578; Smart-seq2=422,1
+mouse,classical monocyte,2000,29,1,7.0,1300,6,28,6,10x 3' v2=1948; Smart-seq2=52,1
+mouse,endothelial cell,2000,37,1,50.0,212,20,29,19,10x 3' v2=1328; Smart-seq2=672,8
+mouse,enterocyte of epithelium of large intestine,2000,18,53,93.5,266,18,18,18,Smart-seq2=1387; 10x 3' v2=613,1
+mouse,epithelial cell,764,22,1,16.5,193,5,21,5,Smart-seq2=426; 10x 3' v2=338,3
+mouse,fibroblast,2000,28,1,39.5,582,13,26,13,10x 3' v2=1177; Smart-seq2=823,4
+mouse,fibroblast of cardiac tissue,2000,26,7,62.0,329,16,22,15,Smart-seq2=1246; 10x 3' v2=754,2
+mouse,granulocyte,2000,33,6,41.0,335,10,28,11,10x 3' v2=1617; Smart-seq2=383,3
+mouse,hematopoietic precursor cell,2000,17,20,120.0,182,16,17,16,10x 3' v2=2000,1
+mouse,hematopoietic stem cell,2000,15,2,153.0,220,12,15,12,Smart-seq2=1977; 10x 3' v2=23,2
+mouse,hepatocyte,2000,19,1,80.0,431,11,16,11,10x 3' v2=1437; Smart-seq2=563,1
+mouse,intermediate monocyte,1761,19,1,17.0,1346,4,19,4,10x 3' v2=1749; Smart-seq2=12,1
+mouse,large intestine goblet cell,1745,18,1,85.0,212,13,18,13,Smart-seq2=1587; 10x 3' v2=158,1
+mouse,luminal epithelial cell of mammary gland,2000,15,38,105.0,414,11,11,9,10x 3' v2=1440; Smart-seq2=560,1
+mouse,macrophage,2000,37,5,50.0,144,19,29,20,10x 3' v2=1477; Smart-seq2=523,12
+mouse,mature NK T cell,2000,27,1,29.0,302,11,24,11,10x 3' v2=1891; Smart-seq2=109,4
+mouse,mesenchymal stem cell,2000,32,3,52.5,159,16,27,16,10x 3' v2=1822; Smart-seq2=178,2
+mouse,mesenchymal stem cell of adipose tissue,2000,21,32,90.0,211,17,20,17,Smart-seq2=1415; 10x 3' v2=585,1
+mouse,monocyte,2000,32,4,57.5,155,19,26,17,10x 3' v2=1309; Smart-seq2=691,2
+mouse,myeloid dendritic cell,618,28,1,20.0,82,2,27,2,Smart-seq2=373; 10x 3' v2=245,1
+mouse,myeloid leukocyte,516,15,1,13.0,177,3,14,3,10x 3' v2=307; Smart-seq2=209,1
+mouse,natural killer cell,2000,35,1,39.0,225,14,29,16,10x 3' v2=1459; Smart-seq2=541,6
+mouse,neutrophil,705,28,1,10.5,307,3,27,3,10x 3' v2=552; Smart-seq2=153,2
+mouse,non-classical monocyte,1159,29,2,22.0,155,9,28,9,10x 3' v2=1010; Smart-seq2=149,1
+mouse,pancreatic acinar cell,2000,16,4,39.5,1371,6,15,6,10x 3' v2=1570; Smart-seq2=430,1
+mouse,pancreatic ductal cell,651,16,4,29.0,208,3,15,3,10x 3' v2=338; Smart-seq2=313,1
+mouse,plasma cell,1646,26,1,22.0,254,10,23,10,10x 3' v2=1621; Smart-seq2=25,4
+mouse,smooth muscle cell,1704,33,1,38.0,293,15,27,15,10x 3' v2=1601; Smart-seq2=103,2
+mouse,stromal cell,2000,15,2,60.0,634,8,11,8,10x 3' v2=1781; Smart-seq2=219,1

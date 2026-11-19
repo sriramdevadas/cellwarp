@@ -1,0 +1,1160 @@
+species,group,donor_label,species_scientific_name,nuclei
+Human,AMY-SLEA-BNST D1 GABA,H18.30.001,Homo sapiens,3
+Human,AMY-SLEA-BNST D1 GABA,H20.30.001,Homo sapiens,7
+Human,AMY-SLEA-BNST D1 GABA,H20.30.002,Homo sapiens,12
+Human,AMY-SLEA-BNST D1 GABA,H21.30.004,Homo sapiens,6
+Human,AMY-SLEA-BNST D1 GABA,H23.30.001,Homo sapiens,11
+Human,AMY-SLEA-BNST D1 GABA,H24.30.001,Homo sapiens,22
+Human,AMY-SLEA-BNST D1 GABA,H24.30.003,Homo sapiens,72
+Human,AMY-SLEA-BNST D1 GABA,H24.30.004,Homo sapiens,31
+Human,AMY-SLEA-BNST D1 GABA,H24.30.007,Homo sapiens,24
+Human,AMY-SLEA-BNST GABA,H18.30.001,Homo sapiens,6
+Human,AMY-SLEA-BNST GABA,H20.30.001,Homo sapiens,92
+Human,AMY-SLEA-BNST GABA,H20.30.002,Homo sapiens,37
+Human,AMY-SLEA-BNST GABA,H21.30.004,Homo sapiens,74
+Human,AMY-SLEA-BNST GABA,H23.30.001,Homo sapiens,179
+Human,AMY-SLEA-BNST GABA,H24.30.001,Homo sapiens,146
+Human,AMY-SLEA-BNST GABA,H24.30.003,Homo sapiens,571
+Human,AMY-SLEA-BNST GABA,H24.30.004,Homo sapiens,648
+Human,AMY-SLEA-BNST GABA,H24.30.007,Homo sapiens,446
+Human,Astrocyte,H18.30.001,Homo sapiens,7015
+Human,Astrocyte,H19.30.004,Homo sapiens,1137
+Human,Astrocyte,H20.30.001,Homo sapiens,12870
+Human,Astrocyte,H20.30.002,Homo sapiens,8358
+Human,Astrocyte,H21.30.004,Homo sapiens,16419
+Human,Astrocyte,H23.30.001,Homo sapiens,14108
+Human,Astrocyte,H24.30.001,Homo sapiens,19038
+Human,Astrocyte,H24.30.003,Homo sapiens,19928
+Human,Astrocyte,H24.30.004,Homo sapiens,23377
+Human,Astrocyte,H24.30.007,Homo sapiens,14434
+Human,B cells,H18.30.001,Homo sapiens,3
+Human,B cells,H19.30.004,Homo sapiens,5
+Human,B cells,H20.30.001,Homo sapiens,5
+Human,B cells,H20.30.002,Homo sapiens,3
+Human,B cells,H21.30.004,Homo sapiens,4
+Human,B cells,H23.30.001,Homo sapiens,35
+Human,B cells,H24.30.001,Homo sapiens,20
+Human,B cells,H24.30.003,Homo sapiens,11
+Human,B cells,H24.30.004,Homo sapiens,3
+Human,B cells,H24.30.007,Homo sapiens,5
+Human,BAM,H18.30.001,Homo sapiens,412
+Human,BAM,H19.30.004,Homo sapiens,59
+Human,BAM,H20.30.001,Homo sapiens,275
+Human,BAM,H20.30.002,Homo sapiens,168
+Human,BAM,H21.30.004,Homo sapiens,251
+Human,BAM,H23.30.001,Homo sapiens,535
+Human,BAM,H24.30.001,Homo sapiens,367
+Human,BAM,H24.30.003,Homo sapiens,210
+Human,BAM,H24.30.004,Homo sapiens,877
+Human,BAM,H24.30.007,Homo sapiens,332
+Human,BF SKOR1 Glut,H18.30.001,Homo sapiens,2
+Human,BF SKOR1 Glut,H19.30.004,Homo sapiens,2
+Human,BF SKOR1 Glut,H20.30.001,Homo sapiens,99
+Human,BF SKOR1 Glut,H20.30.002,Homo sapiens,2
+Human,BF SKOR1 Glut,H21.30.004,Homo sapiens,88
+Human,BF SKOR1 Glut,H23.30.001,Homo sapiens,441
+Human,BF SKOR1 Glut,H24.30.001,Homo sapiens,122
+Human,BF SKOR1 Glut,H24.30.003,Homo sapiens,600
+Human,BF SKOR1 Glut,H24.30.004,Homo sapiens,245
+Human,BF SKOR1 Glut,H24.30.007,Homo sapiens,306
+Human,COP,H18.30.001,Homo sapiens,8
+Human,COP,H19.30.004,Homo sapiens,5
+Human,COP,H20.30.001,Homo sapiens,5
+Human,COP,H20.30.002,Homo sapiens,7
+Human,COP,H21.30.004,Homo sapiens,53
+Human,COP,H23.30.001,Homo sapiens,36
+Human,COP,H24.30.001,Homo sapiens,186
+Human,COP,H24.30.003,Homo sapiens,205
+Human,COP,H24.30.004,Homo sapiens,184
+Human,COP,H24.30.007,Homo sapiens,22
+Human,Endo,H18.30.001,Homo sapiens,120
+Human,Endo,H19.30.004,Homo sapiens,107
+Human,Endo,H20.30.001,Homo sapiens,226
+Human,Endo,H20.30.002,Homo sapiens,129
+Human,Endo,H21.30.004,Homo sapiens,912
+Human,Endo,H23.30.001,Homo sapiens,1420
+Human,Endo,H24.30.001,Homo sapiens,1109
+Human,Endo,H24.30.003,Homo sapiens,1163
+Human,Endo,H24.30.004,Homo sapiens,1642
+Human,Endo,H24.30.007,Homo sapiens,843
+Human,Ependymal,H18.30.001,Homo sapiens,77
+Human,Ependymal,H20.30.001,Homo sapiens,175
+Human,Ependymal,H20.30.002,Homo sapiens,4
+Human,Ependymal,H21.30.004,Homo sapiens,561
+Human,Ependymal,H23.30.001,Homo sapiens,2271
+Human,Ependymal,H24.30.001,Homo sapiens,968
+Human,Ependymal,H24.30.003,Homo sapiens,1173
+Human,Ependymal,H24.30.004,Homo sapiens,4017
+Human,Ependymal,H24.30.007,Homo sapiens,1817
+Human,GPe MEIS2-SOX6 GABA,H18.30.001,Homo sapiens,31
+Human,GPe MEIS2-SOX6 GABA,H20.30.001,Homo sapiens,424
+Human,GPe MEIS2-SOX6 GABA,H20.30.002,Homo sapiens,16
+Human,GPe MEIS2-SOX6 GABA,H21.30.004,Homo sapiens,258
+Human,GPe MEIS2-SOX6 GABA,H23.30.001,Homo sapiens,833
+Human,GPe MEIS2-SOX6 GABA,H24.30.001,Homo sapiens,284
+Human,GPe MEIS2-SOX6 GABA,H24.30.003,Homo sapiens,958
+Human,GPe MEIS2-SOX6 GABA,H24.30.004,Homo sapiens,847
+Human,GPe MEIS2-SOX6 GABA,H24.30.007,Homo sapiens,421
+Human,GPe SOX6-CTXND1 GABA,H18.30.001,Homo sapiens,5
+Human,GPe SOX6-CTXND1 GABA,H20.30.001,Homo sapiens,503
+Human,GPe SOX6-CTXND1 GABA,H20.30.002,Homo sapiens,10
+Human,GPe SOX6-CTXND1 GABA,H21.30.004,Homo sapiens,115
+Human,GPe SOX6-CTXND1 GABA,H23.30.001,Homo sapiens,792
+Human,GPe SOX6-CTXND1 GABA,H24.30.001,Homo sapiens,360
+Human,GPe SOX6-CTXND1 GABA,H24.30.003,Homo sapiens,776
+Human,GPe SOX6-CTXND1 GABA,H24.30.004,Homo sapiens,624
+Human,GPe SOX6-CTXND1 GABA,H24.30.007,Homo sapiens,144
+Human,GPe-NDB-SI LHX6-LHX8-GBX1 GABA,H18.30.001,Homo sapiens,7
+Human,GPe-NDB-SI LHX6-LHX8-GBX1 GABA,H19.30.004,Homo sapiens,5
+Human,GPe-NDB-SI LHX6-LHX8-GBX1 GABA,H20.30.001,Homo sapiens,217
+Human,GPe-NDB-SI LHX6-LHX8-GBX1 GABA,H20.30.002,Homo sapiens,7
+Human,GPe-NDB-SI LHX6-LHX8-GBX1 GABA,H21.30.004,Homo sapiens,161
+Human,GPe-NDB-SI LHX6-LHX8-GBX1 GABA,H23.30.001,Homo sapiens,595
+Human,GPe-NDB-SI LHX6-LHX8-GBX1 GABA,H24.30.001,Homo sapiens,265
+Human,GPe-NDB-SI LHX6-LHX8-GBX1 GABA,H24.30.003,Homo sapiens,772
+Human,GPe-NDB-SI LHX6-LHX8-GBX1 GABA,H24.30.004,Homo sapiens,553
+Human,GPe-NDB-SI LHX6-LHX8-GBX1 GABA,H24.30.007,Homo sapiens,345
+Human,GPi Core,H19.30.004,Homo sapiens,1
+Human,GPi Core,H20.30.001,Homo sapiens,101
+Human,GPi Core,H20.30.002,Homo sapiens,6
+Human,GPi Core,H21.30.004,Homo sapiens,140
+Human,GPi Core,H23.30.001,Homo sapiens,383
+Human,GPi Core,H24.30.001,Homo sapiens,185
+Human,GPi Core,H24.30.003,Homo sapiens,254
+Human,GPi Core,H24.30.004,Homo sapiens,313
+Human,GPi Core,H24.30.007,Homo sapiens,610
+Human,GPi Shell,H20.30.001,Homo sapiens,26
+Human,GPi Shell,H21.30.004,Homo sapiens,29
+Human,GPi Shell,H23.30.001,Homo sapiens,83
+Human,GPi Shell,H24.30.001,Homo sapiens,48
+Human,GPi Shell,H24.30.003,Homo sapiens,103
+Human,GPi Shell,H24.30.004,Homo sapiens,41
+Human,GPi Shell,H24.30.007,Homo sapiens,97
+Human,GPin-BF Cholinergic GABA,H18.30.001,Homo sapiens,4
+Human,GPin-BF Cholinergic GABA,H20.30.001,Homo sapiens,6
+Human,GPin-BF Cholinergic GABA,H20.30.002,Homo sapiens,1
+Human,GPin-BF Cholinergic GABA,H21.30.004,Homo sapiens,41
+Human,GPin-BF Cholinergic GABA,H23.30.001,Homo sapiens,80
+Human,GPin-BF Cholinergic GABA,H24.30.001,Homo sapiens,28
+Human,GPin-BF Cholinergic GABA,H24.30.003,Homo sapiens,116
+Human,GPin-BF Cholinergic GABA,H24.30.004,Homo sapiens,92
+Human,GPin-BF Cholinergic GABA,H24.30.007,Homo sapiens,101
+Human,ImAstro,H18.30.001,Homo sapiens,1622
+Human,ImAstro,H19.30.004,Homo sapiens,124
+Human,ImAstro,H20.30.001,Homo sapiens,317
+Human,ImAstro,H20.30.002,Homo sapiens,300
+Human,ImAstro,H21.30.004,Homo sapiens,241
+Human,ImAstro,H23.30.001,Homo sapiens,608
+Human,ImAstro,H24.30.001,Homo sapiens,1495
+Human,ImAstro,H24.30.003,Homo sapiens,517
+Human,ImAstro,H24.30.004,Homo sapiens,782
+Human,ImAstro,H24.30.007,Homo sapiens,330
+Human,ImOligo,H18.30.001,Homo sapiens,92
+Human,ImOligo,H19.30.004,Homo sapiens,96
+Human,ImOligo,H20.30.001,Homo sapiens,125
+Human,ImOligo,H20.30.002,Homo sapiens,131
+Human,ImOligo,H21.30.004,Homo sapiens,555
+Human,ImOligo,H23.30.001,Homo sapiens,942
+Human,ImOligo,H24.30.001,Homo sapiens,809
+Human,ImOligo,H24.30.003,Homo sapiens,900
+Human,ImOligo,H24.30.004,Homo sapiens,1106
+Human,ImOligo,H24.30.007,Homo sapiens,390
+Human,LAMP5-CXCL14 GABA,H18.30.001,Homo sapiens,453
+Human,LAMP5-CXCL14 GABA,H19.30.004,Homo sapiens,5
+Human,LAMP5-CXCL14 GABA,H20.30.001,Homo sapiens,390
+Human,LAMP5-CXCL14 GABA,H20.30.002,Homo sapiens,324
+Human,LAMP5-CXCL14 GABA,H21.30.004,Homo sapiens,390
+Human,LAMP5-CXCL14 GABA,H23.30.001,Homo sapiens,655
+Human,LAMP5-CXCL14 GABA,H24.30.001,Homo sapiens,484
+Human,LAMP5-CXCL14 GABA,H24.30.003,Homo sapiens,625
+Human,LAMP5-CXCL14 GABA,H24.30.004,Homo sapiens,477
+Human,LAMP5-CXCL14 GABA,H24.30.007,Homo sapiens,733
+Human,LAMP5-LHX6 GABA,H18.30.001,Homo sapiens,172
+Human,LAMP5-LHX6 GABA,H20.30.001,Homo sapiens,64
+Human,LAMP5-LHX6 GABA,H20.30.002,Homo sapiens,150
+Human,LAMP5-LHX6 GABA,H21.30.004,Homo sapiens,38
+Human,LAMP5-LHX6 GABA,H23.30.001,Homo sapiens,126
+Human,LAMP5-LHX6 GABA,H24.30.001,Homo sapiens,69
+Human,LAMP5-LHX6 GABA,H24.30.003,Homo sapiens,183
+Human,LAMP5-LHX6 GABA,H24.30.004,Homo sapiens,202
+Human,LAMP5-LHX6 GABA,H24.30.007,Homo sapiens,275
+Human,Microglia,H18.30.001,Homo sapiens,5411
+Human,Microglia,H19.30.004,Homo sapiens,833
+Human,Microglia,H20.30.001,Homo sapiens,3154
+Human,Microglia,H20.30.002,Homo sapiens,5217
+Human,Microglia,H21.30.004,Homo sapiens,8400
+Human,Microglia,H23.30.001,Homo sapiens,14519
+Human,Microglia,H24.30.001,Homo sapiens,19834
+Human,Microglia,H24.30.003,Homo sapiens,3927
+Human,Microglia,H24.30.004,Homo sapiens,14959
+Human,Microglia,H24.30.007,Homo sapiens,4339
+Human,Monocyte,H18.30.001,Homo sapiens,20
+Human,Monocyte,H19.30.004,Homo sapiens,3
+Human,Monocyte,H20.30.001,Homo sapiens,19
+Human,Monocyte,H20.30.002,Homo sapiens,13
+Human,Monocyte,H21.30.004,Homo sapiens,20
+Human,Monocyte,H23.30.001,Homo sapiens,57
+Human,Monocyte,H24.30.001,Homo sapiens,41
+Human,Monocyte,H24.30.003,Homo sapiens,14
+Human,Monocyte,H24.30.004,Homo sapiens,34
+Human,Monocyte,H24.30.007,Homo sapiens,21
+Human,OB Dopa-GABA,H18.30.001,Homo sapiens,2
+Human,OB Dopa-GABA,H20.30.001,Homo sapiens,3
+Human,OB Dopa-GABA,H20.30.002,Homo sapiens,2
+Human,OB Dopa-GABA,H21.30.004,Homo sapiens,9
+Human,OB Dopa-GABA,H23.30.001,Homo sapiens,3
+Human,OB Dopa-GABA,H24.30.001,Homo sapiens,14
+Human,OB Dopa-GABA,H24.30.003,Homo sapiens,10
+Human,OB Dopa-GABA,H24.30.004,Homo sapiens,15
+Human,OB Dopa-GABA,H24.30.007,Homo sapiens,7
+Human,OB FRMD7 GABA,H18.30.001,Homo sapiens,40
+Human,OB FRMD7 GABA,H19.30.004,Homo sapiens,1
+Human,OB FRMD7 GABA,H20.30.001,Homo sapiens,31
+Human,OB FRMD7 GABA,H20.30.002,Homo sapiens,22
+Human,OB FRMD7 GABA,H21.30.004,Homo sapiens,159
+Human,OB FRMD7 GABA,H23.30.001,Homo sapiens,80
+Human,OB FRMD7 GABA,H24.30.001,Homo sapiens,167
+Human,OB FRMD7 GABA,H24.30.003,Homo sapiens,93
+Human,OB FRMD7 GABA,H24.30.004,Homo sapiens,237
+Human,OB FRMD7 GABA,H24.30.007,Homo sapiens,51
+Human,OPC,H18.30.001,Homo sapiens,746
+Human,OPC,H19.30.004,Homo sapiens,515
+Human,OPC,H20.30.001,Homo sapiens,648
+Human,OPC,H20.30.002,Homo sapiens,1000
+Human,OPC,H21.30.004,Homo sapiens,2175
+Human,OPC,H23.30.001,Homo sapiens,3445
+Human,OPC,H24.30.001,Homo sapiens,5418
+Human,OPC,H24.30.003,Homo sapiens,5325
+Human,OPC,H24.30.004,Homo sapiens,6321
+Human,OPC,H24.30.007,Homo sapiens,3751
+Human,OT D1 ICj,H18.30.001,Homo sapiens,135
+Human,OT D1 ICj,H20.30.001,Homo sapiens,68
+Human,OT D1 ICj,H20.30.002,Homo sapiens,60
+Human,OT D1 ICj,H21.30.004,Homo sapiens,178
+Human,OT D1 ICj,H23.30.001,Homo sapiens,205
+Human,OT D1 ICj,H24.30.001,Homo sapiens,274
+Human,OT D1 ICj,H24.30.003,Homo sapiens,505
+Human,OT D1 ICj,H24.30.004,Homo sapiens,717
+Human,OT D1 ICj,H24.30.007,Homo sapiens,436
+Human,Oligo OPALIN,H18.30.001,Homo sapiens,4606
+Human,Oligo OPALIN,H19.30.004,Homo sapiens,2315
+Human,Oligo OPALIN,H20.30.001,Homo sapiens,3283
+Human,Oligo OPALIN,H20.30.002,Homo sapiens,5841
+Human,Oligo OPALIN,H21.30.004,Homo sapiens,28017
+Human,Oligo OPALIN,H23.30.001,Homo sapiens,33065
+Human,Oligo OPALIN,H24.30.001,Homo sapiens,21762
+Human,Oligo OPALIN,H24.30.003,Homo sapiens,16071
+Human,Oligo OPALIN,H24.30.004,Homo sapiens,21451
+Human,Oligo OPALIN,H24.30.007,Homo sapiens,9080
+Human,Oligo PLEKHG1,H18.30.001,Homo sapiens,2720
+Human,Oligo PLEKHG1,H19.30.004,Homo sapiens,1794
+Human,Oligo PLEKHG1,H20.30.001,Homo sapiens,1923
+Human,Oligo PLEKHG1,H20.30.002,Homo sapiens,2509
+Human,Oligo PLEKHG1,H21.30.004,Homo sapiens,3544
+Human,Oligo PLEKHG1,H23.30.001,Homo sapiens,10098
+Human,Oligo PLEKHG1,H24.30.001,Homo sapiens,13306
+Human,Oligo PLEKHG1,H24.30.003,Homo sapiens,7915
+Human,Oligo PLEKHG1,H24.30.004,Homo sapiens,8845
+Human,Oligo PLEKHG1,H24.30.007,Homo sapiens,3717
+Human,Pericyte,H18.30.001,Homo sapiens,181
+Human,Pericyte,H19.30.004,Homo sapiens,62
+Human,Pericyte,H20.30.001,Homo sapiens,203
+Human,Pericyte,H20.30.002,Homo sapiens,212
+Human,Pericyte,H21.30.004,Homo sapiens,478
+Human,Pericyte,H23.30.001,Homo sapiens,749
+Human,Pericyte,H24.30.001,Homo sapiens,887
+Human,Pericyte,H24.30.003,Homo sapiens,835
+Human,Pericyte,H24.30.004,Homo sapiens,888
+Human,Pericyte,H24.30.007,Homo sapiens,1130
+Human,SMC,H18.30.001,Homo sapiens,41
+Human,SMC,H19.30.004,Homo sapiens,15
+Human,SMC,H20.30.001,Homo sapiens,50
+Human,SMC,H20.30.002,Homo sapiens,14
+Human,SMC,H21.30.004,Homo sapiens,68
+Human,SMC,H23.30.001,Homo sapiens,109
+Human,SMC,H24.30.001,Homo sapiens,135
+Human,SMC,H24.30.003,Homo sapiens,90
+Human,SMC,H24.30.004,Homo sapiens,138
+Human,SMC,H24.30.007,Homo sapiens,184
+Human,SN EBF2 GABA,H20.30.001,Homo sapiens,17
+Human,SN EBF2 GABA,H20.30.002,Homo sapiens,1
+Human,SN EBF2 GABA,H23.30.001,Homo sapiens,2
+Human,SN EBF2 GABA,H24.30.001,Homo sapiens,1
+Human,SN EBF2 GABA,H24.30.003,Homo sapiens,68
+Human,SN EBF2 GABA,H24.30.004,Homo sapiens,394
+Human,SN GATA3-PVALB GABA,H18.30.001,Homo sapiens,26
+Human,SN GATA3-PVALB GABA,H19.30.004,Homo sapiens,14
+Human,SN GATA3-PVALB GABA,H20.30.002,Homo sapiens,1
+Human,SN GATA3-PVALB GABA,H24.30.007,Homo sapiens,1
+Human,SN SEMA5A GABA,H24.30.003,Homo sapiens,101
+Human,SN SEMA5A GABA,H24.30.004,Homo sapiens,292
+Human,SN SOX6 Dopa,H18.30.001,Homo sapiens,2
+Human,SN SOX6 Dopa,H19.30.004,Homo sapiens,3
+Human,SN SOX6 Dopa,H20.30.001,Homo sapiens,10
+Human,SN SOX6 Dopa,H20.30.002,Homo sapiens,17
+Human,SN SOX6 Dopa,H23.30.001,Homo sapiens,1
+Human,SN SOX6 Dopa,H24.30.001,Homo sapiens,61
+Human,SN SOX6 Dopa,H24.30.003,Homo sapiens,33
+Human,SN SOX6 Dopa,H24.30.004,Homo sapiens,2206
+Human,SN SOX6 Dopa,H24.30.007,Homo sapiens,2
+Human,SN-VTR CALB1 Dopa,H18.30.001,Homo sapiens,1
+Human,SN-VTR CALB1 Dopa,H19.30.004,Homo sapiens,12
+Human,SN-VTR CALB1 Dopa,H20.30.001,Homo sapiens,13
+Human,SN-VTR CALB1 Dopa,H20.30.002,Homo sapiens,55
+Human,SN-VTR CALB1 Dopa,H24.30.001,Homo sapiens,5
+Human,SN-VTR CALB1 Dopa,H24.30.003,Homo sapiens,5
+Human,SN-VTR CALB1 Dopa,H24.30.004,Homo sapiens,17
+Human,SN-VTR GAD2 Dopa,H19.30.004,Homo sapiens,38
+Human,SN-VTR GAD2 Dopa,H20.30.001,Homo sapiens,1
+Human,SN-VTR GAD2 Dopa,H20.30.002,Homo sapiens,132
+Human,SN-VTR GAD2 Dopa,H21.30.004,Homo sapiens,1
+Human,SN-VTR GAD2 Dopa,H23.30.001,Homo sapiens,3
+Human,SN-VTR GAD2 Dopa,H24.30.001,Homo sapiens,1
+Human,SN-VTR GAD2 Dopa,H24.30.003,Homo sapiens,20
+Human,SN-VTR GAD2 Dopa,H24.30.004,Homo sapiens,14
+Human,SN-VTR GAD2 Dopa,H24.30.007,Homo sapiens,2
+Human,SN-VTR-HTH GATA3-TCF7L2 GABA,H18.30.001,Homo sapiens,7
+Human,SN-VTR-HTH GATA3-TCF7L2 GABA,H19.30.004,Homo sapiens,8
+Human,SN-VTR-HTH GATA3-TCF7L2 GABA,H20.30.001,Homo sapiens,95
+Human,SN-VTR-HTH GATA3-TCF7L2 GABA,H20.30.002,Homo sapiens,454
+Human,SN-VTR-HTH GATA3-TCF7L2 GABA,H21.30.004,Homo sapiens,1
+Human,SN-VTR-HTH GATA3-TCF7L2 GABA,H23.30.001,Homo sapiens,32
+Human,SN-VTR-HTH GATA3-TCF7L2 GABA,H24.30.001,Homo sapiens,46
+Human,SN-VTR-HTH GATA3-TCF7L2 GABA,H24.30.003,Homo sapiens,922
+Human,SN-VTR-HTH GATA3-TCF7L2 GABA,H24.30.004,Homo sapiens,352
+Human,SN-VTR-HTH GATA3-TCF7L2 GABA,H24.30.007,Homo sapiens,34
+Human,STH PVALB-PITX2 Glut,H18.30.001,Homo sapiens,6
+Human,STH PVALB-PITX2 Glut,H19.30.004,Homo sapiens,17
+Human,STH PVALB-PITX2 Glut,H20.30.001,Homo sapiens,1
+Human,STH PVALB-PITX2 Glut,H20.30.002,Homo sapiens,1467
+Human,STH PVALB-PITX2 Glut,H23.30.001,Homo sapiens,32
+Human,STH PVALB-PITX2 Glut,H24.30.001,Homo sapiens,3
+Human,STH PVALB-PITX2 Glut,H24.30.003,Homo sapiens,502
+Human,STH PVALB-PITX2 Glut,H24.30.004,Homo sapiens,146
+Human,STH PVALB-PITX2 Glut,H24.30.007,Homo sapiens,232
+Human,STR Cholinergic GABA,H18.30.001,Homo sapiens,1
+Human,STR Cholinergic GABA,H20.30.001,Homo sapiens,8
+Human,STR Cholinergic GABA,H21.30.004,Homo sapiens,24
+Human,STR Cholinergic GABA,H23.30.001,Homo sapiens,18
+Human,STR Cholinergic GABA,H24.30.001,Homo sapiens,11
+Human,STR Cholinergic GABA,H24.30.003,Homo sapiens,45
+Human,STR Cholinergic GABA,H24.30.004,Homo sapiens,20
+Human,STR Cholinergic GABA,H24.30.007,Homo sapiens,32
+Human,STR D1D2 Hybrid MSN,H18.30.001,Homo sapiens,2192
+Human,STR D1D2 Hybrid MSN,H20.30.001,Homo sapiens,2673
+Human,STR D1D2 Hybrid MSN,H20.30.002,Homo sapiens,2475
+Human,STR D1D2 Hybrid MSN,H21.30.004,Homo sapiens,2010
+Human,STR D1D2 Hybrid MSN,H23.30.001,Homo sapiens,3637
+Human,STR D1D2 Hybrid MSN,H24.30.001,Homo sapiens,3106
+Human,STR D1D2 Hybrid MSN,H24.30.003,Homo sapiens,3630
+Human,STR D1D2 Hybrid MSN,H24.30.004,Homo sapiens,3636
+Human,STR D1D2 Hybrid MSN,H24.30.007,Homo sapiens,4146
+Human,STR FS PTHLH-PVALB GABA,H18.30.001,Homo sapiens,1103
+Human,STR FS PTHLH-PVALB GABA,H20.30.001,Homo sapiens,1500
+Human,STR FS PTHLH-PVALB GABA,H20.30.002,Homo sapiens,1432
+Human,STR FS PTHLH-PVALB GABA,H21.30.004,Homo sapiens,1630
+Human,STR FS PTHLH-PVALB GABA,H23.30.001,Homo sapiens,1607
+Human,STR FS PTHLH-PVALB GABA,H24.30.001,Homo sapiens,1634
+Human,STR FS PTHLH-PVALB GABA,H24.30.003,Homo sapiens,2289
+Human,STR FS PTHLH-PVALB GABA,H24.30.004,Homo sapiens,2144
+Human,STR FS PTHLH-PVALB GABA,H24.30.007,Homo sapiens,1382
+Human,STR LYPD6-RSPO2 GABA,H18.30.001,Homo sapiens,78
+Human,STR LYPD6-RSPO2 GABA,H20.30.001,Homo sapiens,43
+Human,STR LYPD6-RSPO2 GABA,H20.30.002,Homo sapiens,57
+Human,STR LYPD6-RSPO2 GABA,H21.30.004,Homo sapiens,70
+Human,STR LYPD6-RSPO2 GABA,H23.30.001,Homo sapiens,134
+Human,STR LYPD6-RSPO2 GABA,H24.30.001,Homo sapiens,120
+Human,STR LYPD6-RSPO2 GABA,H24.30.003,Homo sapiens,422
+Human,STR LYPD6-RSPO2 GABA,H24.30.004,Homo sapiens,442
+Human,STR LYPD6-RSPO2 GABA,H24.30.007,Homo sapiens,365
+Human,STR SST-ADARB2 GABA,H18.30.001,Homo sapiens,4
+Human,STR SST-ADARB2 GABA,H20.30.001,Homo sapiens,48
+Human,STR SST-ADARB2 GABA,H20.30.002,Homo sapiens,23
+Human,STR SST-ADARB2 GABA,H21.30.004,Homo sapiens,12
+Human,STR SST-ADARB2 GABA,H23.30.001,Homo sapiens,33
+Human,STR SST-ADARB2 GABA,H24.30.001,Homo sapiens,2
+Human,STR SST-ADARB2 GABA,H24.30.003,Homo sapiens,91
+Human,STR SST-ADARB2 GABA,H24.30.004,Homo sapiens,59
+Human,STR SST-ADARB2 GABA,H24.30.007,Homo sapiens,7
+Human,STR SST-CHODL GABA,H18.30.001,Homo sapiens,206
+Human,STR SST-CHODL GABA,H20.30.001,Homo sapiens,326
+Human,STR SST-CHODL GABA,H20.30.002,Homo sapiens,191
+Human,STR SST-CHODL GABA,H21.30.004,Homo sapiens,457
+Human,STR SST-CHODL GABA,H23.30.001,Homo sapiens,634
+Human,STR SST-CHODL GABA,H24.30.001,Homo sapiens,564
+Human,STR SST-CHODL GABA,H24.30.003,Homo sapiens,667
+Human,STR SST-CHODL GABA,H24.30.004,Homo sapiens,683
+Human,STR SST-CHODL GABA,H24.30.007,Homo sapiens,617
+Human,STR SST-RSPO2 GABA,H18.30.001,Homo sapiens,94
+Human,STR SST-RSPO2 GABA,H19.30.004,Homo sapiens,1
+Human,STR SST-RSPO2 GABA,H20.30.001,Homo sapiens,108
+Human,STR SST-RSPO2 GABA,H20.30.002,Homo sapiens,133
+Human,STR SST-RSPO2 GABA,H21.30.004,Homo sapiens,126
+Human,STR SST-RSPO2 GABA,H23.30.001,Homo sapiens,168
+Human,STR SST-RSPO2 GABA,H24.30.001,Homo sapiens,195
+Human,STR SST-RSPO2 GABA,H24.30.003,Homo sapiens,465
+Human,STR SST-RSPO2 GABA,H24.30.004,Homo sapiens,441
+Human,STR SST-RSPO2 GABA,H24.30.007,Homo sapiens,303
+Human,STR TAC3-PLPP4 GABA,H18.30.001,Homo sapiens,1100
+Human,STR TAC3-PLPP4 GABA,H19.30.004,Homo sapiens,3
+Human,STR TAC3-PLPP4 GABA,H20.30.001,Homo sapiens,1909
+Human,STR TAC3-PLPP4 GABA,H20.30.002,Homo sapiens,1266
+Human,STR TAC3-PLPP4 GABA,H21.30.004,Homo sapiens,1169
+Human,STR TAC3-PLPP4 GABA,H23.30.001,Homo sapiens,1306
+Human,STR TAC3-PLPP4 GABA,H24.30.001,Homo sapiens,2129
+Human,STR TAC3-PLPP4 GABA,H24.30.003,Homo sapiens,1662
+Human,STR TAC3-PLPP4 GABA,H24.30.004,Homo sapiens,2245
+Human,STR TAC3-PLPP4 GABA,H24.30.007,Homo sapiens,1551
+Human,STR-BF TAC3-PLPP4-LHX8 GABA,H18.30.001,Homo sapiens,118
+Human,STR-BF TAC3-PLPP4-LHX8 GABA,H20.30.001,Homo sapiens,182
+Human,STR-BF TAC3-PLPP4-LHX8 GABA,H20.30.002,Homo sapiens,166
+Human,STR-BF TAC3-PLPP4-LHX8 GABA,H21.30.004,Homo sapiens,169
+Human,STR-BF TAC3-PLPP4-LHX8 GABA,H23.30.001,Homo sapiens,251
+Human,STR-BF TAC3-PLPP4-LHX8 GABA,H24.30.001,Homo sapiens,362
+Human,STR-BF TAC3-PLPP4-LHX8 GABA,H24.30.003,Homo sapiens,545
+Human,STR-BF TAC3-PLPP4-LHX8 GABA,H24.30.004,Homo sapiens,433
+Human,STR-BF TAC3-PLPP4-LHX8 GABA,H24.30.007,Homo sapiens,457
+Human,STRd Cholinergic GABA,H18.30.001,Homo sapiens,4
+Human,STRd Cholinergic GABA,H20.30.001,Homo sapiens,6
+Human,STRd Cholinergic GABA,H20.30.002,Homo sapiens,2
+Human,STRd Cholinergic GABA,H21.30.004,Homo sapiens,30
+Human,STRd Cholinergic GABA,H23.30.001,Homo sapiens,49
+Human,STRd Cholinergic GABA,H24.30.001,Homo sapiens,13
+Human,STRd Cholinergic GABA,H24.30.003,Homo sapiens,51
+Human,STRd Cholinergic GABA,H24.30.004,Homo sapiens,77
+Human,STRd Cholinergic GABA,H24.30.007,Homo sapiens,26
+Human,STRd D1 Matrix MSN,H18.30.001,Homo sapiens,7966
+Human,STRd D1 Matrix MSN,H20.30.001,Homo sapiens,13272
+Human,STRd D1 Matrix MSN,H20.30.002,Homo sapiens,6453
+Human,STRd D1 Matrix MSN,H21.30.004,Homo sapiens,12917
+Human,STRd D1 Matrix MSN,H23.30.001,Homo sapiens,14611
+Human,STRd D1 Matrix MSN,H24.30.001,Homo sapiens,16658
+Human,STRd D1 Matrix MSN,H24.30.003,Homo sapiens,13816
+Human,STRd D1 Matrix MSN,H24.30.004,Homo sapiens,18591
+Human,STRd D1 Matrix MSN,H24.30.007,Homo sapiens,18069
+Human,STRd D1 Striosome MSN,H18.30.001,Homo sapiens,2219
+Human,STRd D1 Striosome MSN,H20.30.001,Homo sapiens,3520
+Human,STRd D1 Striosome MSN,H20.30.002,Homo sapiens,2659
+Human,STRd D1 Striosome MSN,H21.30.004,Homo sapiens,2398
+Human,STRd D1 Striosome MSN,H23.30.001,Homo sapiens,7056
+Human,STRd D1 Striosome MSN,H24.30.001,Homo sapiens,4356
+Human,STRd D1 Striosome MSN,H24.30.003,Homo sapiens,4980
+Human,STRd D1 Striosome MSN,H24.30.004,Homo sapiens,5595
+Human,STRd D1 Striosome MSN,H24.30.007,Homo sapiens,4033
+Human,STRd D2 Matrix MSN,H18.30.001,Homo sapiens,8299
+Human,STRd D2 Matrix MSN,H20.30.001,Homo sapiens,12775
+Human,STRd D2 Matrix MSN,H20.30.002,Homo sapiens,9579
+Human,STRd D2 Matrix MSN,H21.30.004,Homo sapiens,13517
+Human,STRd D2 Matrix MSN,H23.30.001,Homo sapiens,17111
+Human,STRd D2 Matrix MSN,H24.30.001,Homo sapiens,19409
+Human,STRd D2 Matrix MSN,H24.30.003,Homo sapiens,14202
+Human,STRd D2 Matrix MSN,H24.30.004,Homo sapiens,18592
+Human,STRd D2 Matrix MSN,H24.30.007,Homo sapiens,17792
+Human,STRd D2 StrioMat Hybrid MSN,H18.30.001,Homo sapiens,422
+Human,STRd D2 StrioMat Hybrid MSN,H20.30.001,Homo sapiens,787
+Human,STRd D2 StrioMat Hybrid MSN,H20.30.002,Homo sapiens,616
+Human,STRd D2 StrioMat Hybrid MSN,H21.30.004,Homo sapiens,519
+Human,STRd D2 StrioMat Hybrid MSN,H23.30.001,Homo sapiens,860
+Human,STRd D2 StrioMat Hybrid MSN,H24.30.001,Homo sapiens,904
+Human,STRd D2 StrioMat Hybrid MSN,H24.30.003,Homo sapiens,1070
+Human,STRd D2 StrioMat Hybrid MSN,H24.30.004,Homo sapiens,1169
+Human,STRd D2 StrioMat Hybrid MSN,H24.30.007,Homo sapiens,1280
+Human,STRd D2 Striosome MSN,H18.30.001,Homo sapiens,1563
+Human,STRd D2 Striosome MSN,H20.30.001,Homo sapiens,2897
+Human,STRd D2 Striosome MSN,H20.30.002,Homo sapiens,4235
+Human,STRd D2 Striosome MSN,H21.30.004,Homo sapiens,2554
+Human,STRd D2 Striosome MSN,H23.30.001,Homo sapiens,3543
+Human,STRd D2 Striosome MSN,H24.30.001,Homo sapiens,5235
+Human,STRd D2 Striosome MSN,H24.30.003,Homo sapiens,3189
+Human,STRd D2 Striosome MSN,H24.30.004,Homo sapiens,4494
+Human,STRd D2 Striosome MSN,H24.30.007,Homo sapiens,3436
+Human,STRv D1 MSN,H18.30.001,Homo sapiens,2195
+Human,STRv D1 MSN,H19.30.004,Homo sapiens,1
+Human,STRv D1 MSN,H20.30.001,Homo sapiens,5184
+Human,STRv D1 MSN,H20.30.002,Homo sapiens,7539
+Human,STRv D1 MSN,H21.30.004,Homo sapiens,2712
+Human,STRv D1 MSN,H23.30.001,Homo sapiens,1890
+Human,STRv D1 MSN,H24.30.001,Homo sapiens,2999
+Human,STRv D1 MSN,H24.30.003,Homo sapiens,4522
+Human,STRv D1 MSN,H24.30.004,Homo sapiens,5556
+Human,STRv D1 MSN,H24.30.007,Homo sapiens,6141
+Human,STRv D1 NUDAP MSN,H18.30.001,Homo sapiens,910
+Human,STRv D1 NUDAP MSN,H20.30.001,Homo sapiens,928
+Human,STRv D1 NUDAP MSN,H20.30.002,Homo sapiens,1233
+Human,STRv D1 NUDAP MSN,H21.30.004,Homo sapiens,1673
+Human,STRv D1 NUDAP MSN,H23.30.001,Homo sapiens,2031
+Human,STRv D1 NUDAP MSN,H24.30.001,Homo sapiens,1014
+Human,STRv D1 NUDAP MSN,H24.30.003,Homo sapiens,2059
+Human,STRv D1 NUDAP MSN,H24.30.004,Homo sapiens,2634
+Human,STRv D1 NUDAP MSN,H24.30.007,Homo sapiens,2500
+Human,STRv D2 MSN,H18.30.001,Homo sapiens,2509
+Human,STRv D2 MSN,H19.30.004,Homo sapiens,1
+Human,STRv D2 MSN,H20.30.001,Homo sapiens,4970
+Human,STRv D2 MSN,H20.30.002,Homo sapiens,7108
+Human,STRv D2 MSN,H21.30.004,Homo sapiens,2161
+Human,STRv D2 MSN,H23.30.001,Homo sapiens,2413
+Human,STRv D2 MSN,H24.30.001,Homo sapiens,2576
+Human,STRv D2 MSN,H24.30.003,Homo sapiens,4134
+Human,STRv D2 MSN,H24.30.004,Homo sapiens,5381
+Human,STRv D2 MSN,H24.30.007,Homo sapiens,6338
+Human,T cells,H18.30.001,Homo sapiens,254
+Human,T cells,H19.30.004,Homo sapiens,82
+Human,T cells,H20.30.001,Homo sapiens,111
+Human,T cells,H20.30.002,Homo sapiens,94
+Human,T cells,H21.30.004,Homo sapiens,120
+Human,T cells,H23.30.001,Homo sapiens,462
+Human,T cells,H24.30.001,Homo sapiens,523
+Human,T cells,H24.30.003,Homo sapiens,239
+Human,T cells,H24.30.004,Homo sapiens,676
+Human,T cells,H24.30.007,Homo sapiens,204
+Human,VIP GABA,H18.30.001,Homo sapiens,655
+Human,VIP GABA,H19.30.004,Homo sapiens,1
+Human,VIP GABA,H20.30.001,Homo sapiens,612
+Human,VIP GABA,H20.30.002,Homo sapiens,739
+Human,VIP GABA,H21.30.004,Homo sapiens,640
+Human,VIP GABA,H23.30.001,Homo sapiens,682
+Human,VIP GABA,H24.30.001,Homo sapiens,731
+Human,VIP GABA,H24.30.003,Homo sapiens,954
+Human,VIP GABA,H24.30.004,Homo sapiens,1139
+Human,VIP GABA,H24.30.007,Homo sapiens,1091
+Human,VLMC,H18.30.001,Homo sapiens,491
+Human,VLMC,H19.30.004,Homo sapiens,90
+Human,VLMC,H20.30.001,Homo sapiens,437
+Human,VLMC,H20.30.002,Homo sapiens,263
+Human,VLMC,H21.30.004,Homo sapiens,525
+Human,VLMC,H23.30.001,Homo sapiens,1148
+Human,VLMC,H24.30.001,Homo sapiens,895
+Human,VLMC,H24.30.003,Homo sapiens,824
+Human,VLMC,H24.30.004,Homo sapiens,1862
+Human,VLMC,H24.30.007,Homo sapiens,951
+Human,VTR-HTH Glut,H18.30.001,Homo sapiens,2
+Human,VTR-HTH Glut,H19.30.004,Homo sapiens,203
+Human,VTR-HTH Glut,H20.30.001,Homo sapiens,6
+Human,VTR-HTH Glut,H20.30.002,Homo sapiens,832
+Human,VTR-HTH Glut,H21.30.004,Homo sapiens,3
+Human,VTR-HTH Glut,H23.30.001,Homo sapiens,174
+Human,VTR-HTH Glut,H24.30.001,Homo sapiens,32
+Human,VTR-HTH Glut,H24.30.003,Homo sapiens,617
+Human,VTR-HTH Glut,H24.30.004,Homo sapiens,119
+Human,VTR-HTH Glut,H24.30.007,Homo sapiens,304
+Human,ZI-HTH GABA,H18.30.001,Homo sapiens,2
+Human,ZI-HTH GABA,H19.30.004,Homo sapiens,20
+Human,ZI-HTH GABA,H20.30.001,Homo sapiens,11
+Human,ZI-HTH GABA,H20.30.002,Homo sapiens,818
+Human,ZI-HTH GABA,H21.30.004,Homo sapiens,8
+Human,ZI-HTH GABA,H23.30.001,Homo sapiens,321
+Human,ZI-HTH GABA,H24.30.001,Homo sapiens,125
+Human,ZI-HTH GABA,H24.30.003,Homo sapiens,278
+Human,ZI-HTH GABA,H24.30.004,Homo sapiens,237
+Human,ZI-HTH GABA,H24.30.007,Homo sapiens,146
+Macaque,AMY-SLEA-BNST D1 GABA,Q19.26.010,Macaca mulatta,19
+Macaque,AMY-SLEA-BNST D1 GABA,Q21.26.002,Macaca nemestrina,172
+Macaque,AMY-SLEA-BNST D1 GABA,Q21.26.010,Macaca nemestrina,52
+Macaque,AMY-SLEA-BNST D1 GABA,QM21.26.003,Macaca mulatta,96
+Macaque,AMY-SLEA-BNST D1 GABA,QM23.50.001,Macaca mulatta,81
+Macaque,AMY-SLEA-BNST D1 GABA,QM23.50.002,Macaca mulatta,19
+Macaque,AMY-SLEA-BNST D1 GABA,QM23.50.003,Macaca mulatta,40
+Macaque,AMY-SLEA-BNST GABA,Q19.26.010,Macaca mulatta,296
+Macaque,AMY-SLEA-BNST GABA,Q21.26.002,Macaca nemestrina,696
+Macaque,AMY-SLEA-BNST GABA,Q21.26.010,Macaca nemestrina,800
+Macaque,AMY-SLEA-BNST GABA,QM21.26.001,Macaca mulatta,1
+Macaque,AMY-SLEA-BNST GABA,QM21.26.003,Macaca mulatta,774
+Macaque,AMY-SLEA-BNST GABA,QM23.50.001,Macaca mulatta,236
+Macaque,AMY-SLEA-BNST GABA,QM23.50.002,Macaca mulatta,217
+Macaque,AMY-SLEA-BNST GABA,QM23.50.003,Macaca mulatta,275
+Macaque,Astrocyte,Q19.26.010,Macaca mulatta,3087
+Macaque,Astrocyte,Q21.26.002,Macaca nemestrina,4921
+Macaque,Astrocyte,Q21.26.010,Macaca nemestrina,3687
+Macaque,Astrocyte,QM21.26.001,Macaca mulatta,62
+Macaque,Astrocyte,QM21.26.003,Macaca mulatta,2937
+Macaque,Astrocyte,QM23.50.001,Macaca mulatta,2135
+Macaque,Astrocyte,QM23.50.002,Macaca mulatta,4552
+Macaque,Astrocyte,QM23.50.003,Macaca mulatta,18505
+Macaque,BAM,Q19.26.010,Macaca mulatta,101
+Macaque,BAM,Q21.26.002,Macaca nemestrina,59
+Macaque,BAM,Q21.26.010,Macaca nemestrina,41
+Macaque,BAM,QM21.26.001,Macaca mulatta,1
+Macaque,BAM,QM21.26.003,Macaca mulatta,46
+Macaque,BAM,QM23.50.001,Macaca mulatta,52
+Macaque,BAM,QM23.50.002,Macaca mulatta,95
+Macaque,BAM,QM23.50.003,Macaca mulatta,208
+Macaque,BF SKOR1 Glut,Q19.26.010,Macaca mulatta,222
+Macaque,BF SKOR1 Glut,Q21.26.002,Macaca nemestrina,742
+Macaque,BF SKOR1 Glut,Q21.26.010,Macaca nemestrina,550
+Macaque,BF SKOR1 Glut,QM21.26.003,Macaca mulatta,449
+Macaque,BF SKOR1 Glut,QM23.50.001,Macaca mulatta,154
+Macaque,BF SKOR1 Glut,QM23.50.002,Macaca mulatta,268
+Macaque,BF SKOR1 Glut,QM23.50.003,Macaca mulatta,124
+Macaque,COP,Q19.26.010,Macaca mulatta,2
+Macaque,COP,Q21.26.002,Macaca nemestrina,7
+Macaque,COP,Q21.26.010,Macaca nemestrina,11
+Macaque,COP,QM21.26.001,Macaca mulatta,3
+Macaque,COP,QM21.26.003,Macaca mulatta,50
+Macaque,COP,QM23.50.001,Macaca mulatta,8
+Macaque,COP,QM23.50.002,Macaca mulatta,17
+Macaque,COP,QM23.50.003,Macaca mulatta,87
+Macaque,Endo,Q19.26.010,Macaca mulatta,182
+Macaque,Endo,Q21.26.002,Macaca nemestrina,199
+Macaque,Endo,Q21.26.010,Macaca nemestrina,105
+Macaque,Endo,QM21.26.001,Macaca mulatta,1
+Macaque,Endo,QM21.26.003,Macaca mulatta,241
+Macaque,Endo,QM23.50.001,Macaca mulatta,37
+Macaque,Endo,QM23.50.002,Macaca mulatta,453
+Macaque,Endo,QM23.50.003,Macaca mulatta,1736
+Macaque,Ependymal,Q19.26.010,Macaca mulatta,14
+Macaque,Ependymal,Q21.26.002,Macaca nemestrina,54
+Macaque,Ependymal,Q21.26.010,Macaca nemestrina,41
+Macaque,Ependymal,QM21.26.003,Macaca mulatta,32
+Macaque,Ependymal,QM23.50.001,Macaca mulatta,23
+Macaque,Ependymal,QM23.50.002,Macaca mulatta,552
+Macaque,Ependymal,QM23.50.003,Macaca mulatta,983
+Macaque,GPe MEIS2-SOX6 GABA,Q19.26.010,Macaca mulatta,218
+Macaque,GPe MEIS2-SOX6 GABA,Q21.26.002,Macaca nemestrina,299
+Macaque,GPe MEIS2-SOX6 GABA,Q21.26.010,Macaca nemestrina,528
+Macaque,GPe MEIS2-SOX6 GABA,QM21.26.003,Macaca mulatta,474
+Macaque,GPe MEIS2-SOX6 GABA,QM23.50.001,Macaca mulatta,157
+Macaque,GPe MEIS2-SOX6 GABA,QM23.50.002,Macaca mulatta,210
+Macaque,GPe MEIS2-SOX6 GABA,QM23.50.003,Macaca mulatta,122
+Macaque,GPe SOX6-CTXND1 GABA,Q19.26.010,Macaca mulatta,377
+Macaque,GPe SOX6-CTXND1 GABA,Q21.26.002,Macaca nemestrina,356
+Macaque,GPe SOX6-CTXND1 GABA,Q21.26.010,Macaca nemestrina,1136
+Macaque,GPe SOX6-CTXND1 GABA,QM21.26.003,Macaca mulatta,534
+Macaque,GPe SOX6-CTXND1 GABA,QM23.50.001,Macaca mulatta,168
+Macaque,GPe SOX6-CTXND1 GABA,QM23.50.002,Macaca mulatta,235
+Macaque,GPe SOX6-CTXND1 GABA,QM23.50.003,Macaca mulatta,223
+Macaque,GPe-NDB-SI LHX6-LHX8-GBX1 GABA,Q19.26.010,Macaca mulatta,980
+Macaque,GPe-NDB-SI LHX6-LHX8-GBX1 GABA,Q21.26.002,Macaca nemestrina,1303
+Macaque,GPe-NDB-SI LHX6-LHX8-GBX1 GABA,Q21.26.010,Macaca nemestrina,1122
+Macaque,GPe-NDB-SI LHX6-LHX8-GBX1 GABA,QM21.26.003,Macaca mulatta,1156
+Macaque,GPe-NDB-SI LHX6-LHX8-GBX1 GABA,QM23.50.001,Macaca mulatta,312
+Macaque,GPe-NDB-SI LHX6-LHX8-GBX1 GABA,QM23.50.002,Macaca mulatta,498
+Macaque,GPe-NDB-SI LHX6-LHX8-GBX1 GABA,QM23.50.003,Macaca mulatta,298
+Macaque,GPi Core,Q19.26.010,Macaca mulatta,204
+Macaque,GPi Core,Q21.26.002,Macaca nemestrina,658
+Macaque,GPi Core,Q21.26.010,Macaca nemestrina,1085
+Macaque,GPi Core,QM21.26.003,Macaca mulatta,333
+Macaque,GPi Core,QM23.50.001,Macaca mulatta,72
+Macaque,GPi Core,QM23.50.002,Macaca mulatta,212
+Macaque,GPi Core,QM23.50.003,Macaca mulatta,15
+Macaque,GPi Shell,Q19.26.010,Macaca mulatta,35
+Macaque,GPi Shell,Q21.26.002,Macaca nemestrina,155
+Macaque,GPi Shell,Q21.26.010,Macaca nemestrina,130
+Macaque,GPi Shell,QM21.26.003,Macaca mulatta,66
+Macaque,GPi Shell,QM23.50.001,Macaca mulatta,50
+Macaque,GPi Shell,QM23.50.002,Macaca mulatta,50
+Macaque,GPi Shell,QM23.50.003,Macaca mulatta,1
+Macaque,GPin-BF Cholinergic GABA,Q19.26.010,Macaca mulatta,175
+Macaque,GPin-BF Cholinergic GABA,Q21.26.002,Macaca nemestrina,348
+Macaque,GPin-BF Cholinergic GABA,Q21.26.010,Macaca nemestrina,327
+Macaque,GPin-BF Cholinergic GABA,QM21.26.003,Macaca mulatta,430
+Macaque,GPin-BF Cholinergic GABA,QM23.50.001,Macaca mulatta,54
+Macaque,GPin-BF Cholinergic GABA,QM23.50.002,Macaca mulatta,197
+Macaque,GPin-BF Cholinergic GABA,QM23.50.003,Macaca mulatta,41
+Macaque,ImAstro,Q19.26.010,Macaca mulatta,93
+Macaque,ImAstro,Q21.26.002,Macaca nemestrina,193
+Macaque,ImAstro,Q21.26.010,Macaca nemestrina,167
+Macaque,ImAstro,QM21.26.001,Macaca mulatta,8
+Macaque,ImAstro,QM21.26.003,Macaca mulatta,92
+Macaque,ImAstro,QM23.50.001,Macaca mulatta,63
+Macaque,ImAstro,QM23.50.002,Macaca mulatta,221
+Macaque,ImAstro,QM23.50.003,Macaca mulatta,707
+Macaque,ImOligo,Q19.26.010,Macaca mulatta,194
+Macaque,ImOligo,Q21.26.002,Macaca nemestrina,289
+Macaque,ImOligo,Q21.26.010,Macaca nemestrina,430
+Macaque,ImOligo,QM21.26.001,Macaca mulatta,122
+Macaque,ImOligo,QM21.26.003,Macaca mulatta,537
+Macaque,ImOligo,QM23.50.001,Macaca mulatta,541
+Macaque,ImOligo,QM23.50.002,Macaca mulatta,635
+Macaque,ImOligo,QM23.50.003,Macaca mulatta,1501
+Macaque,LAMP5-CXCL14 GABA,Q19.26.010,Macaca mulatta,143
+Macaque,LAMP5-CXCL14 GABA,Q21.26.002,Macaca nemestrina,530
+Macaque,LAMP5-CXCL14 GABA,Q21.26.010,Macaca nemestrina,451
+Macaque,LAMP5-CXCL14 GABA,QM21.26.001,Macaca mulatta,1
+Macaque,LAMP5-CXCL14 GABA,QM21.26.003,Macaca mulatta,385
+Macaque,LAMP5-CXCL14 GABA,QM23.50.001,Macaca mulatta,389
+Macaque,LAMP5-CXCL14 GABA,QM23.50.002,Macaca mulatta,131
+Macaque,LAMP5-CXCL14 GABA,QM23.50.003,Macaca mulatta,482
+Macaque,LAMP5-LHX6 GABA,Q19.26.010,Macaca mulatta,105
+Macaque,LAMP5-LHX6 GABA,Q21.26.002,Macaca nemestrina,255
+Macaque,LAMP5-LHX6 GABA,Q21.26.010,Macaca nemestrina,235
+Macaque,LAMP5-LHX6 GABA,QM21.26.003,Macaca mulatta,111
+Macaque,LAMP5-LHX6 GABA,QM23.50.001,Macaca mulatta,291
+Macaque,LAMP5-LHX6 GABA,QM23.50.002,Macaca mulatta,88
+Macaque,LAMP5-LHX6 GABA,QM23.50.003,Macaca mulatta,447
+Macaque,Microglia,Q19.26.010,Macaca mulatta,2554
+Macaque,Microglia,Q21.26.002,Macaca nemestrina,4080
+Macaque,Microglia,Q21.26.010,Macaca nemestrina,4271
+Macaque,Microglia,QM21.26.001,Macaca mulatta,153
+Macaque,Microglia,QM21.26.003,Macaca mulatta,3962
+Macaque,Microglia,QM23.50.001,Macaca mulatta,3168
+Macaque,Microglia,QM23.50.002,Macaca mulatta,6288
+Macaque,Microglia,QM23.50.003,Macaca mulatta,16432
+Macaque,Monocyte,Q19.26.010,Macaca mulatta,104
+Macaque,Monocyte,Q21.26.002,Macaca nemestrina,46
+Macaque,Monocyte,Q21.26.010,Macaca nemestrina,47
+Macaque,Monocyte,QM21.26.003,Macaca mulatta,35
+Macaque,Monocyte,QM23.50.001,Macaca mulatta,25
+Macaque,Monocyte,QM23.50.002,Macaca mulatta,91
+Macaque,Monocyte,QM23.50.003,Macaca mulatta,23
+Macaque,OB Dopa-GABA,Q19.26.010,Macaca mulatta,1
+Macaque,OB Dopa-GABA,Q21.26.002,Macaca nemestrina,41
+Macaque,OB Dopa-GABA,Q21.26.010,Macaca nemestrina,18
+Macaque,OB Dopa-GABA,QM21.26.003,Macaca mulatta,21
+Macaque,OB Dopa-GABA,QM23.50.001,Macaca mulatta,67
+Macaque,OB Dopa-GABA,QM23.50.002,Macaca mulatta,4
+Macaque,OB Dopa-GABA,QM23.50.003,Macaca mulatta,121
+Macaque,OB FRMD7 GABA,Q19.26.010,Macaca mulatta,6
+Macaque,OB FRMD7 GABA,Q21.26.002,Macaca nemestrina,40
+Macaque,OB FRMD7 GABA,Q21.26.010,Macaca nemestrina,59
+Macaque,OB FRMD7 GABA,QM21.26.003,Macaca mulatta,58
+Macaque,OB FRMD7 GABA,QM23.50.001,Macaca mulatta,143
+Macaque,OB FRMD7 GABA,QM23.50.002,Macaca mulatta,19
+Macaque,OB FRMD7 GABA,QM23.50.003,Macaca mulatta,90
+Macaque,OPC,Q19.26.010,Macaca mulatta,503
+Macaque,OPC,Q21.26.002,Macaca nemestrina,408
+Macaque,OPC,Q21.26.010,Macaca nemestrina,360
+Macaque,OPC,QM21.26.001,Macaca mulatta,29
+Macaque,OPC,QM21.26.003,Macaca mulatta,2075
+Macaque,OPC,QM23.50.001,Macaca mulatta,512
+Macaque,OPC,QM23.50.002,Macaca mulatta,939
+Macaque,OPC,QM23.50.003,Macaca mulatta,2521
+Macaque,OT D1 ICj,Q19.26.010,Macaca mulatta,717
+Macaque,OT D1 ICj,Q21.26.002,Macaca nemestrina,298
+Macaque,OT D1 ICj,Q21.26.010,Macaca nemestrina,2
+Macaque,OT D1 ICj,QM21.26.003,Macaca mulatta,1480
+Macaque,OT D1 ICj,QM23.50.001,Macaca mulatta,164
+Macaque,OT D1 ICj,QM23.50.002,Macaca mulatta,54
+Macaque,OT D1 ICj,QM23.50.003,Macaca mulatta,758
+Macaque,Oligo OPALIN,Q19.26.010,Macaca mulatta,4659
+Macaque,Oligo OPALIN,Q21.26.002,Macaca nemestrina,2036
+Macaque,Oligo OPALIN,Q21.26.010,Macaca nemestrina,1848
+Macaque,Oligo OPALIN,QM21.26.001,Macaca mulatta,210
+Macaque,Oligo OPALIN,QM21.26.003,Macaca mulatta,6635
+Macaque,Oligo OPALIN,QM23.50.001,Macaca mulatta,3856
+Macaque,Oligo OPALIN,QM23.50.002,Macaca mulatta,5626
+Macaque,Oligo OPALIN,QM23.50.003,Macaca mulatta,18595
+Macaque,Oligo PLEKHG1,Q19.26.010,Macaca mulatta,5528
+Macaque,Oligo PLEKHG1,Q21.26.002,Macaca nemestrina,3609
+Macaque,Oligo PLEKHG1,Q21.26.010,Macaca nemestrina,4487
+Macaque,Oligo PLEKHG1,QM21.26.001,Macaca mulatta,854
+Macaque,Oligo PLEKHG1,QM21.26.003,Macaca mulatta,4410
+Macaque,Oligo PLEKHG1,QM23.50.001,Macaca mulatta,4661
+Macaque,Oligo PLEKHG1,QM23.50.002,Macaca mulatta,4000
+Macaque,Oligo PLEKHG1,QM23.50.003,Macaca mulatta,8872
+Macaque,Pericyte,Q19.26.010,Macaca mulatta,65
+Macaque,Pericyte,Q21.26.002,Macaca nemestrina,91
+Macaque,Pericyte,Q21.26.010,Macaca nemestrina,38
+Macaque,Pericyte,QM21.26.003,Macaca mulatta,43
+Macaque,Pericyte,QM23.50.001,Macaca mulatta,50
+Macaque,Pericyte,QM23.50.002,Macaca mulatta,80
+Macaque,Pericyte,QM23.50.003,Macaca mulatta,442
+Macaque,SMC,Q19.26.010,Macaca mulatta,11
+Macaque,SMC,Q21.26.002,Macaca nemestrina,13
+Macaque,SMC,Q21.26.010,Macaca nemestrina,2
+Macaque,SMC,QM21.26.003,Macaca mulatta,11
+Macaque,SMC,QM23.50.002,Macaca mulatta,84
+Macaque,SMC,QM23.50.003,Macaca mulatta,36
+Macaque,SN GATA3-PAX8 GABA,Q19.26.010,Macaca mulatta,184
+Macaque,SN GATA3-PAX8 GABA,Q21.26.002,Macaca nemestrina,148
+Macaque,SN GATA3-PAX8 GABA,Q21.26.010,Macaca nemestrina,30
+Macaque,SN GATA3-PAX8 GABA,QM21.26.001,Macaca mulatta,78
+Macaque,SN GATA3-PAX8 GABA,QM21.26.003,Macaca mulatta,874
+Macaque,SN GATA3-PAX8 GABA,QM23.50.001,Macaca mulatta,1
+Macaque,SN GATA3-PAX8 GABA,QM23.50.002,Macaca mulatta,47
+Macaque,SN GATA3-PAX8 GABA,QM23.50.003,Macaca mulatta,3
+Macaque,SN GATA3-PVALB GABA,Q19.26.010,Macaca mulatta,95
+Macaque,SN GATA3-PVALB GABA,Q21.26.002,Macaca nemestrina,75
+Macaque,SN GATA3-PVALB GABA,Q21.26.010,Macaca nemestrina,77
+Macaque,SN GATA3-PVALB GABA,QM21.26.001,Macaca mulatta,47
+Macaque,SN GATA3-PVALB GABA,QM21.26.003,Macaca mulatta,597
+Macaque,SN GATA3-PVALB GABA,QM23.50.002,Macaca mulatta,15
+Macaque,SN GATA3-PVALB GABA,QM23.50.003,Macaca mulatta,1
+Macaque,SN SOX6 Dopa,Q19.26.010,Macaca mulatta,601
+Macaque,SN SOX6 Dopa,Q21.26.002,Macaca nemestrina,281
+Macaque,SN SOX6 Dopa,Q21.26.010,Macaca nemestrina,319
+Macaque,SN SOX6 Dopa,QM21.26.001,Macaca mulatta,974
+Macaque,SN SOX6 Dopa,QM21.26.003,Macaca mulatta,1518
+Macaque,SN SOX6 Dopa,QM23.50.002,Macaca mulatta,77
+Macaque,SN-VTR CALB1 Dopa,Q19.26.010,Macaca mulatta,2
+Macaque,SN-VTR CALB1 Dopa,Q21.26.002,Macaca nemestrina,1
+Macaque,SN-VTR CALB1 Dopa,Q21.26.010,Macaca nemestrina,12
+Macaque,SN-VTR CALB1 Dopa,QM21.26.001,Macaca mulatta,3
+Macaque,SN-VTR CALB1 Dopa,QM21.26.003,Macaca mulatta,77
+Macaque,SN-VTR CALB1 Dopa,QM23.50.002,Macaca mulatta,15
+Macaque,SN-VTR GAD2 Dopa,Q19.26.010,Macaca mulatta,5
+Macaque,SN-VTR GAD2 Dopa,Q21.26.010,Macaca nemestrina,35
+Macaque,SN-VTR GAD2 Dopa,QM21.26.001,Macaca mulatta,28
+Macaque,SN-VTR GAD2 Dopa,QM21.26.003,Macaca mulatta,25
+Macaque,SN-VTR GAD2 Dopa,QM23.50.002,Macaca mulatta,43
+Macaque,SN-VTR-HTH GATA3-TCF7L2 GABA,Q19.26.010,Macaca mulatta,265
+Macaque,SN-VTR-HTH GATA3-TCF7L2 GABA,Q21.26.002,Macaca nemestrina,86
+Macaque,SN-VTR-HTH GATA3-TCF7L2 GABA,Q21.26.010,Macaca nemestrina,572
+Macaque,SN-VTR-HTH GATA3-TCF7L2 GABA,QM21.26.001,Macaca mulatta,46
+Macaque,SN-VTR-HTH GATA3-TCF7L2 GABA,QM21.26.003,Macaca mulatta,392
+Macaque,SN-VTR-HTH GATA3-TCF7L2 GABA,QM23.50.001,Macaca mulatta,11
+Macaque,SN-VTR-HTH GATA3-TCF7L2 GABA,QM23.50.002,Macaca mulatta,73
+Macaque,STH PVALB-PITX2 Glut,Q19.26.010,Macaca mulatta,2505
+Macaque,STH PVALB-PITX2 Glut,Q21.26.002,Macaca nemestrina,2
+Macaque,STH PVALB-PITX2 Glut,Q21.26.010,Macaca nemestrina,577
+Macaque,STH PVALB-PITX2 Glut,QM21.26.001,Macaca mulatta,877
+Macaque,STH PVALB-PITX2 Glut,QM21.26.003,Macaca mulatta,53
+Macaque,STH PVALB-PITX2 Glut,QM23.50.002,Macaca mulatta,162
+Macaque,STR Cholinergic GABA,Q19.26.010,Macaca mulatta,59
+Macaque,STR Cholinergic GABA,Q21.26.002,Macaca nemestrina,46
+Macaque,STR Cholinergic GABA,Q21.26.010,Macaca nemestrina,51
+Macaque,STR Cholinergic GABA,QM21.26.003,Macaca mulatta,162
+Macaque,STR Cholinergic GABA,QM23.50.001,Macaca mulatta,34
+Macaque,STR Cholinergic GABA,QM23.50.002,Macaca mulatta,35
+Macaque,STR Cholinergic GABA,QM23.50.003,Macaca mulatta,29
+Macaque,STR D1D2 Hybrid MSN,Q19.26.010,Macaca mulatta,2480
+Macaque,STR D1D2 Hybrid MSN,Q21.26.002,Macaca nemestrina,3329
+Macaque,STR D1D2 Hybrid MSN,Q21.26.010,Macaca nemestrina,4723
+Macaque,STR D1D2 Hybrid MSN,QM21.26.003,Macaca mulatta,2550
+Macaque,STR D1D2 Hybrid MSN,QM23.50.001,Macaca mulatta,2572
+Macaque,STR D1D2 Hybrid MSN,QM23.50.002,Macaca mulatta,574
+Macaque,STR D1D2 Hybrid MSN,QM23.50.003,Macaca mulatta,1822
+Macaque,STR FS PTHLH-PVALB GABA,Q19.26.010,Macaca mulatta,1396
+Macaque,STR FS PTHLH-PVALB GABA,Q21.26.002,Macaca nemestrina,2731
+Macaque,STR FS PTHLH-PVALB GABA,Q21.26.010,Macaca nemestrina,2901
+Macaque,STR FS PTHLH-PVALB GABA,QM21.26.003,Macaca mulatta,2174
+Macaque,STR FS PTHLH-PVALB GABA,QM23.50.001,Macaca mulatta,2271
+Macaque,STR FS PTHLH-PVALB GABA,QM23.50.002,Macaca mulatta,373
+Macaque,STR FS PTHLH-PVALB GABA,QM23.50.003,Macaca mulatta,1532
+Macaque,STR LYPD6-RSPO2 GABA,Q19.26.010,Macaca mulatta,13
+Macaque,STR LYPD6-RSPO2 GABA,Q21.26.002,Macaca nemestrina,46
+Macaque,STR LYPD6-RSPO2 GABA,Q21.26.010,Macaca nemestrina,27
+Macaque,STR LYPD6-RSPO2 GABA,QM21.26.003,Macaca mulatta,60
+Macaque,STR LYPD6-RSPO2 GABA,QM23.50.001,Macaca mulatta,452
+Macaque,STR LYPD6-RSPO2 GABA,QM23.50.002,Macaca mulatta,26
+Macaque,STR LYPD6-RSPO2 GABA,QM23.50.003,Macaca mulatta,554
+Macaque,STR SST-ADARB2 GABA,Q19.26.010,Macaca mulatta,19
+Macaque,STR SST-ADARB2 GABA,Q21.26.002,Macaca nemestrina,155
+Macaque,STR SST-ADARB2 GABA,Q21.26.010,Macaca nemestrina,19
+Macaque,STR SST-ADARB2 GABA,QM21.26.003,Macaca mulatta,23
+Macaque,STR SST-ADARB2 GABA,QM23.50.001,Macaca mulatta,5
+Macaque,STR SST-ADARB2 GABA,QM23.50.002,Macaca mulatta,39
+Macaque,STR SST-ADARB2 GABA,QM23.50.003,Macaca mulatta,26
+Macaque,STR SST-CHODL GABA,Q19.26.010,Macaca mulatta,559
+Macaque,STR SST-CHODL GABA,Q21.26.002,Macaca nemestrina,767
+Macaque,STR SST-CHODL GABA,Q21.26.010,Macaca nemestrina,969
+Macaque,STR SST-CHODL GABA,QM21.26.003,Macaca mulatta,805
+Macaque,STR SST-CHODL GABA,QM23.50.001,Macaca mulatta,463
+Macaque,STR SST-CHODL GABA,QM23.50.002,Macaca mulatta,247
+Macaque,STR SST-CHODL GABA,QM23.50.003,Macaca mulatta,504
+Macaque,STR SST-RSPO2 GABA,Q19.26.010,Macaca mulatta,38
+Macaque,STR SST-RSPO2 GABA,Q21.26.002,Macaca nemestrina,153
+Macaque,STR SST-RSPO2 GABA,Q21.26.010,Macaca nemestrina,161
+Macaque,STR SST-RSPO2 GABA,QM21.26.003,Macaca mulatta,162
+Macaque,STR SST-RSPO2 GABA,QM23.50.001,Macaca mulatta,584
+Macaque,STR SST-RSPO2 GABA,QM23.50.002,Macaca mulatta,101
+Macaque,STR SST-RSPO2 GABA,QM23.50.003,Macaca mulatta,635
+Macaque,STR TAC3-PLPP4 GABA,Q19.26.010,Macaca mulatta,1204
+Macaque,STR TAC3-PLPP4 GABA,Q21.26.002,Macaca nemestrina,1874
+Macaque,STR TAC3-PLPP4 GABA,Q21.26.010,Macaca nemestrina,2295
+Macaque,STR TAC3-PLPP4 GABA,QM21.26.003,Macaca mulatta,1602
+Macaque,STR TAC3-PLPP4 GABA,QM23.50.001,Macaca mulatta,1735
+Macaque,STR TAC3-PLPP4 GABA,QM23.50.002,Macaca mulatta,278
+Macaque,STR TAC3-PLPP4 GABA,QM23.50.003,Macaca mulatta,1493
+Macaque,STR-BF TAC3-PLPP4-LHX8 GABA,Q19.26.010,Macaca mulatta,203
+Macaque,STR-BF TAC3-PLPP4-LHX8 GABA,Q21.26.002,Macaca nemestrina,264
+Macaque,STR-BF TAC3-PLPP4-LHX8 GABA,Q21.26.010,Macaca nemestrina,126
+Macaque,STR-BF TAC3-PLPP4-LHX8 GABA,QM21.26.003,Macaca mulatta,180
+Macaque,STR-BF TAC3-PLPP4-LHX8 GABA,QM23.50.001,Macaca mulatta,168
+Macaque,STR-BF TAC3-PLPP4-LHX8 GABA,QM23.50.002,Macaca mulatta,94
+Macaque,STR-BF TAC3-PLPP4-LHX8 GABA,QM23.50.003,Macaca mulatta,169
+Macaque,STRd Cholinergic GABA,Q19.26.010,Macaca mulatta,214
+Macaque,STRd Cholinergic GABA,Q21.26.002,Macaca nemestrina,237
+Macaque,STRd Cholinergic GABA,Q21.26.010,Macaca nemestrina,209
+Macaque,STRd Cholinergic GABA,QM21.26.003,Macaca mulatta,182
+Macaque,STRd Cholinergic GABA,QM23.50.001,Macaca mulatta,101
+Macaque,STRd Cholinergic GABA,QM23.50.002,Macaca mulatta,15
+Macaque,STRd Cholinergic GABA,QM23.50.003,Macaca mulatta,46
+Macaque,STRd D1 Matrix MSN,Q19.26.010,Macaca mulatta,8807
+Macaque,STRd D1 Matrix MSN,Q21.26.002,Macaca nemestrina,13489
+Macaque,STRd D1 Matrix MSN,Q21.26.010,Macaca nemestrina,11746
+Macaque,STRd D1 Matrix MSN,QM21.26.003,Macaca mulatta,10993
+Macaque,STRd D1 Matrix MSN,QM23.50.001,Macaca mulatta,10220
+Macaque,STRd D1 Matrix MSN,QM23.50.002,Macaca mulatta,1996
+Macaque,STRd D1 Matrix MSN,QM23.50.003,Macaca mulatta,10130
+Macaque,STRd D1 Striosome MSN,Q19.26.010,Macaca mulatta,3169
+Macaque,STRd D1 Striosome MSN,Q21.26.002,Macaca nemestrina,4126
+Macaque,STRd D1 Striosome MSN,Q21.26.010,Macaca nemestrina,3187
+Macaque,STRd D1 Striosome MSN,QM21.26.003,Macaca mulatta,3613
+Macaque,STRd D1 Striosome MSN,QM23.50.001,Macaca mulatta,3650
+Macaque,STRd D1 Striosome MSN,QM23.50.002,Macaca mulatta,647
+Macaque,STRd D1 Striosome MSN,QM23.50.003,Macaca mulatta,2831
+Macaque,STRd D2 Matrix MSN,Q19.26.010,Macaca mulatta,12531
+Macaque,STRd D2 Matrix MSN,Q21.26.002,Macaca nemestrina,16755
+Macaque,STRd D2 Matrix MSN,Q21.26.010,Macaca nemestrina,15778
+Macaque,STRd D2 Matrix MSN,QM21.26.003,Macaca mulatta,15014
+Macaque,STRd D2 Matrix MSN,QM23.50.001,Macaca mulatta,11348
+Macaque,STRd D2 Matrix MSN,QM23.50.002,Macaca mulatta,1827
+Macaque,STRd D2 Matrix MSN,QM23.50.003,Macaca mulatta,10016
+Macaque,STRd D2 StrioMat Hybrid MSN,Q19.26.010,Macaca mulatta,766
+Macaque,STRd D2 StrioMat Hybrid MSN,Q21.26.002,Macaca nemestrina,945
+Macaque,STRd D2 StrioMat Hybrid MSN,Q21.26.010,Macaca nemestrina,1183
+Macaque,STRd D2 StrioMat Hybrid MSN,QM21.26.003,Macaca mulatta,699
+Macaque,STRd D2 StrioMat Hybrid MSN,QM23.50.001,Macaca mulatta,660
+Macaque,STRd D2 StrioMat Hybrid MSN,QM23.50.002,Macaca mulatta,151
+Macaque,STRd D2 StrioMat Hybrid MSN,QM23.50.003,Macaca mulatta,378
+Macaque,STRd D2 Striosome MSN,Q19.26.010,Macaca mulatta,3062
+Macaque,STRd D2 Striosome MSN,Q21.26.002,Macaca nemestrina,4399
+Macaque,STRd D2 Striosome MSN,Q21.26.010,Macaca nemestrina,2701
+Macaque,STRd D2 Striosome MSN,QM21.26.003,Macaca mulatta,3387
+Macaque,STRd D2 Striosome MSN,QM23.50.001,Macaca mulatta,2798
+Macaque,STRd D2 Striosome MSN,QM23.50.002,Macaca mulatta,619
+Macaque,STRd D2 Striosome MSN,QM23.50.003,Macaca mulatta,3074
+Macaque,STRv D1 MSN,Q19.26.010,Macaca mulatta,5642
+Macaque,STRv D1 MSN,Q21.26.002,Macaca nemestrina,3885
+Macaque,STRv D1 MSN,Q21.26.010,Macaca nemestrina,5547
+Macaque,STRv D1 MSN,QM21.26.003,Macaca mulatta,9560
+Macaque,STRv D1 MSN,QM23.50.001,Macaca mulatta,1565
+Macaque,STRv D1 MSN,QM23.50.002,Macaca mulatta,1561
+Macaque,STRv D1 MSN,QM23.50.003,Macaca mulatta,2834
+Macaque,STRv D1 NUDAP MSN,Q19.26.010,Macaca mulatta,1726
+Macaque,STRv D1 NUDAP MSN,Q21.26.002,Macaca nemestrina,2408
+Macaque,STRv D1 NUDAP MSN,Q21.26.010,Macaca nemestrina,2604
+Macaque,STRv D1 NUDAP MSN,QM21.26.003,Macaca mulatta,1701
+Macaque,STRv D1 NUDAP MSN,QM23.50.001,Macaca mulatta,986
+Macaque,STRv D1 NUDAP MSN,QM23.50.002,Macaca mulatta,770
+Macaque,STRv D1 NUDAP MSN,QM23.50.003,Macaca mulatta,1329
+Macaque,STRv D2 MSN,Q19.26.010,Macaca mulatta,4738
+Macaque,STRv D2 MSN,Q21.26.002,Macaca nemestrina,3673
+Macaque,STRv D2 MSN,Q21.26.010,Macaca nemestrina,2996
+Macaque,STRv D2 MSN,QM21.26.003,Macaca mulatta,4654
+Macaque,STRv D2 MSN,QM23.50.001,Macaca mulatta,1061
+Macaque,STRv D2 MSN,QM23.50.002,Macaca mulatta,1847
+Macaque,STRv D2 MSN,QM23.50.003,Macaca mulatta,2423
+Macaque,T cells,Q19.26.010,Macaca mulatta,46
+Macaque,T cells,Q21.26.002,Macaca nemestrina,24
+Macaque,T cells,Q21.26.010,Macaca nemestrina,12
+Macaque,T cells,QM21.26.003,Macaca mulatta,42
+Macaque,T cells,QM23.50.001,Macaca mulatta,38
+Macaque,T cells,QM23.50.002,Macaca mulatta,66
+Macaque,T cells,QM23.50.003,Macaca mulatta,39
+Macaque,VIP GABA,Q19.26.010,Macaca mulatta,86
+Macaque,VIP GABA,Q21.26.002,Macaca nemestrina,358
+Macaque,VIP GABA,Q21.26.010,Macaca nemestrina,338
+Macaque,VIP GABA,QM21.26.003,Macaca mulatta,311
+Macaque,VIP GABA,QM23.50.001,Macaca mulatta,1120
+Macaque,VIP GABA,QM23.50.002,Macaca mulatta,174
+Macaque,VIP GABA,QM23.50.003,Macaca mulatta,1039
+Macaque,VLMC,Q19.26.010,Macaca mulatta,115
+Macaque,VLMC,Q21.26.002,Macaca nemestrina,95
+Macaque,VLMC,Q21.26.010,Macaca nemestrina,43
+Macaque,VLMC,QM21.26.001,Macaca mulatta,1
+Macaque,VLMC,QM21.26.003,Macaca mulatta,35
+Macaque,VLMC,QM23.50.001,Macaca mulatta,37
+Macaque,VLMC,QM23.50.002,Macaca mulatta,352
+Macaque,VLMC,QM23.50.003,Macaca mulatta,643
+Macaque,VTR-HTH Glut,Q19.26.010,Macaca mulatta,693
+Macaque,VTR-HTH Glut,Q21.26.002,Macaca nemestrina,972
+Macaque,VTR-HTH Glut,Q21.26.010,Macaca nemestrina,251
+Macaque,VTR-HTH Glut,QM21.26.001,Macaca mulatta,31
+Macaque,VTR-HTH Glut,QM21.26.003,Macaca mulatta,464
+Macaque,VTR-HTH Glut,QM23.50.001,Macaca mulatta,33
+Macaque,VTR-HTH Glut,QM23.50.002,Macaca mulatta,1609
+Macaque,VTR-HTH Glut,QM23.50.003,Macaca mulatta,11
+Macaque,ZI-HTH GABA,Q19.26.010,Macaca mulatta,2213
+Macaque,ZI-HTH GABA,Q21.26.002,Macaca nemestrina,889
+Macaque,ZI-HTH GABA,Q21.26.010,Macaca nemestrina,572
+Macaque,ZI-HTH GABA,QM21.26.001,Macaca mulatta,343
+Macaque,ZI-HTH GABA,QM21.26.003,Macaca mulatta,104
+Macaque,ZI-HTH GABA,QM23.50.001,Macaca mulatta,38
+Macaque,ZI-HTH GABA,QM23.50.002,Macaca mulatta,337
+Macaque,ZI-HTH GABA,QM23.50.003,Macaca mulatta,18
+Marmoset,AMY-SLEA-BNST GABA,CJ23.56.002,Callithrix jacchus,415
+Marmoset,AMY-SLEA-BNST GABA,CJ23.56.003,Callithrix jacchus,773
+Marmoset,AMY-SLEA-BNST GABA,CJ24.56.001,Callithrix jacchus,995
+Marmoset,Astrocyte,CJ23.56.002,Callithrix jacchus,2831
+Marmoset,Astrocyte,CJ23.56.003,Callithrix jacchus,16003
+Marmoset,Astrocyte,CJ24.56.001,Callithrix jacchus,6649
+Marmoset,Astrocyte,CJ24.56.004,Callithrix jacchus,709
+Marmoset,BAM,CJ23.56.002,Callithrix jacchus,5
+Marmoset,BAM,CJ23.56.003,Callithrix jacchus,357
+Marmoset,BAM,CJ24.56.001,Callithrix jacchus,45
+Marmoset,BAM,CJ24.56.004,Callithrix jacchus,9
+Marmoset,BF SKOR1 Glut,CJ23.56.002,Callithrix jacchus,39
+Marmoset,BF SKOR1 Glut,CJ23.56.003,Callithrix jacchus,308
+Marmoset,BF SKOR1 Glut,CJ24.56.001,Callithrix jacchus,208
+Marmoset,COP,CJ23.56.002,Callithrix jacchus,24
+Marmoset,COP,CJ23.56.003,Callithrix jacchus,330
+Marmoset,COP,CJ24.56.001,Callithrix jacchus,64
+Marmoset,COP,CJ24.56.004,Callithrix jacchus,3
+Marmoset,Endo,CJ23.56.002,Callithrix jacchus,40
+Marmoset,Endo,CJ23.56.003,Callithrix jacchus,317
+Marmoset,Endo,CJ24.56.001,Callithrix jacchus,158
+Marmoset,Endo,CJ24.56.004,Callithrix jacchus,10
+Marmoset,Ependymal,CJ23.56.002,Callithrix jacchus,15
+Marmoset,Ependymal,CJ23.56.003,Callithrix jacchus,518
+Marmoset,Ependymal,CJ24.56.001,Callithrix jacchus,869
+Marmoset,Ependymal,CJ24.56.004,Callithrix jacchus,18
+Marmoset,GPe MEIS2-SOX6 GABA,CJ23.56.002,Callithrix jacchus,4
+Marmoset,GPe MEIS2-SOX6 GABA,CJ23.56.003,Callithrix jacchus,194
+Marmoset,GPe MEIS2-SOX6 GABA,CJ24.56.001,Callithrix jacchus,118
+Marmoset,GPe SOX6-CTXND1 GABA,CJ23.56.002,Callithrix jacchus,8
+Marmoset,GPe SOX6-CTXND1 GABA,CJ23.56.003,Callithrix jacchus,389
+Marmoset,GPe SOX6-CTXND1 GABA,CJ24.56.001,Callithrix jacchus,190
+Marmoset,GPe-NDB-SI LHX6-LHX8-GBX1 GABA,CJ23.56.002,Callithrix jacchus,65
+Marmoset,GPe-NDB-SI LHX6-LHX8-GBX1 GABA,CJ23.56.003,Callithrix jacchus,728
+Marmoset,GPe-NDB-SI LHX6-LHX8-GBX1 GABA,CJ24.56.001,Callithrix jacchus,707
+Marmoset,GPi Core,CJ23.56.003,Callithrix jacchus,204
+Marmoset,GPi Core,CJ24.56.001,Callithrix jacchus,93
+Marmoset,GPi Shell,CJ23.56.003,Callithrix jacchus,104
+Marmoset,GPi Shell,CJ24.56.001,Callithrix jacchus,26
+Marmoset,GPi Shell,CJ24.56.004,Callithrix jacchus,1
+Marmoset,GPin-BF Cholinergic GABA,CJ23.56.002,Callithrix jacchus,10
+Marmoset,GPin-BF Cholinergic GABA,CJ23.56.003,Callithrix jacchus,191
+Marmoset,GPin-BF Cholinergic GABA,CJ24.56.001,Callithrix jacchus,139
+Marmoset,ImOligo,CJ23.56.002,Callithrix jacchus,228
+Marmoset,ImOligo,CJ23.56.003,Callithrix jacchus,1685
+Marmoset,ImOligo,CJ24.56.001,Callithrix jacchus,1101
+Marmoset,ImOligo,CJ24.56.004,Callithrix jacchus,137
+Marmoset,LAMP5-CXCL14 GABA,CJ23.56.002,Callithrix jacchus,219
+Marmoset,LAMP5-CXCL14 GABA,CJ23.56.003,Callithrix jacchus,1125
+Marmoset,LAMP5-CXCL14 GABA,CJ24.56.001,Callithrix jacchus,1558
+Marmoset,LAMP5-CXCL14 GABA,CJ24.56.004,Callithrix jacchus,166
+Marmoset,LAMP5-LHX6 GABA,CJ23.56.002,Callithrix jacchus,220
+Marmoset,LAMP5-LHX6 GABA,CJ23.56.003,Callithrix jacchus,1758
+Marmoset,LAMP5-LHX6 GABA,CJ24.56.001,Callithrix jacchus,1434
+Marmoset,LAMP5-LHX6 GABA,CJ24.56.004,Callithrix jacchus,62
+Marmoset,Microglia,CJ23.56.002,Callithrix jacchus,309
+Marmoset,Microglia,CJ23.56.003,Callithrix jacchus,8421
+Marmoset,Microglia,CJ24.56.001,Callithrix jacchus,2303
+Marmoset,Microglia,CJ24.56.004,Callithrix jacchus,228
+Marmoset,OB Dopa-GABA,CJ23.56.002,Callithrix jacchus,1
+Marmoset,OB Dopa-GABA,CJ23.56.003,Callithrix jacchus,26
+Marmoset,OB Dopa-GABA,CJ24.56.001,Callithrix jacchus,28
+Marmoset,OB Dopa-GABA,CJ24.56.004,Callithrix jacchus,10
+Marmoset,OB FRMD7 GABA,CJ23.56.002,Callithrix jacchus,3
+Marmoset,OB FRMD7 GABA,CJ23.56.003,Callithrix jacchus,151
+Marmoset,OB FRMD7 GABA,CJ24.56.001,Callithrix jacchus,78
+Marmoset,OB FRMD7 GABA,CJ24.56.004,Callithrix jacchus,56
+Marmoset,OPC,CJ23.56.002,Callithrix jacchus,1409
+Marmoset,OPC,CJ23.56.003,Callithrix jacchus,8827
+Marmoset,OPC,CJ24.56.001,Callithrix jacchus,3279
+Marmoset,OPC,CJ24.56.004,Callithrix jacchus,177
+Marmoset,OT D1 ICj,CJ23.56.002,Callithrix jacchus,3
+Marmoset,OT D1 ICj,CJ23.56.003,Callithrix jacchus,237
+Marmoset,OT D1 ICj,CJ24.56.001,Callithrix jacchus,905
+Marmoset,Oligo OPALIN,CJ23.56.002,Callithrix jacchus,5398
+Marmoset,Oligo OPALIN,CJ23.56.003,Callithrix jacchus,48197
+Marmoset,Oligo OPALIN,CJ24.56.001,Callithrix jacchus,10908
+Marmoset,Oligo OPALIN,CJ24.56.004,Callithrix jacchus,661
+Marmoset,Oligo PLEKHG1,CJ23.56.002,Callithrix jacchus,751
+Marmoset,Oligo PLEKHG1,CJ23.56.003,Callithrix jacchus,5889
+Marmoset,Oligo PLEKHG1,CJ24.56.001,Callithrix jacchus,2846
+Marmoset,Oligo PLEKHG1,CJ24.56.004,Callithrix jacchus,41
+Marmoset,Pericyte,CJ23.56.002,Callithrix jacchus,12
+Marmoset,Pericyte,CJ23.56.003,Callithrix jacchus,234
+Marmoset,Pericyte,CJ24.56.001,Callithrix jacchus,106
+Marmoset,Pericyte,CJ24.56.004,Callithrix jacchus,9
+Marmoset,SMC,CJ23.56.002,Callithrix jacchus,2
+Marmoset,SMC,CJ23.56.003,Callithrix jacchus,36
+Marmoset,SMC,CJ24.56.001,Callithrix jacchus,11
+Marmoset,SN EBF2 GABA,CJ23.56.003,Callithrix jacchus,69
+Marmoset,SN EBF2 GABA,CJ24.56.001,Callithrix jacchus,464
+Marmoset,SN GATA3-PAX8 GABA,CJ23.56.003,Callithrix jacchus,588
+Marmoset,SN GATA3-PAX8 GABA,CJ24.56.001,Callithrix jacchus,349
+Marmoset,SN GATA3-PAX8 GABA,CJ24.56.004,Callithrix jacchus,33
+Marmoset,SN GATA3-PVALB GABA,CJ23.56.003,Callithrix jacchus,91
+Marmoset,SN GATA3-PVALB GABA,CJ24.56.001,Callithrix jacchus,96
+Marmoset,SN GATA3-PVALB GABA,CJ24.56.004,Callithrix jacchus,1
+Marmoset,SN SEMA5A GABA,CJ23.56.003,Callithrix jacchus,5
+Marmoset,SN SEMA5A GABA,CJ24.56.001,Callithrix jacchus,239
+Marmoset,SN SOX6 Dopa,CJ23.56.003,Callithrix jacchus,207
+Marmoset,SN SOX6 Dopa,CJ24.56.001,Callithrix jacchus,481
+Marmoset,SN-VTR CALB1 Dopa,CJ23.56.003,Callithrix jacchus,297
+Marmoset,SN-VTR CALB1 Dopa,CJ24.56.001,Callithrix jacchus,643
+Marmoset,SN-VTR GAD2 Dopa,CJ23.56.003,Callithrix jacchus,189
+Marmoset,SN-VTR GAD2 Dopa,CJ24.56.001,Callithrix jacchus,286
+Marmoset,SN-VTR GAD2 Dopa,CJ24.56.004,Callithrix jacchus,1
+Marmoset,SN-VTR-HTH GATA3-TCF7L2 GABA,CJ23.56.003,Callithrix jacchus,2088
+Marmoset,SN-VTR-HTH GATA3-TCF7L2 GABA,CJ24.56.001,Callithrix jacchus,1382
+Marmoset,SN-VTR-HTH GATA3-TCF7L2 GABA,CJ24.56.004,Callithrix jacchus,34
+Marmoset,STH PVALB-PITX2 Glut,CJ23.56.003,Callithrix jacchus,671
+Marmoset,STH PVALB-PITX2 Glut,CJ24.56.001,Callithrix jacchus,801
+Marmoset,STR Cholinergic GABA,CJ23.56.002,Callithrix jacchus,30
+Marmoset,STR Cholinergic GABA,CJ23.56.003,Callithrix jacchus,88
+Marmoset,STR Cholinergic GABA,CJ24.56.001,Callithrix jacchus,127
+Marmoset,STR D1D2 Hybrid MSN,CJ23.56.002,Callithrix jacchus,359
+Marmoset,STR D1D2 Hybrid MSN,CJ23.56.003,Callithrix jacchus,2933
+Marmoset,STR D1D2 Hybrid MSN,CJ24.56.001,Callithrix jacchus,2362
+Marmoset,STR D1D2 Hybrid MSN,CJ24.56.004,Callithrix jacchus,292
+Marmoset,STR FS PTHLH-PVALB GABA,CJ23.56.002,Callithrix jacchus,232
+Marmoset,STR FS PTHLH-PVALB GABA,CJ23.56.003,Callithrix jacchus,1953
+Marmoset,STR FS PTHLH-PVALB GABA,CJ24.56.001,Callithrix jacchus,1503
+Marmoset,STR FS PTHLH-PVALB GABA,CJ24.56.004,Callithrix jacchus,176
+Marmoset,STR LYPD6-RSPO2 GABA,CJ23.56.002,Callithrix jacchus,236
+Marmoset,STR LYPD6-RSPO2 GABA,CJ23.56.003,Callithrix jacchus,2100
+Marmoset,STR LYPD6-RSPO2 GABA,CJ24.56.001,Callithrix jacchus,1772
+Marmoset,STR LYPD6-RSPO2 GABA,CJ24.56.004,Callithrix jacchus,65
+Marmoset,STR SST-ADARB2 GABA,CJ23.56.002,Callithrix jacchus,2
+Marmoset,STR SST-ADARB2 GABA,CJ23.56.003,Callithrix jacchus,77
+Marmoset,STR SST-ADARB2 GABA,CJ24.56.001,Callithrix jacchus,141
+Marmoset,STR SST-CHODL GABA,CJ23.56.002,Callithrix jacchus,117
+Marmoset,STR SST-CHODL GABA,CJ23.56.003,Callithrix jacchus,993
+Marmoset,STR SST-CHODL GABA,CJ24.56.001,Callithrix jacchus,570
+Marmoset,STR SST-CHODL GABA,CJ24.56.004,Callithrix jacchus,36
+Marmoset,STR SST-RSPO2 GABA,CJ23.56.002,Callithrix jacchus,281
+Marmoset,STR SST-RSPO2 GABA,CJ23.56.003,Callithrix jacchus,2644
+Marmoset,STR SST-RSPO2 GABA,CJ24.56.001,Callithrix jacchus,2824
+Marmoset,STR SST-RSPO2 GABA,CJ24.56.004,Callithrix jacchus,229
+Marmoset,STR TAC3-PLPP4 GABA,CJ23.56.002,Callithrix jacchus,96
+Marmoset,STR TAC3-PLPP4 GABA,CJ23.56.003,Callithrix jacchus,1543
+Marmoset,STR TAC3-PLPP4 GABA,CJ24.56.001,Callithrix jacchus,896
+Marmoset,STR TAC3-PLPP4 GABA,CJ24.56.004,Callithrix jacchus,128
+Marmoset,STR-BF TAC3-PLPP4-LHX8 GABA,CJ23.56.002,Callithrix jacchus,4
+Marmoset,STR-BF TAC3-PLPP4-LHX8 GABA,CJ23.56.003,Callithrix jacchus,416
+Marmoset,STR-BF TAC3-PLPP4-LHX8 GABA,CJ24.56.001,Callithrix jacchus,285
+Marmoset,STR-BF TAC3-PLPP4-LHX8 GABA,CJ24.56.004,Callithrix jacchus,7
+Marmoset,STRd Cholinergic GABA,CJ23.56.002,Callithrix jacchus,42
+Marmoset,STRd Cholinergic GABA,CJ23.56.003,Callithrix jacchus,311
+Marmoset,STRd Cholinergic GABA,CJ24.56.001,Callithrix jacchus,149
+Marmoset,STRd Cholinergic GABA,CJ24.56.004,Callithrix jacchus,1
+Marmoset,STRd D1 Matrix MSN,CJ23.56.002,Callithrix jacchus,1526
+Marmoset,STRd D1 Matrix MSN,CJ23.56.003,Callithrix jacchus,17841
+Marmoset,STRd D1 Matrix MSN,CJ24.56.001,Callithrix jacchus,11011
+Marmoset,STRd D1 Matrix MSN,CJ24.56.004,Callithrix jacchus,1403
+Marmoset,STRd D1 Striosome MSN,CJ23.56.002,Callithrix jacchus,478
+Marmoset,STRd D1 Striosome MSN,CJ23.56.003,Callithrix jacchus,3759
+Marmoset,STRd D1 Striosome MSN,CJ24.56.001,Callithrix jacchus,2370
+Marmoset,STRd D1 Striosome MSN,CJ24.56.004,Callithrix jacchus,382
+Marmoset,STRd D2 Matrix MSN,CJ23.56.002,Callithrix jacchus,1519
+Marmoset,STRd D2 Matrix MSN,CJ23.56.003,Callithrix jacchus,16538
+Marmoset,STRd D2 Matrix MSN,CJ24.56.001,Callithrix jacchus,10976
+Marmoset,STRd D2 Matrix MSN,CJ24.56.004,Callithrix jacchus,1419
+Marmoset,STRd D2 StrioMat Hybrid MSN,CJ23.56.002,Callithrix jacchus,70
+Marmoset,STRd D2 StrioMat Hybrid MSN,CJ23.56.003,Callithrix jacchus,579
+Marmoset,STRd D2 StrioMat Hybrid MSN,CJ24.56.001,Callithrix jacchus,365
+Marmoset,STRd D2 StrioMat Hybrid MSN,CJ24.56.004,Callithrix jacchus,60
+Marmoset,STRd D2 Striosome MSN,CJ23.56.002,Callithrix jacchus,449
+Marmoset,STRd D2 Striosome MSN,CJ23.56.003,Callithrix jacchus,2823
+Marmoset,STRd D2 Striosome MSN,CJ24.56.001,Callithrix jacchus,1919
+Marmoset,STRd D2 Striosome MSN,CJ24.56.004,Callithrix jacchus,270
+Marmoset,STRv D1 MSN,CJ23.56.002,Callithrix jacchus,1019
+Marmoset,STRv D1 MSN,CJ23.56.003,Callithrix jacchus,3707
+Marmoset,STRv D1 MSN,CJ24.56.001,Callithrix jacchus,7657
+Marmoset,STRv D1 MSN,CJ24.56.004,Callithrix jacchus,40
+Marmoset,STRv D1 NUDAP MSN,CJ23.56.002,Callithrix jacchus,1448
+Marmoset,STRv D1 NUDAP MSN,CJ23.56.003,Callithrix jacchus,3305
+Marmoset,STRv D1 NUDAP MSN,CJ24.56.001,Callithrix jacchus,3657
+Marmoset,STRv D1 NUDAP MSN,CJ24.56.004,Callithrix jacchus,34
+Marmoset,STRv D2 MSN,CJ23.56.002,Callithrix jacchus,2118
+Marmoset,STRv D2 MSN,CJ23.56.003,Callithrix jacchus,3381
+Marmoset,STRv D2 MSN,CJ24.56.001,Callithrix jacchus,6643
+Marmoset,STRv D2 MSN,CJ24.56.004,Callithrix jacchus,3
+Marmoset,VIP GABA,CJ23.56.002,Callithrix jacchus,561
+Marmoset,VIP GABA,CJ23.56.003,Callithrix jacchus,3258
+Marmoset,VIP GABA,CJ24.56.001,Callithrix jacchus,3775
+Marmoset,VIP GABA,CJ24.56.004,Callithrix jacchus,308
+Marmoset,VLMC,CJ23.56.002,Callithrix jacchus,18
+Marmoset,VLMC,CJ23.56.003,Callithrix jacchus,809
+Marmoset,VLMC,CJ24.56.001,Callithrix jacchus,340
+Marmoset,VLMC,CJ24.56.004,Callithrix jacchus,37
+Marmoset,VTR-HTH Glut,CJ23.56.003,Callithrix jacchus,3076
+Marmoset,VTR-HTH Glut,CJ24.56.001,Callithrix jacchus,3075
+Marmoset,VTR-HTH Glut,CJ24.56.004,Callithrix jacchus,8
+Marmoset,ZI-HTH GABA,CJ23.56.003,Callithrix jacchus,5045
+Marmoset,ZI-HTH GABA,CJ24.56.001,Callithrix jacchus,2615
+Marmoset,ZI-HTH GABA,CJ24.56.004,Callithrix jacchus,176
