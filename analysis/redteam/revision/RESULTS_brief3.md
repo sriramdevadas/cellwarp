@@ -170,3 +170,152 @@ to 4 were therefore done once.
 ### Verdict
 
 **RV1: first branch of the rule. No CellHint source dataset is in the Tabula Sapiens collection (0 of 9), no `donor_id` is shared (0 of 320 against 24, and 0 of 322 for the whole nine datasets), and no `soma_joinid` is shared (0 of 297,514 against 1,136,218). No rerun.**
+
+---
+
+## RV2: partition structure of the marker-similarity null under both linkages
+
+Script `rv2_partition_structure.py`, output `rv2_partition_structure.json`. Deposited data only.
+100,000 permutations per run, seed 42, 40 runs. Run time 97 s on 8 processes, peak memory 0.3 GiB.
+The permutation code is the deposited one, imported from `analysis/sensitivity_analyses/markernull.py`
+and `scripts/test_lineage_stratified_permutation.py`.
+
+### Rule (quoted from PLAN.md)
+
+> Reading rule (fixed).
+> - The full sweep for both linkages is reported in the S10 table with the group-structure columns,
+>   whatever it shows.
+> - The manuscript's statement on correlation linkage is worded from the sweep: "significant at every
+>   K from 1 to 15" only if p < 0.05 at each of those K; otherwise the text names each K at which it
+>   fails. No claim of robustness to linkage is made if correlation linkage fails at any K <= 10.
+> - The loss of significance at high K is described through the null's freedom: the text gives the
+>   number of non-singleton groups and the log10 permutation count at the K where each linkage first
+>   fails.
+> - Every test in the sweep enters the test inventory. Whether each joins the correction family
+>   follows the S13 membership rule and is settled by the adviser from the L2 listing, not here.
+
+### Step 1. Reproduction gate: passed, 6 of 6 rows
+
+Gate: obs/null equal to three decimals; p within 3·sqrt(p(1−p)/100000) of the deposited value, or equal
+to it where the deposited value is the permutation floor 1/100001 (printed as 1.0e-05).
+
+| Deposited row (S10 Table) | obs/null deposited | obs/null here | p deposited | p here | Allowed difference | Pass |
+|---|---:|---:|---:|---:|---:|---|
+| Unrestricted (K = 1 anchor) | 0.522 | 0.522268 | 1.0e-05 (floor) | 9.99990e-06 (floor) | must be equal | yes |
+| Ward K = 5 | 0.721 | 0.720811 | 1.0e-05 (floor) | 9.99990e-06 (floor) | must be equal | yes |
+| Ward K = 8 | 0.807 | 0.807418 | 1.0e-05 (floor) | 9.99990e-06 (floor) | must be equal | yes |
+| Ward K = 10 | 0.903 | 0.903283 | 1.4e-03 | 1.419986e-03 | 3.5e-04 | yes |
+| Ward K = 15 | 0.963 | 0.963092 | 8.6e-02 | 8.586914e-02 | 2.7e-03 | yes |
+| Correlation linkage K = 15 | 0.902 | 0.901722 | 5.6e-04 | 5.599944e-04 | 2.2e-04 | yes |
+
+Beyond the gate: all 20 runs in the deposited `markernull_results.json` (Ward K = 1 to 16, correlation
+linkage K = 5, 8, 10, 15) are reproduced with max |Δ obs/null| = 2.2e-16 and max |Δp| = 0, and the
+same group sizes. The run is bit-for-bit the deposited one.
+
+### Step 2. The sweep, K = 1 to 20
+
+"log10 permutations" is the sum over groups of log10(n_g!), the number of distinct within-group label
+permutations. `fcluster` returned exactly K groups at every K for both linkages. Group membership by
+type name is in the JSON (`step2_sweep.<linkage>[].groups`).
+
+**Ward (as deposited)**
+
+| K | Group sizes | Non-singleton groups | Types in non-singleton groups | log10 permutations | obs/null | p | p < 0.05 |
+|---:|---|---:|---:|---:|---:|---:|---|
+| 1 | 35 | 1 | 35 | 40.01 | 0.522 | 1.0e-05 (floor) | yes |
+| 2 | 18, 17 | 2 | 35 | 30.36 | 0.592 | 1.0e-05 (floor) | yes |
+| 3 | 18, 9, 8 | 3 | 35 | 25.97 | 0.647 | 1.0e-05 (floor) | yes |
+| 4 | 9, 9, 9, 8 | 4 | 35 | 21.28 | 0.697 | 1.0e-05 (floor) | yes |
+| 5 | 9, 9, 8, 7, 2 | 5 | 35 | 19.73 | 0.721 | 1.0e-05 (floor) | yes |
+| 6 | 9, 8, 7, 7, 2, 2 | 6 | 35 | 18.17 | 0.782 | 1.0e-05 (floor) | yes |
+| 7 | 9, 8, 7, 7, 2, 1, 1 | 5 | 33 | 17.87 | 0.782 | 1.0e-05 (floor) | yes |
+| 8 | 9, 8, 7, 4, 3, 2, 1, 1 | 6 | 33 | 16.33 | 0.807 | 1.0e-05 (floor) | yes |
+| 9 | 9, 7, 6, 4, 3, 2, 2, 1, 1 | 7 | 33 | 14.88 | 0.852 | 2.0e-05 | yes |
+| 10 | 7, 6, 5, 4, 4, 3, 2, 2, 1, 1 | 8 | 33 | 12.78 | 0.903 | 0.0014 | yes |
+| 11 | 7, 6, 5, 4, 3, 3, 2, 2, 1, 1, 1 | 8 | 32 | 12.18 | 0.923 | 0.0050 | yes |
+| 12 | 7, 6, 5, 3, 3, 2, 2, 2, 2, 1, 1, 1 | 9 | 32 | 11.40 | 0.922 | 0.0025 | yes |
+| 13 | 7, 6, 5, 3, 2, 2, 2, 2, 2, 1, 1, 1, 1 | 9 | 31 | 10.92 | 0.932 | 0.0064 | yes |
+| 14 | 7, 6, 5, 3, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1 | 8 | 29 | 10.62 | 0.934 | 0.0080 | yes |
+| 15 | 6, 5, 4, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1 | 9 | 29 | 9.08 | 0.963 | 0.0859 | **no** |
+| 16 | 6, 5, 4, 3, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1 | 9 | 28 | 8.60 | 0.972 | 0.1517 | **no** |
+| 17 | 6, 5, 4, 3, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1 | 8 | 26 | 8.30 | 0.976 | 0.1850 | **no** |
+| 18 | 6, 5, 4, 3, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 | 7 | 24 | 8.00 | 0.984 | 0.2686 | **no** |
+| 19 | 5, 5, 4, 3, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 | 7 | 23 | 7.22 | 0.991 | 0.3652 | **no** |
+| 20 | 5, 5, 4, 3, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 | 6 | 21 | 6.92 | 0.989 | 0.3289 | **no** |
+
+**Correlation linkage (average linkage on correlation distance, as the deposited K = 15 row defines it)**
+
+| K | Group sizes | Non-singleton groups | Types in non-singleton groups | log10 permutations | obs/null | p | p < 0.05 |
+|---:|---|---:|---:|---:|---:|---:|---|
+| 1 | 35 | 1 | 35 | 40.01 | 0.522 | 1.0e-05 (floor) | yes |
+| 2 | 34, 1 | 1 | 34 | 38.47 | 0.531 | 1.0e-05 (floor) | yes |
+| 3 | 33, 1, 1 | 1 | 33 | 36.94 | 0.535 | 1.0e-05 (floor) | yes |
+| 4 | 31, 2, 1, 1 | 2 | 33 | 34.22 | 0.549 | 1.0e-05 (floor) | yes |
+| 5 | 23, 8, 2, 1, 1 | 3 | 33 | 27.32 | 0.607 | 1.0e-05 (floor) | yes |
+| 6 | 16, 8, 7, 2, 1, 1 | 4 | 33 | 21.93 | 0.705 | 1.0e-05 (floor) | yes |
+| 7 | 16, 8, 5, 2, 2, 1, 1 | 5 | 33 | 20.61 | 0.721 | 1.0e-05 (floor) | yes |
+| 8 | 16, 8, 4, 2, 2, 1, 1, 1 | 5 | 32 | 19.91 | 0.730 | 1.0e-05 (floor) | yes |
+| 9 | 15, 8, 4, 2, 2, 1, 1, 1, 1 | 5 | 31 | 18.70 | 0.739 | 1.0e-05 (floor) | yes |
+| 10 | 15, 6, 4, 2, 2, 2, 1, 1, 1, 1 | 6 | 31 | 17.26 | 0.771 | 1.0e-05 (floor) | yes |
+| 11 | 8, 7, 6, 4, 2, 2, 2, 1, 1, 1, 1 | 7 | 31 | 13.45 | 0.879 | 4.0e-05 | yes |
+| 12 | 8, 7, 6, 4, 2, 2, 1, 1, 1, 1, 1, 1 | 6 | 29 | 13.15 | 0.880 | 4.0e-05 | yes |
+| 13 | 7, 7, 6, 4, 2, 2, 1, 1, 1, 1, 1, 1, 1 | 6 | 28 | 12.24 | 0.897 | 2.5e-04 | yes |
+| 14 | 7, 7, 6, 4, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1 | 5 | 26 | 11.94 | 0.896 | 1.3e-04 | yes |
+| 15 | 7, 7, 6, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1 | 6 | 26 | 11.17 | 0.902 | 5.6e-04 | yes |
+| 16 | 7, 7, 6, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 | 5 | 24 | 10.86 | 0.915 | 0.0010 | yes |
+| 17 | 7, 6, 6, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 | 5 | 23 | 10.02 | 0.931 | 0.0046 | yes |
+| 18 | 7, 6, 6, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 | 4 | 21 | 9.72 | 0.939 | 0.0084 | yes |
+| 19 | 7, 6, 5, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 | 4 | 20 | 8.94 | 0.960 | 0.0438 | yes |
+| 20 | 7, 5, 5, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 | 4 | 19 | 8.16 | 0.967 | 0.0741 | **no** |
+
+### Inputs to the rule
+
+| | Ward | Correlation linkage |
+|---|---|---|
+| K with p < 0.05 | 1 to 14 | 1 to 19 |
+| K with p ≥ 0.05 | 15, 16, 17, 18, 19, 20 | 20 |
+| p < 0.05 at every K from 1 to 15 | no (fails at 15) | **yes** (largest p in that range: 5.6e-04 at K = 15) |
+| Fails at any K ≤ 10 | no | **no** |
+| First failing K | 15 | 20 |
+| Non-singleton groups at the first failing K | 9 (sizes 6, 5, 4, 3, 3, 2, 2, 2, 2) | 4 (sizes 7, 5, 5, 2) |
+| Types in non-singleton groups there | 29 of 35 | 19 of 35 |
+| log10 permutations there | 9.08 (1,194,393,600 permutations) | 8.16 (145,152,000 permutations) |
+| obs/null and p there | 0.963, p = 0.0859 | 0.967, p = 0.0741 |
+| Last K before it, with its log10 permutations | K = 14: 10.62, p = 0.0080 | K = 19: 8.94, p = 0.0438 |
+
+### What else the sweep shows (facts for the adviser; no rule reads them)
+
+1. **At the same K the two linkages are not nulls of the same freedom.** Correlation linkage first
+   splits off single types: at K = 2, 3 and 4 its largest group has 34, 33 and 31 types. At K = 10 its
+   largest group still has 15 types and log10 permutations is 17.26, against 12.78 for Ward. At K = 15
+   it is 11.17 against 9.08: the correlation-linkage K = 15 partition has about the freedom of Ward at
+   K = 12 to 13 (11.40 and 10.92), where Ward is also significant (p = 0.0025 and 0.0064).
+2. Read by freedom instead of by K: Ward is significant down to log10 = 10.62 and not at 9.08 or below;
+   correlation linkage is significant down to 8.94 and not at 8.16. Around log10 = 9 the two differ:
+   Ward 0.0859 at 9.08, correlation linkage 0.0438 at 8.94 and 0.0084 at 9.72.
+3. p is not monotone in K. Ward: 0.0050 at K = 11 and 0.0025 at K = 12; 0.3652 at K = 19 and 0.3289 at
+   K = 20. Correlation linkage: 2.5e-04 at K = 13 and 1.3e-04 at K = 14.
+4. The deposited S10 row for correlation linkage K = 15 prints "-" for non-singleton groups. The value
+   is 6.
+5. In none of the 40 runs was the identity permutation drawn (no null distance equal to the observed
+   one), so no p is inflated by ties with the observed value.
+
+### Step 3. What the deposited script ran, where, and the S13 rows
+
+- `markernull.py` ran Ward at K = 1 to 16 and correlation linkage at K = 5, 8, 10 and 15, each at 10,000
+  and at 100,000 permutations. All of it is in `analysis/sensitivity_analyses/markernull_results.json`
+  (keys `ward_sweep`, `correlation_linkage`).
+- S10 Table (`table_S10_markernull.csv`) prints Ward K = 1, 5, 8, 10, 15 and correlation linkage K = 15,
+  plus the lineage anchor and the monotonicity row. S5 Fig A plots Ward K = 1 to 16.
+- S13 has two rows for this analysis: **T67** (Ward K = 15: 0.963, p = 0.0859) and **T68** (the
+  monotonicity correlation, which is not a partition test). T01 is the K = 1 null at 1,000,000
+  permutations and T02 is the lineage anchor.
+- No S13 row: Ward K = 5, 8, 10 and correlation linkage K = 15 (all in S10 Table); Ward K = 2 to 4, 6,
+  7, 9, 11 to 14 and 16, and correlation linkage K = 5, 8, 10 (results JSON only).
+- New in this sweep: Ward K = 17 to 20; correlation linkage K = 1 to 4, 6, 7, 9, 11 to 14 and 16 to 20.
+- All 40 runs are listed in `l2_postsubmission_tests.csv` (rows RV2-*) for the adviser's membership
+  decision.
+
+### Verdict
+
+**RV2: gate passed (6 of 6 rows; all 20 deposited runs reproduced exactly). Correlation linkage has p < 0.05 at every K from 1 to 15, so the "significant at every K from 1 to 15" wording condition is met, and it does not fail at any K ≤ 10, so the bar on a robustness-to-linkage claim is not triggered. First failures: Ward at K = 15 (9 non-singleton groups, log10 permutations 9.08), correlation linkage at K = 20 (4 non-singleton groups, log10 permutations 8.16).**

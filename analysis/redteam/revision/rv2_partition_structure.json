@@ -1,0 +1,4512 @@
+{
+ "test": "RV2",
+ "plan": "analysis/redteam/revision/PLAN.md, section RV2",
+ "meta": {
+  "seed": 42,
+  "n_perm": 100000,
+  "n_types": 35,
+  "n_pca_dims": 33,
+  "representation": "species-averaged gene-space centroids (35 x 16,959), output/phase2/scaled_35types",
+  "linkage_definitions": {
+   "ward": "fcluster(linkage(G, method=\"ward\", metric=\"euclidean\"), t=K, criterion=\"maxclust\")",
+   "correlation": "fcluster(linkage(G, method=\"average\", metric=\"correlation\"), t=K, criterion=\"maxclust\")"
+  },
+  "numpy": "2.4.3",
+  "scipy": "1.17.1",
+  "n_workers": 8,
+  "null_run_equals_markernull_run_null": {
+   "ward_K5": {
+    "markernull_run_null": [
+     0.7207271584787195,
+     0.0004997501249375312
+    ],
+    "null_run": [
+     0.7207271584787195,
+     0.0004997501249375312
+    ],
+    "identical": true
+   },
+   "correlation_K15": {
+    "markernull_run_null": [
+     0.9016547699880478,
+     0.0014992503748125937
+    ],
+    "null_run": [
+     0.9016547699880478,
+     0.0014992503748125937
+    ],
+    "identical": true
+   }
+  }
+ },
+ "step1_reproduction_gate": {
+  "rule": "obs/null equal to three decimals; p within 3*sqrt(p(1-p)/100000) of the deposited value, or equal to it where the deposited value is the permutation floor 1/100001",
+  "permutation_floor": 9.99990000099999e-06,
+  "rows": [
+   {
+    "deposited_row": "Unrestricted (K=1 anchor)",
+    "linkage": "ward",
+    "K": 1,
+    "deposited_obs_null": "0.522",
+    "recomputed_obs_null": 0.5222676908552913,
+    "recomputed_obs_null_3dp": "0.522",
+    "obs_null_equal_to_3dp": true,
+    "deposited_p_as_printed": "1.0e-05",
+    "deposited_p_full_precision_json": 9.99990000099999e-06,
+    "recomputed_p": 9.99990000099999e-06,
+    "recomputed_p_as_printed": "1.0e-05",
+    "deposited_p_is_permutation_floor": true,
+    "tolerance_3se_from_printed_p": 0.0,
+    "tolerance_3se_from_full_precision_p": 0.0,
+    "abs_diff_vs_printed_p": 9.99990000100624e-11,
+    "abs_diff_vs_full_precision_p": 0.0,
+    "p_within_gate": true,
+    "deposited_n_nonsingleton_groups": "1",
+    "recomputed_n_nonsingleton_groups": 1
+   },
+   {
+    "deposited_row": "Marker-similarity K=5 (Ward)",
+    "linkage": "ward",
+    "K": 5,
+    "deposited_obs_null": "0.721",
+    "recomputed_obs_null": 0.7208110214078514,
+    "recomputed_obs_null_3dp": "0.721",
+    "obs_null_equal_to_3dp": true,
+    "deposited_p_as_printed": "1.0e-05",
+    "deposited_p_full_precision_json": 9.99990000099999e-06,
+    "recomputed_p": 9.99990000099999e-06,
+    "recomputed_p_as_printed": "1.0e-05",
+    "deposited_p_is_permutation_floor": true,
+    "tolerance_3se_from_printed_p": 0.0,
+    "tolerance_3se_from_full_precision_p": 0.0,
+    "abs_diff_vs_printed_p": 9.99990000100624e-11,
+    "abs_diff_vs_full_precision_p": 0.0,
+    "p_within_gate": true,
+    "deposited_n_nonsingleton_groups": "5",
+    "recomputed_n_nonsingleton_groups": 5
+   },
+   {
+    "deposited_row": "Marker-similarity K=8 (Ward)",
+    "linkage": "ward",
+    "K": 8,
+    "deposited_obs_null": "0.807",
+    "recomputed_obs_null": 0.8074183718238774,
+    "recomputed_obs_null_3dp": "0.807",
+    "obs_null_equal_to_3dp": true,
+    "deposited_p_as_printed": "1.0e-05",
+    "deposited_p_full_precision_json": 9.99990000099999e-06,
+    "recomputed_p": 9.99990000099999e-06,
+    "recomputed_p_as_printed": "1.0e-05",
+    "deposited_p_is_permutation_floor": true,
+    "tolerance_3se_from_printed_p": 0.0,
+    "tolerance_3se_from_full_precision_p": 0.0,
+    "abs_diff_vs_printed_p": 9.99990000100624e-11,
+    "abs_diff_vs_full_precision_p": 0.0,
+    "p_within_gate": true,
+    "deposited_n_nonsingleton_groups": "6",
+    "recomputed_n_nonsingleton_groups": 6
+   },
+   {
+    "deposited_row": "Marker-similarity K=10 (Ward)",
+    "linkage": "ward",
+    "K": 10,
+    "deposited_obs_null": "0.903",
+    "recomputed_obs_null": 0.9032829508776523,
+    "recomputed_obs_null_3dp": "0.903",
+    "obs_null_equal_to_3dp": true,
+    "deposited_p_as_printed": "1.4e-03",
+    "deposited_p_full_precision_json": 0.0014199858001419986,
+    "recomputed_p": 0.0014199858001419986,
+    "recomputed_p_as_printed": "1.4e-03",
+    "deposited_p_is_permutation_floor": false,
+    "tolerance_3se_from_printed_p": 0.00035471622460778423,
+    "tolerance_3se_from_full_precision_p": 0.0003572355660376573,
+    "abs_diff_vs_printed_p": 1.998580014199859e-05,
+    "abs_diff_vs_full_precision_p": 0.0,
+    "p_within_gate": true,
+    "deposited_n_nonsingleton_groups": "8",
+    "recomputed_n_nonsingleton_groups": 8
+   },
+   {
+    "deposited_row": "Marker-similarity K=15 (Ward)",
+    "linkage": "ward",
+    "K": 15,
+    "deposited_obs_null": "0.963",
+    "recomputed_obs_null": 0.9630918055960714,
+    "recomputed_obs_null_3dp": "0.963",
+    "obs_null_equal_to_3dp": true,
+    "deposited_p_as_printed": "8.6e-02",
+    "deposited_p_full_precision_json": 0.08586914130858692,
+    "recomputed_p": 0.08586914130858692,
+    "recomputed_p_as_printed": "8.6e-02",
+    "deposited_p_is_permutation_floor": false,
+    "tolerance_3se_from_printed_p": 0.0026597669070803926,
+    "tolerance_3se_from_full_precision_p": 0.002657932818781573,
+    "abs_diff_vs_printed_p": 0.00013085869141307716,
+    "abs_diff_vs_full_precision_p": 0.0,
+    "p_within_gate": true,
+    "deposited_n_nonsingleton_groups": "9",
+    "recomputed_n_nonsingleton_groups": 9
+   },
+   {
+    "deposited_row": "Marker-similarity K=15 (correlation linkage)",
+    "linkage": "correlation",
+    "K": 15,
+    "deposited_obs_null": "0.902",
+    "recomputed_obs_null": 0.9017224887218975,
+    "recomputed_obs_null_3dp": "0.902",
+    "obs_null_equal_to_3dp": true,
+    "deposited_p_as_printed": "5.6e-04",
+    "deposited_p_full_precision_json": 0.0005599944000559995,
+    "recomputed_p": 0.0005599944000559995,
+    "recomputed_p_as_printed": "5.6e-04",
+    "deposited_p_is_permutation_floor": false,
+    "tolerance_3se_from_printed_p": 0.00022443657455949553,
+    "tolerance_3se_from_full_precision_p": 0.00022443545301380416,
+    "abs_diff_vs_printed_p": 5.599944000482179e-09,
+    "abs_diff_vs_full_precision_p": 0.0,
+    "p_within_gate": true,
+    "deposited_n_nonsingleton_groups": "-",
+    "recomputed_n_nonsingleton_groups": 6
+   }
+  ],
+  "passed": true
+ },
+ "step2_sweep": {
+  "ward": [
+   {
+    "linkage": "ward",
+    "K_requested": 1,
+    "n_groups": 1,
+    "group_sizes": [
+     35
+    ],
+    "n_nonsingleton_groups": 1,
+    "n_types_in_nonsingleton_groups": 35,
+    "n_singleton_types": 0,
+    "log10_n_within_group_permutations": 40.014232648350315,
+    "n_within_group_permutations": null,
+    "obs_null": 0.5222676908552913,
+    "p": 9.99990000099999e-06,
+    "n_null_leq_observed": 0,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": true,
+    "null_median": 117.09128553563485,
+    "null_mean": 116.93949745456706,
+    "null_sd": 2.1471850453547683,
+    "null_min": 103.99729146814543,
+    "null_pct5": 113.17787977367252,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "B cell",
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "adventitial cell",
+      "basal cell",
+      "bladder urothelial cell",
+      "classical monocyte",
+      "endothelial cell",
+      "enterocyte of epithelium of large intestine",
+      "epithelial cell",
+      "fibroblast",
+      "fibroblast of cardiac tissue",
+      "granulocyte",
+      "hematopoietic precursor cell",
+      "hematopoietic stem cell",
+      "hepatocyte",
+      "intermediate monocyte",
+      "large intestine goblet cell",
+      "luminal epithelial cell of mammary gland",
+      "macrophage",
+      "mature NK T cell",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "monocyte",
+      "myeloid dendritic cell",
+      "myeloid leukocyte",
+      "natural killer cell",
+      "neutrophil",
+      "non-classical monocyte",
+      "pancreatic acinar cell",
+      "pancreatic ductal cell",
+      "plasma cell",
+      "smooth muscle cell",
+      "stromal cell"
+     ]
+    ],
+    "runtime_sec": 13.7
+   },
+   {
+    "linkage": "ward",
+    "K_requested": 2,
+    "n_groups": 2,
+    "group_sizes": [
+     18,
+     17
+    ],
+    "n_nonsingleton_groups": 2,
+    "n_types_in_nonsingleton_groups": 35,
+    "n_singleton_types": 0,
+    "log10_n_within_group_permutations": 30.357409535418505,
+    "n_within_group_permutations": null,
+    "obs_null": 0.5918118933639366,
+    "p": 9.99990000099999e-06,
+    "n_null_leq_observed": 0,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": true,
+    "null_median": 103.3318120194779,
+    "null_mean": 103.16790191006199,
+    "null_sd": 2.701060613128376,
+    "null_min": 86.65616624886496,
+    "null_pct5": 98.47979472800769,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "B cell",
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "classical monocyte",
+      "granulocyte",
+      "hematopoietic precursor cell",
+      "hematopoietic stem cell",
+      "intermediate monocyte",
+      "macrophage",
+      "mature NK T cell",
+      "monocyte",
+      "myeloid dendritic cell",
+      "myeloid leukocyte",
+      "natural killer cell",
+      "neutrophil",
+      "non-classical monocyte",
+      "plasma cell"
+     ],
+     [
+      "adventitial cell",
+      "basal cell",
+      "bladder urothelial cell",
+      "endothelial cell",
+      "enterocyte of epithelium of large intestine",
+      "epithelial cell",
+      "fibroblast",
+      "fibroblast of cardiac tissue",
+      "hepatocyte",
+      "large intestine goblet cell",
+      "luminal epithelial cell of mammary gland",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "pancreatic acinar cell",
+      "pancreatic ductal cell",
+      "smooth muscle cell",
+      "stromal cell"
+     ]
+    ],
+    "runtime_sec": 15.6
+   },
+   {
+    "linkage": "ward",
+    "K_requested": 3,
+    "n_groups": 3,
+    "group_sizes": [
+     18,
+     9,
+     8
+    ],
+    "n_nonsingleton_groups": 3,
+    "n_types_in_nonsingleton_groups": 35,
+    "n_singleton_types": 0,
+    "log10_n_within_group_permutations": 25.971624576575167,
+    "n_within_group_permutations": null,
+    "obs_null": 0.6468534417761806,
+    "p": 9.99990000099999e-06,
+    "n_null_leq_observed": 0,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": true,
+    "null_median": 94.53918208745233,
+    "null_mean": 94.44774771668213,
+    "null_sd": 2.856905844174113,
+    "null_min": 80.46278926825067,
+    "null_pct5": 89.57670994148155,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "B cell",
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "classical monocyte",
+      "granulocyte",
+      "hematopoietic precursor cell",
+      "hematopoietic stem cell",
+      "intermediate monocyte",
+      "macrophage",
+      "mature NK T cell",
+      "monocyte",
+      "myeloid dendritic cell",
+      "myeloid leukocyte",
+      "natural killer cell",
+      "neutrophil",
+      "non-classical monocyte",
+      "plasma cell"
+     ],
+     [
+      "basal cell",
+      "bladder urothelial cell",
+      "enterocyte of epithelium of large intestine",
+      "epithelial cell",
+      "hepatocyte",
+      "large intestine goblet cell",
+      "luminal epithelial cell of mammary gland",
+      "pancreatic acinar cell",
+      "pancreatic ductal cell"
+     ],
+     [
+      "adventitial cell",
+      "endothelial cell",
+      "fibroblast",
+      "fibroblast of cardiac tissue",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "smooth muscle cell",
+      "stromal cell"
+     ]
+    ],
+    "runtime_sec": 15.7
+   },
+   {
+    "linkage": "ward",
+    "K_requested": 4,
+    "n_groups": 4,
+    "group_sizes": [
+     9,
+     9,
+     9,
+     8
+    ],
+    "n_nonsingleton_groups": 4,
+    "n_types_in_nonsingleton_groups": 35,
+    "n_singleton_types": 0,
+    "log10_n_within_group_permutations": 21.28480962206785,
+    "n_within_group_permutations": null,
+    "obs_null": 0.6966702653120473,
+    "p": 9.99990000099999e-06,
+    "n_null_leq_observed": 0,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": true,
+    "null_median": 87.77896568986247,
+    "null_mean": 87.62408631394064,
+    "null_sd": 2.9968278183197294,
+    "null_min": 71.45749064126488,
+    "null_pct5": 82.46156279051435,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "B cell",
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "hematopoietic precursor cell",
+      "hematopoietic stem cell",
+      "mature NK T cell",
+      "natural killer cell",
+      "plasma cell"
+     ],
+     [
+      "basal cell",
+      "bladder urothelial cell",
+      "enterocyte of epithelium of large intestine",
+      "epithelial cell",
+      "hepatocyte",
+      "large intestine goblet cell",
+      "luminal epithelial cell of mammary gland",
+      "pancreatic acinar cell",
+      "pancreatic ductal cell"
+     ],
+     [
+      "classical monocyte",
+      "granulocyte",
+      "intermediate monocyte",
+      "macrophage",
+      "monocyte",
+      "myeloid dendritic cell",
+      "myeloid leukocyte",
+      "neutrophil",
+      "non-classical monocyte"
+     ],
+     [
+      "adventitial cell",
+      "endothelial cell",
+      "fibroblast",
+      "fibroblast of cardiac tissue",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "smooth muscle cell",
+      "stromal cell"
+     ]
+    ],
+    "runtime_sec": 15.8
+   },
+   {
+    "linkage": "ward",
+    "K_requested": 5,
+    "n_groups": 5,
+    "group_sizes": [
+     9,
+     9,
+     8,
+     7,
+     2
+    ],
+    "n_nonsingleton_groups": 5,
+    "n_types_in_nonsingleton_groups": 35,
+    "n_singleton_types": 0,
+    "log10_n_within_group_permutations": 19.728507121300563,
+    "n_within_group_permutations": null,
+    "obs_null": 0.7208110214078514,
+    "p": 9.99990000099999e-06,
+    "n_null_leq_observed": 0,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": true,
+    "null_median": 84.83915131671083,
+    "null_mean": 84.5908762295613,
+    "null_sd": 2.7133642726098697,
+    "null_min": 67.80560418905078,
+    "null_pct5": 79.7873291185623,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "B cell",
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "hematopoietic precursor cell",
+      "hematopoietic stem cell",
+      "mature NK T cell",
+      "natural killer cell",
+      "plasma cell"
+     ],
+     [
+      "classical monocyte",
+      "granulocyte",
+      "intermediate monocyte",
+      "macrophage",
+      "monocyte",
+      "myeloid dendritic cell",
+      "myeloid leukocyte",
+      "neutrophil",
+      "non-classical monocyte"
+     ],
+     [
+      "adventitial cell",
+      "endothelial cell",
+      "fibroblast",
+      "fibroblast of cardiac tissue",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "smooth muscle cell",
+      "stromal cell"
+     ],
+     [
+      "basal cell",
+      "bladder urothelial cell",
+      "enterocyte of epithelium of large intestine",
+      "epithelial cell",
+      "large intestine goblet cell",
+      "luminal epithelial cell of mammary gland",
+      "pancreatic ductal cell"
+     ],
+     [
+      "hepatocyte",
+      "pancreatic acinar cell"
+     ]
+    ],
+    "runtime_sec": 13.9
+   },
+   {
+    "linkage": "ward",
+    "K_requested": 6,
+    "n_groups": 6,
+    "group_sizes": [
+     9,
+     8,
+     7,
+     7,
+     2,
+     2
+    ],
+    "n_nonsingleton_groups": 6,
+    "n_types_in_nonsingleton_groups": 35,
+    "n_singleton_types": 0,
+    "log10_n_within_group_permutations": 18.172204620533275,
+    "n_within_group_permutations": null,
+    "obs_null": 0.7820197938938434,
+    "p": 9.99990000099999e-06,
+    "n_null_leq_observed": 0,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": true,
+    "null_median": 78.19878191507121,
+    "null_mean": 78.01917528781341,
+    "null_sd": 2.60526791667548,
+    "null_min": 64.02258125364223,
+    "null_pct5": 73.44223157245017,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "B cell",
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "hematopoietic precursor cell",
+      "hematopoietic stem cell",
+      "mature NK T cell",
+      "natural killer cell",
+      "plasma cell"
+     ],
+     [
+      "adventitial cell",
+      "endothelial cell",
+      "fibroblast",
+      "fibroblast of cardiac tissue",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "smooth muscle cell",
+      "stromal cell"
+     ],
+     [
+      "basal cell",
+      "bladder urothelial cell",
+      "enterocyte of epithelium of large intestine",
+      "epithelial cell",
+      "large intestine goblet cell",
+      "luminal epithelial cell of mammary gland",
+      "pancreatic ductal cell"
+     ],
+     [
+      "classical monocyte",
+      "intermediate monocyte",
+      "macrophage",
+      "monocyte",
+      "myeloid dendritic cell",
+      "myeloid leukocyte",
+      "non-classical monocyte"
+     ],
+     [
+      "granulocyte",
+      "neutrophil"
+     ],
+     [
+      "hepatocyte",
+      "pancreatic acinar cell"
+     ]
+    ],
+    "runtime_sec": 16.1
+   },
+   {
+    "linkage": "ward",
+    "K_requested": 7,
+    "n_groups": 7,
+    "group_sizes": [
+     9,
+     8,
+     7,
+     7,
+     2,
+     1,
+     1
+    ],
+    "n_nonsingleton_groups": 5,
+    "n_types_in_nonsingleton_groups": 33,
+    "n_singleton_types": 2,
+    "log10_n_within_group_permutations": 17.871174624869294,
+    "n_within_group_permutations": null,
+    "obs_null": 0.7816447589185443,
+    "p": 9.99990000099999e-06,
+    "n_null_leq_observed": 0,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": true,
+    "null_median": 78.23630187271092,
+    "null_mean": 78.06736035852965,
+    "null_sd": 2.58121194592397,
+    "null_min": 65.39385254538337,
+    "null_pct5": 73.54565353571145,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "B cell",
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "hematopoietic precursor cell",
+      "hematopoietic stem cell",
+      "mature NK T cell",
+      "natural killer cell",
+      "plasma cell"
+     ],
+     [
+      "adventitial cell",
+      "endothelial cell",
+      "fibroblast",
+      "fibroblast of cardiac tissue",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "smooth muscle cell",
+      "stromal cell"
+     ],
+     [
+      "basal cell",
+      "bladder urothelial cell",
+      "enterocyte of epithelium of large intestine",
+      "epithelial cell",
+      "large intestine goblet cell",
+      "luminal epithelial cell of mammary gland",
+      "pancreatic ductal cell"
+     ],
+     [
+      "classical monocyte",
+      "intermediate monocyte",
+      "macrophage",
+      "monocyte",
+      "myeloid dendritic cell",
+      "myeloid leukocyte",
+      "non-classical monocyte"
+     ],
+     [
+      "granulocyte",
+      "neutrophil"
+     ],
+     [
+      "hepatocyte"
+     ],
+     [
+      "pancreatic acinar cell"
+     ]
+    ],
+    "runtime_sec": 15.8
+   },
+   {
+    "linkage": "ward",
+    "K_requested": 8,
+    "n_groups": 8,
+    "group_sizes": [
+     9,
+     8,
+     7,
+     4,
+     3,
+     2,
+     1,
+     1
+    ],
+    "n_nonsingleton_groups": 6,
+    "n_types_in_nonsingleton_groups": 33,
+    "n_singleton_types": 2,
+    "log10_n_within_group_permutations": 16.32710658051902,
+    "n_within_group_permutations": null,
+    "obs_null": 0.8074183718238774,
+    "p": 9.99990000099999e-06,
+    "n_null_leq_observed": 0,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": true,
+    "null_median": 75.73891980911344,
+    "null_mean": 75.53815517699192,
+    "null_sd": 2.516046559378331,
+    "null_min": 62.43434863622143,
+    "null_pct5": 71.07628564181555,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "B cell",
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "hematopoietic precursor cell",
+      "hematopoietic stem cell",
+      "mature NK T cell",
+      "natural killer cell",
+      "plasma cell"
+     ],
+     [
+      "adventitial cell",
+      "endothelial cell",
+      "fibroblast",
+      "fibroblast of cardiac tissue",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "smooth muscle cell",
+      "stromal cell"
+     ],
+     [
+      "classical monocyte",
+      "intermediate monocyte",
+      "macrophage",
+      "monocyte",
+      "myeloid dendritic cell",
+      "myeloid leukocyte",
+      "non-classical monocyte"
+     ],
+     [
+      "enterocyte of epithelium of large intestine",
+      "epithelial cell",
+      "large intestine goblet cell",
+      "pancreatic ductal cell"
+     ],
+     [
+      "basal cell",
+      "bladder urothelial cell",
+      "luminal epithelial cell of mammary gland"
+     ],
+     [
+      "granulocyte",
+      "neutrophil"
+     ],
+     [
+      "hepatocyte"
+     ],
+     [
+      "pancreatic acinar cell"
+     ]
+    ],
+    "runtime_sec": 14.0
+   },
+   {
+    "linkage": "ward",
+    "K_requested": 9,
+    "n_groups": 9,
+    "group_sizes": [
+     9,
+     7,
+     6,
+     4,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "n_nonsingleton_groups": 7,
+    "n_types_in_nonsingleton_groups": 33,
+    "n_singleton_types": 2,
+    "log10_n_within_group_permutations": 14.8799485491768,
+    "n_within_group_permutations": 758487711744000,
+    "obs_null": 0.8516156742095493,
+    "p": 1.999980000199998e-05,
+    "n_null_leq_observed": 1,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": true,
+    "null_median": 71.80820781948904,
+    "null_mean": 71.67253072170776,
+    "null_sd": 2.186304433841218,
+    "null_min": 59.96607404605926,
+    "null_pct5": 67.84775864526868,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "B cell",
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "hematopoietic precursor cell",
+      "hematopoietic stem cell",
+      "mature NK T cell",
+      "natural killer cell",
+      "plasma cell"
+     ],
+     [
+      "classical monocyte",
+      "intermediate monocyte",
+      "macrophage",
+      "monocyte",
+      "myeloid dendritic cell",
+      "myeloid leukocyte",
+      "non-classical monocyte"
+     ],
+     [
+      "adventitial cell",
+      "fibroblast",
+      "fibroblast of cardiac tissue",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "stromal cell"
+     ],
+     [
+      "enterocyte of epithelium of large intestine",
+      "epithelial cell",
+      "large intestine goblet cell",
+      "pancreatic ductal cell"
+     ],
+     [
+      "basal cell",
+      "bladder urothelial cell",
+      "luminal epithelial cell of mammary gland"
+     ],
+     [
+      "endothelial cell",
+      "smooth muscle cell"
+     ],
+     [
+      "granulocyte",
+      "neutrophil"
+     ],
+     [
+      "hepatocyte"
+     ],
+     [
+      "pancreatic acinar cell"
+     ]
+    ],
+    "runtime_sec": 16.1
+   },
+   {
+    "linkage": "ward",
+    "K_requested": 10,
+    "n_groups": 10,
+    "group_sizes": [
+     7,
+     6,
+     5,
+     4,
+     4,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "n_nonsingleton_groups": 8,
+    "n_types_in_nonsingleton_groups": 33,
+    "n_singleton_types": 2,
+    "log10_n_within_group_permutations": 12.779578004059237,
+    "n_within_group_permutations": 6019743744000,
+    "obs_null": 0.9032829508776523,
+    "p": 0.0014199858001419986,
+    "n_null_leq_observed": 141,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": true,
+    "null_median": 67.70081872635348,
+    "null_mean": 67.57334327570744,
+    "null_sd": 1.8911900703545865,
+    "null_min": 57.47699593413073,
+    "null_pct5": 64.26513083859284,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "classical monocyte",
+      "intermediate monocyte",
+      "macrophage",
+      "monocyte",
+      "myeloid dendritic cell",
+      "myeloid leukocyte",
+      "non-classical monocyte"
+     ],
+     [
+      "adventitial cell",
+      "fibroblast",
+      "fibroblast of cardiac tissue",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "stromal cell"
+     ],
+     [
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "mature NK T cell",
+      "natural killer cell"
+     ],
+     [
+      "B cell",
+      "hematopoietic precursor cell",
+      "hematopoietic stem cell",
+      "plasma cell"
+     ],
+     [
+      "enterocyte of epithelium of large intestine",
+      "epithelial cell",
+      "large intestine goblet cell",
+      "pancreatic ductal cell"
+     ],
+     [
+      "basal cell",
+      "bladder urothelial cell",
+      "luminal epithelial cell of mammary gland"
+     ],
+     [
+      "endothelial cell",
+      "smooth muscle cell"
+     ],
+     [
+      "granulocyte",
+      "neutrophil"
+     ],
+     [
+      "hepatocyte"
+     ],
+     [
+      "pancreatic acinar cell"
+     ]
+    ],
+    "runtime_sec": 14.3
+   },
+   {
+    "linkage": "ward",
+    "K_requested": 11,
+    "n_groups": 11,
+    "group_sizes": [
+     7,
+     6,
+     5,
+     4,
+     3,
+     3,
+     2,
+     2,
+     1,
+     1,
+     1
+    ],
+    "n_nonsingleton_groups": 8,
+    "n_types_in_nonsingleton_groups": 32,
+    "n_singleton_types": 3,
+    "log10_n_within_group_permutations": 12.177518012731275,
+    "n_within_group_permutations": 1504935936000,
+    "obs_null": 0.922974877238509,
+    "p": 0.005049949500504995,
+    "n_null_leq_observed": 504,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": true,
+    "null_median": 66.25640288166895,
+    "null_mean": 66.1702775214059,
+    "null_sd": 1.7895824847875188,
+    "null_min": 57.23655942909759,
+    "null_pct5": 63.08587627652771,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "classical monocyte",
+      "intermediate monocyte",
+      "macrophage",
+      "monocyte",
+      "myeloid dendritic cell",
+      "myeloid leukocyte",
+      "non-classical monocyte"
+     ],
+     [
+      "adventitial cell",
+      "fibroblast",
+      "fibroblast of cardiac tissue",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "stromal cell"
+     ],
+     [
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "mature NK T cell",
+      "natural killer cell"
+     ],
+     [
+      "B cell",
+      "hematopoietic precursor cell",
+      "hematopoietic stem cell",
+      "plasma cell"
+     ],
+     [
+      "basal cell",
+      "bladder urothelial cell",
+      "luminal epithelial cell of mammary gland"
+     ],
+     [
+      "enterocyte of epithelium of large intestine",
+      "epithelial cell",
+      "large intestine goblet cell"
+     ],
+     [
+      "endothelial cell",
+      "smooth muscle cell"
+     ],
+     [
+      "granulocyte",
+      "neutrophil"
+     ],
+     [
+      "hepatocyte"
+     ],
+     [
+      "pancreatic acinar cell"
+     ],
+     [
+      "pancreatic ductal cell"
+     ]
+    ],
+    "runtime_sec": 16.3
+   },
+   {
+    "linkage": "ward",
+    "K_requested": 12,
+    "n_groups": 12,
+    "group_sizes": [
+     7,
+     6,
+     5,
+     3,
+     3,
+     2,
+     2,
+     2,
+     2,
+     1,
+     1,
+     1
+    ],
+    "n_nonsingleton_groups": 9,
+    "n_types_in_nonsingleton_groups": 32,
+    "n_singleton_types": 3,
+    "log10_n_within_group_permutations": 11.399366762347631,
+    "n_within_group_permutations": 250822656000,
+    "obs_null": 0.9221967148911533,
+    "p": 0.0024899751002489976,
+    "n_null_leq_observed": 248,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": true,
+    "null_median": 66.31231095113093,
+    "null_mean": 66.24425085826522,
+    "null_sd": 1.6948326051452622,
+    "null_min": 58.648631327256766,
+    "null_pct5": 63.34071297514929,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "classical monocyte",
+      "intermediate monocyte",
+      "macrophage",
+      "monocyte",
+      "myeloid dendritic cell",
+      "myeloid leukocyte",
+      "non-classical monocyte"
+     ],
+     [
+      "adventitial cell",
+      "fibroblast",
+      "fibroblast of cardiac tissue",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "stromal cell"
+     ],
+     [
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "mature NK T cell",
+      "natural killer cell"
+     ],
+     [
+      "basal cell",
+      "bladder urothelial cell",
+      "luminal epithelial cell of mammary gland"
+     ],
+     [
+      "enterocyte of epithelium of large intestine",
+      "epithelial cell",
+      "large intestine goblet cell"
+     ],
+     [
+      "B cell",
+      "plasma cell"
+     ],
+     [
+      "endothelial cell",
+      "smooth muscle cell"
+     ],
+     [
+      "granulocyte",
+      "neutrophil"
+     ],
+     [
+      "hematopoietic precursor cell",
+      "hematopoietic stem cell"
+     ],
+     [
+      "hepatocyte"
+     ],
+     [
+      "pancreatic acinar cell"
+     ],
+     [
+      "pancreatic ductal cell"
+     ]
+    ],
+    "runtime_sec": 16.3
+   },
+   {
+    "linkage": "ward",
+    "K_requested": 13,
+    "n_groups": 13,
+    "group_sizes": [
+     7,
+     6,
+     5,
+     3,
+     2,
+     2,
+     2,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1
+    ],
+    "n_nonsingleton_groups": 9,
+    "n_types_in_nonsingleton_groups": 31,
+    "n_singleton_types": 4,
+    "log10_n_within_group_permutations": 10.922245507627968,
+    "n_within_group_permutations": 83607552000,
+    "obs_null": 0.9321967537452067,
+    "p": 0.0064099359006409935,
+    "n_null_leq_observed": 640,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": true,
+    "null_median": 65.60095287854679,
+    "null_mean": 65.54985253545894,
+    "null_sd": 1.6797856203806754,
+    "null_min": 58.0251199575333,
+    "null_pct5": 62.70365077069841,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "classical monocyte",
+      "intermediate monocyte",
+      "macrophage",
+      "monocyte",
+      "myeloid dendritic cell",
+      "myeloid leukocyte",
+      "non-classical monocyte"
+     ],
+     [
+      "adventitial cell",
+      "fibroblast",
+      "fibroblast of cardiac tissue",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "stromal cell"
+     ],
+     [
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "mature NK T cell",
+      "natural killer cell"
+     ],
+     [
+      "enterocyte of epithelium of large intestine",
+      "epithelial cell",
+      "large intestine goblet cell"
+     ],
+     [
+      "B cell",
+      "plasma cell"
+     ],
+     [
+      "basal cell",
+      "luminal epithelial cell of mammary gland"
+     ],
+     [
+      "endothelial cell",
+      "smooth muscle cell"
+     ],
+     [
+      "granulocyte",
+      "neutrophil"
+     ],
+     [
+      "hematopoietic precursor cell",
+      "hematopoietic stem cell"
+     ],
+     [
+      "bladder urothelial cell"
+     ],
+     [
+      "hepatocyte"
+     ],
+     [
+      "pancreatic acinar cell"
+     ],
+     [
+      "pancreatic ductal cell"
+     ]
+    ],
+    "runtime_sec": 16.8
+   },
+   {
+    "linkage": "ward",
+    "K_requested": 14,
+    "n_groups": 14,
+    "group_sizes": [
+     7,
+     6,
+     5,
+     3,
+     2,
+     2,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "n_nonsingleton_groups": 8,
+    "n_types_in_nonsingleton_groups": 29,
+    "n_singleton_types": 6,
+    "log10_n_within_group_permutations": 10.621215511963987,
+    "n_within_group_permutations": 41803776000,
+    "obs_null": 0.9342967949114158,
+    "p": 0.008009919900800992,
+    "n_null_leq_observed": 800,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": true,
+    "null_median": 65.45350005377225,
+    "null_mean": 65.40356266670639,
+    "null_sd": 1.6774955810569079,
+    "null_min": 57.826322524556254,
+    "null_pct5": 62.55279723669465,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "classical monocyte",
+      "intermediate monocyte",
+      "macrophage",
+      "monocyte",
+      "myeloid dendritic cell",
+      "myeloid leukocyte",
+      "non-classical monocyte"
+     ],
+     [
+      "adventitial cell",
+      "fibroblast",
+      "fibroblast of cardiac tissue",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "stromal cell"
+     ],
+     [
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "mature NK T cell",
+      "natural killer cell"
+     ],
+     [
+      "enterocyte of epithelium of large intestine",
+      "epithelial cell",
+      "large intestine goblet cell"
+     ],
+     [
+      "B cell",
+      "plasma cell"
+     ],
+     [
+      "basal cell",
+      "luminal epithelial cell of mammary gland"
+     ],
+     [
+      "granulocyte",
+      "neutrophil"
+     ],
+     [
+      "hematopoietic precursor cell",
+      "hematopoietic stem cell"
+     ],
+     [
+      "bladder urothelial cell"
+     ],
+     [
+      "endothelial cell"
+     ],
+     [
+      "hepatocyte"
+     ],
+     [
+      "pancreatic acinar cell"
+     ],
+     [
+      "pancreatic ductal cell"
+     ],
+     [
+      "smooth muscle cell"
+     ]
+    ],
+    "runtime_sec": 16.5
+   },
+   {
+    "linkage": "ward",
+    "K_requested": 15,
+    "n_groups": 15,
+    "group_sizes": [
+     6,
+     5,
+     4,
+     3,
+     3,
+     2,
+     2,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "n_nonsingleton_groups": 9,
+    "n_types_in_nonsingleton_groups": 29,
+    "n_singleton_types": 6,
+    "log10_n_within_group_permutations": 9.077147467613711,
+    "n_within_group_permutations": 1194393600,
+    "obs_null": 0.9630918055960714,
+    "p": 0.08586914130858692,
+    "n_null_leq_observed": 8586,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": false,
+    "null_median": 63.496537880026004,
+    "null_mean": 63.469509298656156,
+    "null_sd": 1.6494029203892928,
+    "null_min": 57.00645187732233,
+    "null_pct5": 60.69026378137157,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "adventitial cell",
+      "fibroblast",
+      "fibroblast of cardiac tissue",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "stromal cell"
+     ],
+     [
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "mature NK T cell",
+      "natural killer cell"
+     ],
+     [
+      "classical monocyte",
+      "intermediate monocyte",
+      "monocyte",
+      "non-classical monocyte"
+     ],
+     [
+      "enterocyte of epithelium of large intestine",
+      "epithelial cell",
+      "large intestine goblet cell"
+     ],
+     [
+      "macrophage",
+      "myeloid dendritic cell",
+      "myeloid leukocyte"
+     ],
+     [
+      "B cell",
+      "plasma cell"
+     ],
+     [
+      "basal cell",
+      "luminal epithelial cell of mammary gland"
+     ],
+     [
+      "granulocyte",
+      "neutrophil"
+     ],
+     [
+      "hematopoietic precursor cell",
+      "hematopoietic stem cell"
+     ],
+     [
+      "bladder urothelial cell"
+     ],
+     [
+      "endothelial cell"
+     ],
+     [
+      "hepatocyte"
+     ],
+     [
+      "pancreatic acinar cell"
+     ],
+     [
+      "pancreatic ductal cell"
+     ],
+     [
+      "smooth muscle cell"
+     ]
+    ],
+    "runtime_sec": 14.3
+   },
+   {
+    "linkage": "ward",
+    "K_requested": 16,
+    "n_groups": 16,
+    "group_sizes": [
+     6,
+     5,
+     4,
+     3,
+     2,
+     2,
+     2,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "n_nonsingleton_groups": 9,
+    "n_types_in_nonsingleton_groups": 28,
+    "n_singleton_types": 7,
+    "log10_n_within_group_permutations": 8.600026212894049,
+    "n_within_group_permutations": 398131200,
+    "obs_null": 0.9724691100923292,
+    "p": 0.15172848271517284,
+    "n_null_leq_observed": 15172,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": false,
+    "null_median": 62.884254812132326,
+    "null_mean": 62.84773998283027,
+    "null_sd": 1.591760053708523,
+    "null_min": 56.85407556946778,
+    "null_pct5": 60.16356387026212,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "adventitial cell",
+      "fibroblast",
+      "fibroblast of cardiac tissue",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "stromal cell"
+     ],
+     [
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "mature NK T cell",
+      "natural killer cell"
+     ],
+     [
+      "classical monocyte",
+      "intermediate monocyte",
+      "monocyte",
+      "non-classical monocyte"
+     ],
+     [
+      "macrophage",
+      "myeloid dendritic cell",
+      "myeloid leukocyte"
+     ],
+     [
+      "B cell",
+      "plasma cell"
+     ],
+     [
+      "basal cell",
+      "luminal epithelial cell of mammary gland"
+     ],
+     [
+      "enterocyte of epithelium of large intestine",
+      "large intestine goblet cell"
+     ],
+     [
+      "granulocyte",
+      "neutrophil"
+     ],
+     [
+      "hematopoietic precursor cell",
+      "hematopoietic stem cell"
+     ],
+     [
+      "bladder urothelial cell"
+     ],
+     [
+      "endothelial cell"
+     ],
+     [
+      "epithelial cell"
+     ],
+     [
+      "hepatocyte"
+     ],
+     [
+      "pancreatic acinar cell"
+     ],
+     [
+      "pancreatic ductal cell"
+     ],
+     [
+      "smooth muscle cell"
+     ]
+    ],
+    "runtime_sec": 16.8
+   },
+   {
+    "linkage": "ward",
+    "K_requested": 17,
+    "n_groups": 17,
+    "group_sizes": [
+     6,
+     5,
+     4,
+     3,
+     2,
+     2,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "n_nonsingleton_groups": 8,
+    "n_types_in_nonsingleton_groups": 26,
+    "n_singleton_types": 9,
+    "log10_n_within_group_permutations": 8.298996217230068,
+    "n_within_group_permutations": 199065600,
+    "obs_null": 0.9761201692621153,
+    "p": 0.1849981500184998,
+    "n_null_leq_observed": 18499,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": false,
+    "null_median": 62.649043879711414,
+    "null_mean": 62.61767318745151,
+    "null_sd": 1.592327630112365,
+    "null_min": 57.144379741344274,
+    "null_pct5": 59.904566502226636,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "adventitial cell",
+      "fibroblast",
+      "fibroblast of cardiac tissue",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "stromal cell"
+     ],
+     [
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "mature NK T cell",
+      "natural killer cell"
+     ],
+     [
+      "classical monocyte",
+      "intermediate monocyte",
+      "monocyte",
+      "non-classical monocyte"
+     ],
+     [
+      "macrophage",
+      "myeloid dendritic cell",
+      "myeloid leukocyte"
+     ],
+     [
+      "basal cell",
+      "luminal epithelial cell of mammary gland"
+     ],
+     [
+      "enterocyte of epithelium of large intestine",
+      "large intestine goblet cell"
+     ],
+     [
+      "granulocyte",
+      "neutrophil"
+     ],
+     [
+      "hematopoietic precursor cell",
+      "hematopoietic stem cell"
+     ],
+     [
+      "B cell"
+     ],
+     [
+      "bladder urothelial cell"
+     ],
+     [
+      "endothelial cell"
+     ],
+     [
+      "epithelial cell"
+     ],
+     [
+      "hepatocyte"
+     ],
+     [
+      "pancreatic acinar cell"
+     ],
+     [
+      "pancreatic ductal cell"
+     ],
+     [
+      "plasma cell"
+     ],
+     [
+      "smooth muscle cell"
+     ]
+    ],
+    "runtime_sec": 16.7
+   },
+   {
+    "linkage": "ward",
+    "K_requested": 18,
+    "n_groups": 18,
+    "group_sizes": [
+     6,
+     5,
+     4,
+     3,
+     2,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "n_nonsingleton_groups": 7,
+    "n_types_in_nonsingleton_groups": 24,
+    "n_singleton_types": 11,
+    "log10_n_within_group_permutations": 7.997966221566086,
+    "n_within_group_permutations": 99532800,
+    "obs_null": 0.9843025536133909,
+    "p": 0.2685973140268597,
+    "n_null_leq_observed": 26859,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": false,
+    "null_median": 62.128250192463625,
+    "null_mean": 62.09069537874483,
+    "null_sd": 1.4856842255638911,
+    "null_min": 56.799193231220166,
+    "null_pct5": 59.584076579085924,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "adventitial cell",
+      "fibroblast",
+      "fibroblast of cardiac tissue",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "stromal cell"
+     ],
+     [
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "mature NK T cell",
+      "natural killer cell"
+     ],
+     [
+      "classical monocyte",
+      "intermediate monocyte",
+      "monocyte",
+      "non-classical monocyte"
+     ],
+     [
+      "macrophage",
+      "myeloid dendritic cell",
+      "myeloid leukocyte"
+     ],
+     [
+      "basal cell",
+      "luminal epithelial cell of mammary gland"
+     ],
+     [
+      "enterocyte of epithelium of large intestine",
+      "large intestine goblet cell"
+     ],
+     [
+      "granulocyte",
+      "neutrophil"
+     ],
+     [
+      "B cell"
+     ],
+     [
+      "bladder urothelial cell"
+     ],
+     [
+      "endothelial cell"
+     ],
+     [
+      "epithelial cell"
+     ],
+     [
+      "hematopoietic precursor cell"
+     ],
+     [
+      "hematopoietic stem cell"
+     ],
+     [
+      "hepatocyte"
+     ],
+     [
+      "pancreatic acinar cell"
+     ],
+     [
+      "pancreatic ductal cell"
+     ],
+     [
+      "plasma cell"
+     ],
+     [
+      "smooth muscle cell"
+     ]
+    ],
+    "runtime_sec": 16.6
+   },
+   {
+    "linkage": "ward",
+    "K_requested": 19,
+    "n_groups": 19,
+    "group_sizes": [
+     5,
+     5,
+     4,
+     3,
+     2,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "n_nonsingleton_groups": 7,
+    "n_types_in_nonsingleton_groups": 23,
+    "n_singleton_types": 12,
+    "log10_n_within_group_permutations": 7.219814971182442,
+    "n_within_group_permutations": 16588800,
+    "obs_null": 0.9911463636893433,
+    "p": 0.3652263477365226,
+    "n_null_leq_observed": 36522,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": false,
+    "null_median": 61.69925810789826,
+    "null_mean": 61.65807225532514,
+    "null_sd": 1.4861700668758322,
+    "null_min": 56.5482664230202,
+    "null_pct5": 59.146481623621064,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "mature NK T cell",
+      "natural killer cell"
+     ],
+     [
+      "adventitial cell",
+      "fibroblast",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "stromal cell"
+     ],
+     [
+      "classical monocyte",
+      "intermediate monocyte",
+      "monocyte",
+      "non-classical monocyte"
+     ],
+     [
+      "macrophage",
+      "myeloid dendritic cell",
+      "myeloid leukocyte"
+     ],
+     [
+      "basal cell",
+      "luminal epithelial cell of mammary gland"
+     ],
+     [
+      "enterocyte of epithelium of large intestine",
+      "large intestine goblet cell"
+     ],
+     [
+      "granulocyte",
+      "neutrophil"
+     ],
+     [
+      "B cell"
+     ],
+     [
+      "bladder urothelial cell"
+     ],
+     [
+      "endothelial cell"
+     ],
+     [
+      "epithelial cell"
+     ],
+     [
+      "fibroblast of cardiac tissue"
+     ],
+     [
+      "hematopoietic precursor cell"
+     ],
+     [
+      "hematopoietic stem cell"
+     ],
+     [
+      "hepatocyte"
+     ],
+     [
+      "pancreatic acinar cell"
+     ],
+     [
+      "pancreatic ductal cell"
+     ],
+     [
+      "plasma cell"
+     ],
+     [
+      "smooth muscle cell"
+     ]
+    ],
+    "runtime_sec": 16.5
+   },
+   {
+    "linkage": "ward",
+    "K_requested": 20,
+    "n_groups": 20,
+    "group_sizes": [
+     5,
+     5,
+     4,
+     3,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "n_nonsingleton_groups": 6,
+    "n_types_in_nonsingleton_groups": 21,
+    "n_singleton_types": 14,
+    "log10_n_within_group_permutations": 6.918784975518461,
+    "n_within_group_permutations": 8294400,
+    "obs_null": 0.9888232041490407,
+    "p": 0.3288867111328887,
+    "n_null_leq_observed": 32888,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": false,
+    "null_median": 61.844215487034916,
+    "null_mean": 61.80037317560215,
+    "null_sd": 1.4225544572338211,
+    "null_min": 57.03085895992636,
+    "null_pct5": 59.39202551717922,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "mature NK T cell",
+      "natural killer cell"
+     ],
+     [
+      "adventitial cell",
+      "fibroblast",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "stromal cell"
+     ],
+     [
+      "classical monocyte",
+      "intermediate monocyte",
+      "monocyte",
+      "non-classical monocyte"
+     ],
+     [
+      "macrophage",
+      "myeloid dendritic cell",
+      "myeloid leukocyte"
+     ],
+     [
+      "basal cell",
+      "luminal epithelial cell of mammary gland"
+     ],
+     [
+      "granulocyte",
+      "neutrophil"
+     ],
+     [
+      "B cell"
+     ],
+     [
+      "bladder urothelial cell"
+     ],
+     [
+      "endothelial cell"
+     ],
+     [
+      "enterocyte of epithelium of large intestine"
+     ],
+     [
+      "epithelial cell"
+     ],
+     [
+      "fibroblast of cardiac tissue"
+     ],
+     [
+      "hematopoietic precursor cell"
+     ],
+     [
+      "hematopoietic stem cell"
+     ],
+     [
+      "hepatocyte"
+     ],
+     [
+      "large intestine goblet cell"
+     ],
+     [
+      "pancreatic acinar cell"
+     ],
+     [
+      "pancreatic ductal cell"
+     ],
+     [
+      "plasma cell"
+     ],
+     [
+      "smooth muscle cell"
+     ]
+    ],
+    "runtime_sec": 16.4
+   }
+  ],
+  "correlation": [
+   {
+    "linkage": "correlation",
+    "K_requested": 1,
+    "n_groups": 1,
+    "group_sizes": [
+     35
+    ],
+    "n_nonsingleton_groups": 1,
+    "n_types_in_nonsingleton_groups": 35,
+    "n_singleton_types": 0,
+    "log10_n_within_group_permutations": 40.014232648350315,
+    "n_within_group_permutations": null,
+    "obs_null": 0.5222676908552913,
+    "p": 9.99990000099999e-06,
+    "n_null_leq_observed": 0,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": true,
+    "null_median": 117.09128553563485,
+    "null_mean": 116.93949745456706,
+    "null_sd": 2.1471850453547683,
+    "null_min": 103.99729146814543,
+    "null_pct5": 113.17787977367252,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "B cell",
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "adventitial cell",
+      "basal cell",
+      "bladder urothelial cell",
+      "classical monocyte",
+      "endothelial cell",
+      "enterocyte of epithelium of large intestine",
+      "epithelial cell",
+      "fibroblast",
+      "fibroblast of cardiac tissue",
+      "granulocyte",
+      "hematopoietic precursor cell",
+      "hematopoietic stem cell",
+      "hepatocyte",
+      "intermediate monocyte",
+      "large intestine goblet cell",
+      "luminal epithelial cell of mammary gland",
+      "macrophage",
+      "mature NK T cell",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "monocyte",
+      "myeloid dendritic cell",
+      "myeloid leukocyte",
+      "natural killer cell",
+      "neutrophil",
+      "non-classical monocyte",
+      "pancreatic acinar cell",
+      "pancreatic ductal cell",
+      "plasma cell",
+      "smooth muscle cell",
+      "stromal cell"
+     ]
+    ],
+    "runtime_sec": 15.9
+   },
+   {
+    "linkage": "correlation",
+    "K_requested": 2,
+    "n_groups": 2,
+    "group_sizes": [
+     34,
+     1
+    ],
+    "n_nonsingleton_groups": 1,
+    "n_types_in_nonsingleton_groups": 34,
+    "n_singleton_types": 1,
+    "log10_n_within_group_permutations": 38.47016460400004,
+    "n_within_group_permutations": null,
+    "obs_null": 0.5307152100700384,
+    "p": 9.99990000099999e-06,
+    "n_null_leq_observed": 0,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": true,
+    "null_median": 115.22751591744138,
+    "null_mean": 115.08323481056667,
+    "null_sd": 2.156163220981204,
+    "null_min": 101.72742105037177,
+    "null_pct5": 111.28846506476133,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "B cell",
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "adventitial cell",
+      "basal cell",
+      "bladder urothelial cell",
+      "classical monocyte",
+      "endothelial cell",
+      "enterocyte of epithelium of large intestine",
+      "epithelial cell",
+      "fibroblast",
+      "fibroblast of cardiac tissue",
+      "granulocyte",
+      "hematopoietic precursor cell",
+      "hematopoietic stem cell",
+      "intermediate monocyte",
+      "large intestine goblet cell",
+      "luminal epithelial cell of mammary gland",
+      "macrophage",
+      "mature NK T cell",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "monocyte",
+      "myeloid dendritic cell",
+      "myeloid leukocyte",
+      "natural killer cell",
+      "neutrophil",
+      "non-classical monocyte",
+      "pancreatic acinar cell",
+      "pancreatic ductal cell",
+      "plasma cell",
+      "smooth muscle cell",
+      "stromal cell"
+     ],
+     [
+      "hepatocyte"
+     ]
+    ],
+    "runtime_sec": 15.8
+   },
+   {
+    "linkage": "correlation",
+    "K_requested": 3,
+    "n_groups": 3,
+    "group_sizes": [
+     33,
+     1,
+     1
+    ],
+    "n_nonsingleton_groups": 1,
+    "n_types_in_nonsingleton_groups": 33,
+    "n_singleton_types": 2,
+    "log10_n_within_group_permutations": 36.93868568695778,
+    "n_within_group_permutations": null,
+    "obs_null": 0.5353354083518137,
+    "p": 9.99990000099999e-06,
+    "n_null_leq_observed": 0,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": true,
+    "null_median": 114.2330478461175,
+    "null_mean": 114.08376502461296,
+    "null_sd": 2.1490106158180886,
+    "null_min": 101.89588312228533,
+    "null_pct5": 110.31898274612212,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "B cell",
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "adventitial cell",
+      "basal cell",
+      "bladder urothelial cell",
+      "classical monocyte",
+      "endothelial cell",
+      "enterocyte of epithelium of large intestine",
+      "epithelial cell",
+      "fibroblast",
+      "fibroblast of cardiac tissue",
+      "granulocyte",
+      "hematopoietic precursor cell",
+      "hematopoietic stem cell",
+      "intermediate monocyte",
+      "large intestine goblet cell",
+      "luminal epithelial cell of mammary gland",
+      "macrophage",
+      "mature NK T cell",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "monocyte",
+      "myeloid dendritic cell",
+      "myeloid leukocyte",
+      "natural killer cell",
+      "neutrophil",
+      "non-classical monocyte",
+      "pancreatic ductal cell",
+      "plasma cell",
+      "smooth muscle cell",
+      "stromal cell"
+     ],
+     [
+      "hepatocyte"
+     ],
+     [
+      "pancreatic acinar cell"
+     ]
+    ],
+    "runtime_sec": 15.8
+   },
+   {
+    "linkage": "correlation",
+    "K_requested": 4,
+    "n_groups": 4,
+    "group_sizes": [
+     31,
+     2,
+     1,
+     1
+    ],
+    "n_nonsingleton_groups": 2,
+    "n_types_in_nonsingleton_groups": 33,
+    "n_singleton_types": 2,
+    "log10_n_within_group_permutations": 34.21605176442397,
+    "n_within_group_permutations": null,
+    "obs_null": 0.5488850845396864,
+    "p": 9.99990000099999e-06,
+    "n_null_leq_observed": 0,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": true,
+    "null_median": 111.41311184882818,
+    "null_mean": 111.2312986435885,
+    "null_sd": 2.1873337597416525,
+    "null_min": 93.93655209360134,
+    "null_pct5": 107.34305550324993,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "B cell",
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "adventitial cell",
+      "basal cell",
+      "bladder urothelial cell",
+      "classical monocyte",
+      "endothelial cell",
+      "enterocyte of epithelium of large intestine",
+      "epithelial cell",
+      "fibroblast",
+      "fibroblast of cardiac tissue",
+      "hematopoietic precursor cell",
+      "hematopoietic stem cell",
+      "intermediate monocyte",
+      "large intestine goblet cell",
+      "luminal epithelial cell of mammary gland",
+      "macrophage",
+      "mature NK T cell",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "monocyte",
+      "myeloid dendritic cell",
+      "myeloid leukocyte",
+      "natural killer cell",
+      "non-classical monocyte",
+      "pancreatic ductal cell",
+      "plasma cell",
+      "smooth muscle cell",
+      "stromal cell"
+     ],
+     [
+      "granulocyte",
+      "neutrophil"
+     ],
+     [
+      "hepatocyte"
+     ],
+     [
+      "pancreatic acinar cell"
+     ]
+    ],
+    "runtime_sec": 16.0
+   },
+   {
+    "linkage": "correlation",
+    "K_requested": 5,
+    "n_groups": 5,
+    "group_sizes": [
+     23,
+     8,
+     2,
+     1,
+     1
+    ],
+    "n_nonsingleton_groups": 3,
+    "n_types_in_nonsingleton_groups": 33,
+    "n_singleton_types": 2,
+    "log10_n_within_group_permutations": 27.319044947552882,
+    "n_within_group_permutations": null,
+    "obs_null": 0.6073397987064988,
+    "p": 9.99990000099999e-06,
+    "n_null_leq_observed": 0,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": true,
+    "null_median": 100.68991929429971,
+    "null_mean": 100.4107178143944,
+    "null_sd": 2.6554801863535884,
+    "null_min": 82.28964463334063,
+    "null_pct5": 95.60703794091646,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "B cell",
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "basal cell",
+      "bladder urothelial cell",
+      "classical monocyte",
+      "enterocyte of epithelium of large intestine",
+      "epithelial cell",
+      "hematopoietic precursor cell",
+      "hematopoietic stem cell",
+      "intermediate monocyte",
+      "large intestine goblet cell",
+      "luminal epithelial cell of mammary gland",
+      "macrophage",
+      "mature NK T cell",
+      "monocyte",
+      "myeloid dendritic cell",
+      "myeloid leukocyte",
+      "natural killer cell",
+      "non-classical monocyte",
+      "pancreatic ductal cell",
+      "plasma cell"
+     ],
+     [
+      "adventitial cell",
+      "endothelial cell",
+      "fibroblast",
+      "fibroblast of cardiac tissue",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "smooth muscle cell",
+      "stromal cell"
+     ],
+     [
+      "granulocyte",
+      "neutrophil"
+     ],
+     [
+      "hepatocyte"
+     ],
+     [
+      "pancreatic acinar cell"
+     ]
+    ],
+    "runtime_sec": 16.0
+   },
+   {
+    "linkage": "correlation",
+    "K_requested": 6,
+    "n_groups": 6,
+    "group_sizes": [
+     16,
+     8,
+     7,
+     2,
+     1,
+     1
+    ],
+    "n_nonsingleton_groups": 4,
+    "n_types_in_nonsingleton_groups": 33,
+    "n_singleton_types": 2,
+    "log10_n_within_group_permutations": 21.9296006493263,
+    "n_within_group_permutations": null,
+    "obs_null": 0.7046741790937321,
+    "p": 9.99990000099999e-06,
+    "n_null_leq_observed": 0,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": true,
+    "null_median": 86.78194423786222,
+    "null_mean": 86.59108775256568,
+    "null_sd": 2.560755311623075,
+    "null_min": 72.8000871081803,
+    "null_pct5": 82.06726900335835,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "B cell",
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "classical monocyte",
+      "hematopoietic precursor cell",
+      "hematopoietic stem cell",
+      "intermediate monocyte",
+      "macrophage",
+      "mature NK T cell",
+      "monocyte",
+      "myeloid dendritic cell",
+      "myeloid leukocyte",
+      "natural killer cell",
+      "non-classical monocyte",
+      "plasma cell"
+     ],
+     [
+      "adventitial cell",
+      "endothelial cell",
+      "fibroblast",
+      "fibroblast of cardiac tissue",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "smooth muscle cell",
+      "stromal cell"
+     ],
+     [
+      "basal cell",
+      "bladder urothelial cell",
+      "enterocyte of epithelium of large intestine",
+      "epithelial cell",
+      "large intestine goblet cell",
+      "luminal epithelial cell of mammary gland",
+      "pancreatic ductal cell"
+     ],
+     [
+      "granulocyte",
+      "neutrophil"
+     ],
+     [
+      "hepatocyte"
+     ],
+     [
+      "pancreatic acinar cell"
+     ]
+    ],
+    "runtime_sec": 16.2
+   },
+   {
+    "linkage": "correlation",
+    "K_requested": 7,
+    "n_groups": 7,
+    "group_sizes": [
+     16,
+     8,
+     5,
+     2,
+     2,
+     1,
+     1
+    ],
+    "n_nonsingleton_groups": 5,
+    "n_types_in_nonsingleton_groups": 33,
+    "n_singleton_types": 2,
+    "log10_n_within_group_permutations": 20.60738135459238,
+    "n_within_group_permutations": null,
+    "obs_null": 0.7208119383425412,
+    "p": 9.99990000099999e-06,
+    "n_null_leq_observed": 0,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": true,
+    "null_median": 84.83904339402426,
+    "null_mean": 84.63845642616268,
+    "null_sd": 2.589631316242891,
+    "null_min": 68.11672978153094,
+    "null_pct5": 80.0828831405308,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "B cell",
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "classical monocyte",
+      "hematopoietic precursor cell",
+      "hematopoietic stem cell",
+      "intermediate monocyte",
+      "macrophage",
+      "mature NK T cell",
+      "monocyte",
+      "myeloid dendritic cell",
+      "myeloid leukocyte",
+      "natural killer cell",
+      "non-classical monocyte",
+      "plasma cell"
+     ],
+     [
+      "adventitial cell",
+      "endothelial cell",
+      "fibroblast",
+      "fibroblast of cardiac tissue",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "smooth muscle cell",
+      "stromal cell"
+     ],
+     [
+      "basal cell",
+      "bladder urothelial cell",
+      "epithelial cell",
+      "luminal epithelial cell of mammary gland",
+      "pancreatic ductal cell"
+     ],
+     [
+      "enterocyte of epithelium of large intestine",
+      "large intestine goblet cell"
+     ],
+     [
+      "granulocyte",
+      "neutrophil"
+     ],
+     [
+      "hepatocyte"
+     ],
+     [
+      "pancreatic acinar cell"
+     ]
+    ],
+    "runtime_sec": 16.3
+   },
+   {
+    "linkage": "correlation",
+    "K_requested": 8,
+    "n_groups": 8,
+    "group_sizes": [
+     16,
+     8,
+     4,
+     2,
+     2,
+     1,
+     1,
+     1
+    ],
+    "n_nonsingleton_groups": 5,
+    "n_types_in_nonsingleton_groups": 32,
+    "n_singleton_types": 3,
+    "log10_n_within_group_permutations": 19.90841135025636,
+    "n_within_group_permutations": null,
+    "obs_null": 0.7300853980034586,
+    "p": 9.99990000099999e-06,
+    "n_null_leq_observed": 0,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": true,
+    "null_median": 83.76142774969442,
+    "null_mean": 83.56745918543075,
+    "null_sd": 2.5635840250314206,
+    "null_min": 69.4422195038503,
+    "null_pct5": 79.05195775458701,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "B cell",
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "classical monocyte",
+      "hematopoietic precursor cell",
+      "hematopoietic stem cell",
+      "intermediate monocyte",
+      "macrophage",
+      "mature NK T cell",
+      "monocyte",
+      "myeloid dendritic cell",
+      "myeloid leukocyte",
+      "natural killer cell",
+      "non-classical monocyte",
+      "plasma cell"
+     ],
+     [
+      "adventitial cell",
+      "endothelial cell",
+      "fibroblast",
+      "fibroblast of cardiac tissue",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "smooth muscle cell",
+      "stromal cell"
+     ],
+     [
+      "basal cell",
+      "bladder urothelial cell",
+      "epithelial cell",
+      "luminal epithelial cell of mammary gland"
+     ],
+     [
+      "enterocyte of epithelium of large intestine",
+      "large intestine goblet cell"
+     ],
+     [
+      "granulocyte",
+      "neutrophil"
+     ],
+     [
+      "hepatocyte"
+     ],
+     [
+      "pancreatic acinar cell"
+     ],
+     [
+      "pancreatic ductal cell"
+     ]
+    ],
+    "runtime_sec": 16.3
+   },
+   {
+    "linkage": "correlation",
+    "K_requested": 9,
+    "n_groups": 9,
+    "group_sizes": [
+     15,
+     8,
+     4,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1
+    ],
+    "n_nonsingleton_groups": 5,
+    "n_types_in_nonsingleton_groups": 31,
+    "n_singleton_types": 4,
+    "log10_n_within_group_permutations": 18.704291367600437,
+    "n_within_group_permutations": null,
+    "obs_null": 0.7389315676809505,
+    "p": 9.99990000099999e-06,
+    "n_null_leq_observed": 0,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": true,
+    "null_median": 82.75867210260762,
+    "null_mean": 82.52810496245972,
+    "null_sd": 2.529648240035771,
+    "null_min": 67.07055433356723,
+    "null_pct5": 78.0291190050164,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "B cell",
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "classical monocyte",
+      "hematopoietic precursor cell",
+      "intermediate monocyte",
+      "macrophage",
+      "mature NK T cell",
+      "monocyte",
+      "myeloid dendritic cell",
+      "myeloid leukocyte",
+      "natural killer cell",
+      "non-classical monocyte",
+      "plasma cell"
+     ],
+     [
+      "adventitial cell",
+      "endothelial cell",
+      "fibroblast",
+      "fibroblast of cardiac tissue",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "smooth muscle cell",
+      "stromal cell"
+     ],
+     [
+      "basal cell",
+      "bladder urothelial cell",
+      "epithelial cell",
+      "luminal epithelial cell of mammary gland"
+     ],
+     [
+      "enterocyte of epithelium of large intestine",
+      "large intestine goblet cell"
+     ],
+     [
+      "granulocyte",
+      "neutrophil"
+     ],
+     [
+      "hematopoietic stem cell"
+     ],
+     [
+      "hepatocyte"
+     ],
+     [
+      "pancreatic acinar cell"
+     ],
+     [
+      "pancreatic ductal cell"
+     ]
+    ],
+    "runtime_sec": 16.3
+   },
+   {
+    "linkage": "correlation",
+    "K_requested": 10,
+    "n_groups": 10,
+    "group_sizes": [
+     15,
+     6,
+     4,
+     2,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1
+    ],
+    "n_nonsingleton_groups": 6,
+    "n_types_in_nonsingleton_groups": 31,
+    "n_singleton_types": 4,
+    "log10_n_within_group_permutations": 17.257133336258217,
+    "n_within_group_permutations": null,
+    "obs_null": 0.7711943726696623,
+    "p": 9.99990000099999e-06,
+    "n_null_leq_observed": 0,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": true,
+    "null_median": 79.29647503038538,
+    "null_mean": 79.09816087032145,
+    "null_sd": 2.3060867761381947,
+    "null_min": 65.37329990197141,
+    "null_pct5": 75.00218478033408,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "B cell",
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "classical monocyte",
+      "hematopoietic precursor cell",
+      "intermediate monocyte",
+      "macrophage",
+      "mature NK T cell",
+      "monocyte",
+      "myeloid dendritic cell",
+      "myeloid leukocyte",
+      "natural killer cell",
+      "non-classical monocyte",
+      "plasma cell"
+     ],
+     [
+      "adventitial cell",
+      "fibroblast",
+      "fibroblast of cardiac tissue",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "stromal cell"
+     ],
+     [
+      "basal cell",
+      "bladder urothelial cell",
+      "epithelial cell",
+      "luminal epithelial cell of mammary gland"
+     ],
+     [
+      "endothelial cell",
+      "smooth muscle cell"
+     ],
+     [
+      "enterocyte of epithelium of large intestine",
+      "large intestine goblet cell"
+     ],
+     [
+      "granulocyte",
+      "neutrophil"
+     ],
+     [
+      "hematopoietic stem cell"
+     ],
+     [
+      "hepatocyte"
+     ],
+     [
+      "pancreatic acinar cell"
+     ],
+     [
+      "pancreatic ductal cell"
+     ]
+    ],
+    "runtime_sec": 16.4
+   },
+   {
+    "linkage": "correlation",
+    "K_requested": 11,
+    "n_groups": 11,
+    "group_sizes": [
+     8,
+     7,
+     6,
+     4,
+     2,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1
+    ],
+    "n_nonsingleton_groups": 7,
+    "n_types_in_nonsingleton_groups": 31,
+    "n_singleton_types": 4,
+    "log10_n_within_group_permutations": 13.448584785017813,
+    "n_within_group_permutations": 28092137472000,
+    "obs_null": 0.878502490507296,
+    "p": 3.999960000399996e-05,
+    "n_null_leq_observed": 3,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": true,
+    "null_median": 69.61049738249514,
+    "null_mean": 69.54005376232618,
+    "null_sd": 2.0296696295032937,
+    "null_min": 59.69047477980644,
+    "null_pct5": 66.07722075138025,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "B cell",
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "hematopoietic precursor cell",
+      "mature NK T cell",
+      "natural killer cell",
+      "plasma cell"
+     ],
+     [
+      "classical monocyte",
+      "intermediate monocyte",
+      "macrophage",
+      "monocyte",
+      "myeloid dendritic cell",
+      "myeloid leukocyte",
+      "non-classical monocyte"
+     ],
+     [
+      "adventitial cell",
+      "fibroblast",
+      "fibroblast of cardiac tissue",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "stromal cell"
+     ],
+     [
+      "basal cell",
+      "bladder urothelial cell",
+      "epithelial cell",
+      "luminal epithelial cell of mammary gland"
+     ],
+     [
+      "endothelial cell",
+      "smooth muscle cell"
+     ],
+     [
+      "enterocyte of epithelium of large intestine",
+      "large intestine goblet cell"
+     ],
+     [
+      "granulocyte",
+      "neutrophil"
+     ],
+     [
+      "hematopoietic stem cell"
+     ],
+     [
+      "hepatocyte"
+     ],
+     [
+      "pancreatic acinar cell"
+     ],
+     [
+      "pancreatic ductal cell"
+     ]
+    ],
+    "runtime_sec": 16.6
+   },
+   {
+    "linkage": "correlation",
+    "K_requested": 12,
+    "n_groups": 12,
+    "group_sizes": [
+     8,
+     7,
+     6,
+     4,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "n_nonsingleton_groups": 6,
+    "n_types_in_nonsingleton_groups": 29,
+    "n_singleton_types": 6,
+    "log10_n_within_group_permutations": 13.147554789353832,
+    "n_within_group_permutations": 14046068736000,
+    "obs_null": 0.880340287624588,
+    "p": 3.999960000399996e-05,
+    "n_null_leq_observed": 3,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": true,
+    "null_median": 69.4651786083561,
+    "null_mean": 69.39436460877093,
+    "null_sd": 2.0224781768767617,
+    "null_min": 60.94183906592311,
+    "null_pct5": 65.94295426873676,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "B cell",
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "hematopoietic precursor cell",
+      "mature NK T cell",
+      "natural killer cell",
+      "plasma cell"
+     ],
+     [
+      "classical monocyte",
+      "intermediate monocyte",
+      "macrophage",
+      "monocyte",
+      "myeloid dendritic cell",
+      "myeloid leukocyte",
+      "non-classical monocyte"
+     ],
+     [
+      "adventitial cell",
+      "fibroblast",
+      "fibroblast of cardiac tissue",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "stromal cell"
+     ],
+     [
+      "basal cell",
+      "bladder urothelial cell",
+      "epithelial cell",
+      "luminal epithelial cell of mammary gland"
+     ],
+     [
+      "enterocyte of epithelium of large intestine",
+      "large intestine goblet cell"
+     ],
+     [
+      "granulocyte",
+      "neutrophil"
+     ],
+     [
+      "endothelial cell"
+     ],
+     [
+      "hematopoietic stem cell"
+     ],
+     [
+      "hepatocyte"
+     ],
+     [
+      "pancreatic acinar cell"
+     ],
+     [
+      "pancreatic ductal cell"
+     ],
+     [
+      "smooth muscle cell"
+     ]
+    ],
+    "runtime_sec": 16.4
+   },
+   {
+    "linkage": "correlation",
+    "K_requested": 13,
+    "n_groups": 13,
+    "group_sizes": [
+     7,
+     7,
+     6,
+     4,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "n_nonsingleton_groups": 6,
+    "n_types_in_nonsingleton_groups": 28,
+    "n_singleton_types": 7,
+    "log10_n_within_group_permutations": 12.244464802361888,
+    "n_within_group_permutations": 1755758592000,
+    "obs_null": 0.8968113418736047,
+    "p": 0.00024999750002499977,
+    "n_null_leq_observed": 24,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": true,
+    "null_median": 68.18936431849053,
+    "null_mean": 68.15269008599309,
+    "null_sd": 1.9360534254014707,
+    "null_min": 57.89738834060804,
+    "null_pct5": 64.90033210564704,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "B cell",
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "hematopoietic precursor cell",
+      "mature NK T cell",
+      "natural killer cell"
+     ],
+     [
+      "classical monocyte",
+      "intermediate monocyte",
+      "macrophage",
+      "monocyte",
+      "myeloid dendritic cell",
+      "myeloid leukocyte",
+      "non-classical monocyte"
+     ],
+     [
+      "adventitial cell",
+      "fibroblast",
+      "fibroblast of cardiac tissue",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "stromal cell"
+     ],
+     [
+      "basal cell",
+      "bladder urothelial cell",
+      "epithelial cell",
+      "luminal epithelial cell of mammary gland"
+     ],
+     [
+      "enterocyte of epithelium of large intestine",
+      "large intestine goblet cell"
+     ],
+     [
+      "granulocyte",
+      "neutrophil"
+     ],
+     [
+      "endothelial cell"
+     ],
+     [
+      "hematopoietic stem cell"
+     ],
+     [
+      "hepatocyte"
+     ],
+     [
+      "pancreatic acinar cell"
+     ],
+     [
+      "pancreatic ductal cell"
+     ],
+     [
+      "plasma cell"
+     ],
+     [
+      "smooth muscle cell"
+     ]
+    ],
+    "runtime_sec": 16.4
+   },
+   {
+    "linkage": "correlation",
+    "K_requested": 14,
+    "n_groups": 14,
+    "group_sizes": [
+     7,
+     7,
+     6,
+     4,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "n_nonsingleton_groups": 5,
+    "n_types_in_nonsingleton_groups": 26,
+    "n_singleton_types": 9,
+    "log10_n_within_group_permutations": 11.943434806697907,
+    "n_within_group_permutations": 877879296000,
+    "obs_null": 0.8960645593962762,
+    "p": 0.00012999870001299986,
+    "n_null_leq_observed": 12,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": true,
+    "null_median": 68.2461935077261,
+    "null_mean": 68.21834614414766,
+    "null_sd": 1.9051538513699446,
+    "null_min": 59.16791520079481,
+    "null_pct5": 65.03388557890135,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "B cell",
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "hematopoietic precursor cell",
+      "mature NK T cell",
+      "natural killer cell"
+     ],
+     [
+      "classical monocyte",
+      "intermediate monocyte",
+      "macrophage",
+      "monocyte",
+      "myeloid dendritic cell",
+      "myeloid leukocyte",
+      "non-classical monocyte"
+     ],
+     [
+      "adventitial cell",
+      "fibroblast",
+      "fibroblast of cardiac tissue",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "stromal cell"
+     ],
+     [
+      "basal cell",
+      "bladder urothelial cell",
+      "epithelial cell",
+      "luminal epithelial cell of mammary gland"
+     ],
+     [
+      "granulocyte",
+      "neutrophil"
+     ],
+     [
+      "endothelial cell"
+     ],
+     [
+      "enterocyte of epithelium of large intestine"
+     ],
+     [
+      "hematopoietic stem cell"
+     ],
+     [
+      "hepatocyte"
+     ],
+     [
+      "large intestine goblet cell"
+     ],
+     [
+      "pancreatic acinar cell"
+     ],
+     [
+      "pancreatic ductal cell"
+     ],
+     [
+      "plasma cell"
+     ],
+     [
+      "smooth muscle cell"
+     ]
+    ],
+    "runtime_sec": 16.2
+   },
+   {
+    "linkage": "correlation",
+    "K_requested": 15,
+    "n_groups": 15,
+    "group_sizes": [
+     7,
+     7,
+     6,
+     2,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "n_nonsingleton_groups": 6,
+    "n_types_in_nonsingleton_groups": 26,
+    "n_singleton_types": 9,
+    "log10_n_within_group_permutations": 11.165283556314263,
+    "n_within_group_permutations": 146313216000,
+    "obs_null": 0.9017224887218975,
+    "p": 0.0005599944000559995,
+    "n_null_leq_observed": 55,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": true,
+    "null_median": 67.81797734982956,
+    "null_mean": 67.76333783652693,
+    "null_sd": 1.941299645494075,
+    "null_min": 59.52853517253763,
+    "null_pct5": 64.48413581378134,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "B cell",
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "hematopoietic precursor cell",
+      "mature NK T cell",
+      "natural killer cell"
+     ],
+     [
+      "classical monocyte",
+      "intermediate monocyte",
+      "macrophage",
+      "monocyte",
+      "myeloid dendritic cell",
+      "myeloid leukocyte",
+      "non-classical monocyte"
+     ],
+     [
+      "adventitial cell",
+      "fibroblast",
+      "fibroblast of cardiac tissue",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "stromal cell"
+     ],
+     [
+      "basal cell",
+      "luminal epithelial cell of mammary gland"
+     ],
+     [
+      "bladder urothelial cell",
+      "epithelial cell"
+     ],
+     [
+      "granulocyte",
+      "neutrophil"
+     ],
+     [
+      "endothelial cell"
+     ],
+     [
+      "enterocyte of epithelium of large intestine"
+     ],
+     [
+      "hematopoietic stem cell"
+     ],
+     [
+      "hepatocyte"
+     ],
+     [
+      "large intestine goblet cell"
+     ],
+     [
+      "pancreatic acinar cell"
+     ],
+     [
+      "pancreatic ductal cell"
+     ],
+     [
+      "plasma cell"
+     ],
+     [
+      "smooth muscle cell"
+     ]
+    ],
+    "runtime_sec": 14.0
+   },
+   {
+    "linkage": "correlation",
+    "K_requested": 16,
+    "n_groups": 16,
+    "group_sizes": [
+     7,
+     7,
+     6,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "n_nonsingleton_groups": 5,
+    "n_types_in_nonsingleton_groups": 24,
+    "n_singleton_types": 11,
+    "log10_n_within_group_permutations": 10.864253560650281,
+    "n_within_group_permutations": 73156608000,
+    "obs_null": 0.9151790993127031,
+    "p": 0.001029989700102999,
+    "n_null_leq_observed": 102,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": true,
+    "null_median": 66.82079536333305,
+    "null_mean": 66.78204089636682,
+    "null_sd": 1.7196982435910992,
+    "null_min": 58.5276955138415,
+    "null_pct5": 63.87986272892964,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "B cell",
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "hematopoietic precursor cell",
+      "mature NK T cell",
+      "natural killer cell"
+     ],
+     [
+      "classical monocyte",
+      "intermediate monocyte",
+      "macrophage",
+      "monocyte",
+      "myeloid dendritic cell",
+      "myeloid leukocyte",
+      "non-classical monocyte"
+     ],
+     [
+      "adventitial cell",
+      "fibroblast",
+      "fibroblast of cardiac tissue",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "stromal cell"
+     ],
+     [
+      "basal cell",
+      "luminal epithelial cell of mammary gland"
+     ],
+     [
+      "granulocyte",
+      "neutrophil"
+     ],
+     [
+      "bladder urothelial cell"
+     ],
+     [
+      "endothelial cell"
+     ],
+     [
+      "enterocyte of epithelium of large intestine"
+     ],
+     [
+      "epithelial cell"
+     ],
+     [
+      "hematopoietic stem cell"
+     ],
+     [
+      "hepatocyte"
+     ],
+     [
+      "large intestine goblet cell"
+     ],
+     [
+      "pancreatic acinar cell"
+     ],
+     [
+      "pancreatic ductal cell"
+     ],
+     [
+      "plasma cell"
+     ],
+     [
+      "smooth muscle cell"
+     ]
+    ],
+    "runtime_sec": 16.2
+   },
+   {
+    "linkage": "correlation",
+    "K_requested": 17,
+    "n_groups": 17,
+    "group_sizes": [
+     7,
+     6,
+     6,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "n_nonsingleton_groups": 5,
+    "n_types_in_nonsingleton_groups": 23,
+    "n_singleton_types": 12,
+    "log10_n_within_group_permutations": 10.019155520636025,
+    "n_within_group_permutations": 10450944000,
+    "obs_null": 0.9312127970039831,
+    "p": 0.004639953600463995,
+    "n_null_leq_observed": 463,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": true,
+    "null_median": 65.67026947301716,
+    "null_mean": 65.63022150357074,
+    "null_sd": 1.6200135007978824,
+    "null_min": 58.39033409741746,
+    "null_pct5": 62.88791074383302,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "classical monocyte",
+      "intermediate monocyte",
+      "macrophage",
+      "monocyte",
+      "myeloid dendritic cell",
+      "myeloid leukocyte",
+      "non-classical monocyte"
+     ],
+     [
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "hematopoietic precursor cell",
+      "mature NK T cell",
+      "natural killer cell"
+     ],
+     [
+      "adventitial cell",
+      "fibroblast",
+      "fibroblast of cardiac tissue",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "stromal cell"
+     ],
+     [
+      "basal cell",
+      "luminal epithelial cell of mammary gland"
+     ],
+     [
+      "granulocyte",
+      "neutrophil"
+     ],
+     [
+      "B cell"
+     ],
+     [
+      "bladder urothelial cell"
+     ],
+     [
+      "endothelial cell"
+     ],
+     [
+      "enterocyte of epithelium of large intestine"
+     ],
+     [
+      "epithelial cell"
+     ],
+     [
+      "hematopoietic stem cell"
+     ],
+     [
+      "hepatocyte"
+     ],
+     [
+      "large intestine goblet cell"
+     ],
+     [
+      "pancreatic acinar cell"
+     ],
+     [
+      "pancreatic ductal cell"
+     ],
+     [
+      "plasma cell"
+     ],
+     [
+      "smooth muscle cell"
+     ]
+    ],
+    "runtime_sec": 16.2
+   },
+   {
+    "linkage": "correlation",
+    "K_requested": 18,
+    "n_groups": 18,
+    "group_sizes": [
+     7,
+     6,
+     6,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "n_nonsingleton_groups": 4,
+    "n_types_in_nonsingleton_groups": 21,
+    "n_singleton_types": 14,
+    "log10_n_within_group_permutations": 9.718125524972043,
+    "n_within_group_permutations": 5225472000,
+    "obs_null": 0.9388176584393563,
+    "p": 0.008389916100838992,
+    "n_null_leq_observed": 838,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": true,
+    "null_median": 65.13830962407683,
+    "null_mean": 65.07891251137106,
+    "null_sd": 1.5483526458504568,
+    "null_min": 58.102390086660584,
+    "null_pct5": 62.436034051462045,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "classical monocyte",
+      "intermediate monocyte",
+      "macrophage",
+      "monocyte",
+      "myeloid dendritic cell",
+      "myeloid leukocyte",
+      "non-classical monocyte"
+     ],
+     [
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "hematopoietic precursor cell",
+      "mature NK T cell",
+      "natural killer cell"
+     ],
+     [
+      "adventitial cell",
+      "fibroblast",
+      "fibroblast of cardiac tissue",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "stromal cell"
+     ],
+     [
+      "basal cell",
+      "luminal epithelial cell of mammary gland"
+     ],
+     [
+      "B cell"
+     ],
+     [
+      "bladder urothelial cell"
+     ],
+     [
+      "endothelial cell"
+     ],
+     [
+      "enterocyte of epithelium of large intestine"
+     ],
+     [
+      "epithelial cell"
+     ],
+     [
+      "granulocyte"
+     ],
+     [
+      "hematopoietic stem cell"
+     ],
+     [
+      "hepatocyte"
+     ],
+     [
+      "large intestine goblet cell"
+     ],
+     [
+      "neutrophil"
+     ],
+     [
+      "pancreatic acinar cell"
+     ],
+     [
+      "pancreatic ductal cell"
+     ],
+     [
+      "plasma cell"
+     ],
+     [
+      "smooth muscle cell"
+     ]
+    ],
+    "runtime_sec": 16.0
+   },
+   {
+    "linkage": "correlation",
+    "K_requested": 19,
+    "n_groups": 19,
+    "group_sizes": [
+     7,
+     6,
+     5,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "n_nonsingleton_groups": 4,
+    "n_types_in_nonsingleton_groups": 20,
+    "n_singleton_types": 15,
+    "log10_n_within_group_permutations": 8.9399742745884,
+    "n_within_group_permutations": 870912000,
+    "obs_null": 0.9600163042538946,
+    "p": 0.043789562104378954,
+    "n_null_leq_observed": 4378,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": true,
+    "null_median": 63.69995493305759,
+    "null_mean": 63.62409297371773,
+    "null_sd": 1.3646139933482928,
+    "null_min": 57.64717664243905,
+    "null_pct5": 61.25408869867541,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "classical monocyte",
+      "intermediate monocyte",
+      "macrophage",
+      "monocyte",
+      "myeloid dendritic cell",
+      "myeloid leukocyte",
+      "non-classical monocyte"
+     ],
+     [
+      "adventitial cell",
+      "fibroblast",
+      "fibroblast of cardiac tissue",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "stromal cell"
+     ],
+     [
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "mature NK T cell",
+      "natural killer cell"
+     ],
+     [
+      "basal cell",
+      "luminal epithelial cell of mammary gland"
+     ],
+     [
+      "B cell"
+     ],
+     [
+      "bladder urothelial cell"
+     ],
+     [
+      "endothelial cell"
+     ],
+     [
+      "enterocyte of epithelium of large intestine"
+     ],
+     [
+      "epithelial cell"
+     ],
+     [
+      "granulocyte"
+     ],
+     [
+      "hematopoietic precursor cell"
+     ],
+     [
+      "hematopoietic stem cell"
+     ],
+     [
+      "hepatocyte"
+     ],
+     [
+      "large intestine goblet cell"
+     ],
+     [
+      "neutrophil"
+     ],
+     [
+      "pancreatic acinar cell"
+     ],
+     [
+      "pancreatic ductal cell"
+     ],
+     [
+      "plasma cell"
+     ],
+     [
+      "smooth muscle cell"
+     ]
+    ],
+    "runtime_sec": 11.4
+   },
+   {
+    "linkage": "correlation",
+    "K_requested": 20,
+    "n_groups": 20,
+    "group_sizes": [
+     7,
+     5,
+     5,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "n_nonsingleton_groups": 4,
+    "n_types_in_nonsingleton_groups": 19,
+    "n_singleton_types": 16,
+    "log10_n_within_group_permutations": 8.161823024204756,
+    "n_within_group_permutations": 145152000,
+    "obs_null": 0.9667503450742411,
+    "p": 0.07411925880741192,
+    "n_null_leq_observed": 7411,
+    "n_null_equal_to_observed": 0,
+    "significant_at_0.05": false,
+    "null_median": 63.256243587145946,
+    "null_mean": 63.182066903766504,
+    "null_sd": 1.3481236256897882,
+    "null_min": 57.56723574370898,
+    "null_pct5": 60.831864879673276,
+    "observed_distance": 61.15299531597359,
+    "n_perm": 100000,
+    "seed": 42,
+    "groups": [
+     [
+      "classical monocyte",
+      "intermediate monocyte",
+      "macrophage",
+      "monocyte",
+      "myeloid dendritic cell",
+      "myeloid leukocyte",
+      "non-classical monocyte"
+     ],
+     [
+      "CD4-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta T cell",
+      "T cell",
+      "mature NK T cell",
+      "natural killer cell"
+     ],
+     [
+      "adventitial cell",
+      "fibroblast",
+      "mesenchymal stem cell",
+      "mesenchymal stem cell of adipose tissue",
+      "stromal cell"
+     ],
+     [
+      "basal cell",
+      "luminal epithelial cell of mammary gland"
+     ],
+     [
+      "B cell"
+     ],
+     [
+      "bladder urothelial cell"
+     ],
+     [
+      "endothelial cell"
+     ],
+     [
+      "enterocyte of epithelium of large intestine"
+     ],
+     [
+      "epithelial cell"
+     ],
+     [
+      "fibroblast of cardiac tissue"
+     ],
+     [
+      "granulocyte"
+     ],
+     [
+      "hematopoietic precursor cell"
+     ],
+     [
+      "hematopoietic stem cell"
+     ],
+     [
+      "hepatocyte"
+     ],
+     [
+      "large intestine goblet cell"
+     ],
+     [
+      "neutrophil"
+     ],
+     [
+      "pancreatic acinar cell"
+     ],
+     [
+      "pancreatic ductal cell"
+     ],
+     [
+      "plasma cell"
+     ],
+     [
+      "smooth muscle cell"
+     ]
+    ],
+    "runtime_sec": 11.3
+   }
+  ]
+ },
+ "deposited_runs_at_full_precision": {
+  "n_configurations": 20,
+  "max_abs_diff_obs_null": 2.220446049250313e-16,
+  "max_abs_diff_p": 0.0,
+  "all_group_sizes_equal": true,
+  "rows": [
+   {
+    "linkage": "ward",
+    "K": 1,
+    "deposited_obs_null_100k": 0.5222676908552913,
+    "recomputed_obs_null": 0.5222676908552913,
+    "abs_diff_obs_null": 0.0,
+    "deposited_p_100k": 9.99990000099999e-06,
+    "recomputed_p": 9.99990000099999e-06,
+    "abs_diff_p": 0.0,
+    "group_sizes_equal": true,
+    "log10_permspace_abs_diff": 0.0,
+    "n_nonsingleton_equal": true
+   },
+   {
+    "linkage": "ward",
+    "K": 2,
+    "deposited_obs_null_100k": 0.5918118933639366,
+    "recomputed_obs_null": 0.5918118933639366,
+    "abs_diff_obs_null": 0.0,
+    "deposited_p_100k": 9.99990000099999e-06,
+    "recomputed_p": 9.99990000099999e-06,
+    "abs_diff_p": 0.0,
+    "group_sizes_equal": true,
+    "log10_permspace_abs_diff": 0.0,
+    "n_nonsingleton_equal": true
+   },
+   {
+    "linkage": "ward",
+    "K": 3,
+    "deposited_obs_null_100k": 0.6468534417761805,
+    "recomputed_obs_null": 0.6468534417761806,
+    "abs_diff_obs_null": 1.1102230246251565e-16,
+    "deposited_p_100k": 9.99990000099999e-06,
+    "recomputed_p": 9.99990000099999e-06,
+    "abs_diff_p": 0.0,
+    "group_sizes_equal": true,
+    "log10_permspace_abs_diff": 0.0,
+    "n_nonsingleton_equal": true
+   },
+   {
+    "linkage": "ward",
+    "K": 4,
+    "deposited_obs_null_100k": 0.6966702653120473,
+    "recomputed_obs_null": 0.6966702653120473,
+    "abs_diff_obs_null": 0.0,
+    "deposited_p_100k": 9.99990000099999e-06,
+    "recomputed_p": 9.99990000099999e-06,
+    "abs_diff_p": 0.0,
+    "group_sizes_equal": true,
+    "log10_permspace_abs_diff": 0.0,
+    "n_nonsingleton_equal": true
+   },
+   {
+    "linkage": "ward",
+    "K": 5,
+    "deposited_obs_null_100k": 0.7208110214078512,
+    "recomputed_obs_null": 0.7208110214078514,
+    "abs_diff_obs_null": 1.1102230246251565e-16,
+    "deposited_p_100k": 9.99990000099999e-06,
+    "recomputed_p": 9.99990000099999e-06,
+    "abs_diff_p": 0.0,
+    "group_sizes_equal": true,
+    "log10_permspace_abs_diff": 0.0,
+    "n_nonsingleton_equal": true
+   },
+   {
+    "linkage": "ward",
+    "K": 6,
+    "deposited_obs_null_100k": 0.7820197938938434,
+    "recomputed_obs_null": 0.7820197938938434,
+    "abs_diff_obs_null": 0.0,
+    "deposited_p_100k": 9.99990000099999e-06,
+    "recomputed_p": 9.99990000099999e-06,
+    "abs_diff_p": 0.0,
+    "group_sizes_equal": true,
+    "log10_permspace_abs_diff": 0.0,
+    "n_nonsingleton_equal": true
+   },
+   {
+    "linkage": "ward",
+    "K": 7,
+    "deposited_obs_null_100k": 0.7816447589185443,
+    "recomputed_obs_null": 0.7816447589185443,
+    "abs_diff_obs_null": 0.0,
+    "deposited_p_100k": 9.99990000099999e-06,
+    "recomputed_p": 9.99990000099999e-06,
+    "abs_diff_p": 0.0,
+    "group_sizes_equal": true,
+    "log10_permspace_abs_diff": 0.0,
+    "n_nonsingleton_equal": true
+   },
+   {
+    "linkage": "ward",
+    "K": 8,
+    "deposited_obs_null_100k": 0.8074183718238774,
+    "recomputed_obs_null": 0.8074183718238774,
+    "abs_diff_obs_null": 0.0,
+    "deposited_p_100k": 9.99990000099999e-06,
+    "recomputed_p": 9.99990000099999e-06,
+    "abs_diff_p": 0.0,
+    "group_sizes_equal": true,
+    "log10_permspace_abs_diff": 0.0,
+    "n_nonsingleton_equal": true
+   },
+   {
+    "linkage": "ward",
+    "K": 9,
+    "deposited_obs_null_100k": 0.8516156742095493,
+    "recomputed_obs_null": 0.8516156742095493,
+    "abs_diff_obs_null": 0.0,
+    "deposited_p_100k": 1.999980000199998e-05,
+    "recomputed_p": 1.999980000199998e-05,
+    "abs_diff_p": 0.0,
+    "group_sizes_equal": true,
+    "log10_permspace_abs_diff": 0.0,
+    "n_nonsingleton_equal": true
+   },
+   {
+    "linkage": "ward",
+    "K": 10,
+    "deposited_obs_null_100k": 0.9032829508776523,
+    "recomputed_obs_null": 0.9032829508776523,
+    "abs_diff_obs_null": 0.0,
+    "deposited_p_100k": 0.0014199858001419986,
+    "recomputed_p": 0.0014199858001419986,
+    "abs_diff_p": 0.0,
+    "group_sizes_equal": true,
+    "log10_permspace_abs_diff": 0.0,
+    "n_nonsingleton_equal": true
+   },
+   {
+    "linkage": "ward",
+    "K": 11,
+    "deposited_obs_null_100k": 0.922974877238509,
+    "recomputed_obs_null": 0.922974877238509,
+    "abs_diff_obs_null": 0.0,
+    "deposited_p_100k": 0.005049949500504995,
+    "recomputed_p": 0.005049949500504995,
+    "abs_diff_p": 0.0,
+    "group_sizes_equal": true,
+    "log10_permspace_abs_diff": 0.0,
+    "n_nonsingleton_equal": true
+   },
+   {
+    "linkage": "ward",
+    "K": 12,
+    "deposited_obs_null_100k": 0.9221967148911535,
+    "recomputed_obs_null": 0.9221967148911533,
+    "abs_diff_obs_null": 2.220446049250313e-16,
+    "deposited_p_100k": 0.0024899751002489976,
+    "recomputed_p": 0.0024899751002489976,
+    "abs_diff_p": 0.0,
+    "group_sizes_equal": true,
+    "log10_permspace_abs_diff": 0.0,
+    "n_nonsingleton_equal": true
+   },
+   {
+    "linkage": "ward",
+    "K": 13,
+    "deposited_obs_null_100k": 0.9321967537452068,
+    "recomputed_obs_null": 0.9321967537452067,
+    "abs_diff_obs_null": 1.1102230246251565e-16,
+    "deposited_p_100k": 0.0064099359006409935,
+    "recomputed_p": 0.0064099359006409935,
+    "abs_diff_p": 0.0,
+    "group_sizes_equal": true,
+    "log10_permspace_abs_diff": 0.0,
+    "n_nonsingleton_equal": true
+   },
+   {
+    "linkage": "ward",
+    "K": 14,
+    "deposited_obs_null_100k": 0.9342967949114156,
+    "recomputed_obs_null": 0.9342967949114158,
+    "abs_diff_obs_null": 2.220446049250313e-16,
+    "deposited_p_100k": 0.008009919900800992,
+    "recomputed_p": 0.008009919900800992,
+    "abs_diff_p": 0.0,
+    "group_sizes_equal": true,
+    "log10_permspace_abs_diff": 0.0,
+    "n_nonsingleton_equal": true
+   },
+   {
+    "linkage": "ward",
+    "K": 15,
+    "deposited_obs_null_100k": 0.9630918055960713,
+    "recomputed_obs_null": 0.9630918055960714,
+    "abs_diff_obs_null": 1.1102230246251565e-16,
+    "deposited_p_100k": 0.08586914130858692,
+    "recomputed_p": 0.08586914130858692,
+    "abs_diff_p": 0.0,
+    "group_sizes_equal": true,
+    "log10_permspace_abs_diff": 0.0,
+    "n_nonsingleton_equal": true
+   },
+   {
+    "linkage": "ward",
+    "K": 16,
+    "deposited_obs_null_100k": 0.9724691100923294,
+    "recomputed_obs_null": 0.9724691100923292,
+    "abs_diff_obs_null": 2.220446049250313e-16,
+    "deposited_p_100k": 0.15172848271517284,
+    "recomputed_p": 0.15172848271517284,
+    "abs_diff_p": 0.0,
+    "group_sizes_equal": true,
+    "log10_permspace_abs_diff": 0.0,
+    "n_nonsingleton_equal": true
+   },
+   {
+    "linkage": "correlation",
+    "K": 5,
+    "deposited_obs_null_100k": 0.6073397987064988,
+    "recomputed_obs_null": 0.6073397987064988,
+    "abs_diff_obs_null": 0.0,
+    "deposited_p_100k": 9.99990000099999e-06,
+    "recomputed_p": 9.99990000099999e-06,
+    "abs_diff_p": 0.0
+   },
+   {
+    "linkage": "correlation",
+    "K": 8,
+    "deposited_obs_null_100k": 0.7300853980034586,
+    "recomputed_obs_null": 0.7300853980034586,
+    "abs_diff_obs_null": 0.0,
+    "deposited_p_100k": 9.99990000099999e-06,
+    "recomputed_p": 9.99990000099999e-06,
+    "abs_diff_p": 0.0
+   },
+   {
+    "linkage": "correlation",
+    "K": 10,
+    "deposited_obs_null_100k": 0.7711943726696624,
+    "recomputed_obs_null": 0.7711943726696623,
+    "abs_diff_obs_null": 1.1102230246251565e-16,
+    "deposited_p_100k": 9.99990000099999e-06,
+    "recomputed_p": 9.99990000099999e-06,
+    "abs_diff_p": 0.0
+   },
+   {
+    "linkage": "correlation",
+    "K": 15,
+    "deposited_obs_null_100k": 0.9017224887218975,
+    "recomputed_obs_null": 0.9017224887218975,
+    "abs_diff_obs_null": 0.0,
+    "deposited_p_100k": 0.0005599944000559995,
+    "recomputed_p": 0.0005599944000559995,
+    "abs_diff_p": 0.0
+   }
+  ]
+ },
+ "step3_deposited_runs_and_s13": {
+  "deposited_script": "analysis/sensitivity_analyses/markernull.py",
+  "deposited_ward_K": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "deposited_correlation_linkage_K": [
+   5,
+   8,
+   10,
+   15
+  ],
+  "permutations_per_deposited_run": {
+   "gate": 10000,
+   "reported": 100000
+  },
+  "where": {
+   "all runs, 10k and 100k": "analysis/sensitivity_analyses/markernull_results.json (keys ward_sweep, correlation_linkage)",
+   "table rows": "docs/supplementary_materials/table_S10_markernull.csv (S10 Table)",
+   "figure": "docs/supplementary_materials/figure_S8_markernull.pdf = figures/submission/supplementary/figS5_markernull.pdf (S5 Fig A: Ward K = 1..16)"
+  },
+  "s10_table_rows": [
+   "Unrestricted (K=1 anchor)",
+   "Lineage (5 blocks, anchor)",
+   "Marker-similarity K=5 (Ward)",
+   "Marker-similarity K=8 (Ward)",
+   "Marker-similarity K=10 (Ward)",
+   "Marker-similarity K=15 (Ward)",
+   "Marker-similarity K=15 (correlation linkage)",
+   "Monotonicity: residual vs marker-distinctness (Spearman)"
+  ],
+  "deposited_K_in_s10_table": {
+   "ward": [
+    1,
+    5,
+    8,
+    10,
+    15
+   ],
+   "correlation": [
+    15
+   ]
+  },
+  "deposited_K_not_in_s10_table": {
+   "ward": [
+    2,
+    3,
+    4,
+    6,
+    7,
+    9,
+    11,
+    12,
+    13,
+    14,
+    16
+   ],
+   "correlation": [
+    5,
+    8,
+    10
+   ]
+  },
+  "s13_rows_naming_this_analysis": [
+   {
+    "ID": "T67",
+    "Category": "Global coherence",
+    "Description": "Marker-similarity-stratified null (Ward K = 15)",
+    "Test Type": "Label permutation (stratified)",
+    "n": 35,
+    "Statistic": "obs/null",
+    "Value": 0.963,
+    "Raw p": 0.0859,
+    "Bonferroni p (k=55)": 1,
+    "Status": "Confirmatory",
+    "Figure/Table": "S5 Fig A"
+   },
+   {
+    "ID": "T68",
+    "Category": "Ranking validation",
+    "Description": "Per-type residual vs marker-distinctness",
+    "Test Type": "Spearman",
+    "n": 35,
+    "Statistic": "\u03c1",
+    "Value": -0.136,
+    "Raw p": 0.4355,
+    "Bonferroni p (k=55)": 1,
+    "Status": "Exploratory",
+    "Figure/Table": "S5 Fig B"
+   }
+  ],
+  "s13_rows_for_the_two_anchor_rows_of_s10": [
+   {
+    "ID": "T01",
+    "Category": "Global coherence",
+    "Description": "Primary Procrustes coherence (human-mouse, 35 types, 1M perms)",
+    "Test Type": "Label permutation",
+    "n": 35,
+    "Statistic": "obs/null",
+    "Value": 0.522,
+    "Raw p": "< 1e-6",
+    "Bonferroni p (k=55)": "< 5.5e-5",
+    "Status": "Confirmatory",
+    "Figure/Table": "Fig 1B"
+   },
+   {
+    "ID": "T02",
+    "Category": "Global coherence",
+    "Description": "Lineage-stratified permutation (within-block labels)",
+    "Test Type": "Label permutation (stratified)",
+    "n": 35,
+    "Statistic": "obs/null",
+    "Value": 0.668,
+    "Raw p": 0.0001,
+    "Bonferroni p (k=55)": 0.0055,
+    "Status": "Confirmatory",
+    "Figure/Table": "Fig 1C"
+   }
+  ],
+  "s13_coverage": {
+   "ward K=15": "T67",
+   "monotonicity (not a partition test)": "T68",
+   "K=1 (the unrestricted null; S10 row at 100k permutations)": "T01 is the same test at 1,000,000 permutations; no row for the 100k run",
+   "lineage anchor row of S10": "T02",
+   "ward K=5, 8, 10 (S10 Table)": "no S13 row",
+   "correlation linkage K=15 (S10 Table)": "no S13 row",
+   "ward K=2-4, 6, 7, 9, 11-14, 16 and correlation linkage K=5, 8, 10 (results JSON only)": "no S13 row"
+  },
+  "new_in_this_sweep": {
+   "ward": [
+    17,
+    18,
+    19,
+    20
+   ],
+   "correlation": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    9,
+    11,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    19,
+    20
+   ]
+  }
+ },
+ "reading_rule_inputs": {
+  "ward": {
+   "K_with_p_ge_0.05": [
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "K_with_p_lt_0.05": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "first_K_with_p_ge_0.05": 15,
+   "at_first_failing_K": {
+    "K_requested": 15,
+    "n_groups": 15,
+    "group_sizes": [
+     6,
+     5,
+     4,
+     3,
+     3,
+     2,
+     2,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "n_nonsingleton_groups": 9,
+    "n_types_in_nonsingleton_groups": 29,
+    "log10_n_within_group_permutations": 9.077147467613711,
+    "n_within_group_permutations": 1194393600,
+    "obs_null": 0.9630918055960714,
+    "p": 0.08586914130858692
+   },
+   "significant_at_every_K_1_to_15": false,
+   "K_le_15_with_p_ge_0.05": [
+    15
+   ],
+   "fails_at_any_K_le_10": false,
+   "K_requested_differs_from_groups_formed": []
+  },
+  "correlation": {
+   "K_with_p_ge_0.05": [
+    20
+   ],
+   "K_with_p_lt_0.05": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "first_K_with_p_ge_0.05": 20,
+   "at_first_failing_K": {
+    "K_requested": 20,
+    "n_groups": 20,
+    "group_sizes": [
+     7,
+     5,
+     5,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "n_nonsingleton_groups": 4,
+    "n_types_in_nonsingleton_groups": 19,
+    "log10_n_within_group_permutations": 8.161823024204756,
+    "n_within_group_permutations": 145152000,
+    "obs_null": 0.9667503450742411,
+    "p": 0.07411925880741192
+   },
+   "significant_at_every_K_1_to_15": true,
+   "K_le_15_with_p_ge_0.05": [],
+   "fails_at_any_K_le_10": false,
+   "K_requested_differs_from_groups_formed": []
+  }
+ },
+ "runtime_sec": 95.2
+}
