@@ -125,3 +125,71 @@ correlation the manuscript reports as T31.
 - Fail: stop and report every difference. The primary-pair runs then need the 128 GiB cloud route
   and a separate brief.
 No manuscript claim is read from RV4.
+
+2026-11-19. Brief 4. Reading rules written by the adviser before any script below existed.
+
+## RV5: integer counts recovered from the basal-ganglia matrix (a gate)
+
+Data. ~/cellwarp_plans/cellwarp-basal-ganglia/analysis/hmba_data/aligned_log2_20250630.h5ad
+(the matrix as held in the basal-ganglia repository; 1,896,133 nuclei x 16,630 genes);
+cell_labels.parquet; analysis/hmba_meta/aligned_cell_metadata_20250630.csv.
+
+Design.
+1. Provenance. Record the file's size and sha256. State whether the basal-ganglia repository
+   records a source and a checksum for it and whether the file matches. State, from files already
+   on disk, whether the same release offers a counts file. No download.
+2. Recovery, for every nucleus, by the inversion of LOOKUPS_brief3.md L3(b): w = 2^x - 1; the
+   constant a from the two lowest levels; k for every stored value; counts = round(k).
+3. Outputs under data/revision/: a counts file (integer, same rows and columns, with per-nucleus
+   total count and genes detected) and a mirror of the basal-ganglia input holding log1p CP10K of
+   those counts, built as the primary pipeline builds its values (normalize_total(1e4), then log1p,
+   over the 16,630 aligned genes).
+
+Gate (fixed). Pass if all four hold:
+(i)   in at least 99.99% of nuclei every stored value inverts to within 0.001 of an integer >= 1;
+(ii)  in those nuclei a x (sum of k) is within 0.1% of 1,000,000;
+(iii) the recovered total and the metadata umi_count have Spearman rho >= 0.99 in human and in
+      macaque;
+(iv)  the forward transform applied to the recovered counts reproduces the stored values to
+      within 1e-4 in a random sample of 10,000 nuclei (seed 42).
+- Pass: the counts are used for everything below. Nuclei that fail (i) or (ii) are dropped and
+  reported by species and type.
+- Fail: stop and report.
+
+## RV6: every quoted basal-ganglia number, in log1p CP10K of the recovered counts
+
+Design. Repeat R3 exactly (analysis/redteam/gate3/RESULTS_gate3.md, "R3: every quoted
+basal-ganglia number", items 1 to 18): same scripts, same mirror method, same seeds, same
+permutation counts, with the RV5 log1p CP10K mirror as input. Report each item in three columns:
+the matrix as distributed; the Gate 3 mirror; the recovered counts.
+
+Reading rules (fixed).
+- General. For every item, the value under log1p CP10K of the recovered counts is the value the
+  manuscript reports. A statement of the form "in all N", "in every", "never" or "none" is kept
+  only if it holds exactly under that normalization; otherwise the manuscript gives the count
+  obtained. No statement is kept on the strength of the other two columns.
+- The replication sentence (abstract: "The decomposition replicates across three primate pairs";
+  Results: "The two-layer structure replicates in all three"). A pair replicates if, under the
+  unscaled weighting at k = 5, the post-rotation statistic exceeds its permutation null at
+  p < 0.05 and the rotation lowers the statistic (post below pre). This is the form of the primary
+  test (S13 row T30). All three pairs replicate: the sentence stays. Exactly two: it says two of
+  three and names the third. Fewer: it is removed from the abstract and the Results report what
+  was found.
+- "At every subspace dimension tested", "under both weightings", "all p < 10^-4". Restated as
+  counts over the 18 post-rotation tests and the 36 cells, whatever they are; the p printed is the
+  largest among the tests the sentence covers.
+- Where an item's verdict under the recovered counts differs from its verdict on the matrix as
+  distributed, Methods say so in one sentence that names the item.
+
+## RV7: harmonized-design concordances for the basal-ganglia arms, on the recovered counts
+
+Design. Recompute G2 and C3 (analysis/redteam/gate2/PLAN.md, "G2" and "C3") for the designs that
+use the basal-ganglia atlas, with centroids built from the RV5 log1p CP10K mirror. Everything else
+as registered. Report the Gate 2 values and the new values side by side, per measure,
+unadjusted and adjusted.
+Before running, establish by content what transform the cortex series (Jorstad) values are in,
+with the checks of LOOKUPS_brief3.md L3(b) (row sums; whether values invert to integer counts).
+If they are not log1p CP10K of counts, do not recompute them here: report it.
+
+Reading rule (fixed). G2's and C3's rules as registered in gate2/PLAN.md, applied to the new
+values. The manuscript reports the new values for the basal-ganglia designs.
