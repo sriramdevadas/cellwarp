@@ -423,3 +423,121 @@ PLAN.md does not say how the inclusion rule carries over to four columns, so bot
 ### Verdict
 
 **RV3: gate passed (−0.410, p = 0.073, n = 20). Primary recomputation ρ = −0.332, p = 0.152, n = 20, Fisher interval [−0.691, +0.157]: second branch of the rule (interval includes zero and ρ ≤ −0.30). The recomputed value −0.332 replaces −0.41 wherever it appears, including S13 row T59.**
+
+---
+
+## RV4: Layer 2 reproduction on the primary pair (a gate, not a result)
+
+Script `rv4_layer2_primary_gate.py`, output `rv4_layer2_primary_gate.json`. Run under
+`/usr/bin/time -l` with a 20 GiB watchdog inside the script.
+
+### Gate (quoted from PLAN.md)
+
+> Gate (fixed). Pass if each of the six mean S values is within 0.001 of its deposited value, each p
+> leads to the same decision at 0.05 and equals the deposited value where that is the permutation
+> floor, and 25 of 35 types have a ribosomal-protein rank-1 driver. Also report, without a gate: the
+> largest per-type |difference in S|, the number of types with the same rank-1 driver, and the
+> correlation the manuscript reports as T31.
+> - Pass: the major 3 sensitivity runs for the primary pair run on this machine, from these cells,
+>   through this script.
+> - Fail: stop and report every difference. The primary-pair runs then need the 128 GiB cloud route
+>   and a separate brief.
+> No manuscript claim is read from RV4.
+
+### Step 1. The deposited script (`scripts/t3b_ellipsoid_alignment.py`)
+
+- **Inputs, tracked and present:** `output/phase2/scaled_35types/pca_centroids_35.npz`,
+  `centroids_human_35.csv`, `centroids_mouse_35.csv`, `procrustes_results_35.json` (the 33 × 33
+  rotation), `residuals_ranked.csv`.
+- **Inputs, git-ignored and not on this machine:** `data/phase2_scaled/human_scaled.h5ad` and
+  `mouse_scaled.h5ad` (its 35-type run), `data/phase1/human_qc.h5ad` and `mouse_qc.h5ad` (its 6-type run).
+- **Outputs:** `output/mechanistic/ellipsoid_alignment/` (alignment scores, eigenvalue conservation and
+  rigidity correlations per scale; `permutation_results.json`, `cpc_genes.json`, `summary_stats.json`;
+  ten plots).
+- **Seeds:** label shuffle `RandomState(42)`, one permutation stream shared by pre and post; random
+  rotation `RandomState(43)`; 10,000 permutations each; PCA refit with the deterministic full SVD.
+- **Statistics:** within-type covariance in the 33-D joint PCA space; Krzanowski S(k)/k at k = 1, 3, 5
+  per type, before and after rotating the mouse eigenvectors by the Procrustes R; label-shuffle p for
+  the mean S (pre and post); random-rotation p for the mean post-rotation S; Spearman of per-type S
+  against the Layer 1 residual; eigenvalue-profile conservation; CPC1 back-projected to genes.
+- **Can its inputs be built from the two Gate 1 files without the original pipeline inputs? Yes for the
+  35-type run.** `human_scaled.h5ad` and `mouse_scaled.h5ad` are the 35-type cells (at most 2,000 per
+  type, log1p CP10K over the 16,959 orthologs). The Gate 1 files are rebuilds of exactly those cells,
+  with the same gene ids in the same order; everything else the run reads is tracked. **No for the
+  6-type run:** it reads the phase-1 cells, a different selection that the Gate 1 files do not hold.
+  RV4 is the 35-type run.
+
+### Step 2. How it was computed here
+
+Every statistic comes from the deposited functions, imported and not copied. One function is replaced:
+the cell loader. It reads the Gate 1 files and applies the deposited projection expression in blocks of
+4,000 cells instead of on the whole dense matrix (block size makes no difference: max |Δ| = 0 on a
+1,000-cell check in each species). Cells: human 62,708 (35 types, 571 to 2,000 per type, 24 donors),
+mouse 59,745 (35 types, 516 to 2,000 per type, 43 donors). Nothing was written outside this folder.
+
+### Step 3. Comparison with the deposited values
+
+| Mean S | Deposited | Here | \|Δ\| | Within 0.001 |
+|---|---:|---:|---:|---|
+| k = 1, pre-rotation | 0.129077 | 0.129077 | 1.9e-16 | yes |
+| k = 1, post-rotation | 0.025611 | 0.025611 | 5.6e-17 | yes |
+| k = 3, pre-rotation | 0.385024 | 0.385024 | 5.6e-17 | yes |
+| k = 3, post-rotation | 0.167141 | 0.167141 | 1.7e-16 | yes |
+| k = 5, pre-rotation | 0.482587 | 0.482587 | 1.1e-16 | yes |
+| k = 5, post-rotation | 0.229548 | 0.229548 | 1.9e-16 | yes |
+
+| Permutation p (10,000) | Deposited | Here | Deposited is the floor 1/10001 | Same decision at 0.05 | Equal where floor |
+|---|---:|---:|---|---|---|
+| Label shuffle, pre, k = 1 | 0.221178 | 0.221178 | no | yes (both n.s.) | n/a |
+| Label shuffle, pre, k = 3 | 9.999e-05 | 9.999e-05 | yes | yes | yes |
+| Label shuffle, pre, k = 5 | 9.999e-05 | 9.999e-05 | yes | yes | yes |
+| Label shuffle, post, k = 1 | 0.765123 | 0.765123 | no | yes (both n.s.) | n/a |
+| Label shuffle, post, k = 3 | 9.999e-05 | 9.999e-05 | yes | yes | yes |
+| Label shuffle, post, k = 5 | 9.999e-05 | 9.999e-05 | yes | yes | yes |
+| Random rotation, post, k = 1 (not in the gate) | 0.500650 | 0.500650 | no | yes | n/a |
+| Random rotation, post, k = 3 (not in the gate) | 0.002600 | 0.002600 | no | yes | n/a |
+| Random rotation, post, k = 5 (not in the gate) | 9.999e-05 | 9.999e-05 | yes | yes | yes |
+
+The gate is read on the six label-shuffle p-values, the script's permutation null for each of the six
+mean S. The script's second null for the post-rotation values, random rotation, is shown for
+completeness and agrees as well. All nine p-values equal the deposited ones exactly (|Δp| = 0), as do
+the null means to 13 digits.
+
+| Rank-1 CPC1 driver | Here | Deposited |
+|---|---:|---:|
+| Types with a ribosomal-protein rank-1 driver (symbol matches `^(RPL\|RPS\|Rpl\|Rps)\d`) | **25 of 35** | 25 of 35 |
+| Types with the same rank-1 driver as deposited (not gated) | 35 of 35 | |
+| Types with the same top-5 driver set as deposited | 35 of 35 | |
+
+The 25 ribosomal drivers are RPL35A (14 types), RPL39 (4), RPL10 (4), RPS8 (2) and RPS28 (1). The ten
+others are CFD (stromal cell), MACROH2A1 (hematopoietic stem cell), NAMPT (neutrophil), SSR4 (plasma
+cell), S100A4 (classical monocyte), AGR2 (large intestine goblet cell), S100A8 (monocyte), DPYD
+(intermediate monocyte), PARP8 (mature NK T cell) and FTH1 (hepatocyte), the same ten the S6 Table
+caption names.
+
+Reported without a gate:
+
+- Largest per-type |ΔS| over the 35 types × 3 k × pre and post: **2.6e-15** (non-classical monocyte,
+  k = 5, post-rotation).
+- Types with the same rank-1 driver: **35 of 35**.
+- The correlation the manuscript reports as T31 (Spearman of per-type pre-rotation S at k = 3 against
+  the Layer 1 residual, n = 35): **ρ = −0.2658, p = 0.1227**, identical to the deposited
+  `35type_rigidity_correlation.csv` (S13: −0.266, 0.123). The other five correlations in that file and
+  the eigenvalue-conservation correlation (ρ = 0.3952, p = 0.0188) are reproduced as well.
+
+Resources:
+
+| | Value |
+|---|---|
+| Wall time (`/usr/bin/time -l`, real) | 13.4 s (13.1 s inside the script) |
+| Peak resident memory (`maximum resident set size`) | 3,340,353,536 bytes = 3.11 GiB |
+| Limit | 20 GiB; not approached |
+| Of which: label shuffle 3.7 s, random rotation 4.6 s, reading and projecting the cells 3.3 s | |
+
+numpy printed "divide by zero / overflow / invalid value encountered in det" warnings from
+`np.linalg.det`. They are the spurious floating-point flags the deposited `markernull.py` already
+silences on this platform; the determinant printed is +1.0000 and every number above equals the deposit.
+
+### Verdict
+
+**RV4: gate passed. All six mean S are within 2e-16 of the deposited values, all six label-shuffle p-values are identical to the deposited ones (four at the permutation floor), and 25 of 35 types have a ribosomal-protein rank-1 driver. Pass branch: the major 3 sensitivity runs for the primary pair can run on this machine, from the Gate 1 cells, through this script (13 s, 3.1 GiB).**

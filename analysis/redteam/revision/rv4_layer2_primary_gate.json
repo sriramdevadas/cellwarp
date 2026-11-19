@@ -1,0 +1,1895 @@
+{
+ "test": "RV4",
+ "plan": "analysis/redteam/revision/PLAN.md, section RV4",
+ "step1_script_read": {
+  "script": "scripts/t3b_ellipsoid_alignment.py",
+  "seed": 42,
+  "n_perm": 10000,
+  "k_values": [
+   1,
+   3,
+   5
+  ],
+  "seeds_by_test": {
+   "label_shuffle_pre_and_post": "numpy.random.RandomState(42), one permutation stream shared by pre and post",
+   "random_rotation": "numpy.random.RandomState(43)",
+   "PCA": "svd_solver='full' (deterministic)"
+  },
+  "inputs_tracked": [
+   "output/phase2/scaled_35types/pca_centroids_35.npz",
+   "output/phase2/scaled_35types/centroids_human_35.csv",
+   "output/phase2/scaled_35types/centroids_mouse_35.csv",
+   "output/phase2/scaled_35types/procrustes_results_35.json",
+   "output/phase2/scaled_35types/residuals_ranked.csv"
+  ],
+  "inputs_not_on_this_machine": {
+   "35type": [
+    "data/phase2_scaled/human_scaled.h5ad",
+    "data/phase2_scaled/mouse_scaled.h5ad"
+   ],
+   "6type": [
+    "data/phase1/human_qc.h5ad",
+    "data/phase1/mouse_qc.h5ad"
+   ]
+  },
+  "outputs_of_the_deposited_script": "output/mechanistic/ellipsoid_alignment/: {6type,35type}_alignment_scores.csv, _eigenvalue_conservation.csv, _rigidity_correlation.csv, permutation_results.json, cpc_genes.json, summary_stats.json, ten PNG plots",
+  "statistics": [
+   "within-type covariance in the 33-D joint PCA space and its eigenvectors, per species and type",
+   "Krzanowski S(k)/k at k = 1, 3, 5 per type, before and after rotating the mouse eigenvectors by the Procrustes R",
+   "label-shuffle permutation p for the mean S, pre and post (p = (#null >= obs + 1)/(N + 1))",
+   "random-rotation p for the mean post-rotation S",
+   "Spearman of per-type S against the Layer 1 residual, with BH q",
+   "eigenvalue-profile conservation and its Spearman against the residual",
+   "CPC1 = leading eigenvector of n_h*cov_h + n_m*cov_m, back-projected to genes; top 5 by |loading|"
+  ],
+  "can_the_35type_inputs_be_built_from_the_two_gate1_files": true,
+  "why": "human_scaled.h5ad and mouse_scaled.h5ad are the 35-type cells (<= 2,000 per type, log1p CP10K over the 16,959 orthologs); the Gate 1 files are rebuilds of exactly those cells (centroid gates 2.4e-07) with the same gene ids and order; everything else is tracked",
+  "can_the_6type_inputs_be_built_from_the_two_gate1_files": false,
+  "why_not_6type": "the 6-type run reads the phase-1 cells (data/phase1/*_qc.h5ad), a different cell selection that the Gate 1 files do not contain"
+ },
+ "pca_refit": {
+  "n_components": 33,
+  "explained_variance": 0.9518457117527077,
+  "max_abs_err_vs_saved_human": 5.81756864903582e-13,
+  "max_abs_err_vs_saved_mouse": 2.7711166694643907e-13
+ },
+ "cells": {
+  "human": {
+   "file": "data/redteam_gate1/ts_primary_cells.h5ad",
+   "cells": 62708,
+   "genes": 16959,
+   "x_dtype": "float32",
+   "gene_order_equals_centroid_columns": true,
+   "types": 35,
+   "donors": 24,
+   "min_cells_per_type": 571,
+   "max_cells_per_type": 2000,
+   "block_size_check_max_abs_diff": 0.0,
+   "seconds": 2.1,
+   "max_abs_diff_projected_centroids_vs_saved_pca_centroids": 6.387037597477274e-06
+  },
+  "mouse": {
+   "file": "data/redteam_gate1/tms/tms_primary_cells.h5ad",
+   "cells": 59745,
+   "genes": 16959,
+   "x_dtype": "float32",
+   "gene_order_equals_centroid_columns": true,
+   "types": 35,
+   "donors": 43,
+   "min_cells_per_type": 516,
+   "max_cells_per_type": 2000,
+   "block_size_check_max_abs_diff": 0.0,
+   "seconds": 1.2,
+   "max_abs_diff_projected_centroids_vs_saved_pca_centroids": 4.610404033655868e-06
+  }
+ },
+ "step2_mean_S": {
+  "k=1_pre": {
+   "recomputed": 0.12907738313787814,
+   "deposited": 0.12907738313787795,
+   "abs_diff": 1.942890293094024e-16,
+   "within_0.001": true
+  },
+  "k=1_post": {
+   "recomputed": 0.02561056286125197,
+   "deposited": 0.025610562861251913,
+   "abs_diff": 5.551115123125783e-17,
+   "within_0.001": true
+  },
+  "k=3_pre": {
+   "recomputed": 0.38502424092825294,
+   "deposited": 0.3850242409282529,
+   "abs_diff": 5.551115123125783e-17,
+   "within_0.001": true
+  },
+  "k=3_post": {
+   "recomputed": 0.16714073200006233,
+   "deposited": 0.1671407320000625,
+   "abs_diff": 1.6653345369377348e-16,
+   "within_0.001": true
+  },
+  "k=5_pre": {
+   "recomputed": 0.48258716683135217,
+   "deposited": 0.4825871668313523,
+   "abs_diff": 1.1102230246251565e-16,
+   "within_0.001": true
+  },
+  "k=5_post": {
+   "recomputed": 0.22954810044309804,
+   "deposited": 0.22954810044309823,
+   "abs_diff": 1.942890293094024e-16,
+   "within_0.001": true
+  }
+ },
+ "step2_permutation_tests": {
+  "label_shuffle_pre": {
+   "enters_gate": true,
+   "all_pass": true,
+   "by_k": {
+    "k=1": {
+     "recomputed_p": 0.2211778822117788,
+     "deposited_p": 0.2211778822117788,
+     "deposited_p_is_floor": false,
+     "recomputed_p_is_floor": false,
+     "same_decision_at_0.05": true,
+     "equal_where_deposited_is_floor": true,
+     "abs_diff_p": 0.0,
+     "passes": true,
+     "recomputed_observed": 0.12907738313787814,
+     "deposited_observed": 0.12907738313787795,
+     "recomputed_null_mean": 0.11924602735241017,
+     "deposited_null_mean": 0.11924602735241005,
+     "recomputed_null_sd": 0.012797271784953827,
+     "deposited_null_sd": 0.012797271784953814,
+     "n_null_geq_observed": 2211
+    },
+    "k=3": {
+     "recomputed_p": 9.999000099990002e-05,
+     "deposited_p": 9.999000099990002e-05,
+     "deposited_p_is_floor": true,
+     "recomputed_p_is_floor": true,
+     "same_decision_at_0.05": true,
+     "equal_where_deposited_is_floor": true,
+     "abs_diff_p": 0.0,
+     "passes": true,
+     "recomputed_observed": 0.38502424092825294,
+     "deposited_observed": 0.3850242409282529,
+     "recomputed_null_mean": 0.30121762081349013,
+     "deposited_null_mean": 0.30121762081348996,
+     "recomputed_null_sd": 0.006908651728509561,
+     "deposited_null_sd": 0.0069086517285095635,
+     "n_null_geq_observed": 0
+    },
+    "k=5": {
+     "recomputed_p": 9.999000099990002e-05,
+     "deposited_p": 9.999000099990002e-05,
+     "deposited_p_is_floor": true,
+     "recomputed_p_is_floor": true,
+     "same_decision_at_0.05": true,
+     "equal_where_deposited_is_floor": true,
+     "abs_diff_p": 0.0,
+     "passes": true,
+     "recomputed_observed": 0.48258716683135217,
+     "deposited_observed": 0.4825871668313523,
+     "recomputed_null_mean": 0.3748789316092111,
+     "deposited_null_mean": 0.3748789316092112,
+     "recomputed_null_sd": 0.00840966326498927,
+     "deposited_null_sd": 0.008409663264989271,
+     "n_null_geq_observed": 0
+    }
+   }
+  },
+  "label_shuffle_post": {
+   "enters_gate": true,
+   "all_pass": true,
+   "by_k": {
+    "k=1": {
+     "recomputed_p": 0.7651234876512348,
+     "deposited_p": 0.7651234876512348,
+     "deposited_p_is_floor": false,
+     "recomputed_p_is_floor": false,
+     "same_decision_at_0.05": true,
+     "equal_where_deposited_is_floor": true,
+     "abs_diff_p": 0.0,
+     "passes": true,
+     "recomputed_observed": 0.02561056286125197,
+     "deposited_observed": 0.025610562861251913,
+     "recomputed_null_mean": 0.02963403224230504,
+     "deposited_null_mean": 0.029634032242305135,
+     "recomputed_null_sd": 0.00533115673803617,
+     "deposited_null_sd": 0.005331156738036178,
+     "n_null_geq_observed": 7651
+    },
+    "k=3": {
+     "recomputed_p": 9.999000099990002e-05,
+     "deposited_p": 9.999000099990002e-05,
+     "deposited_p_is_floor": true,
+     "recomputed_p_is_floor": true,
+     "same_decision_at_0.05": true,
+     "equal_where_deposited_is_floor": true,
+     "abs_diff_p": 0.0,
+     "passes": true,
+     "recomputed_observed": 0.16714073200006233,
+     "deposited_observed": 0.1671407320000625,
+     "recomputed_null_mean": 0.14184674710190004,
+     "deposited_null_mean": 0.14184674710190026,
+     "recomputed_null_sd": 0.0036410090320399087,
+     "deposited_null_sd": 0.003641009032039905,
+     "n_null_geq_observed": 0
+    },
+    "k=5": {
+     "recomputed_p": 9.999000099990002e-05,
+     "deposited_p": 9.999000099990002e-05,
+     "deposited_p_is_floor": true,
+     "recomputed_p_is_floor": true,
+     "same_decision_at_0.05": true,
+     "equal_where_deposited_is_floor": true,
+     "abs_diff_p": 0.0,
+     "passes": true,
+     "recomputed_observed": 0.22954810044309804,
+     "deposited_observed": 0.22954810044309823,
+     "recomputed_null_mean": 0.1800962998913366,
+     "deposited_null_mean": 0.1800962998913367,
+     "recomputed_null_sd": 0.0046415561843292175,
+     "deposited_null_sd": 0.004641556184329218,
+     "n_null_geq_observed": 0
+    }
+   }
+  },
+  "random_rotation_post": {
+   "enters_gate": false,
+   "all_pass": true,
+   "by_k": {
+    "k=1": {
+     "recomputed_p": 0.5006499350064993,
+     "deposited_p": 0.5006499350064993,
+     "deposited_p_is_floor": false,
+     "recomputed_p_is_floor": false,
+     "same_decision_at_0.05": true,
+     "equal_where_deposited_is_floor": true,
+     "abs_diff_p": 0.0,
+     "passes": true,
+     "recomputed_observed": 0.02561056286125197,
+     "deposited_observed": 0.025610562861251913,
+     "recomputed_null_mean": 0.030107150885291152,
+     "deposited_null_mean": 0.030107150885291152,
+     "recomputed_null_sd": 0.01756039097947849,
+     "deposited_null_sd": 0.017560390979478504,
+     "n_null_geq_observed": 5006
+    },
+    "k=3": {
+     "recomputed_p": 0.0025997400259974,
+     "deposited_p": 0.0025997400259974,
+     "deposited_p_is_floor": false,
+     "recomputed_p_is_floor": false,
+     "same_decision_at_0.05": true,
+     "equal_where_deposited_is_floor": true,
+     "abs_diff_p": 0.0,
+     "passes": true,
+     "recomputed_observed": 0.16714073200006233,
+     "deposited_observed": 0.1671407320000625,
+     "recomputed_null_mean": 0.09064456696113667,
+     "deposited_null_mean": 0.09064456696113668,
+     "recomputed_null_sd": 0.020425016778112287,
+     "deposited_null_sd": 0.02042501677811229,
+     "n_null_geq_observed": 25
+    },
+    "k=5": {
+     "recomputed_p": 9.999000099990002e-05,
+     "deposited_p": 9.999000099990002e-05,
+     "deposited_p_is_floor": true,
+     "recomputed_p_is_floor": true,
+     "same_decision_at_0.05": true,
+     "equal_where_deposited_is_floor": true,
+     "abs_diff_p": 0.0,
+     "passes": true,
+     "recomputed_observed": 0.22954810044309804,
+     "deposited_observed": 0.22954810044309823,
+     "recomputed_null_mean": 0.15126323835048655,
+     "deposited_null_mean": 0.1512632383504866,
+     "recomputed_null_sd": 0.018079914018599985,
+     "deposited_null_sd": 0.01807991401859999,
+     "n_null_geq_observed": 0
+    }
+   }
+  }
+ },
+ "step2_per_type_scores": {
+  "largest_abs_diff_S_pre": {
+   "value": 2.3869795029440866e-15,
+   "cell_type": "large intestine goblet cell",
+   "k": 3
+  },
+  "largest_abs_diff_S_post": {
+   "value": 2.609024107869118e-15,
+   "cell_type": "non-classical monocyte",
+   "k": 5
+  },
+  "largest_abs_diff_S_any": 2.609024107869118e-15,
+  "scores": {
+   "B cell": {
+    "k=1": {
+     "S_pre": 0.07768328761640357,
+     "S_post": 0.007634623692224507,
+     "S_pre_deposited": 0.077683287616403,
+     "S_post_deposited": 0.0076346236922242
+    },
+    "k=3": {
+     "S_pre": 0.3330893771259464,
+     "S_post": 0.1335161218331273,
+     "S_pre_deposited": 0.3330893771259466,
+     "S_post_deposited": 0.1335161218331278
+    },
+    "k=5": {
+     "S_pre": 0.5788752128651485,
+     "S_post": 0.23301184342150397,
+     "S_pre_deposited": 0.5788752128651494,
+     "S_post_deposited": 0.2330118434215037
+    }
+   },
+   "CD4-positive, alpha-beta T cell": {
+    "k=1": {
+     "S_pre": 0.11303842680976306,
+     "S_post": 7.066229071660454e-05,
+     "S_pre_deposited": 0.1130384268097632,
+     "S_post_deposited": 7.066229071663953e-05
+    },
+    "k=3": {
+     "S_pre": 0.39449681855454716,
+     "S_post": 0.16088430897377481,
+     "S_pre_deposited": 0.3944968185545477,
+     "S_post_deposited": 0.160884308973777
+    },
+    "k=5": {
+     "S_pre": 0.5617294037396379,
+     "S_post": 0.21081268016298377,
+     "S_pre_deposited": 0.5617294037396386,
+     "S_post_deposited": 0.2108126801629843
+    }
+   },
+   "CD8-positive, alpha-beta T cell": {
+    "k=1": {
+     "S_pre": 0.0887788127466743,
+     "S_post": 0.0031252284982328077,
+     "S_pre_deposited": 0.0887788127466744,
+     "S_post_deposited": 0.0031252284982328
+    },
+    "k=3": {
+     "S_pre": 0.4732252349781973,
+     "S_post": 0.17196844648317836,
+     "S_pre_deposited": 0.4732252349781988,
+     "S_post_deposited": 0.1719684464831794
+    },
+    "k=5": {
+     "S_pre": 0.4860466382337664,
+     "S_post": 0.209960285940205,
+     "S_pre_deposited": 0.4860466382337658,
+     "S_post_deposited": 0.2099602859402058
+    }
+   },
+   "T cell": {
+    "k=1": {
+     "S_pre": 0.23153067588369752,
+     "S_post": 0.004931179163380384,
+     "S_pre_deposited": 0.2315306758836974,
+     "S_post_deposited": 0.0049311791633803
+    },
+    "k=3": {
+     "S_pre": 0.3184101239225652,
+     "S_post": 0.17273606584122891,
+     "S_pre_deposited": 0.318410123922565,
+     "S_post_deposited": 0.1727360658412291
+    },
+    "k=5": {
+     "S_pre": 0.47825740902222647,
+     "S_post": 0.204947638500861,
+     "S_pre_deposited": 0.4782574090222256,
+     "S_post_deposited": 0.204947638500862
+    }
+   },
+   "adventitial cell": {
+    "k=1": {
+     "S_pre": 0.08004606741078236,
+     "S_post": 0.07308107716978728,
+     "S_pre_deposited": 0.0800460674107822,
+     "S_post_deposited": 0.0730810771697867
+    },
+    "k=3": {
+     "S_pre": 0.506504598285446,
+     "S_post": 0.18141310726535684,
+     "S_pre_deposited": 0.506504598285446,
+     "S_post_deposited": 0.181413107265356
+    },
+    "k=5": {
+     "S_pre": 0.6113101152876256,
+     "S_post": 0.21025361791761216,
+     "S_pre_deposited": 0.6113101152876261,
+     "S_post_deposited": 0.2102536179176121
+    }
+   },
+   "basal cell": {
+    "k=1": {
+     "S_pre": 0.11132166261990005,
+     "S_post": 0.00030293309806002757,
+     "S_pre_deposited": 0.1113216626198999,
+     "S_post_deposited": 0.0003029330980599
+    },
+    "k=3": {
+     "S_pre": 0.33089495334002117,
+     "S_post": 0.08023283173592,
+     "S_pre_deposited": 0.3308949533400215,
+     "S_post_deposited": 0.0802328317359199
+    },
+    "k=5": {
+     "S_pre": 0.4781664292040396,
+     "S_post": 0.1934899392441061,
+     "S_pre_deposited": 0.4781664292040404,
+     "S_post_deposited": 0.1934899392441051
+    }
+   },
+   "bladder urothelial cell": {
+    "k=1": {
+     "S_pre": 0.044291590018404055,
+     "S_post": 0.001227444138249193,
+     "S_pre_deposited": 0.044291590018404,
+     "S_post_deposited": 0.0012274441382491
+    },
+    "k=3": {
+     "S_pre": 0.3329372361288319,
+     "S_post": 0.12023868708005359,
+     "S_pre_deposited": 0.3329372361288321,
+     "S_post_deposited": 0.1202386870800542
+    },
+    "k=5": {
+     "S_pre": 0.5485749149541932,
+     "S_post": 0.1514879430319603,
+     "S_pre_deposited": 0.5485749149541921,
+     "S_post_deposited": 0.1514879430319603
+    }
+   },
+   "classical monocyte": {
+    "k=1": {
+     "S_pre": 0.14008313778518078,
+     "S_post": 0.1260939525721169,
+     "S_pre_deposited": 0.1400831377851803,
+     "S_post_deposited": 0.1260939525721151
+    },
+    "k=3": {
+     "S_pre": 0.2629666219096582,
+     "S_post": 0.17836673440727044,
+     "S_pre_deposited": 0.2629666219096578,
+     "S_post_deposited": 0.1783667344072703
+    },
+    "k=5": {
+     "S_pre": 0.3348024361554555,
+     "S_post": 0.27867933184671684,
+     "S_pre_deposited": 0.3348024361554552,
+     "S_post_deposited": 0.2786793318467178
+    }
+   },
+   "endothelial cell": {
+    "k=1": {
+     "S_pre": 0.33428533668540245,
+     "S_post": 0.04086962547974141,
+     "S_pre_deposited": 0.3342853366854021,
+     "S_post_deposited": 0.0408696254797407
+    },
+    "k=3": {
+     "S_pre": 0.40725678420935824,
+     "S_post": 0.13136396682163504,
+     "S_pre_deposited": 0.4072567842093584,
+     "S_post_deposited": 0.1313639668216343
+    },
+    "k=5": {
+     "S_pre": 0.5580370334432025,
+     "S_post": 0.25203219809845645,
+     "S_pre_deposited": 0.5580370334432022,
+     "S_post_deposited": 0.2520321980984564
+    }
+   },
+   "enterocyte of epithelium of large intestine": {
+    "k=1": {
+     "S_pre": 0.16288379651823454,
+     "S_post": 0.03323898919766987,
+     "S_pre_deposited": 0.1628837965182331,
+     "S_post_deposited": 0.0332389891976694
+    },
+    "k=3": {
+     "S_pre": 0.46339030728742975,
+     "S_post": 0.23373185096549176,
+     "S_pre_deposited": 0.4633903072874299,
+     "S_post_deposited": 0.2337318509654916
+    },
+    "k=5": {
+     "S_pre": 0.645945225281284,
+     "S_post": 0.31119956056454545,
+     "S_pre_deposited": 0.6459452252812852,
+     "S_post_deposited": 0.311199560564543
+    }
+   },
+   "epithelial cell": {
+    "k=1": {
+     "S_pre": 0.23250726201944324,
+     "S_post": 0.01319416041290461,
+     "S_pre_deposited": 0.2325072620194431,
+     "S_post_deposited": 0.0131941604129043
+    },
+    "k=3": {
+     "S_pre": 0.2858480419331853,
+     "S_post": 0.14898622636097114,
+     "S_pre_deposited": 0.2858480419331847,
+     "S_post_deposited": 0.1489862263609727
+    },
+    "k=5": {
+     "S_pre": 0.3776838011886106,
+     "S_post": 0.155535457079424,
+     "S_pre_deposited": 0.3776838011886106,
+     "S_post_deposited": 0.1555354570794253
+    }
+   },
+   "fibroblast": {
+    "k=1": {
+     "S_pre": 0.03299395336531575,
+     "S_post": 0.0029449373236421442,
+     "S_pre_deposited": 0.032993953365316,
+     "S_post_deposited": 0.0029449373236422
+    },
+    "k=3": {
+     "S_pre": 0.35785652386388894,
+     "S_post": 0.09067165972492154,
+     "S_pre_deposited": 0.3578565238638893,
+     "S_post_deposited": 0.0906716597249213
+    },
+    "k=5": {
+     "S_pre": 0.577163992783831,
+     "S_post": 0.21741617511484518,
+     "S_pre_deposited": 0.5771639927838305,
+     "S_post_deposited": 0.2174161751148438
+    }
+   },
+   "fibroblast of cardiac tissue": {
+    "k=1": {
+     "S_pre": 0.1807568750128379,
+     "S_post": 0.00035775482751920307,
+     "S_pre_deposited": 0.1807568750128379,
+     "S_post_deposited": 0.0003577548275192
+    },
+    "k=3": {
+     "S_pre": 0.40677942669127476,
+     "S_post": 0.18646264810603194,
+     "S_pre_deposited": 0.4067794266912746,
+     "S_post_deposited": 0.1864626481060314
+    },
+    "k=5": {
+     "S_pre": 0.5796145770314718,
+     "S_post": 0.2709195569014297,
+     "S_pre_deposited": 0.5796145770314721,
+     "S_post_deposited": 0.2709195569014296
+    }
+   },
+   "granulocyte": {
+    "k=1": {
+     "S_pre": 0.1937186167529193,
+     "S_post": 0.015217818851272623,
+     "S_pre_deposited": 0.1937186167529191,
+     "S_post_deposited": 0.0152178188512731
+    },
+    "k=3": {
+     "S_pre": 0.1816511337561636,
+     "S_post": 0.18236731026640962,
+     "S_pre_deposited": 0.1816511337561635,
+     "S_post_deposited": 0.1823673102664092
+    },
+    "k=5": {
+     "S_pre": 0.3132895624125046,
+     "S_post": 0.2239952308423759,
+     "S_pre_deposited": 0.313289562412505,
+     "S_post_deposited": 0.2239952308423768
+    }
+   },
+   "hematopoietic precursor cell": {
+    "k=1": {
+     "S_pre": 0.0196304318251306,
+     "S_post": 0.0001284540791800223,
+     "S_pre_deposited": 0.0196304318251304,
+     "S_post_deposited": 0.0001284540791799
+    },
+    "k=3": {
+     "S_pre": 0.3017488273335334,
+     "S_post": 0.21734034210171874,
+     "S_pre_deposited": 0.3017488273335328,
+     "S_post_deposited": 0.2173403421017179
+    },
+    "k=5": {
+     "S_pre": 0.3883606388820076,
+     "S_post": 0.2401058978906417,
+     "S_pre_deposited": 0.3883606388820073,
+     "S_post_deposited": 0.2401058978906418
+    }
+   },
+   "hematopoietic stem cell": {
+    "k=1": {
+     "S_pre": 0.08344346838319901,
+     "S_post": 0.024903340917580733,
+     "S_pre_deposited": 0.0834434683831993,
+     "S_post_deposited": 0.024903340917581
+    },
+    "k=3": {
+     "S_pre": 0.597022964657022,
+     "S_post": 0.0934694437444857,
+     "S_pre_deposited": 0.5970229646570216,
+     "S_post_deposited": 0.093469443744486
+    },
+    "k=5": {
+     "S_pre": 0.6212898227909115,
+     "S_post": 0.22018041053896834,
+     "S_pre_deposited": 0.6212898227909122,
+     "S_post_deposited": 0.2201804105389694
+    }
+   },
+   "hepatocyte": {
+    "k=1": {
+     "S_pre": 0.05980306461779426,
+     "S_post": 0.0128543639877945,
+     "S_pre_deposited": 0.0598030646177943,
+     "S_post_deposited": 0.0128543639877949
+    },
+    "k=3": {
+     "S_pre": 0.48661998391311995,
+     "S_post": 0.18085552750359013,
+     "S_pre_deposited": 0.4866199839131187,
+     "S_post_deposited": 0.18085552750359
+    },
+    "k=5": {
+     "S_pre": 0.5238149691606349,
+     "S_post": 0.23825667232587677,
+     "S_pre_deposited": 0.5238149691606344,
+     "S_post_deposited": 0.238256672325875
+    }
+   },
+   "intermediate monocyte": {
+    "k=1": {
+     "S_pre": 0.0730552095089528,
+     "S_post": 0.02871517846343738,
+     "S_pre_deposited": 0.0730552095089529,
+     "S_post_deposited": 0.028715178463437
+    },
+    "k=3": {
+     "S_pre": 0.32418850136467586,
+     "S_post": 0.17318017871322636,
+     "S_pre_deposited": 0.3241885013646752,
+     "S_post_deposited": 0.1731801787132277
+    },
+    "k=5": {
+     "S_pre": 0.2884188503862234,
+     "S_post": 0.2808774840314306,
+     "S_pre_deposited": 0.2884188503862233,
+     "S_post_deposited": 0.2808774840314306
+    }
+   },
+   "large intestine goblet cell": {
+    "k=1": {
+     "S_pre": 0.23249745143084316,
+     "S_post": 0.09698945511158115,
+     "S_pre_deposited": 0.2324974514308417,
+     "S_post_deposited": 0.0969894551115799
+    },
+    "k=3": {
+     "S_pre": 0.4081339074432675,
+     "S_post": 0.17416086750675022,
+     "S_pre_deposited": 0.4081339074432651,
+     "S_post_deposited": 0.1741608675067495
+    },
+    "k=5": {
+     "S_pre": 0.5294003802872846,
+     "S_post": 0.26261853149444486,
+     "S_pre_deposited": 0.5294003802872855,
+     "S_post_deposited": 0.2626185314944448
+    }
+   },
+   "luminal epithelial cell of mammary gland": {
+    "k=1": {
+     "S_pre": 0.08824357960397633,
+     "S_post": 0.0019047807366422095,
+     "S_pre_deposited": 0.0882435796039765,
+     "S_post_deposited": 0.0019047807366422
+    },
+    "k=3": {
+     "S_pre": 0.411735862842959,
+     "S_post": 0.1450307676798883,
+     "S_pre_deposited": 0.4117358628429594,
+     "S_post_deposited": 0.1450307676798895
+    },
+    "k=5": {
+     "S_pre": 0.5176788439288265,
+     "S_post": 0.21478309495645226,
+     "S_pre_deposited": 0.5176788439288271,
+     "S_post_deposited": 0.2147830949564524
+    }
+   },
+   "macrophage": {
+    "k=1": {
+     "S_pre": 0.3200239665707523,
+     "S_post": 0.0007952746746961946,
+     "S_pre_deposited": 0.320023966570752,
+     "S_post_deposited": 0.0007952746746962
+    },
+    "k=3": {
+     "S_pre": 0.3944031580851964,
+     "S_post": 0.15660650187570038,
+     "S_pre_deposited": 0.3944031580851968,
+     "S_post_deposited": 0.1566065018757007
+    },
+    "k=5": {
+     "S_pre": 0.3744673485972271,
+     "S_post": 0.21724667698665662,
+     "S_pre_deposited": 0.3744673485972277,
+     "S_post_deposited": 0.2172466769866573
+    }
+   },
+   "mature NK T cell": {
+    "k=1": {
+     "S_pre": 0.0008239711885947532,
+     "S_post": 0.008107053538501002,
+     "S_pre_deposited": 0.0008239711885947,
+     "S_post_deposited": 0.0081070535385013
+    },
+    "k=3": {
+     "S_pre": 0.3603943404466559,
+     "S_post": 0.23025917716023822,
+     "S_pre_deposited": 0.3603943404466562,
+     "S_post_deposited": 0.2302591771602387
+    },
+    "k=5": {
+     "S_pre": 0.4257078957426235,
+     "S_post": 0.1963040267342529,
+     "S_pre_deposited": 0.4257078957426228,
+     "S_post_deposited": 0.196304026734253
+    }
+   },
+   "mesenchymal stem cell": {
+    "k=1": {
+     "S_pre": 0.047125490802007806,
+     "S_post": 0.10090702228839213,
+     "S_pre_deposited": 0.0471254908020075,
+     "S_post_deposited": 0.1009070222883922
+    },
+    "k=3": {
+     "S_pre": 0.4778298207802944,
+     "S_post": 0.12396880479187933,
+     "S_pre_deposited": 0.4778298207802939,
+     "S_post_deposited": 0.1239688047918789
+    },
+    "k=5": {
+     "S_pre": 0.5596959774409586,
+     "S_post": 0.19873242371476724,
+     "S_pre_deposited": 0.5596959774409578,
+     "S_post_deposited": 0.1987324237147662
+    }
+   },
+   "mesenchymal stem cell of adipose tissue": {
+    "k=1": {
+     "S_pre": 0.12331789995377516,
+     "S_post": 0.00047842664244260194,
+     "S_pre_deposited": 0.123317899953775,
+     "S_post_deposited": 0.0004784266424425
+    },
+    "k=3": {
+     "S_pre": 0.3359261762820871,
+     "S_post": 0.16953282809656178,
+     "S_pre_deposited": 0.3359261762820875,
+     "S_post_deposited": 0.1695328280965614
+    },
+    "k=5": {
+     "S_pre": 0.40076752583318387,
+     "S_post": 0.18641584018999027,
+     "S_pre_deposited": 0.4007675258331838,
+     "S_post_deposited": 0.1864158401899895
+    }
+   },
+   "monocyte": {
+    "k=1": {
+     "S_pre": 0.09440031077125165,
+     "S_post": 0.0535433671870997,
+     "S_pre_deposited": 0.0944003107712513,
+     "S_post_deposited": 0.0535433671871013
+    },
+    "k=3": {
+     "S_pre": 0.31057168645722755,
+     "S_post": 0.15746422352258968,
+     "S_pre_deposited": 0.3105716864572275,
+     "S_post_deposited": 0.1574642235225902
+    },
+    "k=5": {
+     "S_pre": 0.34600907515825163,
+     "S_post": 0.27354704688619186,
+     "S_pre_deposited": 0.3460090751582522,
+     "S_post_deposited": 0.2735470468861934
+    }
+   },
+   "myeloid dendritic cell": {
+    "k=1": {
+     "S_pre": 0.12700103317719647,
+     "S_post": 0.03982940279175926,
+     "S_pre_deposited": 0.1270010331771966,
+     "S_post_deposited": 0.0398294027917596
+    },
+    "k=3": {
+     "S_pre": 0.45521488945091226,
+     "S_post": 0.16274036067308986,
+     "S_pre_deposited": 0.455214889450912,
+     "S_post_deposited": 0.1627403606730902
+    },
+    "k=5": {
+     "S_pre": 0.5005790790763779,
+     "S_post": 0.19179263864165644,
+     "S_pre_deposited": 0.5005790790763782,
+     "S_post_deposited": 0.1917926386416562
+    }
+   },
+   "myeloid leukocyte": {
+    "k=1": {
+     "S_pre": 0.300583606084356,
+     "S_post": 0.005748414618318245,
+     "S_pre_deposited": 0.300583606084356,
+     "S_post_deposited": 0.0057484146183182
+    },
+    "k=3": {
+     "S_pre": 0.3340914237941866,
+     "S_post": 0.13349018807201038,
+     "S_pre_deposited": 0.3340914237941868,
+     "S_post_deposited": 0.1334901880720112
+    },
+    "k=5": {
+     "S_pre": 0.3047188836890623,
+     "S_post": 0.18857794588010393,
+     "S_pre_deposited": 0.3047188836890628,
+     "S_post_deposited": 0.1885779458801062
+    }
+   },
+   "natural killer cell": {
+    "k=1": {
+     "S_pre": 0.01450036597628835,
+     "S_post": 0.015923934508200187,
+     "S_pre_deposited": 0.0145003659762883,
+     "S_post_deposited": 0.0159239345082006
+    },
+    "k=3": {
+     "S_pre": 0.24591367851788923,
+     "S_post": 0.1411376255608321,
+     "S_pre_deposited": 0.24591367851789,
+     "S_post_deposited": 0.1411376255608321
+    },
+    "k=5": {
+     "S_pre": 0.5696729674052531,
+     "S_post": 0.25242565286636576,
+     "S_pre_deposited": 0.5696729674052536,
+     "S_post_deposited": 0.2524256528663662
+    }
+   },
+   "neutrophil": {
+    "k=1": {
+     "S_pre": 0.011361641960330193,
+     "S_post": 0.0013623553301786017,
+     "S_pre_deposited": 0.0113616419603301,
+     "S_post_deposited": 0.0013623553301784
+    },
+    "k=3": {
+     "S_pre": 0.33684243089702376,
+     "S_post": 0.22577509928825745,
+     "S_pre_deposited": 0.3368424308970235,
+     "S_post_deposited": 0.2257750992882579
+    },
+    "k=5": {
+     "S_pre": 0.3788135912011801,
+     "S_post": 0.2808801958647087,
+     "S_pre_deposited": 0.3788135912011795,
+     "S_post_deposited": 0.2808801958647081
+    }
+   },
+   "non-classical monocyte": {
+    "k=1": {
+     "S_pre": 0.04508687220091807,
+     "S_post": 0.06514434292792835,
+     "S_pre_deposited": 0.0450868722009176,
+     "S_post_deposited": 0.0651443429279288
+    },
+    "k=3": {
+     "S_pre": 0.4304753235537016,
+     "S_post": 0.15845774788886513,
+     "S_pre_deposited": 0.4304753235537015,
+     "S_post_deposited": 0.1584577478888656
+    },
+    "k=5": {
+     "S_pre": 0.36152100591437175,
+     "S_post": 0.2275091221768833,
+     "S_pre_deposited": 0.3615210059143724,
+     "S_post_deposited": 0.2275091221768859
+    }
+   },
+   "pancreatic acinar cell": {
+    "k=1": {
+     "S_pre": 0.5451972364604268,
+     "S_post": 0.010638913738624899,
+     "S_pre_deposited": 0.5451972364604268,
+     "S_post_deposited": 0.0106389137386245
+    },
+    "k=3": {
+     "S_pre": 0.4933921331903383,
+     "S_post": 0.20087120888120788,
+     "S_pre_deposited": 0.4933921331903373,
+     "S_post_deposited": 0.2008712088812076
+    },
+    "k=5": {
+     "S_pre": 0.5459192291595614,
+     "S_post": 0.23006091462293465,
+     "S_pre_deposited": 0.5459192291595614,
+     "S_post_deposited": 0.2300609146229345
+    }
+   },
+   "pancreatic ductal cell": {
+    "k=1": {
+     "S_pre": 0.040149172718068525,
+     "S_post": 0.043135631042707,
+     "S_pre_deposited": 0.0401491727180687,
+     "S_post_deposited": 0.0431356310427071
+    },
+    "k=3": {
+     "S_pre": 0.48748965664177407,
+     "S_post": 0.2696715890562364,
+     "S_pre_deposited": 0.4874896566417737,
+     "S_post_deposited": 0.2696715890562364
+    },
+    "k=5": {
+     "S_pre": 0.6074742594379796,
+     "S_post": 0.2644802981939339,
+     "S_pre_deposited": 0.6074742594379785,
+     "S_post_deposited": 0.2644802981939347
+    }
+   },
+   "plasma cell": {
+    "k=1": {
+     "S_pre": 0.24230396965148898,
+     "S_post": 0.05233723806782971,
+     "S_pre_deposited": 0.2423039696514873,
+     "S_post_deposited": 0.0523372380678287
+    },
+    "k=3": {
+     "S_pre": 0.4644955664333492,
+     "S_post": 0.20809082956837258,
+     "S_pre_deposited": 0.4644955664333495,
+     "S_post_deposited": 0.2080908295683728
+    },
+    "k=5": {
+     "S_pre": 0.511592377965967,
+     "S_post": 0.2635880413256349,
+     "S_pre_deposited": 0.5115923779659669,
+     "S_post_deposited": 0.2635880413256348
+    }
+   },
+   "smooth muscle cell": {
+    "k=1": {
+     "S_pre": 0.024829304323569102,
+     "S_post": 0.009694946847307172,
+     "S_pre_deposited": 0.0248293043235687,
+     "S_post_deposited": 0.0096949468473073
+    },
+    "k=3": {
+     "S_pre": 0.4771462129075952,
+     "S_post": 0.2123169638906156,
+     "S_pre_deposited": 0.4771462129075945,
+     "S_post_deposited": 0.2123169638906145
+    },
+    "k=5": {
+     "S_pre": 0.6247089965494083,
+     "S_post": 0.29045080964654807,
+     "S_pre_deposited": 0.6247089965494083,
+     "S_post_deposited": 0.2904508096465475
+    }
+   },
+   "stromal cell": {
+    "k=1": {
+     "S_pre": 0.00041086137185486737,
+     "S_post": 0.0009374159281001585,
+     "S_pre_deposited": 0.0004108613718548,
+     "S_post_deposited": 0.0009374159281002
+    },
+    "k=3": {
+     "S_pre": 0.28690470550952885,
+     "S_post": 0.14256537856069407,
+     "S_pre_deposited": 0.2869047055095291,
+     "S_post_deposited": 0.1425653785606935
+    },
+    "k=5": {
+     "S_pre": 0.38044236888703403,
+     "S_post": 0.19160833187296328,
+     "S_pre_deposited": 0.3804423688870343,
+     "S_post_deposited": 0.1916083318729626
+    }
+   }
+  }
+ },
+ "step2_cpc1_rank1_drivers": {
+  "B cell": {
+   "rank1_ensembl_id": "ENSG00000182899",
+   "rank1_symbol": "RPL35A",
+   "loading": 0.116118052244017,
+   "ribosomal": true,
+   "deposited_rank1_ensembl_id": "ENSG00000182899",
+   "deposited_rank1_symbol": "RPL35A",
+   "deposited_loading": 0.116118052244017,
+   "same_as_deposited": true,
+   "top5_ensembl_ids": [
+    "ENSG00000182899",
+    "ENSG00000142937",
+    "ENSG00000186468",
+    "ENSG00000197756",
+    "ENSG00000198242"
+   ],
+   "top5_same_set_as_deposited": true,
+   "cpc1_var_frac_human": 0.28042845577471254,
+   "cpc1_var_frac_mouse": 0.4537439718590052,
+   "deposited_cpc1_var_frac_human": 0.2804284557747118,
+   "deposited_cpc1_var_frac_mouse": 0.4537439718590054
+  },
+  "CD4-positive, alpha-beta T cell": {
+   "rank1_ensembl_id": "ENSG00000182899",
+   "rank1_symbol": "RPL35A",
+   "loading": 0.12344057601688213,
+   "ribosomal": true,
+   "deposited_rank1_ensembl_id": "ENSG00000182899",
+   "deposited_rank1_symbol": "RPL35A",
+   "deposited_loading": 0.1234405760168822,
+   "same_as_deposited": true,
+   "top5_ensembl_ids": [
+    "ENSG00000182899",
+    "ENSG00000198918",
+    "ENSG00000197756",
+    "ENSG00000186468",
+    "ENSG00000142937"
+   ],
+   "top5_same_set_as_deposited": true,
+   "cpc1_var_frac_human": 0.23300038203852028,
+   "cpc1_var_frac_mouse": 0.5572616909005775,
+   "deposited_cpc1_var_frac_human": 0.2330003820385198,
+   "deposited_cpc1_var_frac_mouse": 0.5572616909005779
+  },
+  "CD8-positive, alpha-beta T cell": {
+   "rank1_ensembl_id": "ENSG00000182899",
+   "rank1_symbol": "RPL35A",
+   "loading": 0.1287498394819142,
+   "ribosomal": true,
+   "deposited_rank1_ensembl_id": "ENSG00000182899",
+   "deposited_rank1_symbol": "RPL35A",
+   "deposited_loading": 0.1287498394819143,
+   "same_as_deposited": true,
+   "top5_ensembl_ids": [
+    "ENSG00000182899",
+    "ENSG00000198918",
+    "ENSG00000142937",
+    "ENSG00000197756",
+    "ENSG00000186468"
+   ],
+   "top5_same_set_as_deposited": true,
+   "cpc1_var_frac_human": 0.14739976176784617,
+   "cpc1_var_frac_mouse": 0.6720632826195776,
+   "deposited_cpc1_var_frac_human": 0.1473997617678463,
+   "deposited_cpc1_var_frac_mouse": 0.6720632826195786
+  },
+  "T cell": {
+   "rank1_ensembl_id": "ENSG00000142937",
+   "rank1_symbol": "RPS8",
+   "loading": -0.09612748138101557,
+   "ribosomal": true,
+   "deposited_rank1_ensembl_id": "ENSG00000142937",
+   "deposited_rank1_symbol": "RPS8",
+   "deposited_loading": -0.0961274813810155,
+   "same_as_deposited": true,
+   "top5_ensembl_ids": [
+    "ENSG00000142937",
+    "ENSG00000137154",
+    "ENSG00000186468",
+    "ENSG00000182899",
+    "ENSG00000231500"
+   ],
+   "top5_same_set_as_deposited": true,
+   "cpc1_var_frac_human": 0.5876453787656137,
+   "cpc1_var_frac_mouse": 0.18816570457458237,
+   "deposited_cpc1_var_frac_human": 0.5876453787656135,
+   "deposited_cpc1_var_frac_mouse": 0.1881657045745823
+  },
+  "adventitial cell": {
+   "rank1_ensembl_id": "ENSG00000198918",
+   "rank1_symbol": "RPL39",
+   "loading": -0.1266774106044333,
+   "ribosomal": true,
+   "deposited_rank1_ensembl_id": "ENSG00000198918",
+   "deposited_rank1_symbol": "RPL39",
+   "deposited_loading": -0.1266774106044333,
+   "same_as_deposited": true,
+   "top5_ensembl_ids": [
+    "ENSG00000198918",
+    "ENSG00000182899",
+    "ENSG00000134419",
+    "ENSG00000233927",
+    "ENSG00000197756"
+   ],
+   "top5_same_set_as_deposited": true,
+   "cpc1_var_frac_human": 0.31310366960727043,
+   "cpc1_var_frac_mouse": 0.5170198591438775,
+   "deposited_cpc1_var_frac_human": 0.3131036696072706,
+   "deposited_cpc1_var_frac_mouse": 0.5170198591438788
+  },
+  "basal cell": {
+   "rank1_ensembl_id": "ENSG00000182899",
+   "rank1_symbol": "RPL35A",
+   "loading": 0.11843731548611992,
+   "ribosomal": true,
+   "deposited_rank1_ensembl_id": "ENSG00000182899",
+   "deposited_rank1_symbol": "RPL35A",
+   "deposited_loading": 0.11843731548612,
+   "same_as_deposited": true,
+   "top5_ensembl_ids": [
+    "ENSG00000182899",
+    "ENSG00000198918",
+    "ENSG00000197756",
+    "ENSG00000221983",
+    "ENSG00000149806"
+   ],
+   "top5_same_set_as_deposited": true,
+   "cpc1_var_frac_human": 0.20027908527818808,
+   "cpc1_var_frac_mouse": 0.6345726123201144,
+   "deposited_cpc1_var_frac_human": 0.200279085278188,
+   "deposited_cpc1_var_frac_mouse": 0.6345726123201156
+  },
+  "bladder urothelial cell": {
+   "rank1_ensembl_id": "ENSG00000182899",
+   "rank1_symbol": "RPL35A",
+   "loading": 0.1250074053977213,
+   "ribosomal": true,
+   "deposited_rank1_ensembl_id": "ENSG00000182899",
+   "deposited_rank1_symbol": "RPL35A",
+   "deposited_loading": 0.1250074053977213,
+   "same_as_deposited": true,
+   "top5_ensembl_ids": [
+    "ENSG00000182899",
+    "ENSG00000198918",
+    "ENSG00000134419",
+    "ENSG00000197756",
+    "ENSG00000142937"
+   ],
+   "top5_same_set_as_deposited": true,
+   "cpc1_var_frac_human": 0.1768548632870726,
+   "cpc1_var_frac_mouse": 0.7007318965281415,
+   "deposited_cpc1_var_frac_human": 0.1768548632870727,
+   "deposited_cpc1_var_frac_mouse": 0.7007318965281413
+  },
+  "classical monocyte": {
+   "rank1_ensembl_id": "ENSG00000196154",
+   "rank1_symbol": "S100A4",
+   "loading": -0.07969208468030035,
+   "ribosomal": false,
+   "deposited_rank1_ensembl_id": "ENSG00000196154",
+   "deposited_rank1_symbol": "S100A4",
+   "deposited_loading": -0.0796920846803003,
+   "same_as_deposited": true,
+   "top5_ensembl_ids": [
+    "ENSG00000196154",
+    "ENSG00000090382",
+    "ENSG00000038427",
+    "ENSG00000188641",
+    "ENSG00000198840"
+   ],
+   "top5_same_set_as_deposited": true,
+   "cpc1_var_frac_human": 0.49018065959756335,
+   "cpc1_var_frac_mouse": 0.15246225281669992,
+   "deposited_cpc1_var_frac_human": 0.4901806595975628,
+   "deposited_cpc1_var_frac_mouse": 0.1524622528166994
+  },
+  "endothelial cell": {
+   "rank1_ensembl_id": "ENSG00000182899",
+   "rank1_symbol": "RPL35A",
+   "loading": 0.11086054920445185,
+   "ribosomal": true,
+   "deposited_rank1_ensembl_id": "ENSG00000182899",
+   "deposited_rank1_symbol": "RPL35A",
+   "deposited_loading": 0.1108605492044518,
+   "same_as_deposited": true,
+   "top5_ensembl_ids": [
+    "ENSG00000182899",
+    "ENSG00000198918",
+    "ENSG00000134419",
+    "ENSG00000186468",
+    "ENSG00000142937"
+   ],
+   "top5_same_set_as_deposited": true,
+   "cpc1_var_frac_human": 0.3011578345428524,
+   "cpc1_var_frac_mouse": 0.43626977603222705,
+   "deposited_cpc1_var_frac_human": 0.301157834542852,
+   "deposited_cpc1_var_frac_mouse": 0.436269776032227
+  },
+  "enterocyte of epithelium of large intestine": {
+   "rank1_ensembl_id": "ENSG00000233927",
+   "rank1_symbol": "RPS28",
+   "loading": 0.07476588018555819,
+   "ribosomal": true,
+   "deposited_rank1_ensembl_id": "ENSG00000233927",
+   "deposited_rank1_symbol": "RPS28",
+   "deposited_loading": 0.0747658801855582,
+   "same_as_deposited": true,
+   "top5_ensembl_ids": [
+    "ENSG00000233927",
+    "ENSG00000108107",
+    "ENSG00000198918",
+    "ENSG00000170421",
+    "ENSG00000197956"
+   ],
+   "top5_same_set_as_deposited": true,
+   "cpc1_var_frac_human": 0.44821301414566506,
+   "cpc1_var_frac_mouse": 0.2929136473918334,
+   "deposited_cpc1_var_frac_human": 0.448213014145664,
+   "deposited_cpc1_var_frac_mouse": 0.2929136473918333
+  },
+  "epithelial cell": {
+   "rank1_ensembl_id": "ENSG00000182899",
+   "rank1_symbol": "RPL35A",
+   "loading": 0.09803736574895217,
+   "ribosomal": true,
+   "deposited_rank1_ensembl_id": "ENSG00000182899",
+   "deposited_rank1_symbol": "RPL35A",
+   "deposited_loading": 0.0980373657489521,
+   "same_as_deposited": true,
+   "top5_ensembl_ids": [
+    "ENSG00000182899",
+    "ENSG00000147403",
+    "ENSG00000186468",
+    "ENSG00000142937",
+    "ENSG00000134419"
+   ],
+   "top5_same_set_as_deposited": true,
+   "cpc1_var_frac_human": 0.43978614101515767,
+   "cpc1_var_frac_mouse": 0.30564940545550573,
+   "deposited_cpc1_var_frac_human": 0.4397861410151575,
+   "deposited_cpc1_var_frac_mouse": 0.3056494054555048
+  },
+  "fibroblast": {
+   "rank1_ensembl_id": "ENSG00000182899",
+   "rank1_symbol": "RPL35A",
+   "loading": 0.10856079080971584,
+   "ribosomal": true,
+   "deposited_rank1_ensembl_id": "ENSG00000182899",
+   "deposited_rank1_symbol": "RPL35A",
+   "deposited_loading": 0.1085607908097159,
+   "same_as_deposited": true,
+   "top5_ensembl_ids": [
+    "ENSG00000182899",
+    "ENSG00000148180",
+    "ENSG00000198918",
+    "ENSG00000142937",
+    "ENSG00000221983"
+   ],
+   "top5_same_set_as_deposited": true,
+   "cpc1_var_frac_human": 0.07935499826465892,
+   "cpc1_var_frac_mouse": 0.6917235792501352,
+   "deposited_cpc1_var_frac_human": 0.079354998264659,
+   "deposited_cpc1_var_frac_mouse": 0.6917235792501346
+  },
+  "fibroblast of cardiac tissue": {
+   "rank1_ensembl_id": "ENSG00000182899",
+   "rank1_symbol": "RPL35A",
+   "loading": 0.12486520494768116,
+   "ribosomal": true,
+   "deposited_rank1_ensembl_id": "ENSG00000182899",
+   "deposited_rank1_symbol": "RPL35A",
+   "deposited_loading": 0.1248652049476812,
+   "same_as_deposited": true,
+   "top5_ensembl_ids": [
+    "ENSG00000182899",
+    "ENSG00000198918",
+    "ENSG00000134419",
+    "ENSG00000186468",
+    "ENSG00000142937"
+   ],
+   "top5_same_set_as_deposited": true,
+   "cpc1_var_frac_human": 0.2855534353762193,
+   "cpc1_var_frac_mouse": 0.6294677820104004,
+   "deposited_cpc1_var_frac_human": 0.2855534353762191,
+   "deposited_cpc1_var_frac_mouse": 0.629467782010401
+  },
+  "granulocyte": {
+   "rank1_ensembl_id": "ENSG00000142937",
+   "rank1_symbol": "RPS8",
+   "loading": 0.08369199534419633,
+   "ribosomal": true,
+   "deposited_rank1_ensembl_id": "ENSG00000142937",
+   "deposited_rank1_symbol": "RPS8",
+   "deposited_loading": 0.0836919953441963,
+   "same_as_deposited": true,
+   "top5_ensembl_ids": [
+    "ENSG00000142937",
+    "ENSG00000147403",
+    "ENSG00000231500",
+    "ENSG00000167526",
+    "ENSG00000144713"
+   ],
+   "top5_same_set_as_deposited": true,
+   "cpc1_var_frac_human": 0.606588423177651,
+   "cpc1_var_frac_mouse": 0.25245681499411354,
+   "deposited_cpc1_var_frac_human": 0.6065884231776512,
+   "deposited_cpc1_var_frac_mouse": 0.2524568149941135
+  },
+  "hematopoietic precursor cell": {
+   "rank1_ensembl_id": "ENSG00000147403",
+   "rank1_symbol": "RPL10",
+   "loading": 0.08082158973296319,
+   "ribosomal": true,
+   "deposited_rank1_ensembl_id": "ENSG00000147403",
+   "deposited_rank1_symbol": "RPL10",
+   "deposited_loading": 0.0808215897329632,
+   "same_as_deposited": true,
+   "top5_ensembl_ids": [
+    "ENSG00000147403",
+    "ENSG00000231500",
+    "ENSG00000100316",
+    "ENSG00000140988",
+    "ENSG00000167526"
+   ],
+   "top5_same_set_as_deposited": true,
+   "cpc1_var_frac_human": 0.4445374739323172,
+   "cpc1_var_frac_mouse": 0.14887400208262733,
+   "deposited_cpc1_var_frac_human": 0.4445374739323173,
+   "deposited_cpc1_var_frac_mouse": 0.148874002082627
+  },
+  "hematopoietic stem cell": {
+   "rank1_ensembl_id": "ENSG00000113648",
+   "rank1_symbol": "MACROH2A1",
+   "loading": -0.07897861074641684,
+   "ribosomal": false,
+   "deposited_rank1_ensembl_id": "ENSG00000113648",
+   "deposited_rank1_symbol": "MACROH2A1",
+   "deposited_loading": -0.0789786107464167,
+   "same_as_deposited": true,
+   "top5_ensembl_ids": [
+    "ENSG00000113648",
+    "ENSG00000204628",
+    "ENSG00000117632",
+    "ENSG00000153551",
+    "ENSG00000196415"
+   ],
+   "top5_same_set_as_deposited": true,
+   "cpc1_var_frac_human": 0.24680132682521458,
+   "cpc1_var_frac_mouse": 0.4928773009196572,
+   "deposited_cpc1_var_frac_human": 0.2468013268252146,
+   "deposited_cpc1_var_frac_mouse": 0.492877300919657
+  },
+  "hepatocyte": {
+   "rank1_ensembl_id": "ENSG00000167996",
+   "rank1_symbol": "FTH1",
+   "loading": 0.076143261509631,
+   "ribosomal": false,
+   "deposited_rank1_ensembl_id": "ENSG00000167996",
+   "deposited_rank1_symbol": "FTH1",
+   "deposited_loading": 0.0761432615096311,
+   "same_as_deposited": true,
+   "top5_ensembl_ids": [
+    "ENSG00000167996",
+    "ENSG00000147403",
+    "ENSG00000198840",
+    "ENSG00000166710",
+    "ENSG00000021826"
+   ],
+   "top5_same_set_as_deposited": true,
+   "cpc1_var_frac_human": 0.7471465294986669,
+   "cpc1_var_frac_mouse": 0.14070949850564615,
+   "deposited_cpc1_var_frac_human": 0.7471465294986671,
+   "deposited_cpc1_var_frac_mouse": 0.1407094985056461
+  },
+  "intermediate monocyte": {
+   "rank1_ensembl_id": "ENSG00000188641",
+   "rank1_symbol": "DPYD",
+   "loading": -0.06816102519563665,
+   "ribosomal": false,
+   "deposited_rank1_ensembl_id": "ENSG00000188641",
+   "deposited_rank1_symbol": "DPYD",
+   "deposited_loading": -0.0681610251956366,
+   "same_as_deposited": true,
+   "top5_ensembl_ids": [
+    "ENSG00000188641",
+    "ENSG00000090376",
+    "ENSG00000090382",
+    "ENSG00000075884",
+    "ENSG00000152601"
+   ],
+   "top5_same_set_as_deposited": true,
+   "cpc1_var_frac_human": 0.3276970209655839,
+   "cpc1_var_frac_mouse": 0.13376741941032064,
+   "deposited_cpc1_var_frac_human": 0.3276970209655838,
+   "deposited_cpc1_var_frac_mouse": 0.1337674194103205
+  },
+  "large intestine goblet cell": {
+   "rank1_ensembl_id": "ENSG00000106541",
+   "rank1_symbol": "AGR2",
+   "loading": 0.08380370903096945,
+   "ribosomal": false,
+   "deposited_rank1_ensembl_id": "ENSG00000106541",
+   "deposited_rank1_symbol": "AGR2",
+   "deposited_loading": 0.0838037090309694,
+   "same_as_deposited": true,
+   "top5_ensembl_ids": [
+    "ENSG00000106541",
+    "ENSG00000204628",
+    "ENSG00000122711",
+    "ENSG00000111057",
+    "ENSG00000167642"
+   ],
+   "top5_same_set_as_deposited": true,
+   "cpc1_var_frac_human": 0.19111923960502097,
+   "cpc1_var_frac_mouse": 0.5988861783190317,
+   "deposited_cpc1_var_frac_human": 0.1911192396050205,
+   "deposited_cpc1_var_frac_mouse": 0.5988861783190315
+  },
+  "luminal epithelial cell of mammary gland": {
+   "rank1_ensembl_id": "ENSG00000182899",
+   "rank1_symbol": "RPL35A",
+   "loading": 0.11676613282138132,
+   "ribosomal": true,
+   "deposited_rank1_ensembl_id": "ENSG00000182899",
+   "deposited_rank1_symbol": "RPL35A",
+   "deposited_loading": 0.1167661328213813,
+   "same_as_deposited": true,
+   "top5_ensembl_ids": [
+    "ENSG00000182899",
+    "ENSG00000198918",
+    "ENSG00000197756",
+    "ENSG00000134419",
+    "ENSG00000221983"
+   ],
+   "top5_same_set_as_deposited": true,
+   "cpc1_var_frac_human": 0.0937588651851555,
+   "cpc1_var_frac_mouse": 0.6372786790850821,
+   "deposited_cpc1_var_frac_human": 0.0937588651851557,
+   "deposited_cpc1_var_frac_mouse": 0.6372786790850825
+  },
+  "macrophage": {
+   "rank1_ensembl_id": "ENSG00000182899",
+   "rank1_symbol": "RPL35A",
+   "loading": 0.1023789277346378,
+   "ribosomal": true,
+   "deposited_rank1_ensembl_id": "ENSG00000182899",
+   "deposited_rank1_symbol": "RPL35A",
+   "deposited_loading": 0.1023789277346378,
+   "same_as_deposited": true,
+   "top5_ensembl_ids": [
+    "ENSG00000182899",
+    "ENSG00000142937",
+    "ENSG00000198918",
+    "ENSG00000134419",
+    "ENSG00000186468"
+   ],
+   "top5_same_set_as_deposited": true,
+   "cpc1_var_frac_human": 0.28407063588635284,
+   "cpc1_var_frac_mouse": 0.2820937154451609,
+   "deposited_cpc1_var_frac_human": 0.2840706358863529,
+   "deposited_cpc1_var_frac_mouse": 0.2820937154451612
+  },
+  "mature NK T cell": {
+   "rank1_ensembl_id": "ENSG00000151883",
+   "rank1_symbol": "PARP8",
+   "loading": -0.06806998438625367,
+   "ribosomal": false,
+   "deposited_rank1_ensembl_id": "ENSG00000151883",
+   "deposited_rank1_symbol": "PARP8",
+   "deposited_loading": -0.0680699843862537,
+   "same_as_deposited": true,
+   "top5_ensembl_ids": [
+    "ENSG00000151883",
+    "ENSG00000105374",
+    "ENSG00000010810",
+    "ENSG00000164674",
+    "ENSG00000114423"
+   ],
+   "top5_same_set_as_deposited": true,
+   "cpc1_var_frac_human": 0.3976815563895182,
+   "cpc1_var_frac_mouse": 0.0622070408089654,
+   "deposited_cpc1_var_frac_human": 0.3976815563895184,
+   "deposited_cpc1_var_frac_mouse": 0.0622070408089653
+  },
+  "mesenchymal stem cell": {
+   "rank1_ensembl_id": "ENSG00000198918",
+   "rank1_symbol": "RPL39",
+   "loading": -0.09566224519977218,
+   "ribosomal": true,
+   "deposited_rank1_ensembl_id": "ENSG00000198918",
+   "deposited_rank1_symbol": "RPL39",
+   "deposited_loading": -0.0956622451997718,
+   "same_as_deposited": true,
+   "top5_ensembl_ids": [
+    "ENSG00000198918",
+    "ENSG00000233927",
+    "ENSG00000134419",
+    "ENSG00000182899",
+    "ENSG00000197756"
+   ],
+   "top5_same_set_as_deposited": true,
+   "cpc1_var_frac_human": 0.37406752790101744,
+   "cpc1_var_frac_mouse": 0.17872969638342778,
+   "deposited_cpc1_var_frac_human": 0.3740675279010176,
+   "deposited_cpc1_var_frac_mouse": 0.1787296963834267
+  },
+  "mesenchymal stem cell of adipose tissue": {
+   "rank1_ensembl_id": "ENSG00000182899",
+   "rank1_symbol": "RPL35A",
+   "loading": 0.10873304290781177,
+   "ribosomal": true,
+   "deposited_rank1_ensembl_id": "ENSG00000182899",
+   "deposited_rank1_symbol": "RPL35A",
+   "deposited_loading": 0.1087330429078118,
+   "same_as_deposited": true,
+   "top5_ensembl_ids": [
+    "ENSG00000182899",
+    "ENSG00000142937",
+    "ENSG00000198918",
+    "ENSG00000186468",
+    "ENSG00000198242"
+   ],
+   "top5_same_set_as_deposited": true,
+   "cpc1_var_frac_human": 0.43385812207719066,
+   "cpc1_var_frac_mouse": 0.4097882502800164,
+   "deposited_cpc1_var_frac_human": 0.4338581220771904,
+   "deposited_cpc1_var_frac_mouse": 0.4097882502800166
+  },
+  "monocyte": {
+   "rank1_ensembl_id": "ENSG00000143546",
+   "rank1_symbol": "S100A8",
+   "loading": 0.1201229711932003,
+   "ribosomal": false,
+   "deposited_rank1_ensembl_id": "ENSG00000143546",
+   "deposited_rank1_symbol": "S100A8",
+   "deposited_loading": 0.1201229711932002,
+   "same_as_deposited": true,
+   "top5_ensembl_ids": [
+    "ENSG00000143546",
+    "ENSG00000182899",
+    "ENSG00000198918",
+    "ENSG00000149806",
+    "ENSG00000134419"
+   ],
+   "top5_same_set_as_deposited": true,
+   "cpc1_var_frac_human": 0.1573730104752926,
+   "cpc1_var_frac_mouse": 0.7304935106656416,
+   "deposited_cpc1_var_frac_human": 0.1573730104752925,
+   "deposited_cpc1_var_frac_mouse": 0.7304935106656416
+  },
+  "myeloid dendritic cell": {
+   "rank1_ensembl_id": "ENSG00000198918",
+   "rank1_symbol": "RPL39",
+   "loading": 0.12874910244660237,
+   "ribosomal": true,
+   "deposited_rank1_ensembl_id": "ENSG00000198918",
+   "deposited_rank1_symbol": "RPL39",
+   "deposited_loading": 0.1287491024466023,
+   "same_as_deposited": true,
+   "top5_ensembl_ids": [
+    "ENSG00000198918",
+    "ENSG00000182899",
+    "ENSG00000134419",
+    "ENSG00000142937",
+    "ENSG00000186468"
+   ],
+   "top5_same_set_as_deposited": true,
+   "cpc1_var_frac_human": 0.2969932769112172,
+   "cpc1_var_frac_mouse": 0.5167156319417178,
+   "deposited_cpc1_var_frac_human": 0.2969932769112164,
+   "deposited_cpc1_var_frac_mouse": 0.5167156319417179
+  },
+  "myeloid leukocyte": {
+   "rank1_ensembl_id": "ENSG00000182899",
+   "rank1_symbol": "RPL35A",
+   "loading": -0.10133631899705216,
+   "ribosomal": true,
+   "deposited_rank1_ensembl_id": "ENSG00000182899",
+   "deposited_rank1_symbol": "RPL35A",
+   "deposited_loading": -0.1013363189970522,
+   "same_as_deposited": true,
+   "top5_ensembl_ids": [
+    "ENSG00000182899",
+    "ENSG00000198918",
+    "ENSG00000186468",
+    "ENSG00000142937",
+    "ENSG00000134419"
+   ],
+   "top5_same_set_as_deposited": true,
+   "cpc1_var_frac_human": 0.49905477650588803,
+   "cpc1_var_frac_mouse": 0.28723962474071424,
+   "deposited_cpc1_var_frac_human": 0.4990547765058882,
+   "deposited_cpc1_var_frac_mouse": 0.2872396247407143
+  },
+  "natural killer cell": {
+   "rank1_ensembl_id": "ENSG00000182899",
+   "rank1_symbol": "RPL35A",
+   "loading": 0.1262494426167995,
+   "ribosomal": true,
+   "deposited_rank1_ensembl_id": "ENSG00000182899",
+   "deposited_rank1_symbol": "RPL35A",
+   "deposited_loading": 0.1262494426167996,
+   "same_as_deposited": true,
+   "top5_ensembl_ids": [
+    "ENSG00000182899",
+    "ENSG00000198918",
+    "ENSG00000197756",
+    "ENSG00000142937",
+    "ENSG00000186468"
+   ],
+   "top5_same_set_as_deposited": true,
+   "cpc1_var_frac_human": 0.11259744537233762,
+   "cpc1_var_frac_mouse": 0.4923694378547719,
+   "deposited_cpc1_var_frac_human": 0.1125974453723376,
+   "deposited_cpc1_var_frac_mouse": 0.4923694378547729
+  },
+  "neutrophil": {
+   "rank1_ensembl_id": "ENSG00000105835",
+   "rank1_symbol": "NAMPT",
+   "loading": -0.10619526728035913,
+   "ribosomal": false,
+   "deposited_rank1_ensembl_id": "ENSG00000105835",
+   "deposited_rank1_symbol": "NAMPT",
+   "deposited_loading": -0.1061952672803591,
+   "same_as_deposited": true,
+   "top5_ensembl_ids": [
+    "ENSG00000105835",
+    "ENSG00000167996",
+    "ENSG00000163162",
+    "ENSG00000115590",
+    "ENSG00000151726"
+   ],
+   "top5_same_set_as_deposited": true,
+   "cpc1_var_frac_human": 0.3669241425364769,
+   "cpc1_var_frac_mouse": 0.059735817701672696,
+   "deposited_cpc1_var_frac_human": 0.3669241425364767,
+   "deposited_cpc1_var_frac_mouse": 0.0597358177016725
+  },
+  "non-classical monocyte": {
+   "rank1_ensembl_id": "ENSG00000198918",
+   "rank1_symbol": "RPL39",
+   "loading": -0.1051300948636743,
+   "ribosomal": true,
+   "deposited_rank1_ensembl_id": "ENSG00000198918",
+   "deposited_rank1_symbol": "RPL39",
+   "deposited_loading": -0.1051300948636742,
+   "same_as_deposited": true,
+   "top5_ensembl_ids": [
+    "ENSG00000198918",
+    "ENSG00000134419",
+    "ENSG00000233927",
+    "ENSG00000196154",
+    "ENSG00000108107"
+   ],
+   "top5_same_set_as_deposited": true,
+   "cpc1_var_frac_human": 0.3500017876394797,
+   "cpc1_var_frac_mouse": 0.30831383299331266,
+   "deposited_cpc1_var_frac_human": 0.3500017876394805,
+   "deposited_cpc1_var_frac_mouse": 0.3083138329933122
+  },
+  "pancreatic acinar cell": {
+   "rank1_ensembl_id": "ENSG00000147403",
+   "rank1_symbol": "RPL10",
+   "loading": 0.08846368439750289,
+   "ribosomal": true,
+   "deposited_rank1_ensembl_id": "ENSG00000147403",
+   "deposited_rank1_symbol": "RPL10",
+   "deposited_loading": 0.0884636843975029,
+   "same_as_deposited": true,
+   "top5_ensembl_ids": [
+    "ENSG00000147403",
+    "ENSG00000144713",
+    "ENSG00000142937",
+    "ENSG00000231500",
+    "ENSG00000137154"
+   ],
+   "top5_same_set_as_deposited": true,
+   "cpc1_var_frac_human": 0.5441523773563219,
+   "cpc1_var_frac_mouse": 0.5365544651325136,
+   "deposited_cpc1_var_frac_human": 0.544152377356322,
+   "deposited_cpc1_var_frac_mouse": 0.5365544651325138
+  },
+  "pancreatic ductal cell": {
+   "rank1_ensembl_id": "ENSG00000147403",
+   "rank1_symbol": "RPL10",
+   "loading": 0.07908563955080898,
+   "ribosomal": true,
+   "deposited_rank1_ensembl_id": "ENSG00000147403",
+   "deposited_rank1_symbol": "RPL10",
+   "deposited_loading": 0.079085639550809,
+   "same_as_deposited": true,
+   "top5_ensembl_ids": [
+    "ENSG00000147403",
+    "ENSG00000108298",
+    "ENSG00000174748",
+    "ENSG00000182899",
+    "ENSG00000142937"
+   ],
+   "top5_same_set_as_deposited": true,
+   "cpc1_var_frac_human": 0.5785988140331685,
+   "cpc1_var_frac_mouse": 0.22160266390038605,
+   "deposited_cpc1_var_frac_human": 0.578598814033168,
+   "deposited_cpc1_var_frac_mouse": 0.2216026639003859
+  },
+  "plasma cell": {
+   "rank1_ensembl_id": "ENSG00000180879",
+   "rank1_symbol": "SSR4",
+   "loading": 0.0783084353899724,
+   "ribosomal": false,
+   "deposited_rank1_ensembl_id": "ENSG00000180879",
+   "deposited_rank1_symbol": "SSR4",
+   "deposited_loading": 0.0783084353899724,
+   "same_as_deposited": true,
+   "top5_ensembl_ids": [
+    "ENSG00000180879",
+    "ENSG00000166598",
+    "ENSG00000233927",
+    "ENSG00000100219",
+    "ENSG00000211592"
+   ],
+   "top5_same_set_as_deposited": true,
+   "cpc1_var_frac_human": 0.44288359161804924,
+   "cpc1_var_frac_mouse": 0.33303427243691386,
+   "deposited_cpc1_var_frac_human": 0.4428835916180488,
+   "deposited_cpc1_var_frac_mouse": 0.3330342724369143
+  },
+  "smooth muscle cell": {
+   "rank1_ensembl_id": "ENSG00000147403",
+   "rank1_symbol": "RPL10",
+   "loading": 0.07653864040717945,
+   "ribosomal": true,
+   "deposited_rank1_ensembl_id": "ENSG00000147403",
+   "deposited_rank1_symbol": "RPL10",
+   "deposited_loading": 0.0765386404071794,
+   "same_as_deposited": true,
+   "top5_ensembl_ids": [
+    "ENSG00000147403",
+    "ENSG00000142937",
+    "ENSG00000186468",
+    "ENSG00000108298",
+    "ENSG00000182899"
+   ],
+   "top5_same_set_as_deposited": true,
+   "cpc1_var_frac_human": 0.34899298829844005,
+   "cpc1_var_frac_mouse": 0.16965179228732907,
+   "deposited_cpc1_var_frac_human": 0.3489929882984403,
+   "deposited_cpc1_var_frac_mouse": 0.1696517922873295
+  },
+  "stromal cell": {
+   "rank1_ensembl_id": "ENSG00000197766",
+   "rank1_symbol": "CFD",
+   "loading": -0.06455299442440637,
+   "ribosomal": false,
+   "deposited_rank1_ensembl_id": "ENSG00000197766",
+   "deposited_rank1_symbol": "CFD",
+   "deposited_loading": -0.0645529944244064,
+   "same_as_deposited": true,
+   "top5_ensembl_ids": [
+    "ENSG00000197766",
+    "ENSG00000233927",
+    "ENSG00000109475",
+    "ENSG00000161970",
+    "ENSG00000197956"
+   ],
+   "top5_same_set_as_deposited": true,
+   "cpc1_var_frac_human": 0.5623559886420859,
+   "cpc1_var_frac_mouse": 0.06840996722984787,
+   "deposited_cpc1_var_frac_human": 0.5623559886420858,
+   "deposited_cpc1_var_frac_mouse": 0.0684099672298477
+  }
+ },
+ "step3_counts": {
+  "n_types": 35,
+  "n_ribosomal_rank1": 25,
+  "n_ribosomal_rank1_deposited_same_classifier": 25,
+  "n_types_same_rank1_driver_as_deposited": 35,
+  "n_types_same_top5_set_as_deposited": 35,
+  "ribosomal_rule": "^(RPL|RPS|Rpl|Rps)\\d on the human symbol of data/phase1/orthologs_human_mouse.csv (generate_table_S6.is_ribosomal)"
+ },
+ "not_gated": {
+  "largest_per_type_abs_diff_S": 2.609024107869118e-15,
+  "n_types_same_rank1_driver": 35,
+  "T31_spearman_S_pre_k3_vs_layer1_residual": {
+   "k": 3,
+   "metric": "pre",
+   "rho": -0.2658263305322129,
+   "p": 0.1227204596579776,
+   "deposited_rho": -0.2658263305322129,
+   "deposited_p": 0.1227204596579776,
+   "abs_diff_rho": 0.0,
+   "is_T31": true
+  },
+  "all_rigidity_correlations": [
+   {
+    "k": 1,
+    "metric": "pre",
+    "rho": 0.21400560224089635,
+    "p": 0.21703301859495067,
+    "deposited_rho": 0.2140056022408963,
+    "deposited_p": 0.2170330185949506,
+    "abs_diff_rho": 5.551115123125783e-17,
+    "is_T31": false
+   },
+   {
+    "k": 1,
+    "metric": "post",
+    "rho": -0.3532212885154062,
+    "p": 0.03739557539589132,
+    "deposited_rho": -0.3532212885154062,
+    "deposited_p": 0.0373955753958913,
+    "abs_diff_rho": 0.0,
+    "is_T31": false
+   },
+   {
+    "k": 3,
+    "metric": "pre",
+    "rho": -0.2658263305322129,
+    "p": 0.1227204596579776,
+    "deposited_rho": -0.2658263305322129,
+    "deposited_p": 0.1227204596579776,
+    "abs_diff_rho": 0.0,
+    "is_T31": true
+   },
+   {
+    "k": 3,
+    "metric": "post",
+    "rho": -0.08963585434173671,
+    "p": 0.6086042348066975,
+    "deposited_rho": -0.0896358543417367,
+    "deposited_p": 0.6086042348066975,
+    "abs_diff_rho": 1.3877787807814457e-17,
+    "is_T31": false
+   },
+   {
+    "k": 5,
+    "metric": "pre",
+    "rho": -0.17815126050420171,
+    "p": 0.3058824600624293,
+    "deposited_rho": -0.1781512605042017,
+    "deposited_p": 0.3058824600624293,
+    "abs_diff_rho": 2.7755575615628914e-17,
+    "is_T31": false
+   },
+   {
+    "k": 5,
+    "metric": "post",
+    "rho": -0.21624649859943978,
+    "p": 0.21214244591325337,
+    "deposited_rho": -0.2162464985994397,
+    "deposited_p": 0.2121424459132533,
+    "abs_diff_rho": 8.326672684688674e-17,
+    "is_T31": false
+   }
+  ],
+  "eigenvalue_conservation_vs_residual": {
+   "rho": 0.3952380952380953,
+   "p": 0.018777131893450174,
+   "deposited_rho": 0.3952380952380953,
+   "deposited_p": 0.018777131893450174
+  }
+ },
+ "gate": {
+  "mean_S_within_0.001": true,
+  "p_same_decision_and_floor": true,
+  "ribosomal_rank1_25_of_35": true,
+  "n_ribosomal_rank1": 25,
+  "passed": true,
+  "p_values_in_gate": "the six label-shuffle p (pre and post, k = 1, 3, 5): the script's permutation null for each of the six mean S",
+  "random_rotation_p_also_pass": true
+ },
+ "resources": {
+  "wall_time_sec": 13.1,
+  "peak_rss_bytes": 3340353536,
+  "peak_rss_gib": 3.111,
+  "memory_limit_gib": 20,
+  "seconds": {
+   "covariance_eigen_alignment": 0.1,
+   "label_shuffle_10000": 3.7,
+   "random_rotation_10000": 4.6
+  },
+  "measured_by": "resource.getrusage(RUSAGE_SELF).ru_maxrss inside the script; /usr/bin/time -l figures are in RESULTS_brief3.md"
+ }
+}
