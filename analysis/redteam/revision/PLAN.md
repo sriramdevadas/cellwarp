@@ -211,3 +211,101 @@ Conditions (ii), (iii) and (iv) stand as registered.
 
 RV5 is a gate on data recovery. It reads no manuscript claim, and no RV6 or RV7 result existed when
 this amendment was written.
+
+2026-11-20. Brief 5. Reading rules written by the adviser before any script below existed.
+
+## Rules common to RV8 to RV12
+
+- For each dataset, the value computed from counts, with the cells selected by id and normalized
+  once (normalize to 10,000, then log1p), is the value the manuscript reports.
+- "Replicates" means the corrected obs/null has p < 0.05 against the same permutation null the
+  deposited script used. A dataset that does not replicate is reported as a non-replication.
+- An explanation the submitted text gives for a non-replication (reduced power; low sensitivity
+  of microwell-seq) is kept only if the corrected dataset still does not replicate. It is never
+  carried over to a dataset that now replicates.
+- Counts are established by content: a matrix counts as counts if at least 99.99% of its stored
+  non-zero values are integers. Report the share and the maximum for every matrix used.
+
+## RV8: Andrews, rebuilt with the cells selected by id
+
+Design. scripts/31_andrews_replication.py as written, with one change: soma_joinid is requested
+in the obs query and passed as obs_coords. Everything else as the script (collection, labels,
+filters, ortholog order, one normalization, mouse arm centroids_mouse_35.csv, null and seed).
+Gate (fixed). Every fetched cell carries the requested cell_type, and the cells per label equal
+those in data/replication/andrews_download_stats.json. If the gate fails, stop.
+Report. obs/null, p, n; a marker table for the six centroids, as in L4.
+Reading rule. The common rules.
+
+## RV9: the pooled-Census human arm ("HCA"), MCA x HCA, and the within-human control
+
+Design.
+1. Human arm: scripts/13_t1a_hca_download.py as written, with soma_joinid requested and passed as
+   obs_coords, at census_version 2025-11-08 (the deposited run recorded "stable").
+   Gate: every fetched cell carries the requested cell_type. Report cells per type beside
+   data/replication/hca_download_stats.json.
+2. Mouse arm: scripts/12_t1a_mca_download.py as written, from the GEO file it names.
+   Gate: the parsed matrix is counts by the common rule. If not, stop this item and report.
+3. The six-type Tabula caches (human_qc, mouse_qc): scripts/01 and scripts/02 as written.
+   Gate: the tracked output/phase2/centroids_human.csv and centroids_mouse.csv are reproduced to
+   1e-5.
+4. Recompute scripts/14_t1a_replication.py (MCA x HCA) and scripts/15_hca_centroid_comparison.py
+   (HCA against Tabula Sapiens; and the same-types cross-species comparison, whose deposited
+   value 0.317 must be reproduced to 0.001 as a check on step 3).
+Reading rule. The common rules, for MCA x HCA and for the within-human control separately. The
+sentence that contrasts the two (the within-human pair clears its null where MCA x HCA does not)
+stays only if the corrected values still show that contrast; otherwise it is rewritten from them.
+
+## RV10: pan-Census from raw counts
+
+Design.
+1. Download the 15 files of data/replication/pan_census_manifest.csv. For each: size, and by
+   content what X holds and whether a raw matrix exists and holds counts.
+2. Reproduction. Run the deposited selection and normalization (02_run_replication.py, on X as
+   it comes) for two file sets: all 15, and the files at or under the downloader's 5 GB limit. A
+   set reproduces the deposit if it gives 41,857 human and 41,226 mouse cells, 22 types, and
+   obs/null within 0.001 of 0.811.
+3. Corrected run. The same cells as the reproducing set, with counts taken from the raw matrix
+   wherever X is not counts, normalized once. If no set reproduces, use all 15 files and label the
+   result a rebuild, not a correction of the same cells. Save the 22 centroids in gene space.
+4. From the corrected centroids: obs/null and p; per-type residuals; the ranking correlation
+   with the primary at matched n, as V8 computes it; the alternative measures, as 1b computes
+   them, with intervals. State the gene space used.
+Reading rules.
+- Replication: the common rules.
+- Ranking correlation: the corrected matched-n rho and its interval replace the pan-Census value.
+  The statement that every cross-atlas interval includes zero stays only if this interval does;
+  otherwise the text names pan-Census as the exception.
+- Alternative measures: the pan-Census column of the comparison table is filled with these
+  values. A measure is said to reproduce "on all four pairs" only if its interval excludes zero
+  on all four; otherwise the text gives the count.
+
+## RV11: mouse lemur
+
+Design.
+1. Download the file analysis/mouse_lemur/01_run_pipeline.py names. By content: what X holds,
+   and whether a raw matrix exists and holds counts.
+2. Reproduction. With the script's own selection, apply each of its three treatments to X in
+   turn. The one that gives obs/null within 0.001 of 0.346 is the treatment the deposited run
+   used.
+3. Corrected run. Counts (the raw matrix if X is not counts), the script's selection, one
+   normalization over the script's ortholog set; obs/null, p, per-type residuals. Save the
+   centroids.
+Reading rule. If the deposited treatment was "normalize and log" applied to counts, the deposited
+value stands and the text is unchanged. Otherwise the common rules, with the corrected value.
+
+## RV12: PanSci
+
+Design. Download the files scripts/pansci_replication.py reads. If they total more than 30 GB,
+stop and report the sizes. Test them for counts by the common rule. Rebuild the 16 centroids by
+the script as written.
+Gate. The matrices are counts, and the tracked data/centroids/pansci_16type_centroids.csv is
+reproduced to 1e-4.
+Reading rule. Gate passed: the PanSci values stand as reported. Gate failed: stop and report; no
+PanSci value is recomputed in this brief.
+
+## RV13: RV3 again, with the corrected columns
+
+Design. RV3's primary recomputation exactly as registered, with the pan-Census residuals of RV10
+and the mouse lemur residuals of RV11 in place of the deposited ones (at matched n where RV3
+used matched n). Run only if RV10 or RV11 changed a residual.
+Reading rule. RV3's rule as registered, applied to this value, which then replaces RV3's.
