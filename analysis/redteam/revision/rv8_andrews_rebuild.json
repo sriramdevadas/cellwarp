@@ -1,0 +1,834 @@
+{
+ "test": "RV8",
+ "title": "Andrews, rebuilt with the cells selected by id",
+ "script": "analysis/redteam/revision/rv8_andrews_rebuild.py",
+ "date": "2026-11-20 06:13:27 EST",
+ "deposited_script": {
+  "path": "scripts/31_andrews_replication.py",
+  "sha256": "c3468db2ea98858698be453ad16b8050ea615f117986dd586cf3ab3026d7d120",
+  "functions_run_unchanged": [
+   "download_andrews_data (lines 162-305)",
+   "get_collection_dataset_ids (150-159)",
+   "compute_centroids (308-324)"
+  ],
+  "lines_of_main_mirrored": "345, 400, 411-438, 444-456, 459-467"
+ },
+ "the_one_change": "get_obs is called with soma_joinid added to column_names and its result is indexed by soma_joinid, so line 233 (soma_joinids = obs_df.index.values) yields soma_joinid values and line 239 passes them as obs_coords. Made by replacing the name cellxgene_census in the imported module with brief5_common.CensusByIdProxy; the script file is unchanged.",
+ "environment": {
+  "python": "3.12.13",
+  "cellxgene_census": "1.17.0",
+  "tiledbsoma": "2.3.0",
+  "numpy": "2.4.3",
+  "pandas": "2.3.3",
+  "scipy": "1.17.1",
+  "anndata": "0.12.10",
+  "census_version": "2025-11-08",
+  "census_summary": {
+   "census_schema_version": "2.4.0",
+   "census_build_date": "2025-11-08",
+   "dataset_schema_version": "7.0.0",
+   "total_cell_count": "217768036",
+   "unique_cell_count": "125463259"
+  }
+ },
+ "network": {
+  "source": "CELLxGENE Census API, census_version 2025-11-08: obs and datasets tables, and X['raw'] for the selected cells (no file download; no URL, size or sha256 applies)"
+ },
+ "ortholog_order": {
+  "n_genes": 16959,
+  "is_sorted": true,
+  "source": "columns of output/validation/andrews_replication/centroids_andrews_human.csv",
+  "identical_to_the_columns_of": {
+   "output/phase2/centroids_human.csv": true,
+   "output/phase2/centroids_mouse.csv": true,
+   "output/phase2/scaled_35types/centroids_human_35.csv": true,
+   "output/phase2/scaled_35types/centroids_mouse_35.csv": true,
+   "output/validation/cellhint_replication/centroids_cellhint.csv": true
+  },
+  "ortholog_table_rows": 17187,
+  "all_in_ortholog_table": true,
+  "data/phase1/human_qc.h5ad_exists_here": false,
+  "branch_of_load_ortholog_gene_order_the_deposited_run_took": "first (genes of data/phase1/human_qc.h5ad): the deposited table has 16,959 columns, the ortholog table 17,187 rows"
+ },
+ "collection_id": "0c8a364b-97b5-4cc8-a593-23c38c6f0ac5",
+ "obs_queries_in_label_order": [
+  {
+   "label": "hepatocyte",
+   "value_filter": "cell_type == 'hepatocyte' and is_primary_data == True and disease == 'normal'",
+   "rows": 44544,
+   "default_index_is_0_to_n_minus_1": true,
+   "rows_where_row_position_equals_soma_joinid": 0,
+   "soma_joinid_min": 942200,
+   "soma_joinid_max": 156161021,
+   "soma_joinid_ascending": true
+  },
+  {
+   "label": "periportal region hepatocyte",
+   "value_filter": "cell_type == 'periportal region hepatocyte' and is_primary_data == True and disease == 'normal'",
+   "rows": 57756,
+   "default_index_is_0_to_n_minus_1": true,
+   "rows_where_row_position_equals_soma_joinid": 0,
+   "soma_joinid_min": 1051654,
+   "soma_joinid_max": 38289534,
+   "soma_joinid_ascending": true
+  },
+  {
+   "label": "centrilobular region hepatocyte",
+   "value_filter": "cell_type == 'centrilobular region hepatocyte' and is_primary_data == True and disease == 'normal'",
+   "rows": 29214,
+   "default_index_is_0_to_n_minus_1": true,
+   "rows_where_row_position_equals_soma_joinid": 0,
+   "soma_joinid_min": 1051655,
+   "soma_joinid_max": 38289681,
+   "soma_joinid_ascending": true
+  },
+  {
+   "label": "midzonal region hepatocyte",
+   "value_filter": "cell_type == 'midzonal region hepatocyte' and is_primary_data == True and disease == 'normal'",
+   "rows": 20168,
+   "default_index_is_0_to_n_minus_1": true,
+   "rows_where_row_position_equals_soma_joinid": 0,
+   "soma_joinid_min": 1051641,
+   "soma_joinid_max": 38289573,
+   "soma_joinid_ascending": true
+  },
+  {
+   "label": "endothelial cell of pericentral hepatic sinusoid",
+   "value_filter": "cell_type == 'endothelial cell of pericentral hepatic sinusoid' and is_primary_data == True and disease == 'normal'",
+   "rows": 12506,
+   "default_index_is_0_to_n_minus_1": true,
+   "rows_where_row_position_equals_soma_joinid": 0,
+   "soma_joinid_min": 942109,
+   "soma_joinid_max": 38289678,
+   "soma_joinid_ascending": true
+  },
+  {
+   "label": "endothelial cell of periportal hepatic sinusoid",
+   "value_filter": "cell_type == 'endothelial cell of periportal hepatic sinusoid' and is_primary_data == True and disease == 'normal'",
+   "rows": 2097,
+   "default_index_is_0_to_n_minus_1": true,
+   "rows_where_row_position_equals_soma_joinid": 0,
+   "soma_joinid_min": 942129,
+   "soma_joinid_max": 38289515,
+   "soma_joinid_ascending": true
+  },
+  {
+   "label": "vein endothelial cell",
+   "value_filter": "cell_type == 'vein endothelial cell' and is_primary_data == True and disease == 'normal'",
+   "rows": 134747,
+   "default_index_is_0_to_n_minus_1": true,
+   "rows_where_row_position_equals_soma_joinid": 0,
+   "soma_joinid_min": 31847,
+   "soma_joinid_max": 156201454,
+   "soma_joinid_ascending": true
+  },
+  {
+   "label": "CD8-positive, alpha-beta T cell",
+   "value_filter": "cell_type == 'CD8-positive, alpha-beta T cell' and is_primary_data == True and disease == 'normal'",
+   "rows": 488936,
+   "default_index_is_0_to_n_minus_1": true,
+   "rows_where_row_position_equals_soma_joinid": 0,
+   "soma_joinid_min": 1838837,
+   "soma_joinid_max": 156208901,
+   "soma_joinid_ascending": true
+  },
+  {
+   "label": "CD4-positive, alpha-beta T cell",
+   "value_filter": "cell_type == 'CD4-positive, alpha-beta T cell' and is_primary_data == True and disease == 'normal'",
+   "rows": 633359,
+   "default_index_is_0_to_n_minus_1": true,
+   "rows_where_row_position_equals_soma_joinid": 0,
+   "soma_joinid_min": 1838836,
+   "soma_joinid_max": 156208896,
+   "soma_joinid_ascending": true
+  },
+  {
+   "label": "B cell",
+   "value_filter": "cell_type == 'B cell' and is_primary_data == True and disease == 'normal'",
+   "rows": 538478,
+   "default_index_is_0_to_n_minus_1": true,
+   "rows_where_row_position_equals_soma_joinid": 0,
+   "soma_joinid_min": 66911,
+   "soma_joinid_max": 156208905,
+   "soma_joinid_ascending": true
+  },
+  {
+   "label": "macrophage",
+   "value_filter": "cell_type == 'macrophage' and is_primary_data == True and disease == 'normal'",
+   "rows": 825160,
+   "default_index_is_0_to_n_minus_1": true,
+   "rows_where_row_position_equals_soma_joinid": 0,
+   "soma_joinid_min": 249773,
+   "soma_joinid_max": 156208897,
+   "soma_joinid_ascending": true
+  }
+ ],
+ "fetches_in_label_order": [
+  {
+   "label": "hepatocyte",
+   "requested": 2709,
+   "returned": 2709,
+   "returned_ids_equal_requested_in_order": true,
+   "soma_joinid_min": 942200,
+   "soma_joinid_max": 1064090,
+   "X_name": "raw (the library default; the script passes none)",
+   "seconds": 66.8
+  },
+  {
+   "label": "periportal region hepatocyte",
+   "requested": 33995,
+   "returned": 33995,
+   "returned_ids_equal_requested_in_order": true,
+   "soma_joinid_min": 1051654,
+   "soma_joinid_max": 10033122,
+   "X_name": "raw (the library default; the script passes none)",
+   "seconds": 36.8
+  },
+  {
+   "label": "centrilobular region hepatocyte",
+   "requested": 11578,
+   "returned": 11578,
+   "returned_ids_equal_requested_in_order": true,
+   "soma_joinid_min": 1051655,
+   "soma_joinid_max": 10033121,
+   "X_name": "raw (the library default; the script passes none)",
+   "seconds": 38.5
+  },
+  {
+   "label": "midzonal region hepatocyte",
+   "requested": 8376,
+   "returned": 8376,
+   "returned_ids_equal_requested_in_order": true,
+   "soma_joinid_min": 1051641,
+   "soma_joinid_max": 10033123,
+   "X_name": "raw (the library default; the script passes none)",
+   "seconds": 40.1
+  },
+  {
+   "label": "endothelial cell of pericentral hepatic sinusoid",
+   "requested": 4727,
+   "returned": 4727,
+   "returned_ids_equal_requested_in_order": true,
+   "soma_joinid_min": 942109,
+   "soma_joinid_max": 950663,
+   "X_name": "raw (the library default; the script passes none)",
+   "seconds": 19.3
+  },
+  {
+   "label": "endothelial cell of periportal hepatic sinusoid",
+   "requested": 1560,
+   "returned": 1560,
+   "returned_ids_equal_requested_in_order": true,
+   "soma_joinid_min": 942129,
+   "soma_joinid_max": 950661,
+   "X_name": "raw (the library default; the script passes none)",
+   "seconds": 6.8
+  },
+  {
+   "label": "vein endothelial cell",
+   "requested": 790,
+   "returned": 790,
+   "returned_ids_equal_requested_in_order": true,
+   "soma_joinid_min": 31847,
+   "soma_joinid_max": 950664,
+   "X_name": "raw (the library default; the script passes none)",
+   "seconds": 22.0
+  },
+  {
+   "label": "CD8-positive, alpha-beta T cell",
+   "requested": 3557,
+   "returned": 3557,
+   "returned_ids_equal_requested_in_order": true,
+   "soma_joinid_min": 1838837,
+   "soma_joinid_max": 1854887,
+   "X_name": "raw (the library default; the script passes none)",
+   "seconds": 31.4
+  },
+  {
+   "label": "CD4-positive, alpha-beta T cell",
+   "requested": 2463,
+   "returned": 2463,
+   "returned_ids_equal_requested_in_order": true,
+   "soma_joinid_min": 1838836,
+   "soma_joinid_max": 1854914,
+   "X_name": "raw (the library default; the script passes none)",
+   "seconds": 12.2
+  },
+  {
+   "label": "B cell",
+   "requested": 632,
+   "returned": 632,
+   "returned_ids_equal_requested_in_order": true,
+   "soma_joinid_min": 66911,
+   "soma_joinid_max": 68129,
+   "X_name": "raw (the library default; the script passes none)",
+   "seconds": 9.5
+  },
+  {
+   "label": "macrophage",
+   "requested": 1729,
+   "returned": 1729,
+   "returned_ids_equal_requested_in_order": true,
+   "soma_joinid_min": 1153041,
+   "soma_joinid_max": 1163294,
+   "X_name": "raw (the library default; the script passes none)",
+   "seconds": 9.0
+  }
+ ],
+ "gate": {
+  "condition_1_every_fetched_cell_carries_the_requested_cell_type": true,
+  "fetched_cells": 72116,
+  "fetched_cells_with_the_requested_cell_type": 72116,
+  "condition_2_cells_per_label_equal_andrews_download_stats": true,
+  "labels_fetched": 11,
+  "labels_in_download_stats": 11,
+  "per_label": {
+   "hepatocyte": {
+    "mapped_to": "hepatocyte",
+    "cells_fetched": 2709,
+    "fetched_cells_with_the_requested_cell_type": 2709,
+    "cells_in_andrews_download_stats": 2709,
+    "equal_to_download_stats": true,
+    "donors_among_selected_cells": 23,
+    "donors_in_andrews_download_stats": 23,
+    "donors_among_fetched_cells": 23
+   },
+   "periportal region hepatocyte": {
+    "mapped_to": "hepatocyte",
+    "cells_fetched": 33995,
+    "fetched_cells_with_the_requested_cell_type": 33995,
+    "cells_in_andrews_download_stats": 33995,
+    "equal_to_download_stats": true,
+    "donors_among_selected_cells": 23,
+    "donors_in_andrews_download_stats": 23,
+    "donors_among_fetched_cells": 23
+   },
+   "centrilobular region hepatocyte": {
+    "mapped_to": "hepatocyte",
+    "cells_fetched": 11578,
+    "fetched_cells_with_the_requested_cell_type": 11578,
+    "cells_in_andrews_download_stats": 11578,
+    "equal_to_download_stats": true,
+    "donors_among_selected_cells": 23,
+    "donors_in_andrews_download_stats": 23,
+    "donors_among_fetched_cells": 23
+   },
+   "midzonal region hepatocyte": {
+    "mapped_to": "hepatocyte",
+    "cells_fetched": 8376,
+    "fetched_cells_with_the_requested_cell_type": 8376,
+    "cells_in_andrews_download_stats": 8376,
+    "equal_to_download_stats": true,
+    "donors_among_selected_cells": 23,
+    "donors_in_andrews_download_stats": 23,
+    "donors_among_fetched_cells": 23
+   },
+   "endothelial cell of pericentral hepatic sinusoid": {
+    "mapped_to": "endothelial cell",
+    "cells_fetched": 4727,
+    "fetched_cells_with_the_requested_cell_type": 4727,
+    "cells_in_andrews_download_stats": 4727,
+    "equal_to_download_stats": true,
+    "donors_among_selected_cells": 23,
+    "donors_in_andrews_download_stats": 23,
+    "donors_among_fetched_cells": 23
+   },
+   "endothelial cell of periportal hepatic sinusoid": {
+    "mapped_to": "endothelial cell",
+    "cells_fetched": 1560,
+    "fetched_cells_with_the_requested_cell_type": 1560,
+    "cells_in_andrews_download_stats": 1560,
+    "equal_to_download_stats": true,
+    "donors_among_selected_cells": 22,
+    "donors_in_andrews_download_stats": 22,
+    "donors_among_fetched_cells": 22
+   },
+   "vein endothelial cell": {
+    "mapped_to": "endothelial cell",
+    "cells_fetched": 790,
+    "fetched_cells_with_the_requested_cell_type": 790,
+    "cells_in_andrews_download_stats": 790,
+    "equal_to_download_stats": true,
+    "donors_among_selected_cells": 22,
+    "donors_in_andrews_download_stats": 22,
+    "donors_among_fetched_cells": 22
+   },
+   "CD8-positive, alpha-beta T cell": {
+    "mapped_to": "CD8-positive, alpha-beta T cell",
+    "cells_fetched": 3557,
+    "fetched_cells_with_the_requested_cell_type": 3557,
+    "cells_in_andrews_download_stats": 3557,
+    "equal_to_download_stats": true,
+    "donors_among_selected_cells": 21,
+    "donors_in_andrews_download_stats": 21,
+    "donors_among_fetched_cells": 21
+   },
+   "CD4-positive, alpha-beta T cell": {
+    "mapped_to": "CD4-positive, alpha-beta T cell",
+    "cells_fetched": 2463,
+    "fetched_cells_with_the_requested_cell_type": 2463,
+    "cells_in_andrews_download_stats": 2463,
+    "equal_to_download_stats": true,
+    "donors_among_selected_cells": 23,
+    "donors_in_andrews_download_stats": 23,
+    "donors_among_fetched_cells": 23
+   },
+   "B cell": {
+    "mapped_to": "B cell",
+    "cells_fetched": 632,
+    "fetched_cells_with_the_requested_cell_type": 632,
+    "cells_in_andrews_download_stats": 632,
+    "equal_to_download_stats": true,
+    "donors_among_selected_cells": 23,
+    "donors_in_andrews_download_stats": 23,
+    "donors_among_fetched_cells": 23
+   },
+   "macrophage": {
+    "mapped_to": "macrophage",
+    "cells_fetched": 1729,
+    "fetched_cells_with_the_requested_cell_type": 1729,
+    "cells_in_andrews_download_stats": 1729,
+    "equal_to_download_stats": true,
+    "donors_among_selected_cells": 22,
+    "donors_in_andrews_download_stats": 22,
+    "donors_among_fetched_cells": 22
+   }
+  },
+  "passed": true
+ },
+ "counts_check": {
+  "matrix": "Census X['raw'] of the fetched cells, all genes, the 11 labels together",
+  "stored_values_tested": 79742216,
+  "stored_nonzero_values": 79742216,
+  "noninteger_nonzero_values": 0,
+  "share_integer_of_stored_nonzero": 1.0,
+  "maximum": 23207.0,
+  "minimum_nonzero": 1.0,
+  "negative_values": 0,
+  "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+  "is_counts_by_rule": true
+ },
+ "fetched_cells_context": {
+  "datasets_of_the_andrews_collection": [
+   "02792605-4760-4023-82ad-40fc4458a5db",
+   "0c9a8cfb-6649-4d52-b418-6d8e56bd7afe",
+   "1873a18a-66fd-4a4d-8277-a872c93f5b59",
+   "234c23d0-d6cd-4612-a40d-e5811727564b",
+   "43560d7c-acd6-4ede-830d-c9ffc6cd0862",
+   "43cd0dbc-4e6c-433f-b143-8e6367e17fed",
+   "4993d61c-1d04-4630-9c61-8d9431f39adc",
+   "4ce8d8ec-b94c-4b79-afcb-b094336d8a78",
+   "6d222287-cf5b-4eb5-86e3-c4e71adab844",
+   "76af615b-12fe-4ebb-b8c6-239ad29e26e3",
+   "7a90a1ce-4e66-44d0-b273-7c672de53b17",
+   "7b814d77-810f-49e5-ae73-c3b644ea197f",
+   "7ca2e329-d91b-4e36-b4cc-663447ae437e",
+   "7f7e36ee-7432-4b70-b894-25d9989d43e8",
+   "a0805e92-3d1f-4866-af5c-5b903c6d910b",
+   "b550fd94-97e0-42e2-90f7-7434781ea2f8",
+   "e347396c-a7ff-4691-9f7a-99a43555ca18",
+   "fca00c4c-0b8a-4836-ab7b-6620123d2d4e"
+  ],
+  "every_fetched_cell_is_from_the_andrews_collection": true,
+  "is_primary_data_all_true": true,
+  "disease_values": [
+   "normal"
+  ],
+  "assay_counts": {
+   "10x 3' v2": 36929,
+   "10x 5' v1": 35187
+  },
+  "tissue_counts": {
+   "caudate lobe of liver": 72116
+  },
+  "tissue_general_counts": {
+   "liver": 72116
+  },
+  "dataset_id_counts": {
+   "234c23d0-d6cd-4612-a40d-e5811727564b": 45186,
+   "76af615b-12fe-4ebb-b8c6-239ad29e26e3": 10983,
+   "4ce8d8ec-b94c-4b79-afcb-b094336d8a78": 7499,
+   "43560d7c-acd6-4ede-830d-c9ffc6cd0862": 6020,
+   "b550fd94-97e0-42e2-90f7-7434781ea2f8": 1729,
+   "4993d61c-1d04-4630-9c61-8d9431f39adc": 632,
+   "e347396c-a7ff-4691-9f7a-99a43555ca18": 67
+  },
+  "donors": 23,
+  "sex_counts": {
+   "male": 40423,
+   "female": 31693
+  },
+  "development_stage_min_max_age": null
+ },
+ "control_mirrored_analysis_on_deposited_centroids": {
+  "obs_null_ratio": 0.7969511279222592,
+  "p_value": 0.11588841115888411,
+  "deposited_obs_null_ratio": 0.7969511279222591,
+  "deposited_p_value": 0.11588841115888411,
+  "abs_diff_obs_null": 1.1102230246251565e-16,
+  "abs_diff_p": 0.0,
+  "abs_diff_distance": 0.0,
+  "max_abs_diff_per_type_ssr_fraction": 1.0547118733938987e-15,
+  "reproduces_deposit": true
+ },
+ "deposited": {
+  "obs_null_ratio": 0.7969511279222591,
+  "p_value": 0.11588841115888411,
+  "n_types": 6,
+  "n_pca_components": 6,
+  "procrustes_distance": 10.844887285555007,
+  "scaling": 0.2287330851316999,
+  "null_median": 13.607970307826584,
+  "per_type_ssr_fraction": {
+   "B cell": 0.1530605564263411,
+   "CD4-positive, alpha-beta T cell": 0.1573518178578851,
+   "CD8-positive, alpha-beta T cell": 0.25148574383511785,
+   "endothelial cell": 0.11081522447982636,
+   "hepatocyte": 0.20132907746353396,
+   "macrophage": 0.1259575799372955
+  },
+  "source": "output/validation/andrews_replication/andrews_replication_results.json"
+ },
+ "corrected": {
+  "n_types": 6,
+  "types": [
+   "B cell",
+   "CD4-positive, alpha-beta T cell",
+   "CD8-positive, alpha-beta T cell",
+   "endothelial cell",
+   "hepatocyte",
+   "macrophage"
+  ],
+  "n_shared_genes": 16959,
+  "n_pca_components": 7,
+  "variance_explained": 0.9602724090460099,
+  "procrustes_distance": 15.502069094630375,
+  "scaling": 0.6009843412915516,
+  "p_value": 0.024197580241975804,
+  "n_permutations": 10000,
+  "seed": 42,
+  "permuted_distances_at_or_below_observed": 241,
+  "obs_null_ratio": 0.6556764083843444,
+  "null_mean": 23.015932072253978,
+  "null_median": 23.64286543850053,
+  "per_type_ssr_fraction_as_the_script_computes_it": {
+   "B cell": 0.18737704863307983,
+   "CD4-positive, alpha-beta T cell": 0.13114630371907063,
+   "CD8-positive, alpha-beta T cell": 0.13406626461589688,
+   "endothelial cell": 0.22150648437566242,
+   "hepatocyte": 0.1415231280849266,
+   "macrophage": 0.18438077057136373
+  },
+  "per_type_residual_magnitude_aligned_minus_centred_reference": {
+   "B cell": 6.337559804840628,
+   "CD4-positive, alpha-beta T cell": 3.0849035448491318,
+   "CD8-positive, alpha-beta T cell": 2.9842546954003946,
+   "endothelial cell": 8.048048330657629,
+   "hepatocyte": 4.380610616206074,
+   "macrophage": 9.887681460448764
+  },
+  "cells_and_donors_per_type": {
+   "B cell": {
+    "cells": 632,
+    "donors": 23
+   },
+   "CD4-positive, alpha-beta T cell": {
+    "cells": 2463,
+    "donors": 23
+   },
+   "CD8-positive, alpha-beta T cell": {
+    "cells": 3557,
+    "donors": 21
+   },
+   "endothelial cell": {
+    "cells": 7077,
+    "donors": 23
+   },
+   "hepatocyte": {
+    "cells": 56658,
+    "donors": 23
+   },
+   "macrophage": {
+    "cells": 1729,
+    "donors": 22
+   }
+  },
+  "cells_total": 72116,
+  "replicates_p_below_0.05": true
+ },
+ "marker_table": {
+  "genes": {
+   "ALB": "ENSG00000163631",
+   "APOA1": "ENSG00000118137",
+   "CD79A": "ENSG00000105369",
+   "MS4A1": "ENSG00000156738",
+   "CD3E": "ENSG00000198851",
+   "CD4": "ENSG00000010610",
+   "CD8A": "ENSG00000153563",
+   "PECAM1": "ENSG00000261371",
+   "VWF": "ENSG00000110799",
+   "C1QA": "ENSG00000173372",
+   "PTPRC": "ENSG00000081237"
+  },
+  "values_are": "centroid value, log1p of counts per 10,000",
+  "tables": {
+   "corrected (this run)": {
+    "B cell": {
+     "ALB": 3.5495,
+     "APOA1": 2.7383,
+     "CD79A": 1.0105,
+     "MS4A1": 0.016,
+     "CD3E": 0.0481,
+     "CD4": 0.0791,
+     "CD8A": 0.0314,
+     "PECAM1": 0.4293,
+     "VWF": 0.0151,
+     "C1QA": 0.2403,
+     "PTPRC": 0.1883
+    },
+    "CD4-positive, alpha-beta T cell": {
+     "ALB": 3.402,
+     "APOA1": 2.4419,
+     "CD79A": 0.0165,
+     "MS4A1": 0.0255,
+     "CD3E": 1.3246,
+     "CD4": 0.1684,
+     "CD8A": 0.3972,
+     "PECAM1": 0.049,
+     "VWF": 0.0072,
+     "C1QA": 0.2135,
+     "PTPRC": 1.0649
+    },
+    "CD8-positive, alpha-beta T cell": {
+     "ALB": 3.2981,
+     "APOA1": 2.3551,
+     "CD79A": 0.0112,
+     "MS4A1": 0.0687,
+     "CD3E": 1.4702,
+     "CD4": 0.0534,
+     "CD8A": 1.0364,
+     "PECAM1": 0.1216,
+     "VWF": 0.0126,
+     "C1QA": 0.2126,
+     "PTPRC": 1.2835
+    },
+    "endothelial cell": {
+     "ALB": 4.5395,
+     "APOA1": 3.5628,
+     "CD79A": 0.0065,
+     "MS4A1": 0.0034,
+     "CD3E": 0.0265,
+     "CD4": 0.7016,
+     "CD8A": 0.0095,
+     "PECAM1": 0.6594,
+     "VWF": 0.6552,
+     "C1QA": 0.3181,
+     "PTPRC": 0.0437
+    },
+    "hepatocyte": {
+     "ALB": 5.67,
+     "APOA1": 4.7315,
+     "CD79A": 0.0024,
+     "MS4A1": 0.0016,
+     "CD3E": 0.0105,
+     "CD4": 0.058,
+     "CD8A": 0.0049,
+     "PECAM1": 0.0177,
+     "VWF": 0.0184,
+     "C1QA": 0.1797,
+     "PTPRC": 0.0275
+    },
+    "macrophage": {
+     "ALB": 3.5606,
+     "APOA1": 2.5813,
+     "CD79A": 0.0094,
+     "MS4A1": 0.0035,
+     "CD3E": 0.0233,
+     "CD4": 0.7777,
+     "CD8A": 0.0132,
+     "PECAM1": 0.3036,
+     "VWF": 0.0057,
+     "C1QA": 3.7991,
+     "PTPRC": 0.8745
+    }
+   },
+   "deposited (output/validation/andrews_replication/centroids_andrews_human.csv)": {
+    "B cell": {
+     "ALB": 0.4819,
+     "APOA1": 0.232,
+     "CD79A": 0.1047,
+     "MS4A1": 0.0414,
+     "CD3E": 0.1145,
+     "CD4": 0.1171,
+     "CD8A": 0.0424,
+     "PECAM1": 0.1633,
+     "VWF": 0.0742,
+     "C1QA": 1.2874,
+     "PTPRC": 0.3222
+    },
+    "CD4-positive, alpha-beta T cell": {
+     "ALB": 0.2605,
+     "APOA1": 0.1703,
+     "CD79A": 0.0984,
+     "MS4A1": 0.0783,
+     "CD3E": 0.0734,
+     "CD4": 0.2927,
+     "CD8A": 0.0201,
+     "PECAM1": 0.1785,
+     "VWF": 0.0318,
+     "C1QA": 0.5077,
+     "PTPRC": 0.6204
+    },
+    "CD8-positive, alpha-beta T cell": {
+     "ALB": 0.1804,
+     "APOA1": 0.1187,
+     "CD79A": 0.0681,
+     "MS4A1": 0.0548,
+     "CD3E": 0.0516,
+     "CD4": 0.2635,
+     "CD8A": 0.0139,
+     "PECAM1": 0.1619,
+     "VWF": 0.0329,
+     "C1QA": 0.4658,
+     "PTPRC": 0.7204
+    },
+    "endothelial cell": {
+     "ALB": 0.272,
+     "APOA1": 0.1746,
+     "CD79A": 0.0721,
+     "MS4A1": 0.0508,
+     "CD3E": 0.0525,
+     "CD4": 0.2111,
+     "CD8A": 0.0186,
+     "PECAM1": 0.1686,
+     "VWF": 0.0411,
+     "C1QA": 0.5161,
+     "PTPRC": 0.6375
+    },
+    "hepatocyte": {
+     "ALB": 0.184,
+     "APOA1": 0.1486,
+     "CD79A": 0.5583,
+     "MS4A1": 0.3898,
+     "CD3E": 0.3336,
+     "CD4": 0.9938,
+     "CD8A": 0.206,
+     "PECAM1": 0.077,
+     "VWF": 0.0265,
+     "C1QA": 0.2159,
+     "PTPRC": 0.5154
+    },
+    "macrophage": {
+     "ALB": 0.0,
+     "APOA1": 0.0129,
+     "CD79A": 0.0623,
+     "MS4A1": 0.0656,
+     "CD3E": 0.0532,
+     "CD4": 0.3702,
+     "CD8A": 0.0087,
+     "PECAM1": 0.1506,
+     "VWF": 0.0181,
+     "C1QA": 0.3098,
+     "PTPRC": 0.771
+    }
+   },
+   "Tabula Sapiens, same six types (output/phase2/scaled_35types/centroids_human_35.csv)": {
+    "B cell": {
+     "ALB": 0.0062,
+     "APOA1": 0.0073,
+     "CD79A": 2.12,
+     "MS4A1": 2.1187,
+     "CD3E": 0.0387,
+     "CD4": 0.0119,
+     "CD8A": 0.0088,
+     "PECAM1": 0.179,
+     "VWF": 0.0101,
+     "C1QA": 0.0828,
+     "PTPRC": 2.0328
+    },
+    "CD4-positive, alpha-beta T cell": {
+     "ALB": 0.0062,
+     "APOA1": 0.0243,
+     "CD79A": 0.078,
+     "MS4A1": 0.0532,
+     "CD3E": 1.6071,
+     "CD4": 0.4507,
+     "CD8A": 0.1253,
+     "PECAM1": 0.0785,
+     "VWF": 0.0186,
+     "C1QA": 0.0635,
+     "PTPRC": 2.6878
+    },
+    "CD8-positive, alpha-beta T cell": {
+     "ALB": 0.0745,
+     "APOA1": 0.0904,
+     "CD79A": 0.0338,
+     "MS4A1": 0.0664,
+     "CD3E": 1.5084,
+     "CD4": 0.04,
+     "CD8A": 1.213,
+     "PECAM1": 0.2523,
+     "VWF": 0.0169,
+     "C1QA": 0.0982,
+     "PTPRC": 3.0729
+    },
+    "endothelial cell": {
+     "ALB": 0.1821,
+     "APOA1": 0.1183,
+     "CD79A": 0.0128,
+     "MS4A1": 0.013,
+     "CD3E": 0.0148,
+     "CD4": 0.0922,
+     "CD8A": 0.0462,
+     "PECAM1": 2.0012,
+     "VWF": 2.2392,
+     "C1QA": 0.1409,
+     "PTPRC": 0.0981
+    },
+    "hepatocyte": {
+     "ALB": 4.5796,
+     "APOA1": 2.7032,
+     "CD79A": 0.0006,
+     "MS4A1": 0.0008,
+     "CD3E": 0.0058,
+     "CD4": 0.0433,
+     "CD8A": 0.0041,
+     "PECAM1": 0.0156,
+     "VWF": 0.0156,
+     "C1QA": 0.0885,
+     "PTPRC": 0.057
+    },
+    "macrophage": {
+     "ALB": 0.134,
+     "APOA1": 0.0943,
+     "CD79A": 0.0353,
+     "MS4A1": 0.0268,
+     "CD3E": 0.028,
+     "CD4": 0.6671,
+     "CD8A": 0.0114,
+     "PECAM1": 0.757,
+     "VWF": 0.0664,
+     "C1QA": 2.7103,
+     "PTPRC": 1.7088
+    }
+   }
+  }
+ },
+ "centroid_table": {
+  "path": "analysis/redteam/revision/rv8_andrews_centroids_corrected.csv",
+  "shape": [
+   6,
+   16959
+  ],
+  "sha256": "83204e00ab9cc93fcfc92596de614b416cdb8f7d06ad218c2c58c9d7ec481c89",
+  "max_abs_difference_from_deposited_table": 5.485985279083252
+ },
+ "reading_rule": "PLAN.md, 'Rules common to RV8 to RV12'",
+ "verdict": "replicates (p < 0.05 against the deposited script's permutation null)",
+ "resources": {
+  "wall_seconds_this_invocation": 801.2,
+  "fetch_seconds": 798.7,
+  "peak_rss_bytes_this_invocation": 7192494080,
+  "memory_limit_bytes": 21474836480
+ }
+}
