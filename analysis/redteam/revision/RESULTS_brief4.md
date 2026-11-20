@@ -451,3 +451,149 @@ distributed, 9 of 12 in the Gate 3 mirror and **6 of 12** under the recovered co
 ### Verdict
 
 **RV6: no stop point reached; all 26 mirror steps ran and the retained types are 55, 52 and 52. Replication-sentence rule: all three pairs replicate, so the sentence stays. Over the 18 post-rotation tests, 18 are compressed and 18 exceed their null, and all 36 cells have p = 9.999e-05. The verdict under the recovered counts differs from the matrix as distributed in items 6, 7, 8, 9, 11, 12, 13, 16, 17 and 18.**
+
+---
+
+## RV7: harmonized-design concordances for the basal-ganglia arms, on the recovered counts
+
+Script `rv7_bg_harmonized_concordance.py`, output `rv7_bg_harmonized_concordance.json`. Run time 27 s, maximum
+resident memory 8.5 GiB.
+
+### Rule (quoted from PLAN.md)
+
+> Design. Recompute G2 and C3 (analysis/redteam/gate2/PLAN.md, "G2" and "C3") for the designs that
+> use the basal-ganglia atlas, with centroids built from the RV5 log1p CP10K mirror. Everything else
+> as registered. Report the Gate 2 values and the new values side by side, per measure,
+> unadjusted and adjusted.
+> Before running, establish by content what transform the cortex series (Jorstad) values are in,
+> with the checks of LOOKUPS_brief3.md L3(b) (row sums; whether values invert to integer counts).
+> If they are not log1p CP10K of counts, do not recompute them here: report it.
+>
+> Reading rule (fixed). G2's and C3's rules as registered in gate2/PLAN.md, applied to the new
+> values. The manuscript reports the new values for the basal-ganglia designs.
+
+G2's rule, from `gate2/PLAN.md`:
+
+> - Procrustes < 0.5 and (genestd ≥ 0.7 or spearman_dist ≥ 0.7) in the
+>   matched-depth Jorstad trio and in HMBA → **prediction holds**; the
+>   Procrustes instability is not a pooled-atlas artefact.
+> - Procrustes ≥ 0.8 in harmonized designs → **the Procrustes instability was
+>   a pooled-atlas phenomenon** […]
+> - Alignment-free concordance < 0.5 in the matched-depth trio → fine-grained
+>   divergence rankings do not resolve even in the best available design […]
+> - Mixed → tabulate, no verdict.
+
+C3's rule, from `gate2/PLAN.md`:
+
+> For each metric: adjusted concordance ≥ 0.7 in the rhesus
+> trio and HMBA → "reproducible beyond distinctiveness"; a drop of > 0.3 from
+> unadjusted → "reproducibility is substantially distinctiveness".
+
+### Step 1. The cortex series: its values are log1p CP10K of counts
+
+Checked on every nucleus of the five files Gate 2 built (`data/redteam_gate2/jorstad/<species>.h5ad`), which are
+what G2 and C3 read.
+
+| Species | Nuclei | Stored values | Row sums of expm1(X) | Nuclei where every value is an integer count | Largest relative deviation from an integer | Counts sum to `n_counts_common` |
+|---|---:|---:|---|---:|---:|---:|
+| Human | 141,782 | 499,539,944 | 9,999.998 to 10,000.001 | 141,782 | 3.5e-07 | 141,782 |
+| Chimpanzee | 109,096 | 364,521,097 | 9,999.998 to 10,000.002 | 109,096 | 3.4e-07 | 109,096 |
+| Gorilla | 135,568 | 469,599,681 | 9,999.999 to 10,000.001 | 135,568 | 3.5e-07 | 135,568 |
+| Rhesus | 89,136 | 271,185,794 | 9,999.999 to 10,000.001 | 89,136 | 3.5e-07 | 89,136 |
+| Marmoset | 75,861 | 198,113,001 | 9,999.998 to 10,000.002 | 75,861 | 3.4e-07 | 75,861 |
+
+- **Row sums:** expm1(X) sums to 10,000 in every one of the 551,443 nuclei.
+- **Integer counts:** expm1(x) × `n_counts_common` / 10⁴ is an integer for every one of the 1,802,959,517 stored
+  values (largest absolute deviation 0.0007, at counts in the thousands). The integers sum to the nucleus's
+  `n_counts_common`, the smallest is 1 in every nucleus, and the largest is 5,115.
+- This agrees with how the files were made: Gate 2's `prep2_jorstad_nemo.py` read integer UMI matrices from the
+  NeMO release and applied `normalize_total(10_000)` and `log1p`.
+
+**So the cortex values are log1p CP10K of counts, and nothing in the cortex series needs recomputing.** Gate 2's
+cortex values stand in the rules below.
+
+### Step 2. Check of the code path (an addition; no rule reads it)
+
+The Gate 2 scripts' own functions are called (`comparison`, `design_summary`, `classify`, `adjust`). Run on Gate 2's
+sums, this script reproduces Gate 2's basal-ganglia G2 and C3 exactly: 1,923 and 2,823 numeric values, largest
+difference 0.
+
+### Step 3. Gate 2 values and new values
+
+Basal-ganglia design: the 50 types the three pairs share, three pairings, each sharing one arm. Design value = median
+over the three pairings, as in Gate 2. "Adjusted" is C3's residualization on distinctiveness and cell count.
+
+| Measure | Gate 2, unadjusted | New, unadjusted | Gate 2, adjusted | New, adjusted |
+|---|---:|---:|---:|---:|
+| Procrustes residual | 0.557 | **0.368** | 0.499 | **0.338** |
+| `pearson_dist` | 0.881 | **0.903** | 0.749 | **0.683** |
+| `spearman_dist` | 0.867 | **0.861** | 0.632 | **0.597** |
+| `euclidean` | 0.796 | **0.889** | 0.656 | **0.673** |
+| `pearson_dist_genestd` | 0.931 | **0.961** | 0.728 | **0.787** |
+| `pearson_dist_specificity` | 0.886 | **0.876** | 0.749 | **0.647** |
+
+Per pairing, with the new intervals:
+
+| Pairing (shared arm) | Measure | Gate 2 ρ | New ρ | New Fisher 95% | New bootstrap 95% | Gate 2 adjusted | New adjusted | New adjusted Fisher 95% |
+|---|---|---:|---:|---|---|---:|---:|---|
+| human–macaque vs human–marmoset (human) | Procrustes residual | 0.707 | 0.611 | [0.386, 0.767] | [0.323, 0.798] | 0.669 | 0.611 | [0.378, 0.772] |
+| | `pearson_dist` | 0.881 | 0.903 | [0.829, 0.946] | [0.791, 0.961] | 0.750 | 0.683 | [0.478, 0.817] |
+| | `spearman_dist` | 0.867 | 0.861 | [0.758, 0.921] | [0.738, 0.933] | 0.632 | 0.597 | [0.358, 0.762] |
+| | `euclidean` | 0.831 | 0.889 | [0.806, 0.938] | [0.767, 0.951] | 0.841 | 0.673 | [0.465, 0.811] |
+| | `pearson_dist_genestd` | 0.931 | 0.961 | [0.929, 0.978] | [0.913, 0.979] | 0.728 | 0.787 | [0.635, 0.880] |
+| | `pearson_dist_specificity` | 0.927 | 0.902 | [0.827, 0.945] | [0.816, 0.951] | 0.830 | 0.762 | [0.596, 0.865] |
+| human–macaque vs macaque–marmoset (macaque) | Procrustes residual | 0.547 | 0.128 | [−0.173, 0.407] | [−0.203, 0.430] | 0.400 | 0.025 | [−0.280, 0.326] |
+| | `pearson_dist` | 0.754 | 0.864 | [0.764, 0.923] | [0.724, 0.943] | 0.624 | 0.565 | [0.316, 0.741] |
+| | `spearman_dist` | 0.831 | 0.822 | [0.696, 0.899] | [0.651, 0.926] | 0.539 | 0.436 | [0.153, 0.653] |
+| | `euclidean` | 0.649 | 0.816 | [0.687, 0.895] | [0.654, 0.914] | 0.656 | 0.360 | [0.063, 0.598] |
+| | `pearson_dist_genestd` | 0.872 | 0.954 | [0.917, 0.974] | [0.900, 0.974] | 0.681 | 0.750 | [0.579, 0.858] |
+| | `pearson_dist_specificity` | 0.838 | 0.820 | [0.694, 0.898] | [0.687, 0.904] | 0.713 | 0.633 | [0.408, 0.786] |
+| human–marmoset vs macaque–marmoset (marmoset) | Procrustes residual | 0.557 | 0.368 | [0.083, 0.597] | [0.068, 0.615] | 0.499 | 0.338 | [0.039, 0.582] |
+| | `pearson_dist` | 0.886 | 0.949 | [0.908, 0.972] | [0.876, 0.982] | 0.749 | 0.763 | [0.597, 0.866] |
+| | `spearman_dist` | 0.930 | 0.933 | [0.881, 0.963] | [0.840, 0.976] | 0.753 | 0.598 | [0.360, 0.763] |
+| | `euclidean` | 0.796 | 0.928 | [0.872, 0.960] | [0.836, 0.969] | 0.646 | 0.729 | [0.547, 0.845] |
+| | `pearson_dist_genestd` | 0.937 | 0.974 | [0.952, 0.986] | [0.939, 0.985] | 0.758 | 0.880 | [0.787, 0.934] |
+| | `pearson_dist_specificity` | 0.886 | 0.876 | [0.785, 0.931] | [0.756, 0.948] | 0.749 | 0.647 | [0.428, 0.795] |
+
+n = 50 types in every cell. The joint-PCA dimension of the three pairs is 44, 46 and 46 (Gate 2: 41, 42, 43).
+Bootstrap intervals of the adjusted values, per-type vectors, residuals and covariates are in the JSON.
+
+### The rules applied
+
+The cortex half of each rule is Gate 2's value (step 1); the basal-ganglia half is new.
+
+**G2.** Rhesus trio (Gate 2): Procrustes 0.604, `pearson_dist_genestd` 0.957, `spearman_dist` 0.848. Basal ganglia
+(new): Procrustes 0.368, `pearson_dist_genestd` 0.961, `spearman_dist` 0.861.
+
+- "Prediction holds" needs Procrustes < 0.5 in both designs. The basal ganglia now meet their half (0.368; it was
+  0.557). The rhesus trio does not (0.604). Not met.
+- "Pooled-atlas phenomenon" needs Procrustes ≥ 0.8. Not met.
+- The strongest-negative branch needs alignment-free concordance < 0.5 in the trio. Not met.
+- **Reading: "Mixed → tabulate, no verdict", the same branch as in Gate 2.**
+
+**C3**, per measure (the rhesus-trio adjusted value is Gate 2's):
+
+| Measure | Adjusted, rhesus trio | Adjusted, basal ganglia: Gate 2 → new | Drop from unadjusted, basal ganglia: Gate 2 → new | Reading, Gate 2 | Reading, new |
+|---|---:|---|---|---|---|
+| Procrustes residual | 0.457 | 0.499 → 0.338 | 0.058 → 0.030 | neither branch | neither branch |
+| `pearson_dist` | 0.923 | 0.749 → **0.683** | 0.131 → 0.221 | reproducible beyond distinctiveness | **neither branch** |
+| `spearman_dist` | 0.754 | 0.632 → 0.597 | 0.235 → 0.264 | neither branch | neither branch |
+| `euclidean` | 0.753 | 0.656 → 0.673 | 0.140 → 0.216 | neither branch | neither branch |
+| `pearson_dist_genestd` | 0.714 | 0.728 → 0.787 | 0.203 → 0.174 | reproducible beyond distinctiveness | reproducible beyond distinctiveness |
+| `pearson_dist_specificity` | 0.870 | 0.749 → **0.647** | 0.137 → 0.229 | reproducible beyond distinctiveness | **neither branch** |
+
+- Two readings change: `pearson_dist` and `pearson_dist_specificity` fall below 0.7 after adjustment in the basal
+  ganglia, so they leave "reproducible beyond distinctiveness". `pearson_dist_genestd` keeps it.
+- No measure reaches "reproducibility is substantially distinctiveness": the largest drop is 0.264.
+
+### Facts for the adviser (no rule reads them)
+
+1. Unadjusted, the five alignment-free measures run from 0.816 to 0.974 across the three pairings (Gate 2: 0.649 to
+   0.937).
+2. The Procrustes residual's concordance falls most where macaque is the shared arm: 0.547 to 0.128, with an interval
+   that includes zero.
+3. Measures with the "reproducible beyond distinctiveness" reading: three in Gate 2, one now.
+
+### Verdict
+
+**RV7: the cortex values are log1p CP10K of counts, so only the basal-ganglia design was recomputed. G2: "Mixed → tabulate, no verdict", as in Gate 2 (basal-ganglia Procrustes concordance 0.368, was 0.557; `pearson_dist_genestd` 0.961; `spearman_dist` 0.861). C3: `pearson_dist_genestd` stays "reproducible beyond distinctiveness" (0.787 adjusted); `pearson_dist` (0.683) and `pearson_dist_specificity` (0.647) move to "neither branch"; the other three stay "neither branch".**
