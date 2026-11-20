@@ -1,0 +1,5685 @@
+{
+ "test": "RV16",
+ "plan": "analysis/redteam/revision/PLAN.md, 'RV16: is the ordering of types shared with a same-species baseline?' (commit 93820d5)",
+ "script": "analysis/redteam/revision/rv16_same_species_baseline.py",
+ "imports": {
+  "analysis/redteam/gate1/gate1_genespace_concordance.py": "0b31bf8edf9db22c23734b2bdceebfe05c7f9704ca12d302bf39a3373575b09c",
+  "analysis/redteam/revision/rv3_precision_vs_shift.py": "d8680c62e8df192f59f39c34b5c53a992089f58ca95bbb4600b2787d48e982f8",
+  "analysis/redteam/gate1/followup/v8_matched_n_reruns.py": "6d41f1bee53f760783535869f1e64614e4953109a6f95a4b233129d19bc8c4a5"
+ },
+ "measures": [
+  "pearson_dist",
+  "spearman_dist",
+  "euclidean",
+  "pearson_dist_genestd",
+  "pearson_dist_specificity"
+ ],
+ "bootstrap": {
+  "resamples": 10000,
+  "seed": 42,
+  "generator": "numpy.random.default_rng(42), a fresh generator per statistic",
+  "function": "rv3_precision_vs_shift.boot_interval"
+ },
+ "fisher": "v8_matched_n_reruns.fisher: tanh(atanh(rho) -/+ 1.959963984540054 * 1.06/sqrt(n - 3))",
+ "type_order": "alphabetical (sorted)",
+ "centroid_sets": {
+  "Tabula Sapiens": {
+   "file": "output/phase2/scaled_35types/centroids_human_35.csv",
+   "sha256": "d15cdbad63ab1d338aab00eee18dafe4d60b0a3168fc29b62d4bd3260cca6472",
+   "types": 35,
+   "genes": 16959,
+   "types_in_primary_35": 35,
+   "types_not_in_primary_35": []
+  },
+  "Tabula Muris Senis": {
+   "file": "output/phase2/scaled_35types/centroids_mouse_35.csv",
+   "sha256": "f6ed30ac05c8c2b0bf70ce48cab62b1d5763474f3dcba17dbf8d3113bb27bbdd",
+   "types": 35,
+   "genes": 16959,
+   "types_in_primary_35": 35,
+   "types_not_in_primary_35": []
+  },
+  "CellHint": {
+   "file": "output/validation/cellhint_replication/centroids_cellhint.csv",
+   "sha256": "aaee4a4017cf8bf178099817184ed98f73563183fc8679df1a5fe8507f2e426a",
+   "types": 22,
+   "genes": 16959,
+   "types_in_primary_35": 15,
+   "types_not_in_primary_35": [
+    "astrocyte",
+    "cardiac muscle cell",
+    "cholangiocyte",
+    "mast cell",
+    "neuron",
+    "oligodendrocyte",
+    "pericyte"
+   ]
+  },
+  "pooled human arm (RV9)": {
+   "file": "analysis/redteam/revision/rv9_hca_centroids_corrected.csv",
+   "sha256": "a215a068ad34835fd78cfcbfeb95ff4e807f5327d5f308cb055183a92615e0a5",
+   "types": 23,
+   "genes": 16959,
+   "types_in_primary_35": 23,
+   "types_not_in_primary_35": []
+  },
+  "Sun2023": {
+   "file": "data/centroids/sun2023_15type_centroids.csv",
+   "sha256": "3ddf85c439bd3ddff147a0de7168ea250f73c46ba6dd9c032c0d87511c6d803e",
+   "types": 15,
+   "genes": 16959,
+   "types_in_primary_35": 15,
+   "types_not_in_primary_35": []
+  },
+  "PanSci": {
+   "file": "data/centroids/pansci_16type_centroids.csv",
+   "sha256": "b34a8908e447a63f255715c5b91c3b797ee4a8fb1add5ff5879c34e0c4f56e2b",
+   "types": 16,
+   "genes": 16959,
+   "types_in_primary_35": 16,
+   "types_not_in_primary_35": []
+  },
+  "Mouse Cell Atlas (RV9)": {
+   "file": "data/revision/rv9/replication/mca_t1a.h5ad",
+   "sha256": "59b4dbfe79f3eb547ce6f46989d1a73389680c20aa85238ba4130be19936b248",
+   "types": 17,
+   "genes": 16959,
+   "types_in_primary_35": 17,
+   "types_not_in_primary_35": []
+  }
+ },
+ "mouse_cell_atlas_centroids": {
+  "source": "data/revision/rv9/replication/mca_t1a.h5ad",
+  "source_sha256": "59b4dbfe79f3eb547ce6f46989d1a73389680c20aa85238ba4130be19936b248",
+  "cells": 22002,
+  "genes": 16959,
+  "types": 17,
+  "cells_per_type": {
+   "B cell": 2047,
+   "CD8-positive, alpha-beta T cell": 1019,
+   "endothelial cell": 1464,
+   "enterocyte of epithelium of large intestine": 713,
+   "epithelial cell": 1248,
+   "hematopoietic precursor cell": 1022,
+   "luminal epithelial cell of mammary gland": 794,
+   "macrophage": 2405,
+   "mesenchymal stem cell": 1677,
+   "monocyte": 323,
+   "myeloid dendritic cell": 903,
+   "natural killer cell": 329,
+   "neutrophil": 1128,
+   "pancreatic acinar cell": 272,
+   "pancreatic ductal cell": 236,
+   "smooth muscle cell": 278,
+   "stromal cell": 6144
+  },
+  "computed_by": "cellwarp.procrustes.compute_centroids(adata, 'our_cell_type_label'), the call of scripts/14_t1a_replication.py line 224",
+  "written_to": "data/revision/rv16/mca_centroids_rv9.csv",
+  "written_sha256": "38def2f157a885d17d24752118ccd6b2e32f5182270c403c0af6247ee8264f02",
+  "genes_with_zero_in_every_centroid": 2306,
+  "genes_with_a_nonzero_centroid_value": 14653
+ },
+ "control_1b_cross_atlas_reproduced": {
+  "all_equal_to_stored": true,
+  "blocks": {
+   "Sun2023 (mouse arm replaced)": {
+    "n": 15,
+    "equal_to_stored": true,
+    "rho": {
+     "pearson_dist": 0.925,
+     "spearman_dist": 0.775,
+     "euclidean": 0.868,
+     "pearson_dist_genestd": 0.657,
+     "pearson_dist_specificity": 0.496
+    }
+   },
+   "PanSci (mouse arm replaced)": {
+    "n": 16,
+    "equal_to_stored": true,
+    "rho": {
+     "pearson_dist": -0.859,
+     "spearman_dist": -0.065,
+     "euclidean": -0.55,
+     "pearson_dist_genestd": 0.753,
+     "pearson_dist_specificity": 0.497
+    }
+   },
+   "CellHint (human arm replaced)": {
+    "n": 15,
+    "equal_to_stored": true,
+    "rho": {
+     "pearson_dist": 0.118,
+     "spearman_dist": 0.346,
+     "euclidean": -0.011,
+     "pearson_dist_genestd": 0.932,
+     "pearson_dist_specificity": 0.386
+    }
+   }
+  }
+ },
+ "two_ways_of_taking_step_1": {
+  "primary_on_35_types": "divergences(Tabula Sapiens, Tabula Muris Senis) once on the 35 types; the common types are taken from that vector",
+  "primary_on_common_types": "divergences() of the primary pair recomputed on the common types of the comparison, as the 1b script does",
+  "measures_that_differ": [
+   "pearson_dist_genestd",
+   "pearson_dist_specificity"
+  ]
+ },
+ "step1_primary_cross_species_distance_35_types": {
+  "pearson_dist": {
+   "B cell": 0.32633068448967206,
+   "CD4-positive, alpha-beta T cell": 0.3215482399688475,
+   "CD8-positive, alpha-beta T cell": 0.3358001582645038,
+   "T cell": 0.39866225905126074,
+   "adventitial cell": 0.2732395243358571,
+   "basal cell": 0.3774571784962616,
+   "bladder urothelial cell": 0.3348592193328338,
+   "classical monocyte": 0.3810938242523694,
+   "endothelial cell": 0.31261983644220404,
+   "enterocyte of epithelium of large intestine": 0.49641820522233626,
+   "epithelial cell": 0.4438125523323213,
+   "fibroblast": 0.27926280747669807,
+   "fibroblast of cardiac tissue": 0.4235002501645555,
+   "granulocyte": 0.6482736070464707,
+   "hematopoietic precursor cell": 0.3998338534669732,
+   "hematopoietic stem cell": 0.36383312160428793,
+   "hepatocyte": 0.5910522864571519,
+   "intermediate monocyte": 0.356374892115636,
+   "large intestine goblet cell": 0.542616918350793,
+   "luminal epithelial cell of mammary gland": 0.27673608722643017,
+   "macrophage": 0.3393674208727452,
+   "mature NK T cell": 0.3749354580796468,
+   "mesenchymal stem cell": 0.2983874607541077,
+   "mesenchymal stem cell of adipose tissue": 0.3229359092684101,
+   "monocyte": 0.34116567524602015,
+   "myeloid dendritic cell": 0.31231141463131507,
+   "myeloid leukocyte": 0.4736046521688999,
+   "natural killer cell": 0.3617121951869018,
+   "neutrophil": 0.5001185598138339,
+   "non-classical monocyte": 0.33334608301633895,
+   "pancreatic acinar cell": 0.3486274097786213,
+   "pancreatic ductal cell": 0.4291962757697515,
+   "plasma cell": 0.3091817389742315,
+   "smooth muscle cell": 0.2867361397024688,
+   "stromal cell": 0.28610053275261804
+  },
+  "spearman_dist": {
+   "B cell": 0.2283582703143514,
+   "CD4-positive, alpha-beta T cell": 0.21552491384407735,
+   "CD8-positive, alpha-beta T cell": 0.21026433508729736,
+   "T cell": 0.23252271901196664,
+   "adventitial cell": 0.20103202769315254,
+   "basal cell": 0.24557825422768276,
+   "bladder urothelial cell": 0.22060272413926407,
+   "classical monocyte": 0.22555800074843868,
+   "endothelial cell": 0.20365494709698717,
+   "enterocyte of epithelium of large intestine": 0.240419685260561,
+   "epithelial cell": 0.2998788922907941,
+   "fibroblast": 0.20135035448850258,
+   "fibroblast of cardiac tissue": 0.24134156148978703,
+   "granulocyte": 0.2857445951966805,
+   "hematopoietic precursor cell": 0.304936558688659,
+   "hematopoietic stem cell": 0.25961488288238366,
+   "hepatocyte": 0.28252989141556806,
+   "intermediate monocyte": 0.22811015989579808,
+   "large intestine goblet cell": 0.2933749956651709,
+   "luminal epithelial cell of mammary gland": 0.2166511481680865,
+   "macrophage": 0.2134151052833979,
+   "mature NK T cell": 0.22426125836103328,
+   "mesenchymal stem cell": 0.23058804158193857,
+   "mesenchymal stem cell of adipose tissue": 0.21845253595528769,
+   "monocyte": 0.21002805407998826,
+   "myeloid dendritic cell": 0.20908859673576474,
+   "myeloid leukocyte": 0.26145681169597224,
+   "natural killer cell": 0.21100456560104974,
+   "neutrophil": 0.2934697643306441,
+   "non-classical monocyte": 0.21000712615883033,
+   "pancreatic acinar cell": 0.26417531116465265,
+   "pancreatic ductal cell": 0.2506017043549601,
+   "plasma cell": 0.24212900901907453,
+   "smooth muscle cell": 0.2236742424764938,
+   "stromal cell": 0.22431556689340537
+  },
+  "euclidean": {
+   "B cell": 36.737297983203035,
+   "CD4-positive, alpha-beta T cell": 34.11692381114234,
+   "CD8-positive, alpha-beta T cell": 35.58422830901604,
+   "T cell": 38.591726452298,
+   "adventitial cell": 31.744762716040267,
+   "basal cell": 40.2750106748979,
+   "bladder urothelial cell": 40.71563923078491,
+   "classical monocyte": 44.06274258309765,
+   "endothelial cell": 34.46074776796879,
+   "enterocyte of epithelium of large intestine": 40.36238776061647,
+   "epithelial cell": 37.36530146157135,
+   "fibroblast": 33.089913313209344,
+   "fibroblast of cardiac tissue": 39.69605801571287,
+   "granulocyte": 43.664807525016364,
+   "hematopoietic precursor cell": 42.073990474275654,
+   "hematopoietic stem cell": 39.320005523200315,
+   "hepatocyte": 48.85324858291374,
+   "intermediate monocyte": 42.62486638494274,
+   "large intestine goblet cell": 44.90651762379212,
+   "luminal epithelial cell of mammary gland": 35.286983976578554,
+   "macrophage": 36.733881680530835,
+   "mature NK T cell": 39.569797631838505,
+   "mesenchymal stem cell": 36.99392287499587,
+   "mesenchymal stem cell of adipose tissue": 36.169685281710855,
+   "monocyte": 38.557254793837224,
+   "myeloid dendritic cell": 33.855527330810546,
+   "myeloid leukocyte": 43.18648551314736,
+   "natural killer cell": 38.26721806979126,
+   "neutrophil": 44.24460025872382,
+   "non-classical monocyte": 39.650303519190885,
+   "pancreatic acinar cell": 31.47996695052737,
+   "pancreatic ductal cell": 40.883744812083975,
+   "plasma cell": 34.91925904764291,
+   "smooth muscle cell": 33.35576262935852,
+   "stromal cell": 33.11142311377957
+  },
+  "pearson_dist_genestd": {
+   "B cell": 1.0425119767110533,
+   "CD4-positive, alpha-beta T cell": 1.071959321433725,
+   "CD8-positive, alpha-beta T cell": 1.1027196084893254,
+   "T cell": 1.1495873032382198,
+   "adventitial cell": 0.8959832604931364,
+   "basal cell": 1.0443275379836179,
+   "bladder urothelial cell": 0.8941130254154939,
+   "classical monocyte": 1.143112016594161,
+   "endothelial cell": 0.8361523383333614,
+   "enterocyte of epithelium of large intestine": 0.831132501505872,
+   "epithelial cell": 1.1296254092331193,
+   "fibroblast": 0.9829760904947946,
+   "fibroblast of cardiac tissue": 0.9915911971758167,
+   "granulocyte": 0.9434520731516757,
+   "hematopoietic precursor cell": 1.073730507228004,
+   "hematopoietic stem cell": 0.8789248546901985,
+   "hepatocyte": 0.8012050297691621,
+   "intermediate monocyte": 1.1362814234948813,
+   "large intestine goblet cell": 1.0119528273695502,
+   "luminal epithelial cell of mammary gland": 0.9861488106086271,
+   "macrophage": 1.1943383172390794,
+   "mature NK T cell": 1.135405617739931,
+   "mesenchymal stem cell": 0.959891041654265,
+   "mesenchymal stem cell of adipose tissue": 1.0042212859818362,
+   "monocyte": 1.136811697767115,
+   "myeloid dendritic cell": 1.056537697960985,
+   "myeloid leukocyte": 1.229112842765808,
+   "natural killer cell": 1.1041461165518918,
+   "neutrophil": 0.7429613452644293,
+   "non-classical monocyte": 1.0727858750877148,
+   "pancreatic acinar cell": 0.7330396335195907,
+   "pancreatic ductal cell": 0.944608110478485,
+   "plasma cell": 0.9685401512043201,
+   "smooth muscle cell": 0.850082060681093,
+   "stromal cell": 1.0057644057095403
+  },
+  "pearson_dist_specificity": {
+   "B cell": 0.4306374672504256,
+   "CD4-positive, alpha-beta T cell": 0.5634653197361468,
+   "CD8-positive, alpha-beta T cell": 0.4888797569816714,
+   "T cell": 0.63724039724581,
+   "adventitial cell": 0.4341338767404651,
+   "basal cell": 0.7308771325668721,
+   "bladder urothelial cell": 0.5289951165552923,
+   "classical monocyte": 0.6256240467386379,
+   "endothelial cell": 0.4468636441209003,
+   "enterocyte of epithelium of large intestine": 0.5023134913469665,
+   "epithelial cell": 0.6814637353840949,
+   "fibroblast": 0.48728119331197506,
+   "fibroblast of cardiac tissue": 0.46068703309938186,
+   "granulocyte": 0.6572102621335819,
+   "hematopoietic precursor cell": 0.7123241201803526,
+   "hematopoietic stem cell": 0.7017331314324664,
+   "hepatocyte": 0.4421275219775137,
+   "intermediate monocyte": 0.606064212484149,
+   "large intestine goblet cell": 0.5775593581793805,
+   "luminal epithelial cell of mammary gland": 0.4879041636558967,
+   "macrophage": 0.5347344466338091,
+   "mature NK T cell": 0.595090096028818,
+   "mesenchymal stem cell": 0.43788433415238015,
+   "mesenchymal stem cell of adipose tissue": 0.553972210106565,
+   "monocyte": 0.5071448584200746,
+   "myeloid dendritic cell": 0.5961892548517156,
+   "myeloid leukocyte": 0.719261834086424,
+   "natural killer cell": 0.49965067266955365,
+   "neutrophil": 0.4909757650962494,
+   "non-classical monocyte": 0.5401089007852855,
+   "pancreatic acinar cell": 0.404362221596118,
+   "pancreatic ductal cell": 0.5517968172912331,
+   "plasma cell": 0.549993299300618,
+   "smooth muscle cell": 0.4505520394014344,
+   "stromal cell": 0.6899021149790843
+  }
+ },
+ "step2_3_independent_same_species_baselines": {
+  "human": {
+   "species": "human",
+   "same_species_pair": [
+    "CellHint",
+    "pooled human arm (RV9)"
+   ],
+   "n": 14,
+   "types": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "T cell",
+    "endothelial cell",
+    "epithelial cell",
+    "fibroblast",
+    "hepatocyte",
+    "macrophage",
+    "monocyte",
+    "myeloid dendritic cell",
+    "natural killer cell",
+    "neutrophil",
+    "smooth muscle cell"
+   ],
+   "genes": 16959,
+   "types_of_a_in_primary_35": 15,
+   "types_of_b_in_primary_35": 23,
+   "shares_an_arm_with_the_primary": false,
+   "per_type": {
+    "same_species_distance": {
+     "pearson_dist": {
+      "B cell": 0.09065823176683185,
+      "CD4-positive, alpha-beta T cell": 0.06397162291072167,
+      "CD8-positive, alpha-beta T cell": 0.056695546087574655,
+      "T cell": 0.06370248379488341,
+      "endothelial cell": 0.07636138110576574,
+      "epithelial cell": 0.18030021394850804,
+      "fibroblast": 0.0943018774097013,
+      "hepatocyte": 0.05082995131550483,
+      "macrophage": 0.07956776304472912,
+      "monocyte": 0.06468204520241705,
+      "myeloid dendritic cell": 0.11451110549172694,
+      "natural killer cell": 0.062198990339409566,
+      "neutrophil": 0.15509827101581075,
+      "smooth muscle cell": 0.07193595975836409
+     },
+     "spearman_dist": {
+      "B cell": 0.1242700732406733,
+      "CD4-positive, alpha-beta T cell": 0.11092029125919389,
+      "CD8-positive, alpha-beta T cell": 0.10960345876749089,
+      "T cell": 0.1115083181497365,
+      "endothelial cell": 0.10259779476882847,
+      "epithelial cell": 0.19982633673524097,
+      "fibroblast": 0.12066254238245189,
+      "hepatocyte": 0.09597926091625342,
+      "macrophage": 0.12930686743730113,
+      "monocyte": 0.11941214102168929,
+      "myeloid dendritic cell": 0.13759207391687112,
+      "natural killer cell": 0.11649702434248665,
+      "neutrophil": 0.1620129937301621,
+      "smooth muscle cell": 0.10507489220157717
+     },
+     "euclidean": {
+      "B cell": 16.6571084792688,
+      "CD4-positive, alpha-beta T cell": 14.629233680061665,
+      "CD8-positive, alpha-beta T cell": 13.668567037103418,
+      "T cell": 12.476736768456947,
+      "endothelial cell": 11.414513829392863,
+      "epithelial cell": 20.323806456949274,
+      "fibroblast": 13.03568045298552,
+      "hepatocyte": 13.16966294994507,
+      "macrophage": 13.660160538108242,
+      "monocyte": 15.497349163162692,
+      "myeloid dendritic cell": 22.411461984529343,
+      "natural killer cell": 13.368864271536003,
+      "neutrophil": 17.59392829563429,
+      "smooth muscle cell": 10.752658537313255
+     },
+     "pearson_dist_genestd": {
+      "B cell": 0.5179326086638347,
+      "CD4-positive, alpha-beta T cell": 0.3781669872897182,
+      "CD8-positive, alpha-beta T cell": 0.3218670089533219,
+      "T cell": 0.5254726309522025,
+      "endothelial cell": 0.391115433936556,
+      "epithelial cell": 0.839231192665185,
+      "fibroblast": 0.502338333656869,
+      "hepatocyte": 0.22775566884616127,
+      "macrophage": 0.6763541123544166,
+      "monocyte": 0.4539700424728549,
+      "myeloid dendritic cell": 0.7614468737866905,
+      "natural killer cell": 0.40974407985415695,
+      "neutrophil": 0.28346676699727724,
+      "smooth muscle cell": 0.41386736077373365
+     },
+     "pearson_dist_specificity": {
+      "B cell": 0.18432453647054348,
+      "CD4-positive, alpha-beta T cell": 0.10137101678738047,
+      "CD8-positive, alpha-beta T cell": 0.083782366196691,
+      "T cell": 0.1084408077319764,
+      "endothelial cell": 0.09030905533126554,
+      "epithelial cell": 0.49299276366700107,
+      "fibroblast": 0.1557322752481416,
+      "hepatocyte": 0.05975774958482294,
+      "macrophage": 0.208381065988685,
+      "monocyte": 0.11547619794810338,
+      "myeloid dendritic cell": 0.5009546249756422,
+      "natural killer cell": 0.08889068282421264,
+      "neutrophil": 0.19684555721615404,
+      "smooth muscle cell": 0.11821308488965832
+     }
+    },
+    "cross_species_primary_on_35_types": {
+     "pearson_dist": {
+      "B cell": 0.32633068448967206,
+      "CD4-positive, alpha-beta T cell": 0.3215482399688475,
+      "CD8-positive, alpha-beta T cell": 0.3358001582645038,
+      "T cell": 0.39866225905126074,
+      "endothelial cell": 0.31261983644220404,
+      "epithelial cell": 0.4438125523323213,
+      "fibroblast": 0.27926280747669807,
+      "hepatocyte": 0.5910522864571519,
+      "macrophage": 0.3393674208727452,
+      "monocyte": 0.34116567524602015,
+      "myeloid dendritic cell": 0.31231141463131507,
+      "natural killer cell": 0.3617121951869018,
+      "neutrophil": 0.5001185598138339,
+      "smooth muscle cell": 0.2867361397024688
+     },
+     "spearman_dist": {
+      "B cell": 0.2283582703143514,
+      "CD4-positive, alpha-beta T cell": 0.21552491384407735,
+      "CD8-positive, alpha-beta T cell": 0.21026433508729736,
+      "T cell": 0.23252271901196664,
+      "endothelial cell": 0.20365494709698717,
+      "epithelial cell": 0.2998788922907941,
+      "fibroblast": 0.20135035448850258,
+      "hepatocyte": 0.28252989141556806,
+      "macrophage": 0.2134151052833979,
+      "monocyte": 0.21002805407998826,
+      "myeloid dendritic cell": 0.20908859673576474,
+      "natural killer cell": 0.21100456560104974,
+      "neutrophil": 0.2934697643306441,
+      "smooth muscle cell": 0.2236742424764938
+     },
+     "euclidean": {
+      "B cell": 36.737297983203035,
+      "CD4-positive, alpha-beta T cell": 34.11692381114234,
+      "CD8-positive, alpha-beta T cell": 35.58422830901604,
+      "T cell": 38.591726452298,
+      "endothelial cell": 34.46074776796879,
+      "epithelial cell": 37.36530146157135,
+      "fibroblast": 33.089913313209344,
+      "hepatocyte": 48.85324858291374,
+      "macrophage": 36.733881680530835,
+      "monocyte": 38.557254793837224,
+      "myeloid dendritic cell": 33.855527330810546,
+      "natural killer cell": 38.26721806979126,
+      "neutrophil": 44.24460025872382,
+      "smooth muscle cell": 33.35576262935852
+     },
+     "pearson_dist_genestd": {
+      "B cell": 1.0425119767110533,
+      "CD4-positive, alpha-beta T cell": 1.071959321433725,
+      "CD8-positive, alpha-beta T cell": 1.1027196084893254,
+      "T cell": 1.1495873032382198,
+      "endothelial cell": 0.8361523383333614,
+      "epithelial cell": 1.1296254092331193,
+      "fibroblast": 0.9829760904947946,
+      "hepatocyte": 0.8012050297691621,
+      "macrophage": 1.1943383172390794,
+      "monocyte": 1.136811697767115,
+      "myeloid dendritic cell": 1.056537697960985,
+      "natural killer cell": 1.1041461165518918,
+      "neutrophil": 0.7429613452644293,
+      "smooth muscle cell": 0.850082060681093
+     },
+     "pearson_dist_specificity": {
+      "B cell": 0.4306374672504256,
+      "CD4-positive, alpha-beta T cell": 0.5634653197361468,
+      "CD8-positive, alpha-beta T cell": 0.4888797569816714,
+      "T cell": 0.63724039724581,
+      "endothelial cell": 0.4468636441209003,
+      "epithelial cell": 0.6814637353840949,
+      "fibroblast": 0.48728119331197506,
+      "hepatocyte": 0.4421275219775137,
+      "macrophage": 0.5347344466338091,
+      "monocyte": 0.5071448584200746,
+      "myeloid dendritic cell": 0.5961892548517156,
+      "natural killer cell": 0.49965067266955365,
+      "neutrophil": 0.4909757650962494,
+      "smooth muscle cell": 0.4505520394014344
+     }
+    },
+    "cross_species_primary_on_common_types": {
+     "pearson_dist": {
+      "B cell": 0.32633068448967206,
+      "CD4-positive, alpha-beta T cell": 0.3215482399688475,
+      "CD8-positive, alpha-beta T cell": 0.3358001582645038,
+      "T cell": 0.39866225905126074,
+      "endothelial cell": 0.31261983644220404,
+      "epithelial cell": 0.4438125523323213,
+      "fibroblast": 0.27926280747669807,
+      "hepatocyte": 0.5910522864571519,
+      "macrophage": 0.3393674208727452,
+      "monocyte": 0.34116567524602015,
+      "myeloid dendritic cell": 0.31231141463131507,
+      "natural killer cell": 0.3617121951869018,
+      "neutrophil": 0.5001185598138339,
+      "smooth muscle cell": 0.2867361397024688
+     },
+     "spearman_dist": {
+      "B cell": 0.2283582703143514,
+      "CD4-positive, alpha-beta T cell": 0.21552491384407735,
+      "CD8-positive, alpha-beta T cell": 0.21026433508729736,
+      "T cell": 0.23252271901196664,
+      "endothelial cell": 0.20365494709698717,
+      "epithelial cell": 0.2998788922907941,
+      "fibroblast": 0.20135035448850258,
+      "hepatocyte": 0.28252989141556806,
+      "macrophage": 0.2134151052833979,
+      "monocyte": 0.21002805407998826,
+      "myeloid dendritic cell": 0.20908859673576474,
+      "natural killer cell": 0.21100456560104974,
+      "neutrophil": 0.2934697643306441,
+      "smooth muscle cell": 0.2236742424764938
+     },
+     "euclidean": {
+      "B cell": 36.737297983203035,
+      "CD4-positive, alpha-beta T cell": 34.11692381114234,
+      "CD8-positive, alpha-beta T cell": 35.58422830901604,
+      "T cell": 38.591726452298,
+      "endothelial cell": 34.46074776796879,
+      "epithelial cell": 37.36530146157135,
+      "fibroblast": 33.089913313209344,
+      "hepatocyte": 48.85324858291374,
+      "macrophage": 36.733881680530835,
+      "monocyte": 38.557254793837224,
+      "myeloid dendritic cell": 33.855527330810546,
+      "natural killer cell": 38.26721806979126,
+      "neutrophil": 44.24460025872382,
+      "smooth muscle cell": 33.35576262935852
+     },
+     "pearson_dist_genestd": {
+      "B cell": 1.142418907603395,
+      "CD4-positive, alpha-beta T cell": 1.2064121672973342,
+      "CD8-positive, alpha-beta T cell": 1.225878993789104,
+      "T cell": 1.290488152035761,
+      "endothelial cell": 0.9446145573644439,
+      "epithelial cell": 1.0612763115024284,
+      "fibroblast": 0.8841955559250956,
+      "hepatocyte": 0.8922760271712757,
+      "macrophage": 1.2352265884454805,
+      "monocyte": 1.16148381944518,
+      "myeloid dendritic cell": 1.120398006255345,
+      "natural killer cell": 1.187813388115671,
+      "neutrophil": 0.7431882507492166,
+      "smooth muscle cell": 0.9102905917860302
+     },
+     "pearson_dist_specificity": {
+      "B cell": 0.4372120670851589,
+      "CD4-positive, alpha-beta T cell": 0.6085153441537499,
+      "CD8-positive, alpha-beta T cell": 0.5079786858511846,
+      "T cell": 0.6801517508178558,
+      "endothelial cell": 0.4423265387655797,
+      "epithelial cell": 0.6013314922844818,
+      "fibroblast": 0.456031835184068,
+      "hepatocyte": 0.441437558971689,
+      "macrophage": 0.5430129557444494,
+      "monocyte": 0.5303772023569273,
+      "myeloid dendritic cell": 0.6354128561240014,
+      "natural killer cell": 0.5258448516416182,
+      "neutrophil": 0.5071672141715878,
+      "smooth muscle cell": 0.4390222730017157
+     }
+    }
+   },
+   "by_measure": {
+    "pearson_dist": {
+     "primary_on_35_types": {
+      "rho": -0.1956043956043956,
+      "p": 0.5027500912969567,
+      "n": 14,
+      "fisher_ci95": [
+       -0.6775476312811811,
+       0.4038581917159409
+      ],
+      "fisher_se": 0.3196020252524295,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.8230318224495095,
+       0.46275395033860045
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.7207,
+      "as_1b_rho_ci_10000": {
+       "rho": -0.196,
+       "n": 14,
+       "ci95_fisher": [
+        -0.678,
+        0.404
+       ],
+       "ci95_bootstrap": [
+        -0.823,
+        0.463
+       ]
+      }
+     },
+     "primary_on_common_types": {
+      "rho": -0.1956043956043956,
+      "p": 0.5027500912969567,
+      "n": 14,
+      "fisher_ci95": [
+       -0.6775476312811811,
+       0.4038581917159409
+      ],
+      "fisher_se": 0.3196020252524295,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.8230318224495095,
+       0.46275395033860045
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.7207,
+      "as_1b_rho_ci_10000": {
+       "rho": -0.196,
+       "n": 14,
+       "ci95_fisher": [
+        -0.678,
+        0.404
+       ],
+       "ci95_bootstrap": [
+        -0.823,
+        0.463
+       ]
+      }
+     },
+     "max_abs_diff_between_the_two_primary_vectors": 0.0,
+     "spearman_between_the_two_primary_vectors": 1.0
+    },
+    "spearman_dist": {
+     "primary_on_35_types": {
+      "rho": 0.18681318681318684,
+      "p": 0.5225040123791592,
+      "n": 14,
+      "fisher_ci95": [
+       -0.4114665496384656,
+       0.6725811441919743
+      ],
+      "fisher_se": 0.3196020252524295,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.5475259902618765,
+       0.7312141440985404
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.2989,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.187,
+       "n": 14,
+       "ci95_fisher": [
+        -0.411,
+        0.673
+       ],
+       "ci95_bootstrap": [
+        -0.548,
+        0.731
+       ]
+      }
+     },
+     "primary_on_common_types": {
+      "rho": 0.18681318681318684,
+      "p": 0.5225040123791592,
+      "n": 14,
+      "fisher_ci95": [
+       -0.4114665496384656,
+       0.6725811441919743
+      ],
+      "fisher_se": 0.3196020252524295,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.5475259902618765,
+       0.7312141440985404
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.2989,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.187,
+       "n": 14,
+       "ci95_fisher": [
+        -0.411,
+        0.673
+       ],
+       "ci95_bootstrap": [
+        -0.548,
+        0.731
+       ]
+      }
+     },
+     "max_abs_diff_between_the_two_primary_vectors": 0.0,
+     "spearman_between_the_two_primary_vectors": 1.0
+    },
+    "euclidean": {
+     "primary_on_35_types": {
+      "rho": 0.178021978021978,
+      "p": 0.5425969526062154,
+      "n": 14,
+      "fisher_ci95": [
+       -0.4189924290639523,
+       0.667570509202331
+      ],
+      "fisher_se": 0.3196020252524295,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.497737556561086,
+       0.6950672645739912
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.2887,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.178,
+       "n": 14,
+       "ci95_fisher": [
+        -0.419,
+        0.668
+       ],
+       "ci95_bootstrap": [
+        -0.498,
+        0.695
+       ]
+      }
+     },
+     "primary_on_common_types": {
+      "rho": 0.178021978021978,
+      "p": 0.5425969526062154,
+      "n": 14,
+      "fisher_ci95": [
+       -0.4189924290639523,
+       0.667570509202331
+      ],
+      "fisher_se": 0.3196020252524295,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.497737556561086,
+       0.6950672645739912
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.2887,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.178,
+       "n": 14,
+       "ci95_fisher": [
+        -0.419,
+        0.668
+       ],
+       "ci95_bootstrap": [
+        -0.498,
+        0.695
+       ]
+      }
+     },
+     "max_abs_diff_between_the_two_primary_vectors": 0.0,
+     "spearman_between_the_two_primary_vectors": 1.0
+    },
+    "pearson_dist_genestd": {
+     "primary_on_35_types": {
+      "rho": 0.5956043956043956,
+      "p": 0.02461261079528686,
+      "n": 14,
+      "fisher_ci95": [
+       0.05982713655871819,
+       0.8649609219607093
+      ],
+      "fisher_se": 0.3196020252524295,
+      "fisher_excludes_zero": true,
+      "fisher_entirely_above_zero": true,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       0.09213483146067415,
+       0.8778280542986425
+      ],
+      "bootstrap_excludes_zero": true,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.0135,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.596,
+       "n": 14,
+       "ci95_fisher": [
+        0.06,
+        0.865
+       ],
+       "ci95_bootstrap": [
+        0.092,
+        0.878
+       ]
+      }
+     },
+     "primary_on_common_types": {
+      "rho": 0.2879120879120879,
+      "p": 0.31819287102579996,
+      "n": 14,
+      "fisher_ci95": [
+       -0.31862888742165296,
+       0.727170606051289
+      ],
+      "fisher_se": 0.3196020252524295,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.3853193142383591,
+       0.7175398633257404
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.1817,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.288,
+       "n": 14,
+       "ci95_fisher": [
+        -0.319,
+        0.727
+       ],
+       "ci95_bootstrap": [
+        -0.385,
+        0.718
+       ]
+      }
+     },
+     "max_abs_diff_between_the_two_primary_vectors": 0.14090084879754117,
+     "spearman_between_the_two_primary_vectors": 0.8417582417582418
+    },
+    "pearson_dist_specificity": {
+     "primary_on_35_types": {
+      "rho": 0.4065934065934066,
+      "p": 0.14910193900151347,
+      "n": 14,
+      "fisher_ci95": [
+       -0.19245499773855648,
+       0.7848709156443429
+      ],
+      "fisher_se": 0.3196020252524295,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.20183552262775933,
+       0.8177878787878785
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.0815,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.407,
+       "n": 14,
+       "ci95_fisher": [
+        -0.192,
+        0.785
+       ],
+       "ci95_bootstrap": [
+        -0.202,
+        0.818
+       ]
+      }
+     },
+     "primary_on_common_types": {
+      "rho": 0.2571428571428571,
+      "p": 0.3748119038799704,
+      "n": 14,
+      "fisher_ci95": [
+       -0.3481718530407164,
+       0.7111244449826327
+      ],
+      "fisher_se": 0.3196020252524295,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.33039366883116883,
+       0.7678652597402597
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.1842,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.257,
+       "n": 14,
+       "ci95_fisher": [
+        -0.348,
+        0.711
+       ],
+       "ci95_bootstrap": [
+        -0.33,
+        0.768
+       ]
+      }
+     },
+     "max_abs_diff_between_the_two_primary_vectors": 0.08013224309961309,
+     "spearman_between_the_two_primary_vectors": 0.956043956043956
+    }
+   }
+  },
+  "mouse": {
+   "species": "mouse",
+   "same_species_pair": [
+    "Sun2023",
+    "PanSci"
+   ],
+   "n": 14,
+   "types": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "T cell",
+    "endothelial cell",
+    "epithelial cell",
+    "fibroblast",
+    "granulocyte",
+    "hepatocyte",
+    "macrophage",
+    "monocyte",
+    "myeloid dendritic cell",
+    "plasma cell",
+    "smooth muscle cell"
+   ],
+   "genes": 16959,
+   "types_of_a_in_primary_35": 15,
+   "types_of_b_in_primary_35": 16,
+   "shares_an_arm_with_the_primary": false,
+   "per_type": {
+    "same_species_distance": {
+     "pearson_dist": {
+      "B cell": 0.6577406407289882,
+      "CD4-positive, alpha-beta T cell": 0.655725033060006,
+      "CD8-positive, alpha-beta T cell": 0.6555612011262085,
+      "T cell": 0.6754228373302961,
+      "endothelial cell": 0.6269275611535216,
+      "epithelial cell": 0.7813475211497263,
+      "fibroblast": 0.6792102122622331,
+      "granulocyte": 0.6017746140804483,
+      "hepatocyte": 0.8184810020358163,
+      "macrophage": 0.7573676538747139,
+      "monocyte": 0.6102549826484529,
+      "myeloid dendritic cell": 0.6558069058139994,
+      "plasma cell": 0.6612622360767476,
+      "smooth muscle cell": 0.6811717640738257
+     },
+     "spearman_dist": {
+      "B cell": 0.20070561300969947,
+      "CD4-positive, alpha-beta T cell": 0.2018953674818118,
+      "CD8-positive, alpha-beta T cell": 0.19624285650364226,
+      "T cell": 0.19710976284678228,
+      "endothelial cell": 0.18436655265453783,
+      "epithelial cell": 0.24547590032942168,
+      "fibroblast": 0.2241837531862867,
+      "granulocyte": 0.2318436873285714,
+      "hepatocyte": 0.2946662289180242,
+      "macrophage": 0.19797170296715716,
+      "monocyte": 0.15510498212942825,
+      "myeloid dendritic cell": 0.17816232560314027,
+      "plasma cell": 0.1885072015842304,
+      "smooth muscle cell": 0.2303703089457767
+     },
+     "euclidean": {
+      "B cell": 43.11116443742649,
+      "CD4-positive, alpha-beta T cell": 42.69671020227168,
+      "CD8-positive, alpha-beta T cell": 42.23748233054698,
+      "T cell": 40.86592807544119,
+      "endothelial cell": 43.32230558224069,
+      "epithelial cell": 46.24510109328032,
+      "fibroblast": 44.76055065033569,
+      "granulocyte": 39.69107524489784,
+      "hepatocyte": 50.68216939226014,
+      "macrophage": 45.39221156070601,
+      "monocyte": 47.0335499814904,
+      "myeloid dendritic cell": 46.30368295815777,
+      "plasma cell": 33.89989044292178,
+      "smooth muscle cell": 45.335747536650786
+     },
+     "pearson_dist_genestd": {
+      "B cell": 1.0438398247678986,
+      "CD4-positive, alpha-beta T cell": 1.063792870842375,
+      "CD8-positive, alpha-beta T cell": 1.0286210647759353,
+      "T cell": 1.1577071656813862,
+      "endothelial cell": 1.0169113752732934,
+      "epithelial cell": 1.0301898705566843,
+      "fibroblast": 0.9713151076087307,
+      "granulocyte": 0.85541044255609,
+      "hepatocyte": 1.188281702220214,
+      "macrophage": 1.1468928683416566,
+      "monocyte": 1.009713028264051,
+      "myeloid dendritic cell": 1.0519967872024483,
+      "plasma cell": 0.792801955973608,
+      "smooth muscle cell": 1.0332414684286089
+     },
+     "pearson_dist_specificity": {
+      "B cell": 0.4850481563051051,
+      "CD4-positive, alpha-beta T cell": 0.4928799249847836,
+      "CD8-positive, alpha-beta T cell": 0.5309464015552725,
+      "T cell": 0.49574856489803376,
+      "endothelial cell": 0.5194563040404341,
+      "epithelial cell": 0.7057997955764095,
+      "fibroblast": 0.5550938235689618,
+      "granulocyte": 0.5754559829682785,
+      "hepatocyte": 0.898523019202357,
+      "macrophage": 0.7920355446013954,
+      "monocyte": 0.4392812252234123,
+      "myeloid dendritic cell": 0.4940144825631081,
+      "plasma cell": 0.4647048483786287,
+      "smooth muscle cell": 0.6067283048554152
+     }
+    },
+    "cross_species_primary_on_35_types": {
+     "pearson_dist": {
+      "B cell": 0.32633068448967206,
+      "CD4-positive, alpha-beta T cell": 0.3215482399688475,
+      "CD8-positive, alpha-beta T cell": 0.3358001582645038,
+      "T cell": 0.39866225905126074,
+      "endothelial cell": 0.31261983644220404,
+      "epithelial cell": 0.4438125523323213,
+      "fibroblast": 0.27926280747669807,
+      "granulocyte": 0.6482736070464707,
+      "hepatocyte": 0.5910522864571519,
+      "macrophage": 0.3393674208727452,
+      "monocyte": 0.34116567524602015,
+      "myeloid dendritic cell": 0.31231141463131507,
+      "plasma cell": 0.3091817389742315,
+      "smooth muscle cell": 0.2867361397024688
+     },
+     "spearman_dist": {
+      "B cell": 0.2283582703143514,
+      "CD4-positive, alpha-beta T cell": 0.21552491384407735,
+      "CD8-positive, alpha-beta T cell": 0.21026433508729736,
+      "T cell": 0.23252271901196664,
+      "endothelial cell": 0.20365494709698717,
+      "epithelial cell": 0.2998788922907941,
+      "fibroblast": 0.20135035448850258,
+      "granulocyte": 0.2857445951966805,
+      "hepatocyte": 0.28252989141556806,
+      "macrophage": 0.2134151052833979,
+      "monocyte": 0.21002805407998826,
+      "myeloid dendritic cell": 0.20908859673576474,
+      "plasma cell": 0.24212900901907453,
+      "smooth muscle cell": 0.2236742424764938
+     },
+     "euclidean": {
+      "B cell": 36.737297983203035,
+      "CD4-positive, alpha-beta T cell": 34.11692381114234,
+      "CD8-positive, alpha-beta T cell": 35.58422830901604,
+      "T cell": 38.591726452298,
+      "endothelial cell": 34.46074776796879,
+      "epithelial cell": 37.36530146157135,
+      "fibroblast": 33.089913313209344,
+      "granulocyte": 43.664807525016364,
+      "hepatocyte": 48.85324858291374,
+      "macrophage": 36.733881680530835,
+      "monocyte": 38.557254793837224,
+      "myeloid dendritic cell": 33.855527330810546,
+      "plasma cell": 34.91925904764291,
+      "smooth muscle cell": 33.35576262935852
+     },
+     "pearson_dist_genestd": {
+      "B cell": 1.0425119767110533,
+      "CD4-positive, alpha-beta T cell": 1.071959321433725,
+      "CD8-positive, alpha-beta T cell": 1.1027196084893254,
+      "T cell": 1.1495873032382198,
+      "endothelial cell": 0.8361523383333614,
+      "epithelial cell": 1.1296254092331193,
+      "fibroblast": 0.9829760904947946,
+      "granulocyte": 0.9434520731516757,
+      "hepatocyte": 0.8012050297691621,
+      "macrophage": 1.1943383172390794,
+      "monocyte": 1.136811697767115,
+      "myeloid dendritic cell": 1.056537697960985,
+      "plasma cell": 0.9685401512043201,
+      "smooth muscle cell": 0.850082060681093
+     },
+     "pearson_dist_specificity": {
+      "B cell": 0.4306374672504256,
+      "CD4-positive, alpha-beta T cell": 0.5634653197361468,
+      "CD8-positive, alpha-beta T cell": 0.4888797569816714,
+      "T cell": 0.63724039724581,
+      "endothelial cell": 0.4468636441209003,
+      "epithelial cell": 0.6814637353840949,
+      "fibroblast": 0.48728119331197506,
+      "granulocyte": 0.6572102621335819,
+      "hepatocyte": 0.4421275219775137,
+      "macrophage": 0.5347344466338091,
+      "monocyte": 0.5071448584200746,
+      "myeloid dendritic cell": 0.5961892548517156,
+      "plasma cell": 0.549993299300618,
+      "smooth muscle cell": 0.4505520394014344
+     }
+    },
+    "cross_species_primary_on_common_types": {
+     "pearson_dist": {
+      "B cell": 0.32633068448967206,
+      "CD4-positive, alpha-beta T cell": 0.3215482399688475,
+      "CD8-positive, alpha-beta T cell": 0.3358001582645038,
+      "T cell": 0.39866225905126074,
+      "endothelial cell": 0.31261983644220404,
+      "epithelial cell": 0.4438125523323213,
+      "fibroblast": 0.27926280747669807,
+      "granulocyte": 0.6482736070464707,
+      "hepatocyte": 0.5910522864571519,
+      "macrophage": 0.3393674208727452,
+      "monocyte": 0.34116567524602015,
+      "myeloid dendritic cell": 0.31231141463131507,
+      "plasma cell": 0.3091817389742315,
+      "smooth muscle cell": 0.2867361397024688
+     },
+     "spearman_dist": {
+      "B cell": 0.2283582703143514,
+      "CD4-positive, alpha-beta T cell": 0.21552491384407735,
+      "CD8-positive, alpha-beta T cell": 0.21026433508729736,
+      "T cell": 0.23252271901196664,
+      "endothelial cell": 0.20365494709698717,
+      "epithelial cell": 0.2998788922907941,
+      "fibroblast": 0.20135035448850258,
+      "granulocyte": 0.2857445951966805,
+      "hepatocyte": 0.28252989141556806,
+      "macrophage": 0.2134151052833979,
+      "monocyte": 0.21002805407998826,
+      "myeloid dendritic cell": 0.20908859673576474,
+      "plasma cell": 0.24212900901907453,
+      "smooth muscle cell": 0.2236742424764938
+     },
+     "euclidean": {
+      "B cell": 36.737297983203035,
+      "CD4-positive, alpha-beta T cell": 34.11692381114234,
+      "CD8-positive, alpha-beta T cell": 35.58422830901604,
+      "T cell": 38.591726452298,
+      "endothelial cell": 34.46074776796879,
+      "epithelial cell": 37.36530146157135,
+      "fibroblast": 33.089913313209344,
+      "granulocyte": 43.664807525016364,
+      "hepatocyte": 48.85324858291374,
+      "macrophage": 36.733881680530835,
+      "monocyte": 38.557254793837224,
+      "myeloid dendritic cell": 33.855527330810546,
+      "plasma cell": 34.91925904764291,
+      "smooth muscle cell": 33.35576262935852
+     },
+     "pearson_dist_genestd": {
+      "B cell": 1.1497955449974957,
+      "CD4-positive, alpha-beta T cell": 1.1743233558281543,
+      "CD8-positive, alpha-beta T cell": 1.1701163683415345,
+      "T cell": 1.267495642585335,
+      "endothelial cell": 0.9377264771191537,
+      "epithelial cell": 1.0671789953688884,
+      "fibroblast": 0.8871994464278772,
+      "granulocyte": 0.9206883367702626,
+      "hepatocyte": 0.8909609718154506,
+      "macrophage": 1.2450195173953256,
+      "monocyte": 1.1430753317590807,
+      "myeloid dendritic cell": 1.1144695403264957,
+      "plasma cell": 1.0134188413143979,
+      "smooth muscle cell": 0.9092685269832017
+     },
+     "pearson_dist_specificity": {
+      "B cell": 0.4343224723726139,
+      "CD4-positive, alpha-beta T cell": 0.5997277803170142,
+      "CD8-positive, alpha-beta T cell": 0.5091096852899933,
+      "T cell": 0.6729883863014309,
+      "endothelial cell": 0.44683279142316423,
+      "epithelial cell": 0.6235164460382213,
+      "fibroblast": 0.4643097150208073,
+      "granulocyte": 0.6534138374416819,
+      "hepatocyte": 0.44425851223076096,
+      "macrophage": 0.5291824626942512,
+      "monocyte": 0.5159175140130348,
+      "myeloid dendritic cell": 0.6237340053279199,
+      "plasma cell": 0.5476240688916495,
+      "smooth muscle cell": 0.44373952007059325
+     }
+    }
+   },
+   "by_measure": {
+    "pearson_dist": {
+     "primary_on_35_types": {
+      "rho": -0.01098901098901099,
+      "p": 0.970258390096969,
+      "n": 14,
+      "fisher_ci95": [
+       -0.5631252171032675,
+       0.5479304242902684
+      ],
+      "fisher_se": 0.3196020252524295,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.6851441241685146,
+       0.6607314172847467
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.5166,
+      "as_1b_rho_ci_10000": {
+       "rho": -0.011,
+       "n": 14,
+       "ci95_fisher": [
+        -0.563,
+        0.548
+       ],
+       "ci95_bootstrap": [
+        -0.685,
+        0.661
+       ]
+      }
+     },
+     "primary_on_common_types": {
+      "rho": -0.01098901098901099,
+      "p": 0.970258390096969,
+      "n": 14,
+      "fisher_ci95": [
+       -0.5631252171032675,
+       0.5479304242902684
+      ],
+      "fisher_se": 0.3196020252524295,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.6851441241685146,
+       0.6607314172847467
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.5166,
+      "as_1b_rho_ci_10000": {
+       "rho": -0.011,
+       "n": 14,
+       "ci95_fisher": [
+        -0.563,
+        0.548
+       ],
+       "ci95_bootstrap": [
+        -0.685,
+        0.661
+       ]
+      }
+     },
+     "max_abs_diff_between_the_two_primary_vectors": 0.0,
+     "spearman_between_the_two_primary_vectors": 1.0
+    },
+    "spearman_dist": {
+     "primary_on_35_types": {
+      "rho": 0.6087912087912088,
+      "p": 0.020856616017223235,
+      "n": 14,
+      "fisher_ci95": [
+       0.08041600429081733,
+       0.8700795466541047
+      ],
+      "fisher_se": 0.3196020252524295,
+      "fisher_excludes_zero": true,
+      "fisher_entirely_above_zero": true,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       0.026736838922928136,
+       0.894068896085024
+      ],
+      "bootstrap_excludes_zero": true,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.0225,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.609,
+       "n": 14,
+       "ci95_fisher": [
+        0.08,
+        0.87
+       ],
+       "ci95_bootstrap": [
+        0.027,
+        0.894
+       ]
+      }
+     },
+     "primary_on_common_types": {
+      "rho": 0.6087912087912088,
+      "p": 0.020856616017223235,
+      "n": 14,
+      "fisher_ci95": [
+       0.08041600429081733,
+       0.8700795466541047
+      ],
+      "fisher_se": 0.3196020252524295,
+      "fisher_excludes_zero": true,
+      "fisher_entirely_above_zero": true,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       0.026736838922928136,
+       0.894068896085024
+      ],
+      "bootstrap_excludes_zero": true,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.0225,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.609,
+       "n": 14,
+       "ci95_fisher": [
+        0.08,
+        0.87
+       ],
+       "ci95_bootstrap": [
+        0.027,
+        0.894
+       ]
+      }
+     },
+     "max_abs_diff_between_the_two_primary_vectors": 0.0,
+     "spearman_between_the_two_primary_vectors": 1.0
+    },
+    "euclidean": {
+     "primary_on_35_types": {
+      "rho": 0.03736263736263736,
+      "p": 0.8990930969739669,
+      "n": 14,
+      "fisher_ci95": [
+       -0.5291964780502981,
+       0.5808791171368116
+      ],
+      "fisher_se": 0.3196020252524295,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.6278316052188383,
+       0.6629225939858989
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.4488,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.037,
+       "n": 14,
+       "ci95_fisher": [
+        -0.529,
+        0.581
+       ],
+       "ci95_bootstrap": [
+        -0.628,
+        0.663
+       ]
+      }
+     },
+     "primary_on_common_types": {
+      "rho": 0.03736263736263736,
+      "p": 0.8990930969739669,
+      "n": 14,
+      "fisher_ci95": [
+       -0.5291964780502981,
+       0.5808791171368116
+      ],
+      "fisher_se": 0.3196020252524295,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.6278316052188383,
+       0.6629225939858989
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.4488,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.037,
+       "n": 14,
+       "ci95_fisher": [
+        -0.529,
+        0.581
+       ],
+       "ci95_bootstrap": [
+        -0.628,
+        0.663
+       ]
+      }
+     },
+     "max_abs_diff_between_the_two_primary_vectors": 0.0,
+     "spearman_between_the_two_primary_vectors": 1.0
+    },
+    "pearson_dist_genestd": {
+     "primary_on_35_types": {
+      "rho": 0.24395604395604395,
+      "p": 0.400624803916119,
+      "n": 14,
+      "fisher_ci95": [
+       -0.3604754471099146,
+       0.7040996235530769
+      ],
+      "fisher_se": 0.3196020252524295,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.4074115317990596,
+       0.8080357142857144
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.2403,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.244,
+       "n": 14,
+       "ci95_fisher": [
+        -0.36,
+        0.704
+       ],
+       "ci95_bootstrap": [
+        -0.407,
+        0.808
+       ]
+      }
+     },
+     "primary_on_common_types": {
+      "rho": 0.42857142857142855,
+      "p": 0.12627388815931276,
+      "n": 14,
+      "fisher_ci95": [
+       -0.16669289188653136,
+       0.7948817261477134
+      ],
+      "fisher_se": 0.3196020252524295,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.21876623845265591,
+       0.9109180895817864
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.0954,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.429,
+       "n": 14,
+       "ci95_fisher": [
+        -0.167,
+        0.795
+       ],
+       "ci95_bootstrap": [
+        -0.219,
+        0.911
+       ]
+      }
+     },
+     "max_abs_diff_between_the_two_primary_vectors": 0.1179083393471152,
+     "spearman_between_the_two_primary_vectors": 0.8197802197802198
+    },
+    "pearson_dist_specificity": {
+     "primary_on_35_types": {
+      "rho": -0.01978021978021978,
+      "p": 0.9464892274080116,
+      "n": 14,
+      "fisher_ci95": [
+       -0.5691003641016217,
+       0.5417474531801131
+      ],
+      "fisher_se": 0.3196020252524295,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.5955555555555554,
+       0.56405493133583
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.5098,
+      "as_1b_rho_ci_10000": {
+       "rho": -0.02,
+       "n": 14,
+       "ci95_fisher": [
+        -0.569,
+        0.542
+       ],
+       "ci95_bootstrap": [
+        -0.596,
+        0.564
+       ]
+      }
+     },
+     "primary_on_common_types": {
+      "rho": -0.1076923076923077,
+      "p": 0.7140308087262492,
+      "n": 14,
+      "fisher_ci95": [
+       -0.6258228617932357,
+       0.4763844895826391
+      ],
+      "fisher_se": 0.3196020252524295,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.617993721816687,
+       0.4337272375048428
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.6313,
+      "as_1b_rho_ci_10000": {
+       "rho": -0.108,
+       "n": 14,
+       "ci95_fisher": [
+        -0.626,
+        0.476
+       ],
+       "ci95_bootstrap": [
+        -0.618,
+        0.434
+       ]
+      }
+     },
+     "max_abs_diff_between_the_two_primary_vectors": 0.057947289345873565,
+     "spearman_between_the_two_primary_vectors": 0.956043956043956
+    }
+   }
+  }
+ },
+ "step4_context_baselines_sharing_an_arm": {
+  "Tabula Sapiens vs CellHint": {
+   "species": "human",
+   "same_species_pair": [
+    "Tabula Sapiens",
+    "CellHint"
+   ],
+   "n": 15,
+   "types": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "T cell",
+    "endothelial cell",
+    "epithelial cell",
+    "fibroblast",
+    "hepatocyte",
+    "macrophage",
+    "monocyte",
+    "myeloid dendritic cell",
+    "natural killer cell",
+    "neutrophil",
+    "plasma cell",
+    "smooth muscle cell"
+   ],
+   "genes": 16959,
+   "types_of_a_in_primary_35": 35,
+   "types_of_b_in_primary_35": 15,
+   "shares_an_arm_with_the_primary": true,
+   "per_type": {
+    "same_species_distance": {
+     "pearson_dist": {
+      "B cell": 0.15890115962147788,
+      "CD4-positive, alpha-beta T cell": 0.14396904536806687,
+      "CD8-positive, alpha-beta T cell": 0.1711605891311888,
+      "T cell": 0.1884905283614584,
+      "endothelial cell": 0.08800591213025188,
+      "epithelial cell": 0.22856710547207393,
+      "fibroblast": 0.16128044986066137,
+      "hepatocyte": 0.07622569923479827,
+      "macrophage": 0.09964334146262177,
+      "monocyte": 0.15081085212848055,
+      "myeloid dendritic cell": 0.14576458409788073,
+      "natural killer cell": 0.15468318759252764,
+      "neutrophil": 0.29906939274848243,
+      "plasma cell": 0.13537308838754736,
+      "smooth muscle cell": 0.08628830718305436
+     },
+     "spearman_dist": {
+      "B cell": 0.15103685801082178,
+      "CD4-positive, alpha-beta T cell": 0.14241040791830106,
+      "CD8-positive, alpha-beta T cell": 0.14326687977376096,
+      "T cell": 0.15210576371947104,
+      "endothelial cell": 0.12809620039679714,
+      "epithelial cell": 0.20263656581440792,
+      "fibroblast": 0.1432098840387378,
+      "hepatocyte": 0.11028969132205901,
+      "macrophage": 0.1366683016995517,
+      "monocyte": 0.1298010442938241,
+      "myeloid dendritic cell": 0.1453246069214542,
+      "natural killer cell": 0.1294095646088933,
+      "neutrophil": 0.21041089311392613,
+      "plasma cell": 0.13542122107767984,
+      "smooth muscle cell": 0.11999254024975181
+     },
+     "euclidean": {
+      "B cell": 25.95373931141245,
+      "CD4-positive, alpha-beta T cell": 24.155733471241977,
+      "CD8-positive, alpha-beta T cell": 26.1707161487553,
+      "T cell": 25.089516983527698,
+      "endothelial cell": 22.701550063692906,
+      "epithelial cell": 26.932829811776617,
+      "fibroblast": 27.670864646593312,
+      "hepatocyte": 16.951046848135416,
+      "macrophage": 22.938183144638174,
+      "monocyte": 26.345034693010277,
+      "myeloid dendritic cell": 23.5006549480321,
+      "natural killer cell": 25.505424871823482,
+      "neutrophil": 34.285304183911485,
+      "plasma cell": 21.543644879698345,
+      "smooth muscle cell": 21.50690408987434
+     },
+     "pearson_dist_genestd": {
+      "B cell": 0.7853125672040154,
+      "CD4-positive, alpha-beta T cell": 0.7994778444974532,
+      "CD8-positive, alpha-beta T cell": 0.8761462222494838,
+      "T cell": 1.0401241632526899,
+      "endothelial cell": 0.5962531632256093,
+      "epithelial cell": 0.8375855314223702,
+      "fibroblast": 0.6484744091149057,
+      "hepatocyte": 0.2680340396322398,
+      "macrophage": 0.7959996203181936,
+      "monocyte": 0.6904364818211013,
+      "myeloid dendritic cell": 0.7249755522430084,
+      "natural killer cell": 0.6705250050710581,
+      "neutrophil": 0.44572522051698904,
+      "plasma cell": 0.48126002007850877,
+      "smooth muscle cell": 0.49540705909365723
+     },
+     "pearson_dist_specificity": {
+      "B cell": 0.25311492095061827,
+      "CD4-positive, alpha-beta T cell": 0.22404168743214836,
+      "CD8-positive, alpha-beta T cell": 0.3074752616042855,
+      "T cell": 0.4250652009171514,
+      "endothelial cell": 0.2934023881680481,
+      "epithelial cell": 0.49150504982981147,
+      "fibroblast": 0.5678891402606393,
+      "hepatocyte": 0.11757806039151875,
+      "macrophage": 0.25323382806716177,
+      "monocyte": 0.23676610413771504,
+      "myeloid dendritic cell": 0.37634394066924626,
+      "natural killer cell": 0.23084661565911513,
+      "neutrophil": 0.3316862056143809,
+      "plasma cell": 0.1800163187071958,
+      "smooth muscle cell": 0.31981329628951716
+     }
+    },
+    "cross_species_primary_on_35_types": {
+     "pearson_dist": {
+      "B cell": 0.32633068448967206,
+      "CD4-positive, alpha-beta T cell": 0.3215482399688475,
+      "CD8-positive, alpha-beta T cell": 0.3358001582645038,
+      "T cell": 0.39866225905126074,
+      "endothelial cell": 0.31261983644220404,
+      "epithelial cell": 0.4438125523323213,
+      "fibroblast": 0.27926280747669807,
+      "hepatocyte": 0.5910522864571519,
+      "macrophage": 0.3393674208727452,
+      "monocyte": 0.34116567524602015,
+      "myeloid dendritic cell": 0.31231141463131507,
+      "natural killer cell": 0.3617121951869018,
+      "neutrophil": 0.5001185598138339,
+      "plasma cell": 0.3091817389742315,
+      "smooth muscle cell": 0.2867361397024688
+     },
+     "spearman_dist": {
+      "B cell": 0.2283582703143514,
+      "CD4-positive, alpha-beta T cell": 0.21552491384407735,
+      "CD8-positive, alpha-beta T cell": 0.21026433508729736,
+      "T cell": 0.23252271901196664,
+      "endothelial cell": 0.20365494709698717,
+      "epithelial cell": 0.2998788922907941,
+      "fibroblast": 0.20135035448850258,
+      "hepatocyte": 0.28252989141556806,
+      "macrophage": 0.2134151052833979,
+      "monocyte": 0.21002805407998826,
+      "myeloid dendritic cell": 0.20908859673576474,
+      "natural killer cell": 0.21100456560104974,
+      "neutrophil": 0.2934697643306441,
+      "plasma cell": 0.24212900901907453,
+      "smooth muscle cell": 0.2236742424764938
+     },
+     "euclidean": {
+      "B cell": 36.737297983203035,
+      "CD4-positive, alpha-beta T cell": 34.11692381114234,
+      "CD8-positive, alpha-beta T cell": 35.58422830901604,
+      "T cell": 38.591726452298,
+      "endothelial cell": 34.46074776796879,
+      "epithelial cell": 37.36530146157135,
+      "fibroblast": 33.089913313209344,
+      "hepatocyte": 48.85324858291374,
+      "macrophage": 36.733881680530835,
+      "monocyte": 38.557254793837224,
+      "myeloid dendritic cell": 33.855527330810546,
+      "natural killer cell": 38.26721806979126,
+      "neutrophil": 44.24460025872382,
+      "plasma cell": 34.91925904764291,
+      "smooth muscle cell": 33.35576262935852
+     },
+     "pearson_dist_genestd": {
+      "B cell": 1.0425119767110533,
+      "CD4-positive, alpha-beta T cell": 1.071959321433725,
+      "CD8-positive, alpha-beta T cell": 1.1027196084893254,
+      "T cell": 1.1495873032382198,
+      "endothelial cell": 0.8361523383333614,
+      "epithelial cell": 1.1296254092331193,
+      "fibroblast": 0.9829760904947946,
+      "hepatocyte": 0.8012050297691621,
+      "macrophage": 1.1943383172390794,
+      "monocyte": 1.136811697767115,
+      "myeloid dendritic cell": 1.056537697960985,
+      "natural killer cell": 1.1041461165518918,
+      "neutrophil": 0.7429613452644293,
+      "plasma cell": 0.9685401512043201,
+      "smooth muscle cell": 0.850082060681093
+     },
+     "pearson_dist_specificity": {
+      "B cell": 0.4306374672504256,
+      "CD4-positive, alpha-beta T cell": 0.5634653197361468,
+      "CD8-positive, alpha-beta T cell": 0.4888797569816714,
+      "T cell": 0.63724039724581,
+      "endothelial cell": 0.4468636441209003,
+      "epithelial cell": 0.6814637353840949,
+      "fibroblast": 0.48728119331197506,
+      "hepatocyte": 0.4421275219775137,
+      "macrophage": 0.5347344466338091,
+      "monocyte": 0.5071448584200746,
+      "myeloid dendritic cell": 0.5961892548517156,
+      "natural killer cell": 0.49965067266955365,
+      "neutrophil": 0.4909757650962494,
+      "plasma cell": 0.549993299300618,
+      "smooth muscle cell": 0.4505520394014344
+     }
+    },
+    "cross_species_primary_on_common_types": {
+     "pearson_dist": {
+      "B cell": 0.32633068448967206,
+      "CD4-positive, alpha-beta T cell": 0.3215482399688475,
+      "CD8-positive, alpha-beta T cell": 0.3358001582645038,
+      "T cell": 0.39866225905126074,
+      "endothelial cell": 0.31261983644220404,
+      "epithelial cell": 0.4438125523323213,
+      "fibroblast": 0.27926280747669807,
+      "hepatocyte": 0.5910522864571519,
+      "macrophage": 0.3393674208727452,
+      "monocyte": 0.34116567524602015,
+      "myeloid dendritic cell": 0.31231141463131507,
+      "natural killer cell": 0.3617121951869018,
+      "neutrophil": 0.5001185598138339,
+      "plasma cell": 0.3091817389742315,
+      "smooth muscle cell": 0.2867361397024688
+     },
+     "spearman_dist": {
+      "B cell": 0.2283582703143514,
+      "CD4-positive, alpha-beta T cell": 0.21552491384407735,
+      "CD8-positive, alpha-beta T cell": 0.21026433508729736,
+      "T cell": 0.23252271901196664,
+      "endothelial cell": 0.20365494709698717,
+      "epithelial cell": 0.2998788922907941,
+      "fibroblast": 0.20135035448850258,
+      "hepatocyte": 0.28252989141556806,
+      "macrophage": 0.2134151052833979,
+      "monocyte": 0.21002805407998826,
+      "myeloid dendritic cell": 0.20908859673576474,
+      "natural killer cell": 0.21100456560104974,
+      "neutrophil": 0.2934697643306441,
+      "plasma cell": 0.24212900901907453,
+      "smooth muscle cell": 0.2236742424764938
+     },
+     "euclidean": {
+      "B cell": 36.737297983203035,
+      "CD4-positive, alpha-beta T cell": 34.11692381114234,
+      "CD8-positive, alpha-beta T cell": 35.58422830901604,
+      "T cell": 38.591726452298,
+      "endothelial cell": 34.46074776796879,
+      "epithelial cell": 37.36530146157135,
+      "fibroblast": 33.089913313209344,
+      "hepatocyte": 48.85324858291374,
+      "macrophage": 36.733881680530835,
+      "monocyte": 38.557254793837224,
+      "myeloid dendritic cell": 33.855527330810546,
+      "natural killer cell": 38.26721806979126,
+      "neutrophil": 44.24460025872382,
+      "plasma cell": 34.91925904764291,
+      "smooth muscle cell": 33.35576262935852
+     },
+     "pearson_dist_genestd": {
+      "B cell": 1.1602966746149301,
+      "CD4-positive, alpha-beta T cell": 1.2033322493090302,
+      "CD8-positive, alpha-beta T cell": 1.2254958617083014,
+      "T cell": 1.2885651455312996,
+      "endothelial cell": 0.92568732027019,
+      "epithelial cell": 1.0517645885798812,
+      "fibroblast": 0.8712279551621107,
+      "hepatocyte": 0.8802992059417869,
+      "macrophage": 1.241130570901031,
+      "monocyte": 1.1600517615503767,
+      "myeloid dendritic cell": 1.1198752241016328,
+      "natural killer cell": 1.1966485674129757,
+      "neutrophil": 0.7364792794743312,
+      "plasma cell": 1.0103843415900047,
+      "smooth muscle cell": 0.8970712355826449
+     },
+     "pearson_dist_specificity": {
+      "B cell": 0.43856112840193406,
+      "CD4-positive, alpha-beta T cell": 0.6241700943434513,
+      "CD8-positive, alpha-beta T cell": 0.5202635962284365,
+      "T cell": 0.6819344279411031,
+      "endothelial cell": 0.44055384230575156,
+      "epithelial cell": 0.6053582946985943,
+      "fibroblast": 0.45616382658942345,
+      "hepatocyte": 0.43982913550286495,
+      "macrophage": 0.5404861065086823,
+      "monocyte": 0.5365359056760576,
+      "myeloid dendritic cell": 0.6434420192475865,
+      "natural killer cell": 0.528477940692629,
+      "neutrophil": 0.5006481821339291,
+      "plasma cell": 0.5471036128664585,
+      "smooth muscle cell": 0.4340221143554799
+     }
+    }
+   },
+   "by_measure": {
+    "pearson_dist": {
+     "primary_on_35_types": {
+      "rho": 0.3321428571428571,
+      "p": 0.22647175907072442,
+      "n": 15,
+      "fisher_ci95": [
+       -0.2491492376860946,
+       0.7374998142563807
+      ],
+      "fisher_se": 0.30599564267050167,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.3090941969422982,
+       0.9092600081538178
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.162,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.332,
+       "n": 15,
+       "ci95_fisher": [
+        -0.249,
+        0.738
+       ],
+       "ci95_bootstrap": [
+        -0.309,
+        0.909
+       ]
+      }
+     },
+     "primary_on_common_types": {
+      "rho": 0.3321428571428571,
+      "p": 0.22647175907072442,
+      "n": 15,
+      "fisher_ci95": [
+       -0.2491492376860946,
+       0.7374998142563807
+      ],
+      "fisher_se": 0.30599564267050167,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.3090941969422982,
+       0.9092600081538178
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.162,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.332,
+       "n": 15,
+       "ci95_fisher": [
+        -0.249,
+        0.738
+       ],
+       "ci95_bootstrap": [
+        -0.309,
+        0.909
+       ]
+      }
+     },
+     "max_abs_diff_between_the_two_primary_vectors": 0.0,
+     "spearman_between_the_two_primary_vectors": 1.0
+    },
+    "spearman_dist": {
+     "primary_on_35_types": {
+      "rho": 0.28928571428571426,
+      "p": 0.29566536100437774,
+      "n": 15,
+      "fisher_ci95": [
+       -0.29309965373603103,
+       0.7150915920779555
+      ],
+      "fisher_se": 0.30599564267050167,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.39051881738431654,
+       0.7745545119087555
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.1878,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.289,
+       "n": 15,
+       "ci95_fisher": [
+        -0.293,
+        0.715
+       ],
+       "ci95_bootstrap": [
+        -0.391,
+        0.775
+       ]
+      }
+     },
+     "primary_on_common_types": {
+      "rho": 0.28928571428571426,
+      "p": 0.29566536100437774,
+      "n": 15,
+      "fisher_ci95": [
+       -0.29309965373603103,
+       0.7150915920779555
+      ],
+      "fisher_se": 0.30599564267050167,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.39051881738431654,
+       0.7745545119087555
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.1878,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.289,
+       "n": 15,
+       "ci95_fisher": [
+        -0.293,
+        0.715
+       ],
+       "ci95_bootstrap": [
+        -0.391,
+        0.775
+       ]
+      }
+     },
+     "max_abs_diff_between_the_two_primary_vectors": 0.0,
+     "spearman_between_the_two_primary_vectors": 1.0
+    },
+    "euclidean": {
+     "primary_on_35_types": {
+      "rho": 0.18214285714285713,
+      "p": 0.5158816817070392,
+      "n": 15,
+      "fisher_ci95": [
+       -0.39316838826761213,
+       0.6549615657395703
+      ],
+      "fisher_se": 0.30599564267050167,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.46764411255805477,
+       0.8122800090252706
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.3068,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.182,
+       "n": 15,
+       "ci95_fisher": [
+        -0.393,
+        0.655
+       ],
+       "ci95_bootstrap": [
+        -0.468,
+        0.812
+       ]
+      }
+     },
+     "primary_on_common_types": {
+      "rho": 0.18214285714285713,
+      "p": 0.5158816817070392,
+      "n": 15,
+      "fisher_ci95": [
+       -0.39316838826761213,
+       0.6549615657395703
+      ],
+      "fisher_se": 0.30599564267050167,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.46764411255805477,
+       0.8122800090252706
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.3068,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.182,
+       "n": 15,
+       "ci95_fisher": [
+        -0.393,
+        0.655
+       ],
+       "ci95_bootstrap": [
+        -0.468,
+        0.812
+       ]
+      }
+     },
+     "max_abs_diff_between_the_two_primary_vectors": 0.0,
+     "spearman_between_the_two_primary_vectors": 1.0
+    },
+    "pearson_dist_genestd": {
+     "primary_on_35_types": {
+      "rho": 0.8142857142857142,
+      "p": 0.000219365827727102,
+      "n": 15,
+      "fisher_ci95": [
+       0.4928959337311923,
+       0.9401522915728104
+      ],
+      "fisher_se": 0.30599564267050167,
+      "fisher_excludes_zero": true,
+      "fisher_entirely_above_zero": true,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       0.4601376547127897,
+       0.9492753623188407
+      ],
+      "bootstrap_excludes_zero": true,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.0002,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.814,
+       "n": 15,
+       "ci95_fisher": [
+        0.493,
+        0.94
+       ],
+       "ci95_bootstrap": [
+        0.46,
+        0.949
+       ]
+      }
+     },
+     "primary_on_common_types": {
+      "rho": 0.8321428571428571,
+      "p": 0.00011902824493849783,
+      "n": 15,
+      "fisher_ci95": [
+       0.5337136500224544,
+       0.9462653267999954
+      ],
+      "fisher_se": 0.30599564267050167,
+      "fisher_excludes_zero": true,
+      "fisher_entirely_above_zero": true,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       0.5280925423333722,
+       0.9522935779816514
+      ],
+      "bootstrap_excludes_zero": true,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.0003,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.832,
+       "n": 15,
+       "ci95_fisher": [
+        0.534,
+        0.946
+       ],
+       "ci95_bootstrap": [
+        0.528,
+        0.952
+       ]
+      }
+     },
+     "max_abs_diff_between_the_two_primary_vectors": 0.13897784229307986,
+     "spearman_between_the_two_primary_vectors": 0.8357142857142855
+    },
+    "pearson_dist_specificity": {
+     "primary_on_35_types": {
+      "rho": 0.25357142857142856,
+      "p": 0.3618161038158894,
+      "n": 15,
+      "fisher_ci95": [
+       -0.32793659999902375,
+       0.6957247653393184
+      ],
+      "fisher_se": 0.30599564267050167,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.41133999696407714,
+       0.7685352622061482
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.2035,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.254,
+       "n": 15,
+       "ci95_fisher": [
+        -0.328,
+        0.696
+       ],
+       "ci95_bootstrap": [
+        -0.411,
+        0.769
+       ]
+      }
+     },
+     "primary_on_common_types": {
+      "rho": 0.14285714285714282,
+      "p": 0.6115222287644656,
+      "n": 15,
+      "fisher_ci95": [
+       -0.42673622590517135,
+       0.6313041301710587
+      ],
+      "fisher_se": 0.30599564267050167,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.47655378799295023,
+       0.6331243960055832
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.3131,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.143,
+       "n": 15,
+       "ci95_fisher": [
+        -0.427,
+        0.631
+       ],
+       "ci95_bootstrap": [
+        -0.477,
+        0.633
+       ]
+      }
+     },
+     "max_abs_diff_between_the_two_primary_vectors": 0.07610544068550062,
+     "spearman_between_the_two_primary_vectors": 0.9535714285714283
+    }
+   }
+  },
+  "Tabula Sapiens vs pooled human arm (RV9)": {
+   "species": "human",
+   "same_species_pair": [
+    "Tabula Sapiens",
+    "pooled human arm (RV9)"
+   ],
+   "n": 23,
+   "types": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "T cell",
+    "basal cell",
+    "endothelial cell",
+    "enterocyte of epithelium of large intestine",
+    "epithelial cell",
+    "fibroblast",
+    "granulocyte",
+    "hematopoietic precursor cell",
+    "hepatocyte",
+    "luminal epithelial cell of mammary gland",
+    "macrophage",
+    "mesenchymal stem cell",
+    "monocyte",
+    "myeloid dendritic cell",
+    "natural killer cell",
+    "neutrophil",
+    "pancreatic acinar cell",
+    "pancreatic ductal cell",
+    "smooth muscle cell",
+    "stromal cell"
+   ],
+   "genes": 16959,
+   "types_of_a_in_primary_35": 35,
+   "types_of_b_in_primary_35": 23,
+   "shares_an_arm_with_the_primary": true,
+   "per_type": {
+    "same_species_distance": {
+     "pearson_dist": {
+      "B cell": 0.0813363039333137,
+      "CD4-positive, alpha-beta T cell": 0.12327006781478178,
+      "CD8-positive, alpha-beta T cell": 0.14701703620126505,
+      "T cell": 0.11649169691789674,
+      "basal cell": 0.12670340276922543,
+      "endothelial cell": 0.05925207204259497,
+      "enterocyte of epithelium of large intestine": 0.21640131896755388,
+      "epithelial cell": 0.23010925733596443,
+      "fibroblast": 0.08078485678448466,
+      "granulocyte": 0.2669789408369261,
+      "hematopoietic precursor cell": 0.28811960614868204,
+      "hepatocyte": 0.06749498580750535,
+      "luminal epithelial cell of mammary gland": 0.04243428077652833,
+      "macrophage": 0.035780479953611555,
+      "mesenchymal stem cell": 0.3672686050994358,
+      "monocyte": 0.076071659032805,
+      "myeloid dendritic cell": 0.06879502256061443,
+      "natural killer cell": 0.09328370660731744,
+      "neutrophil": 0.19147015431117098,
+      "pancreatic acinar cell": 0.20471558730924944,
+      "pancreatic ductal cell": 0.09087019773510852,
+      "smooth muscle cell": 0.035815271182487174,
+      "stromal cell": 0.0685529008460114
+     },
+     "spearman_dist": {
+      "B cell": 0.037857214685320106,
+      "CD4-positive, alpha-beta T cell": 0.058341879320128354,
+      "CD8-positive, alpha-beta T cell": 0.07346473048315827,
+      "T cell": 0.05286817895016083,
+      "basal cell": 0.0703250001467095,
+      "endothelial cell": 0.04201897103500596,
+      "enterocyte of epithelium of large intestine": 0.11379675086976537,
+      "epithelial cell": 0.1285755179868815,
+      "fibroblast": 0.04809035391637262,
+      "granulocyte": 0.1281100193253203,
+      "hematopoietic precursor cell": 0.11826942642257321,
+      "hepatocyte": 0.04287624480566965,
+      "luminal epithelial cell of mammary gland": 0.031866830860009965,
+      "macrophage": 0.033500504356914984,
+      "mesenchymal stem cell": 0.1593638556683542,
+      "monocyte": 0.039840530810953956,
+      "myeloid dendritic cell": 0.05437442247991231,
+      "natural killer cell": 0.0391958874339311,
+      "neutrophil": 0.0818792375210301,
+      "pancreatic acinar cell": 0.09447874461031958,
+      "pancreatic ductal cell": 0.05720948740412257,
+      "smooth muscle cell": 0.032820811198500555,
+      "stromal cell": 0.056034477193124266
+     },
+     "euclidean": {
+      "B cell": 20.946329879754483,
+      "CD4-positive, alpha-beta T cell": 22.876144612020028,
+      "CD8-positive, alpha-beta T cell": 24.354120017252033,
+      "T cell": 20.200524220257662,
+      "basal cell": 22.98566733318511,
+      "endothelial cell": 20.29700117192506,
+      "enterocyte of epithelium of large intestine": 25.686725681782026,
+      "epithelial cell": 26.822850576723734,
+      "fibroblast": 21.704023025595603,
+      "granulocyte": 27.219985296551293,
+      "hematopoietic precursor cell": 34.59100361538036,
+      "hepatocyte": 16.03011001392017,
+      "luminal epithelial cell of mammary gland": 15.662187500540664,
+      "macrophage": 16.13143616264211,
+      "mesenchymal stem cell": 38.834458877090434,
+      "monocyte": 20.86940827436032,
+      "myeloid dendritic cell": 17.163637331404296,
+      "natural killer cell": 20.760903957758618,
+      "neutrophil": 29.27939745853545,
+      "pancreatic acinar cell": 26.750876488833676,
+      "pancreatic ductal cell": 27.493935581632638,
+      "smooth muscle cell": 19.995643068085222,
+      "stromal cell": 13.940024163084079
+     },
+     "pearson_dist_genestd": {
+      "B cell": 0.5139600714595208,
+      "CD4-positive, alpha-beta T cell": 0.7093063357090827,
+      "CD8-positive, alpha-beta T cell": 0.7401968524272726,
+      "T cell": 0.7334798576442063,
+      "basal cell": 0.7224871922666598,
+      "endothelial cell": 0.5060070259832291,
+      "enterocyte of epithelium of large intestine": 0.6768588573953873,
+      "epithelial cell": 0.9205623391784811,
+      "fibroblast": 0.6234298618416492,
+      "granulocyte": 0.8177897681674386,
+      "hematopoietic precursor cell": 0.8105504201887128,
+      "hepatocyte": 0.23528873051818044,
+      "luminal epithelial cell of mammary gland": 0.33028493414130544,
+      "macrophage": 0.44858655413115955,
+      "mesenchymal stem cell": 0.9136072767437341,
+      "monocyte": 0.5953417765100195,
+      "myeloid dendritic cell": 0.5573367999345816,
+      "natural killer cell": 0.5213939816428791,
+      "neutrophil": 0.3575449749362941,
+      "pancreatic acinar cell": 0.5918953674674426,
+      "pancreatic ductal cell": 0.6540382184980611,
+      "smooth muscle cell": 0.4666601483324383,
+      "stromal cell": 0.6347735509298593
+     },
+     "pearson_dist_specificity": {
+      "B cell": 0.14369760951191024,
+      "CD4-positive, alpha-beta T cell": 0.2814798937945133,
+      "CD8-positive, alpha-beta T cell": 0.3678476628067162,
+      "T cell": 0.3299577746864314,
+      "basal cell": 0.49027128799751596,
+      "endothelial cell": 0.31817925069932496,
+      "enterocyte of epithelium of large intestine": 0.5192484815618644,
+      "epithelial cell": 0.7153043229979061,
+      "fibroblast": 0.44149494139829604,
+      "granulocyte": 0.5705287309492961,
+      "hematopoietic precursor cell": 0.7141456803909356,
+      "hepatocyte": 0.08092950993412573,
+      "luminal epithelial cell of mammary gland": 0.15164196017259135,
+      "macrophage": 0.10011364343312201,
+      "mesenchymal stem cell": 0.7881506135833579,
+      "monocyte": 0.13827855087146856,
+      "myeloid dendritic cell": 0.28497598675825875,
+      "natural killer cell": 0.18197906734967761,
+      "neutrophil": 0.18523331820059796,
+      "pancreatic acinar cell": 0.4877335900008807,
+      "pancreatic ductal cell": 0.34684346347889294,
+      "smooth muscle cell": 0.21506563516106258,
+      "stromal cell": 0.3706810039492663
+     }
+    },
+    "cross_species_primary_on_35_types": {
+     "pearson_dist": {
+      "B cell": 0.32633068448967206,
+      "CD4-positive, alpha-beta T cell": 0.3215482399688475,
+      "CD8-positive, alpha-beta T cell": 0.3358001582645038,
+      "T cell": 0.39866225905126074,
+      "basal cell": 0.3774571784962616,
+      "endothelial cell": 0.31261983644220404,
+      "enterocyte of epithelium of large intestine": 0.49641820522233626,
+      "epithelial cell": 0.4438125523323213,
+      "fibroblast": 0.27926280747669807,
+      "granulocyte": 0.6482736070464707,
+      "hematopoietic precursor cell": 0.3998338534669732,
+      "hepatocyte": 0.5910522864571519,
+      "luminal epithelial cell of mammary gland": 0.27673608722643017,
+      "macrophage": 0.3393674208727452,
+      "mesenchymal stem cell": 0.2983874607541077,
+      "monocyte": 0.34116567524602015,
+      "myeloid dendritic cell": 0.31231141463131507,
+      "natural killer cell": 0.3617121951869018,
+      "neutrophil": 0.5001185598138339,
+      "pancreatic acinar cell": 0.3486274097786213,
+      "pancreatic ductal cell": 0.4291962757697515,
+      "smooth muscle cell": 0.2867361397024688,
+      "stromal cell": 0.28610053275261804
+     },
+     "spearman_dist": {
+      "B cell": 0.2283582703143514,
+      "CD4-positive, alpha-beta T cell": 0.21552491384407735,
+      "CD8-positive, alpha-beta T cell": 0.21026433508729736,
+      "T cell": 0.23252271901196664,
+      "basal cell": 0.24557825422768276,
+      "endothelial cell": 0.20365494709698717,
+      "enterocyte of epithelium of large intestine": 0.240419685260561,
+      "epithelial cell": 0.2998788922907941,
+      "fibroblast": 0.20135035448850258,
+      "granulocyte": 0.2857445951966805,
+      "hematopoietic precursor cell": 0.304936558688659,
+      "hepatocyte": 0.28252989141556806,
+      "luminal epithelial cell of mammary gland": 0.2166511481680865,
+      "macrophage": 0.2134151052833979,
+      "mesenchymal stem cell": 0.23058804158193857,
+      "monocyte": 0.21002805407998826,
+      "myeloid dendritic cell": 0.20908859673576474,
+      "natural killer cell": 0.21100456560104974,
+      "neutrophil": 0.2934697643306441,
+      "pancreatic acinar cell": 0.26417531116465265,
+      "pancreatic ductal cell": 0.2506017043549601,
+      "smooth muscle cell": 0.2236742424764938,
+      "stromal cell": 0.22431556689340537
+     },
+     "euclidean": {
+      "B cell": 36.737297983203035,
+      "CD4-positive, alpha-beta T cell": 34.11692381114234,
+      "CD8-positive, alpha-beta T cell": 35.58422830901604,
+      "T cell": 38.591726452298,
+      "basal cell": 40.2750106748979,
+      "endothelial cell": 34.46074776796879,
+      "enterocyte of epithelium of large intestine": 40.36238776061647,
+      "epithelial cell": 37.36530146157135,
+      "fibroblast": 33.089913313209344,
+      "granulocyte": 43.664807525016364,
+      "hematopoietic precursor cell": 42.073990474275654,
+      "hepatocyte": 48.85324858291374,
+      "luminal epithelial cell of mammary gland": 35.286983976578554,
+      "macrophage": 36.733881680530835,
+      "mesenchymal stem cell": 36.99392287499587,
+      "monocyte": 38.557254793837224,
+      "myeloid dendritic cell": 33.855527330810546,
+      "natural killer cell": 38.26721806979126,
+      "neutrophil": 44.24460025872382,
+      "pancreatic acinar cell": 31.47996695052737,
+      "pancreatic ductal cell": 40.883744812083975,
+      "smooth muscle cell": 33.35576262935852,
+      "stromal cell": 33.11142311377957
+     },
+     "pearson_dist_genestd": {
+      "B cell": 1.0425119767110533,
+      "CD4-positive, alpha-beta T cell": 1.071959321433725,
+      "CD8-positive, alpha-beta T cell": 1.1027196084893254,
+      "T cell": 1.1495873032382198,
+      "basal cell": 1.0443275379836179,
+      "endothelial cell": 0.8361523383333614,
+      "enterocyte of epithelium of large intestine": 0.831132501505872,
+      "epithelial cell": 1.1296254092331193,
+      "fibroblast": 0.9829760904947946,
+      "granulocyte": 0.9434520731516757,
+      "hematopoietic precursor cell": 1.073730507228004,
+      "hepatocyte": 0.8012050297691621,
+      "luminal epithelial cell of mammary gland": 0.9861488106086271,
+      "macrophage": 1.1943383172390794,
+      "mesenchymal stem cell": 0.959891041654265,
+      "monocyte": 1.136811697767115,
+      "myeloid dendritic cell": 1.056537697960985,
+      "natural killer cell": 1.1041461165518918,
+      "neutrophil": 0.7429613452644293,
+      "pancreatic acinar cell": 0.7330396335195907,
+      "pancreatic ductal cell": 0.944608110478485,
+      "smooth muscle cell": 0.850082060681093,
+      "stromal cell": 1.0057644057095403
+     },
+     "pearson_dist_specificity": {
+      "B cell": 0.4306374672504256,
+      "CD4-positive, alpha-beta T cell": 0.5634653197361468,
+      "CD8-positive, alpha-beta T cell": 0.4888797569816714,
+      "T cell": 0.63724039724581,
+      "basal cell": 0.7308771325668721,
+      "endothelial cell": 0.4468636441209003,
+      "enterocyte of epithelium of large intestine": 0.5023134913469665,
+      "epithelial cell": 0.6814637353840949,
+      "fibroblast": 0.48728119331197506,
+      "granulocyte": 0.6572102621335819,
+      "hematopoietic precursor cell": 0.7123241201803526,
+      "hepatocyte": 0.4421275219775137,
+      "luminal epithelial cell of mammary gland": 0.4879041636558967,
+      "macrophage": 0.5347344466338091,
+      "mesenchymal stem cell": 0.43788433415238015,
+      "monocyte": 0.5071448584200746,
+      "myeloid dendritic cell": 0.5961892548517156,
+      "natural killer cell": 0.49965067266955365,
+      "neutrophil": 0.4909757650962494,
+      "pancreatic acinar cell": 0.404362221596118,
+      "pancreatic ductal cell": 0.5517968172912331,
+      "smooth muscle cell": 0.4505520394014344,
+      "stromal cell": 0.6899021149790843
+     }
+    },
+    "cross_species_primary_on_common_types": {
+     "pearson_dist": {
+      "B cell": 0.32633068448967206,
+      "CD4-positive, alpha-beta T cell": 0.3215482399688475,
+      "CD8-positive, alpha-beta T cell": 0.3358001582645038,
+      "T cell": 0.39866225905126074,
+      "basal cell": 0.3774571784962616,
+      "endothelial cell": 0.31261983644220404,
+      "enterocyte of epithelium of large intestine": 0.49641820522233626,
+      "epithelial cell": 0.4438125523323213,
+      "fibroblast": 0.27926280747669807,
+      "granulocyte": 0.6482736070464707,
+      "hematopoietic precursor cell": 0.3998338534669732,
+      "hepatocyte": 0.5910522864571519,
+      "luminal epithelial cell of mammary gland": 0.27673608722643017,
+      "macrophage": 0.3393674208727452,
+      "mesenchymal stem cell": 0.2983874607541077,
+      "monocyte": 0.34116567524602015,
+      "myeloid dendritic cell": 0.31231141463131507,
+      "natural killer cell": 0.3617121951869018,
+      "neutrophil": 0.5001185598138339,
+      "pancreatic acinar cell": 0.3486274097786213,
+      "pancreatic ductal cell": 0.4291962757697515,
+      "smooth muscle cell": 0.2867361397024688,
+      "stromal cell": 0.28610053275261804
+     },
+     "spearman_dist": {
+      "B cell": 0.2283582703143514,
+      "CD4-positive, alpha-beta T cell": 0.21552491384407735,
+      "CD8-positive, alpha-beta T cell": 0.21026433508729736,
+      "T cell": 0.23252271901196664,
+      "basal cell": 0.24557825422768276,
+      "endothelial cell": 0.20365494709698717,
+      "enterocyte of epithelium of large intestine": 0.240419685260561,
+      "epithelial cell": 0.2998788922907941,
+      "fibroblast": 0.20135035448850258,
+      "granulocyte": 0.2857445951966805,
+      "hematopoietic precursor cell": 0.304936558688659,
+      "hepatocyte": 0.28252989141556806,
+      "luminal epithelial cell of mammary gland": 0.2166511481680865,
+      "macrophage": 0.2134151052833979,
+      "mesenchymal stem cell": 0.23058804158193857,
+      "monocyte": 0.21002805407998826,
+      "myeloid dendritic cell": 0.20908859673576474,
+      "natural killer cell": 0.21100456560104974,
+      "neutrophil": 0.2934697643306441,
+      "pancreatic acinar cell": 0.26417531116465265,
+      "pancreatic ductal cell": 0.2506017043549601,
+      "smooth muscle cell": 0.2236742424764938,
+      "stromal cell": 0.22431556689340537
+     },
+     "euclidean": {
+      "B cell": 36.737297983203035,
+      "CD4-positive, alpha-beta T cell": 34.11692381114234,
+      "CD8-positive, alpha-beta T cell": 35.58422830901604,
+      "T cell": 38.591726452298,
+      "basal cell": 40.2750106748979,
+      "endothelial cell": 34.46074776796879,
+      "enterocyte of epithelium of large intestine": 40.36238776061647,
+      "epithelial cell": 37.36530146157135,
+      "fibroblast": 33.089913313209344,
+      "granulocyte": 43.664807525016364,
+      "hematopoietic precursor cell": 42.073990474275654,
+      "hepatocyte": 48.85324858291374,
+      "luminal epithelial cell of mammary gland": 35.286983976578554,
+      "macrophage": 36.733881680530835,
+      "mesenchymal stem cell": 36.99392287499587,
+      "monocyte": 38.557254793837224,
+      "myeloid dendritic cell": 33.855527330810546,
+      "natural killer cell": 38.26721806979126,
+      "neutrophil": 44.24460025872382,
+      "pancreatic acinar cell": 31.47996695052737,
+      "pancreatic ductal cell": 40.883744812083975,
+      "smooth muscle cell": 33.35576262935852,
+      "stromal cell": 33.11142311377957
+     },
+     "pearson_dist_genestd": {
+      "B cell": 1.0555056663104776,
+      "CD4-positive, alpha-beta T cell": 1.098119909880528,
+      "CD8-positive, alpha-beta T cell": 1.1154105829253786,
+      "T cell": 1.1887114496026425,
+      "basal cell": 1.0620677581613094,
+      "endothelial cell": 0.8834830235324805,
+      "enterocyte of epithelium of large intestine": 0.851474846787655,
+      "epithelial cell": 1.153987186775343,
+      "fibroblast": 0.9476376980697242,
+      "granulocyte": 0.9594920399701313,
+      "hematopoietic precursor cell": 1.0217032764795404,
+      "hepatocyte": 0.8533281429836397,
+      "luminal epithelial cell of mammary gland": 0.98939571500359,
+      "macrophage": 1.1421540269552797,
+      "mesenchymal stem cell": 0.9440127838428091,
+      "monocyte": 1.0773151674132053,
+      "myeloid dendritic cell": 1.0338767313500261,
+      "natural killer cell": 1.0936897054531656,
+      "neutrophil": 0.7482425147558629,
+      "pancreatic acinar cell": 0.7671294186500206,
+      "pancreatic ductal cell": 0.9552320673331418,
+      "smooth muscle cell": 0.8873041512291021,
+      "stromal cell": 1.010633355097108
+     },
+     "pearson_dist_specificity": {
+      "B cell": 0.4273643232225395,
+      "CD4-positive, alpha-beta T cell": 0.5614483750640784,
+      "CD8-positive, alpha-beta T cell": 0.4854170408737797,
+      "T cell": 0.644576350139819,
+      "basal cell": 0.7263020391379437,
+      "endothelial cell": 0.44408236861349026,
+      "enterocyte of epithelium of large intestine": 0.5161996893212277,
+      "epithelial cell": 0.6921908861822245,
+      "fibroblast": 0.47409458500487367,
+      "granulocyte": 0.6702281259278831,
+      "hematopoietic precursor cell": 0.6938135328486199,
+      "hepatocyte": 0.45053921055704915,
+      "luminal epithelial cell of mammary gland": 0.4713564645404329,
+      "macrophage": 0.5235886545438255,
+      "mesenchymal stem cell": 0.42674589265188034,
+      "monocyte": 0.5041681142928327,
+      "myeloid dendritic cell": 0.585425941328874,
+      "natural killer cell": 0.4920542912012442,
+      "neutrophil": 0.4932392004608117,
+      "pancreatic acinar cell": 0.40938708087991404,
+      "pancreatic ductal cell": 0.5586722354059097,
+      "smooth muscle cell": 0.44080673546722915,
+      "stromal cell": 0.6699511465542617
+     }
+    }
+   },
+   "by_measure": {
+    "pearson_dist": {
+     "primary_on_35_types": {
+      "rho": 0.5,
+      "p": 0.01511791645187305,
+      "n": 23,
+      "fisher_ci95": [
+       0.0845468774400906,
+       0.7673551049702687
+      ],
+      "fisher_se": 0.2370232056149777,
+      "fisher_excludes_zero": true,
+      "fisher_entirely_above_zero": true,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       0.07361240206154857,
+       0.8162781262349652
+      ],
+      "bootstrap_excludes_zero": true,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.0119,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.5,
+       "n": 23,
+       "ci95_fisher": [
+        0.085,
+        0.767
+       ],
+       "ci95_bootstrap": [
+        0.074,
+        0.816
+       ]
+      }
+     },
+     "primary_on_common_types": {
+      "rho": 0.5,
+      "p": 0.01511791645187305,
+      "n": 23,
+      "fisher_ci95": [
+       0.0845468774400906,
+       0.7673551049702687
+      ],
+      "fisher_se": 0.2370232056149777,
+      "fisher_excludes_zero": true,
+      "fisher_entirely_above_zero": true,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       0.07361240206154857,
+       0.8162781262349652
+      ],
+      "bootstrap_excludes_zero": true,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.0119,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.5,
+       "n": 23,
+       "ci95_fisher": [
+        0.085,
+        0.767
+       ],
+       "ci95_bootstrap": [
+        0.074,
+        0.816
+       ]
+      }
+     },
+     "max_abs_diff_between_the_two_primary_vectors": 0.0,
+     "spearman_between_the_two_primary_vectors": 1.0
+    },
+    "spearman_dist": {
+     "primary_on_35_types": {
+      "rho": 0.5948616600790514,
+      "p": 0.0027539052607105947,
+      "n": 23,
+      "fisher_ci95": [
+       0.21708976196353633,
+       0.8176592409782638
+      ],
+      "fisher_se": 0.2370232056149777,
+      "fisher_excludes_zero": true,
+      "fisher_entirely_above_zero": true,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       0.261244428284787,
+       0.7807754947236909
+      ],
+      "bootstrap_excludes_zero": true,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.0006,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.595,
+       "n": 23,
+       "ci95_fisher": [
+        0.217,
+        0.818
+       ],
+       "ci95_bootstrap": [
+        0.261,
+        0.781
+       ]
+      }
+     },
+     "primary_on_common_types": {
+      "rho": 0.5948616600790514,
+      "p": 0.0027539052607105947,
+      "n": 23,
+      "fisher_ci95": [
+       0.21708976196353633,
+       0.8176592409782638
+      ],
+      "fisher_se": 0.2370232056149777,
+      "fisher_excludes_zero": true,
+      "fisher_entirely_above_zero": true,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       0.261244428284787,
+       0.7807754947236909
+      ],
+      "bootstrap_excludes_zero": true,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.0006,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.595,
+       "n": 23,
+       "ci95_fisher": [
+        0.217,
+        0.818
+       ],
+       "ci95_bootstrap": [
+        0.261,
+        0.781
+       ]
+      }
+     },
+     "max_abs_diff_between_the_two_primary_vectors": 0.0,
+     "spearman_between_the_two_primary_vectors": 1.0
+    },
+    "euclidean": {
+     "primary_on_35_types": {
+      "rho": 0.39624505928853754,
+      "p": 0.061233333061790074,
+      "n": 23,
+      "fisher_ci95": [
+       -0.0453391294498514,
+       0.7082898319256632
+      ],
+      "fisher_se": 0.2370232056149777,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.05771287982398763,
+       0.7559888688757941
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.0434,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.396,
+       "n": 23,
+       "ci95_fisher": [
+        -0.045,
+        0.708
+       ],
+       "ci95_bootstrap": [
+        -0.058,
+        0.756
+       ]
+      }
+     },
+     "primary_on_common_types": {
+      "rho": 0.39624505928853754,
+      "p": 0.061233333061790074,
+      "n": 23,
+      "fisher_ci95": [
+       -0.0453391294498514,
+       0.7082898319256632
+      ],
+      "fisher_se": 0.2370232056149777,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.05771287982398763,
+       0.7559888688757941
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.0434,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.396,
+       "n": 23,
+       "ci95_fisher": [
+        -0.045,
+        0.708
+       ],
+       "ci95_bootstrap": [
+        -0.058,
+        0.756
+       ]
+      }
+     },
+     "max_abs_diff_between_the_two_primary_vectors": 0.0,
+     "spearman_between_the_two_primary_vectors": 1.0
+    },
+    "pearson_dist_genestd": {
+     "primary_on_35_types": {
+      "rho": 0.3112648221343874,
+      "p": 0.14825337031304392,
+      "n": 23,
+      "fisher_ci95": [
+       -0.14165262023565797,
+       0.6564230082640975
+      ],
+      "fisher_se": 0.2370232056149777,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.15701213843858716,
+       0.6770032511210761
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.0898,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.311,
+       "n": 23,
+       "ci95_fisher": [
+        -0.142,
+        0.656
+       ],
+       "ci95_bootstrap": [
+        -0.157,
+        0.677
+       ]
+      }
+     },
+     "primary_on_common_types": {
+      "rho": 0.3616600790513834,
+      "p": 0.08994509168798819,
+      "n": 23,
+      "fisher_ci95": [
+       -0.08555282263395542,
+       0.6875801181463795
+      ],
+      "fisher_se": 0.2370232056149777,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.10801393728222997,
+       0.6994047619047619
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.06,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.362,
+       "n": 23,
+       "ci95_fisher": [
+        -0.086,
+        0.688
+       ],
+       "ci95_bootstrap": [
+        -0.108,
+        0.699
+       ]
+      }
+     },
+     "max_abs_diff_between_the_two_primary_vectors": 0.05949653035390967,
+     "spearman_between_the_two_primary_vectors": 0.9575098814229249
+    },
+    "pearson_dist_specificity": {
+     "primary_on_35_types": {
+      "rho": 0.3300395256916996,
+      "p": 0.1240459410326453,
+      "n": 23,
+      "fisher_ci95": [
+       -0.12108727495177118,
+       0.6681698363341552
+      ],
+      "fisher_se": 0.2370232056149777,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.14147338154828548,
+       0.7212619186713679
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.0827,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.33,
+       "n": 23,
+       "ci95_fisher": [
+        -0.121,
+        0.668
+       ],
+       "ci95_bootstrap": [
+        -0.141,
+        0.721
+       ]
+      }
+     },
+     "primary_on_common_types": {
+      "rho": 0.33695652173913043,
+      "p": 0.1158921205309747,
+      "n": 23,
+      "fisher_ci95": [
+       -0.11341167211731705,
+       0.6724555337296751
+      ],
+      "fisher_se": 0.2370232056149777,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.14286070182931168,
+       0.7412012751749983
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.0853,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.337,
+       "n": 23,
+       "ci95_fisher": [
+        -0.113,
+        0.672
+       ],
+       "ci95_bootstrap": [
+        -0.143,
+        0.741
+       ]
+      }
+     },
+     "max_abs_diff_between_the_two_primary_vectors": 0.01995096842482258,
+     "spearman_between_the_two_primary_vectors": 0.9891304347826088
+    }
+   }
+  },
+  "Tabula Muris Senis vs Sun2023": {
+   "species": "mouse",
+   "same_species_pair": [
+    "Tabula Muris Senis",
+    "Sun2023"
+   ],
+   "n": 15,
+   "types": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "T cell",
+    "endothelial cell",
+    "epithelial cell",
+    "fibroblast",
+    "granulocyte",
+    "hepatocyte",
+    "macrophage",
+    "monocyte",
+    "myeloid dendritic cell",
+    "natural killer cell",
+    "plasma cell",
+    "smooth muscle cell"
+   ],
+   "genes": 16959,
+   "types_of_a_in_primary_35": 35,
+   "types_of_b_in_primary_35": 15,
+   "shares_an_arm_with_the_primary": true,
+   "per_type": {
+    "same_species_distance": {
+     "pearson_dist": {
+      "B cell": 0.13234017161728318,
+      "CD4-positive, alpha-beta T cell": 0.14501517134842468,
+      "CD8-positive, alpha-beta T cell": 0.13244490768765504,
+      "T cell": 0.12809221279445326,
+      "endothelial cell": 0.19679399014722998,
+      "epithelial cell": 0.25989200358710085,
+      "fibroblast": 0.16705626407987362,
+      "granulocyte": 0.15946302414203006,
+      "hepatocyte": 0.5299460845022661,
+      "macrophage": 0.1371818458833196,
+      "monocyte": 0.1323211586097529,
+      "myeloid dendritic cell": 0.12160133079634661,
+      "natural killer cell": 0.10999474382676899,
+      "plasma cell": 0.19217165732934094,
+      "smooth muscle cell": 0.18149888684454307
+     },
+     "spearman_dist": {
+      "B cell": 0.11709890814522228,
+      "CD4-positive, alpha-beta T cell": 0.11468818001628545,
+      "CD8-positive, alpha-beta T cell": 0.12172833186132048,
+      "T cell": 0.12634877018348212,
+      "endothelial cell": 0.13741431665189296,
+      "epithelial cell": 0.23505082962215762,
+      "fibroblast": 0.13309543630477438,
+      "granulocyte": 0.12972922748738935,
+      "hepatocyte": 0.24071177132790034,
+      "macrophage": 0.12896472595692154,
+      "monocyte": 0.12498138314697538,
+      "myeloid dendritic cell": 0.11129560989887322,
+      "natural killer cell": 0.11617833582907344,
+      "plasma cell": 0.16273235727947233,
+      "smooth muscle cell": 0.15051475858224916
+     },
+     "euclidean": {
+      "B cell": 22.731794254684374,
+      "CD4-positive, alpha-beta T cell": 22.765454823160535,
+      "CD8-positive, alpha-beta T cell": 21.770375634756864,
+      "T cell": 21.791346252405393,
+      "endothelial cell": 26.979130555615523,
+      "epithelial cell": 30.028055198184987,
+      "fibroblast": 25.240990704039664,
+      "granulocyte": 23.249487000823923,
+      "hepatocyte": 47.066450559448356,
+      "macrophage": 22.471643042050044,
+      "monocyte": 24.574716351441086,
+      "myeloid dendritic cell": 22.83488084932236,
+      "natural killer cell": 21.82837465353364,
+      "plasma cell": 28.629601363398823,
+      "smooth muscle cell": 27.05506145619348
+     },
+     "pearson_dist_genestd": {
+      "B cell": 0.7033408314377708,
+      "CD4-positive, alpha-beta T cell": 0.8178747155572305,
+      "CD8-positive, alpha-beta T cell": 0.8345575999465089,
+      "T cell": 0.9089264394832535,
+      "endothelial cell": 0.7651900599538106,
+      "epithelial cell": 0.9953427284322776,
+      "fibroblast": 0.679178900022982,
+      "granulocyte": 0.5160244827773226,
+      "hepatocyte": 1.0875714451410117,
+      "macrophage": 0.9428212030282122,
+      "monocyte": 0.7752484323247132,
+      "myeloid dendritic cell": 0.6974644545942037,
+      "natural killer cell": 0.7360534783765587,
+      "plasma cell": 0.7928348181529631,
+      "smooth muscle cell": 0.6916962957684107
+     },
+     "pearson_dist_specificity": {
+      "B cell": 0.16467689952219344,
+      "CD4-positive, alpha-beta T cell": 0.29880576850743734,
+      "CD8-positive, alpha-beta T cell": 0.20411800033034821,
+      "T cell": 0.23143950956916692,
+      "endothelial cell": 0.28838992335325375,
+      "epithelial cell": 0.5374937148383725,
+      "fibroblast": 0.24115238647574477,
+      "granulocyte": 0.23484131263333252,
+      "hepatocyte": 0.8393541310532984,
+      "macrophage": 0.30865735902161295,
+      "monocyte": 0.23797892630010165,
+      "myeloid dendritic cell": 0.22761407022630165,
+      "natural killer cell": 0.12891154457399612,
+      "plasma cell": 0.5978762139665362,
+      "smooth muscle cell": 0.2518958985273776
+     }
+    },
+    "cross_species_primary_on_35_types": {
+     "pearson_dist": {
+      "B cell": 0.32633068448967206,
+      "CD4-positive, alpha-beta T cell": 0.3215482399688475,
+      "CD8-positive, alpha-beta T cell": 0.3358001582645038,
+      "T cell": 0.39866225905126074,
+      "endothelial cell": 0.31261983644220404,
+      "epithelial cell": 0.4438125523323213,
+      "fibroblast": 0.27926280747669807,
+      "granulocyte": 0.6482736070464707,
+      "hepatocyte": 0.5910522864571519,
+      "macrophage": 0.3393674208727452,
+      "monocyte": 0.34116567524602015,
+      "myeloid dendritic cell": 0.31231141463131507,
+      "natural killer cell": 0.3617121951869018,
+      "plasma cell": 0.3091817389742315,
+      "smooth muscle cell": 0.2867361397024688
+     },
+     "spearman_dist": {
+      "B cell": 0.2283582703143514,
+      "CD4-positive, alpha-beta T cell": 0.21552491384407735,
+      "CD8-positive, alpha-beta T cell": 0.21026433508729736,
+      "T cell": 0.23252271901196664,
+      "endothelial cell": 0.20365494709698717,
+      "epithelial cell": 0.2998788922907941,
+      "fibroblast": 0.20135035448850258,
+      "granulocyte": 0.2857445951966805,
+      "hepatocyte": 0.28252989141556806,
+      "macrophage": 0.2134151052833979,
+      "monocyte": 0.21002805407998826,
+      "myeloid dendritic cell": 0.20908859673576474,
+      "natural killer cell": 0.21100456560104974,
+      "plasma cell": 0.24212900901907453,
+      "smooth muscle cell": 0.2236742424764938
+     },
+     "euclidean": {
+      "B cell": 36.737297983203035,
+      "CD4-positive, alpha-beta T cell": 34.11692381114234,
+      "CD8-positive, alpha-beta T cell": 35.58422830901604,
+      "T cell": 38.591726452298,
+      "endothelial cell": 34.46074776796879,
+      "epithelial cell": 37.36530146157135,
+      "fibroblast": 33.089913313209344,
+      "granulocyte": 43.664807525016364,
+      "hepatocyte": 48.85324858291374,
+      "macrophage": 36.733881680530835,
+      "monocyte": 38.557254793837224,
+      "myeloid dendritic cell": 33.855527330810546,
+      "natural killer cell": 38.26721806979126,
+      "plasma cell": 34.91925904764291,
+      "smooth muscle cell": 33.35576262935852
+     },
+     "pearson_dist_genestd": {
+      "B cell": 1.0425119767110533,
+      "CD4-positive, alpha-beta T cell": 1.071959321433725,
+      "CD8-positive, alpha-beta T cell": 1.1027196084893254,
+      "T cell": 1.1495873032382198,
+      "endothelial cell": 0.8361523383333614,
+      "epithelial cell": 1.1296254092331193,
+      "fibroblast": 0.9829760904947946,
+      "granulocyte": 0.9434520731516757,
+      "hepatocyte": 0.8012050297691621,
+      "macrophage": 1.1943383172390794,
+      "monocyte": 1.136811697767115,
+      "myeloid dendritic cell": 1.056537697960985,
+      "natural killer cell": 1.1041461165518918,
+      "plasma cell": 0.9685401512043201,
+      "smooth muscle cell": 0.850082060681093
+     },
+     "pearson_dist_specificity": {
+      "B cell": 0.4306374672504256,
+      "CD4-positive, alpha-beta T cell": 0.5634653197361468,
+      "CD8-positive, alpha-beta T cell": 0.4888797569816714,
+      "T cell": 0.63724039724581,
+      "endothelial cell": 0.4468636441209003,
+      "epithelial cell": 0.6814637353840949,
+      "fibroblast": 0.48728119331197506,
+      "granulocyte": 0.6572102621335819,
+      "hepatocyte": 0.4421275219775137,
+      "macrophage": 0.5347344466338091,
+      "monocyte": 0.5071448584200746,
+      "myeloid dendritic cell": 0.5961892548517156,
+      "natural killer cell": 0.49965067266955365,
+      "plasma cell": 0.549993299300618,
+      "smooth muscle cell": 0.4505520394014344
+     }
+    },
+    "cross_species_primary_on_common_types": {
+     "pearson_dist": {
+      "B cell": 0.32633068448967206,
+      "CD4-positive, alpha-beta T cell": 0.3215482399688475,
+      "CD8-positive, alpha-beta T cell": 0.3358001582645038,
+      "T cell": 0.39866225905126074,
+      "endothelial cell": 0.31261983644220404,
+      "epithelial cell": 0.4438125523323213,
+      "fibroblast": 0.27926280747669807,
+      "granulocyte": 0.6482736070464707,
+      "hepatocyte": 0.5910522864571519,
+      "macrophage": 0.3393674208727452,
+      "monocyte": 0.34116567524602015,
+      "myeloid dendritic cell": 0.31231141463131507,
+      "natural killer cell": 0.3617121951869018,
+      "plasma cell": 0.3091817389742315,
+      "smooth muscle cell": 0.2867361397024688
+     },
+     "spearman_dist": {
+      "B cell": 0.2283582703143514,
+      "CD4-positive, alpha-beta T cell": 0.21552491384407735,
+      "CD8-positive, alpha-beta T cell": 0.21026433508729736,
+      "T cell": 0.23252271901196664,
+      "endothelial cell": 0.20365494709698717,
+      "epithelial cell": 0.2998788922907941,
+      "fibroblast": 0.20135035448850258,
+      "granulocyte": 0.2857445951966805,
+      "hepatocyte": 0.28252989141556806,
+      "macrophage": 0.2134151052833979,
+      "monocyte": 0.21002805407998826,
+      "myeloid dendritic cell": 0.20908859673576474,
+      "natural killer cell": 0.21100456560104974,
+      "plasma cell": 0.24212900901907453,
+      "smooth muscle cell": 0.2236742424764938
+     },
+     "euclidean": {
+      "B cell": 36.737297983203035,
+      "CD4-positive, alpha-beta T cell": 34.11692381114234,
+      "CD8-positive, alpha-beta T cell": 35.58422830901604,
+      "T cell": 38.591726452298,
+      "endothelial cell": 34.46074776796879,
+      "epithelial cell": 37.36530146157135,
+      "fibroblast": 33.089913313209344,
+      "granulocyte": 43.664807525016364,
+      "hepatocyte": 48.85324858291374,
+      "macrophage": 36.733881680530835,
+      "monocyte": 38.557254793837224,
+      "myeloid dendritic cell": 33.855527330810546,
+      "natural killer cell": 38.26721806979126,
+      "plasma cell": 34.91925904764291,
+      "smooth muscle cell": 33.35576262935852
+     },
+     "pearson_dist_genestd": {
+      "B cell": 1.1594684348519304,
+      "CD4-positive, alpha-beta T cell": 1.201606866132447,
+      "CD8-positive, alpha-beta T cell": 1.2246148554569647,
+      "T cell": 1.2855296005615395,
+      "endothelial cell": 0.9212063897373918,
+      "epithelial cell": 1.0537672399760276,
+      "fibroblast": 0.8696638915058637,
+      "granulocyte": 0.9109824347076656,
+      "hepatocyte": 0.8791998777344556,
+      "macrophage": 1.233399059467223,
+      "monocyte": 1.1400455858381149,
+      "myeloid dendritic cell": 1.1137598397838715,
+      "natural killer cell": 1.1932301612505134,
+      "plasma cell": 1.0133170686865036,
+      "smooth muscle cell": 0.8945932718217915
+     },
+     "pearson_dist_specificity": {
+      "B cell": 0.4380873567546095,
+      "CD4-positive, alpha-beta T cell": 0.6198707606742591,
+      "CD8-positive, alpha-beta T cell": 0.5169461709821064,
+      "T cell": 0.6847394833110748,
+      "endothelial cell": 0.4458647489302392,
+      "epithelial cell": 0.6173120482291521,
+      "fibroblast": 0.46043385138193116,
+      "granulocyte": 0.6505337931632732,
+      "hepatocyte": 0.4418868553564863,
+      "macrophage": 0.5287977589099326,
+      "monocyte": 0.5238026661753623,
+      "myeloid dendritic cell": 0.6357815163594125,
+      "natural killer cell": 0.5201135258955604,
+      "plasma cell": 0.5505658159991126,
+      "smooth muscle cell": 0.4416449116784458
+     }
+    }
+   },
+   "by_measure": {
+    "pearson_dist": {
+     "primary_on_35_types": {
+      "rho": -0.039285714285714285,
+      "p": 0.8894459296739485,
+      "n": 15,
+      "fisher_ci95": [
+       -0.5642498961249155,
+       0.5082997393888441
+      ],
+      "fisher_se": 0.30599564267050167,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.6847826086956523,
+       0.5272727272727273
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.5444,
+      "as_1b_rho_ci_10000": {
+       "rho": -0.039,
+       "n": 15,
+       "ci95_fisher": [
+        -0.564,
+        0.508
+       ],
+       "ci95_bootstrap": [
+        -0.685,
+        0.527
+       ]
+      }
+     },
+     "primary_on_common_types": {
+      "rho": -0.039285714285714285,
+      "p": 0.8894459296739485,
+      "n": 15,
+      "fisher_ci95": [
+       -0.5642498961249155,
+       0.5082997393888441
+      ],
+      "fisher_se": 0.30599564267050167,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.6847826086956523,
+       0.5272727272727273
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.5444,
+      "as_1b_rho_ci_10000": {
+       "rho": -0.039,
+       "n": 15,
+       "ci95_fisher": [
+        -0.564,
+        0.508
+       ],
+       "ci95_bootstrap": [
+        -0.685,
+        0.527
+       ]
+      }
+     },
+     "max_abs_diff_between_the_two_primary_vectors": 0.0,
+     "spearman_between_the_two_primary_vectors": 1.0
+    },
+    "spearman_dist": {
+     "primary_on_35_types": {
+      "rho": 0.44999999999999996,
+      "p": 0.0923573749481225,
+      "n": 15,
+      "fisher_ci95": [
+       -0.11453534300687207,
+       0.7948400805263515
+      ],
+      "fisher_se": 0.30599564267050167,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.13414855072463763,
+       0.8333333333333335
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.0607,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.45,
+       "n": 15,
+       "ci95_fisher": [
+        -0.115,
+        0.795
+       ],
+       "ci95_bootstrap": [
+        -0.134,
+        0.833
+       ]
+      }
+     },
+     "primary_on_common_types": {
+      "rho": 0.44999999999999996,
+      "p": 0.0923573749481225,
+      "n": 15,
+      "fisher_ci95": [
+       -0.11453534300687207,
+       0.7948400805263515
+      ],
+      "fisher_se": 0.30599564267050167,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.13414855072463763,
+       0.8333333333333335
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.0607,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.45,
+       "n": 15,
+       "ci95_fisher": [
+        -0.115,
+        0.795
+       ],
+       "ci95_bootstrap": [
+        -0.134,
+        0.833
+       ]
+      }
+     },
+     "max_abs_diff_between_the_two_primary_vectors": 0.0,
+     "spearman_between_the_two_primary_vectors": 1.0
+    },
+    "euclidean": {
+     "primary_on_35_types": {
+      "rho": -0.07142857142857141,
+      "p": 0.8002959873970545,
+      "n": 15,
+      "fisher_ci95": [
+       -0.5858283680931197,
+       0.4839963153209996
+      ],
+      "fisher_se": 0.30599564267050167,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.6138465324654452,
+       0.46741538249862385
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.5959,
+      "as_1b_rho_ci_10000": {
+       "rho": -0.071,
+       "n": 15,
+       "ci95_fisher": [
+        -0.586,
+        0.484
+       ],
+       "ci95_bootstrap": [
+        -0.614,
+        0.467
+       ]
+      }
+     },
+     "primary_on_common_types": {
+      "rho": -0.07142857142857141,
+      "p": 0.8002959873970545,
+      "n": 15,
+      "fisher_ci95": [
+       -0.5858283680931197,
+       0.4839963153209996
+      ],
+      "fisher_se": 0.30599564267050167,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.6138465324654452,
+       0.46741538249862385
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.5959,
+      "as_1b_rho_ci_10000": {
+       "rho": -0.071,
+       "n": 15,
+       "ci95_fisher": [
+        -0.586,
+        0.484
+       ],
+       "ci95_bootstrap": [
+        -0.614,
+        0.467
+       ]
+      }
+     },
+     "max_abs_diff_between_the_two_primary_vectors": 0.0,
+     "spearman_between_the_two_primary_vectors": 1.0
+    },
+    "pearson_dist_genestd": {
+     "primary_on_35_types": {
+      "rho": 0.38214285714285706,
+      "p": 0.15982362998696725,
+      "n": 15,
+      "fisher_ci95": [
+       -0.19465779823180454,
+       0.7625613308279694
+      ],
+      "fisher_se": 0.30599564267050167,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.24000917431192664,
+       0.8690909090909091
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.1083,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.382,
+       "n": 15,
+       "ci95_fisher": [
+        -0.195,
+        0.763
+       ],
+       "ci95_bootstrap": [
+        -0.24,
+        0.869
+       ]
+      }
+     },
+     "primary_on_common_types": {
+      "rho": 0.41785714285714276,
+      "p": 0.12117253602187847,
+      "n": 15,
+      "fisher_ci95": [
+       -0.15342624011117612,
+       0.7797895954757874
+      ],
+      "fisher_se": 0.30599564267050167,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.21094489358191718,
+       0.9064748201438849
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.0895,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.418,
+       "n": 15,
+       "ci95_fisher": [
+        -0.153,
+        0.78
+       ],
+       "ci95_bootstrap": [
+        -0.211,
+        0.906
+       ]
+      }
+     },
+     "max_abs_diff_between_the_two_primary_vectors": 0.13594229732331975,
+     "spearman_between_the_two_primary_vectors": 0.8107142857142855
+    },
+    "pearson_dist_specificity": {
+     "primary_on_35_types": {
+      "rho": 0.07142857142857141,
+      "p": 0.8002959873970545,
+      "n": 15,
+      "fisher_ci95": [
+       -0.4839963153209996,
+       0.5858283680931197
+      ],
+      "fisher_se": 0.30599564267050167,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.5515370705244123,
+       0.6111263736263735
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.4068,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.071,
+       "n": 15,
+       "ci95_fisher": [
+        -0.484,
+        0.586
+       ],
+       "ci95_bootstrap": [
+        -0.552,
+        0.611
+       ]
+      }
+     },
+     "primary_on_common_types": {
+      "rho": 0.0,
+      "p": 1.0,
+      "n": 15,
+      "fisher_ci95": [
+       -0.5368648434595836,
+       0.5368648434595836
+      ],
+      "fisher_se": 0.30599564267050167,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.5776264365912629,
+       0.5298426861925513
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.502,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.0,
+       "n": 15,
+       "ci95_fisher": [
+        -0.537,
+        0.537
+       ],
+       "ci95_bootstrap": [
+        -0.578,
+        0.53
+       ]
+      }
+     },
+     "max_abs_diff_between_the_two_primary_vectors": 0.0641516871549428,
+     "spearman_between_the_two_primary_vectors": 0.95
+    }
+   }
+  },
+  "Tabula Muris Senis vs PanSci": {
+   "species": "mouse",
+   "same_species_pair": [
+    "Tabula Muris Senis",
+    "PanSci"
+   ],
+   "n": 16,
+   "types": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "T cell",
+    "endothelial cell",
+    "epithelial cell",
+    "fibroblast",
+    "granulocyte",
+    "hepatocyte",
+    "large intestine goblet cell",
+    "macrophage",
+    "monocyte",
+    "myeloid dendritic cell",
+    "myeloid leukocyte",
+    "plasma cell",
+    "smooth muscle cell"
+   ],
+   "genes": 16959,
+   "types_of_a_in_primary_35": 35,
+   "types_of_b_in_primary_35": 16,
+   "shares_an_arm_with_the_primary": true,
+   "per_type": {
+    "same_species_distance": {
+     "pearson_dist": {
+      "B cell": 0.8029787966530029,
+      "CD4-positive, alpha-beta T cell": 0.7550239448347696,
+      "CD8-positive, alpha-beta T cell": 0.7668874698279335,
+      "T cell": 0.8298409002845315,
+      "endothelial cell": 0.7978230139500985,
+      "epithelial cell": 0.8714060602304711,
+      "fibroblast": 0.8175389402557405,
+      "granulocyte": 0.8196114940535051,
+      "hepatocyte": 0.6635115646481711,
+      "large intestine goblet cell": 0.7335309882833433,
+      "macrophage": 0.8420996630722064,
+      "monocyte": 0.786253963038243,
+      "myeloid dendritic cell": 0.7359232490881127,
+      "myeloid leukocyte": 0.8208792801966827,
+      "plasma cell": 0.8309705682700845,
+      "smooth muscle cell": 0.8340212133583106
+     },
+     "spearman_dist": {
+      "B cell": 0.29504292265345544,
+      "CD4-positive, alpha-beta T cell": 0.2827910850643245,
+      "CD8-positive, alpha-beta T cell": 0.27449730167797315,
+      "T cell": 0.3014057998903297,
+      "endothelial cell": 0.2905783183468178,
+      "epithelial cell": 0.3830962566733309,
+      "fibroblast": 0.3377767605956228,
+      "granulocyte": 0.3290710912068986,
+      "hepatocyte": 0.22848814356410152,
+      "large intestine goblet cell": 0.25602847677029983,
+      "macrophage": 0.2897063828110401,
+      "monocyte": 0.2567999667820714,
+      "myeloid dendritic cell": 0.259122176808136,
+      "myeloid leukocyte": 0.2990411962731854,
+      "plasma cell": 0.3196157956995751,
+      "smooth muscle cell": 0.3403714960630544
+     },
+     "euclidean": {
+      "B cell": 45.25215940184436,
+      "CD4-positive, alpha-beta T cell": 40.69017395788303,
+      "CD8-positive, alpha-beta T cell": 43.256908131561666,
+      "T cell": 45.55819234517825,
+      "endothelial cell": 44.19838459219212,
+      "epithelial cell": 40.8909025081905,
+      "fibroblast": 43.52919516978147,
+      "granulocyte": 37.48920641541361,
+      "hepatocyte": 45.034694910251766,
+      "large intestine goblet cell": 46.99702683427966,
+      "macrophage": 46.64214842417091,
+      "monocyte": 47.57055634149513,
+      "myeloid dendritic cell": 45.65037183310355,
+      "myeloid leukocyte": 46.323458908322024,
+      "plasma cell": 49.21494286305252,
+      "smooth muscle cell": 47.43505022412952
+     },
+     "pearson_dist_genestd": {
+      "B cell": 1.1524293320468915,
+      "CD4-positive, alpha-beta T cell": 1.1250906370836102,
+      "CD8-positive, alpha-beta T cell": 1.1109026794005143,
+      "T cell": 1.2819196236920787,
+      "endothelial cell": 0.9971575241395761,
+      "epithelial cell": 1.127714852378961,
+      "fibroblast": 0.9800457865904628,
+      "granulocyte": 0.851506957830442,
+      "hepatocyte": 0.7958582800449685,
+      "large intestine goblet cell": 0.9109409375196509,
+      "macrophage": 1.2632778090028158,
+      "monocyte": 1.1810393037526574,
+      "myeloid dendritic cell": 1.1026524829425313,
+      "myeloid leukocyte": 1.2734558675185563,
+      "plasma cell": 1.1302506981140854,
+      "smooth muscle cell": 1.0382246849185124
+     },
+     "pearson_dist_specificity": {
+      "B cell": 0.6636010479530634,
+      "CD4-positive, alpha-beta T cell": 0.6062151002253842,
+      "CD8-positive, alpha-beta T cell": 0.6091664126386687,
+      "T cell": 0.6984354542401374,
+      "endothelial cell": 0.6842738757018149,
+      "epithelial cell": 0.7696628685075033,
+      "fibroblast": 0.7029041894162882,
+      "granulocyte": 0.7790110342971023,
+      "hepatocyte": 0.5262397366851823,
+      "large intestine goblet cell": 0.5814585461796977,
+      "macrophage": 0.8191351417332574,
+      "monocyte": 0.6702388261341331,
+      "myeloid dendritic cell": 0.5737457796606702,
+      "myeloid leukocyte": 0.7782969629633302,
+      "plasma cell": 0.7242445612361199,
+      "smooth muscle cell": 0.7337705825983473
+     }
+    },
+    "cross_species_primary_on_35_types": {
+     "pearson_dist": {
+      "B cell": 0.32633068448967206,
+      "CD4-positive, alpha-beta T cell": 0.3215482399688475,
+      "CD8-positive, alpha-beta T cell": 0.3358001582645038,
+      "T cell": 0.39866225905126074,
+      "endothelial cell": 0.31261983644220404,
+      "epithelial cell": 0.4438125523323213,
+      "fibroblast": 0.27926280747669807,
+      "granulocyte": 0.6482736070464707,
+      "hepatocyte": 0.5910522864571519,
+      "large intestine goblet cell": 0.542616918350793,
+      "macrophage": 0.3393674208727452,
+      "monocyte": 0.34116567524602015,
+      "myeloid dendritic cell": 0.31231141463131507,
+      "myeloid leukocyte": 0.4736046521688999,
+      "plasma cell": 0.3091817389742315,
+      "smooth muscle cell": 0.2867361397024688
+     },
+     "spearman_dist": {
+      "B cell": 0.2283582703143514,
+      "CD4-positive, alpha-beta T cell": 0.21552491384407735,
+      "CD8-positive, alpha-beta T cell": 0.21026433508729736,
+      "T cell": 0.23252271901196664,
+      "endothelial cell": 0.20365494709698717,
+      "epithelial cell": 0.2998788922907941,
+      "fibroblast": 0.20135035448850258,
+      "granulocyte": 0.2857445951966805,
+      "hepatocyte": 0.28252989141556806,
+      "large intestine goblet cell": 0.2933749956651709,
+      "macrophage": 0.2134151052833979,
+      "monocyte": 0.21002805407998826,
+      "myeloid dendritic cell": 0.20908859673576474,
+      "myeloid leukocyte": 0.26145681169597224,
+      "plasma cell": 0.24212900901907453,
+      "smooth muscle cell": 0.2236742424764938
+     },
+     "euclidean": {
+      "B cell": 36.737297983203035,
+      "CD4-positive, alpha-beta T cell": 34.11692381114234,
+      "CD8-positive, alpha-beta T cell": 35.58422830901604,
+      "T cell": 38.591726452298,
+      "endothelial cell": 34.46074776796879,
+      "epithelial cell": 37.36530146157135,
+      "fibroblast": 33.089913313209344,
+      "granulocyte": 43.664807525016364,
+      "hepatocyte": 48.85324858291374,
+      "large intestine goblet cell": 44.90651762379212,
+      "macrophage": 36.733881680530835,
+      "monocyte": 38.557254793837224,
+      "myeloid dendritic cell": 33.855527330810546,
+      "myeloid leukocyte": 43.18648551314736,
+      "plasma cell": 34.91925904764291,
+      "smooth muscle cell": 33.35576262935852
+     },
+     "pearson_dist_genestd": {
+      "B cell": 1.0425119767110533,
+      "CD4-positive, alpha-beta T cell": 1.071959321433725,
+      "CD8-positive, alpha-beta T cell": 1.1027196084893254,
+      "T cell": 1.1495873032382198,
+      "endothelial cell": 0.8361523383333614,
+      "epithelial cell": 1.1296254092331193,
+      "fibroblast": 0.9829760904947946,
+      "granulocyte": 0.9434520731516757,
+      "hepatocyte": 0.8012050297691621,
+      "large intestine goblet cell": 1.0119528273695502,
+      "macrophage": 1.1943383172390794,
+      "monocyte": 1.136811697767115,
+      "myeloid dendritic cell": 1.056537697960985,
+      "myeloid leukocyte": 1.229112842765808,
+      "plasma cell": 0.9685401512043201,
+      "smooth muscle cell": 0.850082060681093
+     },
+     "pearson_dist_specificity": {
+      "B cell": 0.4306374672504256,
+      "CD4-positive, alpha-beta T cell": 0.5634653197361468,
+      "CD8-positive, alpha-beta T cell": 0.4888797569816714,
+      "T cell": 0.63724039724581,
+      "endothelial cell": 0.4468636441209003,
+      "epithelial cell": 0.6814637353840949,
+      "fibroblast": 0.48728119331197506,
+      "granulocyte": 0.6572102621335819,
+      "hepatocyte": 0.4421275219775137,
+      "large intestine goblet cell": 0.5775593581793805,
+      "macrophage": 0.5347344466338091,
+      "monocyte": 0.5071448584200746,
+      "myeloid dendritic cell": 0.5961892548517156,
+      "myeloid leukocyte": 0.719261834086424,
+      "plasma cell": 0.549993299300618,
+      "smooth muscle cell": 0.4505520394014344
+     }
+    },
+    "cross_species_primary_on_common_types": {
+     "pearson_dist": {
+      "B cell": 0.32633068448967206,
+      "CD4-positive, alpha-beta T cell": 0.3215482399688475,
+      "CD8-positive, alpha-beta T cell": 0.3358001582645038,
+      "T cell": 0.39866225905126074,
+      "endothelial cell": 0.31261983644220404,
+      "epithelial cell": 0.4438125523323213,
+      "fibroblast": 0.27926280747669807,
+      "granulocyte": 0.6482736070464707,
+      "hepatocyte": 0.5910522864571519,
+      "large intestine goblet cell": 0.542616918350793,
+      "macrophage": 0.3393674208727452,
+      "monocyte": 0.34116567524602015,
+      "myeloid dendritic cell": 0.31231141463131507,
+      "myeloid leukocyte": 0.4736046521688999,
+      "plasma cell": 0.3091817389742315,
+      "smooth muscle cell": 0.2867361397024688
+     },
+     "spearman_dist": {
+      "B cell": 0.2283582703143514,
+      "CD4-positive, alpha-beta T cell": 0.21552491384407735,
+      "CD8-positive, alpha-beta T cell": 0.21026433508729736,
+      "T cell": 0.23252271901196664,
+      "endothelial cell": 0.20365494709698717,
+      "epithelial cell": 0.2998788922907941,
+      "fibroblast": 0.20135035448850258,
+      "granulocyte": 0.2857445951966805,
+      "hepatocyte": 0.28252989141556806,
+      "large intestine goblet cell": 0.2933749956651709,
+      "macrophage": 0.2134151052833979,
+      "monocyte": 0.21002805407998826,
+      "myeloid dendritic cell": 0.20908859673576474,
+      "myeloid leukocyte": 0.26145681169597224,
+      "plasma cell": 0.24212900901907453,
+      "smooth muscle cell": 0.2236742424764938
+     },
+     "euclidean": {
+      "B cell": 36.737297983203035,
+      "CD4-positive, alpha-beta T cell": 34.11692381114234,
+      "CD8-positive, alpha-beta T cell": 35.58422830901604,
+      "T cell": 38.591726452298,
+      "endothelial cell": 34.46074776796879,
+      "epithelial cell": 37.36530146157135,
+      "fibroblast": 33.089913313209344,
+      "granulocyte": 43.664807525016364,
+      "hepatocyte": 48.85324858291374,
+      "large intestine goblet cell": 44.90651762379212,
+      "macrophage": 36.733881680530835,
+      "monocyte": 38.557254793837224,
+      "myeloid dendritic cell": 33.855527330810546,
+      "myeloid leukocyte": 43.18648551314736,
+      "plasma cell": 34.91925904764291,
+      "smooth muscle cell": 33.35576262935852
+     },
+     "pearson_dist_genestd": {
+      "B cell": 1.1209619299059375,
+      "CD4-positive, alpha-beta T cell": 1.1458710316562348,
+      "CD8-positive, alpha-beta T cell": 1.1400120098235738,
+      "T cell": 1.2356018234255632,
+      "endothelial cell": 0.9179393739405733,
+      "epithelial cell": 1.116777118075274,
+      "fibroblast": 0.8593473866452369,
+      "granulocyte": 0.9295725848634586,
+      "hepatocyte": 0.8777103181674537,
+      "large intestine goblet cell": 1.045343401513211,
+      "macrophage": 1.2657254104124187,
+      "monocyte": 1.1504530141995433,
+      "myeloid dendritic cell": 1.1178025928523023,
+      "myeloid leukocyte": 1.3044775414362666,
+      "plasma cell": 1.0042812070704419,
+      "smooth muscle cell": 0.8811349891673491
+     },
+     "pearson_dist_specificity": {
+      "B cell": 0.43205779772198705,
+      "CD4-positive, alpha-beta T cell": 0.590965152310944,
+      "CD8-positive, alpha-beta T cell": 0.505090854939493,
+      "T cell": 0.6484351088328014,
+      "endothelial cell": 0.4572223246711016,
+      "epithelial cell": 0.659440350402705,
+      "fibroblast": 0.47404965644164765,
+      "granulocyte": 0.662924892924481,
+      "hepatocyte": 0.44183790751077634,
+      "large intestine goblet cell": 0.5591013766589567,
+      "macrophage": 0.5246367635930815,
+      "monocyte": 0.5051691913716029,
+      "myeloid dendritic cell": 0.6235862422162853,
+      "myeloid leukocyte": 0.7172708368790055,
+      "plasma cell": 0.5498438264509841,
+      "smooth muscle cell": 0.4540321057277532
+     }
+    }
+   },
+   "by_measure": {
+    "pearson_dist": {
+     "primary_on_35_types": {
+      "rho": -0.1411764705882353,
+      "p": 0.6020026838819792,
+      "n": 16,
+      "fisher_ci95": [
+       -0.6158786076170363,
+       0.4087305461898443
+      ],
+      "fisher_se": 0.29399110399937145,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.6412576498970928,
+       0.43549872742697765
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.6917,
+      "as_1b_rho_ci_10000": {
+       "rho": -0.141,
+       "n": 16,
+       "ci95_fisher": [
+        -0.616,
+        0.409
+       ],
+       "ci95_bootstrap": [
+        -0.641,
+        0.435
+       ]
+      }
+     },
+     "primary_on_common_types": {
+      "rho": -0.1411764705882353,
+      "p": 0.6020026838819792,
+      "n": 16,
+      "fisher_ci95": [
+       -0.6158786076170363,
+       0.4087305461898443
+      ],
+      "fisher_se": 0.29399110399937145,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.6412576498970928,
+       0.43549872742697765
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.6917,
+      "as_1b_rho_ci_10000": {
+       "rho": -0.141,
+       "n": 16,
+       "ci95_fisher": [
+        -0.616,
+        0.409
+       ],
+       "ci95_bootstrap": [
+        -0.641,
+        0.435
+       ]
+      }
+     },
+     "max_abs_diff_between_the_two_primary_vectors": 0.0,
+     "spearman_between_the_two_primary_vectors": 1.0
+    },
+    "spearman_dist": {
+     "primary_on_35_types": {
+      "rho": 0.15,
+      "p": 0.5792486306642535,
+      "n": 16,
+      "fisher_ci95": [
+       -0.4011943115451879,
+       0.6214429099539122
+      ],
+      "fisher_se": 0.29399110399937145,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.46466165413533833,
+       0.7592957041635616
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.3263,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.15,
+       "n": 16,
+       "ci95_fisher": [
+        -0.401,
+        0.621
+       ],
+       "ci95_bootstrap": [
+        -0.465,
+        0.759
+       ]
+      }
+     },
+     "primary_on_common_types": {
+      "rho": 0.15,
+      "p": 0.5792486306642535,
+      "n": 16,
+      "fisher_ci95": [
+       -0.4011943115451879,
+       0.6214429099539122
+      ],
+      "fisher_se": 0.29399110399937145,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.46466165413533833,
+       0.7592957041635616
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.3263,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.15,
+       "n": 16,
+       "ci95_fisher": [
+        -0.401,
+        0.621
+       ],
+       "ci95_bootstrap": [
+        -0.465,
+        0.759
+       ]
+      }
+     },
+     "max_abs_diff_between_the_two_primary_vectors": 0.0,
+     "spearman_between_the_two_primary_vectors": 1.0
+    },
+    "euclidean": {
+     "primary_on_35_types": {
+      "rho": 0.011764705882352941,
+      "p": 0.9655081698956275,
+      "n": 16,
+      "fisher_ci95": [
+       -0.5112692642198319,
+       0.5284392466965298
+      ],
+      "fisher_se": 0.29399110399937145,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.4893030261536354,
+       0.5202609914922054
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.4907,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.012,
+       "n": 16,
+       "ci95_fisher": [
+        -0.511,
+        0.528
+       ],
+       "ci95_bootstrap": [
+        -0.489,
+        0.52
+       ]
+      }
+     },
+     "primary_on_common_types": {
+      "rho": 0.011764705882352941,
+      "p": 0.9655081698956275,
+      "n": 16,
+      "fisher_ci95": [
+       -0.5112692642198319,
+       0.5284392466965298
+      ],
+      "fisher_se": 0.29399110399937145,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.4893030261536354,
+       0.5202609914922054
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.4907,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.012,
+       "n": 16,
+       "ci95_fisher": [
+        -0.511,
+        0.528
+       ],
+       "ci95_bootstrap": [
+        -0.489,
+        0.52
+       ]
+      }
+     },
+     "max_abs_diff_between_the_two_primary_vectors": 0.0,
+     "spearman_between_the_two_primary_vectors": 1.0
+    },
+    "pearson_dist_genestd": {
+     "primary_on_35_types": {
+      "rho": 0.8264705882352942,
+      "p": 7.923548582249701e-05,
+      "n": 16,
+      "fisher_ci95": [
+       0.5375367070885139,
+       0.9417283233517865
+      ],
+      "fisher_se": 0.29399110399937145,
+      "fisher_excludes_zero": true,
+      "fisher_entirely_above_zero": true,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       0.511177347242921,
+       0.9579595337466401
+      ],
+      "bootstrap_excludes_zero": true,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.0001,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.826,
+       "n": 16,
+       "ci95_fisher": [
+        0.538,
+        0.942
+       ],
+       "ci95_bootstrap": [
+        0.511,
+        0.958
+       ]
+      }
+     },
+     "primary_on_common_types": {
+      "rho": 0.8441176470588234,
+      "p": 3.930242737399882e-05,
+      "n": 16,
+      "fisher_ci95": [
+       0.5777743729510286,
+       0.9479880362456826
+      ],
+      "fisher_se": 0.29399110399937145,
+      "fisher_excludes_zero": true,
+      "fisher_entirely_above_zero": true,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       0.5742030811078479,
+       0.9463487332339791
+      ],
+      "bootstrap_excludes_zero": true,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.0,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.844,
+       "n": 16,
+       "ci95_fisher": [
+        0.578,
+        0.948
+       ],
+       "ci95_bootstrap": [
+        0.574,
+        0.946
+       ]
+      }
+     },
+     "max_abs_diff_between_the_two_primary_vectors": 0.12362870384955771,
+     "spearman_between_the_two_primary_vectors": 0.9176470588235294
+    },
+    "pearson_dist_specificity": {
+     "primary_on_35_types": {
+      "rho": 0.36176470588235293,
+      "p": 0.16855882250388424,
+      "n": 16,
+      "fisher_ci95": [
+       -0.194776361334464,
+       0.7420952832556085
+      ],
+      "fisher_se": 0.29399110399937145,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.2351681231003039,
+       0.741751421586504
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.1078,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.362,
+       "n": 16,
+       "ci95_fisher": [
+        -0.195,
+        0.742
+       ],
+       "ci95_bootstrap": [
+        -0.235,
+        0.742
+       ]
+      }
+     },
+     "primary_on_common_types": {
+      "rho": 0.3588235294117647,
+      "p": 0.17230386289263253,
+      "n": 16,
+      "fisher_ci95": [
+       -0.19802591835514882,
+       0.7405728834989186
+      ],
+      "fisher_se": 0.29399110399937145,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.2392451664478069,
+       0.7584137737732262
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.1089,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.359,
+       "n": 16,
+       "ci95_fisher": [
+        -0.198,
+        0.741
+       ],
+       "ci95_bootstrap": [
+        -0.239,
+        0.758
+       ]
+      }
+     },
+     "max_abs_diff_between_the_two_primary_vectors": 0.027499832574797267,
+     "spearman_between_the_two_primary_vectors": 0.9911764705882352
+    }
+   }
+  },
+  "Tabula Muris Senis vs Mouse Cell Atlas (RV9)": {
+   "species": "mouse",
+   "same_species_pair": [
+    "Tabula Muris Senis",
+    "Mouse Cell Atlas (RV9)"
+   ],
+   "n": 17,
+   "types": [
+    "B cell",
+    "CD8-positive, alpha-beta T cell",
+    "endothelial cell",
+    "enterocyte of epithelium of large intestine",
+    "epithelial cell",
+    "hematopoietic precursor cell",
+    "luminal epithelial cell of mammary gland",
+    "macrophage",
+    "mesenchymal stem cell",
+    "monocyte",
+    "myeloid dendritic cell",
+    "natural killer cell",
+    "neutrophil",
+    "pancreatic acinar cell",
+    "pancreatic ductal cell",
+    "smooth muscle cell",
+    "stromal cell"
+   ],
+   "genes": 16959,
+   "types_of_a_in_primary_35": 35,
+   "types_of_b_in_primary_35": 17,
+   "shares_an_arm_with_the_primary": true,
+   "per_type": {
+    "same_species_distance": {
+     "pearson_dist": {
+      "B cell": 0.12749639682921776,
+      "CD8-positive, alpha-beta T cell": 0.11392693391609965,
+      "endothelial cell": 0.14142484240057684,
+      "enterocyte of epithelium of large intestine": 0.32658815048607526,
+      "epithelial cell": 0.20316082888610454,
+      "hematopoietic precursor cell": 0.16276530648020393,
+      "luminal epithelial cell of mammary gland": 0.227242444633468,
+      "macrophage": 0.11480200358497317,
+      "mesenchymal stem cell": 0.3054923433517205,
+      "monocyte": 0.1320272908927469,
+      "myeloid dendritic cell": 0.14297140185985202,
+      "natural killer cell": 0.10877144424420981,
+      "neutrophil": 0.30283191438371704,
+      "pancreatic acinar cell": 0.4873156216038015,
+      "pancreatic ductal cell": 0.14246867703366484,
+      "smooth muscle cell": 0.19758335938021898,
+      "stromal cell": 0.1747274628718536
+     },
+     "spearman_dist": {
+      "B cell": 0.15140296390008434,
+      "CD8-positive, alpha-beta T cell": 0.1529685666645545,
+      "endothelial cell": 0.14922085795676931,
+      "enterocyte of epithelium of large intestine": 0.251997495834253,
+      "epithelial cell": 0.22186159068363465,
+      "hematopoietic precursor cell": 0.21183929363853793,
+      "luminal epithelial cell of mammary gland": 0.1774977405195428,
+      "macrophage": 0.1441973664953634,
+      "mesenchymal stem cell": 0.23151490282229747,
+      "monocyte": 0.1685088313083274,
+      "myeloid dendritic cell": 0.1600271003250393,
+      "natural killer cell": 0.162999085048382,
+      "neutrophil": 0.2298923036658943,
+      "pancreatic acinar cell": 0.33076429617593706,
+      "pancreatic ductal cell": 0.15264887455579657,
+      "smooth muscle cell": 0.2119294696116416,
+      "stromal cell": 0.17276932301372439
+     },
+     "euclidean": {
+      "B cell": 22.355903633800953,
+      "CD8-positive, alpha-beta T cell": 19.740959232710416,
+      "endothelial cell": 21.932559272369673,
+      "enterocyte of epithelium of large intestine": 34.06328601447654,
+      "epithelial cell": 23.66796976142439,
+      "hematopoietic precursor cell": 25.796330051038026,
+      "luminal epithelial cell of mammary gland": 31.935009446986356,
+      "macrophage": 21.050097524604123,
+      "mesenchymal stem cell": 34.3877621613667,
+      "monocyte": 23.15950367162795,
+      "myeloid dendritic cell": 24.56472275587737,
+      "natural killer cell": 20.778339683289023,
+      "neutrophil": 30.046759070273,
+      "pancreatic acinar cell": 35.78806888494713,
+      "pancreatic ductal cell": 23.575281988188976,
+      "smooth muscle cell": 27.569452738371726,
+      "stromal cell": 27.641787029882
+     },
+     "pearson_dist_genestd": {
+      "B cell": 0.8234112075189375,
+      "CD8-positive, alpha-beta T cell": 0.7142423420153311,
+      "endothelial cell": 0.6669426393245654,
+      "enterocyte of epithelium of large intestine": 0.872876105978515,
+      "epithelial cell": 1.041979583380169,
+      "hematopoietic precursor cell": 0.7454715735934072,
+      "luminal epithelial cell of mammary gland": 1.0582014349484965,
+      "macrophage": 0.9802317802165362,
+      "mesenchymal stem cell": 1.0657654060913444,
+      "monocyte": 0.8599953385950898,
+      "myeloid dendritic cell": 0.907113042243176,
+      "natural killer cell": 0.8226965397123716,
+      "neutrophil": 0.8577349682227315,
+      "pancreatic acinar cell": 1.0048526500812764,
+      "pancreatic ductal cell": 0.6001243937680952,
+      "smooth muscle cell": 0.8166206738960912,
+      "stromal cell": 0.8061289029876497
+     },
+     "pearson_dist_specificity": {
+      "B cell": 0.30454257778179405,
+      "CD8-positive, alpha-beta T cell": 0.2632992500689011,
+      "endothelial cell": 0.20197866300086365,
+      "enterocyte of epithelium of large intestine": 0.4235408400110383,
+      "epithelial cell": 0.5050857620481967,
+      "hematopoietic precursor cell": 0.4889924050320724,
+      "luminal epithelial cell of mammary gland": 0.8506003152353783,
+      "macrophage": 0.37416489529896213,
+      "mesenchymal stem cell": 0.743011070755153,
+      "monocyte": 0.29859924193676335,
+      "myeloid dendritic cell": 0.37272488820016525,
+      "natural killer cell": 0.2871429360182123,
+      "neutrophil": 0.4307503095148306,
+      "pancreatic acinar cell": 0.710074209994181,
+      "pancreatic ductal cell": 0.2263694823793979,
+      "smooth muscle cell": 0.2852267843570713,
+      "stromal cell": 0.2591394540487555
+     }
+    },
+    "cross_species_primary_on_35_types": {
+     "pearson_dist": {
+      "B cell": 0.32633068448967206,
+      "CD8-positive, alpha-beta T cell": 0.3358001582645038,
+      "endothelial cell": 0.31261983644220404,
+      "enterocyte of epithelium of large intestine": 0.49641820522233626,
+      "epithelial cell": 0.4438125523323213,
+      "hematopoietic precursor cell": 0.3998338534669732,
+      "luminal epithelial cell of mammary gland": 0.27673608722643017,
+      "macrophage": 0.3393674208727452,
+      "mesenchymal stem cell": 0.2983874607541077,
+      "monocyte": 0.34116567524602015,
+      "myeloid dendritic cell": 0.31231141463131507,
+      "natural killer cell": 0.3617121951869018,
+      "neutrophil": 0.5001185598138339,
+      "pancreatic acinar cell": 0.3486274097786213,
+      "pancreatic ductal cell": 0.4291962757697515,
+      "smooth muscle cell": 0.2867361397024688,
+      "stromal cell": 0.28610053275261804
+     },
+     "spearman_dist": {
+      "B cell": 0.2283582703143514,
+      "CD8-positive, alpha-beta T cell": 0.21026433508729736,
+      "endothelial cell": 0.20365494709698717,
+      "enterocyte of epithelium of large intestine": 0.240419685260561,
+      "epithelial cell": 0.2998788922907941,
+      "hematopoietic precursor cell": 0.304936558688659,
+      "luminal epithelial cell of mammary gland": 0.2166511481680865,
+      "macrophage": 0.2134151052833979,
+      "mesenchymal stem cell": 0.23058804158193857,
+      "monocyte": 0.21002805407998826,
+      "myeloid dendritic cell": 0.20908859673576474,
+      "natural killer cell": 0.21100456560104974,
+      "neutrophil": 0.2934697643306441,
+      "pancreatic acinar cell": 0.26417531116465265,
+      "pancreatic ductal cell": 0.2506017043549601,
+      "smooth muscle cell": 0.2236742424764938,
+      "stromal cell": 0.22431556689340537
+     },
+     "euclidean": {
+      "B cell": 36.737297983203035,
+      "CD8-positive, alpha-beta T cell": 35.58422830901604,
+      "endothelial cell": 34.46074776796879,
+      "enterocyte of epithelium of large intestine": 40.36238776061647,
+      "epithelial cell": 37.36530146157135,
+      "hematopoietic precursor cell": 42.073990474275654,
+      "luminal epithelial cell of mammary gland": 35.286983976578554,
+      "macrophage": 36.733881680530835,
+      "mesenchymal stem cell": 36.99392287499587,
+      "monocyte": 38.557254793837224,
+      "myeloid dendritic cell": 33.855527330810546,
+      "natural killer cell": 38.26721806979126,
+      "neutrophil": 44.24460025872382,
+      "pancreatic acinar cell": 31.47996695052737,
+      "pancreatic ductal cell": 40.883744812083975,
+      "smooth muscle cell": 33.35576262935852,
+      "stromal cell": 33.11142311377957
+     },
+     "pearson_dist_genestd": {
+      "B cell": 1.0425119767110533,
+      "CD8-positive, alpha-beta T cell": 1.1027196084893254,
+      "endothelial cell": 0.8361523383333614,
+      "enterocyte of epithelium of large intestine": 0.831132501505872,
+      "epithelial cell": 1.1296254092331193,
+      "hematopoietic precursor cell": 1.073730507228004,
+      "luminal epithelial cell of mammary gland": 0.9861488106086271,
+      "macrophage": 1.1943383172390794,
+      "mesenchymal stem cell": 0.959891041654265,
+      "monocyte": 1.136811697767115,
+      "myeloid dendritic cell": 1.056537697960985,
+      "natural killer cell": 1.1041461165518918,
+      "neutrophil": 0.7429613452644293,
+      "pancreatic acinar cell": 0.7330396335195907,
+      "pancreatic ductal cell": 0.944608110478485,
+      "smooth muscle cell": 0.850082060681093,
+      "stromal cell": 1.0057644057095403
+     },
+     "pearson_dist_specificity": {
+      "B cell": 0.4306374672504256,
+      "CD8-positive, alpha-beta T cell": 0.4888797569816714,
+      "endothelial cell": 0.4468636441209003,
+      "enterocyte of epithelium of large intestine": 0.5023134913469665,
+      "epithelial cell": 0.6814637353840949,
+      "hematopoietic precursor cell": 0.7123241201803526,
+      "luminal epithelial cell of mammary gland": 0.4879041636558967,
+      "macrophage": 0.5347344466338091,
+      "mesenchymal stem cell": 0.43788433415238015,
+      "monocyte": 0.5071448584200746,
+      "myeloid dendritic cell": 0.5961892548517156,
+      "natural killer cell": 0.49965067266955365,
+      "neutrophil": 0.4909757650962494,
+      "pancreatic acinar cell": 0.404362221596118,
+      "pancreatic ductal cell": 0.5517968172912331,
+      "smooth muscle cell": 0.4505520394014344,
+      "stromal cell": 0.6899021149790843
+     }
+    },
+    "cross_species_primary_on_common_types": {
+     "pearson_dist": {
+      "B cell": 0.32633068448967206,
+      "CD8-positive, alpha-beta T cell": 0.3358001582645038,
+      "endothelial cell": 0.31261983644220404,
+      "enterocyte of epithelium of large intestine": 0.49641820522233626,
+      "epithelial cell": 0.4438125523323213,
+      "hematopoietic precursor cell": 0.3998338534669732,
+      "luminal epithelial cell of mammary gland": 0.27673608722643017,
+      "macrophage": 0.3393674208727452,
+      "mesenchymal stem cell": 0.2983874607541077,
+      "monocyte": 0.34116567524602015,
+      "myeloid dendritic cell": 0.31231141463131507,
+      "natural killer cell": 0.3617121951869018,
+      "neutrophil": 0.5001185598138339,
+      "pancreatic acinar cell": 0.3486274097786213,
+      "pancreatic ductal cell": 0.4291962757697515,
+      "smooth muscle cell": 0.2867361397024688,
+      "stromal cell": 0.28610053275261804
+     },
+     "spearman_dist": {
+      "B cell": 0.2283582703143514,
+      "CD8-positive, alpha-beta T cell": 0.21026433508729736,
+      "endothelial cell": 0.20365494709698717,
+      "enterocyte of epithelium of large intestine": 0.240419685260561,
+      "epithelial cell": 0.2998788922907941,
+      "hematopoietic precursor cell": 0.304936558688659,
+      "luminal epithelial cell of mammary gland": 0.2166511481680865,
+      "macrophage": 0.2134151052833979,
+      "mesenchymal stem cell": 0.23058804158193857,
+      "monocyte": 0.21002805407998826,
+      "myeloid dendritic cell": 0.20908859673576474,
+      "natural killer cell": 0.21100456560104974,
+      "neutrophil": 0.2934697643306441,
+      "pancreatic acinar cell": 0.26417531116465265,
+      "pancreatic ductal cell": 0.2506017043549601,
+      "smooth muscle cell": 0.2236742424764938,
+      "stromal cell": 0.22431556689340537
+     },
+     "euclidean": {
+      "B cell": 36.737297983203035,
+      "CD8-positive, alpha-beta T cell": 35.58422830901604,
+      "endothelial cell": 34.46074776796879,
+      "enterocyte of epithelium of large intestine": 40.36238776061647,
+      "epithelial cell": 37.36530146157135,
+      "hematopoietic precursor cell": 42.073990474275654,
+      "luminal epithelial cell of mammary gland": 35.286983976578554,
+      "macrophage": 36.733881680530835,
+      "mesenchymal stem cell": 36.99392287499587,
+      "monocyte": 38.557254793837224,
+      "myeloid dendritic cell": 33.855527330810546,
+      "natural killer cell": 38.26721806979126,
+      "neutrophil": 44.24460025872382,
+      "pancreatic acinar cell": 31.47996695052737,
+      "pancreatic ductal cell": 40.883744812083975,
+      "smooth muscle cell": 33.35576262935852,
+      "stromal cell": 33.11142311377957
+     },
+     "pearson_dist_genestd": {
+      "B cell": 1.0739757765933353,
+      "CD8-positive, alpha-beta T cell": 1.0798207288417152,
+      "endothelial cell": 0.9222148451988788,
+      "enterocyte of epithelium of large intestine": 0.8701013398150278,
+      "epithelial cell": 1.1792550014768561,
+      "hematopoietic precursor cell": 1.0497778921094572,
+      "luminal epithelial cell of mammary gland": 0.9906457853833074,
+      "macrophage": 1.1937379124146086,
+      "mesenchymal stem cell": 0.9300318908309066,
+      "monocyte": 1.123479122339373,
+      "myeloid dendritic cell": 1.0783727018123574,
+      "natural killer cell": 1.0966903921031779,
+      "neutrophil": 0.7388732445906117,
+      "pancreatic acinar cell": 0.7680238575560006,
+      "pancreatic ductal cell": 0.9779792466439952,
+      "smooth muscle cell": 0.9118588325682888,
+      "stromal cell": 1.0041063137374782
+     },
+     "pearson_dist_specificity": {
+      "B cell": 0.43300294780007764,
+      "CD8-positive, alpha-beta T cell": 0.49677445426181976,
+      "endothelial cell": 0.44202228832012214,
+      "enterocyte of epithelium of large intestine": 0.5121299712373772,
+      "epithelial cell": 0.6935023689869524,
+      "hematopoietic precursor cell": 0.7019619167301303,
+      "luminal epithelial cell of mammary gland": 0.4705785243555849,
+      "macrophage": 0.5349751453042956,
+      "mesenchymal stem cell": 0.42666545878599493,
+      "monocyte": 0.5157755970961717,
+      "myeloid dendritic cell": 0.5934386272630585,
+      "natural killer cell": 0.5031957107266025,
+      "neutrophil": 0.49107491093633415,
+      "pancreatic acinar cell": 0.3942976871469357,
+      "pancreatic ductal cell": 0.5612693186879582,
+      "smooth muscle cell": 0.43073142550955146,
+      "stromal cell": 0.6540578953536692
+     }
+    }
+   },
+   "by_measure": {
+    "pearson_dist": {
+     "primary_on_35_types": {
+      "rho": 0.08333333333333334,
+      "p": 0.750504450153402,
+      "n": 17,
+      "fisher_ci95": [
+       -0.43959179523733494,
+       0.5640674751229686
+      ],
+      "fisher_se": 0.28329691642716986,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.48365581326957247,
+       0.5375
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.3712,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.083,
+       "n": 17,
+       "ci95_fisher": [
+        -0.44,
+        0.564
+       ],
+       "ci95_bootstrap": [
+        -0.484,
+        0.537
+       ]
+      }
+     },
+     "primary_on_common_types": {
+      "rho": 0.08333333333333334,
+      "p": 0.750504450153402,
+      "n": 17,
+      "fisher_ci95": [
+       -0.43959179523733494,
+       0.5640674751229686
+      ],
+      "fisher_se": 0.28329691642716986,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.48365581326957247,
+       0.5375
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.3712,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.083,
+       "n": 17,
+       "ci95_fisher": [
+        -0.44,
+        0.564
+       ],
+       "ci95_bootstrap": [
+        -0.484,
+        0.537
+       ]
+      }
+     },
+     "max_abs_diff_between_the_two_primary_vectors": 0.0,
+     "spearman_between_the_two_primary_vectors": 1.0
+    },
+    "spearman_dist": {
+     "primary_on_35_types": {
+      "rho": 0.6151960784313726,
+      "p": 0.008575573424594191,
+      "n": 17,
+      "fisher_ci95": [
+       0.16058498841689392,
+       0.8544712504084254
+      ],
+      "fisher_se": 0.28329691642716986,
+      "fisher_excludes_zero": true,
+      "fisher_entirely_above_zero": true,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       0.22842612569699347,
+       0.8398097497027337
+      ],
+      "bootstrap_excludes_zero": true,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.0023,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.615,
+       "n": 17,
+       "ci95_fisher": [
+        0.161,
+        0.854
+       ],
+       "ci95_bootstrap": [
+        0.228,
+        0.84
+       ]
+      }
+     },
+     "primary_on_common_types": {
+      "rho": 0.6151960784313726,
+      "p": 0.008575573424594191,
+      "n": 17,
+      "fisher_ci95": [
+       0.16058498841689392,
+       0.8544712504084254
+      ],
+      "fisher_se": 0.28329691642716986,
+      "fisher_excludes_zero": true,
+      "fisher_entirely_above_zero": true,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       0.22842612569699347,
+       0.8398097497027337
+      ],
+      "bootstrap_excludes_zero": true,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.0023,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.615,
+       "n": 17,
+       "ci95_fisher": [
+        0.161,
+        0.854
+       ],
+       "ci95_bootstrap": [
+        0.228,
+        0.84
+       ]
+      }
+     },
+     "max_abs_diff_between_the_two_primary_vectors": 0.0,
+     "spearman_between_the_two_primary_vectors": 1.0
+    },
+    "euclidean": {
+     "primary_on_35_types": {
+      "rho": -0.10049019607843139,
+      "p": 0.7011667687510685,
+      "n": 17,
+      "fisher_ci95": [
+       -0.5757502746466374,
+       0.4255264744408196
+      ],
+      "fisher_se": 0.28329691642716986,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.5815719671282196,
+       0.4224490625063481
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.6431,
+      "as_1b_rho_ci_10000": {
+       "rho": -0.1,
+       "n": 17,
+       "ci95_fisher": [
+        -0.576,
+        0.426
+       ],
+       "ci95_bootstrap": [
+        -0.582,
+        0.422
+       ]
+      }
+     },
+     "primary_on_common_types": {
+      "rho": -0.10049019607843139,
+      "p": 0.7011667687510685,
+      "n": 17,
+      "fisher_ci95": [
+       -0.5757502746466374,
+       0.4255264744408196
+      ],
+      "fisher_se": 0.28329691642716986,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.5815719671282196,
+       0.4224490625063481
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.6431,
+      "as_1b_rho_ci_10000": {
+       "rho": -0.1,
+       "n": 17,
+       "ci95_fisher": [
+        -0.576,
+        0.426
+       ],
+       "ci95_bootstrap": [
+        -0.582,
+        0.422
+       ]
+      }
+     },
+     "max_abs_diff_between_the_two_primary_vectors": 0.0,
+     "spearman_between_the_two_primary_vectors": 1.0
+    },
+    "pearson_dist_genestd": {
+     "primary_on_35_types": {
+      "rho": 0.06617647058823531,
+      "p": 0.800774094340852,
+      "n": 17,
+      "fisher_ci95": [
+       -0.453405245438967,
+       0.5521889857299926
+      ],
+      "fisher_se": 0.28329691642716986,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.41939076972213346,
+       0.5106117353308364
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.4004,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.066,
+       "n": 17,
+       "ci95_fisher": [
+        -0.453,
+        0.552
+       ],
+       "ci95_bootstrap": [
+        -0.419,
+        0.511
+       ]
+      }
+     },
+     "primary_on_common_types": {
+      "rho": 0.07107843137254903,
+      "p": 0.7863266619781205,
+      "n": 17,
+      "fisher_ci95": [
+       -0.4494838509639578,
+       0.5556030942047675
+      ],
+      "fisher_se": 0.28329691642716986,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.3892601540038743,
+       0.5369406442849604
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.3905,
+      "as_1b_rho_ci_10000": {
+       "rho": 0.071,
+       "n": 17,
+       "ci95_fisher": [
+        -0.449,
+        0.556
+       ],
+       "ci95_bootstrap": [
+        -0.389,
+        0.537
+       ]
+      }
+     },
+     "max_abs_diff_between_the_two_primary_vectors": 0.08606250686551731,
+     "spearman_between_the_two_primary_vectors": 0.982843137254902
+    },
+    "pearson_dist_specificity": {
+     "primary_on_35_types": {
+      "rho": -0.12500000000000003,
+      "p": 0.6326406085600336,
+      "n": 17,
+      "fisher_ci95": [
+       -0.5921100017058208,
+       0.404982403309347
+      ],
+      "fisher_se": 0.28329691642716986,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.6040463665280157,
+       0.4634775494826775
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.6705,
+      "as_1b_rho_ci_10000": {
+       "rho": -0.125,
+       "n": 17,
+       "ci95_fisher": [
+        -0.592,
+        0.405
+       ],
+       "ci95_bootstrap": [
+        -0.604,
+        0.463
+       ]
+      }
+     },
+     "primary_on_common_types": {
+      "rho": -0.13970588235294118,
+      "p": 0.5928010818860754,
+      "n": 17,
+      "fisher_ci95": [
+       -0.6017444428199152,
+       0.3923936289767939
+      ],
+      "fisher_se": 0.28329691642716986,
+      "fisher_excludes_zero": false,
+      "fisher_entirely_above_zero": false,
+      "fisher_entirely_below_zero": false,
+      "bootstrap_ci95": [
+       -0.6268698746567537,
+       0.4462337666340946
+      ],
+      "bootstrap_excludes_zero": false,
+      "bootstrap_n_undefined": 0,
+      "bootstrap_fraction_below_zero": 0.684,
+      "as_1b_rho_ci_10000": {
+       "rho": -0.14,
+       "n": 17,
+       "ci95_fisher": [
+        -0.602,
+        0.392
+       ],
+       "ci95_bootstrap": [
+        -0.627,
+        0.446
+       ]
+      }
+     },
+     "max_abs_diff_between_the_two_primary_vectors": 0.035844219625415064,
+     "spearman_between_the_two_primary_vectors": 0.982843137254902
+    }
+   }
+  }
+ },
+ "step4_context_mouse_cell_atlas_on_its_nonzero_genes_no_rule": {
+  "species": "mouse",
+  "same_species_pair": [
+   "Tabula Muris Senis",
+   "Mouse Cell Atlas (RV9)"
+  ],
+  "n": 17,
+  "types": [
+   "B cell",
+   "CD8-positive, alpha-beta T cell",
+   "endothelial cell",
+   "enterocyte of epithelium of large intestine",
+   "epithelial cell",
+   "hematopoietic precursor cell",
+   "luminal epithelial cell of mammary gland",
+   "macrophage",
+   "mesenchymal stem cell",
+   "monocyte",
+   "myeloid dendritic cell",
+   "natural killer cell",
+   "neutrophil",
+   "pancreatic acinar cell",
+   "pancreatic ductal cell",
+   "smooth muscle cell",
+   "stromal cell"
+  ],
+  "genes": 14653,
+  "types_of_a_in_primary_35": 35,
+  "types_of_b_in_primary_35": 17,
+  "shares_an_arm_with_the_primary": true,
+  "per_type": {
+   "same_species_distance": {
+    "pearson_dist": {
+     "B cell": 0.1189094243571922,
+     "CD8-positive, alpha-beta T cell": 0.10006803369360018,
+     "endothelial cell": 0.13238523382484013,
+     "enterocyte of epithelium of large intestine": 0.3109777400151821,
+     "epithelial cell": 0.18952103854213265,
+     "hematopoietic precursor cell": 0.14983187070862214,
+     "luminal epithelial cell of mammary gland": 0.21838054161225562,
+     "macrophage": 0.10395871793808287,
+     "mesenchymal stem cell": 0.3044526162351121,
+     "monocyte": 0.11991263548231734,
+     "myeloid dendritic cell": 0.13211955192327807,
+     "natural killer cell": 0.0948831125064924,
+     "neutrophil": 0.2993059392733053,
+     "pancreatic acinar cell": 0.488013439669444,
+     "pancreatic ductal cell": 0.12925776829988667,
+     "smooth muscle cell": 0.1880689503738613,
+     "stromal cell": 0.17053742746344647
+    },
+    "spearman_dist": {
+     "B cell": 0.11904643984466512,
+     "CD8-positive, alpha-beta T cell": 0.11418958618143804,
+     "endothelial cell": 0.11921639063407818,
+     "enterocyte of epithelium of large intestine": 0.2436365935742556,
+     "epithelial cell": 0.21309740328778948,
+     "hematopoietic precursor cell": 0.19806925776175466,
+     "luminal epithelial cell of mammary gland": 0.16431638072052213,
+     "macrophage": 0.10643475530235924,
+     "mesenchymal stem cell": 0.24213997369678364,
+     "monocyte": 0.13911727507492044,
+     "myeloid dendritic cell": 0.1241993518825315,
+     "natural killer cell": 0.1329506624713761,
+     "neutrophil": 0.2207285514617482,
+     "pancreatic acinar cell": 0.3389132056572326,
+     "pancreatic ductal cell": 0.12082427644945459,
+     "smooth muscle cell": 0.21007213570506678,
+     "stromal cell": 0.15386484474597106
+    },
+    "euclidean": {
+     "B cell": 21.325217676122374,
+     "CD8-positive, alpha-beta T cell": 18.16401935003304,
+     "endothelial cell": 20.833615119074103,
+     "enterocyte of epithelium of large intestine": 32.15697328693143,
+     "epithelial cell": 22.335443741131968,
+     "hematopoietic precursor cell": 24.199423494448137,
+     "luminal epithelial cell of mammary gland": 30.708353449303814,
+     "macrophage": 19.733590317853903,
+     "mesenchymal stem cell": 33.84747733196024,
+     "monocyte": 21.628156177139363,
+     "myeloid dendritic cell": 23.243971495357048,
+     "natural killer cell": 19.12747189841279,
+     "neutrophil": 29.48878984511497,
+     "pancreatic acinar cell": 35.7205584843355,
+     "pancreatic ductal cell": 21.952626279108312,
+     "smooth muscle cell": 26.344497479348686,
+     "stromal cell": 26.902012345914255
+    },
+    "pearson_dist_genestd": {
+     "B cell": 0.798980432056887,
+     "CD8-positive, alpha-beta T cell": 0.6610687176970411,
+     "endothelial cell": 0.6234013348146904,
+     "enterocyte of epithelium of large intestine": 0.8387023368518125,
+     "epithelial cell": 1.0241626381740765,
+     "hematopoietic precursor cell": 0.7251849343075297,
+     "luminal epithelial cell of mammary gland": 1.034354973218807,
+     "macrophage": 0.9586570969904739,
+     "mesenchymal stem cell": 1.0635267475301857,
+     "monocyte": 0.8293148837442106,
+     "myeloid dendritic cell": 0.8740309664571868,
+     "natural killer cell": 0.7914672709671169,
+     "neutrophil": 0.8498061540109316,
+     "pancreatic acinar cell": 1.0029663083758358,
+     "pancreatic ductal cell": 0.5581919727511873,
+     "smooth muscle cell": 0.8019386760639644,
+     "stromal cell": 0.7892881443861087
+    },
+    "pearson_dist_specificity": {
+     "B cell": 0.30085145970503124,
+     "CD8-positive, alpha-beta T cell": 0.2530494127918359,
+     "endothelial cell": 0.1893300734816754,
+     "enterocyte of epithelium of large intestine": 0.4118679128142402,
+     "epithelial cell": 0.4974350556416729,
+     "hematopoietic precursor cell": 0.48122609926357784,
+     "luminal epithelial cell of mammary gland": 0.846165431103374,
+     "macrophage": 0.3687056562705511,
+     "mesenchymal stem cell": 0.7416201703003817,
+     "monocyte": 0.2905525052079585,
+     "myeloid dendritic cell": 0.36442082481483773,
+     "natural killer cell": 0.27921075807805285,
+     "neutrophil": 0.4242323725651864,
+     "pancreatic acinar cell": 0.7056548072799458,
+     "pancreatic ductal cell": 0.21999368444870782,
+     "smooth muscle cell": 0.27715899962947266,
+     "stromal cell": 0.2546124078691694
+    }
+   },
+   "cross_species_primary_on_35_types": {
+    "pearson_dist": {
+     "B cell": 0.3193104563842738,
+     "CD8-positive, alpha-beta T cell": 0.33178007680786614,
+     "endothelial cell": 0.3115541897384613,
+     "enterocyte of epithelium of large intestine": 0.4920085958385447,
+     "epithelial cell": 0.446082267269039,
+     "hematopoietic precursor cell": 0.3982730176344009,
+     "luminal epithelial cell of mammary gland": 0.2759876464823562,
+     "macrophage": 0.3377289680437148,
+     "mesenchymal stem cell": 0.29663837147471583,
+     "monocyte": 0.3379726099703879,
+     "myeloid dendritic cell": 0.30553628677194766,
+     "natural killer cell": 0.3600291016040257,
+     "neutrophil": 0.5000961188030174,
+     "pancreatic acinar cell": 0.34070947937897267,
+     "pancreatic ductal cell": 0.43543919649389895,
+     "smooth muscle cell": 0.28585795522472446,
+     "stromal cell": 0.28355003952442615
+    },
+    "spearman_dist": {
+     "B cell": 0.2526894787074533,
+     "CD8-positive, alpha-beta T cell": 0.2353458414281966,
+     "endothelial cell": 0.23369473812157293,
+     "enterocyte of epithelium of large intestine": 0.2741992616548149,
+     "epithelial cell": 0.3576733184431661,
+     "hematopoietic precursor cell": 0.33242148924730086,
+     "luminal epithelial cell of mammary gland": 0.2500524509074209,
+     "macrophage": 0.24762396786830088,
+     "mesenchymal stem cell": 0.2630814170507264,
+     "monocyte": 0.23773585084939342,
+     "myeloid dendritic cell": 0.23231276573709903,
+     "natural killer cell": 0.23618286005598754,
+     "neutrophil": 0.324738114852421,
+     "pancreatic acinar cell": 0.305493049051076,
+     "pancreatic ductal cell": 0.2924185899565762,
+     "smooth muscle cell": 0.25859918384947767,
+     "stromal cell": 0.25832492869423807
+    },
+    "euclidean": {
+     "B cell": 35.4139909293505,
+     "CD8-positive, alpha-beta T cell": 34.384801837525934,
+     "endothelial cell": 33.36403944497869,
+     "enterocyte of epithelium of large intestine": 38.557741116774075,
+     "epithelial cell": 36.02208734477248,
+     "hematopoietic precursor cell": 40.64669174406135,
+     "luminal epithelial cell of mammary gland": 34.166542447498536,
+     "macrophage": 35.526294757892735,
+     "mesenchymal stem cell": 35.96739141027237,
+     "monocyte": 37.16511549288771,
+     "myeloid dendritic cell": 32.49617232002738,
+     "natural killer cell": 37.06810564713716,
+     "neutrophil": 43.230626782983265,
+     "pancreatic acinar cell": 30.612431154284163,
+     "pancreatic ductal cell": 39.691316748818465,
+     "smooth muscle cell": 32.29009141545355,
+     "stromal cell": 32.347138261415026
+    },
+    "pearson_dist_genestd": {
+     "B cell": 1.0296361473751183,
+     "CD8-positive, alpha-beta T cell": 1.0930096354253567,
+     "endothelial cell": 0.8083255249775875,
+     "enterocyte of epithelium of large intestine": 0.8031012616054924,
+     "epithelial cell": 1.1382231249372166,
+     "hematopoietic precursor cell": 1.0698274039124798,
+     "luminal epithelial cell of mammary gland": 0.98059511689224,
+     "macrophage": 1.192544541649437,
+     "mesenchymal stem cell": 0.9378744459796837,
+     "monocyte": 1.14048961388777,
+     "myeloid dendritic cell": 1.0536270722045749,
+     "natural killer cell": 1.0944483281031385,
+     "neutrophil": 0.7283986003647476,
+     "pancreatic acinar cell": 0.6956982418511077,
+     "pancreatic ductal cell": 0.9447060235200523,
+     "smooth muscle cell": 0.834327071813624,
+     "stromal cell": 1.0003486792596044
+    },
+    "pearson_dist_specificity": {
+     "B cell": 0.42152005325781006,
+     "CD8-positive, alpha-beta T cell": 0.48052728665100086,
+     "endothelial cell": 0.44692187994751986,
+     "enterocyte of epithelium of large intestine": 0.48749645187873436,
+     "epithelial cell": 0.6756824906564938,
+     "hematopoietic precursor cell": 0.7079388759176971,
+     "luminal epithelial cell of mammary gland": 0.48550138351250094,
+     "macrophage": 0.5290204143534918,
+     "mesenchymal stem cell": 0.43161119990017216,
+     "monocyte": 0.49757205713197894,
+     "myeloid dendritic cell": 0.5802207298345143,
+     "natural killer cell": 0.49304271832946855,
+     "neutrophil": 0.4867342350953501,
+     "pancreatic acinar cell": 0.3998516469196478,
+     "pancreatic ductal cell": 0.5495136940899681,
+     "smooth muscle cell": 0.44615512969438287,
+     "stromal cell": 0.6852469569913727
+    }
+   },
+   "cross_species_primary_on_common_types": {
+    "pearson_dist": {
+     "B cell": 0.3193104563842738,
+     "CD8-positive, alpha-beta T cell": 0.33178007680786614,
+     "endothelial cell": 0.3115541897384613,
+     "enterocyte of epithelium of large intestine": 0.4920085958385447,
+     "epithelial cell": 0.446082267269039,
+     "hematopoietic precursor cell": 0.3982730176344009,
+     "luminal epithelial cell of mammary gland": 0.2759876464823562,
+     "macrophage": 0.3377289680437148,
+     "mesenchymal stem cell": 0.29663837147471583,
+     "monocyte": 0.3379726099703879,
+     "myeloid dendritic cell": 0.30553628677194766,
+     "natural killer cell": 0.3600291016040257,
+     "neutrophil": 0.5000961188030174,
+     "pancreatic acinar cell": 0.34070947937897267,
+     "pancreatic ductal cell": 0.43543919649389895,
+     "smooth muscle cell": 0.28585795522472446,
+     "stromal cell": 0.28355003952442615
+    },
+    "spearman_dist": {
+     "B cell": 0.2526894787074533,
+     "CD8-positive, alpha-beta T cell": 0.2353458414281966,
+     "endothelial cell": 0.23369473812157293,
+     "enterocyte of epithelium of large intestine": 0.2741992616548149,
+     "epithelial cell": 0.3576733184431661,
+     "hematopoietic precursor cell": 0.33242148924730086,
+     "luminal epithelial cell of mammary gland": 0.2500524509074209,
+     "macrophage": 0.24762396786830088,
+     "mesenchymal stem cell": 0.2630814170507264,
+     "monocyte": 0.23773585084939342,
+     "myeloid dendritic cell": 0.23231276573709903,
+     "natural killer cell": 0.23618286005598754,
+     "neutrophil": 0.324738114852421,
+     "pancreatic acinar cell": 0.305493049051076,
+     "pancreatic ductal cell": 0.2924185899565762,
+     "smooth muscle cell": 0.25859918384947767,
+     "stromal cell": 0.25832492869423807
+    },
+    "euclidean": {
+     "B cell": 35.4139909293505,
+     "CD8-positive, alpha-beta T cell": 34.384801837525934,
+     "endothelial cell": 33.36403944497869,
+     "enterocyte of epithelium of large intestine": 38.557741116774075,
+     "epithelial cell": 36.02208734477248,
+     "hematopoietic precursor cell": 40.64669174406135,
+     "luminal epithelial cell of mammary gland": 34.166542447498536,
+     "macrophage": 35.526294757892735,
+     "mesenchymal stem cell": 35.96739141027237,
+     "monocyte": 37.16511549288771,
+     "myeloid dendritic cell": 32.49617232002738,
+     "natural killer cell": 37.06810564713716,
+     "neutrophil": 43.230626782983265,
+     "pancreatic acinar cell": 30.612431154284163,
+     "pancreatic ductal cell": 39.691316748818465,
+     "smooth muscle cell": 32.29009141545355,
+     "stromal cell": 32.347138261415026
+    },
+    "pearson_dist_genestd": {
+     "B cell": 1.061882839348613,
+     "CD8-positive, alpha-beta T cell": 1.066971285044811,
+     "endothelial cell": 0.900511055974865,
+     "enterocyte of epithelium of large intestine": 0.8476485359695349,
+     "epithelial cell": 1.1875789085318953,
+     "hematopoietic precursor cell": 1.046400861607587,
+     "luminal epithelial cell of mammary gland": 0.9870594935936089,
+     "macrophage": 1.1936354133274307,
+     "mesenchymal stem cell": 0.9097531941761547,
+     "monocyte": 1.1224506001606018,
+     "myeloid dendritic cell": 1.0782519985318555,
+     "natural killer cell": 1.0861806326890404,
+     "neutrophil": 0.7264980290961862,
+     "pancreatic acinar cell": 0.7372474108856493,
+     "pancreatic ductal cell": 0.9823494742756288,
+     "smooth muscle cell": 0.900513045824977,
+     "stromal cell": 0.9958034139634028
+    },
+    "pearson_dist_specificity": {
+     "B cell": 0.42380025728845605,
+     "CD8-positive, alpha-beta T cell": 0.4883728246752006,
+     "endothelial cell": 0.4424619049424636,
+     "enterocyte of epithelium of large intestine": 0.49623905934466717,
+     "epithelial cell": 0.6871456714859421,
+     "hematopoietic precursor cell": 0.6983365914208488,
+     "luminal epithelial cell of mammary gland": 0.46819486171275715,
+     "macrophage": 0.5307683060146058,
+     "mesenchymal stem cell": 0.4211118873636718,
+     "monocyte": 0.5075442792527214,
+     "myeloid dendritic cell": 0.5784782788427548,
+     "natural killer cell": 0.4966622357498488,
+     "neutrophil": 0.48687739225852256,
+     "pancreatic acinar cell": 0.3892779165624367,
+     "pancreatic ductal cell": 0.5590840274474903,
+     "smooth muscle cell": 0.4267094353489107,
+     "stromal cell": 0.64867362716243
+    }
+   }
+  },
+  "by_measure": {
+   "pearson_dist": {
+    "primary_on_35_types": {
+     "rho": 0.06617647058823531,
+     "p": 0.800774094340852,
+     "n": 17,
+     "fisher_ci95": [
+      -0.453405245438967,
+      0.5521889857299926
+     ],
+     "fisher_se": 0.28329691642716986,
+     "fisher_excludes_zero": false,
+     "fisher_entirely_above_zero": false,
+     "fisher_entirely_below_zero": false,
+     "bootstrap_ci95": [
+      -0.4975556162936393,
+      0.5244055068836044
+     ],
+     "bootstrap_excludes_zero": false,
+     "bootstrap_n_undefined": 0,
+     "bootstrap_fraction_below_zero": 0.3938,
+     "as_1b_rho_ci_10000": {
+      "rho": 0.066,
+      "n": 17,
+      "ci95_fisher": [
+       -0.453,
+       0.552
+      ],
+      "ci95_bootstrap": [
+       -0.498,
+       0.524
+      ]
+     }
+    },
+    "primary_on_common_types": {
+     "rho": 0.06617647058823531,
+     "p": 0.800774094340852,
+     "n": 17,
+     "fisher_ci95": [
+      -0.453405245438967,
+      0.5521889857299926
+     ],
+     "fisher_se": 0.28329691642716986,
+     "fisher_excludes_zero": false,
+     "fisher_entirely_above_zero": false,
+     "fisher_entirely_below_zero": false,
+     "bootstrap_ci95": [
+      -0.4975556162936393,
+      0.5244055068836044
+     ],
+     "bootstrap_excludes_zero": false,
+     "bootstrap_n_undefined": 0,
+     "bootstrap_fraction_below_zero": 0.3938,
+     "as_1b_rho_ci_10000": {
+      "rho": 0.066,
+      "n": 17,
+      "ci95_fisher": [
+       -0.453,
+       0.552
+      ],
+      "ci95_bootstrap": [
+       -0.498,
+       0.524
+      ]
+     }
+    },
+    "max_abs_diff_between_the_two_primary_vectors": 0.0,
+    "spearman_between_the_two_primary_vectors": 1.0
+   },
+   "spearman_dist": {
+    "primary_on_35_types": {
+     "rho": 0.6838235294117648,
+     "p": 0.0024702894922090136,
+     "n": 17,
+     "fisher_ci95": [
+      0.27383885218681137,
+      0.8835032518757274
+     ],
+     "fisher_se": 0.28329691642716986,
+     "fisher_excludes_zero": true,
+     "fisher_entirely_above_zero": true,
+     "fisher_entirely_below_zero": false,
+     "bootstrap_ci95": [
+      0.3507245102033258,
+      0.8683270656412312
+     ],
+     "bootstrap_excludes_zero": true,
+     "bootstrap_n_undefined": 0,
+     "bootstrap_fraction_below_zero": 0.0004,
+     "as_1b_rho_ci_10000": {
+      "rho": 0.684,
+      "n": 17,
+      "ci95_fisher": [
+       0.274,
+       0.884
+      ],
+      "ci95_bootstrap": [
+       0.351,
+       0.868
+      ]
+     }
+    },
+    "primary_on_common_types": {
+     "rho": 0.6838235294117648,
+     "p": 0.0024702894922090136,
+     "n": 17,
+     "fisher_ci95": [
+      0.27383885218681137,
+      0.8835032518757274
+     ],
+     "fisher_se": 0.28329691642716986,
+     "fisher_excludes_zero": true,
+     "fisher_entirely_above_zero": true,
+     "fisher_entirely_below_zero": false,
+     "bootstrap_ci95": [
+      0.3507245102033258,
+      0.8683270656412312
+     ],
+     "bootstrap_excludes_zero": true,
+     "bootstrap_n_undefined": 0,
+     "bootstrap_fraction_below_zero": 0.0004,
+     "as_1b_rho_ci_10000": {
+      "rho": 0.684,
+      "n": 17,
+      "ci95_fisher": [
+       0.274,
+       0.884
+      ],
+      "ci95_bootstrap": [
+       0.351,
+       0.868
+      ]
+     }
+    },
+    "max_abs_diff_between_the_two_primary_vectors": 0.0,
+    "spearman_between_the_two_primary_vectors": 1.0
+   },
+   "euclidean": {
+    "primary_on_35_types": {
+     "rho": -0.10294117647058824,
+     "p": 0.6942047830993175,
+     "n": 17,
+     "fisher_ci95": [
+      -0.5774035529623456,
+      0.42349617983001986
+     ],
+     "fisher_se": 0.28329691642716986,
+     "fisher_excludes_zero": false,
+     "fisher_entirely_above_zero": false,
+     "fisher_entirely_below_zero": false,
+     "bootstrap_ci95": [
+      -0.5769783304532397,
+      0.41017934042474863
+     ],
+     "bootstrap_excludes_zero": false,
+     "bootstrap_n_undefined": 0,
+     "bootstrap_fraction_below_zero": 0.6482,
+     "as_1b_rho_ci_10000": {
+      "rho": -0.103,
+      "n": 17,
+      "ci95_fisher": [
+       -0.577,
+       0.424
+      ],
+      "ci95_bootstrap": [
+       -0.577,
+       0.41
+      ]
+     }
+    },
+    "primary_on_common_types": {
+     "rho": -0.10294117647058824,
+     "p": 0.6942047830993175,
+     "n": 17,
+     "fisher_ci95": [
+      -0.5774035529623456,
+      0.42349617983001986
+     ],
+     "fisher_se": 0.28329691642716986,
+     "fisher_excludes_zero": false,
+     "fisher_entirely_above_zero": false,
+     "fisher_entirely_below_zero": false,
+     "bootstrap_ci95": [
+      -0.5769783304532397,
+      0.41017934042474863
+     ],
+     "bootstrap_excludes_zero": false,
+     "bootstrap_n_undefined": 0,
+     "bootstrap_fraction_below_zero": 0.6482,
+     "as_1b_rho_ci_10000": {
+      "rho": -0.103,
+      "n": 17,
+      "ci95_fisher": [
+       -0.577,
+       0.424
+      ],
+      "ci95_bootstrap": [
+       -0.577,
+       0.41
+      ]
+     }
+    },
+    "max_abs_diff_between_the_two_primary_vectors": 0.0,
+    "spearman_between_the_two_primary_vectors": 1.0
+   },
+   "pearson_dist_genestd": {
+    "primary_on_35_types": {
+     "rho": -0.04411764705882353,
+     "p": 0.8664832749198726,
+     "n": 17,
+     "fisher_ci95": [
+      -0.5366210990718461,
+      0.4708060640528579
+     ],
+     "fisher_se": 0.28329691642716986,
+     "fisher_excludes_zero": false,
+     "fisher_entirely_above_zero": false,
+     "fisher_entirely_below_zero": false,
+     "bootstrap_ci95": [
+      -0.5086848635235731,
+      0.4392106549364612
+     ],
+     "bootstrap_excludes_zero": false,
+     "bootstrap_n_undefined": 0,
+     "bootstrap_fraction_below_zero": 0.5744,
+     "as_1b_rho_ci_10000": {
+      "rho": -0.044,
+      "n": 17,
+      "ci95_fisher": [
+       -0.537,
+       0.471
+      ],
+      "ci95_bootstrap": [
+       -0.509,
+       0.439
+      ]
+     }
+    },
+    "primary_on_common_types": {
+     "rho": 0.02696078431372549,
+     "p": 0.9181909009189737,
+     "n": 17,
+     "fisher_ci95": [
+      -0.48406861104685706,
+      0.524276426890756
+     ],
+     "fisher_se": 0.28329691642716986,
+     "fisher_excludes_zero": false,
+     "fisher_entirely_above_zero": false,
+     "fisher_entirely_below_zero": false,
+     "bootstrap_ci95": [
+      -0.44691757760250905,
+      0.5221424899088788
+     ],
+     "bootstrap_excludes_zero": false,
+     "bootstrap_n_undefined": 0,
+     "bootstrap_fraction_below_zero": 0.4643,
+     "as_1b_rho_ci_10000": {
+      "rho": 0.027,
+      "n": 17,
+      "ci95_fisher": [
+       -0.484,
+       0.524
+      ],
+      "ci95_bootstrap": [
+       -0.447,
+       0.522
+      ]
+     }
+    },
+    "max_abs_diff_between_the_two_primary_vectors": 0.09218553099727755,
+    "spearman_between_the_two_primary_vectors": 0.982843137254902
+   },
+   "pearson_dist_specificity": {
+    "primary_on_35_types": {
+     "rho": -0.09068627450980393,
+     "p": 0.729235337448989,
+     "n": 17,
+     "fisher_ci95": [
+      -0.5690980679260543,
+      0.43359504150554884
+     ],
+     "fisher_se": 0.28329691642716986,
+     "fisher_excludes_zero": false,
+     "fisher_entirely_above_zero": false,
+     "fisher_entirely_below_zero": false,
+     "bootstrap_ci95": [
+      -0.5735701792606464,
+      0.4653221879565005
+     ],
+     "bootstrap_excludes_zero": false,
+     "bootstrap_n_undefined": 0,
+     "bootstrap_fraction_below_zero": 0.635,
+     "as_1b_rho_ci_10000": {
+      "rho": -0.091,
+      "n": 17,
+      "ci95_fisher": [
+       -0.569,
+       0.434
+      ],
+      "ci95_bootstrap": [
+       -0.574,
+       0.465
+      ]
+     }
+    },
+    "primary_on_common_types": {
+     "rho": -0.14215686274509806,
+     "p": 0.586262862651232,
+     "n": 17,
+     "fisher_ci95": [
+      -0.603337215682987,
+      0.39027593846240044
+     ],
+     "fisher_se": 0.28329691642716986,
+     "fisher_excludes_zero": false,
+     "fisher_entirely_above_zero": false,
+     "fisher_entirely_below_zero": false,
+     "bootstrap_ci95": [
+      -0.623917874176127,
+      0.43758664664623476
+     ],
+     "bootstrap_excludes_zero": false,
+     "bootstrap_n_undefined": 0,
+     "bootstrap_fraction_below_zero": 0.6971,
+     "as_1b_rho_ci_10000": {
+      "rho": -0.142,
+      "n": 17,
+      "ci95_fisher": [
+       -0.603,
+       0.39
+      ],
+      "ci95_bootstrap": [
+       -0.624,
+       0.438
+      ]
+     }
+    },
+    "max_abs_diff_between_the_two_primary_vectors": 0.03657332982894268,
+    "spearman_between_the_two_primary_vectors": 0.9877450980392157
+   }
+  }
+ },
+ "reading_rule": {
+  "measure": "pearson_dist_genestd",
+  "interval": "Fisher interval of step 3 (SE 1.06/sqrt(n - 3))",
+  "by_convention": {
+   "primary_on_35_types": {
+    "human": {
+     "rho": 0.5956043956043956,
+     "n": 14,
+     "fisher_ci95": [
+      0.05982713655871819,
+      0.8649609219607093
+     ],
+     "fisher_excludes_zero": true,
+     "bootstrap_ci95": [
+      0.09213483146067415,
+      0.8778280542986425
+     ],
+     "p": 0.02461261079528686
+    },
+    "mouse": {
+     "rho": 0.24395604395604395,
+     "n": 14,
+     "fisher_ci95": [
+      -0.3604754471099146,
+      0.7040996235530769
+     ],
+     "fisher_excludes_zero": false,
+     "bootstrap_ci95": [
+      -0.4074115317990596,
+      0.8080357142857144
+     ],
+     "p": 0.400624803916119
+    },
+    "branch_code": "first",
+    "branch": "first branch: the interval excludes zero with rho > 0 in human; the manuscript says that the reproducible ordering is also seen between two atlases of one species, and does not describe it as an ordering by divergence"
+   },
+   "primary_on_common_types": {
+    "human": {
+     "rho": 0.2879120879120879,
+     "n": 14,
+     "fisher_ci95": [
+      -0.31862888742165296,
+      0.727170606051289
+     ],
+     "fisher_excludes_zero": false,
+     "bootstrap_ci95": [
+      -0.3853193142383591,
+      0.7175398633257404
+     ],
+     "p": 0.31819287102579996
+    },
+    "mouse": {
+     "rho": 0.42857142857142855,
+     "n": 14,
+     "fisher_ci95": [
+      -0.16669289188653136,
+      0.7948817261477134
+     ],
+     "fisher_excludes_zero": false,
+     "bootstrap_ci95": [
+      -0.21876623845265591,
+      0.9109180895817864
+     ],
+     "p": 0.12627388815931276
+    },
+    "branch_code": "second",
+    "branch": "second branch: both intervals include zero; the manuscript says that no such shared ordering is detected at this number of types, gives both intervals, and describes the ordering as reproducible without claiming that it measures divergence"
+   }
+  },
+  "same_branch_under_both_ways_of_taking_step_1": false,
+  "branch": "the two ways of taking step 1 give different branches (stop and ask)"
+ },
+ "stopped": "brief 6, stop point 4: the reading rule gives two answers. PLAN.md does not say over which types the primary pair's gene-standardized distance of step 1 is computed; taken once on the 35 types the rule gives one branch, recomputed on the common types (as the 1b script does) it gives the other. No branch is named; the adviser rules.",
+ "resources": {
+  "wall_time_sec": 122.4,
+  "peak_rss_gib": 0.585,
+  "memory_limit_gib": 20
+ }
+}
