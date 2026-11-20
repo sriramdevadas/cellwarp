@@ -1,0 +1,11 @@
+$ cd /Users/raxraja/cellwarpnext/cellwarp/data/revision/bg_mirror_counts_log1p && analysis/bg/l2resid_stream.py Macaque Marmoset  env=None
+pair: Macaque (ref/slot0) x Marmoset (tgt/slot1)
+types=52  k=49  G=16630
+cells used (Macaque/Marmoset in 52 types): 857,332 / 1,896,133
+  1,250,000/1,896,133  25s
+  1,650,000/1,896,133  68s
+stream done 92s; n/slot=[545190, 312142]
+saved /Users/raxraja/cellwarpnext/cellwarp/data/revision/bg_mirror_counts_log1p/analysis/bg/results/l2resid_moments_Macaque_Marmoset.npz
+
+exit 0 after 95s
+STEP-OK

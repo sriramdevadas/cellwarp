@@ -1,0 +1,15 @@
+$ cd /Users/raxraja/cellwarpnext/cellwarp/data/revision/rv6/mirror_as_distributed && analysis/bg/gate1_layer1.py analysis/hmba_data/pseudobulk_recon.npz  env=None
+pseudobulk: analysis/hmba_data/pseudobulk_recon.npz
+layout verified against group_species_counts.csv (per-(species,group) totals match)
+
+================ GATE 1 ================
+T1  n=55  k=37  obs=357.885  null_med=994.598  obs/null=0.3598  p=1.00e-04
+    target obs/null~0.360 k=37  ->  PASS
+top divergent type: SN SOX6 Dopa  residual=239.76  ->  PASS
+ranking Spearman vs surviving primary (55 types): 1.0000
+T2  n_splits=100  median_rho=0.5068  mean=0.5017  CI=[0.287, 0.718]  frac_pos=1.00  med_types=51.0
+    target median_rho~0.470  ->  PASS
+========================================
+
+exit 0 after 12s
+STEP-OK

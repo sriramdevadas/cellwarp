@@ -1,0 +1,72 @@
+$ cd /Users/raxraja/cellwarpnext/cellwarp/data/revision/bg_mirror_counts_log1p && analysis/bg/block1_w1a.py  env=None
+AST-extracted from gate1_layer1.py: ['quiet', 'residual_mags', 'run_T1', 'run_T2']
+
+==============================================================================
+DONOR PARTITION -- by NCBI taxon ID from donor_aligned.csv (note 18)
+==============================================================================
+layout verified against group_species_counts.csv
+
+bg_common.donors_of(pb, 'Macaque') -> 8 donors
+  column used: donor_species   IDs: NCBITaxon:9544 (M. mulatta) / NCBITaxon:9545 (M. nemestrina)
+  M. mulatta    (6): [np.str_('Q19.26.010'), np.str_('QM21.26.001'), np.str_('QM21.26.003'), np.str_('QM23.50.001'), np.str_('QM23.50.002'), np.str_('QM23.50.003')]
+  M. nemestrina (2): [np.str_('Q21.26.002'), np.str_('Q21.26.010')]
+  unclassified  (0): []
+
+  per-donor nuclei (from pseudobulk_recon.npz):
+    Q19.26.010     mulatta        74,031
+    QM21.26.001    mulatta         3,873
+    QM21.26.003    mulatta        89,486
+    QM23.50.001    mulatta        59,420
+    QM23.50.002    mulatta        40,005
+    QM23.50.003    mulatta       115,264
+    Q21.26.002     NEMESTRINA     84,111
+    Q21.26.010     NEMESTRINA     82,091
+
+  M. mulatta total    :   382,079   README says 382,079  -> MATCH
+  M. nemestrina total :   166,202   README says 166,202  -> MATCH
+  nemestrina fraction : 0.3031 = 30.3%   README says 30.3%
+
+==============================================================================
+FAITHFULNESS GATE -- unrestricted, vs deposited gate1_recon_results.json
+==============================================================================
+  quantity                                     here          deposited         diff
+  T1.n                                 55.000000000       55.000000000    +0.00e+00
+  T1.k                                 46.000000000       46.000000000    +0.00e+00
+  T1.variance_retained                  0.950711223        0.950711223    +0.00e+00
+  T1.obs_distance                      26.200165210       26.200165210    +0.00e+00
+  T1.null_median                      164.028347381      164.028347381    +0.00e+00
+  T1.obs_null_ratio                     0.159729496        0.159729496    +0.00e+00
+  T1.p_value                            0.000099990        0.000099990    +0.00e+00
+  top_residual                          7.012255161        7.012255161    +0.00e+00
+  ranking_spearman_vs_primary           0.544516595        0.544516595    +0.00e+00
+  n_matched_ranking                    55.000000000       55.000000000    +0.00e+00
+  top_type                               'Monocyte'         'Monocyte'   MATCH
+
+  max absolute difference: 0.000e+00
+  -> GATE PASS
+
+==============================================================================
+RESTRICTED -- macaque = the six M. mulatta donors only
+==============================================================================
+  quantity                   unrestricted (8)   restricted (6 mulatta)
+  n                                 55.000000                54.000000
+  k                                 46.000000                46.000000
+  variance_retained                  0.950711                 0.951956
+  obs_distance                      26.200165                25.947247
+  null_median                      164.028347               162.775230
+  obs_null_ratio                     0.159729                 0.159405
+  p_value                            0.000100                 0.000100
+  top divergent type               'Monocyte'               'Monocyte'
+  top residual                         7.0123                   6.6733
+
+  types in both: 54
+  types only in unrestricted: 1 ['SN-VTR CALB1 Dopa']
+  types only in restricted  : 0 
+  Spearman(restricted ranking, unrestricted ranking) over 54 types = 0.949381
+
+  k unchanged at 46
+
+wrote /Users/raxraja/cellwarpnext/cellwarp/data/revision/bg_mirror_counts_log1p/analysis/bg/results/block1_w1a_results.json
+
+exit 0 after 5s
+STEP-OK

@@ -1,0 +1,30 @@
+$ cd /Users/raxraja/cellwarpnext/cellwarp/data/revision/bg_mirror_counts_log1p && analysis/bg/layer2_lowN_robustness.py  env=None
+
+==== Human_Macaque ====
+  W0_unscaled k=5
+    FULL  (n=55): S_pre=0.6726 S_post=0.4957 ratio=0.737 p_post=1.0e-04  [deposited: S_pre=0.6726 S_post=0.4957 p_post=1.0e-04]
+    n>=500(n=42): S_pre=0.6812 S_post=0.5032 ratio=0.739 p_post=1.0e-04  compression HOLDS; sig HOLDS
+  W2_schemeB k=5
+    FULL  (n=55): S_pre=0.7262 S_post=0.4955 ratio=0.682 p_post=1.0e-04  [deposited: S_pre=0.7262 S_post=0.4955 p_post=1.0e-04]
+    n>=500(n=42): S_pre=0.7327 S_post=0.4961 ratio=0.677 p_post=1.0e-04  compression HOLDS; sig HOLDS
+
+==== Human_Marmoset ====
+  W0_unscaled k=5
+    FULL  (n=52): S_pre=0.6461 S_post=0.3843 ratio=0.595 p_post=1.0e-04  [deposited: S_pre=0.6461 S_post=0.3843 p_post=1.0e-04]
+    n>=500(n=37): S_pre=0.6645 S_post=0.3933 ratio=0.592 p_post=1.0e-04  compression HOLDS; sig HOLDS
+  W2_schemeB k=5
+    FULL  (n=52): S_pre=0.7119 S_post=0.4110 ratio=0.577 p_post=1.0e-04  [deposited: S_pre=0.7119 S_post=0.4110 p_post=1.0e-04]
+    n>=500(n=37): S_pre=0.7203 S_post=0.4071 ratio=0.565 p_post=1.0e-04  compression HOLDS; sig HOLDS
+
+==== Macaque_Marmoset ====
+  W0_unscaled k=5
+    FULL  (n=52): S_pre=0.5930 S_post=0.4274 ratio=0.721 p_post=1.0e-04  [deposited: S_pre=0.5930 S_post=0.4274 p_post=1.0e-04]
+    n>=500(n=39): S_pre=0.6023 S_post=0.4294 ratio=0.713 p_post=1.0e-04  compression HOLDS; sig HOLDS
+  W2_schemeB k=5
+    FULL  (n=52): S_pre=0.6925 S_post=0.4778 ratio=0.690 p_post=1.0e-04  [deposited: S_pre=0.6925 S_post=0.4778 p_post=1.0e-04]
+    n>=500(n=39): S_pre=0.7009 S_post=0.4815 ratio=0.687 p_post=1.0e-04  compression HOLDS; sig HOLDS
+
+wrote /Users/raxraja/cellwarpnext/cellwarp/data/revision/bg_mirror_counts_log1p/analysis/bg/results/layer2_lowN_robustness.json
+
+exit 0 after 1s
+STEP-OK

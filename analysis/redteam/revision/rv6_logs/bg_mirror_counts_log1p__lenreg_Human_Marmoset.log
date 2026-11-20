@@ -1,0 +1,14 @@
+$ cd /Users/raxraja/cellwarpnext/cellwarp/data/revision/bg_mirror_counts_log1p && analysis/bg/layer2_length_regression.py analysis/hmba_data/layer2_cpc1_loadings_Human_Marmoset.npz  env=None
+
+== W0_unscaled ==
+  canonical_transcript_length: per-type median rho=0.407 IQR=[0.375, 0.438] frac(p<0.05)=1.00 | pooled rho=0.399 p=0.0e+00
+  genomic_span: per-type median rho=0.577 IQR=[0.547, 0.613] frac(p<0.05)=1.00 | pooled rho=0.564 p=0.0e+00
+
+== W2_schemeB ==
+  canonical_transcript_length: per-type median rho=0.137 IQR=[0.094, 0.25] frac(p<0.05)=1.00 | pooled rho=0.164 p=0.0e+00
+  genomic_span: per-type median rho=0.189 IQR=[0.133, 0.334] frac(p<0.05)=1.00 | pooled rho=0.225 p=0.0e+00
+
+saved /Users/raxraja/cellwarpnext/cellwarp/data/revision/bg_mirror_counts_log1p/analysis/bg/results/layer2_length_regression_Human_Marmoset.json
+
+exit 0 after 2s
+STEP-OK

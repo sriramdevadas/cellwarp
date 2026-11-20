@@ -1,0 +1,13 @@
+$ cd /Users/raxraja/cellwarpnext/cellwarp/data/revision/bg_mirror_counts_log1p && analysis/bg/l2resid_stream.py Human Macaque  env=None
+pair: Human (ref/slot0) x Macaque (tgt/slot1)
+types=55  k=49  G=16630
+cells used (Human/Macaque in 55 types): 1,579,478 / 1,896,133
+  50,000/1,896,133  5s
+  450,000/1,896,133  57s
+  850,000/1,896,133  101s
+  1,250,000/1,896,133  141s
+stream done 177s; n/slot=[1033742, 545736]
+saved /Users/raxraja/cellwarpnext/cellwarp/data/revision/bg_mirror_counts_log1p/analysis/bg/results/l2resid_moments_Human_Macaque.npz
+
+exit 0 after 179s
+STEP-OK

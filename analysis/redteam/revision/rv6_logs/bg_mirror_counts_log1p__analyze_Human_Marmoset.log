@@ -1,0 +1,20 @@
+$ cd /Users/raxraja/cellwarpnext/cellwarp/data/revision/bg_mirror_counts_log1p && analysis/bg/layer2_analyze.py analysis/hmba_data/layer2_stats_Human_Marmoset.npz  env=None
+
+######## PAIR Human (ref) x Marmoset (target)  n_types=52 ########
+
+===== W0_unscaled  (k=49) =====
+  k=1: S_pre=0.3312 S_post=0.1550 ratio=0.468 null_pre=0.1002 p_pre=1.0e-04 null_post=0.0604 p_post=1.0e-04
+  k=3: S_pre=0.5739 S_post=0.3164 ratio=0.551 null_pre=0.3715 p_pre=1.0e-04 null_post=0.2141 p_post=1.0e-04
+  k=5: S_pre=0.6461 S_post=0.3843 ratio=0.595 null_pre=0.4328 p_pre=1.0e-04 null_post=0.2671 p_post=1.0e-04
+  rank-1 class counts: {'other': 50, 'canonical identity marker': 2}
+
+===== W2_schemeB  (k=51) =====
+  k=1: S_pre=0.5528 S_post=0.2549 ratio=0.461 null_pre=0.2906 p_pre=1.0e-04 null_post=0.1444 p_post=1.0e-04
+  k=3: S_pre=0.6499 S_post=0.3610 ratio=0.555 null_pre=0.4064 p_pre=1.0e-04 null_post=0.2458 p_post=1.0e-04
+  k=5: S_pre=0.7119 S_post=0.4110 ratio=0.577 null_pre=0.4446 p_pre=1.0e-04 null_post=0.2680 p_post=1.0e-04
+  rank-1 class counts: {'other': 43, 'canonical identity marker': 9}
+
+saved layer2_results_Human_Marmoset.json + cpc1 drivers csv + loadings npz
+
+exit 0 after 1s
+STEP-OK

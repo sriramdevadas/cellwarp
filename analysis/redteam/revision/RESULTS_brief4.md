@@ -228,3 +228,226 @@ The five stages before the amendment took 13 min 43 s end to end. macOS's separa
 ### Verdict
 
 **RV5: the gate as amended passes. (i-a) holds in all 1,896,133 nuclei (largest deviation 0.053); (i-b) holds for all 6,659,444,242 stored values; (ii) holds in every nucleus (within 0.0043%); (iii) Spearman 0.99976 human, 0.99985 macaque; (iv) largest error 4.8e-07. No nucleus is dropped. Pass branch: the recovered counts are used for RV6 and RV7.**
+
+---
+
+## RV6: every quoted basal-ganglia number, in log1p CP10K of the recovered counts
+
+Script `rv6_bg_quoted_numbers.py`, output `rv6_bg_quoted_numbers.json`. Per-step logs: `rv6_logs/` (26 step logs
+and the driver's log).
+
+### Rule (quoted from PLAN.md)
+
+> Design. Repeat R3 exactly (analysis/redteam/gate3/RESULTS_gate3.md, "R3: every quoted
+> basal-ganglia number", items 1 to 18): same scripts, same mirror method, same seeds, same
+> permutation counts, with the RV5 log1p CP10K mirror as input. Report each item in three columns:
+> the matrix as distributed; the Gate 3 mirror; the recovered counts.
+>
+> Reading rules (fixed).
+> - General. For every item, the value under log1p CP10K of the recovered counts is the value the
+>   manuscript reports. A statement of the form "in all N", "in every", "never" or "none" is kept
+>   only if it holds exactly under that normalization; otherwise the manuscript gives the count
+>   obtained. No statement is kept on the strength of the other two columns.
+> - The replication sentence (abstract: "The decomposition replicates across three primate pairs";
+>   Results: "The two-layer structure replicates in all three"). A pair replicates if, under the
+>   unscaled weighting at k = 5, the post-rotation statistic exceeds its permutation null at
+>   p < 0.05 and the rotation lowers the statistic (post below pre). This is the form of the primary
+>   test (S13 row T30). All three pairs replicate: the sentence stays. Exactly two: it says two of
+>   three and names the third. Fewer: it is removed from the abstract and the Results report what
+>   was found.
+> - "At every subspace dimension tested", "under both weightings", "all p < 10^-4". Restated as
+>   counts over the 18 post-rotation tests and the 36 cells, whatever they are; the p printed is the
+>   largest among the tests the sentence covers.
+> - Where an item's verdict under the recovered counts differs from its verdict on the matrix as
+>   distributed, Methods say so in one sentence that names the item.
+
+### What ran
+
+- **Same scripts.** The 16 scripts in the mirror are byte-identical to the deposit's and to the ones R3 ran. The R3
+  driver (`gate3/r3_transform_policy.py`) was imported unchanged and its run sequence called as it stands; only the
+  mirror and log locations were pointed at the new tree. Seeds and permutation counts are the scripts' own (42;
+  10,000).
+- **Same environment** as Gate 3: `pip freeze` equals `gate1/env.txt` in every package (the repository's own
+  editable install apart).
+- **All 26 steps exited 0.** 31 min 53 s in all (the five covariance passes take 204 to 340 s each). Largest resident
+  memory of any step: 7.3 GiB.
+- **Stop point 3 not reached.** The retained types are the deposit's: 55, 52 and 52, the same names. No nucleus was
+  dropped, so the nuclei per type are the deposit's as well.
+- **The collector is R3's own.** Applied to the deposit and to the Gate 3 mirror it reproduces Gate 3's JSON exactly,
+  block for block.
+- **One cell is new in the first column.** The deposit does not hold the output of `block1_w1a.py` (the restricted
+  half of item 17), and Gate 3 quoted the paper for it. Here it is computed on the matrix as distributed, in a second
+  mirror whose data files are links to the deposit's. The same mirror reproduces the deposit's Layer 1 result exactly
+  (largest difference 0).
+
+### The three columns
+
+- **matrix as distributed**: the deposit's own results, computed on the stored values (log2 of one plus a rescaled
+  ln(1 + CPM)).
+- **Gate 3 mirror**: Gate 3's R3, computed on ln(1 + (2^x − 1)/100) of the stored values.
+- **recovered counts**: log1p CP10K of the integer counts recovered in RV5. This is the column the reading rules
+  apply to.
+
+Each cell ends with whether the statement holds as the paper words it. A value statement "holds" when the value
+rounds to the quoted one. **Bold with "(changed)"** marks a cell whose verdict differs from the first column's.
+p is printed as 1.0e-04 where it is the permutation floor, 1/10,001 = 9.999e-05.
+
+| Item | Statement | Quoted in the paper | Matrix as distributed | Gate 3 mirror | Recovered counts, log1p CP10K |
+|---|---|---|---|---|---|
+| 1 | 1 | the decomposition replicates across three primate pairs / in all three | 3 of 3 pairs; Human-Macaque S 0.736 to 0.519, null 0.368, p 1.0e-04; Human-Marmoset S 0.687 to 0.431, null 0.356, p 1.0e-04; Macaque-Marmoset S 0.702 to 0.497, null 0.389, p 1.0e-04 [holds] | 3 of 3 pairs; Human-Macaque S 0.693 to 0.432, null 0.291, p 1.0e-04; Human-Marmoset S 0.678 to 0.375, null 0.298, p 1.0e-04; Macaque-Marmoset S 0.678 to 0.429, null 0.327, p 1.0e-04 [holds] | 3 of 3 pairs; Human-Macaque S 0.673 to 0.496, null 0.278, p 1.0e-04; Human-Marmoset S 0.646 to 0.384, null 0.267, p 1.0e-04; Macaque-Marmoset S 0.593 to 0.427, null 0.283, p 1.0e-04 [holds] |
+| 2 | 2 | 52 to 55 matched cell types | 55/52/52 [holds] | 55/52/52 [holds] | 55/52/52 [holds] |
+| 3 | 3 | per-type counts 108 to 145,491; macaque-marmoset 110 to 83,269 | 108 to 145,491; 110 to 83,269 [holds] | 108 to 145,491; 110 to 83,269 [holds] | 108 to 145,491; 110 to 83,269 [holds] |
+| 4 | 4a | in every pair, at every k, the rotation compresses the covariance axis (post below pre) | 18 of 18 [holds] | 18 of 18 [holds] | 18 of 18 [holds] |
+| 4 | 4b | each post-rotation statistic beyond its permutation null | 18 of 18 above null at p < 0.05; 18 of 18 at the floor; largest p 1.0e-04 [holds] | 18 of 18 above null at p < 0.05; 18 of 18 at the floor; largest p 1.0e-04 [holds] | 18 of 18 above null at p < 0.05; 18 of 18 at the floor; largest p 1.0e-04 [holds] |
+| 4 | 4c | all p < 10⁻⁴ (36 cells: 3 pairs x 2 weightings x 3 k x pre and post) | 36 of 36 with p < 1e-4; 36 of 36 with p < 0.05; largest p 1.0e-04 [holds] | 36 of 36 with p < 1e-4; 36 of 36 with p < 0.05; largest p 1.0e-04 [holds] | 36 of 36 with p < 1e-4; 36 of 36 with p < 0.05; largest p 1.0e-04 [holds] |
+| 5 | 5 | six M. mulatta donors (382,079 nuclei), two M. nemestrina donors (166,202 nuclei, 30.3%) | 6 donors, 382,079; 2 donors, 166,202 (30.3%) [holds] | 6 donors, 382,079; 2 donors, 166,202 (30.3%) [holds] | 6 donors, 382,079; 2 donors, 166,202 (30.3%) [holds] |
+| 6 | 6a | the restriction reproduces the compression at every k under both weightings, post above its null | 12 of 12 compressed; 12 of 12 above null [holds] | 12 of 12 compressed; 12 of 12 above null [holds] | 12 of 12 compressed; 12 of 12 above null [holds] |
+| 6 | 6b | every permutation p at its floor (24 cells: 2 pairs x 2 weightings x 3 k x pre and post) | 24 of 24 at the floor; largest p 1.0e-04 [holds] | 24 of 24 at the floor; largest p 1.0e-04 [holds] | 24 of 24 at the floor; largest p 1.0e-04 [holds] |
+| 6 | 6c | compression marginally stronger under restriction in eleven of twelve comparisons | 11 of 12 [holds] | **10 of 12 [does not hold]** (changed) | **9 of 12 [does not hold]** (changed) |
+| 7 | 7 | under unscaled weighting the rank-1 CPC1 driver was never a canonical identity marker (fractions 0) | 0/55, 0/52, 0/52 [holds] | **1/55, 3/52, 1/52 [does not hold]** (changed) | **1/55, 2/52, 2/52 [does not hold]** (changed) |
+| 8 | 8a | standardized: 18 of 55, 7 of 52, 5 of 52 | 18/55, 7/52, 5/52 [holds] | **7/55, 7/52, 5/52 [does not hold]** (changed) | **11/55, 9/52, 8/52 [does not hold]** (changed) |
+| 8 | 8b | a minority in every pair | 18/55, 7/52, 5/52 [holds] | 7/55, 7/52, 5/52 [holds] | 11/55, 9/52, 8/52 [holds] |
+| 9 | 9a | restriction raises these fractions to 25 of 54 and 8 of 51 | 25/54, 8/51 [holds] | **29/54, 5/51 [does not hold]** (changed) | **24/54, 10/51 [does not hold]** (changed) |
+| 9 | 9b | the fractions rise under restriction (in each of the two pairs) | rises in 2 of 2 [holds] | rises in 2 of 2 [holds] | rises in 2 of 2 [holds] |
+| 9 | 9c | the retained subspace dimension under standardization falls by one in each pair | Human-Macaque W2 -1, W0 +0; Macaque-Marmoset W2 -1, W0 +0 [holds] | **Human-Macaque W2 +0, W0 +0; Macaque-Marmoset W2 -1, W0 -1 [does not hold]** (changed) | **Human-Macaque W2 +0, W0 +0; Macaque-Marmoset W2 -1, W0 -1 [does not hold]** (changed) |
+| 9 | 9d | one type falls below the 100-cell threshold, leaving 54 and 51 matched types | 54 and 51 [holds] | 54 and 51 [holds] | 54 and 51 [holds] |
+| 10 | 10 | every name resolves (55/55, 52/52, 52/52); strict 24, 20, 20; permissive 50, 48, 48 | 3 of 3 pairs resolve fully; strict 24/20/20; permissive 50/48/48 [holds] | 3 of 3 pairs resolve fully; strict 24/20/20; permissive 50/48/48 [holds] | 3 of 3 pairs resolve fully; strict 24/20/20; permissive 50/48/48 [holds] |
+| 11 | 11a | above a permutation null built on the restricted subset in all 36 cells, each at the floor | 36 of 36 above; 36 of 36 at the floor [holds] | **36 of 36 above; 35 of 36 at the floor [does not hold]** (changed) | 36 of 36 above; 36 of 36 at the floor [holds] |
+| 11 | 11b | in 34 of those 36 the margin is wider under restriction; the two exceptions narrow by 0.003 and 0.004 | 34 of 36; exceptions -0.004, -0.003 [holds] | **28 of 36; exceptions -0.017, -0.011, -0.008, -0.007, -0.004, -0.001, -0.001, -0.001 [does not hold]** (changed) | **17 of 36; exceptions -0.035, -0.028, -0.027, -0.025, -0.023, -0.021, -0.018, -0.017, -0.015, -0.014, -0.014, -0.013, -0.012, -0.008, -0.005, -0.004, -0.003, -0.002, -0.001 [does not hold]** (changed) |
+| 12 | 12a | at k = 5 the restriction raises S in 11 of 12 | 11 of 12 [holds] | **7 of 12 [does not hold]** (changed) | **7 of 12 [does not hold]** (changed) |
+| 12 | 12b | at k = 1 it lowers S in 11 of 12 | 11 of 12 [holds] | 11 of 12 [holds] | **3 of 12 [does not hold]** (changed) |
+| 12 | 12c | non-corroborated types carry higher S at k = 1 in 11 of 12 | 11 of 12 [holds] | 11 of 12 [holds] | **3 of 12 [does not hold]** (changed) |
+| 12 | 12d | corroborated types carry higher S at k = 5 in 11 of 12 | 11 of 12 [holds] | **7 of 12 [does not hold]** (changed) | **7 of 12 [does not hold]** (changed) |
+| 12 | 12e | largest shift 0.16 of a margin at k ≥ 3 and 0.25 at k = 1 | 0.16 (k ≥ 3); 0.25 (k = 1) [holds] | **0.23 (k ≥ 3); 0.43 (k = 1) [does not hold]** (changed) | **0.23 (k ≥ 3); 0.62 (k = 1) [does not hold]** (changed) |
+| 13 | 13a | post-rotation S shifts by at most 0.06 (mostly ≤ 0.02) | max 0.064; 67% ≤ 0.02 [holds] | max 0.023; 93% ≤ 0.02 [holds] | **max 0.069; 59% ≤ 0.02 [does not hold]** (changed) |
+| 13 | 13b | continues to clear its null at p < 10⁻⁴ wherever the un-residualized statistic did | clears [holds] | clears [holds] | clears [holds] |
+| 13 | 13c | the loading-length correlation collapses from about 0.24-0.33 to about 0.05-0.11, confirming the direction was removed | 0.237-0.334 to 0.051-0.108; falls in 12 of 12 [holds] | **0.145-0.200 to 0.132-0.233; falls in 4 of 12 [does not hold]** (changed) | **0.153-0.255 to 0.152-0.236; falls in 8 of 12 [does not hold]** (changed) |
+| 14 | 14 | 42/55, 37/52, 39/52 types have ≥ 500 cells in both species | 42, 37, 39 [holds] | 42, 37, 39 [holds] | 42, 37, 39 [holds] |
+| 15 | 15 | restricting to those types leaves the compression and its significance unchanged in all three pairs and both weightings (k = 5: post below pre, all p < 10⁻⁴) | 6 of 6; largest p 1.0e-04 [holds] | 6 of 6; largest p 1.0e-04 [holds] | 6 of 6; largest p 1.0e-04 [holds] |
+| 16 | 16a | k = 1 carries the smallest margin in all twelve pair, weighting and rotation-arm combinations | 11 of 12 [does not hold] | 9 of 12 [does not hold] | 6 of 12 [does not hold] |
+| 16 | 16b | the smallest of them 0.014 (Human-Marmoset, unscaled, post-rotation) against a largest of 0.316 | 0.0137 (Human-Marmoset, unscaled, post); largest 0.316 [holds] | **0.0174 (Human-Marmoset, unscaled, post); largest 0.317 [does not hold]** (changed) | **0.0891 (Macaque-Marmoset, standardized, post); largest 0.427 [does not hold]** (changed) |
+| 16 | 16c | retained joint-PCA dimension p (S14 Table) | W0 37/40/39; W2 48/49/47 [holds] | **W0 43/45/44; W2 49/51/49 [does not hold]** (changed) | **W0 46/49/48; W2 49/51/49 [does not hold]** (changed) |
+| 17 | 17a | Layer 1 obs/null 0.360 pooled against 0.361 restricted | 0.360 pooled; 0.361 restricted [holds] | **0.232 pooled; 0.232 restricted [does not hold]** (changed) | **0.160 pooled; 0.159 restricted [does not hold]** (changed) |
+| 17 | 17b | the retained dimension unchanged at 37 | 37 pooled; 37 restricted [holds] | **43 pooled; 43 restricted [does not hold]** (changed) | **46 pooled; 46 restricted [does not hold]** (changed) |
+| 17 | 17b2 | the retained dimension unchanged (under restriction) | 37 pooled; 37 restricted [holds] | 43 pooled; 43 restricted [holds] | 46 pooled; 46 restricted [holds] |
+| 17 | 17c | the same type most divergent | SN SOX6 Dopa; SN SOX6 Dopa [holds] | SN SOX6 Dopa; SN SOX6 Dopa [holds] | Monocyte; Monocyte [holds] |
+| 17 | 17d | ranking Spearman 0.883 | 0.883 [holds] | **0.940 [does not hold]** (changed) | **0.949 [does not hold]** (changed) |
+| 18 | 18a | pooled Spearman rho about 0.34 (canonical transcript length) and about 0.44 (genomic span) | Human-Macaque 0.341, 0.445; Human-Marmoset 0.332, 0.427; Macaque-Marmoset 0.346, 0.453 [holds] | **Human-Macaque 0.333, 0.436; Human-Marmoset 0.320, 0.410; Macaque-Marmoset 0.307, 0.400 [does not hold]** (changed) | **Human-Macaque 0.413, 0.584; Human-Marmoset 0.399, 0.564; Macaque-Marmoset 0.408, 0.563 [does not hold]** (changed) |
+| 18 | 18b | per-type p < 0.05 in every type | 6 of 6 pair-by-measure sets have every type at p < 0.05 [holds] | 6 of 6 pair-by-measure sets have every type at p < 0.05 [holds] | 6 of 6 pair-by-measure sets have every type at p < 0.05 [holds] |
+| 18 | 18c | attenuating to rho about 0.24 under per-gene standardization | 0.243 [holds] | **0.169 [does not hold]** (changed) | **0.189 [does not hold]** (changed) |
+
+### The replication sentence
+
+Unscaled weighting, k = 5, recovered counts:
+
+| Pair | S before rotation | S after rotation | Null mean after | p after | Post below pre | Replicates |
+|---|---:|---:|---:|---:|---|---|
+| Human–Macaque | 0.673 | 0.496 | 0.278 | 9.999e-05 | yes | yes |
+| Human–Marmoset | 0.646 | 0.384 | 0.267 | 9.999e-05 | yes | yes |
+| Macaque–Marmoset | 0.593 | 0.427 | 0.283 | 9.999e-05 | yes | yes |
+
+**Branch of the replication-sentence rule: all three pairs replicate, so the sentence stays.**
+
+### "At every subspace dimension tested", "under both weightings", "all p < 10⁻⁴", restated as counts
+
+Recovered counts.
+
+| Set of tests | Compressed (post below pre) | Above its null at p < 0.05 | p at the floor | Largest p |
+|---|---:|---:|---:|---:|
+| The 18 post-rotation tests | 18 of 18 | 18 of 18 | 18 of 18 | 9.999e-05 |
+| by weighting: unscaled; standardized | 9 of 9; 9 of 9 | 9 of 9; 9 of 9 | 9 of 9; 9 of 9 | 9.999e-05 |
+| by k: 1; 3; 5 | 6 of 6 each | 6 of 6 each | 6 of 6 each | 9.999e-05 |
+| The 36 cells (pre and post) | | 36 of 36 | 36 of 36 | 9.999e-05 |
+
+Every p of the 36 is the permutation floor, which is below 10⁻⁴.
+
+### The 36 cells, recovered counts
+
+The values behind S14 Table. Margin is S minus its null mean.
+
+| Pair | Weighting | k | Retained dimension | S pre | Null pre | Margin pre | p pre | S post | Null post | Margin post | p post |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Human–Macaque | unscaled | 1 | 46 | 0.525 | 0.097 | 0.427 | 9.999e-05 | 0.379 | 0.075 | 0.304 | 9.999e-05 |
+| Human–Macaque | unscaled | 3 | 46 | 0.637 | 0.338 | 0.298 | 9.999e-05 | 0.459 | 0.242 | 0.217 | 9.999e-05 |
+| Human–Macaque | unscaled | 5 | 46 | 0.673 | 0.381 | 0.292 | 9.999e-05 | 0.496 | 0.278 | 0.217 | 9.999e-05 |
+| Human–Macaque | standardized | 1 | 49 | 0.571 | 0.224 | 0.348 | 9.999e-05 | 0.384 | 0.173 | 0.210 | 9.999e-05 |
+| Human–Macaque | standardized | 3 | 49 | 0.714 | 0.332 | 0.382 | 9.999e-05 | 0.479 | 0.235 | 0.244 | 9.999e-05 |
+| Human–Macaque | standardized | 5 | 49 | 0.726 | 0.367 | 0.359 | 9.999e-05 | 0.495 | 0.256 | 0.240 | 9.999e-05 |
+| Human–Marmoset | unscaled | 1 | 49 | 0.331 | 0.100 | 0.231 | 9.999e-05 | 0.155 | 0.060 | 0.095 | 9.999e-05 |
+| Human–Marmoset | unscaled | 3 | 49 | 0.574 | 0.372 | 0.202 | 9.999e-05 | 0.316 | 0.214 | 0.102 | 9.999e-05 |
+| Human–Marmoset | unscaled | 5 | 49 | 0.646 | 0.433 | 0.213 | 9.999e-05 | 0.384 | 0.267 | 0.117 | 9.999e-05 |
+| Human–Marmoset | standardized | 1 | 51 | 0.553 | 0.291 | 0.262 | 9.999e-05 | 0.255 | 0.144 | 0.111 | 9.999e-05 |
+| Human–Marmoset | standardized | 3 | 51 | 0.650 | 0.406 | 0.244 | 9.999e-05 | 0.361 | 0.246 | 0.115 | 9.999e-05 |
+| Human–Marmoset | standardized | 5 | 51 | 0.712 | 0.445 | 0.267 | 9.999e-05 | 0.411 | 0.268 | 0.143 | 9.999e-05 |
+| Macaque–Marmoset | unscaled | 1 | 48 | 0.442 | 0.133 | 0.310 | 9.999e-05 | 0.267 | 0.097 | 0.171 | 9.999e-05 |
+| Macaque–Marmoset | unscaled | 3 | 48 | 0.555 | 0.333 | 0.222 | 9.999e-05 | 0.399 | 0.261 | 0.138 | 9.999e-05 |
+| Macaque–Marmoset | unscaled | 5 | 48 | 0.593 | 0.369 | 0.224 | 9.999e-05 | 0.427 | 0.283 | 0.145 | 9.999e-05 |
+| Macaque–Marmoset | standardized | 1 | 49 | 0.367 | 0.188 | 0.179 | 9.999e-05 | 0.219 | 0.130 | 0.089 | 9.999e-05 |
+| Macaque–Marmoset | standardized | 3 | 49 | 0.635 | 0.385 | 0.250 | 9.999e-05 | 0.436 | 0.297 | 0.139 | 9.999e-05 |
+| Macaque–Marmoset | standardized | 5 | 49 | 0.693 | 0.407 | 0.286 | 9.999e-05 | 0.478 | 0.302 | 0.176 | 9.999e-05 |
+
+### Items whose verdict differs from the matrix as distributed
+
+Ten of the 18 items: **6, 7, 8, 9, 11, 12, 13, 16, 17, 18.** By statement:
+
+| Item | Statement | As distributed | Recovered counts |
+|---|---|---|---|
+| 6 | marginally stronger under restriction "in eleven of twelve" | 11 of 12 | 9 of 12 |
+| 7 | unscaled rank-1 driver "never" a canonical marker | 0/55, 0/52, 0/52 | 1/55, 2/52, 2/52 |
+| 8 | standardized fractions 18/55, 7/52, 5/52 | as quoted | 11/55, 9/52, 8/52 (still a minority in every pair) |
+| 9 | restricted fractions 25/54 and 8/51 | as quoted | 24/54 and 10/51 (both still rise under restriction) |
+| 9 | retained dimension "falls by one in each pair" | −1 in both | Human–Macaque 0; Macaque–Marmoset −1 |
+| 11 | margin wider under restriction "in 34 of those 36" | 34 of 36 | 17 of 36; 19 exceptions, the largest −0.035 |
+| 12 | at k = 5 the restriction raises S "in 11 of 12" | 11 | 7 |
+| 12 | at k = 1 it lowers S "in 11 of 12" | 11 | 3 |
+| 12 | non-corroborated types higher at k = 1 "in 11 of 12" | 11 | 3 |
+| 12 | corroborated types higher at k = 5 "in 11 of 12" | 11 | 7 |
+| 12 | largest shift 0.16 (k ≥ 3) and 0.25 (k = 1) of a margin | as quoted | 0.23 and 0.62 |
+| 13 | post-rotation S shifts "by at most 0.06 (mostly ≤ 0.02)" | 0.064; 67% | 0.069; 59% |
+| 13 | loading–length correlation "collapses", "direction was removed" | 0.24–0.33 to 0.05–0.11; falls in 12 of 12 | 0.15–0.26 to 0.15–0.24; falls in 8 of 12 |
+| 16 | smallest k = 1 margin 0.014 (Human–Marmoset, unscaled, post); largest 0.316 | as quoted | 0.089 (Macaque–Marmoset, standardized, post); largest 0.427 |
+| 16 | retained dimensions | unscaled 37/40/39; standardized 48/49/47 | 46/49/48; 49/51/49 |
+| 17 | Layer 1 obs/null 0.360 pooled, 0.361 restricted | as quoted | 0.160 and 0.159 |
+| 17 | retained dimension "unchanged at 37" | 37 and 37 | 46 and 46 (unchanged, at 46) |
+| 17 | ranking Spearman 0.883 | 0.883 | 0.949 |
+| 18 | pooled ρ ≈ 0.34 (transcript) and ≈ 0.44 (span) | 0.341, 0.445 | 0.413, 0.584 |
+| 18 | ≈ 0.24 under standardization | 0.243 | 0.189 |
+
+Statements that hold under the recovered counts, as they do on the matrix as distributed:
+
+- the replication sentence (item 1);
+- compression in 18 of 18, each above its null, every p at the floor (item 4);
+- the *M. mulatta* restriction's compression in 12 of 12 and its 24 p-values at the floor (item 6);
+- the standardized marker driver a minority in every pair (item 8), and the fractions rising under restriction
+  (item 9);
+- the restricted statistic above its own null in 36 of 36 cells, each at the floor (item 11);
+- the residualized statistic clearing its null wherever the un-residualized one did (item 13);
+- the low-n robustness, 6 of 6 (item 15);
+- "the same type most divergent" and the retained dimension unchanged under restriction (item 17);
+- per-type p < 0.05 in every type (item 18);
+- the five invariant items (2, 3, 5, 10, 14), identical in all three columns.
+
+One statement holds in no column: "k = 1 carries the smallest margin in all twelve" (item 16) is 11 of 12 as
+distributed, 9 of 12 in the Gate 3 mirror and **6 of 12** under the recovered counts.
+
+### Facts for the adviser (no rule reads them)
+
+1. **The most divergent Layer 1 type changes.** "The same type most divergent" holds, pooled against restricted, in
+   every column. But the type is SN SOX6 Dopa as distributed and in the Gate 3 mirror, and **Monocyte** under the
+   recovered counts. The Layer 1 per-type ranking under the recovered counts correlates at Spearman 0.545 with the
+   deposit's ranking of the same 55 types.
+2. **Against the Gate 3 mirror, four verdicts differ:** the "each at the floor" clause of item 11 (35 of 36 in the
+   Gate 3 mirror, where Human–Marmoset, unscaled, k = 1, post-rotation has restricted p = 0.0008; 36 of 36 under the
+   recovered counts); the two k = 1 statements of item 12 (11 of 12 there, 3 of 12 here); and the 0.06 bound of
+   item 13 (0.023 there, 0.069 here). Gate 3's table read item 11 on "above its own null" only.
+3. **The margins are no longer smallest at k = 1.** As distributed the k = 1 margins are the small ones (0.014 the
+   smallest). Under the recovered counts the largest margin of all 36 cells is at k = 1 (Human–Macaque, unscaled,
+   pre-rotation, 0.427).
+4. **Item 6 by the two other definitions** Gate 3 recorded (lower S after rotation; lower post/pre ratio) is also
+   9 of 12.
+5. **Item 13, all rows.** Over every row of the residualization table for the three primate pairs, both length
+   parameterizations, the largest shift of post-rotation S is 0.095.
+
+### Verdict
+
+**RV6: no stop point reached; all 26 mirror steps ran and the retained types are 55, 52 and 52. Replication-sentence rule: all three pairs replicate, so the sentence stays. Over the 18 post-rotation tests, 18 are compressed and 18 exceed their null, and all 36 cells have p = 9.999e-05. The verdict under the recovered counts differs from the matrix as distributed in items 6, 7, 8, 9, 11, 12, 13, 16, 17 and 18.**

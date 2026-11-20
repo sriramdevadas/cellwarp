@@ -1,0 +1,10 @@
+$ cd /Users/raxraja/cellwarpnext/cellwarp/data/revision/bg_mirror_counts_log1p && analysis/bg/ontology_restriction.py  env=None
+reproduction: 36/36 deposited means reproduce to < 1e-12
+restricted above own null : 36/36
+restricted margin wider   : 17/36
+direction counts by k     : {'1': {'non_corroborated_higher': 3, 'corroborated_higher': 9}, '3': {'non_corroborated_higher': 6, 'corroborated_higher': 6}, '5': {'non_corroborated_higher': 5, 'corroborated_higher': 7}}
+strict corroborated       : {'Human_Macaque': 24, 'Human_Marmoset': 20, 'Macaque_Marmoset': 20}
+wrote /Users/raxraja/cellwarpnext/cellwarp/data/revision/bg_mirror_counts_log1p/analysis/bg/results/ontology_restriction_results.json
+
+exit 0 after 2s
+STEP-OK

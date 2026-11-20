@@ -1,0 +1,20 @@
+$ cd /Users/raxraja/cellwarpnext/cellwarp/data/revision/bg_mirror_counts_log1p && analysis/bg/layer2_analyze_donorsubset.py analysis/hmba_data/layer2_stats_Macaque_Marmoset_mulatta.npz  env=None
+
+######## PAIR Macaque (ref) x Marmoset (target)  n_types=51 ########
+
+===== W0_unscaled  (k=47) =====
+  k=1: S_pre=0.4587 S_post=0.2982 ratio=0.650 null_pre=0.1280 p_pre=1.0e-04 null_post=0.0974 p_post=1.0e-04
+  k=3: S_pre=0.5641 S_post=0.4206 ratio=0.746 null_pre=0.3436 p_pre=1.0e-04 null_post=0.2774 p_post=1.0e-04
+  k=5: S_pre=0.6008 S_post=0.4475 ratio=0.745 null_pre=0.3726 p_pre=1.0e-04 null_post=0.2967 p_post=1.0e-04
+  rank-1 class counts: {'other': 50, 'canonical identity marker': 1}
+
+===== W2_schemeB  (k=48) =====
+  k=1: S_pre=0.3543 S_post=0.1903 ratio=0.537 null_pre=0.1566 p_pre=1.0e-04 null_post=0.1064 p_post=1.0e-04
+  k=3: S_pre=0.6406 S_post=0.4159 ratio=0.649 null_pre=0.3925 p_pre=1.0e-04 null_post=0.2881 p_post=1.0e-04
+  k=5: S_pre=0.6801 S_post=0.4533 ratio=0.666 null_pre=0.3977 p_pre=1.0e-04 null_post=0.2839 p_post=1.0e-04
+  rank-1 class counts: {'other': 41, 'canonical identity marker': 10}
+
+saved layer2_results_Macaque_Marmoset.json + cpc1 drivers csv + loadings npz
+
+exit 0 after 1s
+STEP-OK

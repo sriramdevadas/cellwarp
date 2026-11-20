@@ -1,0 +1,137 @@
+$ cd /Users/raxraja/cellwarpnext/cellwarp/data/revision/bg_mirror_counts_log1p && analysis/bg/layer2_covariance.py Macaque Marmoset  env=None
+pair: Macaque (ref) x Marmoset (target)
+types (shared, >=100 both): 52
+cells used (Human/Macaque in 55 types): 857,332
+  pass1 50,000/1,896,133 3s
+  pass1 450,000/1,896,133 28s
+  pass1 850,000/1,896,133 52s
+  pass1 1,250,000/1,896,133 76s
+  pass1 1,650,000/1,896,133 101s
+pass1 done 116s; cells/species=[548281, 313033]
+
+  PCA on 12 centroids (16,630 genes):
+  Components retained: 48 / 103 possible
+  Cumulative variance explained: 95.2%
+    PC1: 29.05%  (cumulative: 29.1%)
+    PC2: 10.07%  (cumulative: 39.1%)
+    PC3: 7.36%  (cumulative: 46.5%)
+    PC4: 6.09%  (cumulative: 52.6%)
+    PC5: 4.96%  (cumulative: 57.5%)
+    PC6: 3.70%  (cumulative: 61.2%)
+    PC7: 2.85%  (cumulative: 64.1%)
+    PC8: 2.70%  (cumulative: 66.8%)
+    PC9: 2.37%  (cumulative: 69.1%)
+    PC10: 2.02%  (cumulative: 71.2%)
+    PC11: 1.58%  (cumulative: 72.8%)
+    PC12: 1.47%  (cumulative: 74.2%)
+    PC13: 1.42%  (cumulative: 75.6%)
+    PC14: 1.28%  (cumulative: 76.9%)
+    PC15: 1.21%  (cumulative: 78.1%)
+    PC16: 1.12%  (cumulative: 79.3%)
+    PC17: 1.01%  (cumulative: 80.3%)
+    PC18: 0.96%  (cumulative: 81.2%)
+    PC19: 0.93%  (cumulative: 82.2%)
+    PC20: 0.84%  (cumulative: 83.0%)
+    PC21: 0.77%  (cumulative: 83.8%)
+    PC22: 0.75%  (cumulative: 84.5%)
+    PC23: 0.71%  (cumulative: 85.2%)
+    PC24: 0.69%  (cumulative: 85.9%)
+    PC25: 0.66%  (cumulative: 86.6%)
+    PC26: 0.64%  (cumulative: 87.2%)
+    PC27: 0.58%  (cumulative: 87.8%)
+    PC28: 0.55%  (cumulative: 88.3%)
+    PC29: 0.52%  (cumulative: 88.9%)
+    PC30: 0.51%  (cumulative: 89.4%)
+    PC31: 0.47%  (cumulative: 89.8%)
+    PC32: 0.43%  (cumulative: 90.3%)
+    PC33: 0.42%  (cumulative: 90.7%)
+    PC34: 0.40%  (cumulative: 91.1%)
+    PC35: 0.39%  (cumulative: 91.5%)
+    PC36: 0.36%  (cumulative: 91.8%)
+    PC37: 0.35%  (cumulative: 92.2%)
+    PC38: 0.34%  (cumulative: 92.5%)
+    PC39: 0.33%  (cumulative: 92.9%)
+    PC40: 0.30%  (cumulative: 93.2%)
+    PC41: 0.29%  (cumulative: 93.4%)
+    PC42: 0.28%  (cumulative: 93.7%)
+    PC43: 0.26%  (cumulative: 94.0%)
+    PC44: 0.25%  (cumulative: 94.2%)
+    PC45: 0.25%  (cumulative: 94.5%)
+    PC46: 0.24%  (cumulative: 94.7%)
+    PC47: 0.22%  (cumulative: 94.9%)
+    PC48: 0.22%  (cumulative: 95.2%)
+
+  Procrustes alignment (mouse → human):
+    Dimensions: 52 points × 48 PCA components
+    Optimal scaling: 0.960839
+    Rotation determinant: +1.000000 (expect +1.0)
+    Sum of squared residuals (SSR): 528.396391
+    Procrustes distance (√SSR): 22.986874
+
+  PCA on 12 centroids (16,630 genes):
+  Components retained: 49 / 103 possible
+  Cumulative variance explained: 95.2%
+    PC1: 19.85%  (cumulative: 19.8%)
+    PC2: 9.50%  (cumulative: 29.3%)
+    PC3: 8.03%  (cumulative: 37.4%)
+    PC4: 6.79%  (cumulative: 44.2%)
+    PC5: 5.54%  (cumulative: 49.7%)
+    PC6: 4.79%  (cumulative: 54.5%)
+    PC7: 3.47%  (cumulative: 58.0%)
+    PC8: 3.33%  (cumulative: 61.3%)
+    PC9: 2.97%  (cumulative: 64.3%)
+    PC10: 2.66%  (cumulative: 66.9%)
+    PC11: 2.27%  (cumulative: 69.2%)
+    PC12: 2.10%  (cumulative: 71.3%)
+    PC13: 1.81%  (cumulative: 73.1%)
+    PC14: 1.65%  (cumulative: 74.7%)
+    PC15: 1.52%  (cumulative: 76.3%)
+    PC16: 1.37%  (cumulative: 77.6%)
+    PC17: 1.26%  (cumulative: 78.9%)
+    PC18: 1.06%  (cumulative: 80.0%)
+    PC19: 1.03%  (cumulative: 81.0%)
+    PC20: 0.99%  (cumulative: 82.0%)
+    PC21: 0.85%  (cumulative: 82.8%)
+    PC22: 0.78%  (cumulative: 83.6%)
+    PC23: 0.70%  (cumulative: 84.3%)
+    PC24: 0.69%  (cumulative: 85.0%)
+    PC25: 0.65%  (cumulative: 85.6%)
+    PC26: 0.62%  (cumulative: 86.3%)
+    PC27: 0.60%  (cumulative: 86.9%)
+    PC28: 0.59%  (cumulative: 87.4%)
+    PC29: 0.58%  (cumulative: 88.0%)
+    PC30: 0.54%  (cumulative: 88.6%)
+    PC31: 0.52%  (cumulative: 89.1%)
+    PC32: 0.47%  (cumulative: 89.5%)
+    PC33: 0.45%  (cumulative: 90.0%)
+    PC34: 0.44%  (cumulative: 90.4%)
+    PC35: 0.41%  (cumulative: 90.8%)
+    PC36: 0.39%  (cumulative: 91.2%)
+    PC37: 0.39%  (cumulative: 91.6%)
+    PC38: 0.38%  (cumulative: 92.0%)
+    PC39: 0.36%  (cumulative: 92.4%)
+    PC40: 0.34%  (cumulative: 92.7%)
+    PC41: 0.33%  (cumulative: 93.0%)
+    PC42: 0.31%  (cumulative: 93.3%)
+    PC43: 0.30%  (cumulative: 93.6%)
+    PC44: 0.28%  (cumulative: 93.9%)
+    PC45: 0.27%  (cumulative: 94.2%)
+    PC46: 0.27%  (cumulative: 94.5%)
+    PC47: 0.25%  (cumulative: 94.7%)
+    PC48: 0.25%  (cumulative: 95.0%)
+    PC49: 0.24%  (cumulative: 95.2%)
+
+  Procrustes alignment (mouse → human):
+    Dimensions: 52 points × 49 PCA components
+    Optimal scaling: 0.915132
+    Rotation determinant: +1.000000 (expect +1.0)
+    Sum of squared residuals (SSR): 3622.701832
+    Procrustes distance (√SSR): 60.188885
+bases: W0 k=48, W2 k=49
+  pass2 1,250,000/1,896,133 29s
+  pass2 1,650,000/1,896,133 76s
+pass2 done 102s
+saved /Users/raxraja/cellwarpnext/cellwarp/data/revision/bg_mirror_counts_log1p/analysis/hmba_data/layer2_stats_Macaque_Marmoset.npz
+
+exit 0 after 221s
+STEP-OK

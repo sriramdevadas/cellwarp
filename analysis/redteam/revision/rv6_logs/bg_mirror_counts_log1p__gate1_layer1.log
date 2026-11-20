@@ -1,0 +1,15 @@
+$ cd /Users/raxraja/cellwarpnext/cellwarp/data/revision/bg_mirror_counts_log1p && analysis/bg/gate1_layer1.py analysis/hmba_data/pseudobulk_recon.npz  env=None
+pseudobulk: analysis/hmba_data/pseudobulk_recon.npz
+layout verified against group_species_counts.csv (per-(species,group) totals match)
+
+================ GATE 1 ================
+T1  n=55  k=46  obs=26.200  null_med=164.028  obs/null=0.1597  p=1.00e-04
+    target obs/null~0.360 k=37  ->  CHECK
+top divergent type: Monocyte  residual=7.01  ->  FAIL
+ranking Spearman vs surviving primary (55 types): 0.5445
+T2  n_splits=100  median_rho=0.6717  mean=0.6644  CI=[0.519, 0.772]  frac_pos=1.00  med_types=51.0
+    target median_rho~0.470  ->  CHECK
+========================================
+
+exit 0 after 12s
+STEP-OK

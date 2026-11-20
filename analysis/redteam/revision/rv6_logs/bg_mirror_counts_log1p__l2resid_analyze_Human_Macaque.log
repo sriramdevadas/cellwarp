@@ -1,0 +1,16 @@
+$ cd /Users/raxraja/cellwarpnext/cellwarp/data/revision/bg_mirror_counts_log1p && analysis/bg/l2resid_analyze.py Human Macaque  env=None
+
+######## Human x Macaque ########
+Gate C (npz baseline == shipped JSON): S PASS ; rank1 PASS
+   baseline rho |CPC1|-length (thru W2): transcript=0.189 span=0.255  (layer2_length_regression: 0.243 / 0.302 @ Human_Macaque)
+Gate A (streamed baseline == shipped): PASS  (max|cov_stream-cov_npz|=0.00e+00)
+  [logc/transcript] PASS survive k[1, 3, 5] of k[1, 3, 5] | k1 0.595->0.400(p1e-04) k3 0.685->0.472(p1e-04) k5 0.714->0.494(p1e-04) | rho_resid={'transcript': 0.1664537594579081} | rank1={'other': 44, 'canonical identity marker': 11}
+  [logc/span      ] PASS survive k[1, 3, 5] of k[1, 3, 5] | k1 0.605->0.410(p1e-04) k3 0.685->0.487(p1e-04) k5 0.694->0.484(p1e-04) | rho_resid={'span': 0.225244864263225} | rank1={'other': 44, 'canonical identity marker': 11}
+  [logc/joint     ] PASS survive k[1, 3, 5] of k[1, 3, 5] | k1 0.606->0.410(p1e-04) k3 0.688->0.490(p1e-04) k5 0.694->0.486(p1e-04) | rho_resid={'transcript': 0.16289120458945394, 'span': 0.22514473291496115} | rank1={'other': 44, 'canonical identity marker': 11}
+  [raw /transcript] PASS survive k[1, 3, 5] of k[1, 3, 5] | k1 0.478->0.288(p1e-04) k3 0.663->0.435(p1e-04) k5 0.691->0.468(p1e-04) | rho_resid={'transcript': 0.18253274270040123} | rank1={'other': 41, 'canonical identity marker': 14}
+  [raw /span      ] PASS survive k[1, 3, 5] of k[1, 3, 5] | k1 0.571->0.362(p1e-04) k3 0.691->0.463(p1e-04) k5 0.710->0.485(p1e-04) | rho_resid={'span': 0.21691179036284094} | rank1={'other': 43, 'canonical identity marker': 12}
+  [raw /joint     ] PASS survive k[1, 3, 5] of k[1, 3, 5] | k1 0.483->0.295(p1e-04) k3 0.658->0.438(p1e-04) k5 0.689->0.469(p1e-04) | rho_resid={'transcript': 0.19241071194288895, 'span': 0.28016528529213924} | rank1={'other': 42, 'canonical identity marker': 13}
+saved l2resid_results_Human_Macaque.json
+
+exit 0 after 6s
+STEP-OK

@@ -1,0 +1,14 @@
+$ cd /Users/raxraja/cellwarpnext/cellwarp/data/revision/bg_mirror_counts_log1p && analysis/bg/layer2_length_regression.py analysis/hmba_data/layer2_cpc1_loadings_Human_Macaque.npz  env=None
+
+== W0_unscaled ==
+  canonical_transcript_length: per-type median rho=0.422 IQR=[0.406, 0.443] frac(p<0.05)=1.00 | pooled rho=0.413 p=0.0e+00
+  genomic_span: per-type median rho=0.595 IQR=[0.578, 0.618] frac(p<0.05)=1.00 | pooled rho=0.584 p=0.0e+00
+
+== W2_schemeB ==
+  canonical_transcript_length: per-type median rho=0.184 IQR=[0.148, 0.253] frac(p<0.05)=1.00 | pooled rho=0.189 p=0.0e+00
+  genomic_span: per-type median rho=0.237 IQR=[0.199, 0.349] frac(p<0.05)=1.00 | pooled rho=0.255 p=0.0e+00
+
+saved /Users/raxraja/cellwarpnext/cellwarp/data/revision/bg_mirror_counts_log1p/analysis/bg/results/layer2_length_regression_Human_Macaque.json
+
+exit 0 after 2s
+STEP-OK

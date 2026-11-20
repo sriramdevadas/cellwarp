@@ -1,0 +1,20 @@
+$ cd /Users/raxraja/cellwarpnext/cellwarp/data/revision/bg_mirror_counts_log1p && analysis/bg/layer2_analyze_donorsubset.py analysis/hmba_data/layer2_stats_Human_Macaque_mulatta.npz  env=None
+
+######## PAIR Human (ref) x Macaque (target)  n_types=54 ########
+
+===== W0_unscaled  (k=46) =====
+  k=1: S_pre=0.5212 S_post=0.3712 ratio=0.712 null_pre=0.0943 p_pre=1.0e-04 null_post=0.0667 p_post=1.0e-04
+  k=3: S_pre=0.6464 S_post=0.4447 ratio=0.688 null_pre=0.3424 p_pre=1.0e-04 null_post=0.2221 p_post=1.0e-04
+  k=5: S_pre=0.6702 S_post=0.4737 ratio=0.707 null_pre=0.3801 p_pre=1.0e-04 null_post=0.2573 p_post=1.0e-04
+  rank-1 class counts: {'other': 53, 'canonical identity marker': 1}
+
+===== W2_schemeB  (k=49) =====
+  k=1: S_pre=0.5571 S_post=0.3456 ratio=0.620 null_pre=0.1966 p_pre=1.0e-04 null_post=0.1347 p_post=1.0e-04
+  k=3: S_pre=0.7053 S_post=0.4609 ratio=0.653 null_pre=0.3126 p_pre=1.0e-04 null_post=0.2019 p_post=1.0e-04
+  k=5: S_pre=0.7260 S_post=0.4739 ratio=0.653 null_pre=0.3615 p_pre=1.0e-04 null_post=0.2270 p_post=1.0e-04
+  rank-1 class counts: {'other': 30, 'canonical identity marker': 24}
+
+saved layer2_results_Human_Macaque.json + cpc1 drivers csv + loadings npz
+
+exit 0 after 1s
+STEP-OK
