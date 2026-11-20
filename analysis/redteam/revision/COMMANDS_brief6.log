@@ -468,3 +468,182 @@ grep -n "0\.442 / 0\.22" analysis/redteam/revision/RESULTS_brief6.md | cut -c1-6
 [63 12:21:25] cd /Users/raxraja/cellwarpnext/cellwarp && git add analysis/redteam/revision/RESULTS_brief6.md analysis/redteam/revision/IMPLEMENTATION_NOTES_brief6.md && git add -f analysis/redteam/revision/COMMANDS_brief6.log && git status --porcelain=v1 && git commit -q -m "Revision brief 6: closing section, notes and command log" && git log --oneline -6
 [64 12:21:25] cd /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam && zip -r -X -q ~/Downloads/revision_brief6_for_adviser.zip revision -x '*.DS_Store' && cd /Users/raxraja/cellwarpnext/cellwarp && unzip -l ~/Downloads/revision_brief6_for_adviser.zip | tail -2 && shasum -a 256 ~/Downloads/revision_brief6_for_adviser.zip
 [65 12:21:25] cd /Users/raxraja/cellwarpnext/cellwarp && git status --porcelain=v1 --ignored analysis/redteam/revision; git status --porcelain=v1 | wc -l; git status -sb | head -1; git log --oneline -6; git branch --format='%(refname:short) %(objectname:short)'; git ls-files analysis/redteam/revision | wc -l; unzip -Z1 ~/Downloads/revision_brief6_for_adviser.zip | grep -v '/$' | wc -l; diff <(git ls-files analysis/redteam/revision | sed 's|analysis/redteam/||' | sort) <(unzip -Z1 ~/Downloads/revision_brief6_for_adviser.zip | grep -v '/$' | sort) && echo "ZIP HOLDS EXACTLY THE TRACKED FILES OF THE FOLDER"; .venv/bin/python -m pytest 2>&1 | tail -1; .venv/bin/python reproduce/validate.py 2>&1 | grep -E "passed \|"; md5sum -c reproduce/MANUSCRIPT_MD5 2>&1 | grep -c OK; git diff --name-only 6ef2ed1 HEAD -- . ':!analysis/redteam/revision' | wc -l; git diff 6ef2ed1 HEAD -- analysis/redteam/revision/PLAN.md | grep -c '^-[^-]'; for r in ~/cellwarp_plans/cellwarp-basal-ganglia ~/cellwarp; do git --no-optional-locks -C $r rev-parse --short HEAD; git --no-optional-locks -C $r status --porcelain | wc -l; done
+
+# ---- Continuation, 2026-11-20, after the adviser's ruling on RV16 (pasted into the session at 12:44) ----
+# Entries 63 to 65 above closed the session as it stood; the ruling reopened it. Nothing is rerun.
+# The ruling as pasted is cached at ~/.claude/paste-cache/eba285edaffcb99f.txt (1,619 bytes, sha256
+#   eba285edaffcb99f...3e9d30cf); the amendment is its lines 13 to 25 (between the two ruled lines 12 and 26).
+# Entries 66 to 68 were run before anything was added to this log, so that PLAN.md was the only changed file
+#   when it was committed; they are written here from the session record and ran between 12:45 and 12:46.
+# After the user's request that followed entry 65 (not a command of the brief): the send-back text was written
+#   with the file tool to S/brief6_send_back/brief6_send_back.md and shown with 'open -R'; the repository was
+#   not touched by it.
+[66] cd /Users/raxraja/cellwarpnext/cellwarp && git status --porcelain=v1 | wc -l && git rev-parse --short HEAD && date '+%Y-%m-%d %H:%M:%S %Z' && f=$(grep -l "Adviser's ruling on RV16" ~/.claude/paste-cache/* 2>/dev/null | head -3) && echo "$f" && ls -la $f && wc -lc $f && shasum -a 256 $f && grep -n '^-----' $f && cat -n $f | cut -c1-130 && tail -c 60 analysis/redteam/revision/PLAN.md | xxd | tail -2 && cat "<S>/runlog.count"
+# NOTE [66]: 0 status lines; 94e48ac; 2026-11-20 12:45:51 EST.
+[67] cd /Users/raxraja/cellwarpnext/cellwarp && f=~/.claude/paste-cache/eba285edaffcb99f.txt && S="<S>" && wc -lc analysis/redteam/revision/PLAN.md && cp analysis/redteam/revision/PLAN.md "$S/PLAN_before_amendment1.md" && { printf '\n'; sed -n '13,25p' "$f"; } >> analysis/redteam/revision/PLAN.md && wc -lc analysis/redteam/revision/PLAN.md && git diff --stat && git diff | grep -c '^-[^-]'; diff <(sed -n '13,25p' "$f") <(tail -n 13 analysis/redteam/revision/PLAN.md) && echo "BLOCK IDENTICAL TO THE RULING"; diff <(head -n 391 analysis/redteam/revision/PLAN.md) "$S/PLAN_before_amendment1.md" && echo "EARLIER TEXT UNCHANGED"; sed -n '389,395p' analysis/redteam/revision/PLAN.md | cut -c1-110; tail -2 analysis/redteam/revision/PLAN.md | cut -c1-110; tail -c 20 analysis/redteam/revision/PLAN.md | xxd | tail -1
+# NOTE [67]: PLAN.md went from 391 lines / 25,056 bytes to 405 lines / 25,956 bytes; 14 insertions, 0 deletions;
+#   "BLOCK IDENTICAL TO THE RULING"; "EARLIER TEXT UNCHANGED".
+[68] cd /Users/raxraja/cellwarpnext/cellwarp && git add analysis/redteam/revision/PLAN.md && git status --porcelain=v1 && git commit -q -m "Revision plan: brief 6 amendment 1 (RV16)" && git log --oneline -3 && git show --stat --format='%H%n%an%n%ad%n%s' HEAD | head -10
+# NOTE [68]: PLAN.md committed alone as 8543951 at 12:46:03 -0500.
+[69 12:46:56] .venv/bin/python -I -B - <<'PY'
+from pathlib import Path
+S = Path("/private/tmp/claude-501/-Users-raxraja-cellwarpnext-cellwarp/06a76817-fb57-4f76-a113-2919b29eab4a/scratchpad")
+p = Path("analysis/redteam/revision/RESULTS_brief6.md")
+s = p.read_text()
+quote = (S / "amendment1_quote.txt").read_text().rstrip("\n")
+def rep(old, new):
+    global s
+    assert s.count(old) == 1, (s.count(old), old[:80])
+    s = s.replace(old, new)
+
+# 1. file header
+rep('''committed alone as `93820d5` before any
+script here existed. Each section below quotes its rule from `PLAN.md`, gives the gate result and the numbers, and
+ends with one verdict line that names the branch of each rule.''',
+'''committed alone as `93820d5` before any
+script here existed. Amendment 1 to RV16 was committed alone as `8543951`, after both sets of RV16 numbers were
+seen; nothing was rerun after it. Each section below quotes its rule from `PLAN.md`, gives the gate result and the
+numbers, and ends with one verdict line that names the branch of each rule.''')
+
+# 2. the statement at the top of the RV16 section
+rep('''**RV16 is stopped at stop point 4 of the brief: the reading rule gives two answers. Both are set out below and no
+branch is named.**
+
+### Rule (quoted from PLAN.md)
+
+> Data. Gene-space centroids (16,959 genes): the two primary arms; CellHint; the corrected pooled''',
+'''**RV16 stopped at stop point 4 of the brief, because the reading rule as registered gave two answers. The adviser
+then fixed step 1 by amendment 1 to `PLAN.md`. Nothing was rerun: every number below was computed before the
+amendment, both sets are kept, and the verdict at the end applies the rule as amended.**
+
+### Rule (quoted from PLAN.md)
+
+As registered (`93820d5`):
+
+> Data. Gene-space centroids (16,959 genes): the two primary arms; CellHint; the corrected pooled''')
+
+# 3. the amendment, quoted after the registered rule, and what ran in order
+rep('''>   claiming that it measures divergence.
+> The other four measures are tabulated without a rule.
+
+### How it was computed
+
+- **Imported and called unchanged:** `load_primary`, `divergences` and `rho_ci` of the 1b script''',
+'''>   claiming that it measures divergence.
+> The other four measures are tabulated without a rule.
+
+Amendment 1 (`8543951`):
+
+''' + quote + '''
+
+### What ran, in order
+
+1. RV16 ran once, under the rule as registered. Both readings of step 1 were computed for every comparison. On the
+   rule's measure they gave different branches, so the item stopped there and was committed in that state
+   (`a83f38c`), with both sets of numbers and no branch named.
+2. The adviser fixed step 1 by amendment 1 (`8543951`), after both sets of numbers were seen.
+3. Nothing was computed after the amendment. This section was completed with the verdict. The JSON is the one
+   written before the amendment: it holds both readings and the record of the stop, and names no branch.
+
+### How it was computed
+
+- **Imported and called unchanged:** `load_primary`, `divergences` and `rho_ci` of the 1b script''')
+
+# 4. the two readings
+rep('''### Why the rule gives two answers
+''', '''### Why the rule as registered gave two answers
+''')
+rep('''primary pair therefore depends on which types are passed in. PLAN.md does not say which, and the two available
+readings give different branches on the rule's measure.''',
+'''primary pair therefore depends on which types are passed in. PLAN.md as registered did not say which, and the two
+available readings give different branches on the rule's measure. Amendment 1 fixes step 1 as the second of them.''')
+
+# 5. the rule's table
+rep('''| Step 1 taken | Human: CellHint against the pooled human arm | Mouse: Sun2023 against PanSci | Fisher interval excludes zero | Branch this reading would give |''',
+    '''| Step 1 taken | Human: CellHint against the pooled human arm | Mouse: Sun2023 against PanSci | Fisher interval excludes zero | Branch this reading gives |''')
+rep('''| human yes (ρ > 0); mouse no | first |''', '''| human yes (ρ > 0); mouse no | first (not the reading of the rule as amended) |''')
+rep('''| human no; mouse no | second |''', '''| human no; mouse no | **second (the reading amendment 1 fixes)** |''')
+
+# 6. the verdict
+i = s.index("**RV16: stopped at stop point 4 (a rule gives two answers).")
+j = s.index("\n", i)
+old_verdict = s[i:j]
+assert old_verdict.endswith("No branch is named; the adviser rules.**"), old_verdict[-80:]
+new_verdict = ("**RV16: as registered the rule gave two answers and the item stopped (stop point 4); amendment 1 (`8543951`) fixes step 1 on the 14 "
+               "common types of the comparison. Under the rule as amended, on gene-standardized correlation, n = 14 in each species: human ρ = +0.288 "
+               "[−0.319, +0.727] and mouse ρ = +0.429 [−0.167, +0.795]; both Fisher intervals include zero, which is the second branch, as tightened "
+               "by the amendment. The other reading (step 1 once on the 35 types) gives human ρ = +0.596 [+0.060, +0.865] and mouse ρ = +0.244 "
+               "[−0.360, +0.704], an interval that excludes zero in the human baseline. Branch as amended: the manuscript reports both readings with "
+               "their intervals, says that the result depends on the standardization set, and makes no statement that a shared ordering is absent.**")
+s = s.replace(old_verdict, new_verdict)
+p.write_text(s)
+print("RV16 section completed; file lines:", s.count("\n"))
+PY
+.venv/bin/python -I -B /private/tmp/claude-501/-Users-raxraja-cellwarpnext-cellwarp/06a76817-fb57-4f76-a113-2919b29eab4a/scratchpad/check_results_tables.py; echo "tables exit=$?"; .venv/bin/python -I -B /private/tmp/claude-501/-Users-raxraja-cellwarpnext-cellwarp/06a76817-fb57-4f76-a113-2919b29eab4a/scratchpad/check_plan_quotes.py; echo "quotes exit=$?"; git diff --stat
+[70 12:47:04] git add analysis/redteam/revision/RESULTS_brief6.md && git status --porcelain=v1 && git commit -q -m "Revision RV16: verdict under amendment 1 (second branch as amended); both readings kept" && git log --oneline -3 && git show --stat --format='%h %s' HEAD | tail -3
+[71 12:47:12] date '+%Y-%m-%d %H:%M:%S %Z'; (.venv/bin/python -m pytest 2>&1 | tail -1); (.venv/bin/python reproduce/validate.py 2>&1 | grep -E "passed \|"); md5sum -c reproduce/MANUSCRIPT_MD5 2>&1 | grep -c OK; git diff --name-only 6ef2ed1 HEAD -- . ':!analysis/redteam/revision' | wc -l; git diff --stat 6ef2ed1 HEAD -- analysis/redteam/revision/PLAN.md | tail -1; git diff 6ef2ed1 HEAD -- analysis/redteam/revision/PLAN.md | grep -c '^-[^-]'; git diff --stat 94e48ac HEAD | tail -3; shasum -a 256 analysis/redteam/revision/rv16_same_species_baseline.json analysis/redteam/revision/rv16_same_species_baseline.py; git log --oneline -1 -- analysis/redteam/revision/rv16_same_species_baseline.json
+[72 12:47:54] .venv/bin/python -I -B - <<'PY'
+from pathlib import Path
+p = Path("analysis/redteam/revision/RESULTS_brief6.md")
+s = p.read_text()
+def rep(old, new):
+    global s
+    assert s.count(old) == 1, (s.count(old), old[:80])
+    s = s.replace(old, new)
+
+# summary row of RV16
+rep('''| **Stopped (stop point 4): the first reading gives the first branch, the second gives the second. No branch is named** |''',
+    '''| As registered the rule gave two answers (the first reading gives the first branch, the second the second) and the item stopped at stop point 4. **Under amendment 1 (`8543951`), which fixes step 1 on the common types: second branch, as tightened by the amendment** (both readings reported with their intervals; the result depends on the standardization set; no statement that a shared ordering is absent) |''')
+
+# the paragraph on the stop
+i = s.index("**Stopped: RV16.**")
+j = s.index("Nothing else was stopped.", i)
+s = s[:i] + '''**RV16 stopped and has been ruled.** As registered its rule gave two answers (stop point 4), and the item was first
+committed with both sets of numbers and no branch named (`a83f38c`). The adviser's amendment 1 to `PLAN.md`
+(`8543951`, committed alone) fixes step 1 on the types of the comparison; under it the rule gives the second
+branch, as the amendment tightens it. Nothing was rerun; the RV16 section was completed with the verdict
+(`7bb53d6`).
+
+''' + s[j:]
+
+# closing checks
+i = s.index("**Checks after the last change.**")
+j = s.index("**Commits on `plosone-revision`**", i)
+s = s[:i] + '''**Checks after the last change.** Run after the ruling, when every file but this section, the notes and the command
+log was final: `195 passed in 1.67s` (pytest) and `232/232 passed | 0 failed | 0 errors`
+(`reproduce/validate.py`). They are the same as before the first change (`195 passed in 2.28s`, `232/232`) and as
+at the first close of the session, before the ruling (`195 passed in 1.80s`, `232/232`).
+`md5sum -c reproduce/MANUSCRIPT_MD5`: 3 of 3 OK. `git diff 6ef2ed1` outside `analysis/redteam/revision/`: no file
+changed; within it, `PLAN.md` has 94 insertions (the brief 6 block, 80; amendment 1, 14) and no deletion. No
+script and no JSON changed after the ruling. Two further checks of this file against its sources: the 127 table
+rows rebuilt from the three JSON files are all found in it, and its 74 quoted lines are all lines of `PLAN.md`.
+
+''' + s[j:]
+
+# commits table
+rep('''| the commit that adds this section | `IMPLEMENTATION_NOTES_brief6.md`, `COMMANDS_brief6.log`, this section, and one figure of the RV14 verdict line corrected in the third decimal (C after rotation at k = 5 is 0.227, i.e. 0.2275 in the tables; `53c4804` printed 0.228) |''',
+    '''| `94e48ac` | `IMPLEMENTATION_NOTES_brief6.md`, `COMMANDS_brief6.log`, this section as it stood with RV16 stopped, and one figure of the RV14 verdict line corrected in the third decimal (C after rotation at k = 5 is 0.227, i.e. 0.2275 in the tables; `53c4804` printed 0.228) |
+| `8543951` | `PLAN.md` with amendment 1 to RV16, alone |
+| `7bb53d6` | RV16: its results section completed with the amendment and the verdict; no script or JSON changed |
+| the commit that adds these lines | this section, `IMPLEMENTATION_NOTES_brief6.md` and `COMMANDS_brief6.log`, brought up to date after the ruling |''')
+p.write_text(s)
+print("closing section updated; lines:", s.count("\n"))
+PY
+sed -n '/^## Summary, closing checks and commits/,$p' analysis/redteam/revision/RESULTS_brief6.md | cut -c1-200 | tail -32
+# NOTE: after the ruling, files changed with the session's file tools (not shell commands): five passages of
+#   IMPLEMENTATION_NOTES_brief6.md (the stopped items and the ruling; the outside repositories; the checks of the
+#   results file; the log, the zip, the send-back file, the scratch folder and the memory folder), and, in the
+#   session tool's memory folder, the two notes
+#   revision-stop-point-questions.md and readonly-repos-git-no-optional-locks.md with their lines in MEMORY.md.
+# NOTE: shell commands after the ruling that did not go through the logging helper: the three of entries 66 to 68;
+#   the 'cat >>' here-documents that added the continuation header and these closing lines to this log, and a
+#   python here-document that corrected two of these lines before they were run; an
+#   'echo 68 > S/runlog.count' that set the helper's counter past the entries written by hand; a 'tail -n 13
+#   PLAN.md | sed' that wrote the amendment as quoted text to S/amendment1_quote.txt; and three read-only looks
+#   at RESULTS_brief6.md and at this log ('grep -n', 'sed -n', 'git diff ... | grep').
+# NOTE: no git command was run in ~/cellwarp or in the basal-ganglia repository after the ruling.
+# NOTE: entries 73 to 75 are the last commands of the continuation. They were written here before they were run
+#   (the time is the time of writing), so that the log that is committed and zipped already contains them.
+[73 12:49:06] cd /Users/raxraja/cellwarpnext/cellwarp && git add analysis/redteam/revision/RESULTS_brief6.md analysis/redteam/revision/IMPLEMENTATION_NOTES_brief6.md analysis/redteam/revision/COMMANDS_brief6.log && git status --porcelain=v1 && git commit -q -m "Revision brief 6: closing section, notes and command log after the RV16 ruling" && git log --oneline -8
+[74 12:49:06] cd /Users/raxraja/cellwarpnext/cellwarp && [ "$(shasum -a 256 ~/Downloads/revision_brief6_for_adviser.zip | cut -d' ' -f1)" = "b787fd5acf15a67f33c4c9bdae9609ddded8b83ba0bad4406a2a4b09576255ab" ] && echo "THE EARLIER ZIP IS THE ONE THIS SESSION WROTE" && ls "<S>/revision_brief6_for_adviser.zip" 2>/dev/null; (cd analysis/redteam && zip -r -X -q "<S>/revision_brief6_for_adviser.zip" revision -x '*.DS_Store') && diff <(git ls-files analysis/redteam/revision | sed 's|analysis/redteam/||' | sort) <(unzip -Z1 "<S>/revision_brief6_for_adviser.zip" | grep -v '/$' | sort) && echo "NEW ZIP HOLDS EXACTLY THE TRACKED FILES OF THE FOLDER" && mv -f "<S>/revision_brief6_for_adviser.zip" ~/Downloads/revision_brief6_for_adviser.zip && unzip -l ~/Downloads/revision_brief6_for_adviser.zip | tail -2 && shasum -a 256 ~/Downloads/revision_brief6_for_adviser.zip
+[75 12:49:06] cd /Users/raxraja/cellwarpnext/cellwarp && git status --porcelain=v1 --ignored analysis/redteam/revision; git status --porcelain=v1 | wc -l; git status -sb | head -1; git log --oneline -8; git branch --format='%(refname:short) %(objectname:short)'; git ls-files analysis/redteam/revision | wc -l; unzip -Z1 ~/Downloads/revision_brief6_for_adviser.zip | grep -v '/$' | wc -l; diff <(git ls-files analysis/redteam/revision | sed 's|analysis/redteam/||' | sort) <(unzip -Z1 ~/Downloads/revision_brief6_for_adviser.zip | grep -v '/$' | sort) && echo "ZIP HOLDS EXACTLY THE TRACKED FILES OF THE FOLDER"; unzip -p ~/Downloads/revision_brief6_for_adviser.zip revision/PLAN.md | diff - analysis/redteam/revision/PLAN.md && unzip -p ~/Downloads/revision_brief6_for_adviser.zip revision/RESULTS_brief6.md | diff - analysis/redteam/revision/RESULTS_brief6.md && echo "ZIPPED PLAN AND RESULTS EQUAL THE COMMITTED ONES"; .venv/bin/python -m pytest 2>&1 | tail -1; .venv/bin/python reproduce/validate.py 2>&1 | grep -E "passed \|"; md5sum -c reproduce/MANUSCRIPT_MD5 2>&1 | grep -c OK; git diff --name-only 6ef2ed1 HEAD -- . ':!analysis/redteam/revision' | wc -l; git diff 6ef2ed1 HEAD -- analysis/redteam/revision/PLAN.md | grep -c '^-[^-]'; git diff --name-only 94e48ac HEAD

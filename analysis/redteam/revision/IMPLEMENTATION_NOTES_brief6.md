@@ -5,23 +5,35 @@ Session of 2026-11-20 in `~/cellwarpnext/cellwarp`, branch `plosone-revision`.
 
 ## Stopped items
 
-- **RV16 is stopped at stop point 4: its reading rule gives two answers.** The rule is read on gene-standardized
-  correlation. The 1b function `divergences()` standardizes each gene over the centroids it is handed, so the
-  per-type distance of the primary pair (step 1) depends on the set of types passed in, and PLAN.md does not fix
-  that set.
+- **RV16 stopped at stop point 4, because its reading rule as registered gave two answers. It has since been ruled
+  (see the next bullet).** The rule is read on gene-standardized correlation. The 1b function `divergences()`
+  standardizes each gene over the centroids it is handed, so the per-type distance of the primary pair (step 1)
+  depends on the set of types passed in, and PLAN.md as registered did not fix that set.
   - Step 1 taken once on the primary's 35 types, the 14 common types then taken from it: human ρ = +0.596, Fisher
     interval [+0.060, +0.865]; mouse ρ = +0.244, [−0.360, +0.704]. This is the first branch.
   - Step 1 recomputed on the 14 common types of each comparison, as the 1b script and RV10 do: human ρ = +0.288,
     [−0.319, +0.727]; mouse ρ = +0.429, [−0.167, +0.795]. This is the second branch.
-  - Both readings are computed for every comparison and are in `rv16_same_species_baseline.json` and in the
-    results file. No branch is named. The script, the JSON and the section were committed with the stop recorded
-    (`a83f38c`), so that the adviser has the numbers. A ruling settles which reading the manuscript follows; it
-    needs no new computation.
+  - Both readings were computed for every comparison and are in `rv16_same_species_baseline.json` and in the
+    results file. At the stop no branch was named. The script, the JSON and the section were committed with the
+    stop recorded (`a83f38c`), so that the adviser had the numbers.
+- **The ruling on RV16.** It came back the same day as amendment 1 to `PLAN.md`, written by the adviser after both
+  sets of numbers were seen, and was committed alone (`8543951`): step 1 is computed on the types of the
+  comparison (the 14 common types). Under it both intervals include zero, which is the second branch, and the
+  amendment tightens that branch (both readings are reported with their intervals, the result is said to depend
+  on the standardization set, and no statement is made that a shared ordering is absent).
+  - As the ruling orders, nothing was rerun. The amendment was taken from the ruling as pasted (cached at
+    `~/.claude/paste-cache/eba285edaffcb99f.txt`, lines 13 to 25) and appended with `sed`; a `diff` against the
+    ruling is empty and the text above it is unchanged (14 insertions, no deletion).
+  - The RV16 section of the results file was completed with the amendment, the order of events and the verdict
+    (`7bb53d6`). Both sets of numbers are kept.
+  - **The RV16 JSON was not regenerated.** It is the file written before the amendment: it holds both readings,
+    the branch each gives and the record of the stop, and it names no branch. The branch as amended is stated in
+    the results file only. The script's docstring likewise describes the rule as it stood when the script ran.
 - **RV15 was run after RV16 stopped.** The brief says "stop and ask" where a rule gives two answers, and says
   "stop that item, report, carry on with the others" only for a failed gate. I stopped RV16 and carried on with
   RV15, because RV15 reads nothing from RV16 and its rule and gate were fixed before either ran. The question was
-  put in the session's chat as soon as it arose, before RV15 started. If the adviser reads stop point 4 as
-  stopping the whole session, this is the departure.
+  put in the session's chat as soon as it arose, before RV15 started. The adviser's ruling says that this was
+  right.
 - Nothing else was stopped: Step 0 passed, both gates passed, and no run reached 20 GiB of resident memory (8.5 GiB
   at most; see RV15 for the macOS footprint figure, which reached 19.7 GiB).
 - No existing file of this clone was edited, moved or deleted, apart from the one append to `PLAN.md` that the
@@ -173,7 +185,8 @@ Session of 2026-11-20 in `~/cellwarpnext/cellwarp`, branch `plosone-revision`.
 
 - **Results file.** Tables were printed from the JSON files by the scratch printers and pasted; the smaller ones
   were typed from the same output. Two closing checks are in the log: 127 table rows rebuilt from the three JSON
-  files are all found in the file, and its 63 quoted lines are all lines of `PLAN.md`. One figure in prose was
+  files are all found in the file, and its quoted lines (63 at the first close, 74 with the amendment) are all
+  lines of `PLAN.md`. Both checks were run again after the RV16 section was completed. One figure in prose was
   wrong in the RV14 commit and is corrected in the last commit: C after rotation at k = 5 is 0.227 (0.2275 in the
   tables), where the RV14 verdict line had 0.228.
 - **Files that changed in the clone outside `analysis/redteam/revision/` and `data/revision/`** (a `find` for
@@ -188,7 +201,9 @@ Session of 2026-11-20 in `~/cellwarpnext/cellwarp`, branch `plosone-revision`.
   - In the basal-ganglia repository no file changed (`.git/index` still carries its August date); only the
     modification time of the `.git` directory moved, from a lock file created and removed. It is clean at
     `bf562d2`.
-  - Later reads of both use `git --no-optional-locks`.
+  - Both were read once more at the first close of the session, with `git --no-optional-locks`. With the ruling
+    the adviser asked that no git command be run in `~/cellwarp` for the rest of this work. None has been run
+    there since, and none in the basal-ganglia repository either.
 - **New data, all under `data/revision/`:** `rv14/` (the Census obs of the primary cells, two CSV files of 6 MB,
   and logs), `rv15/` (the three files of sums, 157 MB, the run records and logs), `rv16/` (the Mouse Cell Atlas
   centroids, 4.6 MB, and a log). Nothing was downloaded apart from the Census obs.
@@ -201,11 +216,22 @@ Session of 2026-11-20 in `~/cellwarpnext/cellwarp`, branch `plosone-revision`.
   log as a NOTE line, at the next entry or in the list at its end. Background commands carry their start time.
   `*.log` is git-ignored here; the log was added with `git add -f`, and `.gitignore` was not touched. The last
   entries (the final commit, the zip, the closing verification) were written into the log before they ran.
-- **Scratch.** The session's scratch folder holds the logging helper and its counter, the copy of `PLAN.md` used
-  for the Step 0 diff, the three table printers, the two closing checkers, the one-pair test driver and its
-  output, and the RV15 rule text as taken from `PLAN.md`.
-- **Memory folder of the session tool.** One note was added, on reading other repositories with
-  `git --no-optional-locks`. The note on how to raise a ruling was read and left as it is.
+  - **The log has two closes.** Entries 63 to 65 closed the session with RV16 stopped. The ruling reopened it:
+    entries 66 to 68 (the amendment and its commit) were run before anything was added to the log, so that
+    `PLAN.md` was the only changed file at that commit, and were written in from the session record; the entries
+    after them go through the helper again, and the last three were again written in before they ran.
+- **The zip was built twice,** at the first close and again after the ruling. The second replaces the first under
+  the same name in `~/Downloads`; before it was replaced the first was checked to be the file this session had
+  written (sha256 `b787fd5a…576255ab`).
+- **The chat summary of the first close** was, at the user's request, written to a file in the scratch folder and
+  shown in Finder. That file is outside the repository.
+- **Scratch.** The session's scratch folder holds the logging helper and its counter, the copies of `PLAN.md` used
+  for the two append checks, the three table printers, the two closing checkers, the one-pair test driver and its
+  output, the RV15 rule text and the amendment as taken from `PLAN.md`, and the send-back texts.
+- **Memory folder of the session tool.** One note was added at the first close, on reading other repositories with
+  `git --no-optional-locks`. After the ruling it was brought up to date with the adviser's request (no git
+  command in `~/cellwarp`), and the note on how to raise a ruling was given one addition (that carrying on with
+  an independent item after a stop was confirmed as right).
 - **What the adviser may want to know that no item asked for.**
   - RV14: the ribosomal count under B is 13, below the rule's threshold of 18, and the rule reads A and C only.
     Dropping the small donor groups alone takes the unadjusted count from 25 to 20, and the rank-1 gene itself is

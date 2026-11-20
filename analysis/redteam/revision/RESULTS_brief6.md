@@ -684,24 +684,26 @@ allocator regions, 9.1G of it swapped). It stayed below 20 GiB as well, by 0.3 G
 | Item | Gate | Result | Branch of the rule |
 |---|---|---|---|
 | RV14, primary pair | passed: the unadjusted statistics on all 35 types are bit-for-bit RV4's | k = 5, S before / after, every p at the floor: A 0.454 / 0.219; B 0.475 / 0.235; C 0.442 / 0.227 (unadjusted 0.483 / 0.230). 35 of 35 types kept under B and C; cells kept 57,539 of 62,708 human and 50,499 of 59,745 mouse. Ribosomal rank-1 drivers: 25 unadjusted, 23 (A), 13 (B), 20 (C) | Orientation claim: first branch, stays as written. Ribosomal caveat: second branch, the adjustment does not remove it (the rule reads A and C). k = 1: the existing caveat stays (after rotation p = 0.99, 0.96, 0.96) |
-| RV16, same-species baseline | none; control passed (the stored 1b cross-atlas values are reproduced) | Gene-standardized correlation, n = 14 per species. Step 1 once on the 35 types: human ρ = +0.596 [+0.060, +0.865], mouse +0.244 [−0.360, +0.704]. Step 1 recomputed on the 14 common types: human +0.288 [−0.319, +0.727], mouse +0.429 [−0.167, +0.795] | **Stopped (stop point 4): the first reading gives the first branch, the second gives the second. No branch is named** |
+| RV16, same-species baseline | none; control passed (the stored 1b cross-atlas values are reproduced) | Gene-standardized correlation, n = 14 per species. Step 1 once on the 35 types: human ρ = +0.596 [+0.060, +0.865], mouse +0.244 [−0.360, +0.704]. Step 1 recomputed on the 14 common types: human +0.288 [−0.319, +0.727], mouse +0.429 [−0.167, +0.795] | As registered the rule gave two answers (the first reading gives the first branch, the second the second) and the item stopped at stop point 4. **Under amendment 1 (`8543951`), which fixes step 1 on the common types: second branch, as tightened by the amendment** (both readings reported with their intervals; the result depends on the standardization set; no statement that a shared ordering is absent) |
 | RV15, basal ganglia | passed: mean S, null means, p and rank-1 drivers on the full type sets equal RV6's exactly, three pairs and both weightings | Types kept under B and C: 47, 46, 47 (L3(b): 47, 46, 47). Unscaled, k = 5, S before / after, every p at the floor: Human–Macaque A 0.594 / 0.457, B 0.678 / 0.499, C 0.627 / 0.477; Human–Marmoset 0.559 / 0.352, 0.648 / 0.384, 0.583 / 0.362; Macaque–Marmoset 0.527 / 0.375, 0.602 / 0.434, 0.563 / 0.404. Ribosomal rank-1 drivers: 0 in every version | The replication holds in 3 of 3 pairs under A, under B and under C; no pair is named; the abstract's replication sentence is unchanged by this test |
 
-**Stopped: RV16.** The ruling it needs: whether the per-type cross-species distance of step 1 is the one computed
-once on the primary's 35 types (each type then has one distance, whatever it is compared with), or the one
-recomputed on the common types of each comparison (as the 1b script and RV10 compute the pooled-pair values the
-rule's measure was chosen on). Both sets of numbers are in the RV16 section and its JSON; neither needs a rerun.
+**RV16 stopped and has been ruled.** As registered its rule gave two answers (stop point 4), and the item was first
+committed with both sets of numbers and no branch named (`a83f38c`). The adviser's amendment 1 to `PLAN.md`
+(`8543951`, committed alone) fixes step 1 on the types of the comparison; under it the rule gives the second
+branch, as the amendment tightens it. Nothing was rerun; the RV16 section was completed with the verdict
+(`7bb53d6`).
 
 Nothing else was stopped. Step 0 passed, both gates passed, and no run reached 20 GiB of resident memory (the
 largest was 8.5 GiB; the macOS footprint figure of the RV15 streaming runs reached 19.7 GiB, see RV15).
 
-**Checks after the last change.** Run after every analysis file was final: `195 passed in 1.80s` (pytest) and
-`232/232 passed | 0 failed | 0 errors` (`reproduce/validate.py`), the same as before the first change
-(`195 passed in 2.28s`, `232/232`). `md5sum -c reproduce/MANUSCRIPT_MD5`: 3 of 3 OK.
-`git diff 6ef2ed1` outside `analysis/redteam/revision/`: no file changed; within it, `PLAN.md` has 80
-insertions and no deletion. Only this section, `IMPLEMENTATION_NOTES_brief6.md` and the command log were written
-after these checks. Two further checks of this file against its sources: the 127 table rows rebuilt from the three
-JSON files are all found in it, and its 63 quoted lines are all lines of `PLAN.md`.
+**Checks after the last change.** Run after the ruling, when every file but this section, the notes and the command
+log was final: `195 passed in 1.67s` (pytest) and `232/232 passed | 0 failed | 0 errors`
+(`reproduce/validate.py`). They are the same as before the first change (`195 passed in 2.28s`, `232/232`) and as
+at the first close of the session, before the ruling (`195 passed in 1.80s`, `232/232`).
+`md5sum -c reproduce/MANUSCRIPT_MD5`: 3 of 3 OK. `git diff 6ef2ed1` outside `analysis/redteam/revision/`: no file
+changed; within it, `PLAN.md` has 94 insertions (the brief 6 block, 80; amendment 1, 14) and no deletion. No
+script and no JSON changed after the ruling. Two further checks of this file against its sources: the 127 table
+rows rebuilt from the three JSON files are all found in it, and its 74 quoted lines are all lines of `PLAN.md`.
 
 **Commits on `plosone-revision`** (local; no push, no tag, no rebase):
 
@@ -711,4 +713,7 @@ JSON files are all found in it, and its 63 quoted lines are all lines of `PLAN.m
 | `53c4804` | RV14: script, JSON, results section |
 | `a83f38c` | RV16: script, JSON, results section, recorded as stopped |
 | `5bc4a54` | RV15: script, JSON, results section |
-| the commit that adds this section | `IMPLEMENTATION_NOTES_brief6.md`, `COMMANDS_brief6.log`, this section, and one figure of the RV14 verdict line corrected in the third decimal (C after rotation at k = 5 is 0.227, i.e. 0.2275 in the tables; `53c4804` printed 0.228) |
+| `94e48ac` | `IMPLEMENTATION_NOTES_brief6.md`, `COMMANDS_brief6.log`, this section as it stood with RV16 stopped, and one figure of the RV14 verdict line corrected in the third decimal (C after rotation at k = 5 is 0.227, i.e. 0.2275 in the tables; `53c4804` printed 0.228) |
+| `8543951` | `PLAN.md` with amendment 1 to RV16, alone |
+| `7bb53d6` | RV16: its results section completed with the amendment and the verdict; no script or JSON changed |
+| the commit that adds these lines | this section, `IMPLEMENTATION_NOTES_brief6.md` and `COMMANDS_brief6.log`, brought up to date after the ruling |
