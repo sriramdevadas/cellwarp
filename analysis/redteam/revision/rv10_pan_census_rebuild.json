@@ -1,0 +1,6586 @@
+{
+ "test": "RV10",
+ "title": "pan-Census from raw counts",
+ "script": "analysis/redteam/revision/rv10_pan_census_rebuild.py",
+ "date": "2026-11-20 06:27:39 EST",
+ "deposited_script": {
+  "path": "analysis/census_replication/02_run_replication.py",
+  "sha256": "97709beeb25a4d3a6e2f2d99abef064206cf6c0cb3ba98b698015b65bda39125",
+  "used_unchanged": "constants; filter_orthologs (lines 174-249)",
+  "mirrored": "load_and_filter 72-103, process_species 106-171, main 257-311 and 320-328"
+ },
+ "environment": {
+  "python": "3.12.13",
+  "numpy": "2.4.3",
+  "pandas": "2.3.3",
+  "scipy": "1.17.1"
+ },
+ "downloads": [
+  {
+   "url": "https://datasets.cellxgene.cziscience.com/0f1d964f-af91-4a44-b834-c816242ae74b.h5ad",
+   "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv10/h5ad/7b6bab5a-f9c4-4a56-9ed4-3b9079b14867.h5ad",
+   "bytes": 2281443129,
+   "sha256": "c2dffadb2a54208473bf7a323b286642ea82fd3179d709f000aadb86c78a3995",
+   "head_response": {
+    "content-type": "binary/octet-stream",
+    "content-length": "2281443129",
+    "last-modified": "Mon, 20 Oct 2025 18:19:30 GMT",
+    "etag": "\"3ef664e9cd05f50db88a452ca544c20e-272\""
+   },
+   "started": "2026-11-20 05:58:52 EST",
+   "seconds": 90.7,
+   "finished": "2026-11-20 06:00:23 EST",
+   "note": "Mus musculus; Mouse -- all cells; dataset_version_id 0f1d964f-af91-4a44-b834-c816242ae74b (pan_census_manifest.csv)",
+   "bytes_equal_content_length": true
+  },
+  {
+   "url": "https://datasets.cellxgene.cziscience.com/266e302b-3f58-49bb-bad8-9d12963973ea.h5ad",
+   "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv10/h5ad/58b01044-c5e5-4b0f-8a2d-6ebf951e01ff.h5ad",
+   "bytes": 1049316245,
+   "sha256": "4a53d7711ae1b57ebc326b82a7059f0705372c9ce4f114ec8e3f676ca81e85c2",
+   "head_response": {
+    "content-type": "binary/octet-stream",
+    "content-length": "1049316245",
+    "last-modified": "Mon, 20 Oct 2025 22:02:20 GMT",
+    "etag": "\"51ef68f5551801c72a899aa2b5bb6c45-126\""
+   },
+   "started": "2026-11-20 05:58:11 EST",
+   "seconds": 40.5,
+   "finished": "2026-11-20 05:58:52 EST",
+   "note": "Mus musculus; A scRNA-seq atlas of immune cells at the CNS borders; dataset_version_id 266e302b-3f58-49bb-bad8-9d12963973ea (pan_census_manifest.csv)",
+   "bytes_equal_content_length": true
+  },
+  {
+   "url": "https://datasets.cellxgene.cziscience.com/c3fb3c96-981f-422c-bfd0-1651cee7e2c0.h5ad",
+   "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv10/h5ad/4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670.h5ad",
+   "bytes": 3582212453,
+   "sha256": "9011410c1d9280be3f2a7398c8c0f8aa243686e703b0dc1b91551ac5ae7b0582",
+   "head_response": {
+    "content-type": "binary/octet-stream",
+    "content-length": "3582212453",
+    "last-modified": "Mon, 20 Oct 2025 17:58:02 GMT",
+    "etag": "\"1051f3e1ec3cde97716f7af17d10ba8b-428\""
+   },
+   "started": "2026-11-20 06:03:39 EST",
+   "seconds": 143.2,
+   "finished": "2026-11-20 06:06:03 EST",
+   "note": "Mus musculus; mouse_limb_scRNAseq; dataset_version_id c3fb3c96-981f-422c-bfd0-1651cee7e2c0 (pan_census_manifest.csv)",
+   "bytes_equal_content_length": true
+  },
+  {
+   "url": "https://datasets.cellxgene.cziscience.com/6903db70-02fc-4a83-b98f-672a053c8cc8.h5ad",
+   "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv10/h5ad/a2da8d7b-54a8-47d1-a0d3-aafcd0535f00.h5ad",
+   "bytes": 1447176016,
+   "sha256": "db2278b4f23b1560ecaca0a94eae769fbd3fe9c10631eda1b0b1eb08b1947fc6",
+   "head_response": {
+    "content-type": "binary/octet-stream",
+    "content-length": "1447176016",
+    "last-modified": "Tue, 21 Oct 2025 00:56:49 GMT",
+    "etag": "\"9e1a55e116b02300df2413d8be853fc7-173\""
+   },
+   "started": "2026-11-20 06:00:23 EST",
+   "seconds": 55.9,
+   "finished": "2026-11-20 06:01:19 EST",
+   "note": "Mus musculus; A Single-Cell Atlas of Mouse White Adipose Tissue; dataset_version_id 6903db70-02fc-4a83-b98f-672a053c8cc8 (pan_census_manifest.csv)",
+   "bytes_equal_content_length": true
+  },
+  {
+   "url": "https://datasets.cellxgene.cziscience.com/2ab199f4-8b57-4ecf-827d-ac23819446b1.h5ad",
+   "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv10/h5ad/731e0ae7-e600-470f-a6dc-8c35c28d6c3d.h5ad",
+   "bytes": 315996608,
+   "sha256": "283ec1f55abaf45888e42e71eead60609ddec428611018fa12e7f1a3345355a2",
+   "head_response": {
+    "content-type": "binary/octet-stream",
+    "content-length": "315996608",
+    "last-modified": "Tue, 21 Oct 2025 01:41:33 GMT",
+    "etag": "\"053699e4f83a14be5e34d3fa6dca7ecf-38\""
+   },
+   "started": "2026-11-20 05:55:26 EST",
+   "seconds": 11.4,
+   "finished": "2026-11-20 05:55:38 EST",
+   "note": "Mus musculus; Mouse perinatal heart maturation scRNA-seq; dataset_version_id 2ab199f4-8b57-4ecf-827d-ac23819446b1 (pan_census_manifest.csv)",
+   "bytes_equal_content_length": true
+  },
+  {
+   "url": "https://datasets.cellxgene.cziscience.com/5d0145c4-d9f4-4938-80fb-387c84cb8cbb.h5ad",
+   "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv10/h5ad/047d57f2-4d14-45de-aa98-336c6f583750.h5ad",
+   "bytes": 740626048,
+   "sha256": "b77fc6be2d00718c2a067066ae82efd9e2a9bc052a70776371b76e9bd744ffe5",
+   "head_response": {
+    "content-type": "binary/octet-stream",
+    "content-length": "740626048",
+    "last-modified": "Mon, 20 Oct 2025 16:46:51 GMT",
+    "etag": "\"ed4d5bfccf953d8f70d6977b1cb11433-89\""
+   },
+   "started": "2026-11-20 05:55:38 EST",
+   "seconds": 42.5,
+   "finished": "2026-11-20 05:56:20 EST",
+   "note": "Mus musculus; Developmental single-cell atlas of the murine lung; dataset_version_id 5d0145c4-d9f4-4938-80fb-387c84cb8cbb (pan_census_manifest.csv)",
+   "bytes_equal_content_length": true
+  },
+  {
+   "url": "https://datasets.cellxgene.cziscience.com/ecf3b34d-161f-4ad9-986b-124579babfe1.h5ad",
+   "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv10/h5ad/6c6b4c47-096d-4084-97e7-714ee10c556c.h5ad",
+   "bytes": 2002615820,
+   "sha256": "3a1e00a5ec333fadb7b9cacf3d35b9b524d685b0837dfe64c7ac792c4e0139a4",
+   "head_response": {
+    "content-type": "binary/octet-stream",
+    "content-length": "2002615820",
+    "last-modified": "Mon, 20 Oct 2025 15:55:58 GMT",
+    "etag": "\"f72d885d2aea6cc307257a0af8ff8059-239\""
+   },
+   "started": "2026-11-20 06:01:20 EST",
+   "seconds": 78.8,
+   "finished": "2026-11-20 06:02:38 EST",
+   "note": "Mus musculus; Time-resolved single-cell analysis of Brca1 associated mammary tumourigenesis reveals aberrant differentiation of luminal progenitors; dataset_version_id ecf3b34d-161f-4ad9-986b-124579babfe1 (pan_census_manifest.csv)",
+   "bytes_equal_content_length": true
+  },
+  {
+   "url": "https://datasets.cellxgene.cziscience.com/49243c50-bf0c-4b10-87f8-55ec9f455399.h5ad",
+   "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv10/h5ad/49e4ffcc-5444-406d-bdee-577127404ba8.h5ad",
+   "bytes": 4072839821,
+   "sha256": "d7bb59691cc108d4cb3e41bf1056d54b44fbde307bc034b1879f4d9586f3af99",
+   "head_response": {
+    "content-type": "binary/octet-stream",
+    "content-length": "4072839821",
+    "last-modified": "Tue, 21 Oct 2025 05:21:23 GMT",
+    "etag": "\"db10e181c171dfdcef93383c2517d5b9-486\""
+   },
+   "started": "2026-11-20 06:06:03 EST",
+   "seconds": 163.8,
+   "finished": "2026-11-20 06:08:47 EST",
+   "note": "Mus musculus; Mouse pancreatic islet scRNA-seq atlas across sexes, ages, and stress conditions including diabetes; dataset_version_id 49243c50-bf0c-4b10-87f8-55ec9f455399 (pan_census_manifest.csv)",
+   "bytes_equal_content_length": true
+  },
+  {
+   "url": "https://datasets.cellxgene.cziscience.com/7797cff2-2490-4976-90ec-abf564c52124.h5ad",
+   "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv10/h5ad/25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5.h5ad",
+   "bytes": 1560703815,
+   "sha256": "85ea20b41895f1e5156ec788ad71049ceee7d72049d967a49c4dc86fb692bddf",
+   "head_response": {
+    "content-type": "binary/octet-stream",
+    "content-length": "1560703815",
+    "last-modified": "Mon, 20 Oct 2025 17:54:52 GMT",
+    "etag": "\"efca67d123b84d4f70554f4fe98aeb25-187\""
+   },
+   "started": "2026-11-20 06:02:39 EST",
+   "seconds": 60.0,
+   "finished": "2026-11-20 06:03:39 EST",
+   "note": "Mus musculus; Multi-omic and spatial analysis of mouse kidneys highlights sex-specific differences in gene regulation across the lifespan; dataset_version_id 7797cff2-2490-4976-90ec-abf564c52124 (pan_census_manifest.csv)",
+   "bytes_equal_content_length": true
+  },
+  {
+   "url": "https://datasets.cellxgene.cziscience.com/74c3403a-451c-4a62-84e0-d8a8e45c7ea7.h5ad",
+   "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv10/h5ad/2adb1f8a-a6b1-4909-8ee8-484814e2d4bf.h5ad",
+   "bytes": 1401762034,
+   "sha256": "7ff94a1b0e50f2a713fe6529979b56ff5d5e20fe9c600f48cc92c33cfd86126e",
+   "head_response": {
+    "content-type": "binary/octet-stream",
+    "content-length": "1401762034",
+    "last-modified": "Mon, 20 Oct 2025 12:30:14 GMT",
+    "etag": "\"dc4b508b30cb632441e78449fd301932-168\""
+   },
+   "started": "2026-11-20 06:08:48 EST",
+   "seconds": 58.5,
+   "finished": "2026-11-20 06:09:46 EST",
+   "note": "Homo sapiens; Construction of a human cell landscape at single-cell level; dataset_version_id 74c3403a-451c-4a62-84e0-d8a8e45c7ea7 (pan_census_manifest.csv)",
+   "bytes_equal_content_length": true
+  },
+  {
+   "url": "https://datasets.cellxgene.cziscience.com/861b6b12-f9c9-4434-8d09-695a5156ce23.h5ad",
+   "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv10/h5ad/b61a921b-7fa3-4b42-b455-aaaf32447920.h5ad",
+   "bytes": 1234326650,
+   "sha256": "c602a71467666242953b097cfd9983e1b67ccaf97655dcfcd5e4b608758c921f",
+   "head_response": {
+    "content-type": "binary/octet-stream",
+    "content-length": "1234326650",
+    "last-modified": "Tue, 21 Oct 2025 03:11:16 GMT",
+    "etag": "\"13f34d8624305f212ba8610253694c06-148\""
+   },
+   "started": "2026-11-20 05:57:14 EST",
+   "seconds": 56.4,
+   "finished": "2026-11-20 05:58:11 EST",
+   "note": "Homo sapiens; A Unique Cellular Organization of Human Distal Airways and Its Disarray in Chronic Obstructive Pulmonary Disease; dataset_version_id 861b6b12-f9c9-4434-8d09-695a5156ce23 (pan_census_manifest.csv)",
+   "bytes_equal_content_length": true
+  },
+  {
+   "url": "https://datasets.cellxgene.cziscience.com/4eb0a1aa-216c-4f22-93ab-85e95ed70cbb.h5ad",
+   "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv10/h5ad/fd072bc3-2dfb-46f8-b4e3-467cb3223182.h5ad",
+   "bytes": 9670156174,
+   "sha256": "34f96fa84c5b908270921570f48ac97ac1653a0cc84f01a12026e19606d66337",
+   "head_response": {
+    "content-type": "binary/octet-stream",
+    "content-length": "9670156174",
+    "last-modified": "Mon, 20 Oct 2025 13:34:47 GMT",
+    "etag": "\"704bad6f3b1f1c08b02243a4bf75f922-1153\""
+   },
+   "started": "2026-11-20 06:14:19 EST",
+   "seconds": 372.9,
+   "finished": "2026-11-20 06:20:32 EST",
+   "note": "Homo sapiens; Full dataset of single-cell RNA-seq profiles from 9 developmental tissues across gestation (4-17 pcw); dataset_version_id 4eb0a1aa-216c-4f22-93ab-85e95ed70cbb (pan_census_manifest.csv)",
+   "bytes_equal_content_length": true
+  },
+  {
+   "url": "https://datasets.cellxgene.cziscience.com/111d6e7d-d3d2-48fd-907a-4d3f8c77ee93.h5ad",
+   "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv10/h5ad/37b21763-7f0f-41ae-9001-60bad6e2841d.h5ad",
+   "bytes": 853163206,
+   "sha256": "6fc93ce67b3460d664c5b012c41a88685ef3f1360b99004be35b36ac9ff3f1f6",
+   "head_response": {
+    "content-type": "binary/octet-stream",
+    "content-length": "853163206",
+    "last-modified": "Tue, 21 Oct 2025 07:04:14 GMT",
+    "etag": "\"e2a5c0d1394da74adc235f44179b67da-102\""
+   },
+   "started": "2026-11-20 05:56:21 EST",
+   "seconds": 52.7,
+   "finished": "2026-11-20 05:57:14 EST",
+   "note": "Homo sapiens; Multiomics single-cell analysis of human pancreatic islets reveals novel cellular states in health and type 1 diabetes; dataset_version_id 111d6e7d-d3d2-48fd-907a-4d3f8c77ee93 (pan_census_manifest.csv)",
+   "bytes_equal_content_length": true
+  },
+  {
+   "url": "https://datasets.cellxgene.cziscience.com/93e79982-3df1-4ae8-b3dc-f4cbe469517f.h5ad",
+   "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv10/h5ad/ee195b7d-184d-4dfa-9b1c-51a7e601ac11.h5ad",
+   "bytes": 35087631,
+   "sha256": "93f8888902b6d4576a24c9b9798d50f359851243c27123d7ec8e5491d8326361",
+   "head_response": {
+    "content-type": "binary/octet-stream",
+    "content-length": "35087631",
+    "last-modified": "Tue, 21 Oct 2025 04:15:34 GMT",
+    "etag": "\"cc5b9e17ec6fd442b3ae0f85fb70e0a6-5\""
+   },
+   "started": "2026-11-20 05:55:23 EST",
+   "seconds": 2.8,
+   "finished": "2026-11-20 05:55:26 EST",
+   "note": "Homo sapiens; Adult duodenum; dataset_version_id 93e79982-3df1-4ae8-b3dc-f4cbe469517f (pan_census_manifest.csv)",
+   "bytes_equal_content_length": true
+  },
+  {
+   "url": "https://datasets.cellxgene.cziscience.com/9de5d490-b221-4529-875d-91d8b5c321e2.h5ad",
+   "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv10/h5ad/65badd7a-9262-4fd1-9ce2-eb5dc0ca8039.h5ad",
+   "bytes": 6890911866,
+   "sha256": "2815e0f14a8df840d95eb76aade9c62037a2b85e69fc35c36aafd110ab3afae5",
+   "head_response": {
+    "content-type": "binary/octet-stream",
+    "content-length": "6890911866",
+    "last-modified": "Mon, 20 Oct 2025 22:16:22 GMT",
+    "etag": "\"fbf445145cc5eb91f89bf4c89e1fe369-822\""
+   },
+   "started": "2026-11-20 06:09:47 EST",
+   "seconds": 272.2,
+   "finished": "2026-11-20 06:14:19 EST",
+   "note": "Homo sapiens; DCM/ACM heart cell atlas: All cells; dataset_version_id 9de5d490-b221-4529-875d-91d8b5c321e2 (pan_census_manifest.csv)",
+   "bytes_equal_content_length": true
+  }
+ ],
+ "step1_files_by_content": [
+  {
+   "species": "mouse",
+   "file": "7b6bab5a-f9c4-4a56-9ed4-3b9079b14867.h5ad",
+   "dataset_title": "Mouse -- all cells",
+   "bytes": 2281443129,
+   "above_5GB_limit_of_02d": false,
+   "cells": 194315,
+   "genes": 22728,
+   "X_storage": "csr_matrix",
+   "X_dtype": "float32",
+   "X_share_integer": 1.5829226063246438e-07,
+   "X_maximum": 16.732805252075195,
+   "X_is_counts": false,
+   "raw_exists": true,
+   "raw_share_integer": 1.0,
+   "raw_maximum": 43584.0,
+   "raw_is_counts": true,
+   "what_X_holds": "X = log base 2 of (1 + count x a per-cell factor); the factor times the cell's raw total has median 8,949",
+   "features_filtered_in_X": 0,
+   "counts_source_for_the_corrected_run": "raw.X"
+  },
+  {
+   "species": "mouse",
+   "file": "58b01044-c5e5-4b0f-8a2d-6ebf951e01ff.h5ad",
+   "dataset_title": "A scRNA-seq atlas of immune cells at the CNS borders",
+   "bytes": 1049316245,
+   "above_5GB_limit_of_02d": false,
+   "cells": 130908,
+   "genes": 25069,
+   "X_storage": "csr_matrix",
+   "X_dtype": "float32",
+   "X_share_integer": 0.0,
+   "X_maximum": 8.825533866882324,
+   "X_is_counts": false,
+   "raw_exists": true,
+   "raw_share_integer": 1.0,
+   "raw_maximum": 11542.0,
+   "raw_is_counts": true,
+   "what_X_holds": "X = log base e of (1 + count x a per-cell factor); the factor times the cell's raw total has median 9,856",
+   "features_filtered_in_X": 4774,
+   "counts_source_for_the_corrected_run": "raw.X"
+  },
+  {
+   "species": "mouse",
+   "file": "4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670.h5ad",
+   "dataset_title": "mouse_limb_scRNAseq",
+   "bytes": 3582212453,
+   "above_5GB_limit_of_02d": false,
+   "cells": 215067,
+   "genes": 24406,
+   "X_storage": "csr_matrix",
+   "X_dtype": "float32",
+   "X_share_integer": 1.4102188305997743e-09,
+   "X_maximum": 8.821245193481445,
+   "X_is_counts": false,
+   "raw_exists": true,
+   "raw_share_integer": 1.0,
+   "raw_maximum": 21283.0,
+   "raw_is_counts": true,
+   "what_X_holds": "X = log base e of (1 + count x a per-cell factor); the factor times the cell's raw total has median 9,994",
+   "features_filtered_in_X": 0,
+   "counts_source_for_the_corrected_run": "raw.X"
+  },
+  {
+   "species": "mouse",
+   "file": "a2da8d7b-54a8-47d1-a0d3-aafcd0535f00.h5ad",
+   "dataset_title": "A Single-Cell Atlas of Mouse White Adipose Tissue",
+   "bytes": 1447176016,
+   "above_5GB_limit_of_02d": false,
+   "cells": 197721,
+   "genes": 24551,
+   "X_storage": "csr_matrix",
+   "X_dtype": "float32",
+   "X_share_integer": 0.0,
+   "X_maximum": 8.782833099365234,
+   "X_is_counts": false,
+   "raw_exists": true,
+   "raw_share_integer": 1.0,
+   "raw_maximum": 7775.0,
+   "raw_is_counts": true,
+   "what_X_holds": "X = log base e of (1 + count x a per-cell factor); the factor times the cell's raw total has median 9,905",
+   "features_filtered_in_X": 0,
+   "counts_source_for_the_corrected_run": "raw.X"
+  },
+  {
+   "species": "mouse",
+   "file": "731e0ae7-e600-470f-a6dc-8c35c28d6c3d.h5ad",
+   "dataset_title": "Mouse perinatal heart maturation scRNA-seq",
+   "bytes": 315996608,
+   "above_5GB_limit_of_02d": false,
+   "cells": 49769,
+   "genes": 22965,
+   "X_storage": "csr_matrix",
+   "X_dtype": "float32",
+   "X_share_integer": 0.0,
+   "X_maximum": 7.588233470916748,
+   "X_is_counts": false,
+   "raw_exists": true,
+   "raw_share_integer": 1.0,
+   "raw_maximum": 822.0,
+   "raw_is_counts": true,
+   "what_X_holds": "X = log base e of (1 + count x a per-cell factor); the factor times the cell's raw total has median 9,992",
+   "features_filtered_in_X": 0,
+   "counts_source_for_the_corrected_run": "raw.X"
+  },
+  {
+   "species": "mouse",
+   "file": "047d57f2-4d14-45de-aa98-336c6f583750.h5ad",
+   "dataset_title": "Developmental single-cell atlas of the murine lung",
+   "bytes": 740626048,
+   "above_5GB_limit_of_02d": false,
+   "cells": 67794,
+   "genes": 22073,
+   "X_storage": "csr_matrix",
+   "X_dtype": "float32",
+   "X_share_integer": 4.644675103193663e-06,
+   "X_maximum": 12.646158218383789,
+   "X_is_counts": false,
+   "raw_exists": true,
+   "raw_share_integer": 1.0,
+   "raw_maximum": 13859.0,
+   "raw_is_counts": true,
+   "what_X_holds": "X = log base 2 of (1 + count x a per-cell factor); the factor times the cell's raw total has median 9,979",
+   "features_filtered_in_X": 0,
+   "counts_source_for_the_corrected_run": "raw.X"
+  },
+  {
+   "species": "mouse",
+   "file": "6c6b4c47-096d-4084-97e7-714ee10c556c.h5ad",
+   "dataset_title": "Time-resolved single-cell analysis of Brca1 associated mammary tumourigenesis reveals aberrant differentiation of luminal progenitors",
+   "bytes": 2002615820,
+   "above_5GB_limit_of_02d": false,
+   "cells": 197896,
+   "genes": 21205,
+   "X_storage": "csr_matrix",
+   "X_dtype": "float64",
+   "X_share_integer": 0.0,
+   "X_maximum": 13.21315571950577,
+   "X_is_counts": false,
+   "raw_exists": true,
+   "raw_share_integer": 1.0,
+   "raw_maximum": 5286.0,
+   "raw_is_counts": true,
+   "what_X_holds": "X = log base 2 of (1 + count x a per-cell factor); the factor times the cell's raw total has median 4,506",
+   "features_filtered_in_X": 0,
+   "counts_source_for_the_corrected_run": "raw.X"
+  },
+  {
+   "species": "mouse",
+   "file": "49e4ffcc-5444-406d-bdee-577127404ba8.h5ad",
+   "dataset_title": "Mouse pancreatic islet scRNA-seq atlas across sexes, ages, and stress conditions including diabetes",
+   "bytes": 4072839821,
+   "above_5GB_limit_of_02d": false,
+   "cells": 301796,
+   "genes": 30849,
+   "X_storage": "csr_matrix",
+   "X_dtype": "float32",
+   "X_share_integer": 0.0,
+   "X_maximum": 12.182023048400879,
+   "X_is_counts": false,
+   "raw_exists": true,
+   "raw_share_integer": 1.0,
+   "raw_maximum": 102214.0,
+   "raw_is_counts": true,
+   "what_X_holds": "X = log base e of (1 + count x a per-cell factor); the factor times the cell's raw total has median 15,014",
+   "features_filtered_in_X": 693,
+   "counts_source_for_the_corrected_run": "raw.X"
+  },
+  {
+   "species": "mouse",
+   "file": "25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5.h5ad",
+   "dataset_title": "Multi-omic and spatial analysis of mouse kidneys highlights sex-specific differences in gene regulation across the lifespan",
+   "bytes": 1560703815,
+   "above_5GB_limit_of_02d": false,
+   "cells": 203139,
+   "genes": 31671,
+   "X_storage": "csr_matrix",
+   "X_dtype": "float32",
+   "X_share_integer": 0.0,
+   "X_maximum": 8.321460723876953,
+   "X_is_counts": false,
+   "raw_exists": true,
+   "raw_share_integer": 1.0,
+   "raw_maximum": 2315.0,
+   "raw_is_counts": true,
+   "what_X_holds": "X = log base e of (1 + count x a per-cell factor); the factor times the cell's raw total has median 9,919",
+   "features_filtered_in_X": 0,
+   "counts_source_for_the_corrected_run": "raw.X"
+  },
+  {
+   "species": "human",
+   "file": "2adb1f8a-a6b1-4909-8ee8-484814e2d4bf.h5ad",
+   "dataset_title": "Construction of a human cell landscape at single-cell level",
+   "bytes": 1401762034,
+   "above_5GB_limit_of_02d": false,
+   "cells": 599926,
+   "genes": 26069,
+   "X_storage": "csr_matrix",
+   "X_dtype": "float32",
+   "X_share_integer": 0.0,
+   "X_maximum": 8.686182975769043,
+   "X_is_counts": false,
+   "raw_exists": true,
+   "raw_share_integer": 1.0,
+   "raw_maximum": 513.0,
+   "raw_is_counts": true,
+   "what_X_holds": "X = log base e of (1 + count x a per-cell factor); the factor times the cell's raw total has median 9,973",
+   "features_filtered_in_X": 0,
+   "counts_source_for_the_corrected_run": "raw.X"
+  },
+  {
+   "species": "human",
+   "file": "b61a921b-7fa3-4b42-b455-aaaf32447920.h5ad",
+   "dataset_title": "A Unique Cellular Organization of Human Distal Airways and Its Disarray in Chronic Obstructive Pulmonary Disease",
+   "bytes": 1234326650,
+   "above_5GB_limit_of_02d": false,
+   "cells": 115788,
+   "genes": 35468,
+   "X_storage": "csr_matrix",
+   "X_dtype": "float64",
+   "X_share_integer": 0.0,
+   "X_maximum": 8.138292895694045,
+   "X_is_counts": false,
+   "raw_exists": true,
+   "raw_share_integer": 1.0,
+   "raw_maximum": 34567.0,
+   "raw_is_counts": true,
+   "what_X_holds": "X = log base e of (1 + count x a per-cell factor); the factor times the cell's raw total has median 4,034",
+   "features_filtered_in_X": 0,
+   "counts_source_for_the_corrected_run": "raw.X"
+  },
+  {
+   "species": "human",
+   "file": "fd072bc3-2dfb-46f8-b4e3-467cb3223182.h5ad",
+   "dataset_title": "Full dataset of single-cell RNA-seq profiles from 9 developmental tissues across gestation (4-17 pcw)",
+   "bytes": 9670156174,
+   "above_5GB_limit_of_02d": true,
+   "cells": 908046,
+   "genes": 32383,
+   "X_storage": "csr_matrix",
+   "X_dtype": "float32",
+   "X_share_integer": 1.9944695228701903e-08,
+   "X_maximum": 11.263038635253906,
+   "X_is_counts": false,
+   "raw_exists": true,
+   "raw_share_integer": 1.0,
+   "raw_maximum": 21842.0,
+   "raw_is_counts": true,
+   "what_X_holds": "X = log base e of (1 + count x a per-cell factor); the factor times the cell's raw total has median 99,950",
+   "features_filtered_in_X": 0,
+   "counts_source_for_the_corrected_run": "raw.X"
+  },
+  {
+   "species": "human",
+   "file": "37b21763-7f0f-41ae-9001-60bad6e2841d.h5ad",
+   "dataset_title": "Multiomics single-cell analysis of human pancreatic islets reveals novel cellular states in health and type 1 diabetes",
+   "bytes": 853163206,
+   "above_5GB_limit_of_02d": false,
+   "cells": 69645,
+   "genes": 25629,
+   "X_storage": "csr_matrix",
+   "X_dtype": "float32",
+   "X_share_integer": 6.355428361359827e-08,
+   "X_maximum": 9.041674613952637,
+   "X_is_counts": false,
+   "raw_exists": true,
+   "raw_share_integer": 1.0,
+   "raw_maximum": 56505.0,
+   "raw_is_counts": true,
+   "what_X_holds": "X = log base e of (1 + count x a per-cell factor); the factor times the cell's raw total has median 9,991",
+   "features_filtered_in_X": 0,
+   "counts_source_for_the_corrected_run": "raw.X"
+  },
+  {
+   "species": "human",
+   "file": "ee195b7d-184d-4dfa-9b1c-51a7e601ac11.h5ad",
+   "dataset_title": "Adult duodenum",
+   "bytes": 35087631,
+   "above_5GB_limit_of_02d": false,
+   "cells": 5200,
+   "genes": 30172,
+   "X_storage": "csr_matrix",
+   "X_dtype": "float32",
+   "X_share_integer": 1.0,
+   "X_maximum": 28005.0,
+   "X_is_counts": true,
+   "raw_exists": false,
+   "raw_share_integer": null,
+   "raw_maximum": null,
+   "raw_is_counts": null,
+   "what_X_holds": "counts",
+   "features_filtered_in_X": 0,
+   "counts_source_for_the_corrected_run": "X"
+  },
+  {
+   "species": "human",
+   "file": "65badd7a-9262-4fd1-9ce2-eb5dc0ca8039.h5ad",
+   "dataset_title": "DCM/ACM heart cell atlas: All cells",
+   "bytes": 6890911866,
+   "above_5GB_limit_of_02d": true,
+   "cells": 881081,
+   "genes": 32383,
+   "X_storage": "csr_matrix",
+   "X_dtype": "float32",
+   "X_share_integer": 7.402587431926122e-10,
+   "X_maximum": 8.956365585327148,
+   "X_is_counts": false,
+   "raw_exists": true,
+   "raw_share_integer": 1.0,
+   "raw_maximum": 8499.0,
+   "raw_is_counts": true,
+   "what_X_holds": "X = log base e of (1 + count x a per-cell factor); the factor times the cell's raw total has median 9,958",
+   "features_filtered_in_X": 0,
+   "counts_source_for_the_corrected_run": "raw.X"
+  }
+ ],
+ "step1_detail_per_file": {
+  "7b6bab5a-f9c4-4a56-9ed4-3b9079b14867.h5ad": {
+   "file": "7b6bab5a-f9c4-4a56-9ed4-3b9079b14867.h5ad",
+   "species": "mouse",
+   "dataset_title": "Mouse -- all cells",
+   "dataset_version_id": "0f1d964f-af91-4a44-b834-c816242ae74b",
+   "sha256_verified": true,
+   "bytes": 2281443129,
+   "size_GB_as_02d_computes_it": 2.281443129,
+   "above_5GB_limit_of_02d": false,
+   "top_level_groups": [
+    "X",
+    "layers",
+    "obs",
+    "obsm",
+    "obsp",
+    "raw",
+    "uns",
+    "var",
+    "varm",
+    "varp"
+   ],
+   "raw_exists": true,
+   "layers": [],
+   "uns_schema_version": "7.0.0",
+   "X": {
+    "matrix": "X of 7b6bab5a-f9c4-4a56-9ed4-3b9079b14867.h5ad",
+    "h5_path": "X",
+    "storage": "csr_matrix",
+    "shape": [
+     194315,
+     22728
+    ],
+    "dtype": "float32",
+    "stored_values": 492759404,
+    "row_sample": {
+     "rows_sampled": 2000,
+     "seed": 42,
+     "percentiles": "min, 1, 25, 50, 75, 99, max",
+     "row_sum_of_x": [
+      1417.4001755714417,
+      1850.811849064827,
+      3402.6996321082115,
+      4089.29758477211,
+      4486.082474023104,
+      5248.40119453907,
+      5899.540356814861
+     ],
+     "row_sum_of_expm1_x": [
+      15459.130471696648,
+      18018.823665901982,
+      25507.3508598311,
+      34541.98438266454,
+      86988.7499949737,
+      894763.175590362,
+      2730869.5406991495
+     ],
+     "stored_values_per_row": [
+      322.0,
+      442.99,
+      1314.25,
+      2427.0,
+      3592.75,
+      6422.13,
+      8710.0
+     ]
+    },
+    "counts_check": {
+     "matrix": "X of 7b6bab5a-f9c4-4a56-9ed4-3b9079b14867.h5ad",
+     "stored_values_tested": 492759404,
+     "stored_nonzero_values": 492759404,
+     "noninteger_nonzero_values": 492759326,
+     "share_integer_of_stored_nonzero": 1.5829226063246438e-07,
+     "maximum": 16.732805252075195,
+     "minimum_nonzero": 0.0833432748913765,
+     "negative_values": 0,
+     "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+     "is_counts_by_rule": false
+    }
+   },
+   "raw_X": {
+    "matrix": "raw.X of 7b6bab5a-f9c4-4a56-9ed4-3b9079b14867.h5ad",
+    "h5_path": "raw/X",
+    "storage": "csr_matrix",
+    "shape": [
+     194315,
+     22728
+    ],
+    "dtype": "float32",
+    "stored_values": 492759404,
+    "row_sample": {
+     "rows_sampled": 2000,
+     "seed": 42,
+     "percentiles": "min, 1, 25, 50, 75, 99, max",
+     "row_sum_of_x": [
+      494.0,
+      731.94,
+      2914.75,
+      6729.0,
+      13363.5,
+      43275.57,
+      83567.0
+     ],
+     "row_sum_of_expm1_x": [
+      3421.3766533366156,
+      72383595890.19162,
+      5.921026600279913e+47,
+      2.397749700036732e+95,
+      2.0831155514333153e+219,
+      2.028464109470009e+304,
+      8.113856437880036e+304
+     ],
+     "stored_values_per_row": [
+      322.0,
+      442.99,
+      1314.25,
+      2427.0,
+      3592.75,
+      6422.13,
+      8710.0
+     ]
+    },
+    "counts_check": {
+     "matrix": "raw.X of 7b6bab5a-f9c4-4a56-9ed4-3b9079b14867.h5ad",
+     "stored_values_tested": 492759404,
+     "stored_nonzero_values": 492759404,
+     "noninteger_nonzero_values": 0,
+     "share_integer_of_stored_nonzero": 1.0,
+     "maximum": 43584.0,
+     "minimum_nonzero": 1.0,
+     "negative_values": 0,
+     "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+     "is_counts_by_rule": true
+    }
+   },
+   "n_obs": 194315,
+   "n_vars": 22728,
+   "manifest_total_cell_count": 194315,
+   "obs_columns_the_script_tests": {
+    "cell_type": true,
+    "is_primary_data": true,
+    "disease": true
+   },
+   "var_index_head": [
+    "ENSMUSG00000051951",
+    "ENSMUSG00000102331",
+    "ENSMUSG00000102343"
+   ],
+   "var_columns": [
+    "feature_is_filtered",
+    "feature_name",
+    "feature_reference",
+    "feature_biotype",
+    "feature_length",
+    "feature_type"
+   ],
+   "feature_is_filtered_true": 0,
+   "raw_var_names_equal_var_names_in_order": true,
+   "raw_shape": [
+    194315,
+    22728
+   ],
+   "X_against_raw_on_a_sample": {
+    "cells_sampled": 1000,
+    "seed": 42,
+    "cells_compared": 1000,
+    "stored_values_X_and_raw_in_the_sample": [
+     2584475,
+     2584475
+    ],
+    "percentiles": "min, 1, 50, 99, max",
+    "relative_spread_within_a_cell_of_expm1_x_over_count": [
+     1.7350476228849947,
+     2.4411726140427548,
+     5.495551720729979,
+     34.66760919292279,
+     42.65075149329699
+    ],
+    "implied_target_sum_median_ratio_times_raw_cell_total": [
+     9207.400421808175,
+     10497.646674273985,
+     16431.04278064263,
+     82235.36591630787,
+     129990.42382274488
+    ],
+    "relative_spread_within_a_cell_base_2": [
+     1.6754023451443427e-07,
+     2.4016293697797515e-07,
+     3.3407793736036267e-07,
+     6.241598453853046e-07,
+     6.549526993270024e-07
+    ],
+    "relative_spread_within_a_cell_base_10": [
+     222.51572968307826,
+     885.4550251964706,
+     32561.09559832794,
+     274841753.3101561,
+     790817816.1450942
+    ],
+    "median_relative_spread_by_base": {
+     "e": 5.495551720729979,
+     "2": 3.3407793736036267e-07,
+     "10": 32561.09559832794
+    },
+    "sum_of_expm1_x_per_cell": [
+     16287.10757723111,
+     18059.145624290435,
+     34339.917946714544,
+     873335.675371193,
+     1682805.4212622158
+    ],
+    "raw_cell_total": [
+     489.0,
+     728.91,
+     6649.0,
+     47518.58999999996,
+     96707.0
+    ],
+    "what_X_holds": "X = log base 2 of (1 + count x a per-cell factor); the factor times the cell's raw total has median 8,949",
+    "how_read": "if the within-cell spread is near 0, X = log(1 + count x a per-cell factor) in that base; the factor times the cell's raw total is the target sum the depositor normalized to"
+   },
+   "counts_source_for_the_corrected_run": "raw.X",
+   "seconds": 11.7
+  },
+  "58b01044-c5e5-4b0f-8a2d-6ebf951e01ff.h5ad": {
+   "file": "58b01044-c5e5-4b0f-8a2d-6ebf951e01ff.h5ad",
+   "species": "mouse",
+   "dataset_title": "A scRNA-seq atlas of immune cells at the CNS borders",
+   "dataset_version_id": "266e302b-3f58-49bb-bad8-9d12963973ea",
+   "sha256_verified": true,
+   "bytes": 1049316245,
+   "size_GB_as_02d_computes_it": 1.049316245,
+   "above_5GB_limit_of_02d": false,
+   "top_level_groups": [
+    "X",
+    "layers",
+    "obs",
+    "obsm",
+    "obsp",
+    "raw",
+    "uns",
+    "var",
+    "varm",
+    "varp"
+   ],
+   "raw_exists": true,
+   "layers": [],
+   "uns_schema_version": "7.0.0",
+   "X": {
+    "matrix": "X of 58b01044-c5e5-4b0f-8a2d-6ebf951e01ff.h5ad",
+    "h5_path": "X",
+    "storage": "csr_matrix",
+    "shape": [
+     130908,
+     25069
+    ],
+    "dtype": "float32",
+    "stored_values": 219055225,
+    "row_sample": {
+     "rows_sampled": 2000,
+     "seed": 42,
+     "percentiles": "min, 1, 25, 50, 75, 99, max",
+     "row_sum_of_x": [
+      660.4258842468262,
+      785.0759108185769,
+      1691.0473261028528,
+      2241.288048028946,
+      2900.6503403782845,
+      3733.1483930230143,
+      4060.7743325829506
+     ],
+     "row_sum_of_expm1_x": [
+      6743.738343519999,
+      8788.242354152024,
+      9740.94932943214,
+      9860.932414656174,
+      9923.05480211882,
+      9968.184190301483,
+      9999.99851976279
+     ],
+     "stored_values_per_row": [
+      189.0,
+      239.97,
+      792.75,
+      1380.0,
+      2409.5,
+      4881.1,
+      5679.0
+     ]
+    },
+    "counts_check": {
+     "matrix": "X of 58b01044-c5e5-4b0f-8a2d-6ebf951e01ff.h5ad",
+     "stored_values_tested": 219055225,
+     "stored_nonzero_values": 219055225,
+     "noninteger_nonzero_values": 219055225,
+     "share_integer_of_stored_nonzero": 0.0,
+     "maximum": 8.825533866882324,
+     "minimum_nonzero": 0.14605720341205597,
+     "negative_values": 0,
+     "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+     "is_counts_by_rule": false
+    }
+   },
+   "raw_X": {
+    "matrix": "raw.X of 58b01044-c5e5-4b0f-8a2d-6ebf951e01ff.h5ad",
+    "h5_path": "raw/X",
+    "storage": "csr_matrix",
+    "shape": [
+     130908,
+     25069
+    ],
+    "dtype": "float32",
+    "stored_values": 219056770,
+    "row_sample": {
+     "rows_sampled": 2000,
+     "seed": 42,
+     "percentiles": "min, 1, 25, 50, 75, 99, max",
+     "row_sum_of_x": [
+      253.0,
+      388.95,
+      1768.5,
+      3735.0,
+      8154.75,
+      28689.51,
+      49217.0
+     ],
+     "row_sum_of_expm1_x": [
+      1233.7752770871566,
+      33309.63540885428,
+      2.2937831594789003e+27,
+      1.3810896921461931e+77,
+      1.214876436873741e+179,
+      4.056928218940018e+304,
+      5.071160273675022e+304
+     ],
+     "stored_values_per_row": [
+      189.0,
+      239.97,
+      792.75,
+      1380.0,
+      2409.5,
+      4881.1,
+      5679.0
+     ]
+    },
+    "counts_check": {
+     "matrix": "raw.X of 58b01044-c5e5-4b0f-8a2d-6ebf951e01ff.h5ad",
+     "stored_values_tested": 219056770,
+     "stored_nonzero_values": 219056770,
+     "noninteger_nonzero_values": 0,
+     "share_integer_of_stored_nonzero": 1.0,
+     "maximum": 11542.0,
+     "minimum_nonzero": 1.0,
+     "negative_values": 0,
+     "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+     "is_counts_by_rule": true
+    }
+   },
+   "n_obs": 130908,
+   "n_vars": 25069,
+   "manifest_total_cell_count": 130908,
+   "obs_columns_the_script_tests": {
+    "cell_type": true,
+    "is_primary_data": true,
+    "disease": true
+   },
+   "var_index_head": [
+    "ENSMUSG00000051951",
+    "ENSMUSG00000089699",
+    "ENSMUSG00000102343"
+   ],
+   "var_columns": [
+    "feature_is_filtered",
+    "gene_symbols",
+    "feature_name",
+    "feature_reference",
+    "feature_biotype",
+    "feature_length",
+    "feature_type"
+   ],
+   "feature_is_filtered_true": 4774,
+   "raw_var_names_equal_var_names_in_order": true,
+   "raw_shape": [
+    130908,
+    25069
+   ],
+   "X_against_raw_on_a_sample": {
+    "cells_sampled": 1000,
+    "seed": 42,
+    "cells_compared": 1000,
+    "stored_values_X_and_raw_in_the_sample": [
+     1660326,
+     1660341
+    ],
+    "percentiles": "min, 1, 50, 99, max",
+    "relative_spread_within_a_cell_of_expm1_x_over_count": [
+     2.0276081316593543e-07,
+     2.7071873275846394e-07,
+     4.269724233898353e-07,
+     5.361060647780377e-07,
+     5.687882044132775e-07
+    ],
+    "implied_target_sum_median_ratio_times_raw_cell_total": [
+     3115.306795369549,
+     8511.014308686068,
+     9855.758786230559,
+     9965.87055610723,
+     9984.423542364655
+    ],
+    "relative_spread_within_a_cell_base_2": [
+     0.3909427673185698,
+     0.4749357322715068,
+     0.71473926508628,
+     0.8405456216984628,
+     0.8577664050296808
+    ],
+    "relative_spread_within_a_cell_base_10": [
+     8.62816458077697,
+     19.618845778344767,
+     336.9399861051834,
+     4692.674163490502,
+     7860.18321319442
+    ],
+    "median_relative_spread_by_base": {
+     "e": 4.269724233898353e-07,
+     "2": 0.71473926508628,
+     "10": 336.9399861051834
+    },
+    "sum_of_expm1_x_per_cell": [
+     3115.3068154121806,
+     8511.014275098647,
+     9855.75870427026,
+     9965.87046789577,
+     9984.423834506839
+    ],
+    "raw_cell_total": [
+     260.0,
+     345.85,
+     3672.5,
+     26487.1,
+     37291.0
+    ],
+    "what_X_holds": "X = log base e of (1 + count x a per-cell factor); the factor times the cell's raw total has median 9,856",
+    "how_read": "if the within-cell spread is near 0, X = log(1 + count x a per-cell factor) in that base; the factor times the cell's raw total is the target sum the depositor normalized to"
+   },
+   "counts_source_for_the_corrected_run": "raw.X",
+   "seconds": 6.1
+  },
+  "4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670.h5ad": {
+   "file": "4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670.h5ad",
+   "species": "mouse",
+   "dataset_title": "mouse_limb_scRNAseq",
+   "dataset_version_id": "c3fb3c96-981f-422c-bfd0-1651cee7e2c0",
+   "sha256_verified": true,
+   "bytes": 3582212453,
+   "size_GB_as_02d_computes_it": 3.582212453,
+   "above_5GB_limit_of_02d": false,
+   "top_level_groups": [
+    "X",
+    "layers",
+    "obs",
+    "obsm",
+    "obsp",
+    "raw",
+    "uns",
+    "var",
+    "varm",
+    "varp"
+   ],
+   "raw_exists": true,
+   "layers": [],
+   "uns_schema_version": "7.0.0",
+   "X": {
+    "matrix": "X of 4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670.h5ad",
+    "h5_path": "X",
+    "storage": "csr_matrix",
+    "shape": [
+     215067,
+     24406
+    ],
+    "dtype": "float32",
+    "stored_values": 709109803,
+    "row_sample": {
+     "rows_sampled": 2000,
+     "seed": 42,
+     "percentiles": "min, 1, 25, 50, 75, 99, max",
+     "row_sum_of_x": [
+      255.41398859024048,
+      575.4129841715097,
+      2910.6601405739784,
+      3256.9420660436153,
+      3588.4764751940966,
+      4096.784673205316,
+      4401.73952382803
+     ],
+     "row_sum_of_expm1_x": [
+      9955.381985605134,
+      9975.197783427151,
+      9990.922098517614,
+      9994.385487335165,
+      9996.41100707599,
+      10000.000231650476,
+      10000.001588586396
+     ],
+     "stored_values_per_row": [
+      232.0,
+      466.71000000000004,
+      2355.75,
+      3126.0,
+      4120.0,
+      6998.02,
+      8465.0
+     ]
+    },
+    "counts_check": {
+     "matrix": "X of 4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670.h5ad",
+     "stored_values_tested": 709109803,
+     "stored_nonzero_values": 709109803,
+     "noninteger_nonzero_values": 709109802,
+     "share_integer_of_stored_nonzero": 1.4102188305997743e-09,
+     "maximum": 8.821245193481445,
+     "minimum_nonzero": 0.03823943808674812,
+     "negative_values": 0,
+     "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+     "is_counts_by_rule": false
+    }
+   },
+   "raw_X": {
+    "matrix": "raw.X of 4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670.h5ad",
+    "h5_path": "raw/X",
+    "storage": "csr_matrix",
+    "shape": [
+     215067,
+     24406
+    ],
+    "dtype": "float32",
+    "stored_values": 709109803,
+    "row_sample": {
+     "rows_sampled": 2000,
+     "seed": 42,
+     "percentiles": "min, 1, 25, 50, 75, 99, max",
+     "row_sum_of_x": [
+      514.0,
+      1982.7500000000002,
+      7146.5,
+      10546.5,
+      16196.5,
+      49939.45999999999,
+      94319.0
+     ],
+     "row_sum_of_expm1_x": [
+      1208435.9811408324,
+      1.4795042448256586e+16,
+      3.989520501796077e+45,
+      2.2683291210002406e+70,
+      2.2172774366056277e+101,
+      4.056928218940018e+304,
+      6.085392328410027e+304
+     ],
+     "stored_values_per_row": [
+      232.0,
+      466.71000000000004,
+      2355.75,
+      3126.0,
+      4120.0,
+      6998.02,
+      8465.0
+     ]
+    },
+    "counts_check": {
+     "matrix": "raw.X of 4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670.h5ad",
+     "stored_values_tested": 709109803,
+     "stored_nonzero_values": 709109803,
+     "noninteger_nonzero_values": 0,
+     "share_integer_of_stored_nonzero": 1.0,
+     "maximum": 21283.0,
+     "minimum_nonzero": 1.0,
+     "negative_values": 0,
+     "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+     "is_counts_by_rule": true
+    }
+   },
+   "n_obs": 215067,
+   "n_vars": 24406,
+   "manifest_total_cell_count": 215067,
+   "obs_columns_the_script_tests": {
+    "cell_type": true,
+    "is_primary_data": true,
+    "disease": true
+   },
+   "var_index_head": [
+    "ENSMUSG00000109644",
+    "ENSMUSG00000108652",
+    "ENSMUSG00000007777"
+   ],
+   "var_columns": [
+    "feature_is_filtered",
+    "feature_name",
+    "feature_reference",
+    "feature_biotype",
+    "feature_length",
+    "feature_type"
+   ],
+   "feature_is_filtered_true": 0,
+   "raw_var_names_equal_var_names_in_order": true,
+   "raw_shape": [
+    215067,
+    24406
+   ],
+   "X_against_raw_on_a_sample": {
+    "cells_sampled": 1000,
+    "seed": 42,
+    "cells_compared": 1000,
+    "stored_values_X_and_raw_in_the_sample": [
+     3358643,
+     3358643
+    ],
+    "percentiles": "min, 1, 50, 99, max",
+    "relative_spread_within_a_cell_of_expm1_x_over_count": [
+     2.227494716268489e-07,
+     2.969609639887602e-07,
+     4.328933438877074e-07,
+     5.376051595751872e-07,
+     6.697389888806417e-07
+    ],
+    "implied_target_sum_median_ratio_times_raw_cell_total": [
+     9959.28815082245,
+     9975.847063263416,
+     9994.251214387796,
+     10000.000003800178,
+     10000.00142925761
+    ],
+    "relative_spread_within_a_cell_base_2": [
+     0.43234271586099593,
+     0.5698224141730058,
+     0.6617083843141711,
+     0.8622283078321755,
+     0.8899058873904104
+    ],
+    "relative_spread_within_a_cell_base_10": [
+     12.55426040267504,
+     58.38719096147241,
+     157.6979183909903,
+     8789.259406657022,
+     23463.84391911976
+    ],
+    "median_relative_spread_by_base": {
+     "e": 4.328933438877074e-07,
+     "2": 0.6617083843141711,
+     "10": 157.6979183909903
+    },
+    "sum_of_expm1_x_per_cell": [
+     9959.28799061192,
+     9975.846790887388,
+     9994.251164401741,
+     9999.99988519262,
+     10000.001025076364
+    ],
+    "raw_cell_total": [
+     526.0,
+     2011.78,
+     10741.0,
+     48688.139999999985,
+     174391.0
+    ],
+    "what_X_holds": "X = log base e of (1 + count x a per-cell factor); the factor times the cell's raw total has median 9,994",
+    "how_read": "if the within-cell spread is near 0, X = log(1 + count x a per-cell factor) in that base; the factor times the cell's raw total is the target sum the depositor normalized to"
+   },
+   "counts_source_for_the_corrected_run": "raw.X",
+   "seconds": 17.8
+  },
+  "a2da8d7b-54a8-47d1-a0d3-aafcd0535f00.h5ad": {
+   "file": "a2da8d7b-54a8-47d1-a0d3-aafcd0535f00.h5ad",
+   "species": "mouse",
+   "dataset_title": "A Single-Cell Atlas of Mouse White Adipose Tissue",
+   "dataset_version_id": "6903db70-02fc-4a83-b98f-672a053c8cc8",
+   "sha256_verified": true,
+   "bytes": 1447176016,
+   "size_GB_as_02d_computes_it": 1.447176016,
+   "above_5GB_limit_of_02d": false,
+   "top_level_groups": [
+    "X",
+    "layers",
+    "obs",
+    "obsm",
+    "obsp",
+    "raw",
+    "uns",
+    "var",
+    "varm",
+    "varp"
+   ],
+   "raw_exists": true,
+   "layers": [],
+   "uns_schema_version": "7.0.0",
+   "X": {
+    "matrix": "X of a2da8d7b-54a8-47d1-a0d3-aafcd0535f00.h5ad",
+    "h5_path": "X",
+    "storage": "csr_matrix",
+    "shape": [
+     197721,
+     24551
+    ],
+    "dtype": "float32",
+    "stored_values": 316429418,
+    "row_sample": {
+     "rows_sampled": 2000,
+     "seed": 42,
+     "percentiles": "min, 1, 25, 50, 75, 99, max",
+     "row_sum_of_x": [
+      904.3341498374939,
+      1136.345292210579,
+      2124.637189209461,
+      2617.210984110832,
+      3112.515156984329,
+      4054.12113076061,
+      4741.078424692154
+     ],
+     "row_sum_of_expm1_x": [
+      8144.742137779456,
+      9507.33508122238,
+      9850.562228535935,
+      9902.591313700495,
+      9933.772635174837,
+      9974.526339968053,
+      10000.000709430966
+     ],
+     "stored_values_per_row": [
+      279.0,
+      350.0,
+      925.0,
+      1379.5,
+      2006.75,
+      4966.19,
+      6700.0
+     ]
+    },
+    "counts_check": {
+     "matrix": "X of a2da8d7b-54a8-47d1-a0d3-aafcd0535f00.h5ad",
+     "stored_values_tested": 316429418,
+     "stored_nonzero_values": 316429418,
+     "noninteger_nonzero_values": 316429418,
+     "share_integer_of_stored_nonzero": 0.0,
+     "maximum": 8.782833099365234,
+     "minimum_nonzero": 0.07359886169433594,
+     "negative_values": 0,
+     "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+     "is_counts_by_rule": false
+    }
+   },
+   "raw_X": {
+    "matrix": "raw.X of a2da8d7b-54a8-47d1-a0d3-aafcd0535f00.h5ad",
+    "h5_path": "raw/X",
+    "storage": "csr_matrix",
+    "shape": [
+     197721,
+     24551
+    ],
+    "dtype": "float32",
+    "stored_values": 316429418,
+    "row_sample": {
+     "rows_sampled": 2000,
+     "seed": 42,
+     "percentiles": "min, 1, 25, 50, 75, 99, max",
+     "row_sum_of_x": [
+      393.0,
+      466.95,
+      1357.75,
+      2323.5,
+      4031.75,
+      19319.749999999993,
+      40297.0
+     ],
+     "row_sum_of_expm1_x": [
+      1181.9442477393886,
+      6219.1220219654415,
+      9.496119420602497e+19,
+      7.417080720423773e+45,
+      1.2936959924570842e+116,
+      1.0142320547350045e+304,
+      2.028464109470009e+304
+     ],
+     "stored_values_per_row": [
+      279.0,
+      350.0,
+      925.0,
+      1379.5,
+      2006.75,
+      4966.19,
+      6700.0
+     ]
+    },
+    "counts_check": {
+     "matrix": "raw.X of a2da8d7b-54a8-47d1-a0d3-aafcd0535f00.h5ad",
+     "stored_values_tested": 316429418,
+     "stored_nonzero_values": 316429418,
+     "noninteger_nonzero_values": 0,
+     "share_integer_of_stored_nonzero": 1.0,
+     "maximum": 7775.0,
+     "minimum_nonzero": 1.0,
+     "negative_values": 0,
+     "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+     "is_counts_by_rule": true
+    }
+   },
+   "n_obs": 197721,
+   "n_vars": 24551,
+   "manifest_total_cell_count": 197721,
+   "obs_columns_the_script_tests": {
+    "cell_type": true,
+    "is_primary_data": true,
+    "disease": true
+   },
+   "var_index_head": [
+    "ENSMUSG00000109644",
+    "ENSMUSG00000108652",
+    "ENSMUSG00000007777"
+   ],
+   "var_columns": [
+    "ensembl_version",
+    "feature_is_filtered",
+    "feature_name",
+    "feature_reference",
+    "feature_biotype",
+    "feature_length",
+    "feature_type"
+   ],
+   "feature_is_filtered_true": 0,
+   "raw_var_names_equal_var_names_in_order": true,
+   "raw_shape": [
+    197721,
+    24551
+   ],
+   "X_against_raw_on_a_sample": {
+    "cells_sampled": 1000,
+    "seed": 42,
+    "cells_compared": 1000,
+    "stored_values_X_and_raw_in_the_sample": [
+     1581759,
+     1581759
+    ],
+    "percentiles": "min, 1, 50, 99, max",
+    "relative_spread_within_a_cell_of_expm1_x_over_count": [
+     6.08727526988873e-08,
+     1.598924437759553e-07,
+     3.341849933485172e-07,
+     4.691745020825718e-07,
+     6.087870797034425e-07
+    ],
+    "implied_target_sum_median_ratio_times_raw_cell_total": [
+     8084.714481311847,
+     9532.819409183652,
+     9905.19266759252,
+     9976.451683937432,
+     9989.887971760438
+    ],
+    "relative_spread_within_a_cell_base_2": [
+     0.3465585045434013,
+     0.433477746038273,
+     0.7014362147542201,
+     0.8459246268188625,
+     0.8876436323195441
+    ],
+    "relative_spread_within_a_cell_base_10": [
+     6.306031763612327,
+     12.616247356744376,
+     274.5295263917846,
+     3988.8679074331635,
+     8854.021186876591
+    ],
+    "median_relative_spread_by_base": {
+     "e": 3.341849933485172e-07,
+     "2": 0.7014362147542201,
+     "10": 274.5295263917846
+    },
+    "sum_of_expm1_x_per_cell": [
+     8084.714742213226,
+     9532.819715759406,
+     9905.192564928573,
+     9976.451446469906,
+     9989.888437218811
+    ],
+    "raw_cell_total": [
+     397.0,
+     455.93,
+     2215.0,
+     20353.499999999993,
+     41925.0
+    ],
+    "what_X_holds": "X = log base e of (1 + count x a per-cell factor); the factor times the cell's raw total has median 9,905",
+    "how_read": "if the within-cell spread is near 0, X = log(1 + count x a per-cell factor) in that base; the factor times the cell's raw total is the target sum the depositor normalized to"
+   },
+   "counts_source_for_the_corrected_run": "raw.X",
+   "seconds": 6.5
+  },
+  "731e0ae7-e600-470f-a6dc-8c35c28d6c3d.h5ad": {
+   "file": "731e0ae7-e600-470f-a6dc-8c35c28d6c3d.h5ad",
+   "species": "mouse",
+   "dataset_title": "Mouse perinatal heart maturation scRNA-seq",
+   "dataset_version_id": "2ab199f4-8b57-4ecf-827d-ac23819446b1",
+   "sha256_verified": true,
+   "bytes": 315996608,
+   "size_GB_as_02d_computes_it": 0.315996608,
+   "above_5GB_limit_of_02d": false,
+   "top_level_groups": [
+    "X",
+    "layers",
+    "obs",
+    "obsm",
+    "obsp",
+    "raw",
+    "uns",
+    "var",
+    "varm",
+    "varp"
+   ],
+   "raw_exists": true,
+   "layers": [],
+   "uns_schema_version": "7.0.0",
+   "X": {
+    "matrix": "X of 731e0ae7-e600-470f-a6dc-8c35c28d6c3d.h5ad",
+    "h5_path": "X",
+    "storage": "csr_matrix",
+    "shape": [
+     49769,
+     22965
+    ],
+    "dtype": "float32",
+    "stored_values": 58132025,
+    "row_sample": {
+     "rows_sampled": 2000,
+     "seed": 42,
+     "percentiles": "min, 1, 25, 50, 75, 99, max",
+     "row_sum_of_x": [
+      1385.8652753829956,
+      1437.4418582773208,
+      1870.3085574507713,
+      2231.2729709148407,
+      2613.7488565444946,
+      3373.3443622815607,
+      3551.3567814826965
+     ],
+     "row_sum_of_expm1_x": [
+      9840.59547811971,
+      9942.141565833012,
+      9986.361384597569,
+      9992.219329370684,
+      9997.129989685174,
+      10000.000882263052,
+      10000.001235004136
+     ],
+     "stored_values_per_row": [
+      500.0,
+      509.0,
+      772.0,
+      1069.5,
+      1448.0,
+      2453.0299999999997,
+      2915.0
+     ]
+    },
+    "counts_check": {
+     "matrix": "X of 731e0ae7-e600-470f-a6dc-8c35c28d6c3d.h5ad",
+     "stored_values_tested": 58132025,
+     "stored_nonzero_values": 58132025,
+     "noninteger_nonzero_values": 58132025,
+     "share_integer_of_stored_nonzero": 0.0,
+     "maximum": 7.588233470916748,
+     "minimum_nonzero": 0.8109996914863586,
+     "negative_values": 0,
+     "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+     "is_counts_by_rule": false
+    }
+   },
+   "raw_X": {
+    "matrix": "raw.X of 731e0ae7-e600-470f-a6dc-8c35c28d6c3d.h5ad",
+    "h5_path": "raw/X",
+    "storage": "csr_matrix",
+    "shape": [
+     49769,
+     22965
+    ],
+    "dtype": "float32",
+    "stored_values": 58132025,
+    "row_sample": {
+     "rows_sampled": 2000,
+     "seed": 42,
+     "percentiles": "min, 1, 25, 50, 75, 99, max",
+     "row_sum_of_x": [
+      621.0,
+      734.99,
+      1306.25,
+      2030.5,
+      3171.5,
+      6966.999999999999,
+      7858.0
+     ],
+     "row_sum_of_expm1_x": [
+      2828.1470753336807,
+      72697.32308886974,
+      10686543906445.295,
+      3.675414079199293e+21,
+      4.489612821494901e+38,
+      2.6739582547056148e+129,
+      1.4243659274306933e+250
+     ],
+     "stored_values_per_row": [
+      500.0,
+      509.0,
+      772.0,
+      1069.5,
+      1448.0,
+      2453.0299999999997,
+      2915.0
+     ]
+    },
+    "counts_check": {
+     "matrix": "raw.X of 731e0ae7-e600-470f-a6dc-8c35c28d6c3d.h5ad",
+     "stored_values_tested": 58132025,
+     "stored_nonzero_values": 58132025,
+     "noninteger_nonzero_values": 0,
+     "share_integer_of_stored_nonzero": 1.0,
+     "maximum": 822.0,
+     "minimum_nonzero": 1.0,
+     "negative_values": 0,
+     "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+     "is_counts_by_rule": true
+    }
+   },
+   "n_obs": 49769,
+   "n_vars": 22965,
+   "manifest_total_cell_count": 49769,
+   "obs_columns_the_script_tests": {
+    "cell_type": true,
+    "is_primary_data": true,
+    "disease": true
+   },
+   "var_index_head": [
+    "ENSMUSG00000051951",
+    "ENSMUSG00000103161",
+    "ENSMUSG00000102343"
+   ],
+   "var_columns": [
+    "feature_is_filtered",
+    "feature_name",
+    "feature_reference",
+    "feature_biotype",
+    "feature_length",
+    "feature_type"
+   ],
+   "feature_is_filtered_true": 0,
+   "raw_var_names_equal_var_names_in_order": true,
+   "raw_shape": [
+    49769,
+    22965
+   ],
+   "X_against_raw_on_a_sample": {
+    "cells_sampled": 1000,
+    "seed": 42,
+    "cells_compared": 1000,
+    "stored_values_X_and_raw_in_the_sample": [
+     1149939,
+     1149939
+    ],
+    "percentiles": "min, 1, 50, 99, max",
+    "relative_spread_within_a_cell_of_expm1_x_over_count": [
+     1.493334054705001e-07,
+     2.1467608008185386e-07,
+     3.947734850615243e-07,
+     5.257062252830986e-07,
+     5.385297132926607e-07
+    ],
+    "implied_target_sum_median_ratio_times_raw_cell_total": [
+     9840.594948263646,
+     9934.709772529306,
+     9992.163662842486,
+     10000.001282228139,
+     10000.00171346787
+    ],
+    "relative_spread_within_a_cell_base_2": [
+     0.3444818292048944,
+     0.45317827379370335,
+     0.6298362219663547,
+     0.7575823395035474,
+     0.7926603752059341
+    ],
+    "relative_spread_within_a_cell_base_10": [
+     6.245682951327322,
+     15.868062363506336,
+     103.35032895734057,
+     703.1247470300929,
+     1464.5158602372337
+    ],
+    "median_relative_spread_by_base": {
+     "e": 3.947734850615243e-07,
+     "2": 0.6298362219663547,
+     "10": 103.35032895734057
+    },
+    "sum_of_expm1_x_per_cell": [
+     9840.59547811971,
+     9934.709389417092,
+     9992.16327233272,
+     10000.000929654478,
+     10000.001235004136
+    ],
+    "raw_cell_total": [
+     621.0,
+     720.93,
+     2031.0,
+     6782.389999999996,
+     7858.0
+    ],
+    "what_X_holds": "X = log base e of (1 + count x a per-cell factor); the factor times the cell's raw total has median 9,992",
+    "how_read": "if the within-cell spread is near 0, X = log(1 + count x a per-cell factor) in that base; the factor times the cell's raw total is the target sum the depositor normalized to"
+   },
+   "counts_source_for_the_corrected_run": "raw.X",
+   "seconds": 2.1
+  },
+  "047d57f2-4d14-45de-aa98-336c6f583750.h5ad": {
+   "file": "047d57f2-4d14-45de-aa98-336c6f583750.h5ad",
+   "species": "mouse",
+   "dataset_title": "Developmental single-cell atlas of the murine lung",
+   "dataset_version_id": "5d0145c4-d9f4-4938-80fb-387c84cb8cbb",
+   "sha256_verified": true,
+   "bytes": 740626048,
+   "size_GB_as_02d_computes_it": 0.740626048,
+   "above_5GB_limit_of_02d": false,
+   "top_level_groups": [
+    "X",
+    "layers",
+    "obs",
+    "obsm",
+    "obsp",
+    "raw",
+    "uns",
+    "var",
+    "varm",
+    "varp"
+   ],
+   "raw_exists": true,
+   "layers": [],
+   "uns_schema_version": "7.0.0",
+   "X": {
+    "matrix": "X of 047d57f2-4d14-45de-aa98-336c6f583750.h5ad",
+    "h5_path": "X",
+    "storage": "csr_matrix",
+    "shape": [
+     67794,
+     22073
+    ],
+    "dtype": "float32",
+    "stored_values": 159968132,
+    "row_sample": {
+     "rows_sampled": 2000,
+     "seed": 42,
+     "percentiles": "min, 1, 25, 50, 75, 99, max",
+     "row_sum_of_x": [
+      493.8461446762085,
+      1590.4646214067936,
+      3780.4386921972036,
+      4338.244575619698,
+      4808.395833730698,
+      5504.7366918247935,
+      5835.87822920084
+     ],
+     "row_sum_of_expm1_x": [
+      29166.90323711681,
+      30142.237604535658,
+      33754.68589192258,
+      37765.85503449045,
+      45498.709694113684,
+      262013.69522728393,
+      359128.8404312768
+     ],
+     "stored_values_per_row": [
+      227.0,
+      825.98,
+      1599.75,
+      2199.5,
+      2905.0,
+      4926.28,
+      6111.0
+     ]
+    },
+    "counts_check": {
+     "matrix": "X of 047d57f2-4d14-45de-aa98-336c6f583750.h5ad",
+     "stored_values_tested": 159968132,
+     "stored_nonzero_values": 159968132,
+     "noninteger_nonzero_values": 159967389,
+     "share_integer_of_stored_nonzero": 4.644675103193663e-06,
+     "maximum": 12.646158218383789,
+     "minimum_nonzero": 0.2688545882701874,
+     "negative_values": 0,
+     "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+     "is_counts_by_rule": false
+    }
+   },
+   "raw_X": {
+    "matrix": "raw.X of 047d57f2-4d14-45de-aa98-336c6f583750.h5ad",
+    "h5_path": "raw/X",
+    "storage": "csr_matrix",
+    "shape": [
+     67794,
+     22073
+    ],
+    "dtype": "float32",
+    "stored_values": 159968132,
+    "row_sample": {
+     "rows_sampled": 2000,
+     "seed": 42,
+     "percentiles": "min, 1, 25, 50, 75, 99, max",
+     "row_sum_of_x": [
+      1407.0,
+      1584.88,
+      3478.75,
+      5753.0,
+      8837.0,
+      24098.579999999994,
+      37818.0
+     ],
+     "row_sum_of_expm1_x": [
+      5011620516.232188,
+      8.659867482613286e+16,
+      7.398848216204822e+49,
+      8.917560070598843e+82,
+      1.2753965716307703e+138,
+      3.042696164205013e+304,
+      3.042696164205013e+304
+     ],
+     "stored_values_per_row": [
+      227.0,
+      825.98,
+      1599.75,
+      2199.5,
+      2905.0,
+      4926.28,
+      6111.0
+     ]
+    },
+    "counts_check": {
+     "matrix": "raw.X of 047d57f2-4d14-45de-aa98-336c6f583750.h5ad",
+     "stored_values_tested": 159968132,
+     "stored_nonzero_values": 159968132,
+     "noninteger_nonzero_values": 0,
+     "share_integer_of_stored_nonzero": 1.0,
+     "maximum": 13859.0,
+     "minimum_nonzero": 1.0,
+     "negative_values": 0,
+     "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+     "is_counts_by_rule": true
+    }
+   },
+   "n_obs": 67794,
+   "n_vars": 22073,
+   "manifest_total_cell_count": 67794,
+   "obs_columns_the_script_tests": {
+    "cell_type": true,
+    "is_primary_data": true,
+    "disease": true
+   },
+   "var_index_head": [
+    "ENSMUSG00000051951",
+    "ENSMUSG00000089699",
+    "ENSMUSG00000102343"
+   ],
+   "var_columns": [
+    "feature_is_filtered",
+    "feature_name",
+    "feature_reference",
+    "feature_biotype",
+    "feature_length",
+    "feature_type"
+   ],
+   "feature_is_filtered_true": 0,
+   "raw_var_names_equal_var_names_in_order": true,
+   "raw_shape": [
+    67794,
+    22073
+   ],
+   "X_against_raw_on_a_sample": {
+    "cells_sampled": 1000,
+    "seed": 42,
+    "cells_compared": 1000,
+    "stored_values_X_and_raw_in_the_sample": [
+     2323238,
+     2323238
+    ],
+    "percentiles": "min, 1, 50, 99, max",
+    "relative_spread_within_a_cell_of_expm1_x_over_count": [
+     1.9354145378901824,
+     2.6944570106135286,
+     6.2814664261540845,
+     18.93147725455835,
+     21.857753670324875
+    ],
+    "implied_target_sum_median_ratio_times_raw_cell_total": [
+     15604.164634400133,
+     15883.60898324609,
+     18834.075355301717,
+     25903.838928476154,
+     27247.8662000306
+    ],
+    "relative_spread_within_a_cell_base_2": [
+     1.991031349903614e-07,
+     2.4641790670113605e-07,
+     3.306374943042183e-07,
+     5.159554286609028e-07,
+     6.218102427900791e-07
+    ],
+    "relative_spread_within_a_cell_base_10": [
+     381.2933367593452,
+     1539.9236689989455,
+     53829.05982916278,
+     11545095.853024418,
+     25682048.853013586
+    ],
+    "median_relative_spread_by_base": {
+     "e": 6.2814664261540845,
+     "2": 3.306374943042183e-07,
+     "10": 53829.05982916278
+    },
+    "sum_of_expm1_x_per_cell": [
+     28777.811879148965,
+     30131.54217508157,
+     38096.751588064755,
+     242066.61735591525,
+     325281.94704736234
+    ],
+    "raw_cell_total": [
+     1411.0,
+     1655.88,
+     5700.5,
+     23793.23,
+     41279.0
+    ],
+    "what_X_holds": "X = log base 2 of (1 + count x a per-cell factor); the factor times the cell's raw total has median 9,979",
+    "how_read": "if the within-cell spread is near 0, X = log(1 + count x a per-cell factor) in that base; the factor times the cell's raw total is the target sum the depositor normalized to"
+   },
+   "counts_source_for_the_corrected_run": "raw.X",
+   "seconds": 4.5
+  },
+  "6c6b4c47-096d-4084-97e7-714ee10c556c.h5ad": {
+   "file": "6c6b4c47-096d-4084-97e7-714ee10c556c.h5ad",
+   "species": "mouse",
+   "dataset_title": "Time-resolved single-cell analysis of Brca1 associated mammary tumourigenesis reveals aberrant differentiation of luminal progenitors",
+   "dataset_version_id": "ecf3b34d-161f-4ad9-986b-124579babfe1",
+   "sha256_verified": true,
+   "bytes": 2002615820,
+   "size_GB_as_02d_computes_it": 2.00261582,
+   "above_5GB_limit_of_02d": false,
+   "top_level_groups": [
+    "X",
+    "layers",
+    "obs",
+    "obsm",
+    "obsp",
+    "raw",
+    "uns",
+    "var",
+    "varm",
+    "varp"
+   ],
+   "raw_exists": true,
+   "layers": [],
+   "uns_schema_version": "7.0.0",
+   "X": {
+    "matrix": "X of 6c6b4c47-096d-4084-97e7-714ee10c556c.h5ad",
+    "h5_path": "X",
+    "storage": "csr_matrix",
+    "shape": [
+     197896,
+     21205
+    ],
+    "dtype": "float64",
+    "stored_values": 399230044,
+    "row_sample": {
+     "rows_sampled": 2000,
+     "seed": 42,
+     "percentiles": "min, 1, 25, 50, 75, 99, max",
+     "row_sum_of_x": [
+      878.8988423840893,
+      1254.7225409132072,
+      2084.505669142515,
+      2453.06969244749,
+      2765.078054279904,
+      3155.845853680821,
+      3393.6287818306673
+     ],
+     "row_sum_of_expm1_x": [
+      6631.523289365256,
+      8282.535692335585,
+      12058.097786697972,
+      14140.527684316252,
+      17264.46850118842,
+      38132.59606053722,
+      249334.73196999799
+     ],
+     "stored_values_per_row": [
+      220.0,
+      366.93,
+      1024.0,
+      1703.0,
+      2652.0,
+      6946.41,
+      9059.0
+     ]
+    },
+    "counts_check": {
+     "matrix": "X of 6c6b4c47-096d-4084-97e7-714ee10c556c.h5ad",
+     "stored_values_tested": 399230044,
+     "stored_nonzero_values": 399230044,
+     "noninteger_nonzero_values": 399230044,
+     "share_integer_of_stored_nonzero": 0.0,
+     "maximum": 13.21315571950577,
+     "minimum_nonzero": 0.0416156173219068,
+     "negative_values": 0,
+     "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+     "is_counts_by_rule": false
+    }
+   },
+   "raw_X": {
+    "matrix": "raw.X of 6c6b4c47-096d-4084-97e7-714ee10c556c.h5ad",
+    "h5_path": "raw/X",
+    "storage": "csr_matrix",
+    "shape": [
+     197896,
+     21205
+    ],
+    "dtype": "float32",
+    "stored_values": 399230044,
+    "row_sample": {
+     "rows_sampled": 2000,
+     "seed": 42,
+     "percentiles": "min, 1, 25, 50, 75, 99, max",
+     "row_sum_of_x": [
+      286.0,
+      530.84,
+      2367.0,
+      4449.0,
+      8238.75,
+      54722.68999999996,
+      141346.0
+     ],
+     "row_sum_of_expm1_x": [
+      1686.5739100062597,
+      9043957.32124929,
+      1.694889244410367e+28,
+      5.26144118267986e+54,
+      2.4315388986314994e+104,
+      2.028464109470009e+304,
+      3.957364338421997e+305
+     ],
+     "stored_values_per_row": [
+      220.0,
+      366.93,
+      1024.0,
+      1703.0,
+      2652.0,
+      6946.41,
+      9059.0
+     ]
+    },
+    "counts_check": {
+     "matrix": "raw.X of 6c6b4c47-096d-4084-97e7-714ee10c556c.h5ad",
+     "stored_values_tested": 399230044,
+     "stored_nonzero_values": 399230044,
+     "noninteger_nonzero_values": 0,
+     "share_integer_of_stored_nonzero": 1.0,
+     "maximum": 5286.0,
+     "minimum_nonzero": 1.0,
+     "negative_values": 0,
+     "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+     "is_counts_by_rule": true
+    }
+   },
+   "n_obs": 197896,
+   "n_vars": 21205,
+   "manifest_total_cell_count": 197896,
+   "obs_columns_the_script_tests": {
+    "cell_type": true,
+    "is_primary_data": true,
+    "disease": true
+   },
+   "var_index_head": [
+    "ENSMUSG00000051951",
+    "ENSMUSG00000089699",
+    "ENSMUSG00000102343"
+   ],
+   "var_columns": [
+    "gene_symbol",
+    "feature_is_filtered",
+    "feature_name",
+    "feature_reference",
+    "feature_biotype",
+    "feature_length",
+    "feature_type"
+   ],
+   "feature_is_filtered_true": 0,
+   "raw_var_names_equal_var_names_in_order": true,
+   "raw_shape": [
+    197896,
+    21205
+   ],
+   "X_against_raw_on_a_sample": {
+    "cells_sampled": 1000,
+    "seed": 42,
+    "cells_compared": 1000,
+    "stored_values_X_and_raw_in_the_sample": [
+     2055729,
+     2055729
+    ],
+    "percentiles": "min, 1, 50, 99, max",
+    "relative_spread_within_a_cell_of_expm1_x_over_count": [
+     1.3874159794431242,
+     1.8454703213798889,
+     3.917648831582359,
+     7.487788661939986,
+     14.050706589307959
+    ],
+    "implied_target_sum_median_ratio_times_raw_cell_total": [
+     4777.830999540704,
+     5356.97039686616,
+     7861.954194668896,
+     15577.934981716728,
+     149546.9653173469
+    ],
+    "relative_spread_within_a_cell_base_2": [
+     3.0451414337289326e-16,
+     3.923982585708901e-16,
+     6.756757057580104e-16,
+     1.3823706653039518e-15,
+     2.640929336598348e-15
+    ],
+    "relative_spread_within_a_cell_base_10": [
+     118.27695471529698,
+     361.40541430740603,
+     7561.11048193284,
+     144327.21437889893,
+     2554925.4266601033
+    ],
+    "median_relative_spread_by_base": {
+     "e": 3.917648831582359,
+     "2": 6.756757057580104e-16,
+     "10": 7561.11048193284
+    },
+    "sum_of_expm1_x_per_cell": [
+     6711.399293354746,
+     8696.681279140035,
+     13860.321524402554,
+     38536.306703018185,
+     300361.3352966873
+    ],
+    "raw_cell_total": [
+     327.0,
+     576.94,
+     4568.0,
+     60563.91999999996,
+     121170.0
+    ],
+    "what_X_holds": "X = log base 2 of (1 + count x a per-cell factor); the factor times the cell's raw total has median 4,506",
+    "how_read": "if the within-cell spread is near 0, X = log(1 + count x a per-cell factor) in that base; the factor times the cell's raw total is the target sum the depositor normalized to"
+   },
+   "counts_source_for_the_corrected_run": "raw.X",
+   "seconds": 11.2
+  },
+  "49e4ffcc-5444-406d-bdee-577127404ba8.h5ad": {
+   "file": "49e4ffcc-5444-406d-bdee-577127404ba8.h5ad",
+   "species": "mouse",
+   "dataset_title": "Mouse pancreatic islet scRNA-seq atlas across sexes, ages, and stress conditions including diabetes",
+   "dataset_version_id": "49243c50-bf0c-4b10-87f8-55ec9f455399",
+   "sha256_verified": true,
+   "bytes": 4072839821,
+   "size_GB_as_02d_computes_it": 4.072839821,
+   "above_5GB_limit_of_02d": false,
+   "top_level_groups": [
+    "X",
+    "layers",
+    "obs",
+    "obsm",
+    "obsp",
+    "raw",
+    "uns",
+    "var",
+    "varm",
+    "varp"
+   ],
+   "raw_exists": true,
+   "layers": [],
+   "uns_schema_version": "7.0.0",
+   "X": {
+    "matrix": "X of 49e4ffcc-5444-406d-bdee-577127404ba8.h5ad",
+    "h5_path": "X",
+    "storage": "csr_matrix",
+    "shape": [
+     301796,
+     30849
+    ],
+    "dtype": "float32",
+    "stored_values": 862875574,
+    "row_sample": {
+     "rows_sampled": 2000,
+     "seed": 42,
+     "percentiles": "min, 1, 25, 50, 75, 99, max",
+     "row_sum_of_x": [
+      1063.4753642082214,
+      1489.3843136477471,
+      2824.0104563832283,
+      3189.651684373617,
+      3427.598448306322,
+      4038.607351219654,
+      4215.949287056923
+     ],
+     "row_sum_of_expm1_x": [
+      7203.4910811454165,
+      8336.946680663528,
+      11969.883771979696,
+      14824.158688476464,
+      20088.36308333736,
+      35806.71820112806,
+      146230.43491432085
+     ],
+     "stored_values_per_row": [
+      332.0,
+      523.87,
+      1838.75,
+      2850.0,
+      3844.0,
+      6121.219999999999,
+      7280.0
+     ]
+    },
+    "counts_check": {
+     "matrix": "X of 49e4ffcc-5444-406d-bdee-577127404ba8.h5ad",
+     "stored_values_tested": 862875574,
+     "stored_nonzero_values": 862875574,
+     "noninteger_nonzero_values": 862875574,
+     "share_integer_of_stored_nonzero": 0.0,
+     "maximum": 12.182023048400879,
+     "minimum_nonzero": 0.06110731512308121,
+     "negative_values": 0,
+     "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+     "is_counts_by_rule": false
+    }
+   },
+   "raw_X": {
+    "matrix": "raw.X of 49e4ffcc-5444-406d-bdee-577127404ba8.h5ad",
+    "h5_path": "raw/X",
+    "storage": "csr_matrix",
+    "shape": [
+     301796,
+     30849
+    ],
+    "dtype": "float32",
+    "stored_values": 864249975,
+    "row_sample": {
+     "rows_sampled": 2000,
+     "seed": 42,
+     "percentiles": "min, 1, 25, 50, 75, 99, max",
+     "row_sum_of_x": [
+      547.0,
+      966.96,
+      5876.25,
+      12304.5,
+      24695.0,
+      70630.20999999999,
+      132904.0
+     ],
+     "row_sum_of_expm1_x": [
+      172710.86182650042,
+      4283993865427727.5,
+      9.909376748585633e+91,
+      1.0142320547350045e+304,
+      3.042696164205013e+304,
+      5.2171913627936255e+304,
+      9.128088493384088e+304
+     ],
+     "stored_values_per_row": [
+      335.0,
+      523.88,
+      1841.75,
+      2853.0,
+      3851.0,
+      6125.26,
+      7290.0
+     ]
+    },
+    "counts_check": {
+     "matrix": "raw.X of 49e4ffcc-5444-406d-bdee-577127404ba8.h5ad",
+     "stored_values_tested": 864249975,
+     "stored_nonzero_values": 864249975,
+     "noninteger_nonzero_values": 0,
+     "share_integer_of_stored_nonzero": 1.0,
+     "maximum": 102214.0,
+     "minimum_nonzero": 1.0,
+     "negative_values": 0,
+     "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+     "is_counts_by_rule": true
+    }
+   },
+   "n_obs": 301796,
+   "n_vars": 30849,
+   "manifest_total_cell_count": 301796,
+   "obs_columns_the_script_tests": {
+    "cell_type": true,
+    "is_primary_data": true,
+    "disease": true
+   },
+   "var_index_head": [
+    "ENSMUSG00000000001",
+    "ENSMUSG00000000003",
+    "ENSMUSG00000000028"
+   ],
+   "var_columns": [
+    "present_Fltp_2y",
+    "present_Fltp_adult",
+    "present_Fltp_P16",
+    "present_NOD",
+    "present_NOD_elimination",
+    "present_spikein_drug",
+    "present_embryo",
+    "present_VSG",
+    "present_STZ",
+    "feature_is_filtered",
+    "feature_name",
+    "feature_reference",
+    "feature_biotype",
+    "feature_length",
+    "feature_type"
+   ],
+   "feature_is_filtered_true": 693,
+   "raw_var_names_equal_var_names_in_order": true,
+   "raw_shape": [
+    301796,
+    30849
+   ],
+   "X_against_raw_on_a_sample": {
+    "cells_sampled": 1000,
+    "seed": 42,
+    "cells_compared": 1000,
+    "stored_values_X_and_raw_in_the_sample": [
+     2875388,
+     2880057
+    ],
+    "percentiles": "min, 1, 50, 99, max",
+    "relative_spread_within_a_cell_of_expm1_x_over_count": [
+     2.422332270548973e-07,
+     2.7860354509742077e-07,
+     4.4841143548014316e-07,
+     7.559084152264312e-07,
+     9.307655207436244e-07
+    ],
+    "implied_target_sum_median_ratio_times_raw_cell_total": [
+     7910.784150230559,
+     8496.546889431595,
+     15013.881931796457,
+     39843.732789486014,
+     71334.85816976054
+    ],
+    "relative_spread_within_a_cell_base_2": [
+     0.5296139965851812,
+     0.5916127741990186,
+     0.8535995605792094,
+     0.9504362629339083,
+     0.9596449283396165
+    ],
+    "relative_spread_within_a_cell_base_10": [
+     29.78579982984269,
+     66.59897428070214,
+     6037.61054120928,
+     78469.78761305753,
+     130142.37069895609
+    ],
+    "median_relative_spread_by_base": {
+     "e": 4.4841143548014316e-07,
+     "2": 0.8535995605792094,
+     "10": 6037.61054120928
+    },
+    "sum_of_expm1_x_per_cell": [
+     7900.711125611839,
+     8486.964835972014,
+     15003.277168266695,
+     39827.96193120255,
+     71303.93828841558
+    ],
+    "raw_cell_total": [
+     504.0,
+     903.53,
+     13031.5,
+     72665.5,
+     125222.0
+    ],
+    "what_X_holds": "X = log base e of (1 + count x a per-cell factor); the factor times the cell's raw total has median 15,014",
+    "how_read": "if the within-cell spread is near 0, X = log(1 + count x a per-cell factor) in that base; the factor times the cell's raw total is the target sum the depositor normalized to"
+   },
+   "counts_source_for_the_corrected_run": "raw.X",
+   "seconds": 19.0
+  },
+  "25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5.h5ad": {
+   "file": "25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5.h5ad",
+   "species": "mouse",
+   "dataset_title": "Multi-omic and spatial analysis of mouse kidneys highlights sex-specific differences in gene regulation across the lifespan",
+   "dataset_version_id": "7797cff2-2490-4976-90ec-abf564c52124",
+   "sha256_verified": true,
+   "bytes": 1560703815,
+   "size_GB_as_02d_computes_it": 1.560703815,
+   "above_5GB_limit_of_02d": false,
+   "top_level_groups": [
+    "X",
+    "layers",
+    "obs",
+    "obsm",
+    "obsp",
+    "raw",
+    "uns",
+    "var",
+    "varm",
+    "varp"
+   ],
+   "raw_exists": true,
+   "layers": [],
+   "uns_schema_version": "7.0.0",
+   "X": {
+    "matrix": "X of 25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5.h5ad",
+    "h5_path": "X",
+    "storage": "csr_matrix",
+    "shape": [
+     203139,
+     31671
+    ],
+    "dtype": "float32",
+    "stored_values": 317411228,
+    "row_sample": {
+     "rows_sampled": 2000,
+     "seed": 42,
+     "percentiles": "min, 1, 25, 50, 75, 99, max",
+     "row_sum_of_x": [
+      857.2368421554565,
+      1127.8812529969216,
+      2291.7093911767006,
+      2733.7499620318413,
+      3122.810392230749,
+      3865.505863275528,
+      4437.468986392021
+     ],
+     "row_sum_of_expm1_x": [
+      8733.62375595988,
+      9639.779255822421,
+      9883.858191397576,
+      9920.645482203556,
+      9943.157125738542,
+      9980.315558457907,
+      9999.999684875896
+     ],
+     "stored_values_per_row": [
+      230.0,
+      339.0,
+      1061.0,
+      1492.5,
+      2015.25,
+      3383.21,
+      4459.0
+     ]
+    },
+    "counts_check": {
+     "matrix": "X of 25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5.h5ad",
+     "stored_values_tested": 317411228,
+     "stored_nonzero_values": 317411228,
+     "noninteger_nonzero_values": 317411228,
+     "share_integer_of_stored_nonzero": 0.0,
+     "maximum": 8.321460723876953,
+     "minimum_nonzero": 0.436947762966156,
+     "negative_values": 0,
+     "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+     "is_counts_by_rule": false
+    }
+   },
+   "raw_X": {
+    "matrix": "raw.X of 25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5.h5ad",
+    "h5_path": "raw/X",
+    "storage": "csr_matrix",
+    "shape": [
+     203139,
+     31671
+    ],
+    "dtype": "float32",
+    "stored_values": 317411228,
+    "row_sample": {
+     "rows_sampled": 2000,
+     "seed": 42,
+     "percentiles": "min, 1, 25, 50, 75, 99, max",
+     "row_sum_of_x": [
+      261.0,
+      421.99,
+      1642.0,
+      2603.0,
+      4025.0,
+      9504.97,
+      16696.0
+     ],
+     "row_sum_of_expm1_x": [
+      785.4501567977195,
+      8304.40853429574,
+      4.727839471363668e+18,
+      6.663176216410896e+40,
+      2.991508135761597e+79,
+      2.2132120311209094e+227,
+      1.0142320547350045e+304
+     ],
+     "stored_values_per_row": [
+      230.0,
+      339.0,
+      1061.0,
+      1492.5,
+      2015.25,
+      3383.21,
+      4459.0
+     ]
+    },
+    "counts_check": {
+     "matrix": "raw.X of 25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5.h5ad",
+     "stored_values_tested": 317411228,
+     "stored_nonzero_values": 317411228,
+     "noninteger_nonzero_values": 0,
+     "share_integer_of_stored_nonzero": 1.0,
+     "maximum": 2315.0,
+     "minimum_nonzero": 1.0,
+     "negative_values": 0,
+     "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+     "is_counts_by_rule": true
+    }
+   },
+   "n_obs": 203139,
+   "n_vars": 31671,
+   "manifest_total_cell_count": 203139,
+   "obs_columns_the_script_tests": {
+    "cell_type": true,
+    "is_primary_data": true,
+    "disease": true
+   },
+   "var_index_head": [
+    "ENSMUSG00000051951",
+    "ENSMUSG00000089699",
+    "ENSMUSG00000102331"
+   ],
+   "var_columns": [
+    "vst.mean",
+    "vst.variance",
+    "vst.variance.expected",
+    "vst.variance.standardized",
+    "vst.variable",
+    "gene_symbols",
+    "feature_is_filtered",
+    "feature_name",
+    "feature_reference",
+    "feature_biotype",
+    "feature_length",
+    "feature_type"
+   ],
+   "feature_is_filtered_true": 0,
+   "raw_var_names_equal_var_names_in_order": true,
+   "raw_shape": [
+    203139,
+    31671
+   ],
+   "X_against_raw_on_a_sample": {
+    "cells_sampled": 1000,
+    "seed": 42,
+    "cells_compared": 1000,
+    "stored_values_X_and_raw_in_the_sample": [
+     1552199,
+     1552199
+    ],
+    "percentiles": "min, 1, 50, 99, max",
+    "relative_spread_within_a_cell_of_expm1_x_over_count": [
+     1.1666426493942765e-07,
+     1.980262763955304e-07,
+     3.5047820707554375e-07,
+     4.689568571889021e-07,
+     4.79844866238768e-07
+    ],
+    "implied_target_sum_median_ratio_times_raw_cell_total": [
+     8757.9613690313,
+     9650.337572211252,
+     9919.29706499934,
+     9979.38268359761,
+     10000.000871082415
+    ],
+    "relative_spread_within_a_cell_base_2": [
+     0.31850917924679606,
+     0.4145660343622759,
+     0.6787469992016517,
+     0.7896639340416306,
+     0.8265290576583427
+    ],
+    "relative_spread_within_a_cell_base_10": [
+     4.771258298009213,
+     10.806087204273522,
+     200.6572829554519,
+     1282.0812166365909,
+     3118.9149041190826
+    ],
+    "median_relative_spread_by_base": {
+     "e": 3.5047820707554375e-07,
+     "2": 0.6787469992016517,
+     "10": 200.6572829554519
+    },
+    "sum_of_expm1_x_per_cell": [
+     8757.961360759416,
+     9650.338195085058,
+     9919.297314119438,
+     9979.383011571492,
+     10000.000663530882
+    ],
+    "raw_cell_total": [
+     275.0,
+     443.88,
+     2443.5,
+     9773.049999999997,
+     14570.0
+    ],
+    "what_X_holds": "X = log base e of (1 + count x a per-cell factor); the factor times the cell's raw total has median 9,919",
+    "how_read": "if the within-cell spread is near 0, X = log(1 + count x a per-cell factor) in that base; the factor times the cell's raw total is the target sum the depositor normalized to"
+   },
+   "counts_source_for_the_corrected_run": "raw.X",
+   "seconds": 6.8
+  },
+  "2adb1f8a-a6b1-4909-8ee8-484814e2d4bf.h5ad": {
+   "file": "2adb1f8a-a6b1-4909-8ee8-484814e2d4bf.h5ad",
+   "species": "human",
+   "dataset_title": "Construction of a human cell landscape at single-cell level",
+   "dataset_version_id": "74c3403a-451c-4a62-84e0-d8a8e45c7ea7",
+   "sha256_verified": true,
+   "bytes": 1401762034,
+   "size_GB_as_02d_computes_it": 1.401762034,
+   "above_5GB_limit_of_02d": false,
+   "top_level_groups": [
+    "X",
+    "layers",
+    "obs",
+    "obsm",
+    "obsp",
+    "raw",
+    "uns",
+    "var",
+    "varm",
+    "varp"
+   ],
+   "raw_exists": true,
+   "layers": [],
+   "uns_schema_version": "7.0.0",
+   "X": {
+    "matrix": "X of 2adb1f8a-a6b1-4909-8ee8-484814e2d4bf.h5ad",
+    "h5_path": "X",
+    "storage": "csr_matrix",
+    "shape": [
+     599926,
+     26069
+    ],
+    "dtype": "float32",
+    "stored_values": 288944399,
+    "row_sample": {
+     "rows_sampled": 2000,
+     "seed": 42,
+     "percentiles": "min, 1, 25, 50, 75, 99, max",
+     "row_sum_of_x": [
+      323.49740719795227,
+      630.4673251903057,
+      1100.345077753067,
+      1299.6792155504227,
+      1571.1284386515617,
+      2474.788690319061,
+      3110.3079011440277
+     ],
+     "row_sum_of_expm1_x": [
+      9399.292790742025,
+      9798.358133632686,
+      9950.093545486494,
+      9973.430656242726,
+      9986.831233837218,
+      10000.000985648523,
+      10000.001782788819
+     ],
+     "stored_values_per_row": [
+      91.0,
+      175.97,
+      334.0,
+      424.0,
+      567.0,
+      1317.1799999999998,
+      2116.0
+     ]
+    },
+    "counts_check": {
+     "matrix": "X of 2adb1f8a-a6b1-4909-8ee8-484814e2d4bf.h5ad",
+     "stored_values_tested": 288944399,
+     "stored_nonzero_values": 288944399,
+     "noninteger_nonzero_values": 288944399,
+     "share_integer_of_stored_nonzero": 0.0,
+     "maximum": 8.686182975769043,
+     "minimum_nonzero": 0.6670119762420654,
+     "negative_values": 0,
+     "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+     "is_counts_by_rule": false
+    }
+   },
+   "raw_X": {
+    "matrix": "raw.X of 2adb1f8a-a6b1-4909-8ee8-484814e2d4bf.h5ad",
+    "h5_path": "raw/X",
+    "storage": "csr_matrix",
+    "shape": [
+     599926,
+     26069
+    ],
+    "dtype": "float32",
+    "stored_values": 288944399,
+    "row_sample": {
+     "rows_sampled": 2000,
+     "seed": 42,
+     "percentiles": "min, 1, 25, 50, 75, 99, max",
+     "row_sum_of_x": [
+      132.0,
+      240.96,
+      440.0,
+      584.0,
+      864.5,
+      2849.2299999999996,
+      5000.0
+     ],
+     "row_sum_of_expm1_x": [
+      297.1581636120025,
+      576.113598554034,
+      3587.400123295444,
+      188360.66694571584,
+      112599650198.81442,
+      6.452455056491834e+120,
+      2.9254831776519365e+165
+     ],
+     "stored_values_per_row": [
+      91.0,
+      175.97,
+      334.0,
+      424.0,
+      567.0,
+      1317.1799999999998,
+      2116.0
+     ]
+    },
+    "counts_check": {
+     "matrix": "raw.X of 2adb1f8a-a6b1-4909-8ee8-484814e2d4bf.h5ad",
+     "stored_values_tested": 288944399,
+     "stored_nonzero_values": 288944399,
+     "noninteger_nonzero_values": 0,
+     "share_integer_of_stored_nonzero": 1.0,
+     "maximum": 513.0,
+     "minimum_nonzero": 1.0,
+     "negative_values": 0,
+     "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+     "is_counts_by_rule": true
+    }
+   },
+   "n_obs": 599926,
+   "n_vars": 26069,
+   "manifest_total_cell_count": 598266,
+   "obs_columns_the_script_tests": {
+    "cell_type": true,
+    "is_primary_data": true,
+    "disease": true
+   },
+   "var_index_head": [
+    "ENSG00000185189",
+    "ENSG00000124191",
+    "ENSG00000116791"
+   ],
+   "var_columns": [
+    "feature_is_filtered",
+    "feature_name",
+    "feature_reference",
+    "feature_biotype",
+    "feature_length",
+    "feature_type"
+   ],
+   "feature_is_filtered_true": 0,
+   "raw_var_names_equal_var_names_in_order": true,
+   "raw_shape": [
+    599926,
+    26069
+   ],
+   "X_against_raw_on_a_sample": {
+    "cells_sampled": 1000,
+    "seed": 42,
+    "cells_compared": 1000,
+    "stored_values_X_and_raw_in_the_sample": [
+     484184,
+     484184
+    ],
+    "percentiles": "min, 1, 50, 99, max",
+    "relative_spread_within_a_cell_of_expm1_x_over_count": [
+     2.153817772160047e-08,
+     1.1205552143060609e-07,
+     3.460564129910973e-07,
+     5.165324112728916e-07,
+     5.501897542373346e-07
+    ],
+    "implied_target_sum_median_ratio_times_raw_cell_total": [
+     9132.4195545045,
+     9813.639783384724,
+     9973.234799572509,
+     10000.001347027273,
+     10000.002048997649
+    ],
+    "relative_spread_within_a_cell_base_2": [
+     0.17436257576450584,
+     0.25607001132694424,
+     0.4867515309669917,
+     0.7878863268592164,
+     0.8093766456885836
+    ],
+    "relative_spread_within_a_cell_base_10": [
+     1.403098235707146,
+     2.9432478095047188,
+     20.617928663949158,
+     1086.0449766034772,
+     1788.2939138796876
+    ],
+    "median_relative_spread_by_base": {
+     "e": 3.460564129910973e-07,
+     "2": 0.4867515309669917,
+     "10": 20.617928663949158
+    },
+    "sum_of_expm1_x_per_cell": [
+     9132.419614232374,
+     9813.64030041358,
+     9973.234504444677,
+     10000.000909991817,
+     10000.001686193933
+    ],
+    "raw_cell_total": [
+     151.0,
+     229.98,
+     574.5,
+     2636.21,
+     6468.0
+    ],
+    "what_X_holds": "X = log base e of (1 + count x a per-cell factor); the factor times the cell's raw total has median 9,973",
+    "how_read": "if the within-cell spread is near 0, X = log(1 + count x a per-cell factor) in that base; the factor times the cell's raw total is the target sum the depositor normalized to"
+   },
+   "counts_source_for_the_corrected_run": "raw.X",
+   "seconds": 7.0
+  },
+  "b61a921b-7fa3-4b42-b455-aaaf32447920.h5ad": {
+   "file": "b61a921b-7fa3-4b42-b455-aaaf32447920.h5ad",
+   "species": "human",
+   "dataset_title": "A Unique Cellular Organization of Human Distal Airways and Its Disarray in Chronic Obstructive Pulmonary Disease",
+   "dataset_version_id": "861b6b12-f9c9-4434-8d09-695a5156ce23",
+   "sha256_verified": true,
+   "bytes": 1234326650,
+   "size_GB_as_02d_computes_it": 1.23432665,
+   "above_5GB_limit_of_02d": false,
+   "top_level_groups": [
+    "X",
+    "layers",
+    "obs",
+    "obsm",
+    "obsp",
+    "raw",
+    "uns",
+    "var",
+    "varm",
+    "varp"
+   ],
+   "raw_exists": true,
+   "layers": [],
+   "uns_schema_version": "7.0.0",
+   "X": {
+    "matrix": "X of b61a921b-7fa3-4b42-b455-aaaf32447920.h5ad",
+    "h5_path": "X",
+    "storage": "csr_matrix",
+    "shape": [
+     115788,
+     35468
+    ],
+    "dtype": "float64",
+    "stored_values": 223648441,
+    "row_sample": {
+     "rows_sampled": 2000,
+     "seed": 42,
+     "percentiles": "min, 1, 25, 50, 75, 99, max",
+     "row_sum_of_x": [
+      474.1361452934507,
+      659.0156527600357,
+      1179.9308182494606,
+      1438.1893571390058,
+      1695.334075924988,
+      2312.487391008075,
+      2434.6352020627924
+     ],
+     "row_sum_of_expm1_x": [
+      3857.008050603795,
+      3977.679475260484,
+      4027.494726221754,
+      4034.2831248309185,
+      4038.5002197663944,
+      4043.0000000000005,
+      4043.000000000002
+     ],
+     "stored_values_per_row": [
+      216.0,
+      311.92,
+      852.0,
+      1427.0,
+      2538.25,
+      7046.499999999998,
+      9759.0
+     ]
+    },
+    "counts_check": {
+     "matrix": "X of b61a921b-7fa3-4b42-b455-aaaf32447920.h5ad",
+     "stored_values_tested": 223648441,
+     "stored_nonzero_values": 220798514,
+     "noninteger_nonzero_values": 220798514,
+     "share_integer_of_stored_nonzero": 0.0,
+     "maximum": 8.138292895694045,
+     "minimum_nonzero": 0.025012361877880158,
+     "negative_values": 0,
+     "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+     "is_counts_by_rule": false
+    }
+   },
+   "raw_X": {
+    "matrix": "raw.X of b61a921b-7fa3-4b42-b455-aaaf32447920.h5ad",
+    "h5_path": "raw/X",
+    "storage": "csr_matrix",
+    "shape": [
+     115788,
+     35468
+    ],
+    "dtype": "float32",
+    "stored_values": 223648441,
+    "row_sample": {
+     "rows_sampled": 2000,
+     "seed": 42,
+     "percentiles": "min, 1, 25, 50, 75, 99, max",
+     "row_sum_of_x": [
+      510.0,
+      551.98,
+      1807.75,
+      3922.0,
+      8125.75,
+      39317.05999999999,
+      95479.0
+     ],
+     "row_sum_of_expm1_x": [
+      3244.5875916926734,
+      1670380.9314701783,
+      1.390627953160597e+38,
+      5.622625746075033e+67,
+      1.8232692599132277e+138,
+      3.042696164205013e+304,
+      1.6246289183823978e+305
+     ],
+     "stored_values_per_row": [
+      216.0,
+      311.92,
+      852.0,
+      1427.0,
+      2538.25,
+      7046.499999999998,
+      9759.0
+     ]
+    },
+    "counts_check": {
+     "matrix": "raw.X of b61a921b-7fa3-4b42-b455-aaaf32447920.h5ad",
+     "stored_values_tested": 223648441,
+     "stored_nonzero_values": 220798514,
+     "noninteger_nonzero_values": 0,
+     "share_integer_of_stored_nonzero": 1.0,
+     "maximum": 34567.0,
+     "minimum_nonzero": 1.0,
+     "negative_values": 0,
+     "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+     "is_counts_by_rule": true
+    }
+   },
+   "n_obs": 115788,
+   "n_vars": 35468,
+   "manifest_total_cell_count": 115788,
+   "obs_columns_the_script_tests": {
+    "cell_type": true,
+    "is_primary_data": true,
+    "disease": true
+   },
+   "var_index_head": [
+    "ENSG00000243485",
+    "ENSG00000237613",
+    "ENSG00000186092"
+   ],
+   "var_columns": [
+    "feature_types",
+    "genome",
+    "gene_symbol",
+    "feature_is_filtered",
+    "feature_name",
+    "feature_reference",
+    "feature_biotype",
+    "feature_length",
+    "feature_type"
+   ],
+   "feature_is_filtered_true": 0,
+   "raw_var_names_equal_var_names_in_order": true,
+   "raw_shape": [
+    115788,
+    35468
+   ],
+   "X_against_raw_on_a_sample": {
+    "cells_sampled": 1000,
+    "seed": 42,
+    "cells_compared": 1000,
+    "stored_values_X_and_raw_in_the_sample": [
+     1927818,
+     1927818
+    ],
+    "percentiles": "min, 1, 50, 99, max",
+    "relative_spread_within_a_cell_of_expm1_x_over_count": [
+     3.1348765889489947e-16,
+     3.749780325199709e-16,
+     6.49492826575172e-16,
+     9.912196383170544e-16,
+     1.259525092022806e-15
+    ],
+    "implied_target_sum_median_ratio_times_raw_cell_total": [
+     3854.0747663551406,
+     3962.442162784244,
+     4034.291307373769,
+     4043.0000000000005,
+     4043.000000000001
+    ],
+    "relative_spread_within_a_cell_base_2": [
+     0.40034516747726645,
+     0.4871465062351005,
+     0.6590984908200888,
+     0.8253950382447491,
+     0.8553201104815925
+    ],
+    "relative_spread_within_a_cell_base_10": [
+     10.607334267689007,
+     23.67949872360463,
+     165.5414466782692,
+     3253.142935927835,
+     7353.636335660073
+    ],
+    "median_relative_spread_by_base": {
+     "e": 6.49492826575172e-16,
+     "2": 0.6590984908200888,
+     "10": 165.5414466782692
+    },
+    "sum_of_expm1_x_per_cell": [
+     3854.0747663551406,
+     3962.442162784245,
+     4034.291307373769,
+     4043.0000000000005,
+     4043.0000000000014
+    ],
+    "raw_cell_total": [
+     512.0,
+     566.91,
+     3886.0,
+     54298.319999999985,
+     94032.0
+    ],
+    "what_X_holds": "X = log base e of (1 + count x a per-cell factor); the factor times the cell's raw total has median 4,034",
+    "how_read": "if the within-cell spread is near 0, X = log(1 + count x a per-cell factor) in that base; the factor times the cell's raw total is the target sum the depositor normalized to"
+   },
+   "counts_source_for_the_corrected_run": "raw.X",
+   "seconds": 8.5
+  },
+  "fd072bc3-2dfb-46f8-b4e3-467cb3223182.h5ad": {
+   "file": "fd072bc3-2dfb-46f8-b4e3-467cb3223182.h5ad",
+   "species": "human",
+   "dataset_title": "Full dataset of single-cell RNA-seq profiles from 9 developmental tissues across gestation (4-17 pcw)",
+   "dataset_version_id": "4eb0a1aa-216c-4f22-93ab-85e95ed70cbb",
+   "sha256_verified": true,
+   "bytes": 9670156174,
+   "size_GB_as_02d_computes_it": 9.670156174,
+   "above_5GB_limit_of_02d": true,
+   "top_level_groups": [
+    "X",
+    "layers",
+    "obs",
+    "obsm",
+    "obsp",
+    "raw",
+    "uns",
+    "var",
+    "varm",
+    "varp"
+   ],
+   "raw_exists": true,
+   "layers": [],
+   "uns_schema_version": "7.0.0",
+   "X": {
+    "matrix": "X of fd072bc3-2dfb-46f8-b4e3-467cb3223182.h5ad",
+    "h5_path": "X",
+    "storage": "csr_matrix",
+    "shape": [
+     908046,
+     32383
+    ],
+    "dtype": "float32",
+    "stored_values": 2055684461,
+    "row_sample": {
+     "rows_sampled": 2000,
+     "seed": 42,
+     "percentiles": "min, 1, 25, 50, 75, 99, max",
+     "row_sum_of_x": [
+      1365.3594954013824,
+      2059.3296991658212,
+      5364.151575863361,
+      6680.131308078766,
+      8002.975278198719,
+      11202.654965568781,
+      12507.608003497124
+     ],
+     "row_sum_of_expm1_x": [
+      97950.652710303,
+      99471.8530790946,
+      99911.42362148271,
+      99950.85470702802,
+      99972.99368982227,
+      100000.00614294641,
+      100000.01774995214
+     ],
+     "stored_values_per_row": [
+      505.0,
+      603.9200000000001,
+      1479.0,
+      2047.5,
+      2809.5,
+      5395.0599999999995,
+      6552.0
+     ]
+    },
+    "counts_check": {
+     "matrix": "X of fd072bc3-2dfb-46f8-b4e3-467cb3223182.h5ad",
+     "stored_values_tested": 2055684461,
+     "stored_nonzero_values": 2055684461,
+     "noninteger_nonzero_values": 2055684420,
+     "share_integer_of_stored_nonzero": 1.9944695228701903e-08,
+     "maximum": 11.263038635253906,
+     "minimum_nonzero": 0.5988816022872925,
+     "negative_values": 0,
+     "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+     "is_counts_by_rule": false
+    }
+   },
+   "raw_X": {
+    "matrix": "raw.X of fd072bc3-2dfb-46f8-b4e3-467cb3223182.h5ad",
+    "h5_path": "raw/X",
+    "storage": "csr_matrix",
+    "shape": [
+     908046,
+     32383
+    ],
+    "dtype": "float32",
+    "stored_values": 2055684461,
+    "row_sample": {
+     "rows_sampled": 2000,
+     "seed": 42,
+     "percentiles": "min, 1, 25, 50, 75, 99, max",
+     "row_sum_of_x": [
+      1999.0,
+      2122.99,
+      4317.75,
+      6608.0,
+      11221.25,
+      45378.799999999996,
+      72375.0
+     ],
+     "row_sum_of_expm1_x": [
+      34427742182784.207,
+      6.44192606451106e+17,
+      9.998913436528396e+56,
+      2.8407718504895937e+99,
+      4.7760854030738864e+191,
+      5.071160273675023e+304,
+      7.099624383145031e+304
+     ],
+     "stored_values_per_row": [
+      505.0,
+      603.9200000000001,
+      1479.0,
+      2047.5,
+      2809.5,
+      5395.0599999999995,
+      6552.0
+     ]
+    },
+    "counts_check": {
+     "matrix": "raw.X of fd072bc3-2dfb-46f8-b4e3-467cb3223182.h5ad",
+     "stored_values_tested": 2055684461,
+     "stored_nonzero_values": 2055684461,
+     "noninteger_nonzero_values": 0,
+     "share_integer_of_stored_nonzero": 1.0,
+     "maximum": 21842.0,
+     "minimum_nonzero": 1.0,
+     "negative_values": 0,
+     "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+     "is_counts_by_rule": true
+    }
+   },
+   "n_obs": 908046,
+   "n_vars": 32383,
+   "manifest_total_cell_count": 908046,
+   "obs_columns_the_script_tests": {
+    "cell_type": true,
+    "is_primary_data": true,
+    "disease": true
+   },
+   "var_index_head": [
+    "ENSG00000000003",
+    "ENSG00000000005",
+    "ENSG00000000419"
+   ],
+   "var_columns": [
+    "GeneName",
+    "highly_variable",
+    "means",
+    "dispersions",
+    "dispersions_norm",
+    "scvi_model_var",
+    "feature_is_filtered",
+    "feature_name",
+    "feature_reference",
+    "feature_biotype",
+    "feature_length",
+    "feature_type"
+   ],
+   "feature_is_filtered_true": 0,
+   "raw_var_names_equal_var_names_in_order": true,
+   "raw_shape": [
+    908046,
+    32383
+   ],
+   "X_against_raw_on_a_sample": {
+    "cells_sampled": 1000,
+    "seed": 42,
+    "cells_compared": 1000,
+    "stored_values_X_and_raw_in_the_sample": [
+     2238336,
+     2238336
+    ],
+    "percentiles": "min, 1, 50, 99, max",
+    "relative_spread_within_a_cell_of_expm1_x_over_count": [
+     3.3444540964958973e-07,
+     3.957027543621463e-07,
+     5.160800640779123e-07,
+     8.455188391174634e-07,
+     9.675927986761165e-07
+    ],
+    "implied_target_sum_median_ratio_times_raw_cell_total": [
+     98022.35669327722,
+     99565.78963635757,
+     99949.58681155648,
+     100000.00931174782,
+     100000.01595536058
+    ],
+    "relative_spread_within_a_cell_base_2": [
+     0.6213678895020188,
+     0.6647061940965286,
+     0.7850539321787151,
+     0.9900665423019105,
+     1.0172985399219006
+    ],
+    "relative_spread_within_a_cell_base_10": [
+     72.08751014995127,
+     126.76520031414837,
+     901.9895697951686,
+     34789.91529156691,
+     75997.41383243391
+    ],
+    "median_relative_spread_by_base": {
+     "e": 5.160800640779123e-07,
+     "2": 0.7850539321787151,
+     "10": 901.9895697951686
+    },
+    "sum_of_expm1_x_per_cell": [
+     98022.36235187441,
+     99565.78668734356,
+     99949.59049084477,
+     100000.0057287757,
+     100000.02097381232
+    ],
+    "raw_cell_total": [
+     2003.0,
+     2088.98,
+     6334.0,
+     44502.119999999995,
+     70987.0
+    ],
+    "what_X_holds": "X = log base e of (1 + count x a per-cell factor); the factor times the cell's raw total has median 99,950",
+    "how_read": "if the within-cell spread is near 0, X = log(1 + count x a per-cell factor) in that base; the factor times the cell's raw total is the target sum the depositor normalized to"
+   },
+   "counts_source_for_the_corrected_run": "raw.X",
+   "seconds": 39.6
+  },
+  "37b21763-7f0f-41ae-9001-60bad6e2841d.h5ad": {
+   "file": "37b21763-7f0f-41ae-9001-60bad6e2841d.h5ad",
+   "species": "human",
+   "dataset_title": "Multiomics single-cell analysis of human pancreatic islets reveals novel cellular states in health and type 1 diabetes",
+   "dataset_version_id": "111d6e7d-d3d2-48fd-907a-4d3f8c77ee93",
+   "sha256_verified": true,
+   "bytes": 853163206,
+   "size_GB_as_02d_computes_it": 0.853163206,
+   "above_5GB_limit_of_02d": false,
+   "top_level_groups": [
+    "X",
+    "layers",
+    "obs",
+    "obsm",
+    "obsp",
+    "raw",
+    "uns",
+    "var",
+    "varm",
+    "varp"
+   ],
+   "raw_exists": true,
+   "layers": [],
+   "uns_schema_version": "7.0.0",
+   "X": {
+    "matrix": "X of 37b21763-7f0f-41ae-9001-60bad6e2841d.h5ad",
+    "h5_path": "X",
+    "storage": "csr_matrix",
+    "shape": [
+     69645,
+     25629
+    ],
+    "dtype": "float32",
+    "stored_values": 173080387,
+    "row_sample": {
+     "rows_sampled": 2000,
+     "seed": 42,
+     "percentiles": "min, 1, 25, 50, 75, 99, max",
+     "row_sum_of_x": [
+      583.5062985420227,
+      838.9198659229279,
+      1592.3031142055988,
+      2103.748584076762,
+      2773.9836677238345,
+      3640.7526762413977,
+      4057.146279528737
+     ],
+     "row_sum_of_expm1_x": [
+      9894.180149441148,
+      9951.043395359833,
+      9985.855873109751,
+      9990.459897995213,
+      9994.407374765602,
+      10000.000144873205,
+      10000.001218619138
+     ],
+     "stored_values_per_row": [
+      215.0,
+      317.97,
+      1442.25,
+      2412.0,
+      3314.75,
+      6201.08,
+      8081.0
+     ]
+    },
+    "counts_check": {
+     "matrix": "X of 37b21763-7f0f-41ae-9001-60bad6e2841d.h5ad",
+     "stored_values_tested": 173080387,
+     "stored_nonzero_values": 173080387,
+     "noninteger_nonzero_values": 173080376,
+     "share_integer_of_stored_nonzero": 6.355428361359827e-08,
+     "maximum": 9.041674613952637,
+     "minimum_nonzero": 0.09542030841112137,
+     "negative_values": 0,
+     "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+     "is_counts_by_rule": false
+    }
+   },
+   "raw_X": {
+    "matrix": "raw.X of 37b21763-7f0f-41ae-9001-60bad6e2841d.h5ad",
+    "h5_path": "raw/X",
+    "storage": "csr_matrix",
+    "shape": [
+     69645,
+     25629
+    ],
+    "dtype": "float32",
+    "stored_values": 173080387,
+    "row_sample": {
+     "rows_sampled": 2000,
+     "seed": 42,
+     "percentiles": "min, 1, 25, 50, 75, 99, max",
+     "row_sum_of_x": [
+      505.0,
+      612.98,
+      6517.5,
+      12665.0,
+      21042.75,
+      65017.78,
+      99573.0
+     ],
+     "row_sum_of_expm1_x": [
+      90137.90014084836,
+      213292097864584.1,
+      1.882196712012426e+192,
+      1.0142320547350045e+304,
+      3.042696164205013e+304,
+      1.3185016711555058e+305,
+      1.9270409039965084e+305
+     ],
+     "stored_values_per_row": [
+      215.0,
+      317.97,
+      1442.25,
+      2412.0,
+      3314.75,
+      6201.08,
+      8081.0
+     ]
+    },
+    "counts_check": {
+     "matrix": "raw.X of 37b21763-7f0f-41ae-9001-60bad6e2841d.h5ad",
+     "stored_values_tested": 173080387,
+     "stored_nonzero_values": 173080387,
+     "noninteger_nonzero_values": 0,
+     "share_integer_of_stored_nonzero": 1.0,
+     "maximum": 56505.0,
+     "minimum_nonzero": 1.0,
+     "negative_values": 0,
+     "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+     "is_counts_by_rule": true
+    }
+   },
+   "n_obs": 69645,
+   "n_vars": 25629,
+   "manifest_total_cell_count": 69645,
+   "obs_columns_the_script_tests": {
+    "cell_type": true,
+    "is_primary_data": true,
+    "disease": true
+   },
+   "var_index_head": [
+    "ENSG00000251059",
+    "ENSG00000100568",
+    "ENSG00000256695"
+   ],
+   "var_columns": [
+    "vst.mean",
+    "vst.variance",
+    "vst.variance.expected",
+    "vst.variance.standardized",
+    "vst.variable",
+    "feature_is_filtered",
+    "feature_name",
+    "feature_reference",
+    "feature_biotype",
+    "feature_length",
+    "feature_type"
+   ],
+   "feature_is_filtered_true": 0,
+   "raw_var_names_equal_var_names_in_order": true,
+   "raw_shape": [
+    69645,
+    25629
+   ],
+   "X_against_raw_on_a_sample": {
+    "cells_sampled": 1000,
+    "seed": 42,
+    "cells_compared": 1000,
+    "stored_values_X_and_raw_in_the_sample": [
+     2532333,
+     2532333
+    ],
+    "percentiles": "min, 1, 50, 99, max",
+    "relative_spread_within_a_cell_of_expm1_x_over_count": [
+     1.5951723905836722e-07,
+     2.844878069608387e-07,
+     4.3539777204539044e-07,
+     6.405645451828117e-07,
+     6.904823568284925e-07
+    ],
+    "implied_target_sum_median_ratio_times_raw_cell_total": [
+     9844.633206659853,
+     9957.460106615838,
+     9991.229122100436,
+     10000.000361076733,
+     10000.001268079897
+    ],
+    "relative_spread_within_a_cell_base_2": [
+     0.46496647730540386,
+     0.6021381717124307,
+     0.8094718823573592,
+     0.8950219671351511,
+     0.9131564272522286
+    ],
+    "relative_spread_within_a_cell_base_10": [
+     16.835713788007574,
+     72.51304405589043,
+     2148.419841845398,
+     25672.46658834188,
+     29358.864155356998
+    ],
+    "median_relative_spread_by_base": {
+     "e": 4.3539777204539044e-07,
+     "2": 0.8094718823573592,
+     "10": 2148.419841845398
+    },
+    "sum_of_expm1_x_per_cell": [
+     9844.632866345193,
+     9957.459622572595,
+     9991.229995573669,
+     10000.00024930282,
+     10000.0012993288
+    ],
+    "raw_cell_total": [
+     537.0,
+     594.99,
+     13479.0,
+     63068.97999999998,
+     91624.0
+    ],
+    "what_X_holds": "X = log base e of (1 + count x a per-cell factor); the factor times the cell's raw total has median 9,991",
+    "how_read": "if the within-cell spread is near 0, X = log(1 + count x a per-cell factor) in that base; the factor times the cell's raw total is the target sum the depositor normalized to"
+   },
+   "counts_source_for_the_corrected_run": "raw.X",
+   "seconds": 4.7
+  },
+  "ee195b7d-184d-4dfa-9b1c-51a7e601ac11.h5ad": {
+   "file": "ee195b7d-184d-4dfa-9b1c-51a7e601ac11.h5ad",
+   "species": "human",
+   "dataset_title": "Adult duodenum",
+   "dataset_version_id": "93e79982-3df1-4ae8-b3dc-f4cbe469517f",
+   "sha256_verified": true,
+   "bytes": 35087631,
+   "size_GB_as_02d_computes_it": 0.035087631,
+   "above_5GB_limit_of_02d": false,
+   "top_level_groups": [
+    "X",
+    "layers",
+    "obs",
+    "obsm",
+    "obsp",
+    "uns",
+    "var",
+    "varm",
+    "varp"
+   ],
+   "raw_exists": false,
+   "layers": [],
+   "uns_schema_version": "7.0.0",
+   "X": {
+    "matrix": "X of ee195b7d-184d-4dfa-9b1c-51a7e601ac11.h5ad",
+    "h5_path": "X",
+    "storage": "csr_matrix",
+    "shape": [
+     5200,
+     30172
+    ],
+    "dtype": "float32",
+    "stored_values": 13824660,
+    "row_sample": {
+     "rows_sampled": 2000,
+     "seed": 42,
+     "percentiles": "min, 1, 25, 50, 75, 99, max",
+     "row_sum_of_x": [
+      4013.0,
+      4259.71,
+      6485.5,
+      9041.5,
+      15603.75,
+      59813.649999999994,
+      105479.0
+     ],
+     "row_sum_of_expm1_x": [
+      1.1203622240958885e+36,
+      1.3797852794785132e+65,
+      1.1516236654373094e+227,
+      1.0142320547350045e+304,
+      1.0142320547350045e+304,
+      8.113856437880036e+304,
+      2.1298873992798174e+305
+     ],
+     "stored_values_per_row": [
+      1020.0,
+      1195.89,
+      1702.75,
+      2147.0,
+      3214.5,
+      6599.18,
+      8263.0
+     ]
+    },
+    "counts_check": {
+     "matrix": "X of ee195b7d-184d-4dfa-9b1c-51a7e601ac11.h5ad",
+     "stored_values_tested": 13824660,
+     "stored_nonzero_values": 13824660,
+     "noninteger_nonzero_values": 0,
+     "share_integer_of_stored_nonzero": 1.0,
+     "maximum": 28005.0,
+     "minimum_nonzero": 1.0,
+     "negative_values": 0,
+     "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+     "is_counts_by_rule": true
+    }
+   },
+   "raw_X": null,
+   "n_obs": 5200,
+   "n_vars": 30172,
+   "manifest_total_cell_count": 5200,
+   "obs_columns_the_script_tests": {
+    "cell_type": true,
+    "is_primary_data": true,
+    "disease": true
+   },
+   "var_index_head": [
+    "ENSG00000243485",
+    "ENSG00000237613",
+    "ENSG00000186092"
+   ],
+   "var_columns": [
+    "feature_is_filtered",
+    "feature_name",
+    "feature_reference",
+    "feature_biotype",
+    "feature_length",
+    "feature_type"
+   ],
+   "feature_is_filtered_true": 0,
+   "counts_source_for_the_corrected_run": "X",
+   "seconds": 0.3
+  },
+  "65badd7a-9262-4fd1-9ce2-eb5dc0ca8039.h5ad": {
+   "file": "65badd7a-9262-4fd1-9ce2-eb5dc0ca8039.h5ad",
+   "species": "human",
+   "dataset_title": "DCM/ACM heart cell atlas: All cells",
+   "dataset_version_id": "9de5d490-b221-4529-875d-91d8b5c321e2",
+   "sha256_verified": true,
+   "bytes": 6890911866,
+   "size_GB_as_02d_computes_it": 6.890911866,
+   "above_5GB_limit_of_02d": true,
+   "top_level_groups": [
+    "X",
+    "layers",
+    "obs",
+    "obsm",
+    "obsp",
+    "raw",
+    "uns",
+    "var",
+    "varm",
+    "varp"
+   ],
+   "raw_exists": true,
+   "layers": [],
+   "uns_schema_version": "7.0.0",
+   "X": {
+    "matrix": "X of 65badd7a-9262-4fd1-9ce2-eb5dc0ca8039.h5ad",
+    "h5_path": "X",
+    "storage": "csr_matrix",
+    "shape": [
+     881081,
+     32383
+    ],
+    "dtype": "float32",
+    "stored_values": 1350878918,
+    "row_sample": {
+     "rows_sampled": 2000,
+     "seed": 42,
+     "percentiles": "min, 1, 25, 50, 75, 99, max",
+     "row_sum_of_x": [
+      953.8110206127167,
+      1193.7485483527184,
+      1992.5285793542862,
+      2438.0614136457443,
+      2916.046665906906,
+      3755.7417580282686,
+      4332.771409988403
+     ],
+     "row_sum_of_expm1_x": [
+      9760.562859043854,
+      9887.319972260962,
+      9941.67841181185,
+      9958.17683983019,
+      9969.851870334482,
+      9999.99839582345,
+      10000.001360361777
+     ],
+     "stored_values_per_row": [
+      312.0,
+      392.0,
+      875.5,
+      1282.0,
+      2022.25,
+      4098.12,
+      4921.0
+     ]
+    },
+    "counts_check": {
+     "matrix": "X of 65badd7a-9262-4fd1-9ce2-eb5dc0ca8039.h5ad",
+     "stored_values_tested": 1350878918,
+     "stored_nonzero_values": 1350878918,
+     "noninteger_nonzero_values": 1350878917,
+     "share_integer_of_stored_nonzero": 7.402587431926122e-10,
+     "maximum": 8.956365585327148,
+     "minimum_nonzero": 0.5108256340026855,
+     "negative_values": 0,
+     "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+     "is_counts_by_rule": false
+    }
+   },
+   "raw_X": {
+    "matrix": "raw.X of 65badd7a-9262-4fd1-9ce2-eb5dc0ca8039.h5ad",
+    "h5_path": "raw/X",
+    "storage": "csr_matrix",
+    "shape": [
+     881081,
+     32383
+    ],
+    "dtype": "float32",
+    "stored_values": 1350878918,
+    "row_sample": {
+     "rows_sampled": 2000,
+     "seed": 42,
+     "percentiles": "min, 1, 25, 50, 75, 99, max",
+     "row_sum_of_x": [
+      467.0,
+      545.99,
+      1370.75,
+      2208.0,
+      4530.5,
+      13773.439999999999,
+      14884.0
+     ],
+     "row_sum_of_expm1_x": [
+      61343.82566029361,
+      1439074076626.9775,
+      7.808671073519151e+56,
+      2.1267410554447537e+108,
+      1.0142320547350045e+304,
+      1.0142320547350045e+304,
+      2.028464109470009e+304
+     ],
+     "stored_values_per_row": [
+      312.0,
+      392.0,
+      875.5,
+      1282.0,
+      2022.25,
+      4098.12,
+      4921.0
+     ]
+    },
+    "counts_check": {
+     "matrix": "raw.X of 65badd7a-9262-4fd1-9ce2-eb5dc0ca8039.h5ad",
+     "stored_values_tested": 1350878918,
+     "stored_nonzero_values": 1350878918,
+     "noninteger_nonzero_values": 0,
+     "share_integer_of_stored_nonzero": 1.0,
+     "maximum": 8499.0,
+     "minimum_nonzero": 1.0,
+     "negative_values": 0,
+     "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+     "is_counts_by_rule": true
+    }
+   },
+   "n_obs": 881081,
+   "n_vars": 32383,
+   "manifest_total_cell_count": 881081,
+   "obs_columns_the_script_tests": {
+    "cell_type": true,
+    "is_primary_data": true,
+    "disease": true
+   },
+   "var_index_head": [
+    "ENSG00000243485",
+    "ENSG00000237613",
+    "ENSG00000186092"
+   ],
+   "var_columns": [
+    "feature_is_filtered",
+    "feature_name",
+    "feature_reference",
+    "feature_biotype",
+    "feature_length",
+    "feature_type"
+   ],
+   "feature_is_filtered_true": 0,
+   "raw_var_names_equal_var_names_in_order": true,
+   "raw_shape": [
+    881081,
+    32383
+   ],
+   "X_against_raw_on_a_sample": {
+    "cells_sampled": 1000,
+    "seed": 42,
+    "cells_compared": 1000,
+    "stored_values_X_and_raw_in_the_sample": [
+     1505553,
+     1505553
+    ],
+    "percentiles": "min, 1, 50, 99, max",
+    "relative_spread_within_a_cell_of_expm1_x_over_count": [
+     4.4469936006483184e-08,
+     1.661716122666257e-07,
+     3.510665732233902e-07,
+     5.40588038218416e-07,
+     6.686939993841687e-07
+    ],
+    "implied_target_sum_median_ratio_times_raw_cell_total": [
+     9856.75878813812,
+     9888.436145659405,
+     9958.322551454228,
+     9999.999151124774,
+     10000.001327751934
+    ],
+    "relative_spread_within_a_cell_base_2": [
+     0.46394937634915767,
+     0.5892970604281752,
+     0.7719298605890266,
+     0.8680338892924776,
+     0.8755282996899414
+    ],
+    "relative_spread_within_a_cell_base_10": [
+     17.672070145121214,
+     59.774107131611096,
+     845.7144287243295,
+     10597.140761322782,
+     13667.404264304627
+    ],
+    "median_relative_spread_by_base": {
+     "e": 3.510665732233902e-07,
+     "2": 0.7719298605890266,
+     "10": 845.7144287243295
+    },
+    "sum_of_expm1_x_per_cell": [
+     9856.7590635997,
+     9888.436591478914,
+     9958.322737214623,
+     9999.999533059334,
+     10000.001028678125
+    ],
+    "raw_cell_total": [
+     495.0,
+     538.0,
+     2191.5,
+     13291.9,
+     14815.0
+    ],
+    "what_X_holds": "X = log base e of (1 + count x a per-cell factor); the factor times the cell's raw total has median 9,958",
+    "how_read": "if the within-cell spread is near 0, X = log(1 + count x a per-cell factor) in that base; the factor times the cell's raw total is the target sum the depositor normalized to"
+   },
+   "counts_source_for_the_corrected_run": "raw.X",
+   "seconds": 26.9
+  }
+ },
+ "file_sets": {
+  "all_15": {
+   "files_present": [
+    "047d57f2-4d14-45de-aa98-336c6f583750.h5ad",
+    "25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5.h5ad",
+    "2adb1f8a-a6b1-4909-8ee8-484814e2d4bf.h5ad",
+    "37b21763-7f0f-41ae-9001-60bad6e2841d.h5ad",
+    "49e4ffcc-5444-406d-bdee-577127404ba8.h5ad",
+    "4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670.h5ad",
+    "58b01044-c5e5-4b0f-8a2d-6ebf951e01ff.h5ad",
+    "65badd7a-9262-4fd1-9ce2-eb5dc0ca8039.h5ad",
+    "6c6b4c47-096d-4084-97e7-714ee10c556c.h5ad",
+    "731e0ae7-e600-470f-a6dc-8c35c28d6c3d.h5ad",
+    "7b6bab5a-f9c4-4a56-9ed4-3b9079b14867.h5ad",
+    "a2da8d7b-54a8-47d1-a0d3-aafcd0535f00.h5ad",
+    "b61a921b-7fa3-4b42-b455-aaaf32447920.h5ad",
+    "ee195b7d-184d-4dfa-9b1c-51a7e601ac11.h5ad",
+    "fd072bc3-2dfb-46f8-b4e3-467cb3223182.h5ad"
+   ],
+   "files_absent": []
+  },
+  "at_or_under_5GB": {
+   "files_present": [
+    "047d57f2-4d14-45de-aa98-336c6f583750.h5ad",
+    "25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5.h5ad",
+    "2adb1f8a-a6b1-4909-8ee8-484814e2d4bf.h5ad",
+    "37b21763-7f0f-41ae-9001-60bad6e2841d.h5ad",
+    "49e4ffcc-5444-406d-bdee-577127404ba8.h5ad",
+    "4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670.h5ad",
+    "58b01044-c5e5-4b0f-8a2d-6ebf951e01ff.h5ad",
+    "6c6b4c47-096d-4084-97e7-714ee10c556c.h5ad",
+    "731e0ae7-e600-470f-a6dc-8c35c28d6c3d.h5ad",
+    "7b6bab5a-f9c4-4a56-9ed4-3b9079b14867.h5ad",
+    "a2da8d7b-54a8-47d1-a0d3-aafcd0535f00.h5ad",
+    "b61a921b-7fa3-4b42-b455-aaaf32447920.h5ad",
+    "ee195b7d-184d-4dfa-9b1c-51a7e601ac11.h5ad"
+   ],
+   "files_absent": [
+    "65badd7a-9262-4fd1-9ce2-eb5dc0ca8039.h5ad",
+    "fd072bc3-2dfb-46f8-b4e3-467cb3223182.h5ad"
+   ]
+  }
+ },
+ "selection": {
+  "all_15": {
+   "mouse": {
+    "per_file": [
+     {
+      "file": "7b6bab5a-f9c4-4a56-9ed4-3b9079b14867.h5ad",
+      "read_order": 1,
+      "bytes": 2281443129,
+      "cells_in_file": 194315,
+      "matching_cells": 72000,
+      "status": "selected",
+      "selected_cells": 17297,
+      "types_selected": 11,
+      "random_draws": 8,
+      "per_type": {
+       "B cell": {
+        "available": 3927,
+        "selected": 2000
+       },
+       "T cell": {
+        "available": 16237,
+        "selected": 2000
+       },
+       "endothelial cell": {
+        "available": 7105,
+        "selected": 2000
+       },
+       "fibroblast": {
+        "available": 6762,
+        "selected": 2000
+       },
+       "granulocyte": {
+        "available": 10690,
+        "selected": 2000
+       },
+       "hepatocyte": {
+        "available": 6701,
+        "selected": 2000
+       },
+       "macrophage": {
+        "available": 10868,
+        "selected": 2000
+       },
+       "mature NK T cell": {
+        "available": 65,
+        "selected": 65
+       },
+       "monocyte": {
+        "available": 8413,
+        "selected": 2000
+       },
+       "natural killer cell": {
+        "available": 1196,
+        "selected": 1196
+       },
+       "neutrophil": {
+        "available": 36,
+        "selected": 36
+       }
+      }
+     },
+     {
+      "file": "58b01044-c5e5-4b0f-8a2d-6ebf951e01ff.h5ad",
+      "read_order": 2,
+      "bytes": 1049316245,
+      "cells_in_file": 130908,
+      "matching_cells": 122618,
+      "status": "selected",
+      "selected_cells": 9500,
+      "types_selected": 6,
+      "random_draws": 5,
+      "per_type": {
+       "CD4-positive, alpha-beta T cell": {
+        "available": 3418,
+        "selected": 2000
+       },
+       "CD8-positive, alpha-beta T cell": {
+        "available": 6074,
+        "selected": 2000
+       },
+       "natural killer cell": {
+        "available": 2112,
+        "selected": 804
+       },
+       "neutrophil": {
+        "available": 36514,
+        "selected": 1964
+       },
+       "plasma cell": {
+        "available": 732,
+        "selected": 732
+       },
+       "stromal cell": {
+        "available": 20239,
+        "selected": 2000
+       }
+      }
+     },
+     {
+      "file": "4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670.h5ad",
+      "read_order": 3,
+      "bytes": 3582212453,
+      "cells_in_file": 215067,
+      "matching_cells": 22744,
+      "status": "selected",
+      "selected_cells": 4360,
+      "types_selected": 3,
+      "random_draws": 1,
+      "per_type": {
+       "basal cell": {
+        "available": 8319,
+        "selected": 2000
+       },
+       "epithelial cell": {
+        "available": 1391,
+        "selected": 1391
+       },
+       "smooth muscle cell": {
+        "available": 969,
+        "selected": 969
+       }
+      }
+     },
+     {
+      "file": "a2da8d7b-54a8-47d1-a0d3-aafcd0535f00.h5ad",
+      "read_order": 4,
+      "bytes": 1447176016,
+      "cells_in_file": 197721,
+      "matching_cells": 78370,
+      "status": "selected",
+      "selected_cells": 1546,
+      "types_selected": 3,
+      "random_draws": 1,
+      "per_type": {
+       "epithelial cell": {
+        "available": 3847,
+        "selected": 609
+       },
+       "mature NK T cell": {
+        "available": 674,
+        "selected": 674
+       },
+       "smooth muscle cell": {
+        "available": 263,
+        "selected": 263
+       }
+      }
+     },
+     {
+      "file": "731e0ae7-e600-470f-a6dc-8c35c28d6c3d.h5ad",
+      "read_order": 5,
+      "bytes": 315996608,
+      "cells_in_file": 49769,
+      "matching_cells": 16463,
+      "status": "selected",
+      "selected_cells": 2000,
+      "types_selected": 1,
+      "random_draws": 1,
+      "per_type": {
+       "fibroblast of cardiac tissue": {
+        "available": 14509,
+        "selected": 2000
+       }
+      }
+     },
+     {
+      "file": "047d57f2-4d14-45de-aa98-336c6f583750.h5ad",
+      "read_order": 6,
+      "bytes": 740626048,
+      "cells_in_file": 67794,
+      "matching_cells": 16928,
+      "status": "selected",
+      "selected_cells": 2000,
+      "types_selected": 1,
+      "random_draws": 1,
+      "per_type": {
+       "mesenchymal stem cell": {
+        "available": 16928,
+        "selected": 2000
+       }
+      }
+     },
+     {
+      "file": "6c6b4c47-096d-4084-97e7-714ee10c556c.h5ad",
+      "read_order": 7,
+      "bytes": 2002615820,
+      "cells_in_file": 197896,
+      "matching_cells": 26880,
+      "status": "selected",
+      "selected_cells": 1711,
+      "types_selected": 2,
+      "random_draws": 0,
+      "per_type": {
+       "myeloid leukocyte": {
+        "available": 1255,
+        "selected": 1255
+       },
+       "plasma cell": {
+        "available": 456,
+        "selected": 456
+       }
+      }
+     },
+     {
+      "file": "49e4ffcc-5444-406d-bdee-577127404ba8.h5ad",
+      "read_order": 8,
+      "bytes": 4072839821,
+      "cells_in_file": 301796,
+      "matching_cells": 6471,
+      "status": "selected",
+      "selected_cells": 2071,
+      "types_selected": 2,
+      "random_draws": 1,
+      "per_type": {
+       "pancreatic acinar cell": {
+        "available": 71,
+        "selected": 71
+       },
+       "pancreatic ductal cell": {
+        "available": 2011,
+        "selected": 2000
+       }
+      }
+     },
+     {
+      "file": "25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5.h5ad",
+      "read_order": 9,
+      "bytes": 1560703815,
+      "cells_in_file": 203139,
+      "matching_cells": 61028,
+      "status": "selected",
+      "selected_cells": 812,
+      "types_selected": 1,
+      "random_draws": 1,
+      "per_type": {
+       "plasma cell": {
+        "available": 1234,
+        "selected": 812
+       }
+      }
+     }
+    ],
+    "type_cells": {
+     "B cell": 2000,
+     "T cell": 2000,
+     "endothelial cell": 2000,
+     "fibroblast": 2000,
+     "granulocyte": 2000,
+     "hepatocyte": 2000,
+     "macrophage": 2000,
+     "mature NK T cell": 739,
+     "monocyte": 2000,
+     "natural killer cell": 2000,
+     "neutrophil": 2000,
+     "CD4-positive, alpha-beta T cell": 2000,
+     "CD8-positive, alpha-beta T cell": 2000,
+     "plasma cell": 2000,
+     "stromal cell": 2000,
+     "basal cell": 2000,
+     "epithelial cell": 2000,
+     "smooth muscle cell": 1232,
+     "fibroblast of cardiac tissue": 2000,
+     "mesenchymal stem cell": 2000,
+     "myeloid leukocyte": 1255,
+     "pancreatic acinar cell": 71,
+     "pancreatic ductal cell": 2000
+    },
+    "selected_total": 41297
+   },
+   "human": {
+    "per_file": [
+     {
+      "file": "2adb1f8a-a6b1-4909-8ee8-484814e2d4bf.h5ad",
+      "read_order": 1,
+      "bytes": 1401762034,
+      "cells_in_file": 599926,
+      "matching_cells": 392786,
+      "status": "selected",
+      "selected_cells": 26000,
+      "types_selected": 13,
+      "random_draws": 13,
+      "per_type": {
+       "B cell": {
+        "available": 7036,
+        "selected": 2000
+       },
+       "T cell": {
+        "available": 27547,
+        "selected": 2000
+       },
+       "basal cell": {
+        "available": 6538,
+        "selected": 2000
+       },
+       "endothelial cell": {
+        "available": 33863,
+        "selected": 2000
+       },
+       "epithelial cell": {
+        "available": 82683,
+        "selected": 2000
+       },
+       "fibroblast": {
+        "available": 53467,
+        "selected": 2000
+       },
+       "macrophage": {
+        "available": 33241,
+        "selected": 2000
+       },
+       "mesenchymal stem cell": {
+        "available": 22915,
+        "selected": 2000
+       },
+       "monocyte": {
+        "available": 19248,
+        "selected": 2000
+       },
+       "neutrophil": {
+        "available": 18545,
+        "selected": 2000
+       },
+       "plasma cell": {
+        "available": 27737,
+        "selected": 2000
+       },
+       "smooth muscle cell": {
+        "available": 22077,
+        "selected": 2000
+       },
+       "stromal cell": {
+        "available": 37889,
+        "selected": 2000
+       }
+      }
+     },
+     {
+      "file": "b61a921b-7fa3-4b42-b455-aaaf32447920.h5ad",
+      "read_order": 2,
+      "bytes": 1234326650,
+      "cells_in_file": 115788,
+      "matching_cells": 38060,
+      "status": "selected",
+      "selected_cells": 8000,
+      "types_selected": 4,
+      "random_draws": 4,
+      "per_type": {
+       "CD4-positive, alpha-beta T cell": {
+        "available": 9568,
+        "selected": 2000
+       },
+       "CD8-positive, alpha-beta T cell": {
+        "available": 2987,
+        "selected": 2000
+       },
+       "mature NK T cell": {
+        "available": 3914,
+        "selected": 2000
+       },
+       "natural killer cell": {
+        "available": 2095,
+        "selected": 2000
+       }
+      }
+     },
+     {
+      "file": "fd072bc3-2dfb-46f8-b4e3-467cb3223182.h5ad",
+      "read_order": 3,
+      "bytes": 9670156174,
+      "cells_in_file": 908046,
+      "matching_cells": 346732,
+      "status": "selected",
+      "selected_cells": 3635,
+      "types_selected": 2,
+      "random_draws": 1,
+      "per_type": {
+       "granulocyte": {
+        "available": 1635,
+        "selected": 1635
+       },
+       "hepatocyte": {
+        "available": 12237,
+        "selected": 2000
+       }
+      }
+     },
+     {
+      "file": "37b21763-7f0f-41ae-9001-60bad6e2841d.h5ad",
+      "read_order": 4,
+      "bytes": 853163206,
+      "cells_in_file": 69645,
+      "matching_cells": 21073,
+      "status": "selected",
+      "selected_cells": 4000,
+      "types_selected": 2,
+      "random_draws": 2,
+      "per_type": {
+       "pancreatic acinar cell": {
+        "available": 13749,
+        "selected": 2000
+       },
+       "pancreatic ductal cell": {
+        "available": 5792,
+        "selected": 2000
+       }
+      }
+     },
+     {
+      "file": "ee195b7d-184d-4dfa-9b1c-51a7e601ac11.h5ad",
+      "read_order": 5,
+      "bytes": 35087631,
+      "cells_in_file": 5200,
+      "matching_cells": 1595,
+      "status": "selected",
+      "selected_cells": 222,
+      "types_selected": 1,
+      "random_draws": 0,
+      "per_type": {
+       "myeloid leukocyte": {
+        "available": 222,
+        "selected": 222
+       }
+      }
+     },
+     {
+      "file": "65badd7a-9262-4fd1-9ce2-eb5dc0ca8039.h5ad",
+      "read_order": 6,
+      "bytes": 6890911866,
+      "cells_in_file": 881081,
+      "matching_cells": 18929,
+      "status": "selected",
+      "selected_cells": 2000,
+      "types_selected": 1,
+      "random_draws": 1,
+      "per_type": {
+       "fibroblast of cardiac tissue": {
+        "available": 12512,
+        "selected": 2000
+       }
+      }
+     }
+    ],
+    "type_cells": {
+     "B cell": 2000,
+     "T cell": 2000,
+     "basal cell": 2000,
+     "endothelial cell": 2000,
+     "epithelial cell": 2000,
+     "fibroblast": 2000,
+     "macrophage": 2000,
+     "mesenchymal stem cell": 2000,
+     "monocyte": 2000,
+     "neutrophil": 2000,
+     "plasma cell": 2000,
+     "smooth muscle cell": 2000,
+     "stromal cell": 2000,
+     "CD4-positive, alpha-beta T cell": 2000,
+     "CD8-positive, alpha-beta T cell": 2000,
+     "mature NK T cell": 2000,
+     "natural killer cell": 2000,
+     "granulocyte": 1635,
+     "hepatocyte": 2000,
+     "pancreatic acinar cell": 2000,
+     "pancreatic ductal cell": 2000,
+     "myeloid leukocyte": 222,
+     "fibroblast of cardiac tissue": 2000
+    },
+    "selected_total": 43857
+   }
+  },
+  "at_or_under_5GB": {
+   "mouse": {
+    "per_file": [
+     {
+      "file": "7b6bab5a-f9c4-4a56-9ed4-3b9079b14867.h5ad",
+      "read_order": 1,
+      "bytes": 2281443129,
+      "cells_in_file": 194315,
+      "matching_cells": 72000,
+      "status": "selected",
+      "selected_cells": 17297,
+      "types_selected": 11,
+      "random_draws": 8,
+      "per_type": {
+       "B cell": {
+        "available": 3927,
+        "selected": 2000
+       },
+       "T cell": {
+        "available": 16237,
+        "selected": 2000
+       },
+       "endothelial cell": {
+        "available": 7105,
+        "selected": 2000
+       },
+       "fibroblast": {
+        "available": 6762,
+        "selected": 2000
+       },
+       "granulocyte": {
+        "available": 10690,
+        "selected": 2000
+       },
+       "hepatocyte": {
+        "available": 6701,
+        "selected": 2000
+       },
+       "macrophage": {
+        "available": 10868,
+        "selected": 2000
+       },
+       "mature NK T cell": {
+        "available": 65,
+        "selected": 65
+       },
+       "monocyte": {
+        "available": 8413,
+        "selected": 2000
+       },
+       "natural killer cell": {
+        "available": 1196,
+        "selected": 1196
+       },
+       "neutrophil": {
+        "available": 36,
+        "selected": 36
+       }
+      }
+     },
+     {
+      "file": "58b01044-c5e5-4b0f-8a2d-6ebf951e01ff.h5ad",
+      "read_order": 2,
+      "bytes": 1049316245,
+      "cells_in_file": 130908,
+      "matching_cells": 122618,
+      "status": "selected",
+      "selected_cells": 9500,
+      "types_selected": 6,
+      "random_draws": 5,
+      "per_type": {
+       "CD4-positive, alpha-beta T cell": {
+        "available": 3418,
+        "selected": 2000
+       },
+       "CD8-positive, alpha-beta T cell": {
+        "available": 6074,
+        "selected": 2000
+       },
+       "natural killer cell": {
+        "available": 2112,
+        "selected": 804
+       },
+       "neutrophil": {
+        "available": 36514,
+        "selected": 1964
+       },
+       "plasma cell": {
+        "available": 732,
+        "selected": 732
+       },
+       "stromal cell": {
+        "available": 20239,
+        "selected": 2000
+       }
+      }
+     },
+     {
+      "file": "4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670.h5ad",
+      "read_order": 3,
+      "bytes": 3582212453,
+      "cells_in_file": 215067,
+      "matching_cells": 22744,
+      "status": "selected",
+      "selected_cells": 4360,
+      "types_selected": 3,
+      "random_draws": 1,
+      "per_type": {
+       "basal cell": {
+        "available": 8319,
+        "selected": 2000
+       },
+       "epithelial cell": {
+        "available": 1391,
+        "selected": 1391
+       },
+       "smooth muscle cell": {
+        "available": 969,
+        "selected": 969
+       }
+      }
+     },
+     {
+      "file": "a2da8d7b-54a8-47d1-a0d3-aafcd0535f00.h5ad",
+      "read_order": 4,
+      "bytes": 1447176016,
+      "cells_in_file": 197721,
+      "matching_cells": 78370,
+      "status": "selected",
+      "selected_cells": 1546,
+      "types_selected": 3,
+      "random_draws": 1,
+      "per_type": {
+       "epithelial cell": {
+        "available": 3847,
+        "selected": 609
+       },
+       "mature NK T cell": {
+        "available": 674,
+        "selected": 674
+       },
+       "smooth muscle cell": {
+        "available": 263,
+        "selected": 263
+       }
+      }
+     },
+     {
+      "file": "731e0ae7-e600-470f-a6dc-8c35c28d6c3d.h5ad",
+      "read_order": 5,
+      "bytes": 315996608,
+      "cells_in_file": 49769,
+      "matching_cells": 16463,
+      "status": "selected",
+      "selected_cells": 2000,
+      "types_selected": 1,
+      "random_draws": 1,
+      "per_type": {
+       "fibroblast of cardiac tissue": {
+        "available": 14509,
+        "selected": 2000
+       }
+      }
+     },
+     {
+      "file": "047d57f2-4d14-45de-aa98-336c6f583750.h5ad",
+      "read_order": 6,
+      "bytes": 740626048,
+      "cells_in_file": 67794,
+      "matching_cells": 16928,
+      "status": "selected",
+      "selected_cells": 2000,
+      "types_selected": 1,
+      "random_draws": 1,
+      "per_type": {
+       "mesenchymal stem cell": {
+        "available": 16928,
+        "selected": 2000
+       }
+      }
+     },
+     {
+      "file": "6c6b4c47-096d-4084-97e7-714ee10c556c.h5ad",
+      "read_order": 7,
+      "bytes": 2002615820,
+      "cells_in_file": 197896,
+      "matching_cells": 26880,
+      "status": "selected",
+      "selected_cells": 1711,
+      "types_selected": 2,
+      "random_draws": 0,
+      "per_type": {
+       "myeloid leukocyte": {
+        "available": 1255,
+        "selected": 1255
+       },
+       "plasma cell": {
+        "available": 456,
+        "selected": 456
+       }
+      }
+     },
+     {
+      "file": "49e4ffcc-5444-406d-bdee-577127404ba8.h5ad",
+      "read_order": 8,
+      "bytes": 4072839821,
+      "cells_in_file": 301796,
+      "matching_cells": 6471,
+      "status": "selected",
+      "selected_cells": 2071,
+      "types_selected": 2,
+      "random_draws": 1,
+      "per_type": {
+       "pancreatic acinar cell": {
+        "available": 71,
+        "selected": 71
+       },
+       "pancreatic ductal cell": {
+        "available": 2011,
+        "selected": 2000
+       }
+      }
+     },
+     {
+      "file": "25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5.h5ad",
+      "read_order": 9,
+      "bytes": 1560703815,
+      "cells_in_file": 203139,
+      "matching_cells": 61028,
+      "status": "selected",
+      "selected_cells": 812,
+      "types_selected": 1,
+      "random_draws": 1,
+      "per_type": {
+       "plasma cell": {
+        "available": 1234,
+        "selected": 812
+       }
+      }
+     }
+    ],
+    "type_cells": {
+     "B cell": 2000,
+     "T cell": 2000,
+     "endothelial cell": 2000,
+     "fibroblast": 2000,
+     "granulocyte": 2000,
+     "hepatocyte": 2000,
+     "macrophage": 2000,
+     "mature NK T cell": 739,
+     "monocyte": 2000,
+     "natural killer cell": 2000,
+     "neutrophil": 2000,
+     "CD4-positive, alpha-beta T cell": 2000,
+     "CD8-positive, alpha-beta T cell": 2000,
+     "plasma cell": 2000,
+     "stromal cell": 2000,
+     "basal cell": 2000,
+     "epithelial cell": 2000,
+     "smooth muscle cell": 1232,
+     "fibroblast of cardiac tissue": 2000,
+     "mesenchymal stem cell": 2000,
+     "myeloid leukocyte": 1255,
+     "pancreatic acinar cell": 71,
+     "pancreatic ductal cell": 2000
+    },
+    "selected_total": 41297
+   },
+   "human": {
+    "per_file": [
+     {
+      "file": "2adb1f8a-a6b1-4909-8ee8-484814e2d4bf.h5ad",
+      "read_order": 1,
+      "bytes": 1401762034,
+      "cells_in_file": 599926,
+      "matching_cells": 392786,
+      "status": "selected",
+      "selected_cells": 26000,
+      "types_selected": 13,
+      "random_draws": 13,
+      "per_type": {
+       "B cell": {
+        "available": 7036,
+        "selected": 2000
+       },
+       "T cell": {
+        "available": 27547,
+        "selected": 2000
+       },
+       "basal cell": {
+        "available": 6538,
+        "selected": 2000
+       },
+       "endothelial cell": {
+        "available": 33863,
+        "selected": 2000
+       },
+       "epithelial cell": {
+        "available": 82683,
+        "selected": 2000
+       },
+       "fibroblast": {
+        "available": 53467,
+        "selected": 2000
+       },
+       "macrophage": {
+        "available": 33241,
+        "selected": 2000
+       },
+       "mesenchymal stem cell": {
+        "available": 22915,
+        "selected": 2000
+       },
+       "monocyte": {
+        "available": 19248,
+        "selected": 2000
+       },
+       "neutrophil": {
+        "available": 18545,
+        "selected": 2000
+       },
+       "plasma cell": {
+        "available": 27737,
+        "selected": 2000
+       },
+       "smooth muscle cell": {
+        "available": 22077,
+        "selected": 2000
+       },
+       "stromal cell": {
+        "available": 37889,
+        "selected": 2000
+       }
+      }
+     },
+     {
+      "file": "b61a921b-7fa3-4b42-b455-aaaf32447920.h5ad",
+      "read_order": 2,
+      "bytes": 1234326650,
+      "cells_in_file": 115788,
+      "matching_cells": 38060,
+      "status": "selected",
+      "selected_cells": 8000,
+      "types_selected": 4,
+      "random_draws": 4,
+      "per_type": {
+       "CD4-positive, alpha-beta T cell": {
+        "available": 9568,
+        "selected": 2000
+       },
+       "CD8-positive, alpha-beta T cell": {
+        "available": 2987,
+        "selected": 2000
+       },
+       "mature NK T cell": {
+        "available": 3914,
+        "selected": 2000
+       },
+       "natural killer cell": {
+        "available": 2095,
+        "selected": 2000
+       }
+      }
+     },
+     {
+      "file": "fd072bc3-2dfb-46f8-b4e3-467cb3223182.h5ad",
+      "read_order": 3,
+      "bytes": 9670156174,
+      "status": "MISSING (absent from this set)"
+     },
+     {
+      "file": "37b21763-7f0f-41ae-9001-60bad6e2841d.h5ad",
+      "read_order": 4,
+      "bytes": 853163206,
+      "cells_in_file": 69645,
+      "matching_cells": 21073,
+      "status": "selected",
+      "selected_cells": 4000,
+      "types_selected": 2,
+      "random_draws": 2,
+      "per_type": {
+       "pancreatic acinar cell": {
+        "available": 13749,
+        "selected": 2000
+       },
+       "pancreatic ductal cell": {
+        "available": 5792,
+        "selected": 2000
+       }
+      }
+     },
+     {
+      "file": "ee195b7d-184d-4dfa-9b1c-51a7e601ac11.h5ad",
+      "read_order": 5,
+      "bytes": 35087631,
+      "cells_in_file": 5200,
+      "matching_cells": 1595,
+      "status": "selected",
+      "selected_cells": 222,
+      "types_selected": 1,
+      "random_draws": 0,
+      "per_type": {
+       "myeloid leukocyte": {
+        "available": 222,
+        "selected": 222
+       }
+      }
+     },
+     {
+      "file": "65badd7a-9262-4fd1-9ce2-eb5dc0ca8039.h5ad",
+      "read_order": 6,
+      "bytes": 6890911866,
+      "status": "MISSING (absent from this set)"
+     }
+    ],
+    "type_cells": {
+     "B cell": 2000,
+     "T cell": 2000,
+     "basal cell": 2000,
+     "endothelial cell": 2000,
+     "epithelial cell": 2000,
+     "fibroblast": 2000,
+     "macrophage": 2000,
+     "mesenchymal stem cell": 2000,
+     "monocyte": 2000,
+     "neutrophil": 2000,
+     "plasma cell": 2000,
+     "smooth muscle cell": 2000,
+     "stromal cell": 2000,
+     "CD4-positive, alpha-beta T cell": 2000,
+     "CD8-positive, alpha-beta T cell": 2000,
+     "mature NK T cell": 2000,
+     "natural killer cell": 2000,
+     "pancreatic acinar cell": 2000,
+     "pancreatic ductal cell": 2000,
+     "myeloid leukocyte": 222
+    },
+    "selected_total": 38222
+   }
+  }
+ },
+ "mouse_selection_identical_in_both_sets": true,
+ "human_selection_identical_in_both_sets": false,
+ "deposited": {
+  "human_cells": 41857,
+  "mouse_cells": 41226,
+  "n_cell_types": 22,
+  "n_shared_genes": 12816,
+  "obs_null_ratio": 0.8112683187095088,
+  "p_value": 9.999000099990002e-05,
+  "ranking_rho": -0.05251270468661773,
+  "per_type_residuals": {
+   "B cell": 9.532312367785705,
+   "CD4-positive, alpha-beta T cell": 11.637380459576175,
+   "CD8-positive, alpha-beta T cell": 11.40887261445079,
+   "T cell": 11.168719144924083,
+   "basal cell": 6.20986433601364,
+   "endothelial cell": 8.709031168237178,
+   "epithelial cell": 9.284447533959197,
+   "fibroblast": 9.040557683266032,
+   "fibroblast of cardiac tissue": 25.401465264385937,
+   "granulocyte": 15.463599063982846,
+   "hepatocyte": 16.217812187441673,
+   "macrophage": 7.552092297240031,
+   "mature NK T cell": 17.25811126814268,
+   "mesenchymal stem cell": 9.168971997877387,
+   "monocyte": 8.195670515853564,
+   "myeloid leukocyte": 14.706115311114218,
+   "natural killer cell": 8.730979572505834,
+   "neutrophil": 18.49965113341275,
+   "pancreatic ductal cell": 17.848396959631042,
+   "plasma cell": 12.09024519668958,
+   "smooth muscle cell": 6.321043768568404,
+   "stromal cell": 7.7897320113780335
+  },
+  "source": "analysis/census_replication/replication_results.json"
+ },
+ "step2_reproduction": {
+  "all_15": {
+   "file_set": "all_15",
+   "matrix": "X",
+   "files_used": {
+    "mouse": [
+     {
+      "file": "7b6bab5a-f9c4-4a56-9ed4-3b9079b14867.h5ad",
+      "cells": 17297,
+      "matrix": "X"
+     },
+     {
+      "file": "58b01044-c5e5-4b0f-8a2d-6ebf951e01ff.h5ad",
+      "cells": 9500,
+      "matrix": "X"
+     },
+     {
+      "file": "4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670.h5ad",
+      "cells": 4360,
+      "matrix": "X"
+     },
+     {
+      "file": "a2da8d7b-54a8-47d1-a0d3-aafcd0535f00.h5ad",
+      "cells": 1546,
+      "matrix": "X"
+     },
+     {
+      "file": "731e0ae7-e600-470f-a6dc-8c35c28d6c3d.h5ad",
+      "cells": 2000,
+      "matrix": "X"
+     },
+     {
+      "file": "047d57f2-4d14-45de-aa98-336c6f583750.h5ad",
+      "cells": 2000,
+      "matrix": "X"
+     },
+     {
+      "file": "6c6b4c47-096d-4084-97e7-714ee10c556c.h5ad",
+      "cells": 1711,
+      "matrix": "X"
+     },
+     {
+      "file": "49e4ffcc-5444-406d-bdee-577127404ba8.h5ad",
+      "cells": 2071,
+      "matrix": "X"
+     },
+     {
+      "file": "25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5.h5ad",
+      "cells": 812,
+      "matrix": "X"
+     }
+    ],
+    "human": [
+     {
+      "file": "2adb1f8a-a6b1-4909-8ee8-484814e2d4bf.h5ad",
+      "cells": 26000,
+      "matrix": "X"
+     },
+     {
+      "file": "b61a921b-7fa3-4b42-b455-aaaf32447920.h5ad",
+      "cells": 8000,
+      "matrix": "X"
+     },
+     {
+      "file": "fd072bc3-2dfb-46f8-b4e3-467cb3223182.h5ad",
+      "cells": 3635,
+      "matrix": "X"
+     },
+     {
+      "file": "37b21763-7f0f-41ae-9001-60bad6e2841d.h5ad",
+      "cells": 4000,
+      "matrix": "X"
+     },
+     {
+      "file": "ee195b7d-184d-4dfa-9b1c-51a7e601ac11.h5ad",
+      "cells": 222,
+      "matrix": "X"
+     },
+     {
+      "file": "65badd7a-9262-4fd1-9ce2-eb5dc0ca8039.h5ad",
+      "cells": 2000,
+      "matrix": "X"
+     }
+    ]
+   },
+   "merged_shape_before_type_filter": {
+    "mouse": [
+     41297,
+     15481
+    ],
+    "human": [
+     43857,
+     20452
+    ]
+   },
+   "cells_per_file_after_the_shared_type_filter_by_file_prefix": {
+    "mouse": {
+     "7b6bab5a": 17297,
+     "58b01044": 9500,
+     "4c4cfb38": 4360,
+     "731e0ae7": 2000,
+     "047d57f2": 2000,
+     "49e4ffcc": 2000,
+     "6c6b4c47": 1711,
+     "a2da8d7b": 1546,
+     "25818bf7": 812
+    },
+    "human": {
+     "2adb1f8a": 26000,
+     "b61a921b": 8000,
+     "fd072bc3": 3635,
+     "37b21763": 2000,
+     "65badd7a": 2000,
+     "ee195b7d": 222
+    }
+   },
+   "n_cell_types": 22,
+   "cell_types": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "T cell",
+    "basal cell",
+    "endothelial cell",
+    "epithelial cell",
+    "fibroblast",
+    "fibroblast of cardiac tissue",
+    "granulocyte",
+    "hepatocyte",
+    "macrophage",
+    "mature NK T cell",
+    "mesenchymal stem cell",
+    "monocyte",
+    "myeloid leukocyte",
+    "natural killer cell",
+    "neutrophil",
+    "pancreatic ductal cell",
+    "plasma cell",
+    "smooth muscle cell",
+    "stromal cell"
+   ],
+   "shared_types_at_200_in_both": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "T cell",
+    "basal cell",
+    "endothelial cell",
+    "epithelial cell",
+    "fibroblast",
+    "fibroblast of cardiac tissue",
+    "granulocyte",
+    "hepatocyte",
+    "macrophage",
+    "mature NK T cell",
+    "mesenchymal stem cell",
+    "monocyte",
+    "myeloid leukocyte",
+    "natural killer cell",
+    "neutrophil",
+    "pancreatic ductal cell",
+    "plasma cell",
+    "smooth muscle cell",
+    "stromal cell"
+   ],
+   "types_dropped_below_200": [
+    "pancreatic acinar cell"
+   ],
+   "n_shared_genes": 12816,
+   "human_cells": 41857,
+   "mouse_cells": 41226,
+   "cells_per_type": {
+    "B cell": [
+     2000,
+     2000
+    ],
+    "CD4-positive, alpha-beta T cell": [
+     2000,
+     2000
+    ],
+    "CD8-positive, alpha-beta T cell": [
+     2000,
+     2000
+    ],
+    "T cell": [
+     2000,
+     2000
+    ],
+    "basal cell": [
+     2000,
+     2000
+    ],
+    "endothelial cell": [
+     2000,
+     2000
+    ],
+    "epithelial cell": [
+     2000,
+     2000
+    ],
+    "fibroblast": [
+     2000,
+     2000
+    ],
+    "fibroblast of cardiac tissue": [
+     2000,
+     2000
+    ],
+    "granulocyte": [
+     1635,
+     2000
+    ],
+    "hepatocyte": [
+     2000,
+     2000
+    ],
+    "macrophage": [
+     2000,
+     2000
+    ],
+    "mature NK T cell": [
+     2000,
+     739
+    ],
+    "mesenchymal stem cell": [
+     2000,
+     2000
+    ],
+    "monocyte": [
+     2000,
+     2000
+    ],
+    "myeloid leukocyte": [
+     222,
+     1255
+    ],
+    "natural killer cell": [
+     2000,
+     2000
+    ],
+    "neutrophil": [
+     2000,
+     2000
+    ],
+    "pancreatic ductal cell": [
+     2000,
+     2000
+    ],
+    "plasma cell": [
+     2000,
+     2000
+    ],
+    "smooth muscle cell": [
+     2000,
+     1232
+    ],
+    "stromal cell": [
+     2000,
+     2000
+    ]
+   },
+   "matrix_entering_normalization": {
+    "human": {
+     "matrix": "human matrix entering normalize_total",
+     "stored_values_tested": 29539970,
+     "stored_nonzero_values": 29539970,
+     "noninteger_nonzero_values": 29180344,
+     "share_integer_of_stored_nonzero": 0.012174216832312235,
+     "maximum": 585.0,
+     "minimum_nonzero": 0.10798432677984238,
+     "negative_values": 0,
+     "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+     "is_counts_by_rule": false
+    },
+    "mouse": {
+     "matrix": "mouse matrix entering normalize_total",
+     "stored_values_tested": 76331713,
+     "stored_nonzero_values": 76331713,
+     "noninteger_nonzero_values": 76331711,
+     "share_integer_of_stored_nonzero": 2.620142958154048e-08,
+     "maximum": 11.988374710083008,
+     "minimum_nonzero": 0.05468771606683731,
+     "negative_values": 0,
+     "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+     "is_counts_by_rule": false
+    }
+   },
+   "row_total_before_normalization_percentiles_min_25_50_75_max": {
+    "human": [
+     180.48999547958374,
+     852.0919053554535,
+     1041.8402643203735,
+     1421.6230263710022,
+     10499.0
+    ],
+    "mouse": [
+     440.52086865901947,
+     2004.5951951742172,
+     2622.455349445343,
+     3263.861339919269,
+     5428.909212946892
+    ]
+   },
+   "procrustes": {
+    "distance": 60.14266896246693,
+    "distance_squared": 3617.140629928883,
+    "scaling": 0.5829923052040106,
+    "pca_components": 23
+   },
+   "permutation_test": {
+    "p_value": 9.999000099990002e-05,
+    "n_permutations": 10000,
+    "permuted_distances_at_or_below_observed": 0,
+    "null_mean": 73.96583361662817,
+    "null_median": 74.13412748341557,
+    "null_std": 2.097897959771068,
+    "obs_null_ratio": 0.8112683187095087
+   },
+   "ranking_correlation_with_the_35_type_primary_as_the_script_computes_it": {
+    "spearman_rho": -0.05251270468661773,
+    "p_value": 0.8164691262307052,
+    "n_types": 22
+   },
+   "per_type_residuals": {
+    "B cell": 9.532312367785702,
+    "CD4-positive, alpha-beta T cell": 11.637380459576171,
+    "CD8-positive, alpha-beta T cell": 11.408872614450782,
+    "T cell": 11.168719144924088,
+    "basal cell": 6.209864336013649,
+    "endothelial cell": 8.709031168237166,
+    "epithelial cell": 9.284447533959193,
+    "fibroblast": 9.040557683266035,
+    "fibroblast of cardiac tissue": 25.401465264385934,
+    "granulocyte": 15.463599063982851,
+    "hepatocyte": 16.217812187441666,
+    "macrophage": 7.5520922972400415,
+    "mature NK T cell": 17.25811126814268,
+    "mesenchymal stem cell": 9.168971997877401,
+    "monocyte": 8.195670515853584,
+    "myeloid leukocyte": 14.706115311114223,
+    "natural killer cell": 8.730979572505856,
+    "neutrophil": 18.499651133412772,
+    "pancreatic ductal cell": 17.848396959631053,
+    "plasma cell": 12.090245196689589,
+    "smooth muscle cell": 6.321043768568434,
+    "stromal cell": 7.789732011378006
+   },
+   "criteria": {
+    "human_cells_41857": true,
+    "mouse_cells_41226": true,
+    "types_22": true,
+    "obs_null_within_0.001_of_0.811": true,
+    "abs_difference_obs_null_from_deposited": 1.1102230246251565e-16,
+    "same_cell_types_as_deposited": true,
+    "n_shared_genes_equal_deposited_12816": true,
+    "max_abs_difference_of_per_type_residuals_from_deposited": 3.019806626980426e-14
+   },
+   "reproduces_the_deposit": true
+  },
+  "at_or_under_5GB": {
+   "file_set": "at_or_under_5GB",
+   "matrix": "X",
+   "files_used": {
+    "mouse": [
+     {
+      "file": "7b6bab5a-f9c4-4a56-9ed4-3b9079b14867.h5ad",
+      "cells": 17297,
+      "matrix": "X"
+     },
+     {
+      "file": "58b01044-c5e5-4b0f-8a2d-6ebf951e01ff.h5ad",
+      "cells": 9500,
+      "matrix": "X"
+     },
+     {
+      "file": "4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670.h5ad",
+      "cells": 4360,
+      "matrix": "X"
+     },
+     {
+      "file": "a2da8d7b-54a8-47d1-a0d3-aafcd0535f00.h5ad",
+      "cells": 1546,
+      "matrix": "X"
+     },
+     {
+      "file": "731e0ae7-e600-470f-a6dc-8c35c28d6c3d.h5ad",
+      "cells": 2000,
+      "matrix": "X"
+     },
+     {
+      "file": "047d57f2-4d14-45de-aa98-336c6f583750.h5ad",
+      "cells": 2000,
+      "matrix": "X"
+     },
+     {
+      "file": "6c6b4c47-096d-4084-97e7-714ee10c556c.h5ad",
+      "cells": 1711,
+      "matrix": "X"
+     },
+     {
+      "file": "49e4ffcc-5444-406d-bdee-577127404ba8.h5ad",
+      "cells": 2071,
+      "matrix": "X"
+     },
+     {
+      "file": "25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5.h5ad",
+      "cells": 812,
+      "matrix": "X"
+     }
+    ],
+    "human": [
+     {
+      "file": "2adb1f8a-a6b1-4909-8ee8-484814e2d4bf.h5ad",
+      "cells": 26000,
+      "matrix": "X"
+     },
+     {
+      "file": "b61a921b-7fa3-4b42-b455-aaaf32447920.h5ad",
+      "cells": 8000,
+      "matrix": "X"
+     },
+     {
+      "file": "37b21763-7f0f-41ae-9001-60bad6e2841d.h5ad",
+      "cells": 4000,
+      "matrix": "X"
+     },
+     {
+      "file": "ee195b7d-184d-4dfa-9b1c-51a7e601ac11.h5ad",
+      "cells": 222,
+      "matrix": "X"
+     }
+    ]
+   },
+   "merged_shape_before_type_filter": {
+    "mouse": [
+     41297,
+     15481
+    ],
+    "human": [
+     38222,
+     20452
+    ]
+   },
+   "cells_per_file_after_the_shared_type_filter_by_file_prefix": {
+    "mouse": {
+     "7b6bab5a": 13297,
+     "58b01044": 9500,
+     "4c4cfb38": 4360,
+     "047d57f2": 2000,
+     "49e4ffcc": 2000,
+     "6c6b4c47": 1711,
+     "a2da8d7b": 1546,
+     "25818bf7": 812
+    },
+    "human": {
+     "2adb1f8a": 26000,
+     "b61a921b": 8000,
+     "37b21763": 2000,
+     "ee195b7d": 222
+    }
+   },
+   "n_cell_types": 19,
+   "cell_types": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "T cell",
+    "basal cell",
+    "endothelial cell",
+    "epithelial cell",
+    "fibroblast",
+    "macrophage",
+    "mature NK T cell",
+    "mesenchymal stem cell",
+    "monocyte",
+    "myeloid leukocyte",
+    "natural killer cell",
+    "neutrophil",
+    "pancreatic ductal cell",
+    "plasma cell",
+    "smooth muscle cell",
+    "stromal cell"
+   ],
+   "shared_types_at_200_in_both": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "T cell",
+    "basal cell",
+    "endothelial cell",
+    "epithelial cell",
+    "fibroblast",
+    "macrophage",
+    "mature NK T cell",
+    "mesenchymal stem cell",
+    "monocyte",
+    "myeloid leukocyte",
+    "natural killer cell",
+    "neutrophil",
+    "pancreatic ductal cell",
+    "plasma cell",
+    "smooth muscle cell",
+    "stromal cell"
+   ],
+   "types_dropped_below_200": [
+    "fibroblast of cardiac tissue",
+    "granulocyte",
+    "hepatocyte",
+    "pancreatic acinar cell"
+   ],
+   "n_shared_genes": 12816,
+   "human_cells": 36222,
+   "mouse_cells": 35226,
+   "cells_per_type": {
+    "B cell": [
+     2000,
+     2000
+    ],
+    "CD4-positive, alpha-beta T cell": [
+     2000,
+     2000
+    ],
+    "CD8-positive, alpha-beta T cell": [
+     2000,
+     2000
+    ],
+    "T cell": [
+     2000,
+     2000
+    ],
+    "basal cell": [
+     2000,
+     2000
+    ],
+    "endothelial cell": [
+     2000,
+     2000
+    ],
+    "epithelial cell": [
+     2000,
+     2000
+    ],
+    "fibroblast": [
+     2000,
+     2000
+    ],
+    "macrophage": [
+     2000,
+     2000
+    ],
+    "mature NK T cell": [
+     2000,
+     739
+    ],
+    "mesenchymal stem cell": [
+     2000,
+     2000
+    ],
+    "monocyte": [
+     2000,
+     2000
+    ],
+    "myeloid leukocyte": [
+     222,
+     1255
+    ],
+    "natural killer cell": [
+     2000,
+     2000
+    ],
+    "neutrophil": [
+     2000,
+     2000
+    ],
+    "pancreatic ductal cell": [
+     2000,
+     2000
+    ],
+    "plasma cell": [
+     2000,
+     2000
+    ],
+    "smooth muscle cell": [
+     2000,
+     1232
+    ],
+    "stromal cell": [
+     2000,
+     2000
+    ]
+   },
+   "matrix_entering_normalization": {
+    "human": {
+     "matrix": "human matrix entering normalize_total",
+     "stored_values_tested": 20024382,
+     "stored_nonzero_values": 20024382,
+     "noninteger_nonzero_values": 19664756,
+     "share_integer_of_stored_nonzero": 0.017959405688525165,
+     "maximum": 585.0,
+     "minimum_nonzero": 0.10798432677984238,
+     "negative_values": 0,
+     "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+     "is_counts_by_rule": false
+    },
+    "mouse": {
+     "matrix": "mouse matrix entering normalize_total",
+     "stored_values_tested": 70339080,
+     "stored_nonzero_values": 70339080,
+     "noninteger_nonzero_values": 70339078,
+     "share_integer_of_stored_nonzero": 2.8433695731244768e-08,
+     "maximum": 11.075765022313073,
+     "minimum_nonzero": 0.05468771606683731,
+     "negative_values": 0,
+     "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+     "is_counts_by_rule": false
+    }
+   },
+   "row_total_before_normalization_percentiles_min_25_50_75_max": {
+    "human": [
+     180.48999547958374,
+     826.2309648990631,
+     988.5779739618301,
+     1198.9011090397835,
+     10499.0
+    ],
+    "mouse": [
+     440.52086865901947,
+     1984.257760167122,
+     2619.9062300920486,
+     3348.995426222682,
+     5428.909212946892
+    ]
+   },
+   "procrustes": {
+    "distance": 45.538906536446866,
+    "distance_squared": 2073.792008535243,
+    "scaling": 0.47265274938671853,
+    "pca_components": 19
+   },
+   "permutation_test": {
+    "p_value": 0.00019998000199980003,
+    "n_permutations": 10000,
+    "permuted_distances_at_or_below_observed": 1,
+    "null_mean": 55.35477158993712,
+    "null_median": 55.53297058536121,
+    "null_std": 1.649531903325312,
+    "obs_null_ratio": 0.8200336855102646
+   },
+   "ranking_correlation_with_the_35_type_primary_as_the_script_computes_it": {
+    "spearman_rho": -0.042105263157894736,
+    "p_value": 0.8641075176406321,
+    "n_types": 19
+   },
+   "per_type_residuals": {
+    "B cell": 8.1149134443661,
+    "CD4-positive, alpha-beta T cell": 12.66292034765593,
+    "CD8-positive, alpha-beta T cell": 12.240707821566636,
+    "T cell": 9.919134844238583,
+    "basal cell": 4.3782197042854065,
+    "endothelial cell": 6.308558734487688,
+    "epithelial cell": 7.143874046681501,
+    "fibroblast": 6.477971311763524,
+    "macrophage": 4.690647583503101,
+    "mature NK T cell": 14.791432118957905,
+    "mesenchymal stem cell": 7.833950995954379,
+    "monocyte": 6.210057460592128,
+    "myeloid leukocyte": 17.00022651058206,
+    "natural killer cell": 9.798862987228677,
+    "neutrophil": 12.423733634221511,
+    "pancreatic ductal cell": 19.59609976179494,
+    "plasma cell": 10.320028018682367,
+    "smooth muscle cell": 5.3603906985861665,
+    "stromal cell": 6.932387375508527
+   },
+   "criteria": {
+    "human_cells_41857": false,
+    "mouse_cells_41226": false,
+    "types_22": false,
+    "obs_null_within_0.001_of_0.811": false,
+    "abs_difference_obs_null_from_deposited": 0.008765366800755792,
+    "same_cell_types_as_deposited": false,
+    "n_shared_genes_equal_deposited_12816": true,
+    "max_abs_difference_of_per_type_residuals_from_deposited": null
+   },
+   "reproduces_the_deposit": false
+  }
+ },
+ "sets_that_reproduce_the_deposit": [
+  "all_15"
+ ],
+ "step3_corrected": {
+  "file_set": "all_15",
+  "matrix": "counts",
+  "files_used": {
+   "mouse": [
+    {
+     "file": "7b6bab5a-f9c4-4a56-9ed4-3b9079b14867.h5ad",
+     "cells": 17297,
+     "matrix": "raw"
+    },
+    {
+     "file": "58b01044-c5e5-4b0f-8a2d-6ebf951e01ff.h5ad",
+     "cells": 9500,
+     "matrix": "raw"
+    },
+    {
+     "file": "4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670.h5ad",
+     "cells": 4360,
+     "matrix": "raw"
+    },
+    {
+     "file": "a2da8d7b-54a8-47d1-a0d3-aafcd0535f00.h5ad",
+     "cells": 1546,
+     "matrix": "raw"
+    },
+    {
+     "file": "731e0ae7-e600-470f-a6dc-8c35c28d6c3d.h5ad",
+     "cells": 2000,
+     "matrix": "raw"
+    },
+    {
+     "file": "047d57f2-4d14-45de-aa98-336c6f583750.h5ad",
+     "cells": 2000,
+     "matrix": "raw"
+    },
+    {
+     "file": "6c6b4c47-096d-4084-97e7-714ee10c556c.h5ad",
+     "cells": 1711,
+     "matrix": "raw"
+    },
+    {
+     "file": "49e4ffcc-5444-406d-bdee-577127404ba8.h5ad",
+     "cells": 2071,
+     "matrix": "raw"
+    },
+    {
+     "file": "25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5.h5ad",
+     "cells": 812,
+     "matrix": "raw"
+    }
+   ],
+   "human": [
+    {
+     "file": "2adb1f8a-a6b1-4909-8ee8-484814e2d4bf.h5ad",
+     "cells": 26000,
+     "matrix": "raw"
+    },
+    {
+     "file": "b61a921b-7fa3-4b42-b455-aaaf32447920.h5ad",
+     "cells": 8000,
+     "matrix": "raw"
+    },
+    {
+     "file": "fd072bc3-2dfb-46f8-b4e3-467cb3223182.h5ad",
+     "cells": 3635,
+     "matrix": "raw"
+    },
+    {
+     "file": "37b21763-7f0f-41ae-9001-60bad6e2841d.h5ad",
+     "cells": 4000,
+     "matrix": "raw"
+    },
+    {
+     "file": "ee195b7d-184d-4dfa-9b1c-51a7e601ac11.h5ad",
+     "cells": 222,
+     "matrix": "X"
+    },
+    {
+     "file": "65badd7a-9262-4fd1-9ce2-eb5dc0ca8039.h5ad",
+     "cells": 2000,
+     "matrix": "raw"
+    }
+   ]
+  },
+  "merged_shape_before_type_filter": {
+   "mouse": [
+    41297,
+    15481
+   ],
+   "human": [
+    43857,
+    20452
+   ]
+  },
+  "cells_per_file_after_the_shared_type_filter_by_file_prefix": {
+   "mouse": {
+    "7b6bab5a": 17297,
+    "58b01044": 9500,
+    "4c4cfb38": 4360,
+    "731e0ae7": 2000,
+    "047d57f2": 2000,
+    "49e4ffcc": 2000,
+    "6c6b4c47": 1711,
+    "a2da8d7b": 1546,
+    "25818bf7": 812
+   },
+   "human": {
+    "2adb1f8a": 26000,
+    "b61a921b": 8000,
+    "fd072bc3": 3635,
+    "37b21763": 2000,
+    "65badd7a": 2000,
+    "ee195b7d": 222
+   }
+  },
+  "n_cell_types": 22,
+  "cell_types": [
+   "B cell",
+   "CD4-positive, alpha-beta T cell",
+   "CD8-positive, alpha-beta T cell",
+   "T cell",
+   "basal cell",
+   "endothelial cell",
+   "epithelial cell",
+   "fibroblast",
+   "fibroblast of cardiac tissue",
+   "granulocyte",
+   "hepatocyte",
+   "macrophage",
+   "mature NK T cell",
+   "mesenchymal stem cell",
+   "monocyte",
+   "myeloid leukocyte",
+   "natural killer cell",
+   "neutrophil",
+   "pancreatic ductal cell",
+   "plasma cell",
+   "smooth muscle cell",
+   "stromal cell"
+  ],
+  "shared_types_at_200_in_both": [
+   "B cell",
+   "CD4-positive, alpha-beta T cell",
+   "CD8-positive, alpha-beta T cell",
+   "T cell",
+   "basal cell",
+   "endothelial cell",
+   "epithelial cell",
+   "fibroblast",
+   "fibroblast of cardiac tissue",
+   "granulocyte",
+   "hepatocyte",
+   "macrophage",
+   "mature NK T cell",
+   "mesenchymal stem cell",
+   "monocyte",
+   "myeloid leukocyte",
+   "natural killer cell",
+   "neutrophil",
+   "pancreatic ductal cell",
+   "plasma cell",
+   "smooth muscle cell",
+   "stromal cell"
+  ],
+  "types_dropped_below_200": [
+   "pancreatic acinar cell"
+  ],
+  "n_shared_genes": 12816,
+  "human_cells": 41857,
+  "mouse_cells": 41226,
+  "cells_per_type": {
+   "B cell": [
+    2000,
+    2000
+   ],
+   "CD4-positive, alpha-beta T cell": [
+    2000,
+    2000
+   ],
+   "CD8-positive, alpha-beta T cell": [
+    2000,
+    2000
+   ],
+   "T cell": [
+    2000,
+    2000
+   ],
+   "basal cell": [
+    2000,
+    2000
+   ],
+   "endothelial cell": [
+    2000,
+    2000
+   ],
+   "epithelial cell": [
+    2000,
+    2000
+   ],
+   "fibroblast": [
+    2000,
+    2000
+   ],
+   "fibroblast of cardiac tissue": [
+    2000,
+    2000
+   ],
+   "granulocyte": [
+    1635,
+    2000
+   ],
+   "hepatocyte": [
+    2000,
+    2000
+   ],
+   "macrophage": [
+    2000,
+    2000
+   ],
+   "mature NK T cell": [
+    2000,
+    739
+   ],
+   "mesenchymal stem cell": [
+    2000,
+    2000
+   ],
+   "monocyte": [
+    2000,
+    2000
+   ],
+   "myeloid leukocyte": [
+    222,
+    1255
+   ],
+   "natural killer cell": [
+    2000,
+    2000
+   ],
+   "neutrophil": [
+    2000,
+    2000
+   ],
+   "pancreatic ductal cell": [
+    2000,
+    2000
+   ],
+   "plasma cell": [
+    2000,
+    2000
+   ],
+   "smooth muscle cell": [
+    2000,
+    1232
+   ],
+   "stromal cell": [
+    2000,
+    2000
+   ]
+  },
+  "matrix_entering_normalization": {
+   "human": {
+    "matrix": "human matrix entering normalize_total",
+    "stored_values_tested": 29539970,
+    "stored_nonzero_values": 29539970,
+    "noninteger_nonzero_values": 0,
+    "share_integer_of_stored_nonzero": 1.0,
+    "maximum": 11640.0,
+    "minimum_nonzero": 1.0,
+    "negative_values": 0,
+    "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+    "is_counts_by_rule": true
+   },
+   "mouse": {
+    "matrix": "mouse matrix entering normalize_total",
+    "stored_values_tested": 76331714,
+    "stored_nonzero_values": 76331714,
+    "noninteger_nonzero_values": 0,
+    "share_integer_of_stored_nonzero": 1.0,
+    "maximum": 10210.0,
+    "minimum_nonzero": 1.0,
+    "negative_values": 0,
+    "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+    "is_counts_by_rule": true
+   }
+  },
+  "row_total_before_normalization_percentiles_min_25_50_75_max": {
+   "human": [
+    62.0,
+    357.0,
+    582.0,
+    1547.0,
+    56846.0
+   ],
+   "mouse": [
+    155.0,
+    1808.25,
+    3519.0,
+    6919.75,
+    126511.0
+   ]
+  },
+  "procrustes": {
+   "distance": 58.271863998351144,
+   "distance_squared": 3395.6101338423323,
+   "scaling": 0.5715818489190967,
+   "pca_components": 23
+  },
+  "permutation_test": {
+   "p_value": 9.999000099990002e-05,
+   "n_permutations": 10000,
+   "permuted_distances_at_or_below_observed": 0,
+   "null_mean": 71.60422055652009,
+   "null_median": 71.77624293534029,
+   "null_std": 2.1586298863346154,
+   "obs_null_ratio": 0.8118544746183695
+  },
+  "ranking_correlation_with_the_35_type_primary_as_the_script_computes_it": {
+   "spearman_rho": -0.0942970073404856,
+   "p_value": 0.676380794270764,
+   "n_types": 22
+  },
+  "per_type_residuals": {
+   "B cell": 8.493354581756938,
+   "CD4-positive, alpha-beta T cell": 12.14461670679673,
+   "CD8-positive, alpha-beta T cell": 12.392248544778537,
+   "T cell": 10.228622440451355,
+   "basal cell": 5.9969771867466495,
+   "endothelial cell": 8.54145895417437,
+   "epithelial cell": 9.10063425039805,
+   "fibroblast": 8.886698690387732,
+   "fibroblast of cardiac tissue": 27.12096226046659,
+   "granulocyte": 12.461346720128988,
+   "hepatocyte": 12.10309079523952,
+   "macrophage": 7.925448723107152,
+   "mature NK T cell": 18.192498262079383,
+   "mesenchymal stem cell": 8.523887610036628,
+   "monocyte": 8.124567024538868,
+   "myeloid leukocyte": 15.56648711583858,
+   "natural killer cell": 9.693483209246818,
+   "neutrophil": 17.106025086242465,
+   "pancreatic ductal cell": 14.997989380832921,
+   "plasma cell": 10.968249535299359,
+   "smooth muscle cell": 6.492242973329503,
+   "stromal cell": 7.811876542297093
+  },
+  "label": "a correction of the same cells (the set that reproduces the deposit)",
+  "replicates_p_below_0.05": true,
+  "centroid_tables": {
+   "human": {
+    "path": "analysis/redteam/revision/rv10_pan_census_centroids_human_corrected.csv",
+    "shape": [
+     22,
+     12816
+    ],
+    "sha256": "f3b2b0b1c61112cb2c58b0ace9beea12109ab0078bff7194496baebc46e2b810"
+   },
+   "mouse": {
+    "path": "analysis/redteam/revision/rv10_pan_census_centroids_mouse_corrected.csv",
+    "shape": [
+     22,
+     12816
+    ],
+    "sha256": "760d36331673ee89d94d2f0de577a8f46590431c10d8f3b204df16c525d32424"
+   },
+   "gene_space": "12,816 shared 1:1 orthologs, human Ensembl ids, the script's filter_orthologs()"
+  },
+  "per_type_residual_differences_from_deposited": {
+   "B cell": -1.0389577860287673,
+   "CD4-positive, alpha-beta T cell": 0.5072362472205558,
+   "CD8-positive, alpha-beta T cell": 0.9833759303277478,
+   "T cell": -0.9400967044727278,
+   "basal cell": -0.21288714926699015,
+   "endothelial cell": -0.1675722140628082,
+   "epithelial cell": -0.1838132835611468,
+   "fibroblast": -0.15385899287830007,
+   "fibroblast of cardiac tissue": 1.7194969960806539,
+   "granulocyte": -3.0022523438538578,
+   "hepatocyte": -4.114721392202153,
+   "macrophage": 0.37335642586712137,
+   "mature NK T cell": 0.9343869939367018,
+   "mesenchymal stem cell": -0.6450843878407593,
+   "monocyte": -0.0711034913146964,
+   "myeloid leukocyte": 0.8603718047243625,
+   "natural killer cell": 0.9625036367409834,
+   "neutrophil": -1.3936260471702866,
+   "pancreatic ductal cell": -2.850407578798121,
+   "plasma cell": -1.1219956613902209,
+   "smooth muscle cell": 0.1711992047610993,
+   "stromal cell": 0.02214453091905977
+  },
+  "any_residual_changed": true
+ },
+ "step4_ranking_at_matched_n_as_V8": {
+  "deposited_residuals_through_this_script": {
+   "n": 22,
+   "pca_k_of_the_primary_refit": 23,
+   "matched_n_rho": -0.29192546583850937,
+   "matched_n_ci95_fisher": [
+    -0.6511514713189067,
+    0.17416188231877683
+   ],
+   "ci_includes_zero": true
+  },
+  "V8_stored": {
+   "matched_n_rho": -0.292,
+   "matched_n_ci95": [
+    -0.651,
+    0.174
+   ],
+   "n": 22
+  },
+  "V8_value_reproduced": true,
+  "corrected": {
+   "n": 22,
+   "pca_k_of_the_primary_refit": 23,
+   "matched_n_rho": -0.30434782608695654,
+   "matched_n_ci95_fisher": [
+    -0.6589353864540262,
+    0.16091028901281082
+   ],
+   "ci_includes_zero": true,
+   "primary_matched_n_residuals": {
+    "B cell": 7.251806854735516,
+    "CD4-positive, alpha-beta T cell": 10.823024913576022,
+    "CD8-positive, alpha-beta T cell": 4.584217587188148,
+    "T cell": 9.776475015759814,
+    "basal cell": 8.101815133475398,
+    "endothelial cell": 5.081022763058143,
+    "epithelial cell": 14.248883758895703,
+    "fibroblast": 7.024356710435947,
+    "fibroblast of cardiac tissue": 5.952266020079934,
+    "granulocyte": 5.208476365763043,
+    "hepatocyte": 3.298782600302921,
+    "macrophage": 9.352512216319015,
+    "mature NK T cell": 7.086735673245453,
+    "mesenchymal stem cell": 10.108169868429345,
+    "monocyte": 8.066136356833143,
+    "myeloid leukocyte": 8.20891529711967,
+    "natural killer cell": 6.7806272214510495,
+    "neutrophil": 7.752157807120003,
+    "pancreatic ductal cell": 4.609846096642732,
+    "plasma cell": 8.233690431534368,
+    "smooth muscle cell": 5.942874329878978,
+    "stromal cell": 12.192140439925643
+   }
+  },
+  "projected_rho_as_the_deposited_script_computes_it": {
+   "deposited": -0.05251270468661773,
+   "corrected": -0.0942970073404856
+  }
+ },
+ "step4_alternative_measures_as_1b": {
+  "gene_space": "12,816 genes: the 16,959 genes of the primary centroid tables that are among the 12,816 shared orthologs of the corrected pan-Census centroids",
+  "pair": "pan-Census replaces both arms: the replication pair is pan-Census human against pan-Census mouse; the primary pair is Tabula Sapiens against Tabula Muris Senis on the same 22 types and the same genes",
+  "corrected": {
+   "matched_n": 22,
+   "genes": 12816,
+   "metrics": {
+    "pearson_dist": {
+     "rho": 0.404,
+     "n": 22,
+     "ci95_fisher": [
+      -0.049,
+      0.719
+     ],
+     "ci95_bootstrap": [
+      -0.034,
+      0.752
+     ]
+    },
+    "spearman_dist": {
+     "rho": 0.631,
+     "n": 22,
+     "ci95_fisher": [
+      0.26,
+      0.839
+     ],
+     "ci95_bootstrap": [
+      0.245,
+      0.87
+     ]
+    },
+    "euclidean": {
+     "rho": 0.144,
+     "n": 22,
+     "ci95_fisher": [
+      -0.32,
+      0.552
+     ],
+     "ci95_bootstrap": [
+      -0.332,
+      0.556
+     ]
+    },
+    "pearson_dist_genestd": {
+     "rho": 0.631,
+     "n": 22,
+     "ci95_fisher": [
+      0.26,
+      0.839
+     ],
+     "ci95_bootstrap": [
+      0.24,
+      0.838
+     ]
+    },
+    "pearson_dist_specificity": {
+     "rho": 0.394,
+     "n": 22,
+     "ci95_fisher": [
+      -0.061,
+      0.713
+     ],
+     "ci95_bootstrap": [
+      -0.053,
+      0.726
+     ]
+    }
+   }
+  },
+  "context_X_as_it_comes": {
+   "all_15": {
+    "matched_n": 22,
+    "genes": 12816,
+    "metrics": {
+     "pearson_dist": {
+      "rho": 0.318,
+      "n": 22,
+      "ci95_fisher": [
+       -0.146,
+       0.667
+      ],
+      "ci95_bootstrap": [
+       -0.113,
+       0.696
+      ]
+     },
+     "spearman_dist": {
+      "rho": 0.631,
+      "n": 22,
+      "ci95_fisher": [
+       0.26,
+       0.839
+      ],
+      "ci95_bootstrap": [
+       0.245,
+       0.87
+      ]
+     },
+     "euclidean": {
+      "rho": -0.001,
+      "n": 22,
+      "ci95_fisher": [
+       -0.444,
+       0.443
+      ],
+      "ci95_bootstrap": [
+       -0.472,
+       0.453
+      ]
+     },
+     "pearson_dist_genestd": {
+      "rho": 0.593,
+      "n": 22,
+      "ci95_fisher": [
+       0.203,
+       0.821
+      ],
+      "ci95_bootstrap": [
+       0.22,
+       0.818
+      ]
+     },
+     "pearson_dist_specificity": {
+      "rho": 0.339,
+      "n": 22,
+      "ci95_fisher": [
+       -0.123,
+       0.68
+      ],
+      "ci95_bootstrap": [
+       -0.078,
+       0.677
+      ]
+     }
+    }
+   },
+   "at_or_under_5GB": {
+    "matched_n": 19,
+    "genes": 12816,
+    "metrics": {
+     "pearson_dist": {
+      "rho": 0.242,
+      "n": 19,
+      "ci95_fisher": [
+       -0.266,
+       0.645
+      ],
+      "ci95_bootstrap": [
+       -0.276,
+       0.706
+      ]
+     },
+     "spearman_dist": {
+      "rho": 0.649,
+      "n": 19,
+      "ci95_fisher": [
+       0.249,
+       0.86
+      ],
+      "ci95_bootstrap": [
+       0.196,
+       0.902
+      ]
+     },
+     "euclidean": {
+      "rho": -0.049,
+      "n": 19,
+      "ci95_fisher": [
+       -0.514,
+       0.438
+      ],
+      "ci95_bootstrap": [
+       -0.54,
+       0.461
+      ]
+     },
+     "pearson_dist_genestd": {
+      "rho": 0.775,
+      "n": 19,
+      "ci95_fisher": [
+       0.473,
+       0.914
+      ],
+      "ci95_bootstrap": [
+       0.42,
+       0.916
+      ]
+     },
+     "pearson_dist_specificity": {
+      "rho": 0.525,
+      "n": 19,
+      "ci95_fisher": [
+       0.063,
+       0.801
+      ],
+      "ci95_bootstrap": [
+       0.076,
+       0.81
+      ]
+     }
+    }
+   }
+  },
+  "the_three_one_arm_pairs_from_gate1": {
+   "Sun2023 (mouse arm replaced)": {
+    "matched_n": 15,
+    "genes": 16959,
+    "deposited_procrustes_rho_projected": 0.146,
+    "metrics": {
+     "pearson_dist": {
+      "rho": 0.925,
+      "n": 15,
+      "ci95_fisher": [
+       0.771,
+       0.977
+      ],
+      "ci95_bootstrap": [
+       0.718,
+       0.996
+      ]
+     },
+     "spearman_dist": {
+      "rho": 0.775,
+      "n": 15,
+      "ci95_fisher": [
+       0.408,
+       0.926
+      ],
+      "ci95_bootstrap": [
+       0.39,
+       0.974
+      ]
+     },
+     "euclidean": {
+      "rho": 0.868,
+      "n": 15,
+      "ci95_fisher": [
+       0.62,
+       0.958
+      ],
+      "ci95_bootstrap": [
+       0.619,
+       0.966
+      ]
+     },
+     "pearson_dist_genestd": {
+      "rho": 0.657,
+      "n": 15,
+      "ci95_fisher": [
+       0.186,
+       0.883
+      ],
+      "ci95_bootstrap": [
+       0.09,
+       0.989
+      ]
+     },
+     "pearson_dist_specificity": {
+      "rho": 0.496,
+      "n": 15,
+      "ci95_fisher": [
+       -0.055,
+       0.816
+      ],
+      "ci95_bootstrap": [
+       -0.09,
+       0.917
+      ]
+     }
+    }
+   },
+   "PanSci (mouse arm replaced)": {
+    "matched_n": 16,
+    "genes": 16959,
+    "deposited_procrustes_rho_projected": 0.194,
+    "metrics": {
+     "pearson_dist": {
+      "rho": -0.859,
+      "n": 16,
+      "ci95_fisher": [
+       -0.953,
+       -0.612
+      ],
+      "ci95_bootstrap": [
+       -0.973,
+       -0.559
+      ]
+     },
+     "spearman_dist": {
+      "rho": -0.065,
+      "n": 16,
+      "ci95_fisher": [
+       -0.566,
+       0.471
+      ],
+      "ci95_bootstrap": [
+       -0.613,
+       0.497
+      ]
+     },
+     "euclidean": {
+      "rho": -0.55,
+      "n": 16,
+      "ci95_fisher": [
+       -0.832,
+       -0.042
+      ],
+      "ci95_bootstrap": [
+       -0.89,
+       0.056
+      ]
+     },
+     "pearson_dist_genestd": {
+      "rho": 0.753,
+      "n": 16,
+      "ci95_fisher": [
+       0.383,
+       0.915
+      ],
+      "ci95_bootstrap": [
+       0.418,
+       0.886
+      ]
+     },
+     "pearson_dist_specificity": {
+      "rho": 0.497,
+      "n": 16,
+      "ci95_fisher": [
+       -0.031,
+       0.808
+      ],
+      "ci95_bootstrap": [
+       -0.065,
+       0.81
+      ]
+     }
+    }
+   },
+   "CellHint (human arm replaced)": {
+    "matched_n": 15,
+    "genes": 16959,
+    "deposited_procrustes_rho_projected": -0.386,
+    "metrics": {
+     "pearson_dist": {
+      "rho": 0.118,
+      "n": 15,
+      "ci95_fisher": [
+       -0.447,
+       0.616
+      ],
+      "ci95_bootstrap": [
+       -0.55,
+       0.709
+      ]
+     },
+     "spearman_dist": {
+      "rho": 0.346,
+      "n": 15,
+      "ci95_fisher": [
+       -0.234,
+       0.745
+      ],
+      "ci95_bootstrap": [
+       -0.268,
+       0.758
+      ]
+     },
+     "euclidean": {
+      "rho": -0.011,
+      "n": 15,
+      "ci95_fisher": [
+       -0.544,
+       0.529
+      ],
+      "ci95_bootstrap": [
+       -0.724,
+       0.596
+      ]
+     },
+     "pearson_dist_genestd": {
+      "rho": 0.932,
+      "n": 15,
+      "ci95_fisher": [
+       0.791,
+       0.979
+      ],
+      "ci95_bootstrap": [
+       0.711,
+       0.989
+      ]
+     },
+     "pearson_dist_specificity": {
+      "rho": 0.386,
+      "n": 15,
+      "ci95_fisher": [
+       -0.191,
+       0.764
+      ],
+      "ci95_bootstrap": [
+       -0.206,
+       0.826
+      ]
+     }
+    }
+   }
+  },
+  "four_pair_counts_per_measure": {
+   "pearson_dist": {
+    "rho_by_pair": {
+     "Sun2023 (mouse arm replaced)": 0.925,
+     "PanSci (mouse arm replaced)": -0.859,
+     "CellHint (human arm replaced)": 0.118,
+     "pan-Census (both arms replaced), corrected": 0.404
+    },
+    "fisher_interval_excludes_zero": {
+     "Sun2023 (mouse arm replaced)": true,
+     "PanSci (mouse arm replaced)": true,
+     "CellHint (human arm replaced)": false,
+     "pan-Census (both arms replaced), corrected": false
+    },
+    "pairs_fisher_excludes_zero": 2,
+    "bootstrap_interval_excludes_zero": {
+     "Sun2023 (mouse arm replaced)": true,
+     "PanSci (mouse arm replaced)": true,
+     "CellHint (human arm replaced)": false,
+     "pan-Census (both arms replaced), corrected": false
+    },
+    "pairs_bootstrap_excludes_zero": 2,
+    "pairs_fisher_interval_entirely_above_zero": 1,
+    "pairs_bootstrap_interval_entirely_above_zero": 1,
+    "fisher_and_bootstrap_agree_on_exclusion_for_pan_census": true
+   },
+   "spearman_dist": {
+    "rho_by_pair": {
+     "Sun2023 (mouse arm replaced)": 0.775,
+     "PanSci (mouse arm replaced)": -0.065,
+     "CellHint (human arm replaced)": 0.346,
+     "pan-Census (both arms replaced), corrected": 0.631
+    },
+    "fisher_interval_excludes_zero": {
+     "Sun2023 (mouse arm replaced)": true,
+     "PanSci (mouse arm replaced)": false,
+     "CellHint (human arm replaced)": false,
+     "pan-Census (both arms replaced), corrected": true
+    },
+    "pairs_fisher_excludes_zero": 2,
+    "bootstrap_interval_excludes_zero": {
+     "Sun2023 (mouse arm replaced)": true,
+     "PanSci (mouse arm replaced)": false,
+     "CellHint (human arm replaced)": false,
+     "pan-Census (both arms replaced), corrected": true
+    },
+    "pairs_bootstrap_excludes_zero": 2,
+    "pairs_fisher_interval_entirely_above_zero": 2,
+    "pairs_bootstrap_interval_entirely_above_zero": 2,
+    "fisher_and_bootstrap_agree_on_exclusion_for_pan_census": true
+   },
+   "euclidean": {
+    "rho_by_pair": {
+     "Sun2023 (mouse arm replaced)": 0.868,
+     "PanSci (mouse arm replaced)": -0.55,
+     "CellHint (human arm replaced)": -0.011,
+     "pan-Census (both arms replaced), corrected": 0.144
+    },
+    "fisher_interval_excludes_zero": {
+     "Sun2023 (mouse arm replaced)": true,
+     "PanSci (mouse arm replaced)": true,
+     "CellHint (human arm replaced)": false,
+     "pan-Census (both arms replaced), corrected": false
+    },
+    "pairs_fisher_excludes_zero": 2,
+    "bootstrap_interval_excludes_zero": {
+     "Sun2023 (mouse arm replaced)": true,
+     "PanSci (mouse arm replaced)": false,
+     "CellHint (human arm replaced)": false,
+     "pan-Census (both arms replaced), corrected": false
+    },
+    "pairs_bootstrap_excludes_zero": 1,
+    "pairs_fisher_interval_entirely_above_zero": 1,
+    "pairs_bootstrap_interval_entirely_above_zero": 1,
+    "fisher_and_bootstrap_agree_on_exclusion_for_pan_census": true
+   },
+   "pearson_dist_genestd": {
+    "rho_by_pair": {
+     "Sun2023 (mouse arm replaced)": 0.657,
+     "PanSci (mouse arm replaced)": 0.753,
+     "CellHint (human arm replaced)": 0.932,
+     "pan-Census (both arms replaced), corrected": 0.631
+    },
+    "fisher_interval_excludes_zero": {
+     "Sun2023 (mouse arm replaced)": true,
+     "PanSci (mouse arm replaced)": true,
+     "CellHint (human arm replaced)": true,
+     "pan-Census (both arms replaced), corrected": true
+    },
+    "pairs_fisher_excludes_zero": 4,
+    "bootstrap_interval_excludes_zero": {
+     "Sun2023 (mouse arm replaced)": true,
+     "PanSci (mouse arm replaced)": true,
+     "CellHint (human arm replaced)": true,
+     "pan-Census (both arms replaced), corrected": true
+    },
+    "pairs_bootstrap_excludes_zero": 4,
+    "pairs_fisher_interval_entirely_above_zero": 4,
+    "pairs_bootstrap_interval_entirely_above_zero": 4,
+    "fisher_and_bootstrap_agree_on_exclusion_for_pan_census": true
+   },
+   "pearson_dist_specificity": {
+    "rho_by_pair": {
+     "Sun2023 (mouse arm replaced)": 0.496,
+     "PanSci (mouse arm replaced)": 0.497,
+     "CellHint (human arm replaced)": 0.386,
+     "pan-Census (both arms replaced), corrected": 0.394
+    },
+    "fisher_interval_excludes_zero": {
+     "Sun2023 (mouse arm replaced)": false,
+     "PanSci (mouse arm replaced)": false,
+     "CellHint (human arm replaced)": false,
+     "pan-Census (both arms replaced), corrected": false
+    },
+    "pairs_fisher_excludes_zero": 0,
+    "bootstrap_interval_excludes_zero": {
+     "Sun2023 (mouse arm replaced)": false,
+     "PanSci (mouse arm replaced)": false,
+     "CellHint (human arm replaced)": false,
+     "pan-Census (both arms replaced), corrected": false
+    },
+    "pairs_bootstrap_excludes_zero": 0,
+    "pairs_fisher_interval_entirely_above_zero": 0,
+    "pairs_bootstrap_interval_entirely_above_zero": 0,
+    "fisher_and_bootstrap_agree_on_exclusion_for_pan_census": true
+   }
+  }
+ },
+ "reading_rules": {
+  "replication": {
+   "rule": "PLAN.md common rules",
+   "p_value": 9.999000099990002e-05,
+   "branch": "replicates (p < 0.05)"
+  },
+  "ranking_correlation": {
+   "rule": "the corrected matched-n rho and its interval replace the pan-Census value; the statement that every cross-atlas interval includes zero stays only if this interval does",
+   "rho": -0.30434782608695654,
+   "ci95": [
+    -0.6589353864540262,
+    0.16091028901281082
+   ],
+   "branch": "the interval includes zero: the statement stays"
+  },
+  "alternative_measures": {
+   "rule": "the pan-Census column is filled with these values; a measure is said to reproduce 'on all four pairs' only if its interval excludes zero on all four; otherwise the text gives the count",
+   "per_measure": {
+    "pearson_dist": {
+     "fisher": "2 of 4",
+     "bootstrap": "2 of 4"
+    },
+    "spearman_dist": {
+     "fisher": "2 of 4",
+     "bootstrap": "2 of 4"
+    },
+    "euclidean": {
+     "fisher": "2 of 4",
+     "bootstrap": "1 of 4"
+    },
+    "pearson_dist_genestd": {
+     "fisher": "4 of 4",
+     "bootstrap": "4 of 4"
+    },
+    "pearson_dist_specificity": {
+     "fisher": "0 of 4",
+     "bootstrap": "0 of 4"
+    }
+   }
+  }
+ },
+ "resources": {
+  "analyze_wall_seconds": 26.6,
+  "analyze_peak_rss_bytes": 5787418624,
+  "worker_runs": {
+   "inspect": {
+    "peak_total_rss_bytes": 3887054848,
+    "seconds": 98.0,
+    "returncodes": [
+     0,
+     0,
+     0
+    ],
+    "workers": 3
+   },
+   "fetch": {
+    "peak_total_rss_bytes": 3158409216,
+    "seconds": 59.7,
+    "returncodes": [
+     0,
+     0,
+     0
+    ],
+    "workers": 3
+   }
+  },
+  "memory_limit_bytes": 21474836480
+ }
+}

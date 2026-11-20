@@ -540,3 +540,219 @@ Nuclei after the script's QC (at least 200 genes, at most 20% mitochondrial): lu
 ### Verdict
 
 **RV12: gate passed. The three matrices are counts (3,498,178,053 stored values, none non-integer), and the tracked `pansci_16type_centroids.csv` is reproduced exactly (largest difference 0.0; the rebuilt file is byte-identical). First branch of the rule: the PanSci values stand as reported.**
+
+---
+
+## RV10: pan-Census from raw counts
+
+Script `rv10_pan_census_rebuild.py`, output `rv10_pan_census_rebuild.json`, corrected centroids
+`rv10_pan_census_centroids_human_corrected.csv` and `rv10_pan_census_centroids_mouse_corrected.csv` (22 types ×
+12,816 genes each). Run times: inspection 98 s (three processes), selection 17 s, reading the selected rows 60 s,
+analysis 28 s. Peak memory 5.4 GiB (analysis); the worker processes together stayed under 3.7 GiB.
+
+### Rule (quoted from PLAN.md)
+
+> Design.
+> 1. Download the 15 files of data/replication/pan_census_manifest.csv. For each: size, and by
+>    content what X holds and whether a raw matrix exists and holds counts.
+> 2. Reproduction. Run the deposited selection and normalization (02_run_replication.py, on X as
+>    it comes) for two file sets: all 15, and the files at or under the downloader's 5 GB limit. A
+>    set reproduces the deposit if it gives 41,857 human and 41,226 mouse cells, 22 types, and
+>    obs/null within 0.001 of 0.811.
+> 3. Corrected run. The same cells as the reproducing set, with counts taken from the raw matrix
+>    wherever X is not counts, normalized once. If no set reproduces, use all 15 files and label the
+>    result a rebuild, not a correction of the same cells. Save the 22 centroids in gene space.
+> 4. From the corrected centroids: obs/null and p; per-type residuals; the ranking correlation
+>    with the primary at matched n, as V8 computes it; the alternative measures, as 1b computes
+>    them, with intervals. State the gene space used.
+> Reading rules.
+> - Replication: the common rules.
+> - Ranking correlation: the corrected matched-n rho and its interval replace the pan-Census value.
+>   The statement that every cross-atlas interval includes zero stays only if this interval does;
+>   otherwise the text names pan-Census as the exception.
+> - Alternative measures: the pan-Census column of the comparison table is filled with these
+>   values. A measure is said to reproduce "on all four pairs" only if its interval excludes zero
+>   on all four; otherwise the text gives the count.
+
+### Step 1. The 15 files, by content
+
+All 15 were downloaded from the URLs in the manifest (the dataset versions it names), 37,138,337,516 bytes in
+total; each URL, size and sha256 is in the JSON (`downloads`). Every stored value of every matrix was tested:
+7,641,032,119 values of `X` and 7,628,583,405 of `raw.X`.
+
+| Read order | Dataset (id) | Size, GB | Above 5 GB | Cells × genes | `X`: share of integers | `X`: maximum | What `X` holds | `raw.X`: share of integers | `raw.X`: maximum | Counts taken from |
+|---|---|---:|---|---|---:|---:|---|---:|---:|---|
+| mouse 1 | Mouse -- all cells (`7b6bab5a`) | 2.28 | no | 194,315 × 22,728 | 1.6e-07 | 16.733 | log2(1 + count × per-cell factor), target 8,949 | 1.0 | 43,584 | `raw.X` |
+| mouse 2 | A scRNA-seq atlas of immune cells at the CNS borders (`58b01044`) | 1.05 | no | 130,908 × 25,069 | 0 | 8.826 | ln(1 + count × per-cell factor), target 9,856 | 1.0 | 11,542 | `raw.X` |
+| mouse 3 | mouse_limb_scRNAseq (`4c4cfb38`) | 3.58 | no | 215,067 × 24,406 | 1.4e-09 | 8.821 | ln(1 + count × per-cell factor), target 9,994 | 1.0 | 21,283 | `raw.X` |
+| mouse 4 | A Single-Cell Atlas of Mouse White Adipose Tissue (`a2da8d7b`) | 1.45 | no | 197,721 × 24,551 | 0 | 8.783 | ln(1 + count × per-cell factor), target 9,905 | 1.0 | 7,775 | `raw.X` |
+| mouse 5 | Mouse perinatal heart maturation scRNA-seq (`731e0ae7`) | 0.32 | no | 49,769 × 22,965 | 0 | 7.588 | ln(1 + count × per-cell factor), target 9,992 | 1.0 | 822 | `raw.X` |
+| mouse 6 | Developmental single-cell atlas of the murine lung (`047d57f2`) | 0.74 | no | 67,794 × 22,073 | 4.6e-06 | 12.646 | log2(1 + count × per-cell factor), target 9,979 | 1.0 | 13,859 | `raw.X` |
+| mouse 7 | Time-resolved single-cell analysis of Brca1 associated mammary tumourigenesis… (`6c6b4c47`) | 2.00 | no | 197,896 × 21,205 | 0 | 13.213 | log2(1 + count × per-cell factor), target 4,506 | 1.0 | 5,286 | `raw.X` |
+| mouse 8 | Mouse pancreatic islet scRNA-seq atlas… (`49e4ffcc`) | 4.07 | no | 301,796 × 30,849 | 0 | 12.182 | ln(1 + count × per-cell factor), target 15,014 | 1.0 | 102,214 | `raw.X` |
+| mouse 9 | Multi-omic and spatial analysis of mouse kidneys… (`25818bf7`) | 1.56 | no | 203,139 × 31,671 | 0 | 8.321 | ln(1 + count × per-cell factor), target 9,919 | 1.0 | 2,315 | `raw.X` |
+| human 1 | Construction of a human cell landscape at single-cell level (`2adb1f8a`) | 1.40 | no | 599,926 × 26,069 | 0 | 8.686 | ln(1 + count × per-cell factor), target 9,973 | 1.0 | 513 | `raw.X` |
+| human 2 | A Unique Cellular Organization of Human Distal Airways… (`b61a921b`) | 1.23 | no | 115,788 × 35,468 | 0 | 8.138 | ln(1 + count × per-cell factor), target 4,034 | 1.0 | 34,567 | `raw.X` |
+| human 3 | Full dataset of single-cell RNA-seq profiles from 9 developmental tissues… (`fd072bc3`) | 9.67 | **yes** | 908,046 × 32,383 | 2.0e-08 | 11.263 | ln(1 + count × per-cell factor), target 99,950 | 1.0 | 21,842 | `raw.X` |
+| human 4 | Multiomics single-cell analysis of human pancreatic islets… (`37b21763`) | 0.85 | no | 69,645 × 25,629 | 6.4e-08 | 9.042 | ln(1 + count × per-cell factor), target 9,991 | 1.0 | 56,505 | `raw.X` |
+| human 5 | Adult duodenum (`ee195b7d`) | 0.04 | no | 5,200 × 30,172 | 1.0 | 28,005 | counts | no raw matrix | | `X` |
+| human 6 | DCM/ACM heart cell atlas: All cells (`65badd7a`) | 6.89 | **yes** | 881,081 × 32,383 | 7.4e-10 | 8.956 | ln(1 + count × per-cell factor), target 9,958 | 1.0 | 8,499 | `raw.X` |
+
+- **`X` is counts in 1 of the 15 files and not counts in 14. A raw matrix exists in those 14 and is counts in
+  all 14** (no non-integer value in any). This is what the curation records said (L4, check c), now by content.
+- **What `X` holds** was read from 1,000 sampled cells per file: within a cell, the back-transformed `X` divided
+  by the count is one constant (relative spread below 1e-06 in every sampled cell) in natural log for 11 files
+  and in log base 2 for three (`7b6bab5a`, `047d57f2`, `6c6b4c47`). "Target" is the median over cells of that
+  constant times the cell's count total: between 9,856 and 9,994 in nine files; 4,034, 4,506, 8,949, 15,014 and
+  99,950 in the other five.
+- In all 14 files `raw.X` has the same genes in the same order as `X`. Two files mark genes as filtered in `X`
+  (`58b01044`: 4,774; `49e4ffcc`: 693).
+- "Human cell landscape" holds 599,926 cells; the manifest says 598,266 (L4 noted the record's count).
+
+### Step 2. Which file set reproduces the deposit
+
+"At or under 5 GB" is the downloader's own test (`size_bytes / 1e9 > 5` skips): it leaves out `fd072bc3` and
+`65badd7a`. The deposited selection and normalization, on `X` as it comes:
+
+| File set | Files | Human cells | Mouse cells | Types | Genes | obs/null | p | Reproduces |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Deposited | | 41,857 | 41,226 | 22 | 12,816 | 0.81127 | 1.0e-04 (floor) | |
+| **All 15** | 15 | **41,857** | **41,226** | **22** | 12,816 | **0.81127** | 1.0e-04 (floor) | **yes** |
+| At or under 5 GB | 13 | 36,222 | 35,226 | 19 | 12,816 | 0.82003 | 2.0e-04 | no |
+
+- **The set of all 15 files reproduces the deposit**: the same cell counts and types, obs/null equal to 1e-16
+  and every per-type residual to 3e-14. The deposited run therefore read all 15 files, the two above 5 GB
+  included, and normalized `X` as it came. The downloader's 5 GB limit did not operate.
+- In that run the human matrix entering `normalize_total` held 1.2% integer values (the duodenum file's
+  counts) and the mouse matrix almost none (a share of 2.6e-08); the largest mouse value was 11.99. The other
+  14 files' values were log-transformed already and were normalized and log-transformed a second time.
+- The 5 GB set loses three types besides pancreatic acinar cell: fibroblast of cardiac tissue (human cells
+  only in `65badd7a`), granulocyte and hepatocyte (human cells only in `fd072bc3`).
+
+Cells contributed by each file ("after the type filter" = after the types with fewer than 200 cells in either
+species are dropped):
+
+| Read order | File | All 15: matching cells | All 15: selected | All 15: after the type filter | At or under 5 GB: selected | At or under 5 GB: after the type filter |
+|---|---|---:|---:|---:|---:|---:|
+| mouse 1 | `7b6bab5a` | 72,000 | 17,297 | 17,297 | 17,297 | 13,297 |
+| mouse 2 | `58b01044` | 122,618 | 9,500 | 9,500 | 9,500 | 9,500 |
+| mouse 3 | `4c4cfb38` | 22,744 | 4,360 | 4,360 | 4,360 | 4,360 |
+| mouse 4 | `a2da8d7b` | 78,370 | 1,546 | 1,546 | 1,546 | 1,546 |
+| mouse 5 | `731e0ae7` | 16,463 | 2,000 | 2,000 | 2,000 | 0 |
+| mouse 6 | `047d57f2` | 16,928 | 2,000 | 2,000 | 2,000 | 2,000 |
+| mouse 7 | `6c6b4c47` | 26,880 | 1,711 | 1,711 | 1,711 | 1,711 |
+| mouse 8 | `49e4ffcc` | 6,471 | 2,071 | 2,000 | 2,071 | 2,000 |
+| mouse 9 | `25818bf7` | 61,028 | 812 | 812 | 812 | 812 |
+| human 1 | `2adb1f8a` | 392,786 | 26,000 | 26,000 | 26,000 | 26,000 |
+| human 2 | `b61a921b` | 38,060 | 8,000 | 8,000 | 8,000 | 8,000 |
+| human 3 | `fd072bc3` | 346,732 | 3,635 | 3,635 | absent | absent |
+| human 4 | `37b21763` | 21,073 | 4,000 | 2,000 | 4,000 | 2,000 |
+| human 5 | `ee195b7d` | 1,595 | 222 | 222 | 222 | 222 |
+| human 6 | `65badd7a` | 18,929 | 2,000 | 2,000 | absent | absent |
+
+The mouse selection is the same in both sets (no mouse file is above 5 GB).
+
+### Step 3. Corrected run: a correction of the same cells
+
+The same 41,857 human and 41,226 mouse cells as the reproducing set, with counts from `raw.X` for the 14 files
+whose `X` is not counts and from `X` for the duodenum file, normalized to 10,000 and log1p-transformed once.
+Both matrices entering the normalization are all integers (human maximum 11,640; mouse 10,210).
+
+| | Deposited | Corrected (counts, normalized once) |
+|---|---:|---:|
+| **obs/null** | **0.811** (0.81127) | **0.812** (0.81185) |
+| **p** (10,000 permutations, seed 42) | 1.0e-04 (floor) | **1.0e-04 (floor; no permuted distance at or below the observed one)** |
+| Types | 22 | 22 (the same) |
+| Cells, human / mouse | 41,857 / 41,226 | 41,857 / 41,226 (the same cells) |
+| Genes (shared orthologs) | 12,816 | 12,816 |
+| PCA components at 95% variance | 23 (from the reproduction; the deposited file does not record it) | 23 |
+| Procrustes distance | 60.143 | 58.272 |
+| Null median | 74.134 | 71.776 |
+
+Per-type residuals (rank 1 = largest):
+
+| Type | Human cells | Mouse cells | Deposited | Corrected | Difference | Rank deposited | Rank corrected |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| B cell | 2,000 | 2,000 | 9.532 | 8.493 | -1.039 | 12 | 17 |
+| CD4-positive, alpha-beta T cell | 2,000 | 2,000 | 11.637 | 12.145 | +0.507 | 9 | 8 |
+| CD8-positive, alpha-beta T cell | 2,000 | 2,000 | 11.409 | 12.392 | +0.983 | 10 | 7 |
+| T cell | 2,000 | 2,000 | 11.169 | 10.229 | -0.940 | 11 | 11 |
+| basal cell | 2,000 | 2,000 | 6.210 | 5.997 | -0.213 | 22 | 22 |
+| endothelial cell | 2,000 | 2,000 | 8.709 | 8.541 | -0.168 | 17 | 15 |
+| epithelial cell | 2,000 | 2,000 | 9.284 | 9.101 | -0.184 | 13 | 13 |
+| fibroblast | 2,000 | 2,000 | 9.041 | 8.887 | -0.154 | 15 | 14 |
+| fibroblast of cardiac tissue | 2,000 | 2,000 | 25.401 | 27.121 | +1.719 | 1 | 1 |
+| granulocyte | 1,635 | 2,000 | 15.464 | 12.461 | -3.002 | 6 | 6 |
+| hepatocyte | 2,000 | 2,000 | 16.218 | 12.103 | -4.115 | 5 | 9 |
+| macrophage | 2,000 | 2,000 | 7.552 | 7.925 | +0.373 | 20 | 19 |
+| mature NK T cell | 2,000 | 739 | 17.258 | 18.192 | +0.934 | 4 | 2 |
+| mesenchymal stem cell | 2,000 | 2,000 | 9.169 | 8.524 | -0.645 | 14 | 16 |
+| monocyte | 2,000 | 2,000 | 8.196 | 8.125 | -0.071 | 18 | 18 |
+| myeloid leukocyte | 222 | 1,255 | 14.706 | 15.566 | +0.860 | 7 | 4 |
+| natural killer cell | 2,000 | 2,000 | 8.731 | 9.693 | +0.963 | 16 | 12 |
+| neutrophil | 2,000 | 2,000 | 18.500 | 17.106 | -1.394 | 2 | 3 |
+| pancreatic ductal cell | 2,000 | 2,000 | 17.848 | 14.998 | -2.850 | 3 | 5 |
+| plasma cell | 2,000 | 2,000 | 12.090 | 10.968 | -1.122 | 8 | 10 |
+| smooth muscle cell | 2,000 | 1,232 | 6.321 | 6.492 | +0.171 | 21 | 21 |
+| stromal cell | 2,000 | 2,000 | 7.790 | 7.812 | +0.022 | 19 | 20 |
+
+All 22 residuals changed; the Spearman correlation between the deposited and the corrected residuals is 0.94.
+The largest changes are hepatocyte (−4.12), granulocyte (−3.00) and pancreatic ductal cell (−2.85). So RV13 runs.
+
+### Step 4. Ranking correlation and alternative measures from the corrected centroids
+
+**Ranking correlation with the primary at matched n, as V8 computes it** (the primary re-fitted on the 22
+matched types, Spearman against the pan-Census residuals, Fisher interval with SE 1.06/√(n − 3)):
+
+| | ρ | 95% interval | n |
+|---|---:|---|---:|
+| Deposited residuals (V8's value, reproduced here) | −0.292 | [−0.651, +0.174] | 22 |
+| **Corrected residuals** | **−0.304** | **[−0.659, +0.161]** | 22 |
+
+For reference, the correlation as the deposited script computes it (against the primary's 35-type residuals, no
+refit) is −0.053 deposited and −0.094 corrected.
+
+**Alternative measures, as 1b computes them.** Gene space: the 12,816 shared orthologs of the corrected
+pan-Census centroids, all of which are among the 16,959 genes of the primary centroid tables. Pan-Census
+replaces both arms, so the replication pair is pan-Census human against pan-Census mouse, and the primary pair
+is Tabula Sapiens against Tabula Muris Senis on the same 22 types and the same 12,816 genes. Each cell gives ρ,
+the Fisher 95% interval in brackets and the type-bootstrap 95% interval in braces, as in the Gate 1 table.
+
+| Measure | pan-Census, corrected (n = 22) | For context: `X` as it comes, all 15 files |
+|---|---|---|
+| `pearson_dist` | +0.404 [−0.049, 0.719] {−0.034, 0.752} | +0.318 [−0.146, 0.667] {−0.113, 0.696} |
+| `pearson_dist_genestd` | **+0.631** [0.260, 0.839] {0.240, 0.838} | +0.593 [0.203, 0.821] {0.220, 0.818} |
+| `spearman_dist` | **+0.631** [0.260, 0.839] {0.245, 0.870} | +0.631 [0.260, 0.839] {0.245, 0.870} |
+| `euclidean` | +0.144 [−0.320, 0.552] {−0.332, 0.556} | −0.001 [−0.444, 0.443] {−0.472, 0.453} |
+| `pearson_dist_specificity` | +0.394 [−0.061, 0.713] {−0.053, 0.726} | +0.339 [−0.123, 0.680] {−0.078, 0.677} |
+
+Bold marks an interval that excludes zero. For pan-Census the Fisher and the bootstrap interval agree on
+exclusion in all five measures.
+
+Pairs on which the interval excludes zero, with the three one-arm pairs of Gate 1 (Sun2023, PanSci, CellHint):
+
+| Measure | ρ: Sun2023, PanSci, CellHint, pan-Census | Fisher interval excludes zero | Bootstrap interval excludes zero | Interval entirely above zero (Fisher / bootstrap) |
+|---|---|---|---|---|
+| `pearson_dist` | +0.925, −0.859, +0.118, +0.404 | 2 of 4 | 2 of 4 | 1 / 1 |
+| `pearson_dist_genestd` | +0.657, +0.753, +0.932, +0.631 | **4 of 4** | **4 of 4** | 4 / 4 |
+| `spearman_dist` | +0.775, −0.065, +0.346, +0.631 | 2 of 4 | 2 of 4 | 2 / 2 |
+| `euclidean` | +0.868, −0.550, −0.011, +0.144 | 2 of 4 | 1 of 4 | 1 / 1 |
+| `pearson_dist_specificity` | +0.496, +0.497, +0.386, +0.394 | 0 of 4 | 0 of 4 | 0 / 0 |
+
+### Facts for the adviser (no rule reads them)
+
+1. The two `pearson_dist` pairs whose interval excludes zero have opposite signs (Sun2023 +0.925, PanSci −0.859).
+   Gate 1 counted only intervals entirely above zero; that count is in the last column.
+2. For `euclidean` the count depends on the interval: 2 of 4 by Fisher, 1 of 4 by bootstrap. The difference is
+   PanSci (Fisher [−0.832, −0.042], bootstrap {−0.890, 0.056}), a Gate 1 value, not pan-Census. The rule's branch
+   is the same either way (not all four); which count the text prints is the adviser's choice of interval.
+3. The corrected obs/null moved by 0.0006, although every per-type residual moved and the normalization of 14
+   of the 15 files changed.
+
+### Verdict
+
+**RV10, replication: the set of all 15 files reproduces the deposit, so the corrected run is a correction of the same cells. Corrected obs/null 0.812, p = 1.0e-04 (the permutation floor), 22 types (deposited 0.811, same p). Common rules: the corrected value is the value the manuscript reports, and pan-Census replicates.**
+
+**RV10, ranking correlation: corrected matched-n ρ = −0.304, interval [−0.659, +0.161], n = 22, replaces the pan-Census value. The interval includes zero, so the statement that every cross-atlas interval includes zero stays.**
+
+**RV10, alternative measures: the pan-Census column is filled with the values above. `pearson_dist_genestd` has an interval that excludes zero on all four pairs (Fisher and bootstrap), so it can be said to reproduce on all four pairs. For the others the text gives the count: `pearson_dist` 2 of 4, `spearman_dist` 2 of 4, `euclidean` 2 of 4 (Fisher) or 1 of 4 (bootstrap), `pearson_dist_specificity` 0 of 4.**
