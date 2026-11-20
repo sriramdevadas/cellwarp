@@ -1,0 +1,563 @@
+{
+ "test": "RV12",
+ "title": "PanSci: counts check and rebuild of the 16 centroids",
+ "script": "analysis/redteam/revision/rv12_pansci_counts_check.py",
+ "date": "2026-11-20 06:38:46 EST",
+ "deposited_script": {
+  "path": "scripts/pansci_replication.py",
+  "sha256": "ee3b039abe5b3412ae4160eda29c30556f33c984701a6d4a37bfbc4ffb15c749",
+  "run_unchanged": "main() (lines 227 to the end)",
+  "replaced": "load_tissue_data() (lines 191-224), see the docstring of this script",
+  "line_mirrored_in_the_loader": "282 (WT and 06_months), to decide which rows are held in memory"
+ },
+ "sizes": {
+  "files_the_script_reads": {
+   "GSM7899265_PanSci_lung_genecount.mtx.gz": 5860299236,
+   "GSM7899265_PanSci_lung_df_cell.csv.gz": 73465986,
+   "GSM7899265_PanSci_lung_df_gene.csv.gz": 498654,
+   "GSM7899274_PanSci_liver_genecount.mtx.gz": 4685776376,
+   "GSM7899274_PanSci_liver_df_cell.csv.gz": 48096221,
+   "GSM7899274_PanSci_liver_df_gene.csv.gz": 498655,
+   "GSM7899311_PanSci_colon_genecount.mtx.gz": 2771158878,
+   "GSM7899311_PanSci_colon_df_cell.csv.gz": 32983878,
+   "GSM7899311_PanSci_colon_df_gene.csv.gz": 504124
+  },
+  "total_bytes_listed_by_geo": 13473282008,
+  "limit_bytes": 30000000000,
+  "over_limit": false,
+  "source_of_sizes": "GEO GSE247719 suppl/filelist.txt (data/revision/rv12/meta/geo_GSE247719_filelist.txt)",
+  "total_bytes_downloaded": 13473282008,
+  "downloaded_sizes_equal_geo_listing": true
+ },
+ "downloads": [
+  {
+   "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7899nnn/GSM7899265/suppl/GSM7899265_PanSci_lung_genecount.mtx.gz",
+   "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv12/downloads/GSM7899265_PanSci_lung_genecount.mtx.gz",
+   "bytes": 5860299236,
+   "sha256": "1de402c46a4457c16c3b9fd8458dc166688f73777af58badaad22a4a29a860a2",
+   "head_response": {
+    "last-modified": "Tue, 14 Nov 2023 17:16:47 GMT",
+    "content-length": "5860299236",
+    "content-type": "application/x-gzip"
+   },
+   "started": "2026-11-20 05:57:24 EST",
+   "seconds": 769.9,
+   "finished": "2026-11-20 06:10:14 EST",
+   "note": "GEO GSE247719, sample GSM7899265; read by scripts/pansci_replication.py as lung_genecount.mtx.gz",
+   "bytes_equal_content_length": true
+  },
+  {
+   "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7899nnn/GSM7899265/suppl/GSM7899265_PanSci_lung_df_cell.csv.gz",
+   "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv12/downloads/GSM7899265_PanSci_lung_df_cell.csv.gz",
+   "bytes": 73465986,
+   "sha256": "4a7ff40603af473e77c6d11729809de46196181aea922034f7c026c31b7e75e7",
+   "head_response": {
+    "last-modified": "Tue, 14 Nov 2023 16:57:15 GMT",
+    "content-length": "73465986",
+    "content-type": "application/x-gzip"
+   },
+   "started": "2026-11-20 05:57:19 EST",
+   "seconds": 4.5,
+   "finished": "2026-11-20 05:57:24 EST",
+   "note": "GEO GSE247719, sample GSM7899265; read by scripts/pansci_replication.py as lung_df_cell.csv.gz",
+   "bytes_equal_content_length": true
+  },
+  {
+   "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7899nnn/GSM7899265/suppl/GSM7899265_PanSci_lung_df_gene.csv.gz",
+   "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv12/downloads/GSM7899265_PanSci_lung_df_gene.csv.gz",
+   "bytes": 498654,
+   "sha256": "c0ae81efc71de801176b3350c07e7aab9409a677f1f5918441acfc43c7b72e39",
+   "head_response": {
+    "last-modified": "Tue, 14 Nov 2023 16:57:16 GMT",
+    "content-length": "498654",
+    "content-type": "application/x-gzip"
+   },
+   "started": "2026-11-20 05:57:19 EST",
+   "seconds": 0.5,
+   "finished": "2026-11-20 05:57:19 EST",
+   "note": "GEO GSE247719, sample GSM7899265; read by scripts/pansci_replication.py as lung_df_gene.csv.gz",
+   "bytes_equal_content_length": true
+  },
+  {
+   "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7899nnn/GSM7899274/suppl/GSM7899274_PanSci_liver_genecount.mtx.gz",
+   "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv12/downloads/GSM7899274_PanSci_liver_genecount.mtx.gz",
+   "bytes": 4685776376,
+   "sha256": "08c00d3d3bf1f54acd39da14e6970280bb9d12ca1b676760f46434c9fca9a2d2",
+   "head_response": {
+    "last-modified": "Tue, 14 Nov 2023 17:32:40 GMT",
+    "content-length": "4685776376",
+    "content-type": "application/x-gzip"
+   },
+   "started": "2026-11-20 06:10:24 EST",
+   "seconds": 714.3,
+   "finished": "2026-11-20 06:22:18 EST",
+   "note": "GEO GSE247719, sample GSM7899274; read by scripts/pansci_replication.py as liver_genecount.mtx.gz",
+   "bytes_equal_content_length": true
+  },
+  {
+   "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7899nnn/GSM7899274/suppl/GSM7899274_PanSci_liver_df_cell.csv.gz",
+   "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv12/downloads/GSM7899274_PanSci_liver_df_cell.csv.gz",
+   "bytes": 48096221,
+   "sha256": "b870fac0be2b6688e7df79c3a70fa62404591c67957e55eb1d637d8f579623f6",
+   "head_response": {
+    "last-modified": "Tue, 14 Nov 2023 17:17:00 GMT",
+    "content-length": "48096221",
+    "content-type": "application/x-gzip"
+   },
+   "started": "2026-11-20 06:10:16 EST",
+   "seconds": 7.3,
+   "finished": "2026-11-20 06:10:23 EST",
+   "note": "GEO GSE247719, sample GSM7899274; read by scripts/pansci_replication.py as liver_df_cell.csv.gz",
+   "bytes_equal_content_length": true
+  },
+  {
+   "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7899nnn/GSM7899274/suppl/GSM7899274_PanSci_liver_df_gene.csv.gz",
+   "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv12/downloads/GSM7899274_PanSci_liver_df_gene.csv.gz",
+   "bytes": 498655,
+   "sha256": "8a873731ad250146a4719730b47ca7ffa2f12c717ae4e81fbe6731666308f970",
+   "head_response": {
+    "last-modified": "Tue, 14 Nov 2023 17:17:00 GMT",
+    "content-length": "498655",
+    "content-type": "application/x-gzip"
+   },
+   "started": "2026-11-20 06:10:14 EST",
+   "seconds": 1.7,
+   "finished": "2026-11-20 06:10:16 EST",
+   "note": "GEO GSE247719, sample GSM7899274; read by scripts/pansci_replication.py as liver_df_gene.csv.gz",
+   "bytes_equal_content_length": true
+  },
+  {
+   "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7899nnn/GSM7899311/suppl/GSM7899311_PanSci_colon_genecount.mtx.gz",
+   "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv12/downloads/GSM7899311_PanSci_colon_genecount.mtx.gz",
+   "bytes": 2771158878,
+   "sha256": "1e194d71e34e5d55f9d6bb6843578592aaceb085d2b5ad439107f5b60d97e900",
+   "head_response": {
+    "last-modified": "Tue, 14 Nov 2023 18:47:12 GMT",
+    "content-length": "2771158878",
+    "content-type": "application/x-gzip"
+   },
+   "started": "2026-11-20 06:22:22 EST",
+   "seconds": 725.0,
+   "finished": "2026-11-20 06:34:27 EST",
+   "note": "GEO GSE247719, sample GSM7899311; read by scripts/pansci_replication.py as colon_genecount.mtx.gz",
+   "bytes_equal_content_length": true
+  },
+  {
+   "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7899nnn/GSM7899311/suppl/GSM7899311_PanSci_colon_df_cell.csv.gz",
+   "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv12/downloads/GSM7899311_PanSci_colon_df_cell.csv.gz",
+   "bytes": 32983878,
+   "sha256": "0beadf4d03c1c9d6c2feadd2df5f068d4468f90b4c3bbf2c5fa0f3957a1cd190",
+   "head_response": {
+    "last-modified": "Tue, 14 Nov 2023 18:36:27 GMT",
+    "content-length": "32983878",
+    "content-type": "application/x-gzip"
+   },
+   "started": "2026-11-20 06:22:19 EST",
+   "seconds": 2.9,
+   "finished": "2026-11-20 06:22:22 EST",
+   "note": "GEO GSE247719, sample GSM7899311; read by scripts/pansci_replication.py as colon_df_cell.csv.gz",
+   "bytes_equal_content_length": true
+  },
+  {
+   "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7899nnn/GSM7899311/suppl/GSM7899311_PanSci_colon_df_gene.csv.gz",
+   "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv12/downloads/GSM7899311_PanSci_colon_df_gene.csv.gz",
+   "bytes": 504124,
+   "sha256": "83966880a3524eb3eed1033ca82ba7a3d770975d2db15d56c126f62d6c99ead9",
+   "head_response": {
+    "last-modified": "Tue, 14 Nov 2023 18:36:27 GMT",
+    "content-length": "504124",
+    "content-type": "application/x-gzip"
+   },
+   "started": "2026-11-20 06:22:19 EST",
+   "seconds": 0.5,
+   "finished": "2026-11-20 06:22:19 EST",
+   "note": "GEO GSE247719, sample GSM7899311; read by scripts/pansci_replication.py as colon_df_gene.csv.gz",
+   "bytes_equal_content_length": true
+  }
+ ],
+ "per_tissue": {
+  "lung": {
+   "tissue": "lung",
+   "files": {
+    "genecount.mtx.gz": {
+     "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7899nnn/GSM7899265/suppl/GSM7899265_PanSci_lung_genecount.mtx.gz",
+     "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv12/downloads/GSM7899265_PanSci_lung_genecount.mtx.gz",
+     "bytes": 5860299236,
+     "sha256": "1de402c46a4457c16c3b9fd8458dc166688f73777af58badaad22a4a29a860a2",
+     "head_response": {
+      "last-modified": "Tue, 14 Nov 2023 17:16:47 GMT",
+      "content-length": "5860299236",
+      "content-type": "application/x-gzip"
+     },
+     "started": "2026-11-20 05:57:24 EST",
+     "seconds": 769.9,
+     "finished": "2026-11-20 06:10:14 EST",
+     "note": "GEO GSE247719, sample GSM7899265; read by scripts/pansci_replication.py as lung_genecount.mtx.gz",
+     "bytes_equal_content_length": true
+    },
+    "df_cell.csv.gz": {
+     "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7899nnn/GSM7899265/suppl/GSM7899265_PanSci_lung_df_cell.csv.gz",
+     "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv12/downloads/GSM7899265_PanSci_lung_df_cell.csv.gz",
+     "bytes": 73465986,
+     "sha256": "4a7ff40603af473e77c6d11729809de46196181aea922034f7c026c31b7e75e7",
+     "head_response": {
+      "last-modified": "Tue, 14 Nov 2023 16:57:15 GMT",
+      "content-length": "73465986",
+      "content-type": "application/x-gzip"
+     },
+     "started": "2026-11-20 05:57:19 EST",
+     "seconds": 4.5,
+     "finished": "2026-11-20 05:57:24 EST",
+     "note": "GEO GSE247719, sample GSM7899265; read by scripts/pansci_replication.py as lung_df_cell.csv.gz",
+     "bytes_equal_content_length": true
+    },
+    "df_gene.csv.gz": {
+     "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7899nnn/GSM7899265/suppl/GSM7899265_PanSci_lung_df_gene.csv.gz",
+     "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv12/downloads/GSM7899265_PanSci_lung_df_gene.csv.gz",
+     "bytes": 498654,
+     "sha256": "c0ae81efc71de801176b3350c07e7aab9409a677f1f5918441acfc43c7b72e39",
+     "head_response": {
+      "last-modified": "Tue, 14 Nov 2023 16:57:16 GMT",
+      "content-length": "498654",
+      "content-type": "application/x-gzip"
+     },
+     "started": "2026-11-20 05:57:19 EST",
+     "seconds": 0.5,
+     "finished": "2026-11-20 05:57:19 EST",
+     "note": "GEO GSE247719, sample GSM7899265; read by scripts/pansci_replication.py as lung_df_gene.csv.gz",
+     "bytes_equal_content_length": true
+    }
+   },
+   "matrixmarket_banner": "%%MatrixMarket matrix coordinate real general",
+   "matrixmarket_size_line": "55416 2544936 1520370162",
+   "genes_rows": 55416,
+   "nuclei_columns": 2544936,
+   "entries": 1520370162,
+   "nuclei_WT_06_months": 442657,
+   "genotype_counts": {
+    "WT": 1740416,
+    "Prkdc": 466476,
+    "Rag": 338044
+   },
+   "age_group_counts": {
+    "03_months": 782246,
+    "16_months": 465408,
+    "12_months": 443286,
+    "06_months": 442657,
+    "23_months": 411339
+   },
+   "entries_of_WT_06_months_nuclei": 242558935,
+   "stored_values_after_summing_duplicate_coordinates": 242558935,
+   "duplicate_coordinates_among_kept_entries": 0,
+   "counts_check_whole_matrix": {
+    "matrix": "lung_genecount.mtx.gz, every stored value (all nuclei, all genes)",
+    "stored_values_tested": 1520370162,
+    "stored_nonzero_values": 1520370162,
+    "noninteger_nonzero_values": 0,
+    "share_integer_of_stored_nonzero": 1.0,
+    "maximum": 91509.0,
+    "minimum_nonzero": 1.0,
+    "negative_values": 0,
+    "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+    "is_counts_by_rule": true
+   },
+   "counts_check_rows_used": {
+    "matrix": "lung_genecount.mtx.gz, the stored values of the WT 06_months nuclei (the rows main() selects)",
+    "stored_values_tested": 242558935,
+    "stored_nonzero_values": 242558935,
+    "noninteger_nonzero_values": 0,
+    "share_integer_of_stored_nonzero": 1.0,
+    "maximum": 89400.0,
+    "minimum_nonzero": 1.0,
+    "negative_values": 0,
+    "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+    "is_counts_by_rule": true
+   },
+   "cache_dtype": "float64",
+   "seconds": 138.5,
+   "peak_rss_bytes": 7499661312
+  },
+  "liver": {
+   "tissue": "liver",
+   "files": {
+    "genecount.mtx.gz": {
+     "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7899nnn/GSM7899274/suppl/GSM7899274_PanSci_liver_genecount.mtx.gz",
+     "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv12/downloads/GSM7899274_PanSci_liver_genecount.mtx.gz",
+     "bytes": 4685776376,
+     "sha256": "08c00d3d3bf1f54acd39da14e6970280bb9d12ca1b676760f46434c9fca9a2d2",
+     "head_response": {
+      "last-modified": "Tue, 14 Nov 2023 17:32:40 GMT",
+      "content-length": "4685776376",
+      "content-type": "application/x-gzip"
+     },
+     "started": "2026-11-20 06:10:24 EST",
+     "seconds": 714.3,
+     "finished": "2026-11-20 06:22:18 EST",
+     "note": "GEO GSE247719, sample GSM7899274; read by scripts/pansci_replication.py as liver_genecount.mtx.gz",
+     "bytes_equal_content_length": true
+    },
+    "df_cell.csv.gz": {
+     "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7899nnn/GSM7899274/suppl/GSM7899274_PanSci_liver_df_cell.csv.gz",
+     "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv12/downloads/GSM7899274_PanSci_liver_df_cell.csv.gz",
+     "bytes": 48096221,
+     "sha256": "b870fac0be2b6688e7df79c3a70fa62404591c67957e55eb1d637d8f579623f6",
+     "head_response": {
+      "last-modified": "Tue, 14 Nov 2023 17:17:00 GMT",
+      "content-length": "48096221",
+      "content-type": "application/x-gzip"
+     },
+     "started": "2026-11-20 06:10:16 EST",
+     "seconds": 7.3,
+     "finished": "2026-11-20 06:10:23 EST",
+     "note": "GEO GSE247719, sample GSM7899274; read by scripts/pansci_replication.py as liver_df_cell.csv.gz",
+     "bytes_equal_content_length": true
+    },
+    "df_gene.csv.gz": {
+     "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7899nnn/GSM7899274/suppl/GSM7899274_PanSci_liver_df_gene.csv.gz",
+     "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv12/downloads/GSM7899274_PanSci_liver_df_gene.csv.gz",
+     "bytes": 498655,
+     "sha256": "8a873731ad250146a4719730b47ca7ffa2f12c717ae4e81fbe6731666308f970",
+     "head_response": {
+      "last-modified": "Tue, 14 Nov 2023 17:17:00 GMT",
+      "content-length": "498655",
+      "content-type": "application/x-gzip"
+     },
+     "started": "2026-11-20 06:10:14 EST",
+     "seconds": 1.7,
+     "finished": "2026-11-20 06:10:16 EST",
+     "note": "GEO GSE247719, sample GSM7899274; read by scripts/pansci_replication.py as liver_df_gene.csv.gz",
+     "bytes_equal_content_length": true
+    }
+   },
+   "matrixmarket_banner": "%%MatrixMarket matrix coordinate real general",
+   "matrixmarket_size_line": "55416 1902395 1236865840",
+   "genes_rows": 55416,
+   "nuclei_columns": 1902395,
+   "entries": 1236865840,
+   "nuclei_WT_06_months": 386346,
+   "genotype_counts": {
+    "WT": 1235248,
+    "Rag": 336289,
+    "Prkdc": 330858
+   },
+   "age_group_counts": {
+    "03_months": 645231,
+    "16_months": 407056,
+    "06_months": 386346,
+    "23_months": 276358,
+    "12_months": 187404
+   },
+   "entries_of_WT_06_months_nuclei": 232414892,
+   "stored_values_after_summing_duplicate_coordinates": 232414892,
+   "duplicate_coordinates_among_kept_entries": 0,
+   "counts_check_whole_matrix": {
+    "matrix": "liver_genecount.mtx.gz, every stored value (all nuclei, all genes)",
+    "stored_values_tested": 1236865840,
+    "stored_nonzero_values": 1236865840,
+    "noninteger_nonzero_values": 0,
+    "share_integer_of_stored_nonzero": 1.0,
+    "maximum": 138870.0,
+    "minimum_nonzero": 1.0,
+    "negative_values": 0,
+    "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+    "is_counts_by_rule": true
+   },
+   "counts_check_rows_used": {
+    "matrix": "liver_genecount.mtx.gz, the stored values of the WT 06_months nuclei (the rows main() selects)",
+    "stored_values_tested": 232414892,
+    "stored_nonzero_values": 232414892,
+    "noninteger_nonzero_values": 0,
+    "share_integer_of_stored_nonzero": 1.0,
+    "maximum": 25258.0,
+    "minimum_nonzero": 1.0,
+    "negative_values": 0,
+    "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+    "is_counts_by_rule": true
+   },
+   "cache_dtype": "float64",
+   "seconds": 118.9,
+   "peak_rss_bytes": 8343371776
+  },
+  "colon": {
+   "tissue": "colon",
+   "files": {
+    "genecount.mtx.gz": {
+     "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7899nnn/GSM7899311/suppl/GSM7899311_PanSci_colon_genecount.mtx.gz",
+     "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv12/downloads/GSM7899311_PanSci_colon_genecount.mtx.gz",
+     "bytes": 2771158878,
+     "sha256": "1e194d71e34e5d55f9d6bb6843578592aaceb085d2b5ad439107f5b60d97e900",
+     "head_response": {
+      "last-modified": "Tue, 14 Nov 2023 18:47:12 GMT",
+      "content-length": "2771158878",
+      "content-type": "application/x-gzip"
+     },
+     "started": "2026-11-20 06:22:22 EST",
+     "seconds": 725.0,
+     "finished": "2026-11-20 06:34:27 EST",
+     "note": "GEO GSE247719, sample GSM7899311; read by scripts/pansci_replication.py as colon_genecount.mtx.gz",
+     "bytes_equal_content_length": true
+    },
+    "df_cell.csv.gz": {
+     "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7899nnn/GSM7899311/suppl/GSM7899311_PanSci_colon_df_cell.csv.gz",
+     "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv12/downloads/GSM7899311_PanSci_colon_df_cell.csv.gz",
+     "bytes": 32983878,
+     "sha256": "0beadf4d03c1c9d6c2feadd2df5f068d4468f90b4c3bbf2c5fa0f3957a1cd190",
+     "head_response": {
+      "last-modified": "Tue, 14 Nov 2023 18:36:27 GMT",
+      "content-length": "32983878",
+      "content-type": "application/x-gzip"
+     },
+     "started": "2026-11-20 06:22:19 EST",
+     "seconds": 2.9,
+     "finished": "2026-11-20 06:22:22 EST",
+     "note": "GEO GSE247719, sample GSM7899311; read by scripts/pansci_replication.py as colon_df_cell.csv.gz",
+     "bytes_equal_content_length": true
+    },
+    "df_gene.csv.gz": {
+     "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7899nnn/GSM7899311/suppl/GSM7899311_PanSci_colon_df_gene.csv.gz",
+     "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv12/downloads/GSM7899311_PanSci_colon_df_gene.csv.gz",
+     "bytes": 504124,
+     "sha256": "83966880a3524eb3eed1033ca82ba7a3d770975d2db15d56c126f62d6c99ead9",
+     "head_response": {
+      "last-modified": "Tue, 14 Nov 2023 18:36:27 GMT",
+      "content-length": "504124",
+      "content-type": "application/x-gzip"
+     },
+     "started": "2026-11-20 06:22:19 EST",
+     "seconds": 0.5,
+     "finished": "2026-11-20 06:22:19 EST",
+     "note": "GEO GSE247719, sample GSM7899311; read by scripts/pansci_replication.py as colon_df_gene.csv.gz",
+     "bytes_equal_content_length": true
+    }
+   },
+   "matrixmarket_banner": "%%MatrixMarket matrix coordinate real general",
+   "matrixmarket_size_line": "55416 1300240 740942051",
+   "genes_rows": 55416,
+   "nuclei_columns": 1300240,
+   "entries": 740942051,
+   "nuclei_WT_06_months": 223475,
+   "genotype_counts": {
+    "WT": 1300240
+   },
+   "age_group_counts": {
+    "03_months": 293795,
+    "23_months": 278009,
+    "12_months": 266816,
+    "16_months": 238145,
+    "06_months": 223475
+   },
+   "entries_of_WT_06_months_nuclei": 119894616,
+   "stored_values_after_summing_duplicate_coordinates": 119894616,
+   "duplicate_coordinates_among_kept_entries": 0,
+   "counts_check_whole_matrix": {
+    "matrix": "colon_genecount.mtx.gz, every stored value (all nuclei, all genes)",
+    "stored_values_tested": 740942051,
+    "stored_nonzero_values": 740942051,
+    "noninteger_nonzero_values": 0,
+    "share_integer_of_stored_nonzero": 1.0,
+    "maximum": 180818.0,
+    "minimum_nonzero": 1.0,
+    "negative_values": 0,
+    "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+    "is_counts_by_rule": true
+   },
+   "counts_check_rows_used": {
+    "matrix": "colon_genecount.mtx.gz, the stored values of the WT 06_months nuclei (the rows main() selects)",
+    "stored_values_tested": 119894616,
+    "stored_nonzero_values": 119894616,
+    "noninteger_nonzero_values": 0,
+    "share_integer_of_stored_nonzero": 1.0,
+    "maximum": 119553.0,
+    "minimum_nonzero": 1.0,
+    "negative_values": 0,
+    "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+    "is_counts_by_rule": true
+   },
+   "cache_dtype": "float64",
+   "seconds": 63.1,
+   "peak_rss_bytes": 7657783296
+  }
+ },
+ "gate_condition_1_matrices_are_counts": true,
+ "gate_condition_2_centroids_reproduced_to_1e-4": {
+  "deposited_table": "data/centroids/pansci_16type_centroids.csv",
+  "rebuilt_table": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv12/run/data/centroids/pansci_16type_centroids.csv",
+  "rebuilt_sha256": "b34a8908e447a63f255715c5b91c3b797ee4a8fb1add5ff5879c34e0c4f56e2b",
+  "deposited_sha256": "b34a8908e447a63f255715c5b91c3b797ee4a8fb1add5ff5879c34e0c4f56e2b",
+  "shape": [
+   16,
+   16959
+  ],
+  "same_types_and_genes_in_order": true,
+  "max_abs_difference": 0.0,
+  "per_type_max_abs_difference": {
+   "B cell": 0.0,
+   "CD4-positive, alpha-beta T cell": 0.0,
+   "CD8-positive, alpha-beta T cell": 0.0,
+   "T cell": 0.0,
+   "endothelial cell": 0.0,
+   "epithelial cell": 0.0,
+   "fibroblast": 0.0,
+   "granulocyte": 0.0,
+   "hepatocyte": 0.0,
+   "large intestine goblet cell": 0.0,
+   "macrophage": 0.0,
+   "monocyte": 0.0,
+   "myeloid dendritic cell": 0.0,
+   "myeloid leukocyte": 0.0,
+   "plasma cell": 0.0,
+   "smooth muscle cell": 0.0
+  },
+  "tolerance": 0.0001,
+  "passed": true
+ },
+ "gate_passed": true,
+ "values_from_this_run_beside_the_deposited_ones": {
+  "obs_null_ratio": [
+   0.5518603574068688,
+   0.5518603574068689
+  ],
+  "p_value": [
+   9.999000099990002e-05,
+   9.999000099990002e-05
+  ],
+  "n_types": [
+   16,
+   16
+  ],
+  "ranking_rho": [
+   0.19411764705882353,
+   0.19411764705882353
+  ],
+  "median_genes_per_cell": [
+   502.0,
+   502.0
+  ],
+  "cell_count_audit_equal": true,
+  "max_abs_difference_of_per_type_residuals": 2.4868995751603507e-14,
+  "order": "[this run, deposited]"
+ },
+ "reading_rule": "PLAN.md RV12: gate passed, the PanSci values stand as reported; gate failed, stop and report, no PanSci value is recomputed in this brief",
+ "verdict": "gate passed: the PanSci values stand as reported",
+ "environment": {
+  "python": "3.12.13",
+  "numpy": "2.4.3",
+  "pandas": "2.3.3",
+  "scipy": "1.17.1"
+ },
+ "resources": {
+  "run_stage_wall_seconds": 29.3,
+  "run_stage_peak_rss_bytes": 8531001344,
+  "load_stage_peak_rss_bytes": {
+   "lung": 7499661312,
+   "liver": 8343371776,
+   "colon": 7657783296
+  },
+  "load_stage_seconds": {
+   "lung": 138.5,
+   "liver": 118.9,
+   "colon": 63.1
+  },
+  "memory_limit_bytes": 21474836480
+ }
+}

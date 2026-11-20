@@ -465,3 +465,78 @@ So RV13 runs.
 ### Verdict
 
 **RV11: the deposited run applied no transformation (the script's third branch) to `X`, which is not counts; `raw.X` exists and is counts. Second branch of the rule: the common rules apply to the corrected value. Corrected obs/null 0.344, p = 1.0e-04 (the permutation floor), n = 15 (deposited 0.346, same p): the corrected value is the value the manuscript reports, and mouse lemur replicates.**
+
+---
+
+## RV12: PanSci
+
+Script `rv12_pansci_counts_check.py`, output `rv12_pansci_counts_check.json`. Run times: reading the three
+matrices 139 s, 119 s and 63 s; the script's `main()` 29 s. Peak memory 7.9 GiB.
+
+### Rule (quoted from PLAN.md)
+
+> Design. Download the files scripts/pansci_replication.py reads. If they total more than 30 GB,
+> stop and report the sizes. Test them for counts by the common rule. Rebuild the 16 centroids by
+> the script as written.
+> Gate. The matrices are counts, and the tracked data/centroids/pansci_16type_centroids.csv is
+> reproduced to 1e-4.
+> Reading rule. Gate passed: the PanSci values stand as reported. Gate failed: stop and report; no
+> PanSci value is recomputed in this brief.
+
+### The files
+
+The script reads `<tissue>_genecount.mtx.gz`, `<tissue>_df_cell.csv.gz` and `<tissue>_df_gene.csv.gz` for lung,
+liver and colon. GEO series GSE247719 holds them as the supplementary files of samples GSM7899265 (lung),
+GSM7899274 (liver) and GSM7899311 (colon). Sizes as GEO lists them: **13,473,282,008 bytes in total, under the
+30 GB limit**; the downloaded sizes equal the listing in all nine files. URLs and sha256 are in the JSON.
+
+| Tissue | Matrix file | Bytes | Genes × nuclei | Stored values | Nuclei WT, 06_months |
+|---|---|---:|---|---:|---:|
+| lung | `GSM7899265_PanSci_lung_genecount.mtx.gz` | 5,860,299,236 | 55,416 × 2,544,936 | 1,520,370,162 | 442,657 |
+| liver | `GSM7899274_PanSci_liver_genecount.mtx.gz` | 4,685,776,376 | 55,416 × 1,902,395 | 1,236,865,840 | 386,346 |
+| colon | `GSM7899311_PanSci_colon_genecount.mtx.gz` | 2,771,158,878 | 55,416 × 1,300,240 | 740,942,051 | 223,475 |
+
+### Gate, condition 1: the matrices are counts
+
+Every stored value of the three matrices was tested, 3,498,178,053 values, and separately the values of the
+nuclei the script goes on to use (genotype WT, age group 06_months).
+
+| Tissue | Whole matrix: non-integer values | Share of integers | Maximum | Rows used: stored values | Non-integer | Maximum | Counts by the rule |
+|---|---:|---:|---:|---:|---:|---:|---|
+| lung | 0 | 1.0 | 91,509 | 242,558,935 | 0 | 89,400 | **yes** |
+| liver | 0 | 1.0 | 138,870 | 232,414,892 | 0 | 25,258 | **yes** |
+| colon | 0 | 1.0 | 180,818 | 119,894,616 | 0 | 119,553 | **yes** |
+
+The MatrixMarket header of each file declares the field "real"; the values are whole numbers throughout. No
+coordinate is repeated among the entries kept.
+
+### Gate, condition 2: the tracked centroids are reproduced
+
+The script's `main()` ran unchanged (see the notes for how its matrix loader was replaced within the memory
+rule, and how its one relative output path was kept off the tracked file). As the brief notes, it normalizes
+over all 55,416 genes before the ortholog restriction; that is kept.
+
+| | Value |
+|---|---|
+| Rebuilt table | 16 types × 16,959 genes, the same types and genes in the same order |
+| Largest absolute difference from `data/centroids/pansci_16type_centroids.csv` | **0.0** (tolerance 1e-4) |
+| sha256 of the rebuilt file and of the tracked file | both `b34a8908e447a63f255715c5b91c3b797ee4a8fb1add5ff5879c34e0c4f56e2b` |
+
+The rebuilt file is byte-identical to the tracked one. The other values of that run, beside the deposited ones:
+
+| | This run | Deposited |
+|---|---:|---:|
+| obs/null | 0.55186 | 0.55186 |
+| p | 1.0e-04 (floor) | 1.0e-04 (floor) |
+| Types | 16 | 16 |
+| Ranking correlation with the primary (as the script computes it) | 0.194 | 0.194 |
+| Median genes per nucleus | 502 | 502 |
+| Cell-count audit (cells per type and tissue) | identical | |
+| Largest difference in a per-type residual | 2.5e-14 | |
+
+Nuclei after the script's QC (at least 200 genes, at most 20% mitochondrial): lung 406,537 of 442,657; liver
+350,468 of 386,346; colon 180,725 of 223,475.
+
+### Verdict
+
+**RV12: gate passed. The three matrices are counts (3,498,178,053 stored values, none non-integer), and the tracked `pansci_16type_centroids.csv` is reproduced exactly (largest difference 0.0; the rebuilt file is byte-identical). First branch of the rule: the PanSci values stand as reported.**
