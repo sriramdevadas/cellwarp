@@ -1,0 +1,22 @@
+dataset,file,assay,cells_or_barcodes,stored_values,non_integer_values,share_non_integer,cells_with_a_non_integer_value,largest_value,smallest_value,tissue_datasets,matrix_market_header
+Tabula Sapiens (primary human),data/redteam_gate1/ckpt/type_NN.npz (35 files),10x 3' v3,55262,165723899,0,0.0,0,62463.0,1.0,,
+Tabula Sapiens (primary human),data/redteam_gate1/ckpt/type_NN.npz (35 files),10x 5' v2,3018,7258933,0,0.0,0,8706.0,1.0,,
+Tabula Sapiens (primary human),data/redteam_gate1/ckpt/type_NN.npz (35 files),Smart-seq2,3851,6088500,0,0.0,0,6552045.0,1.0,,
+Tabula Sapiens (primary human),data/redteam_gate1/ckpt/type_NN.npz (35 files),Smart-seq3,577,2303641,0,0.0,0,32186.0,1.0,,
+Tabula Muris Senis (primary mouse),data/redteam_gate1/tms/ckpt/type_NN.npz (35 files),10x 3' v2,40019,63302046,0,0.0,0,9027.0,1.0,,
+Tabula Muris Senis (primary mouse),data/redteam_gate1/tms/ckpt/type_NN.npz (35 files),Smart-seq2,19726,51886294,0,0.0,0,9523593.0,1.0,,
+"CellHint (Gate 2 rebuild, cells selected before QC)",data/redteam_gate2/cellhint/<tissue>.npz (9 files),10x 3' v2,127539,131524963,0,0.0,0,23961.0,1.0,Blood; Heart; Hippocampus; Intestine; Kidney; Liver; Lung; Lymph_node; Pancreas,
+"CellHint (Gate 2 rebuild, cells selected before QC)",data/redteam_gate2/cellhint/<tissue>.npz (9 files),10x 3' v3,102277,142301055,0,0.0,0,39865.0,1.0,Blood; Heart; Hippocampus; Intestine; Kidney; Liver; Lymph_node; Pancreas,
+"CellHint (Gate 2 rebuild, cells selected before QC)",data/redteam_gate2/cellhint/<tissue>.npz (9 files),10x 5' v1,18380,22014911,0,0.0,0,5962.0,1.0,Blood; Heart; Kidney; Lymph_node,
+"CellHint (Gate 2 rebuild, cells selected before QC)",data/redteam_gate2/cellhint/<tissue>.npz (9 files),10x 5' v2,42090,54774185,0,0.0,0,7474.0,1.0,Blood; Intestine; Lymph_node,
+"CellHint (Gate 2 rebuild, cells selected before QC)",data/redteam_gate2/cellhint/<tissue>.npz (9 files),10x 3' v1,12861,7540061,0,0.0,0,8054.0,1.0,Intestine,
+"CellHint (Gate 2 rebuild, cells selected before QC)",data/redteam_gate2/cellhint/<tissue>.npz (9 files),CEL-seq2,3013,4843886,0,0.0,0,17165.0,1.0,Liver; Pancreas,
+"CellHint (Gate 2 rebuild, cells selected before QC)",data/redteam_gate2/cellhint/<tissue>.npz (9 files),10x 5' transcription profiling,18287,20492844,0,0.0,0,17119.0,1.0,Lung,
+Sun2023,data/redteam_gate2/sun2023/extracted/YC-Artery/matrix.mtx.gz,10x 3' v3 (one protocol; from the script's metadata),8846,17270705,0,0.0,,22037.0,1.0,,%%MatrixMarket matrix coordinate integer general
+Sun2023,data/redteam_gate2/sun2023/extracted/YC-BM/matrix.mtx.gz,10x 3' v3 (one protocol; from the script's metadata),9130,18333345,0,0.0,,32598.0,1.0,,%%MatrixMarket matrix coordinate integer general
+Sun2023,data/redteam_gate2/sun2023/extracted/YC-Blood/matrix.mtx.gz,10x 3' v3 (one protocol; from the script's metadata),8490,10788825,0,0.0,,7556.0,1.0,,%%MatrixMarket matrix coordinate integer general
+Sun2023,data/redteam_gate2/sun2023/extracted/YC-Intestine/matrix.mtx.gz,10x 3' v3 (one protocol; from the script's metadata),7956,14215268,0,0.0,,29284.0,1.0,,%%MatrixMarket matrix coordinate integer general
+Sun2023,data/redteam_gate2/sun2023/extracted/YC-Kidney/matrix.mtx.gz,10x 3' v3 (one protocol; from the script's metadata),7052,13543043,0,0.0,,32681.0,1.0,,%%MatrixMarket matrix coordinate integer general
+Sun2023,data/redteam_gate2/sun2023/extracted/YC-Liver/matrix.mtx.gz,10x 3' v3 (one protocol; from the script's metadata),6792,17281514,0,0.0,,27339.0,1.0,,%%MatrixMarket matrix coordinate integer general
+Sun2023,data/redteam_gate2/sun2023/extracted/YC-Lung/matrix.mtx.gz,10x 3' v3 (one protocol; from the script's metadata),9570,18744507,0,0.0,,21820.0,1.0,,%%MatrixMarket matrix coordinate integer general
+Sun2023,data/redteam_gate2/sun2023/extracted/YC-Spleen/matrix.mtx.gz,10x 3' v3 (one protocol; from the script's metadata),7446,11299381,0,0.0,,11541.0,1.0,,%%MatrixMarket matrix coordinate integer general

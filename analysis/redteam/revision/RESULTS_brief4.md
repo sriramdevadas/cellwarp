@@ -597,3 +597,35 @@ The cortex half of each rule is Gate 2's value (step 1); the basal-ganglia half 
 ### Verdict
 
 **RV7: the cortex values are log1p CP10K of counts, so only the basal-ganglia design was recomputed. G2: "Mixed → tabulate, no verdict", as in Gate 2 (basal-ganglia Procrustes concordance 0.368, was 0.557; `pearson_dist_genestd` 0.961; `spearman_dist` 0.861). C3: `pearson_dist_genestd` stays "reproducible beyond distinctiveness" (0.787 adjusted); `pearson_dist` (0.683) and `pearson_dist_specificity` (0.647) move to "neither branch"; the other three stay "neither branch".**
+
+---
+
+## Summary, closing checks and commits
+
+| Item | Gate or check | Verdict |
+|---|---|---|
+| RV5 | gate as amended (amendment 1): passed, all five conditions | Counts recovered exactly: all 6,659,444,242 stored values reproduced bit for bit; no nucleus dropped. Pass branch |
+| RV6 | stop point 3 not reached; 26 of 26 mirror steps ran; retained types 55, 52, 52 | Replication sentence: all three pairs replicate, the sentence stays. 18 of 18 post-rotation tests compressed and above their null; 36 of 36 cells at p = 9.999e-05. Verdict differs from the matrix as distributed in items 6, 7, 8, 9, 11, 12, 13, 16, 17, 18 |
+| RV7 | cortex values are log1p CP10K of counts; Gate 2's values reproduced exactly | G2: "Mixed → tabulate, no verdict", as in Gate 2. C3: `pearson_dist_genestd` stays "reproducible beyond distinctiveness"; `pearson_dist` and `pearson_dist_specificity` move to "neither branch" |
+| L4 | report only (`LOOKUPS_brief4.md`) | Flagged: Andrews and HCA (wrong cells fetched), 14 of 15 pan-Census files (normalized a non-raw `X`), basal ganglia; cannot tell: mouse lemur, Mouse Cell Atlas, PanSci; macaque by code path only |
+
+**Stopped once.** At the RV5 gate as registered, whose condition (i) gave two answers. Work resumed on the adviser's
+ruling, which replaced the condition by amendment 1. No other stop point of the brief was reached.
+
+**Checks after the last change.** Run after every analysis file was final: `195 passed in 1.85s` (pytest) and
+`232/232 passed | 0 failed | 0 errors` (`reproduce/validate.py`), the same as before the first change
+(`195 passed in 1.99s`, `232/232`). `md5sum -c reproduce/MANUSCRIPT_MD5`: 3 of 3 OK. `git diff e86e3c7` outside
+`analysis/redteam/revision/`: no file changed. The basal-ganglia repository is clean at `bf562d2`, and no file in it
+was modified today. Only this section, the last section of `IMPLEMENTATION_NOTES_brief4.md` and the command log were
+written after these checks; both checks were run once more after the last commit (last entries of the command log).
+
+**Commits on `plosone-revision`** (from `e86e3c7`; no push, no tag, no rebase):
+
+| Commit | Content |
+|---|---|
+| `11b1ca7` | `PLAN.md` alone: the brief 4 block, before any script |
+| `4e783e3` | `PLAN.md` alone: amendment 1 to RV5, before anything else ran |
+| `78b41a9` | RV5: script, JSON, results section |
+| `c535d63` | RV6: script, JSON, results section, the 26 step logs and the driver's log |
+| `f6e5399` | RV7: script, JSON, results section |
+| the commit that adds this section | `LOOKUPS_brief4.md`, the five `l4*.csv`, `l4_check_draft_citations.py`, `IMPLEMENTATION_NOTES_brief4.md`, `COMMANDS_brief4.log`, this section |
