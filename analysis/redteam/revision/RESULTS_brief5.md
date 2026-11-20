@@ -756,3 +756,79 @@ Pairs on which the interval excludes zero, with the three one-arm pairs of Gate 
 **RV10, ranking correlation: corrected matched-n ρ = −0.304, interval [−0.659, +0.161], n = 22, replaces the pan-Census value. The interval includes zero, so the statement that every cross-atlas interval includes zero stays.**
 
 **RV10, alternative measures: the pan-Census column is filled with the values above. `pearson_dist_genestd` has an interval that excludes zero on all four pairs (Fisher and bootstrap), so it can be said to reproduce on all four pairs. For the others the text gives the count: `pearson_dist` 2 of 4, `spearman_dist` 2 of 4, `euclidean` 2 of 4 (Fisher) or 1 of 4 (bootstrap), `pearson_dist_specificity` 0 of 4.**
+
+---
+
+## RV13: RV3 again, with the corrected columns
+
+Script `rv13_precision_vs_shift_corrected.py`, output `rv13_precision_vs_shift_corrected.json`. Deposited data,
+the V8 refits, and the corrected residuals of RV10 and RV11. Run time 6 s.
+
+### Rule (quoted from PLAN.md)
+
+> Design. RV3's primary recomputation exactly as registered, with the pan-Census residuals of RV10
+> and the mouse lemur residuals of RV11 in place of the deposited ones (at matched n where RV3
+> used matched n). Run only if RV10 or RV11 changed a residual.
+> Reading rule. RV3's rule as registered, applied to this value, which then replaces RV3's.
+
+RV3's rule, as registered in PLAN.md:
+
+> Reading rule (fixed), applied to the Fisher interval of the primary recomputation.
+> - Interval excludes zero and rho < 0: the manuscript states that the types ranked most precisely
+>   within an atlas shift most across atlases.
+> - Interval includes zero and rho <= -0.30: the present "suggestive" wording stays, with the
+>   interval.
+> - Interval includes zero and rho > -0.30: the directional sentence is removed from Results, the
+>   Fig 4B legend, the S3 Fig caption and S1 Text, and the panel is described as showing no detectable
+>   relation, with the interval.
+> - Interval excludes zero and rho > 0: the manuscript states that precisely ranked types shift less,
+>   and the sentence "Precision within a dataset buys nothing across datasets" is removed.
+> In every case the recomputed value replaces -0.41 wherever it appears, including S13 row T59.
+
+### Run condition: met
+
+RV10 changed all 22 pan-Census residuals and RV11 changed all 15 mouse lemur residuals.
+
+### How it was computed
+
+`rv3_precision_vs_shift.py` is imported and its functions are called unchanged.
+
+- **Control.** RV3's primary recomputation, rebuilt through those functions from the deposited columns, gives
+  ρ = −0.33221, p = 0.15242, n = 20: RV3's stored value, exactly.
+- **Pan_Census column** (RV3 used matched n here). Replication side: RV10's corrected residuals. Primary side:
+  the V8 refit on the same 22 types, so the primary ranks are RV3's. The rank shift changed for 15 of the 22
+  types.
+- **Mouse_lemur column** (RV3 left it as deposited: the primary's 35-type residuals re-ranked among the 15
+  shared types, no refit). Built the same way with RV11's corrected residuals. The rank shift changed for 9 of
+  the 15 types.
+- Sun2023, PanSci and CellHint level 0 at matched n, CellHint_harmonized and Macaque as deposited, the bootstrap
+  CI widths and the inclusion rule: as in RV3. The same 20 types are included (each type is present in the same
+  columns as before); the mean rank shift changed for 13 of the 20.
+
+### Values
+
+| | ρ | p | n | Fisher 95% interval (SE 1.06/√(n − 3) = 0.257) | Percentile bootstrap over types (10,000, seed 42) |
+|---|---:|---:|---:|---|---|
+| Deposited definition (S13 row T59) | −0.410 | 0.073 | 20 | [−0.735, +0.068] | [−0.793, +0.125] |
+| RV3, primary recomputation | −0.332 | 0.152 | 20 | [−0.691, +0.157] | [−0.747, +0.186] |
+| **RV13: RV3 with the corrected pan-Census and mouse lemur columns** | **−0.401** | **0.080** | **20** | **[−0.730, +0.079]** | [−0.754, +0.090] |
+
+Full precision: ρ = −0.40056, p = 0.08009. No bootstrap resample was undefined; 94.8% of resampled ρ are below
+zero.
+
+One substitution at a time (no rule reads these): only the pan-Census column corrected, ρ = −0.413
+(p = 0.070, interval [−0.737, +0.064]); only the mouse lemur column corrected, ρ = −0.403 (p = 0.078,
+interval [−0.731, +0.076]).
+
+### Facts for the adviser (no rule reads them)
+
+1. The value moved from −0.332 to −0.401, back to within 0.01 of the deposited −0.410, although the definition
+   is RV3's (matched n in the four pooled comparisons). Either corrected column alone moves it about as far as
+   the two together (−0.413 and −0.403).
+2. All three intervals in the table include zero.
+3. RV3's note 2 still holds: CellHint_harmonized, Macaque and Mouse_lemur rank the primary by projection from
+   the 35-type fit, as registered.
+
+### Verdict
+
+**RV13: run condition met (RV10 and RV11 both changed residuals). ρ = −0.401, p = 0.080, n = 20, Fisher interval [−0.730, +0.079]: second branch of RV3's rule (interval includes zero and ρ ≤ −0.30). This value replaces RV3's −0.332, and with it −0.41, wherever it appears, including S13 row T59.**
