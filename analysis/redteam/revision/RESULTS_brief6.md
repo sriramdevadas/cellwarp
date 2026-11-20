@@ -441,3 +441,211 @@ Bold marks a Fisher interval that excludes zero. The types of each context pair 
 **RV16: stopped at stop point 4 (a rule gives two answers). On gene-standardized correlation, n = 14 in each species: with step 1 taken once on the 35 types, human ρ = +0.596 [+0.060, +0.865] and mouse ρ = +0.244 [−0.360, +0.704], which is the first branch; with step 1 recomputed on the 14 common types, as the 1b script does, human ρ = +0.288 [−0.319, +0.727] and mouse ρ = +0.429 [−0.167, +0.795], which is the second branch. No branch is named; the adviser rules.**
 
 ---
+
+## RV15: basal ganglia, on the recovered counts
+
+Script `rv15_layer2_bg_sensitivity.py`, output `rv15_layer2_bg_sensitivity.json`. The RV5 mirror and counts file;
+no network. Three streaming runs (one per pair) and one analysis run, each under `/usr/bin/time -l`; times and
+memory per run are in the table near the end of this section.
+
+### Rule (quoted from PLAN.md)
+
+> Data. The RV5 log1p CP10K mirror and counts file; detection rate and total count from the counts
+> file; donor group: donor. The three pairs, both weightings, as the deposit.
+> Gate. The unadjusted statistics on the full type sets equal RV6's. If not, stop.
+>
+> Reading rule (fixed). A pair holds under a version if, under the unscaled weighting at k = 5, the
+> post-rotation statistic exceeds its permutation null at p < 0.05 and the rotation lowers the
+> statistic. The manuscript states, for each of A, B and C, in how many of the three pairs the
+> replication holds, and names any pair where it does not. The replication sentence in the abstract
+> is unchanged by this test unless the replication holds in fewer than two pairs under A or under
+> C; in that case the abstract adds that the replication does not survive that adjustment.
+
+### How it was computed
+
+- **The deposit's scripts, imported and not edited.** The copies in the RV5 mirror are byte-identical to the
+  basal-ganglia repository's (sha256 of `layer2_covariance.py`, `layer2_analyze.py`, `bg_common.py`; the repository
+  was only read, and is clean at `bf562d2`).
+  - From `layer2_covariance.py`: `build_basis()`, the `bg_common` helpers, the paths and the chunk size. Its
+    `main()` is not called, because it writes into the mirror. `main()` lines 57 to 163 (labels, pass 1, the two
+    bases, pass 2) are mirrored statement for statement, with one addition inside the pass-2 loop.
+  - From `layer2_analyze.py`: `analyze_scheme()` (S, the 10,000-permutation label-shuffle null with
+    `default_rng(42)`, the CPC1 drivers and their classes), called unchanged for every version. It returns the
+    mean S only, so its lines 104 to 133 are also mirrored to keep the per-type S; every call asserts that the
+    mirror returns exactly what `analyze_scheme()` returns.
+- **Streamed, as RV6.** Each pair is one run that reads the 21 GB matrix twice in the deposit's 50,000-row chunks
+  (pass 1: per-gene mean and sd per species; pass 2: projection and sums).
+- **The addition.** Besides the deposit's own per-(species, type) sums, which are kept unchanged for the gate,
+  pass 2 accumulates per (species, type, donor): n, Σz, Σzz′, Σzc′, Σc and Σcc′, where z is the nucleus's
+  coordinates and c its two covariates. The scatter matrix of each version follows from these in closed form
+  (the formulas are in the script's docstring). Each version's scatter matrix and nucleus count are handed to
+  `analyze_scheme()` in place of the unadjusted sums.
+- **Covariates,** from obs of the RV5 counts file: detection rate = `n_genes_detected` / 16,630; log10 of
+  `total_count`. The counts file's rows are checked against the mirror's (barcodes, sample labels, and
+  `n_genes_detected` against the stored non-zeros of every row). **Donor group:** `donor_label` (10 human, 8
+  macaque, 4 marmoset donors).
+- **The joint PCA basis and the centroid-optimal rotation** of each pair and weighting are the ones fitted on the
+  pair's full type set (55, 52, 52), in every version, including B and C where fewer types enter.
+- **Checks on the addition (no rule reads them).** (a) Summed over donors, the per-donor sums give the deposit's
+  own scatter matrices to a relative 2.6e-13, the same mean S to 5e-15 and the same rank-1 driver in every type.
+  (b) For two types per pair the coordinates themselves were kept, and the four scatter matrices computed from
+  them by explicit regression and centring agree with the closed forms to a relative 3.1e-14. (c) RV14 checked the
+  same closed forms on every type of the primary pair.
+
+### Gate: passed
+
+The unadjusted statistics on the full type sets, recomputed here from the deposit's own sums, against RV6
+(`rv6_bg_quoted_numbers.json`):
+
+| Pair | Weighting | Mean S and null means, 12 values: largest difference | The 6 p identical | Retained dimension (RV6) | Driver classes equal | Rank-1 driver / the 20 leading genes the same | Sums and bases against the arrays RV6's run saved: largest difference |
+|---|---|---:|---|---|---|---|---:|
+| Human–Macaque | unscaled | 0 | yes | 46 (46) | yes | 55 / 55 of 55 | 0 |
+| Human–Macaque | standardized | 0 | yes | 49 (49) | yes | 55 / 55 of 55 | 0 |
+| Human–Marmoset | unscaled | 0 | yes | 49 (49) | yes | 52 / 52 of 52 | 0 |
+| Human–Marmoset | standardized | 0 | yes | 51 (51) | yes | 52 / 52 of 52 | 0 |
+| Macaque–Marmoset | unscaled | 0 | yes | 48 (48) | yes | 52 / 52 of 52 | 0 |
+| Macaque–Marmoset | standardized | 0 | yes | 49 (49) | yes | 52 / 52 of 52 | 0 |
+
+- All 72 mean S and null means, the 36 p-values, the retained dimensions, the nuclei per type, the rank-1 driver
+  and the 20 leading genes of every type equal RV6's exactly.
+- RV6 stored no per-type S. What they are computed from was compared instead: the 20 arrays of each streaming run
+  (both bases, both rotations, the per-gene means and sds, and every per-type sum) are bit-for-bit the arrays
+  RV6's run saved in the mirror.
+- One quantity that PLAN.md does not list differs in the last bit: the CPC1 variance fractions per type differ
+  from RV6's JSON by at most 9.7e-17. RV6's JSON holds them as pandas read them back from the deposit's CSV with
+  its default number parser; against the same CSV read exactly, the difference is 0.0. It is not part of the gate.
+
+### Types and nuclei kept under B and C
+
+| Pair | Types, full set | Types kept under B and C | L3(b) expects | Nuclei kept, reference / target | Of all nuclei of the full type set | Donors of at least 50 nuclei per kept type, min / median / max |
+|---|---:|---:|---:|---|---|---|
+| Human–Macaque | 55 | **47** | 47 | 1,027,841 / 542,434 | 1,033,742 / 545,736 | Human 2 / 9 / 10; Macaque 2 / 7 / 8 |
+| Human–Marmoset | 52 | **46** | 46 | 1,018,348 / 308,804 | 1,024,243 / 311,761 | Human 2 / 9 / 10; Marmoset 2 / 3 / 4 |
+| Macaque–Marmoset | 52 | **47** | 47 | 542,332 / 309,392 | 545,190 / 312,142 | Macaque 2 / 7 / 8; Marmoset 2 / 3 / 4 |
+
+The kept types are 47, 46 and 47, as L3(b) expected. Types dropped (in brackets, donors of at least 50 nuclei):
+
+- Human–Macaque, 8: AMY-SLEA-BNST D1 GABA (Human 1, Macaque 4); Monocyte (1, 2); SMC (7, 1); SN-VTR CALB1 Dopa (1, 1);
+  SN-VTR GAD2 Dopa (1, 0); STR Cholinergic GABA (0, 3); STR SST-ADARB2 GABA (2, 1); T cells (10, 1).
+- Human–Marmoset, 6: BAM (Human 10, Marmoset 1); GPi Shell (3, 1); SN SEMA5A GABA (2, 1); SN-VTR CALB1 Dopa (1, 2);
+  SN-VTR GAD2 Dopa (1, 2); STR Cholinergic GABA (0, 2).
+- Macaque–Marmoset, 5: BAM (Macaque 5, Marmoset 1); GPi Shell (5, 1); SN-VTR CALB1 Dopa (1, 2); SN-VTR GAD2 Dopa (0, 2);
+  STR SST-ADARB2 GABA (1, 2).
+
+Under A all types and all nuclei enter. Donors and nuclei per type are in the JSON (`per_type_nuclei`).
+
+### The rule's cell: unscaled weighting, k = 5
+
+Mean S with its permutation null mean and p (10,000 permutations; "floor" is 1/10,001 = 9.999e-05). The last row of
+each pair is the unadjusted statistic on the types and nuclei that B and C keep.
+
+| Pair | Version | Types | S before | Null mean | p before | S after | Null mean | p after | After exceeds null | After below before | Holds |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|---|
+| Human–Macaque | unadjusted (RV6) | 55 | 0.6726 | 0.3808 | 1.0e-04 (floor) | 0.4957 | 0.2785 | 1.0e-04 (floor) | yes | yes |  |
+| Human–Macaque | A | 55 | **0.5941** | 0.2628 | 1.0e-04 (floor) | **0.4567** | 0.2100 | **1.0e-04 (floor)** | yes | yes | yes |
+| Human–Macaque | B | 47 | **0.6778** | 0.3826 | 1.0e-04 (floor) | **0.4990** | 0.2779 | **1.0e-04 (floor)** | yes | yes | yes |
+| Human–Macaque | C | 47 | **0.6270** | 0.3107 | 1.0e-04 (floor) | **0.4772** | 0.2388 | **1.0e-04 (floor)** | yes | yes | yes |
+| Human–Macaque | unadjusted, types and cells of B and C | 47 | 0.6726 | 0.3883 | 1.0e-04 (floor) | 0.4948 | 0.2830 | 1.0e-04 (floor) | yes | yes |  |
+| Human–Marmoset | unadjusted (RV6) | 52 | 0.6461 | 0.4328 | 1.0e-04 (floor) | 0.3843 | 0.2671 | 1.0e-04 (floor) | yes | yes |  |
+| Human–Marmoset | A | 52 | **0.5587** | 0.3162 | 1.0e-04 (floor) | **0.3522** | 0.2183 | **1.0e-04 (floor)** | yes | yes | yes |
+| Human–Marmoset | B | 46 | **0.6478** | 0.4325 | 1.0e-04 (floor) | **0.3837** | 0.2648 | **1.0e-04 (floor)** | yes | yes | yes |
+| Human–Marmoset | C | 46 | **0.5828** | 0.3444 | 1.0e-04 (floor) | **0.3622** | 0.2270 | **1.0e-04 (floor)** | yes | yes | yes |
+| Human–Marmoset | unadjusted, types and cells of B and C | 46 | 0.6459 | 0.4382 | 1.0e-04 (floor) | 0.3828 | 0.2671 | 1.0e-04 (floor) | yes | yes |  |
+| Macaque–Marmoset | unadjusted (RV6) | 52 | 0.5930 | 0.3691 | 1.0e-04 (floor) | 0.4274 | 0.2827 | 1.0e-04 (floor) | yes | yes |  |
+| Macaque–Marmoset | A | 52 | **0.5270** | 0.2473 | 1.0e-04 (floor) | **0.3746** | 0.1872 | **1.0e-04 (floor)** | yes | yes | yes |
+| Macaque–Marmoset | B | 47 | **0.6020** | 0.3667 | 1.0e-04 (floor) | **0.4341** | 0.2817 | **1.0e-04 (floor)** | yes | yes | yes |
+| Macaque–Marmoset | C | 47 | **0.5631** | 0.2843 | 1.0e-04 (floor) | **0.4045** | 0.2166 | **1.0e-04 (floor)** | yes | yes | yes |
+| Macaque–Marmoset | unadjusted, types and cells of B and C | 47 | 0.6003 | 0.3749 | 1.0e-04 (floor) | 0.4284 | 0.2851 | 1.0e-04 (floor) | yes | yes |  |
+
+**The rule applied.** Pairs in which the replication holds: **A, 3 of 3; B, 3 of 3; C, 3 of 3.** No pair has to be
+named. It holds in at least two pairs under A and under C, so the abstract's sentence is unchanged by this test.
+
+### All 18 cells per version (both weightings, k = 1, 3, 5)
+
+Each cell: S before → S after (null mean after; p after).
+
+| Pair | Weighting | k | Unadjusted (RV6) | A | B | C | Unadjusted, types and cells of B and C |
+|---|---|---:|---|---|---|---|---|
+| Human–Macaque | unscaled | 1 | 0.525 → 0.379 (0.075; floor) | 0.582 → 0.440 (0.048; floor) | 0.568 → 0.419 (0.076; floor) | 0.611 → 0.470 (0.056; floor) | 0.529 → 0.385 (0.075; floor) |
+| Human–Macaque | unscaled | 3 | 0.637 → 0.459 (0.242; floor) | 0.572 → 0.444 (0.129; floor) | 0.670 → 0.483 (0.253; floor) | 0.584 → 0.447 (0.151; floor) | 0.644 → 0.463 (0.249; floor) |
+| Human–Macaque | unscaled | 5 | 0.673 → 0.496 (0.278; floor) | 0.594 → 0.457 (0.210; floor) | 0.678 → 0.499 (0.278; floor) | 0.627 → 0.477 (0.239; floor) | 0.673 → 0.495 (0.283; floor) |
+| Human–Macaque | standardized | 1 | 0.571 → 0.384 (0.173; floor) | 0.510 → 0.312 (0.041; floor) | 0.530 → 0.361 (0.148; floor) | 0.545 → 0.328 (0.053; floor) | 0.579 → 0.392 (0.187; floor) |
+| Human–Macaque | standardized | 3 | 0.714 → 0.479 (0.235; floor) | 0.670 → 0.454 (0.142; floor) | 0.717 → 0.487 (0.251; floor) | 0.673 → 0.466 (0.176; floor) | 0.721 → 0.483 (0.251; floor) |
+| Human–Macaque | standardized | 5 | 0.726 → 0.495 (0.256; floor) | 0.685 → 0.476 (0.198; floor) | 0.748 → 0.507 (0.268; floor) | 0.718 → 0.500 (0.232; floor) | 0.727 → 0.493 (0.265; floor) |
+| Human–Marmoset | unscaled | 1 | 0.331 → 0.155 (0.060; floor) | 0.404 → 0.172 (0.029; floor) | 0.393 → 0.184 (0.057; floor) | 0.430 → 0.187 (0.030; floor) | 0.351 → 0.163 (0.060; floor) |
+| Human–Marmoset | unscaled | 3 | 0.574 → 0.316 (0.214; floor) | 0.487 → 0.279 (0.132; floor) | 0.579 → 0.313 (0.206; floor) | 0.496 → 0.286 (0.135; floor) | 0.578 → 0.315 (0.211; floor) |
+| Human–Marmoset | unscaled | 5 | 0.646 → 0.384 (0.267; floor) | 0.559 → 0.352 (0.218; floor) | 0.648 → 0.384 (0.265; floor) | 0.583 → 0.362 (0.227; floor) | 0.646 → 0.383 (0.267; floor) |
+| Human–Marmoset | standardized | 1 | 0.553 → 0.255 (0.144; floor) | 0.456 → 0.200 (0.058; floor) | 0.546 → 0.246 (0.140; floor) | 0.493 → 0.205 (0.062; floor) | 0.558 → 0.256 (0.151; floor) |
+| Human–Marmoset | standardized | 3 | 0.650 → 0.361 (0.246; floor) | 0.596 → 0.334 (0.172; floor) | 0.659 → 0.358 (0.255; floor) | 0.595 → 0.328 (0.191; floor) | 0.652 → 0.357 (0.256; floor) |
+| Human–Marmoset | standardized | 5 | 0.712 → 0.411 (0.268; floor) | 0.671 → 0.402 (0.230; floor) | 0.714 → 0.407 (0.269; floor) | 0.683 → 0.401 (0.237; floor) | 0.711 → 0.407 (0.271; floor) |
+| Macaque–Marmoset | unscaled | 1 | 0.442 → 0.267 (0.097; floor) | 0.429 → 0.230 (0.032; floor) | 0.477 → 0.279 (0.088; floor) | 0.475 → 0.251 (0.033; floor) | 0.467 → 0.281 (0.097; floor) |
+| Macaque–Marmoset | unscaled | 3 | 0.555 → 0.399 (0.261; floor) | 0.444 → 0.299 (0.105; floor) | 0.587 → 0.412 (0.261; floor) | 0.470 → 0.320 (0.123; floor) | 0.568 → 0.402 (0.260; floor) |
+| Macaque–Marmoset | unscaled | 5 | 0.593 → 0.427 (0.283; floor) | 0.527 → 0.375 (0.187; floor) | 0.602 → 0.434 (0.282; floor) | 0.563 → 0.404 (0.217; floor) | 0.600 → 0.428 (0.285; floor) |
+| Macaque–Marmoset | standardized | 1 | 0.367 → 0.219 (0.130; floor) | 0.330 → 0.152 (0.036; floor) | 0.343 → 0.207 (0.105; floor) | 0.323 → 0.154 (0.038; floor) | 0.369 → 0.228 (0.135; floor) |
+| Macaque–Marmoset | standardized | 3 | 0.635 → 0.436 (0.297; floor) | 0.568 → 0.347 (0.169; floor) | 0.656 → 0.448 (0.312; floor) | 0.593 → 0.370 (0.196; floor) | 0.644 → 0.442 (0.309; floor) |
+| Macaque–Marmoset | standardized | 5 | 0.693 → 0.478 (0.302; floor) | 0.678 → 0.455 (0.230; floor) | 0.720 → 0.495 (0.309; floor) | 0.715 → 0.483 (0.258; floor) | 0.699 → 0.480 (0.306; floor) |
+
+Under each of A, B and C, in all 18 cells the rotation lowers S and the post-rotation S exceeds its null. All 108
+p-values of the three versions (18 cells, before and after) are at the permutation floor: no permuted value
+reaches the observed one in any test. Per-type S for every cell is in the JSON.
+
+### Rank-1 CPC1 drivers by class
+
+The deposit's classifier (`layer2_analyze.classify`: ribosomal, mitochondrial, canonical identity marker, other).
+
+| Pair | Weighting | Unadjusted (RV6) | A | B | C | Unadjusted, types and cells of B and C |
+|---|---|---|---|---|---|---|
+| Human–Macaque | unscaled | ribosomal 0, mitochondrial 0, marker 1, other 54 (of 55) | ribosomal 0, mitochondrial 0, marker 3, other 52 (of 55) | ribosomal 0, mitochondrial 0, marker 1, other 46 (of 47) | ribosomal 0, mitochondrial 0, marker 2, other 45 (of 47) | ribosomal 0, mitochondrial 0, marker 1, other 46 (of 47) |
+| Human–Macaque | standardized | ribosomal 0, mitochondrial 0, marker 11, other 44 (of 55) | ribosomal 0, mitochondrial 0, marker 11, other 44 (of 55) | ribosomal 0, mitochondrial 0, marker 7, other 40 (of 47) | ribosomal 0, mitochondrial 0, marker 8, other 39 (of 47) | ribosomal 0, mitochondrial 0, marker 9, other 38 (of 47) |
+| Human–Marmoset | unscaled | ribosomal 0, mitochondrial 0, marker 2, other 50 (of 52) | ribosomal 0, mitochondrial 0, marker 4, other 48 (of 52) | ribosomal 0, mitochondrial 0, marker 3, other 43 (of 46) | ribosomal 0, mitochondrial 0, marker 5, other 41 (of 46) | ribosomal 0, mitochondrial 0, marker 2, other 44 (of 46) |
+| Human–Marmoset | standardized | ribosomal 0, mitochondrial 0, marker 9, other 43 (of 52) | ribosomal 0, mitochondrial 0, marker 8, other 44 (of 52) | ribosomal 0, mitochondrial 0, marker 7, other 39 (of 46) | ribosomal 0, mitochondrial 0, marker 7, other 39 (of 46) | ribosomal 0, mitochondrial 0, marker 8, other 38 (of 46) |
+| Macaque–Marmoset | unscaled | ribosomal 0, mitochondrial 0, marker 2, other 50 (of 52) | ribosomal 0, mitochondrial 0, marker 3, other 49 (of 52) | ribosomal 0, mitochondrial 0, marker 2, other 45 (of 47) | ribosomal 0, mitochondrial 0, marker 3, other 44 (of 47) | ribosomal 0, mitochondrial 0, marker 2, other 45 (of 47) |
+| Macaque–Marmoset | standardized | ribosomal 0, mitochondrial 0, marker 8, other 44 (of 52) | ribosomal 0, mitochondrial 0, marker 9, other 43 (of 52) | ribosomal 0, mitochondrial 0, marker 6, other 41 (of 47) | ribosomal 0, mitochondrial 0, marker 8, other 39 (of 47) | ribosomal 0, mitochondrial 0, marker 7, other 40 (of 47) |
+
+**The ribosomal count is 0 in every pair, weighting and version**, as in the unadjusted run. The rank-1 driver and
+the 20 leading genes of every type are in the JSON (`cpc1_drivers`).
+
+### Wall time and memory per run
+
+| Run | Nuclei used | Wall time (`/usr/bin/time -l`, real) | Pass 1 / pass 2 | Maximum resident set size | macOS "peak memory footprint" |
+|---|---:|---:|---|---:|---:|
+| stream, Human–Macaque | 1,579,478 | 333.4 s | 127.7 s / 201.1 s | 8.52 GiB | 19.71 GiB |
+| stream, Human–Marmoset | 1,336,004 | 318.8 s | 128.1 s / 185.6 s | 8.43 GiB | 19.74 GiB |
+| stream, Macaque–Marmoset | 857,332 | 210.2 s | 107.4 s / 97.8 s | 8.26 GiB | 14.17 GiB |
+| analyze | | 13.9 s | | 0.27 GiB | 0.22 GiB |
+
+The 20 GiB rule was applied to resident memory, as the brief words it and as in briefs 3 to 5; it was not
+approached (8.5 GiB). The footprint figure is larger because it also counts freed blocks that the allocator had
+not yet returned, most of them swapped out (`vmmap` on the running Human–Marmoset process: 11.6G of empty
+allocator regions, 9.1G of it swapped). It stayed below 20 GiB as well, by 0.3 GiB in two runs.
+
+### Facts for the adviser (no rule reads them)
+
+1. **A lowers S and its null together.** At k = 5, unscaled, the post-rotation S falls under A in all three pairs
+   (0.496 to 0.457, 0.384 to 0.352, 0.427 to 0.375) and its null mean falls by more, so the margin over the null
+   rises: 0.217, 0.117 and 0.145 unadjusted; 0.247, 0.134 and 0.187 under A; 0.238, 0.135 and 0.188 under C; 0.221,
+   0.119 and 0.152 under B.
+2. **B changes little.** Centring on the donor removes a median 9% of the within-type variance in human and macaque
+   and 4% in marmoset (unscaled; 2 to 4 donors of at least 50 nuclei per type in marmoset). A removes a median 21 to
+   24% and C 24 to 28%.
+3. **At k = 1 the adjusted S is not uniformly lower.** Unscaled, A and C raise the k = 1 statistic before rotation
+   in Human–Macaque (0.525 to 0.582 and 0.611) and Human–Marmoset (0.331 to 0.404 and 0.430) while its null falls.
+4. **The two covariates are close to one variable here.** Over all nuclei of a species, detection rate and log10
+   total count have Spearman 0.986 (human), 0.985 (macaque) and 0.986 (marmoset); the atlas is one assay. The
+   3 × 3 design cross-product was solved without difficulty (largest condition number 4.2e4).
+5. **The rank-1 gene changes under A and C more than under B.** It is the same gene as in the unadjusted run on the
+   same nuclei, unscaled: Human–Macaque 30 of 55 (A), 41 of 47 (B), 29 of 47 (C); Human–Marmoset 33 of 52, 36 of 46,
+   29 of 46; Macaque–Marmoset 27 of 52, 35 of 47, 27 of 47. No ribosomal or mitochondrial gene becomes a rank-1
+   driver in any version.
+6. **Spearman across types between unadjusted and adjusted per-type S,** unscaled, k = 5, before / after rotation
+   (no rule for RV15): A 0.71 / 0.85, 0.80 / 0.80, 0.62 / 0.72; B 0.87 / 0.90, 0.97 / 0.95, 0.89 / 0.88; C 0.72 / 0.79,
+   0.84 / 0.87, 0.72 / 0.76 (Human–Macaque, Human–Marmoset, Macaque–Marmoset). All k are in the JSON.
+7. **Covariate ranges per species** (all nuclei; min / median / max): detection rate 0.051 / 0.207 / 0.574 (human),
+   0.053 / 0.201 / 0.553 (macaque), 0.052 / 0.182 / 0.566 (marmoset); total count 1,316 / 10,772 / 89,923,
+   1,223 / 10,498 / 93,443 and 1,703 / 7,941 / 92,099, as RV5 reported.
+
+### Verdict
+
+**RV15: gate passed (the unadjusted mean S, null means, p and rank-1 drivers on the full type sets equal RV6's exactly, in all three pairs and both weightings). Types kept under B and C: 47, 46 and 47, as L3(b) expects. Reading rule, unscaled weighting at k = 5: the replication holds in 3 of 3 pairs under A, 3 of 3 under B and 3 of 3 under C (S before / after: Human–Macaque 0.594 / 0.457, 0.678 / 0.499, 0.627 / 0.477; Human–Marmoset 0.559 / 0.352, 0.648 / 0.384, 0.583 / 0.362; Macaque–Marmoset 0.527 / 0.375, 0.602 / 0.434, 0.563 / 0.404; every p at the floor 1.0e-04); no pair is named. It holds in at least two pairs under A and under C, so the replication sentence in the abstract is unchanged by this test. Ribosomal rank-1 drivers: 0 in every version.**
+
+---
