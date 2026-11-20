@@ -2,8 +2,9 @@
 
 Paper PONE-D-26-42571, revision. Branch `plosone-revision`.
 The reading rules are in `PLAN.md` (the block dated 2026-11-20, "Brief 6"), committed alone as `93820d5` before any
-script here existed. Each section below quotes its rule from `PLAN.md`, gives the gate result and the numbers, and
-ends with one verdict line that names the branch of each rule.
+script here existed. Amendment 1 to RV16 was committed alone as `8543951`, after both sets of RV16 numbers were
+seen; nothing was rerun after it. Each section below quotes its rule from `PLAN.md`, gives the gate result and the
+numbers, and ends with one verdict line that names the branch of each rule.
 Every number is in the JSON named in the section; nothing here is manuscript text.
 
 Before the first change: `195 passed in 2.28s` (pytest) and `232/232 passed | 0 failed | 0 errors`
@@ -249,10 +250,13 @@ types and cells; no rule):
 Script `rv16_same_species_baseline.py`, output `rv16_same_species_baseline.json`. Tracked centroid tables and the
 Mouse Cell Atlas arm RV9 rebuilt; no network. Run time 123 s, peak memory 0.6 GiB.
 
-**RV16 is stopped at stop point 4 of the brief: the reading rule gives two answers. Both are set out below and no
-branch is named.**
+**RV16 stopped at stop point 4 of the brief, because the reading rule as registered gave two answers. The adviser
+then fixed step 1 by amendment 1 to `PLAN.md`. Nothing was rerun: every number below was computed before the
+amendment, both sets are kept, and the verdict at the end applies the rule as amended.**
 
 ### Rule (quoted from PLAN.md)
+
+As registered (`93820d5`):
 
 > Data. Gene-space centroids (16,959 genes): the two primary arms; CellHint; the corrected pooled
 > human arm of RV9; Sun2023 and PanSci as deposited; the Mouse Cell Atlas arm of RV9. Per-type
@@ -277,6 +281,31 @@ branch is named.**
 >   this number of types, gives both intervals, and describes the ordering as reproducible without
 >   claiming that it measures divergence.
 > The other four measures are tabulated without a rule.
+
+Amendment 1 (`8543951`):
+
+> 2026-11-20. Brief 6, amendment 1 to RV16. Written by the adviser after both sets of RV16 numbers
+> were seen.
+>
+> Step 1 as registered did not say over which types the genes are standardized. It is fixed here:
+> step 1 is computed on the types of the comparison (the 14 common types), as the 1b script and RV10
+> compute every cross-atlas value. Reasons: the ordering whose reproducibility the paper reports is
+> the one computed that way; and step 2 can only be computed on those types, so the two distances
+> are like for like only under this reading.
+>
+> Under it both intervals include zero, which is the second branch. Because the other reading gives
+> an interval that excludes zero in the human baseline, the second branch is tightened: the
+> manuscript reports both readings with their intervals, says that the result depends on the
+> standardization set, and makes no statement that a shared ordering is absent.
+
+### What ran, in order
+
+1. RV16 ran once, under the rule as registered. Both readings of step 1 were computed for every comparison. On the
+   rule's measure they gave different branches, so the item stopped there and was committed in that state
+   (`a83f38c`), with both sets of numbers and no branch named.
+2. The adviser fixed step 1 by amendment 1 (`8543951`), after both sets of numbers were seen.
+3. Nothing was computed after the amendment. This section was completed with the verdict. The JSON is the one
+   written before the amendment: it holds both readings and the record of the stop, and names no branch.
 
 ### How it was computed
 
@@ -310,12 +339,12 @@ branch is named.**
     cell; T cell; endothelial cell; epithelial cell; fibroblast; granulocyte; hepatocyte; macrophage; monocyte;
     myeloid dendritic cell; plasma cell; smooth muscle cell.
 
-### Why the rule gives two answers
+### Why the rule as registered gave two answers
 
 `divergences()` standardizes each gene over the centroids it is handed (`pearson_dist_genestd`) and centres each
 arm on the types it is handed (`pearson_dist_specificity`). For these two measures the per-type distance of the
-primary pair therefore depends on which types are passed in. PLAN.md does not say which, and the two available
-readings give different branches on the rule's measure.
+primary pair therefore depends on which types are passed in. PLAN.md as registered did not say which, and the two
+available readings give different branches on the rule's measure. Amendment 1 fixes step 1 as the second of them.
 
 - **Step 1 once, on the 35 types.** Step 1 reads "cross-species distance per type on the primary pair"; step 3
   takes "the types common to the primary 35 and to both atlases" from it. Each type has one primary distance,
@@ -330,10 +359,10 @@ are all among the primary 35, so the same 14 types enter either way.
 **Gene-standardized correlation (`pearson_dist_genestd`), n = 14 in each species.** ρ, Fisher 95% interval in
 brackets, type-bootstrap 95% interval in braces.
 
-| Step 1 taken | Human: CellHint against the pooled human arm | Mouse: Sun2023 against PanSci | Fisher interval excludes zero | Branch this reading would give |
+| Step 1 taken | Human: CellHint against the pooled human arm | Mouse: Sun2023 against PanSci | Fisher interval excludes zero | Branch this reading gives |
 |---|---|---|---|---|
-| once, on the 35 types | **+0.596** [+0.060, +0.865] {+0.092, +0.878} | **+0.244** [−0.360, +0.704] {−0.407, +0.808} | human yes (ρ > 0); mouse no | first |
-| recomputed on the 14 common types | **+0.288** [−0.319, +0.727] {−0.385, +0.718} | **+0.429** [−0.167, +0.795] {−0.219, +0.911} | human no; mouse no | second |
+| once, on the 35 types | **+0.596** [+0.060, +0.865] {+0.092, +0.878} | **+0.244** [−0.360, +0.704] {−0.407, +0.808} | human yes (ρ > 0); mouse no | first (not the reading of the rule as amended) |
+| recomputed on the 14 common types | **+0.288** [−0.319, +0.727] {−0.385, +0.718} | **+0.429** [−0.167, +0.795] {−0.219, +0.911} | human no; mouse no | **second (the reading amendment 1 fixes)** |
 
 Full precision: 0.59560 (p = 0.0246) and 0.24396 (p = 0.401); 0.28791 (p = 0.318) and 0.42857 (p = 0.126). With
 n = 14 the Fisher interval excludes zero when |ρ| is above 0.556.
@@ -438,7 +467,7 @@ Bold marks a Fisher interval that excludes zero. The types of each context pair 
 
 ### Verdict
 
-**RV16: stopped at stop point 4 (a rule gives two answers). On gene-standardized correlation, n = 14 in each species: with step 1 taken once on the 35 types, human ρ = +0.596 [+0.060, +0.865] and mouse ρ = +0.244 [−0.360, +0.704], which is the first branch; with step 1 recomputed on the 14 common types, as the 1b script does, human ρ = +0.288 [−0.319, +0.727] and mouse ρ = +0.429 [−0.167, +0.795], which is the second branch. No branch is named; the adviser rules.**
+**RV16: as registered the rule gave two answers and the item stopped (stop point 4); amendment 1 (`8543951`) fixes step 1 on the 14 common types of the comparison. Under the rule as amended, on gene-standardized correlation, n = 14 in each species: human ρ = +0.288 [−0.319, +0.727] and mouse ρ = +0.429 [−0.167, +0.795]; both Fisher intervals include zero, which is the second branch, as tightened by the amendment. The other reading (step 1 once on the 35 types) gives human ρ = +0.596 [+0.060, +0.865] and mouse ρ = +0.244 [−0.360, +0.704], an interval that excludes zero in the human baseline. Branch as amended: the manuscript reports both readings with their intervals, says that the result depends on the standardization set, and makes no statement that a shared ordering is absent.**
 
 ---
 
