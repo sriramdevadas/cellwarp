@@ -154,3 +154,204 @@ Centroid values (log1p of counts per 10,000). Genes as in L4's check.
 ### Verdict
 
 **RV8: gate passed (72,116 of 72,116 cells carry the requested label; 11 of 11 labels equal the stats file). Corrected obs/null 0.656, p = 0.024, n = 6 (deposited 0.797, p = 0.116). Common rules: the corrected value is the value the manuscript reports; p < 0.05, so Andrews replicates; under the third common rule the explanation given for its non-replication is not carried over.**
+
+---
+
+## RV9: the pooled-Census human arm ("HCA"), MCA × HCA, and the within-human control
+
+Script `rv9_hca_mca_rebuild.py`, output `rv9_hca_mca_rebuild.json`, corrected HCA centroids
+`rv9_hca_centroids_corrected.csv` (23 types × 16,959 genes). Census 2025-11-08, cellxgene-census 1.17.0.
+Run times: selection of the HCA cells 18 min; fetching them 80 min (seven worker processes at most); the Mouse
+Cell Atlas 107 s; the Tabula caches 4 min of selection, 15 min of fetching, 30 s of building; `scripts/14` and
+`scripts/15` 4 s. Peak memory of a single process 6.9 GiB. The fetch workers together peaked at 11.2 GiB while
+they were watched as one group; before that the two groups' own peaks (8.9 and 7.2 GiB) bound the total at 16.1 GiB.
+
+### Rule (quoted from PLAN.md)
+
+> Design.
+> 1. Human arm: scripts/13_t1a_hca_download.py as written, with soma_joinid requested and passed as
+>    obs_coords, at census_version 2025-11-08 (the deposited run recorded "stable").
+>    Gate: every fetched cell carries the requested cell_type. Report cells per type beside
+>    data/replication/hca_download_stats.json.
+> 2. Mouse arm: scripts/12_t1a_mca_download.py as written, from the GEO file it names.
+>    Gate: the parsed matrix is counts by the common rule. If not, stop this item and report.
+> 3. The six-type Tabula caches (human_qc, mouse_qc): scripts/01 and scripts/02 as written.
+>    Gate: the tracked output/phase2/centroids_human.csv and centroids_mouse.csv are reproduced to
+>    1e-5.
+> 4. Recompute scripts/14_t1a_replication.py (MCA x HCA) and scripts/15_hca_centroid_comparison.py
+>    (HCA against Tabula Sapiens; and the same-types cross-species comparison, whose deposited
+>    value 0.317 must be reproduced to 0.001 as a check on step 3).
+> Reading rule. The common rules, for MCA x HCA and for the within-human control separately. The
+> sentence that contrasts the two (the within-human pair clears its null where MCA x HCA does not)
+> stays only if the corrected values still show that contrast; otherwise it is rewritten from them.
+
+### Step 1. Human arm: gate passed
+
+The deposited `download_cell_type()` ran unchanged for each of the 23 types, with the one change made as in RV8
+(the obs query also returns `soma_joinid`, and the script's line 253 then passes `soma_joinid` values as
+`obs_coords`). 114,260 of 114,260 fetched cells carry the requested `cell_type`.
+
+| Type | Cells matching the query | After the script's filters | Fetched | With the requested label | Stats file | Datasets among the fetched cells | Datasets in the stats file | Donors |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| B cell | 538,478 | 311,123 | 5,000 | 5,000 | 5,000 | 81 | 85 | 593 |
+| CD4-positive, alpha-beta T cell | 633,359 | 325,633 | 5,000 | 5,000 | 5,000 | 36 | 78 | 592 |
+| CD8-positive, alpha-beta T cell | 488,936 | 268,293 | 5,000 | 5,000 | 5,000 | 16 | 69 | 677 |
+| T cell | 432,537 | 301,386 | 5,000 | 5,000 | 5,000 | 66 | 90 | 720 |
+| basal cell | 244,270 | 159,365 | 5,000 | 5,000 | 5,000 | 17 | 53 | 175 |
+| endothelial cell | 450,001 | 216,537 | 5,000 | 5,000 | 5,000 | 124 | 74 | 598 |
+| enterocyte of epithelium of large intestine | 6,583 | 2,016 | 2,016 | 2,016 | 2,016 | 1 | 5 | 3 |
+| epithelial cell | 662,260 | 351,628 | 5,000 | 5,000 | 5,000 | 15 | 96 | 161 |
+| fibroblast | 2,103,552 | 1,115,609 | 5,000 | 5,000 | 5,000 | 81 | 176 | 471 |
+| granulocyte | 4,269 | 539 | 539 | 539 | 539 | 8 | 3 | 29 |
+| hematopoietic precursor cell | 250,317 | 246,618 | 5,000 | 5,000 | 5,000 | 9 | 73 | 177 |
+| hepatocyte | 44,544 | 15,358 | 15,358 | 15,358 | 15,358 | 5 | 8 | 39 |
+| luminal epithelial cell of mammary gland | 172,975 | 151,997 | 5,000 | 5,000 | 5,000 | 3 | 55 | 171 |
+| macrophage | 825,160 | 412,676 | 5,000 | 5,000 | 5,000 | 57 | 116 | 477 |
+| mesenchymal stem cell | 65,326 | 14,404 | 5,000 | 5,000 | 5,000 | 4 | 11 | 32 |
+| monocyte | 224,243 | 116,696 | 5,000 | 5,000 | 5,000 | 37 | 39 | 439 |
+| myeloid dendritic cell | 5,527 | 1,347 | 1,347 | 1,347 | 1,347 | 5 | 5 | 113 |
+| natural killer cell | 727,436 | 527,672 | 5,000 | 5,000 | 5,000 | 79 | 133 | 1,335 |
+| neutrophil | 122,079 | 35,992 | 5,000 | 5,000 | 5,000 | 20 | 17 | 142 |
+| pancreatic acinar cell | 80,164 | 67,206 | 5,000 | 5,000 | 5,000 | 4 | 30 | 35 |
+| pancreatic ductal cell | 44,958 | 25,634 | 5,000 | 5,000 | 5,000 | 5 | 11 | 42 |
+| smooth muscle cell | 149,741 | 61,923 | 5,000 | 5,000 | 5,000 | 32 | 33 | 307 |
+| stromal cell | 488,551 | 133,275 | 5,000 | 5,000 | 5,000 | 9 | 51 | 68 |
+| **Total** | | | **114,260** | **114,260** | **114,260** | | | |
+
+- **Cells per type equal `hca_download_stats.json` in all 23 types** (114,260 in total, 23 types, 35 Tabula
+  Sapiens datasets excluded, as the stats file records). The dataset counts differ because the stats file counted
+  the datasets of the cells at the row positions (L4); the counts here are those of the intended cells and agree
+  with L4's three (B cell 81, endothelial cell 124, hepatocyte 5).
+- In all 23 obs queries the default index is 0 to n−1 and in no row does the row position equal the
+  `soma_joinid`. In all 23 fetches the cells returned are exactly the cells requested, in order. No cell was
+  fetched under two labels. Every cell is primary data and none is from a Tabula Sapiens dataset.
+- **Counts.** Census `X["raw"]` of the fetched cells, all genes: 187,573,550 stored values, 0 non-integer,
+  maximum 378,758. Counts by the rule.
+- Markers of the corrected HCA centroids, the six types of the within-human control (log1p of counts per
+  10,000):
+
+| Type | ALB | APOA1 | CD79A | MS4A1 | CD3E | CD4 | CD8A | PECAM1 | VWF | C1QA | PTPRC |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| B cell | 0.034 | 0.032 | 1.944 | 2.564 | 0.055 | 0.021 | 0.019 | 0.137 | 0.009 | 0.019 | 1.888 |
+| CD4-positive, alpha-beta T cell | 0.025 | 0.024 | 0.073 | 0.045 | 1.532 | 0.256 | 0.091 | 0.029 | 0.001 | 0.016 | 1.915 |
+| CD8-positive, alpha-beta T cell | 0.048 | 0.053 | 0.057 | 0.049 | 2.034 | 0.037 | 1.245 | 0.163 | 0.001 | 0.016 | 2.267 |
+| endothelial cell | 0.029 | 0.017 | 0.005 | 0.004 | 0.007 | 0.036 | 0.007 | 1.616 | 1.691 | 0.074 | 0.054 |
+| hepatocyte | 4.440 | 2.770 | 0.002 | 0.002 | 0.012 | 0.051 | 0.008 | 0.028 | 0.048 | 0.146 | 0.057 |
+| macrophage | 0.045 | 0.024 | 0.027 | 0.004 | 0.009 | 0.459 | 0.004 | 0.609 | 0.039 | 1.835 | 1.286 |
+
+### Step 2. Mouse arm: gate passed
+
+`GSE108097_MCA_Figure2_BatchRemoved_dge.txt.tar.gz` from the URL the script names (64,141,421 bytes) and
+`MCA_CellAssignments.csv` of FigShare dataset 5435866 (40,592,809 bytes; md5 equal to the FigShare record's).
+URLs and sha256 are in the JSON. The text file holds 25,133 genes × 61,637 cells.
+
+| Matrix | Values tested | Non-zero | Non-integer | Share of integers | Maximum | Counts by the rule |
+|---|---:|---:|---:|---:|---:|---|
+| Every value of the text file | 1,549,122,721 | 49,485,077 | 0 | 1.0 | 581 | yes |
+| **The parsed matrix** (the 23,765 cells × 14,819 ortholog genes the script keeps) | 352,173,535 | 15,198,057 | 0 | 1.0 | 504 | **yes** |
+
+The deposited functions then ran unchanged. The rebuilt arm has 22,002 cells in 17 types, with the same cells
+per type, the same six excluded types and the same CD4 rescue counts (136 CD4, 713 CD8, 157 ambiguous, 978
+neither) as the tracked `mca_download_stats.json`. Median count total per cell over the kept genes: 825.
+
+### Step 3. The six-type Tabula caches: gate passed
+
+| | Human (Tabula Sapiens) | Mouse (Tabula Muris Senis) |
+|---|---:|---:|
+| Datasets of the collection | 35 | 42 |
+| Cells matching the script's filter | 398,091 | 68,554 |
+| Selected (at most 2,000 per type, seed 42) | 12,000 | 11,661 |
+| Raw counts: non-integer stored values / maximum | 0 / 928,762 | 0 / 1,084,135 |
+| Genes after the ortholog alignment | 16,959 | 16,959 |
+| Cells after the QC of `scripts/02` | 12,000 | 11,661 |
+| **Largest difference from the tracked centroid table** | **0.0** (`centroids_human.csv`) | **0.0** (`centroids_mouse.csv`) |
+
+Both tracked tables are reproduced exactly (tolerance 1e-5). The 16,959 genes of the rebuilt caches are the genes
+of the deposited tables, in the same order: the gene list RV8 and RV9 took from the deposited tables is confirmed.
+
+### Step 4. `scripts/14` and `scripts/15` on the rebuilt data
+
+Both `main()` functions ran unchanged, reading the rebuilt arms.
+
+**Check on step 3: passed.** The same-types cross-species comparison (Tabula Sapiens against Tabula Muris Senis,
+six types) gives obs/null 0.31656, p = 0.0023; deposited 0.31656, p = 0.0023 (difference 9.7e-07, tolerance 0.001).
+
+**MCA × HCA** (`scripts/14`):
+
+| | Deposited | Corrected |
+|---|---:|---:|
+| **obs/null** | **1.003** (1.00305) | **0.733** (0.73266) |
+| **p** (10,000 permutations, seed 42) | **0.542** | **1.0e-04 (floor; no permuted distance at or below the observed one)** |
+| n (types) | 17 | 17 (the same) |
+| Human cells of the 17 types | of 114,260 fetched, the cells at the row positions | 5,000 per type (enterocyte 2,016; myeloid dendritic cell 1,347) |
+| PCA components at 95% variance | 14 | 21 |
+| Procrustes distance | 32.823 | 41.204 |
+| Null median | 32.723 | 56.238 |
+| Scaling | 0.267 | 1.142 |
+| Ranking correlation with the 35-type primary, as the script computes it | ρ = 0.120 (p = 0.646) | ρ = 0.463 (p = 0.061) |
+
+**Within-human control, HCA against Tabula Sapiens** (`scripts/15`, comparison A; six types):
+
+| | Deposited | Corrected |
+|---|---:|---:|
+| **obs/null** | **0.728** (0.72807) | **0.275** (0.27480) |
+| **p** (10,000 permutations, seed 42) | **0.003** | **1.0e-04 (floor; no permuted distance at or below the observed one)** |
+| n (types) | 6 | 6 |
+| PCA components at 95% variance | 6 | 6 |
+| Procrustes distance | 14.317 | 10.477 |
+| Null median | 19.664 | 38.128 |
+| Scaling | 0.300 | 0.948 |
+
+Per-type residuals, MCA × HCA:
+
+| Type | MCA cells | HCA cells | Deposited residual | Corrected residual |
+|---|---:|---:|---:|---:|
+| B cell | 2,047 | 5,000 | 3.884 | 8.988 |
+| CD8-positive, alpha-beta T cell | 1,019 | 5,000 | 3.422 | 7.171 |
+| endothelial cell | 1,464 | 5,000 | 4.632 | 8.908 |
+| enterocyte of epithelium of large intestine | 713 | 2,016 | 13.875 | 12.193 |
+| epithelial cell | 1,248 | 5,000 | 7.282 | 15.313 |
+| hematopoietic precursor cell | 1,022 | 5,000 | 4.179 | 14.936 |
+| luminal epithelial cell of mammary gland | 794 | 5,000 | 3.228 | 11.915 |
+| macrophage | 2,405 | 5,000 | 7.081 | 6.410 |
+| mesenchymal stem cell | 1,677 | 5,000 | 6.692 | 8.121 |
+| monocyte | 323 | 5,000 | 5.273 | 6.757 |
+| myeloid dendritic cell | 903 | 1,347 | 16.271 | 7.608 |
+| natural killer cell | 329 | 5,000 | 6.471 | 5.677 |
+| neutrophil | 1,128 | 5,000 | 10.026 | 10.592 |
+| pancreatic acinar cell | 272 | 5,000 | 4.833 | 12.939 |
+| pancreatic ductal cell | 236 | 5,000 | 13.173 | 11.723 |
+| smooth muscle cell | 278 | 5,000 | 3.721 | 5.327 |
+| stromal cell | 6,144 | 5,000 | 3.888 | 7.051 |
+
+Per-type residuals, within-human control:
+
+| Type | Deposited residual | Corrected residual |
+|---|---:|---:|
+| B cell | 4.672 | 4.092 |
+| CD4-positive, alpha-beta T cell | 4.304 | 3.792 |
+| CD8-positive, alpha-beta T cell | 3.602 | 4.805 |
+| endothelial cell | 6.273 | 5.522 |
+| hepatocyte | 9.024 | 4.324 |
+| macrophage | 5.555 | 2.526 |
+
+### Facts for the adviser (no rule reads them)
+
+1. The mouse arm did not change: it is the deposited arm, cell for cell by count, and it is counts. Only the
+   human arm changed in MCA × HCA.
+2. `scripts/15` prints its own verdict from its own thresholds (obs/null below 0.80 and p below 0.05): on the
+   corrected data it prints "A_SUPPORTED", as it did on the deposited data.
+3. With six types the control's null has 720 distinct values; none of the 10,000 draws is at or below the
+   observed distance.
+4. The deposited residuals in the two tables above are residuals of the cells at the row positions; they are
+   shown only for the side-by-side.
+
+### Verdict
+
+**RV9, gates: all three passed (step 1: 114,260 of 114,260 cells carry the requested label; step 2: the parsed Mouse Cell Atlas matrix is counts; step 3: both tracked Tabula centroid tables reproduced, largest difference 0.0), and the step 4 check reproduces 0.317.**
+
+**RV9, MCA × HCA: corrected obs/null 0.733, p = 1.0e-04 (the permutation floor), n = 17 (deposited 1.003, p = 0.542). Common rules: the corrected value is the value the manuscript reports; p < 0.05, so MCA × HCA replicates; under the third common rule the explanation given for its non-replication (low sensitivity of microwell-seq) is not carried over.**
+
+**RV9, within-human control: corrected obs/null 0.275, p = 1.0e-04 (the permutation floor), n = 6 (deposited 0.728, p = 0.003). Common rules: the corrected value is the value the manuscript reports; p < 0.05, so the within-human pair clears its null.**
+
+**RV9, the contrast sentence: the corrected values no longer show the contrast (both pairs clear their nulls), so the sentence is rewritten from them.**

@@ -1,0 +1,2317 @@
+{
+ "test": "RV9",
+ "title": "the pooled-Census human arm (HCA), MCA x HCA, and the within-human control",
+ "script": "analysis/redteam/revision/rv9_hca_mca_rebuild.py",
+ "date": "2026-11-20 07:48:00 EST",
+ "deposited_scripts": {
+  "scripts/13_t1a_hca_download.py": "8e1dfac8c1d8f0c40cafc7b9156fb2faded6b2ef5da5683c0a5e0a9617a2a005",
+  "scripts/12_t1a_mca_download.py": "e39626fa5641476ffb18aae067fe624721be0c9a376fcf7a20be8a359b3e3e1a",
+  "scripts/14_t1a_replication.py": "84e8b7c86a1d1c66dc7ba69746dd679d5cb8dc5c1882c783ceef17fdeb440d22",
+  "scripts/15_hca_centroid_comparison.py": "2dae5ff46c25c8084eae484c6b7e67c9bf1cf2ccd43d0b1ff868c6516b0512c9",
+  "scripts/01_download_data.py": "201c87601806d203521c40e16af8e7d145dfeec99958a580dbe4f4d3fb840d8a",
+  "scripts/02_qc_and_normalize.py": "23072099237f241741f1418d600ad94356042164af0603b0bc9cdeebe4d4532c",
+  "src/cellwarp/data_loader.py": "2ff022e2ca8e3b4ce7eeef086191bc8595f69f0199d622b1a68fcb89440873a2",
+  "src/cellwarp/qc.py": "71e176f3ddbc49a55c9804db159e25133c2712039233a8bea864ede5c4f39ce5",
+  "src/cellwarp/procrustes.py": "c58a2e6fb4138619268896bb74ae34e363d51dd928ff9ded461a032c646652d0"
+ },
+ "environment": {
+  "python": "3.12.13",
+  "cellxgene_census": "1.17.0",
+  "tiledbsoma": "2.3.0",
+  "numpy": "2.4.3",
+  "pandas": "2.3.3",
+  "scipy": "1.17.1",
+  "anndata": "0.12.10",
+  "census_version": "2025-11-08"
+ },
+ "network": {
+  "census": "CELLxGENE Census API, census_version 2025-11-08: obs, var and datasets tables, and X['raw'] for the selected cells (steps 1 and 3)",
+  "files": [
+   {
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE108nnn/GSE108097/suppl/GSE108097_MCA_Figure2_BatchRemoved_dge.txt.tar.gz",
+    "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv9/downloads/geo/GSE108097_MCA_Figure2_BatchRemoved_dge.txt.tar.gz",
+    "bytes": 64141421,
+    "sha256": "286ceb685c05889811ce89aa3acd83ce32c7aa94f1061230e2d49d682cfdbf58",
+    "head_response": {
+     "last-modified": "Wed, 14 Feb 2018 21:45:38 GMT",
+     "content-length": "64141421",
+     "content-type": "application/x-gzip"
+    },
+    "started": "2026-11-20 05:55:21 EST",
+    "seconds": 17.4,
+    "finished": "2026-11-20 05:55:38 EST",
+    "note": "GEO_DGE_URL of scripts/12_t1a_mca_download.py",
+    "bytes_equal_content_length": true
+   },
+   {
+    "url": "https://ndownloader.figshare.com/files/11083451",
+    "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv9/downloads/figshare/MCA_CellAssignments.csv",
+    "bytes": 40592809,
+    "sha256": "b0f4e456c28864b61fdd32863f4adca06cd988151f72f8cc66e5615ececa0cd5",
+    "head_response": {
+     "content-type": "text/plain;charset=UTF-8",
+     "content-length": "0"
+    },
+    "started": "2026-11-20 05:55:39 EST",
+    "seconds": 2.6,
+    "finished": "2026-11-20 05:55:41 EST",
+    "note": "FigShare dataset 5435866 (10.6084/m9.figshare.5435866.v8), file MCA_CellAssignments.csv; md5 in the FigShare record add9e5098d965ba8d799e29cbee5a1bd, size in the record 40592809",
+    "bytes_equal_content_length": false
+   }
+  ]
+ },
+ "worker_runs": {
+  "hca-fetch": {
+   "peak_total_rss_bytes": 9585541120,
+   "seconds": 4777.5,
+   "returncodes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "workers": 4
+  },
+  "hca-fetch-extra": {
+   "peak_total_rss_bytes": 7678967808,
+   "seconds": 2951.0,
+   "returncodes": [
+    0,
+    0,
+    0
+   ],
+   "workers": 3,
+   "type_index_lists": [
+    "20,16",
+    "21,17",
+    "22,18,15,19"
+   ]
+  },
+  "tabula-fetch": {
+   "peak_total_rss_bytes": 6099140608,
+   "seconds": 916.6,
+   "returncodes": [
+    0,
+    0,
+    0
+   ],
+   "workers": 3
+  },
+  "hca-fetch, all workers together (monitor)": {
+   "watched_from": "2026-11-20 06:48:00",
+   "seconds": 3275.3,
+   "samples": 3232,
+   "peak_total_rss_bytes_all_hca_fetch_workers": 11997102080,
+   "workers_at_peak": 6,
+   "limit_bytes": 21474836480
+  }
+ },
+ "step1_hca": {
+  "gate_every_fetched_cell_carries_the_requested_cell_type": true,
+  "total_cells": 114260,
+  "total_cells_in_hca_download_stats": 114260,
+  "n_types": 23,
+  "n_types_in_hca_download_stats": 23,
+  "cells_per_type_equal_hca_download_stats_in_all_types": true,
+  "census_version_of_this_run": "2025-11-08",
+  "census_version_in_hca_download_stats": "stable",
+  "tabula_sapiens_datasets_excluded": 35,
+  "tabula_sapiens_excluded_in_hca_download_stats": 35,
+  "unique_soma_joinids": 114260,
+  "cells_fetched_under_two_labels": 0,
+  "counts_check_all_types": {
+   "matrix": "Census X['raw'] of the fetched cells, all genes, 23 types",
+   "stored_nonzero_values": 187573550,
+   "noninteger_nonzero_values": 0,
+   "maximum": 378758.0,
+   "negative_values": 0,
+   "share_integer_of_stored_nonzero": 1.0,
+   "is_counts_by_rule": true
+  },
+  "per_type": {
+   "B cell": {
+    "cells_fetched": 5000,
+    "fetched_cells_with_the_requested_cell_type": 5000,
+    "all_carry_the_requested_cell_type": true,
+    "cells_in_hca_download_stats": 5000,
+    "equal_to_hca_download_stats": true,
+    "datasets_among_fetched_cells": 81,
+    "datasets_in_hca_download_stats": 85,
+    "donors_among_fetched_cells": 593,
+    "tissue_general_top5": {
+     "blood": 4157,
+     "eye": 180,
+     "lymph node": 132,
+     "lung": 105,
+     "liver": 80
+    },
+    "assay_top5": {
+     "10x 3' v3": 2554,
+     "10x 3' v2": 1083,
+     "ScaleBio single cell RNA sequencing": 489,
+     "10x 5' v2": 487,
+     "10x 5' transcription profiling": 154
+    },
+    "is_primary_data_all_true": true,
+    "any_tabula_sapiens_dataset": false,
+    "sample_drawn": true,
+    "filters": {
+     "census_cells_matching_the_value_filter": 538478,
+     "after_adult_filter": 425618,
+     "tabula_sapiens_cells_removed": 114495,
+     "after_tabula_sapiens_exclusion": 311123,
+     "subsampled_to": 5000
+    },
+    "obs_query": {
+     "value_filter": "cell_type == 'B cell' and is_primary_data == True and disease == 'normal'",
+     "rows": 538478,
+     "default_index_is_0_to_n_minus_1": true,
+     "rows_where_row_position_equals_soma_joinid": 0,
+     "soma_joinid_min": 66911,
+     "soma_joinid_max": 156208905,
+     "soma_joinid_ascending": true
+    },
+    "fetch": {
+     "requested": 5000,
+     "returned": 5000,
+     "returned_ids_equal_requested_in_order": true,
+     "soma_joinid_min": 67314,
+     "soma_joinid_max": 150867269,
+     "X_name": "raw (the library default; the script passes none)",
+     "seconds": 1643.8
+    },
+    "counts_check": {
+     "stored_nonzero_values": 5231037,
+     "noninteger_nonzero_values": 0,
+     "share_integer_of_stored_nonzero": 1.0,
+     "maximum": 53875.0,
+     "is_counts_by_rule": true
+    }
+   },
+   "CD4-positive, alpha-beta T cell": {
+    "cells_fetched": 5000,
+    "fetched_cells_with_the_requested_cell_type": 5000,
+    "all_carry_the_requested_cell_type": true,
+    "cells_in_hca_download_stats": 5000,
+    "equal_to_hca_download_stats": true,
+    "datasets_among_fetched_cells": 36,
+    "datasets_in_hca_download_stats": 78,
+    "donors_among_fetched_cells": 592,
+    "tissue_general_top5": {
+     "blood": 4071,
+     "lung": 444,
+     "lymph node": 139,
+     "respiratory system": 97,
+     "breast": 81
+    },
+    "assay_top5": {
+     "10x 3' v2": 3205,
+     "10x 5' v2": 626,
+     "10x 3' v3": 609,
+     "10x 5' transcription profiling": 267,
+     "10x 5' v1": 123
+    },
+    "is_primary_data_all_true": true,
+    "any_tabula_sapiens_dataset": false,
+    "sample_drawn": true,
+    "filters": {
+     "census_cells_matching_the_value_filter": 633359,
+     "after_adult_filter": 422763,
+     "tabula_sapiens_cells_removed": 97130,
+     "after_tabula_sapiens_exclusion": 325633,
+     "subsampled_to": 5000
+    },
+    "obs_query": {
+     "value_filter": "cell_type == 'CD4-positive, alpha-beta T cell' and is_primary_data == True and disease == 'normal'",
+     "rows": 633359,
+     "default_index_is_0_to_n_minus_1": true,
+     "rows_where_row_position_equals_soma_joinid": 0,
+     "soma_joinid_min": 1838836,
+     "soma_joinid_max": 156208896,
+     "soma_joinid_ascending": true
+    },
+    "fetch": {
+     "requested": 5000,
+     "returned": 5000,
+     "returned_ids_equal_requested_in_order": true,
+     "soma_joinid_min": 1839325,
+     "soma_joinid_max": 143174206,
+     "X_name": "raw (the library default; the script passes none)",
+     "seconds": 1484.6
+    },
+    "counts_check": {
+     "stored_nonzero_values": 4994036,
+     "noninteger_nonzero_values": 0,
+     "share_integer_of_stored_nonzero": 1.0,
+     "maximum": 3368.0,
+     "is_counts_by_rule": true
+    }
+   },
+   "CD8-positive, alpha-beta T cell": {
+    "cells_fetched": 5000,
+    "fetched_cells_with_the_requested_cell_type": 5000,
+    "all_carry_the_requested_cell_type": true,
+    "cells_in_hca_download_stats": 5000,
+    "equal_to_hca_download_stats": true,
+    "datasets_among_fetched_cells": 16,
+    "datasets_in_hca_download_stats": 69,
+    "donors_among_fetched_cells": 677,
+    "tissue_general_top5": {
+     "blood": 4382,
+     "lung": 439,
+     "liver": 73,
+     "respiratory system": 47,
+     "kidney": 17
+    },
+    "assay_top5": {
+     "10x 5' v2": 2191,
+     "10x 3' v2": 1838,
+     "10x 5' transcription profiling": 423,
+     "10x 3' v3": 336,
+     "10x 5' v1": 125
+    },
+    "is_primary_data_all_true": true,
+    "any_tabula_sapiens_dataset": false,
+    "sample_drawn": true,
+    "filters": {
+     "census_cells_matching_the_value_filter": 488936,
+     "after_adult_filter": 344570,
+     "tabula_sapiens_cells_removed": 76277,
+     "after_tabula_sapiens_exclusion": 268293,
+     "subsampled_to": 5000
+    },
+    "obs_query": {
+     "value_filter": "cell_type == 'CD8-positive, alpha-beta T cell' and is_primary_data == True and disease == 'normal'",
+     "rows": 488936,
+     "default_index_is_0_to_n_minus_1": true,
+     "rows_where_row_position_equals_soma_joinid": 0,
+     "soma_joinid_min": 1838837,
+     "soma_joinid_max": 156208901,
+     "soma_joinid_ascending": true
+    },
+    "fetch": {
+     "requested": 5000,
+     "returned": 5000,
+     "returned_ids_equal_requested_in_order": true,
+     "soma_joinid_min": 1838845,
+     "soma_joinid_max": 143153997,
+     "X_name": "raw (the library default; the script passes none)",
+     "seconds": 1703.4
+    },
+    "counts_check": {
+     "stored_nonzero_values": 6067000,
+     "noninteger_nonzero_values": 0,
+     "share_integer_of_stored_nonzero": 1.0,
+     "maximum": 874.0,
+     "is_counts_by_rule": true
+    }
+   },
+   "T cell": {
+    "cells_fetched": 5000,
+    "fetched_cells_with_the_requested_cell_type": 5000,
+    "all_carry_the_requested_cell_type": true,
+    "cells_in_hca_download_stats": 5000,
+    "equal_to_hca_download_stats": true,
+    "datasets_among_fetched_cells": 66,
+    "datasets_in_hca_download_stats": 90,
+    "donors_among_fetched_cells": 720,
+    "tissue_general_top5": {
+     "liver": 1531,
+     "blood": 1182,
+     "eye": 591,
+     "breast": 490,
+     "lung": 292
+    },
+    "assay_top5": {
+     "10x 3' v3": 2415,
+     "10x 5' v2": 925,
+     "10x 3' v2": 721,
+     "inDrop": 333,
+     "BD Rhapsody Whole Transcriptome Analysis": 234
+    },
+    "is_primary_data_all_true": true,
+    "any_tabula_sapiens_dataset": false,
+    "sample_drawn": true,
+    "filters": {
+     "census_cells_matching_the_value_filter": 432537,
+     "after_adult_filter": 307676,
+     "tabula_sapiens_cells_removed": 6290,
+     "after_tabula_sapiens_exclusion": 301386,
+     "subsampled_to": 5000
+    },
+    "obs_query": {
+     "value_filter": "cell_type == 'T cell' and is_primary_data == True and disease == 'normal'",
+     "rows": 432537,
+     "default_index_is_0_to_n_minus_1": true,
+     "rows_where_row_position_equals_soma_joinid": 0,
+     "soma_joinid_min": 110216,
+     "soma_joinid_max": 156208593,
+     "soma_joinid_ascending": true
+    },
+    "fetch": {
+     "requested": 5000,
+     "returned": 5000,
+     "returned_ids_equal_requested_in_order": true,
+     "soma_joinid_min": 110349,
+     "soma_joinid_max": 151712271,
+     "X_name": "raw (the library default; the script passes none)",
+     "seconds": 1319.8
+    },
+    "counts_check": {
+     "stored_nonzero_values": 6525849,
+     "noninteger_nonzero_values": 0,
+     "share_integer_of_stored_nonzero": 1.0,
+     "maximum": 3195.0,
+     "is_counts_by_rule": true
+    }
+   },
+   "basal cell": {
+    "cells_fetched": 5000,
+    "fetched_cells_with_the_requested_cell_type": 5000,
+    "all_carry_the_requested_cell_type": true,
+    "cells_in_hca_download_stats": 5000,
+    "equal_to_hca_download_stats": true,
+    "datasets_among_fetched_cells": 17,
+    "datasets_in_hca_download_stats": 53,
+    "donors_among_fetched_cells": 175,
+    "tissue_general_top5": {
+     "breast": 3957,
+     "eye": 410,
+     "respiratory system": 327,
+     "esophagus": 135,
+     "lung": 132
+    },
+    "assay_top5": {
+     "10x 3' v3": 3807,
+     "10x 3' v2": 849,
+     "microwell-seq": 176,
+     "10x 5' transcription profiling": 150,
+     "10x 5' v2": 14
+    },
+    "is_primary_data_all_true": true,
+    "any_tabula_sapiens_dataset": false,
+    "sample_drawn": true,
+    "filters": {
+     "census_cells_matching_the_value_filter": 244270,
+     "after_adult_filter": 192891,
+     "tabula_sapiens_cells_removed": 33526,
+     "after_tabula_sapiens_exclusion": 159365,
+     "subsampled_to": 5000
+    },
+    "obs_query": {
+     "value_filter": "cell_type == 'basal cell' and is_primary_data == True and disease == 'normal'",
+     "rows": 244270,
+     "default_index_is_0_to_n_minus_1": true,
+     "rows_where_row_position_equals_soma_joinid": 0,
+     "soma_joinid_min": 1023196,
+     "soma_joinid_max": 156192738,
+     "soma_joinid_ascending": true
+    },
+    "fetch": {
+     "requested": 5000,
+     "returned": 5000,
+     "returned_ids_equal_requested_in_order": true,
+     "soma_joinid_min": 1025041,
+     "soma_joinid_max": 114284522,
+     "X_name": "raw (the library default; the script passes none)",
+     "seconds": 431.3
+    },
+    "counts_check": {
+     "stored_nonzero_values": 9069204,
+     "noninteger_nonzero_values": 0,
+     "share_integer_of_stored_nonzero": 1.0,
+     "maximum": 378758.0,
+     "is_counts_by_rule": true
+    }
+   },
+   "endothelial cell": {
+    "cells_fetched": 5000,
+    "fetched_cells_with_the_requested_cell_type": 5000,
+    "all_carry_the_requested_cell_type": true,
+    "cells_in_hca_download_stats": 5000,
+    "equal_to_hca_download_stats": true,
+    "datasets_among_fetched_cells": 124,
+    "datasets_in_hca_download_stats": 74,
+    "donors_among_fetched_cells": 598,
+    "tissue_general_top5": {
+     "brain": 919,
+     "adipose tissue": 779,
+     "eye": 741,
+     "heart": 566,
+     "lung": 509
+    },
+    "assay_top5": {
+     "10x 3' v3": 3278,
+     "10x 3' v2": 705,
+     "microwell-seq": 562,
+     "10x 5' v1": 249,
+     "10x multiome": 148
+    },
+    "is_primary_data_all_true": true,
+    "any_tabula_sapiens_dataset": false,
+    "sample_drawn": true,
+    "filters": {
+     "census_cells_matching_the_value_filter": 450001,
+     "after_adult_filter": 250240,
+     "tabula_sapiens_cells_removed": 33703,
+     "after_tabula_sapiens_exclusion": 216537,
+     "subsampled_to": 5000
+    },
+    "obs_query": {
+     "value_filter": "cell_type == 'endothelial cell' and is_primary_data == True and disease == 'normal'",
+     "rows": 450001,
+     "default_index_is_0_to_n_minus_1": true,
+     "rows_where_row_position_equals_soma_joinid": 0,
+     "soma_joinid_min": 305911,
+     "soma_joinid_max": 156208891,
+     "soma_joinid_ascending": true
+    },
+    "fetch": {
+     "requested": 5000,
+     "returned": 5000,
+     "returned_ids_equal_requested_in_order": true,
+     "soma_joinid_min": 305911,
+     "soma_joinid_max": 151860818,
+     "X_name": "raw (the library default; the script passes none)",
+     "seconds": 1843.6
+    },
+    "counts_check": {
+     "stored_nonzero_values": 7938162,
+     "noninteger_nonzero_values": 0,
+     "share_integer_of_stored_nonzero": 1.0,
+     "maximum": 116486.0,
+     "is_counts_by_rule": true
+    }
+   },
+   "enterocyte of epithelium of large intestine": {
+    "cells_fetched": 2016,
+    "fetched_cells_with_the_requested_cell_type": 2016,
+    "all_carry_the_requested_cell_type": true,
+    "cells_in_hca_download_stats": 2016,
+    "equal_to_hca_download_stats": true,
+    "datasets_among_fetched_cells": 1,
+    "datasets_in_hca_download_stats": 5,
+    "donors_among_fetched_cells": 3,
+    "tissue_general_top5": {
+     "colon": 2016
+    },
+    "assay_top5": {
+     "10x 3' v3": 2016
+    },
+    "is_primary_data_all_true": true,
+    "any_tabula_sapiens_dataset": false,
+    "sample_drawn": false,
+    "filters": {
+     "census_cells_matching_the_value_filter": 6583,
+     "after_adult_filter": 6583,
+     "tabula_sapiens_cells_removed": 4567,
+     "after_tabula_sapiens_exclusion": 2016,
+     "subsampled_to": null
+    },
+    "obs_query": {
+     "value_filter": "cell_type == 'enterocyte of epithelium of large intestine' and is_primary_data == True and disease == 'normal'",
+     "rows": 6583,
+     "default_index_is_0_to_n_minus_1": true,
+     "rows_where_row_position_equals_soma_joinid": 0,
+     "soma_joinid_min": 36222550,
+     "soma_joinid_max": 156185051,
+     "soma_joinid_ascending": true
+    },
+    "fetch": {
+     "requested": 2016,
+     "returned": 2016,
+     "returned_ids_equal_requested_in_order": true,
+     "soma_joinid_min": 36222550,
+     "soma_joinid_max": 36235132,
+     "X_name": "raw (the library default; the script passes none)",
+     "seconds": 30.3
+    },
+    "counts_check": {
+     "stored_nonzero_values": 5577969,
+     "noninteger_nonzero_values": 0,
+     "share_integer_of_stored_nonzero": 1.0,
+     "maximum": 5515.0,
+     "is_counts_by_rule": true
+    }
+   },
+   "epithelial cell": {
+    "cells_fetched": 5000,
+    "fetched_cells_with_the_requested_cell_type": 5000,
+    "all_carry_the_requested_cell_type": true,
+    "cells_in_hca_download_stats": 5000,
+    "equal_to_hca_download_stats": true,
+    "datasets_among_fetched_cells": 15,
+    "datasets_in_hca_download_stats": 96,
+    "donors_among_fetched_cells": 161,
+    "tissue_general_top5": {
+     "eye": 3321,
+     "milk": 471,
+     "uterus": 299,
+     "adrenal gland": 199,
+     "exocrine gland": 159
+    },
+    "assay_top5": {
+     "10x 3' v3": 3774,
+     "microwell-seq": 518,
+     "Seq-Well": 471,
+     "10x 3' v2": 220,
+     "10x 5' transcription profiling": 10
+    },
+    "is_primary_data_all_true": true,
+    "any_tabula_sapiens_dataset": false,
+    "sample_drawn": true,
+    "filters": {
+     "census_cells_matching_the_value_filter": 662260,
+     "after_adult_filter": 353303,
+     "tabula_sapiens_cells_removed": 1675,
+     "after_tabula_sapiens_exclusion": 351628,
+     "subsampled_to": 5000
+    },
+    "obs_query": {
+     "value_filter": "cell_type == 'epithelial cell' and is_primary_data == True and disease == 'normal'",
+     "rows": 662260,
+     "default_index_is_0_to_n_minus_1": true,
+     "rows_where_row_position_equals_soma_joinid": 0,
+     "soma_joinid_min": 3157855,
+     "soma_joinid_max": 156009695,
+     "soma_joinid_ascending": true
+    },
+    "fetch": {
+     "requested": 5000,
+     "returned": 5000,
+     "returned_ids_equal_requested_in_order": true,
+     "soma_joinid_min": 3157871,
+     "soma_joinid_max": 139622328,
+     "X_name": "raw (the library default; the script passes none)",
+     "seconds": 930.3
+    },
+    "counts_check": {
+     "stored_nonzero_values": 12873237,
+     "noninteger_nonzero_values": 0,
+     "share_integer_of_stored_nonzero": 1.0,
+     "maximum": 232349.0,
+     "is_counts_by_rule": true
+    }
+   },
+   "fibroblast": {
+    "cells_fetched": 5000,
+    "fetched_cells_with_the_requested_cell_type": 5000,
+    "all_carry_the_requested_cell_type": true,
+    "cells_in_hca_download_stats": 5000,
+    "equal_to_hca_download_stats": true,
+    "datasets_among_fetched_cells": 81,
+    "datasets_in_hca_download_stats": 176,
+    "donors_among_fetched_cells": 471,
+    "tissue_general_top5": {
+     "eye": 2221,
+     "breast": 1086,
+     "heart": 533,
+     "central nervous system": 357,
+     "vasculature": 122
+    },
+    "assay_top5": {
+     "10x 3' v3": 3982,
+     "10x 3' v2": 637,
+     "microwell-seq": 145,
+     "10x 5' v1": 142,
+     "10x multiome": 39
+    },
+    "is_primary_data_all_true": true,
+    "any_tabula_sapiens_dataset": false,
+    "sample_drawn": true,
+    "filters": {
+     "census_cells_matching_the_value_filter": 2103552,
+     "after_adult_filter": 1198947,
+     "tabula_sapiens_cells_removed": 83338,
+     "after_tabula_sapiens_exclusion": 1115609,
+     "subsampled_to": 5000
+    },
+    "obs_query": {
+     "value_filter": "cell_type == 'fibroblast' and is_primary_data == True and disease == 'normal'",
+     "rows": 2103552,
+     "default_index_is_0_to_n_minus_1": true,
+     "rows_where_row_position_equals_soma_joinid": 0,
+     "soma_joinid_min": 305884,
+     "soma_joinid_max": 156208904,
+     "soma_joinid_ascending": true
+    },
+    "fetch": {
+     "requested": 5000,
+     "returned": 5000,
+     "returned_ids_equal_requested_in_order": true,
+     "soma_joinid_min": 952514,
+     "soma_joinid_max": 114591039,
+     "X_name": "raw (the library default; the script passes none)",
+     "seconds": 1385.2
+    },
+    "counts_check": {
+     "stored_nonzero_values": 9284043,
+     "noninteger_nonzero_values": 0,
+     "share_integer_of_stored_nonzero": 1.0,
+     "maximum": 101293.0,
+     "is_counts_by_rule": true
+    }
+   },
+   "granulocyte": {
+    "cells_fetched": 539,
+    "fetched_cells_with_the_requested_cell_type": 539,
+    "all_carry_the_requested_cell_type": true,
+    "cells_in_hca_download_stats": 539,
+    "equal_to_hca_download_stats": true,
+    "datasets_among_fetched_cells": 8,
+    "datasets_in_hca_download_stats": 3,
+    "donors_among_fetched_cells": 29,
+    "tissue_general_top5": {
+     "blood": 251,
+     "lymph node": 170,
+     "musculature": 54,
+     "urinary bladder": 37,
+     "prostate gland": 23
+    },
+    "assay_top5": {
+     "10x 3' v3": 261,
+     "10x 5' v1": 141,
+     "Seq-Well": 110,
+     "10x 3' v2": 27
+    },
+    "is_primary_data_all_true": true,
+    "any_tabula_sapiens_dataset": false,
+    "sample_drawn": false,
+    "filters": {
+     "census_cells_matching_the_value_filter": 4269,
+     "after_adult_filter": 1308,
+     "tabula_sapiens_cells_removed": 769,
+     "after_tabula_sapiens_exclusion": 539,
+     "subsampled_to": null
+    },
+    "obs_query": {
+     "value_filter": "cell_type == 'granulocyte' and is_primary_data == True and disease == 'normal'",
+     "rows": 4269,
+     "default_index_is_0_to_n_minus_1": true,
+     "rows_where_row_position_equals_soma_joinid": 0,
+     "soma_joinid_min": 250813,
+     "soma_joinid_max": 156165095,
+     "soma_joinid_ascending": true
+    },
+    "fetch": {
+     "requested": 539,
+     "returned": 539,
+     "returned_ids_equal_requested_in_order": true,
+     "soma_joinid_min": 250813,
+     "soma_joinid_max": 61508466,
+     "X_name": "raw (the library default; the script passes none)",
+     "seconds": 103.5
+    },
+    "counts_check": {
+     "stored_nonzero_values": 724270,
+     "noninteger_nonzero_values": 0,
+     "share_integer_of_stored_nonzero": 1.0,
+     "maximum": 1774.0,
+     "is_counts_by_rule": true
+    }
+   },
+   "hematopoietic precursor cell": {
+    "cells_fetched": 5000,
+    "fetched_cells_with_the_requested_cell_type": 5000,
+    "all_carry_the_requested_cell_type": true,
+    "cells_in_hca_download_stats": 5000,
+    "equal_to_hca_download_stats": true,
+    "datasets_among_fetched_cells": 9,
+    "datasets_in_hca_download_stats": 73,
+    "donors_among_fetched_cells": 177,
+    "tissue_general_top5": {
+     "blood": 4997,
+     "uterus": 3
+    },
+    "assay_top5": {
+     "10x 3' v3": 4918,
+     "10x 3' v2": 43,
+     "10x 5' v2": 22,
+     "ScaleBio single cell RNA sequencing": 11,
+     "10x 5' v1": 6
+    },
+    "is_primary_data_all_true": true,
+    "any_tabula_sapiens_dataset": false,
+    "sample_drawn": true,
+    "filters": {
+     "census_cells_matching_the_value_filter": 250317,
+     "after_adult_filter": 248758,
+     "tabula_sapiens_cells_removed": 2140,
+     "after_tabula_sapiens_exclusion": 246618,
+     "subsampled_to": 5000
+    },
+    "obs_query": {
+     "value_filter": "cell_type == 'hematopoietic precursor cell' and is_primary_data == True and disease == 'normal'",
+     "rows": 250317,
+     "default_index_is_0_to_n_minus_1": true,
+     "rows_where_row_position_equals_soma_joinid": 0,
+     "soma_joinid_min": 2277059,
+     "soma_joinid_max": 156208862,
+     "soma_joinid_ascending": true
+    },
+    "fetch": {
+     "requested": 5000,
+     "returned": 5000,
+     "returned_ids_equal_requested_in_order": true,
+     "soma_joinid_min": 2288548,
+     "soma_joinid_max": 63119127,
+     "X_name": "raw (the library default; the script passes none)",
+     "seconds": 555.9
+    },
+    "counts_check": {
+     "stored_nonzero_values": 6732187,
+     "noninteger_nonzero_values": 0,
+     "share_integer_of_stored_nonzero": 1.0,
+     "maximum": 2017.0,
+     "is_counts_by_rule": true
+    }
+   },
+   "hepatocyte": {
+    "cells_fetched": 15358,
+    "fetched_cells_with_the_requested_cell_type": 15358,
+    "all_carry_the_requested_cell_type": true,
+    "cells_in_hca_download_stats": 15358,
+    "equal_to_hca_download_stats": true,
+    "datasets_among_fetched_cells": 5,
+    "datasets_in_hca_download_stats": 8,
+    "donors_among_fetched_cells": 39,
+    "tissue_general_top5": {
+     "liver": 15358
+    },
+    "assay_top5": {
+     "10x 3' v3": 12495,
+     "10x 3' v2": 1437,
+     "10x 5' v1": 1343,
+     "BD Rhapsody Whole Transcriptome Analysis": 83
+    },
+    "is_primary_data_all_true": true,
+    "any_tabula_sapiens_dataset": false,
+    "sample_drawn": false,
+    "filters": {
+     "census_cells_matching_the_value_filter": 44544,
+     "after_adult_filter": 22772,
+     "tabula_sapiens_cells_removed": 7414,
+     "after_tabula_sapiens_exclusion": 15358,
+     "subsampled_to": null
+    },
+    "obs_query": {
+     "value_filter": "cell_type == 'hepatocyte' and is_primary_data == True and disease == 'normal'",
+     "rows": 44544,
+     "default_index_is_0_to_n_minus_1": true,
+     "rows_where_row_position_equals_soma_joinid": 0,
+     "soma_joinid_min": 942200,
+     "soma_joinid_max": 156161021,
+     "soma_joinid_ascending": true
+    },
+    "fetch": {
+     "requested": 15358,
+     "returned": 15358,
+     "returned_ids_equal_requested_in_order": true,
+     "soma_joinid_min": 942200,
+     "soma_joinid_max": 34585584,
+     "X_name": "raw (the library default; the script passes none)",
+     "seconds": 110.6
+    },
+    "counts_check": {
+     "stored_nonzero_values": 37742329,
+     "noninteger_nonzero_values": 0,
+     "share_integer_of_stored_nonzero": 1.0,
+     "maximum": 9970.0,
+     "is_counts_by_rule": true
+    }
+   },
+   "luminal epithelial cell of mammary gland": {
+    "cells_fetched": 5000,
+    "fetched_cells_with_the_requested_cell_type": 5000,
+    "all_carry_the_requested_cell_type": true,
+    "cells_in_hca_download_stats": 5000,
+    "equal_to_hca_download_stats": true,
+    "datasets_among_fetched_cells": 3,
+    "datasets_in_hca_download_stats": 55,
+    "donors_among_fetched_cells": 171,
+    "tissue_general_top5": {
+     "breast": 5000
+    },
+    "assay_top5": {
+     "10x 3' v3": 4146,
+     "10x 3' v2": 854
+    },
+    "is_primary_data_all_true": true,
+    "any_tabula_sapiens_dataset": false,
+    "sample_drawn": true,
+    "filters": {
+     "census_cells_matching_the_value_filter": 172975,
+     "after_adult_filter": 167429,
+     "tabula_sapiens_cells_removed": 15432,
+     "after_tabula_sapiens_exclusion": 151997,
+     "subsampled_to": 5000
+    },
+    "obs_query": {
+     "value_filter": "cell_type == 'luminal epithelial cell of mammary gland' and is_primary_data == True and disease == 'normal'",
+     "rows": 172975,
+     "default_index_is_0_to_n_minus_1": true,
+     "rows_where_row_position_equals_soma_joinid": 0,
+     "soma_joinid_min": 16124696,
+     "soma_joinid_max": 155785225,
+     "soma_joinid_ascending": true
+    },
+    "fetch": {
+     "requested": 5000,
+     "returned": 5000,
+     "returned_ids_equal_requested_in_order": true,
+     "soma_joinid_min": 16127547,
+     "soma_joinid_max": 96832531,
+     "X_name": "raw (the library default; the script passes none)",
+     "seconds": 364.3
+    },
+    "counts_check": {
+     "stored_nonzero_values": 12076740,
+     "noninteger_nonzero_values": 0,
+     "share_integer_of_stored_nonzero": 1.0,
+     "maximum": 6080.0,
+     "is_counts_by_rule": true
+    }
+   },
+   "macrophage": {
+    "cells_fetched": 5000,
+    "fetched_cells_with_the_requested_cell_type": 5000,
+    "all_carry_the_requested_cell_type": true,
+    "cells_in_hca_download_stats": 5000,
+    "equal_to_hca_download_stats": true,
+    "datasets_among_fetched_cells": 57,
+    "datasets_in_hca_download_stats": 116,
+    "donors_among_fetched_cells": 477,
+    "tissue_general_top5": {
+     "lung": 1529,
+     "eye": 1429,
+     "adipose tissue": 452,
+     "skin of body": 248,
+     "vasculature": 227
+    },
+    "assay_top5": {
+     "10x 3' v3": 2795,
+     "10x 5' v2": 1351,
+     "10x 3' v2": 375,
+     "microwell-seq": 311,
+     "Seq-Well": 87
+    },
+    "is_primary_data_all_true": true,
+    "any_tabula_sapiens_dataset": false,
+    "sample_drawn": true,
+    "filters": {
+     "census_cells_matching_the_value_filter": 825160,
+     "after_adult_filter": 481748,
+     "tabula_sapiens_cells_removed": 69072,
+     "after_tabula_sapiens_exclusion": 412676,
+     "subsampled_to": 5000
+    },
+    "obs_query": {
+     "value_filter": "cell_type == 'macrophage' and is_primary_data == True and disease == 'normal'",
+     "rows": 825160,
+     "default_index_is_0_to_n_minus_1": true,
+     "rows_where_row_position_equals_soma_joinid": 0,
+     "soma_joinid_min": 249773,
+     "soma_joinid_max": 156208897,
+     "soma_joinid_ascending": true
+    },
+    "fetch": {
+     "requested": 5000,
+     "returned": 5000,
+     "returned_ids_equal_requested_in_order": true,
+     "soma_joinid_min": 250109,
+     "soma_joinid_max": 132801752,
+     "X_name": "raw (the library default; the script passes none)",
+     "seconds": 1087.1
+    },
+    "counts_check": {
+     "stored_nonzero_values": 10741880,
+     "noninteger_nonzero_values": 0,
+     "share_integer_of_stored_nonzero": 1.0,
+     "maximum": 12407.0,
+     "is_counts_by_rule": true
+    }
+   },
+   "mesenchymal stem cell": {
+    "cells_fetched": 5000,
+    "fetched_cells_with_the_requested_cell_type": 5000,
+    "all_carry_the_requested_cell_type": true,
+    "cells_in_hca_download_stats": 5000,
+    "equal_to_hca_download_stats": true,
+    "datasets_among_fetched_cells": 4,
+    "datasets_in_hca_download_stats": 11,
+    "donors_among_fetched_cells": 32,
+    "tissue_general_top5": {
+     "musculature": 4589,
+     "intestine": 396,
+     "lung": 12,
+     "colon": 1,
+     "omentum": 1
+    },
+    "assay_top5": {
+     "10x 5' v1": 4568,
+     "10x 3' v3": 413,
+     "microwell-seq": 15,
+     "10x 3' v2": 4
+    },
+    "is_primary_data_all_true": true,
+    "any_tabula_sapiens_dataset": false,
+    "sample_drawn": true,
+    "filters": {
+     "census_cells_matching_the_value_filter": 65326,
+     "after_adult_filter": 37903,
+     "tabula_sapiens_cells_removed": 23499,
+     "after_tabula_sapiens_exclusion": 14404,
+     "subsampled_to": 5000
+    },
+    "obs_query": {
+     "value_filter": "cell_type == 'mesenchymal stem cell' and is_primary_data == True and disease == 'normal'",
+     "rows": 65326,
+     "default_index_is_0_to_n_minus_1": true,
+     "rows_where_row_position_equals_soma_joinid": 0,
+     "soma_joinid_min": 5457375,
+     "soma_joinid_max": 155990575,
+     "soma_joinid_ascending": true
+    },
+    "fetch": {
+     "requested": 5000,
+     "returned": 5000,
+     "returned_ids_equal_requested_in_order": true,
+     "soma_joinid_min": 5457437,
+     "soma_joinid_max": 31104932,
+     "X_name": "raw (the library default; the script passes none)",
+     "seconds": 122.2
+    },
+    "counts_check": {
+     "stored_nonzero_values": 6246297,
+     "noninteger_nonzero_values": 0,
+     "share_integer_of_stored_nonzero": 1.0,
+     "maximum": 2895.0,
+     "is_counts_by_rule": true
+    }
+   },
+   "monocyte": {
+    "cells_fetched": 5000,
+    "fetched_cells_with_the_requested_cell_type": 5000,
+    "all_carry_the_requested_cell_type": true,
+    "cells_in_hca_download_stats": 5000,
+    "equal_to_hca_download_stats": true,
+    "datasets_among_fetched_cells": 37,
+    "datasets_in_hca_download_stats": 39,
+    "donors_among_fetched_cells": 439,
+    "tissue_general_top5": {
+     "liver": 1343,
+     "blood": 1225,
+     "lung": 1105,
+     "eye": 395,
+     "respiratory system": 283
+    },
+    "assay_top5": {
+     "10x 3' v3": 2369,
+     "10x 3' v2": 1539,
+     "microwell-seq": 541,
+     "10x 5' v2": 278,
+     "10x 5' transcription profiling": 151
+    },
+    "is_primary_data_all_true": true,
+    "any_tabula_sapiens_dataset": false,
+    "sample_drawn": true,
+    "filters": {
+     "census_cells_matching_the_value_filter": 224243,
+     "after_adult_filter": 142449,
+     "tabula_sapiens_cells_removed": 25753,
+     "after_tabula_sapiens_exclusion": 116696,
+     "subsampled_to": 5000
+    },
+    "obs_query": {
+     "value_filter": "cell_type == 'monocyte' and is_primary_data == True and disease == 'normal'",
+     "rows": 224243,
+     "default_index_is_0_to_n_minus_1": true,
+     "rows_where_row_position_equals_soma_joinid": 0,
+     "soma_joinid_min": 249799,
+     "soma_joinid_max": 156207825,
+     "soma_joinid_ascending": true
+    },
+    "fetch": {
+     "requested": 5000,
+     "returned": 5000,
+     "returned_ids_equal_requested_in_order": true,
+     "soma_joinid_min": 250126,
+     "soma_joinid_max": 124946959,
+     "X_name": "raw (the library default; the script passes none)",
+     "seconds": 892.9
+    },
+    "counts_check": {
+     "stored_nonzero_values": 7287487,
+     "noninteger_nonzero_values": 0,
+     "share_integer_of_stored_nonzero": 1.0,
+     "maximum": 5794.0,
+     "is_counts_by_rule": true
+    }
+   },
+   "myeloid dendritic cell": {
+    "cells_fetched": 1347,
+    "fetched_cells_with_the_requested_cell_type": 1347,
+    "all_carry_the_requested_cell_type": true,
+    "cells_in_hca_download_stats": 1347,
+    "equal_to_hca_download_stats": true,
+    "datasets_among_fetched_cells": 5,
+    "datasets_in_hca_download_stats": 5,
+    "donors_among_fetched_cells": 113,
+    "tissue_general_top5": {
+     "blood": 587,
+     "breast": 455,
+     "kidney": 305
+    },
+    "assay_top5": {
+     "10x 3' v3": 875,
+     "10x 5' v1": 226,
+     "10x 3' transcription profiling": 125,
+     "10x multiome": 79,
+     "10x 3' v2": 42
+    },
+    "is_primary_data_all_true": true,
+    "any_tabula_sapiens_dataset": false,
+    "sample_drawn": false,
+    "filters": {
+     "census_cells_matching_the_value_filter": 5527,
+     "after_adult_filter": 1918,
+     "tabula_sapiens_cells_removed": 571,
+     "after_tabula_sapiens_exclusion": 1347,
+     "subsampled_to": null
+    },
+    "obs_query": {
+     "value_filter": "cell_type == 'myeloid dendritic cell' and is_primary_data == True and disease == 'normal'",
+     "rows": 5527,
+     "default_index_is_0_to_n_minus_1": true,
+     "rows_where_row_position_equals_soma_joinid": 0,
+     "soma_joinid_min": 4987261,
+     "soma_joinid_max": 156185841,
+     "soma_joinid_ascending": true
+    },
+    "fetch": {
+     "requested": 1347,
+     "returned": 1347,
+     "returned_ids_equal_requested_in_order": true,
+     "soma_joinid_min": 4987261,
+     "soma_joinid_max": 90237185,
+     "X_name": "raw (the library default; the script passes none)",
+     "seconds": 145.6
+    },
+    "counts_check": {
+     "stored_nonzero_values": 1979127,
+     "noninteger_nonzero_values": 0,
+     "share_integer_of_stored_nonzero": 1.0,
+     "maximum": 3917.0,
+     "is_counts_by_rule": true
+    }
+   },
+   "natural killer cell": {
+    "cells_fetched": 5000,
+    "fetched_cells_with_the_requested_cell_type": 5000,
+    "all_carry_the_requested_cell_type": true,
+    "cells_in_hca_download_stats": 5000,
+    "equal_to_hca_download_stats": true,
+    "datasets_among_fetched_cells": 79,
+    "datasets_in_hca_download_stats": 133,
+    "donors_among_fetched_cells": 1335,
+    "tissue_general_top5": {
+     "blood": 3422,
+     "lymph node": 435,
+     "liver": 371,
+     "lung": 305,
+     "eye": 79
+    },
+    "assay_top5": {
+     "10x 3' v2": 2249,
+     "10x 3' v3": 1289,
+     "10x 5' v2": 470,
+     "ScaleBio single cell RNA sequencing": 449,
+     "10x 5' transcription profiling": 217
+    },
+    "is_primary_data_all_true": true,
+    "any_tabula_sapiens_dataset": false,
+    "sample_drawn": true,
+    "filters": {
+     "census_cells_matching_the_value_filter": 727436,
+     "after_adult_filter": 541903,
+     "tabula_sapiens_cells_removed": 14231,
+     "after_tabula_sapiens_exclusion": 527672,
+     "subsampled_to": 5000
+    },
+    "obs_query": {
+     "value_filter": "cell_type == 'natural killer cell' and is_primary_data == True and disease == 'normal'",
+     "rows": 727436,
+     "default_index_is_0_to_n_minus_1": true,
+     "rows_where_row_position_equals_soma_joinid": 0,
+     "soma_joinid_min": 13949,
+     "soma_joinid_max": 156208849,
+     "soma_joinid_ascending": true
+    },
+    "fetch": {
+     "requested": 5000,
+     "returned": 5000,
+     "returned_ids_equal_requested_in_order": true,
+     "soma_joinid_min": 300184,
+     "soma_joinid_max": 150339044,
+     "X_name": "raw (the library default; the script passes none)",
+     "seconds": 1713.2
+    },
+    "counts_check": {
+     "stored_nonzero_values": 6576951,
+     "noninteger_nonzero_values": 0,
+     "share_integer_of_stored_nonzero": 1.0,
+     "maximum": 92101.0,
+     "is_counts_by_rule": true
+    }
+   },
+   "neutrophil": {
+    "cells_fetched": 5000,
+    "fetched_cells_with_the_requested_cell_type": 5000,
+    "all_carry_the_requested_cell_type": true,
+    "cells_in_hca_download_stats": 5000,
+    "equal_to_hca_download_stats": true,
+    "datasets_among_fetched_cells": 20,
+    "datasets_in_hca_download_stats": 17,
+    "donors_among_fetched_cells": 142,
+    "tissue_general_top5": {
+     "liver": 2463,
+     "bone marrow": 624,
+     "respiratory system": 508,
+     "lung": 414,
+     "spleen": 227
+    },
+    "assay_top5": {
+     "10x 3' v3": 1546,
+     "BD Rhapsody Whole Transcriptome Analysis": 1524,
+     "microwell-seq": 1336,
+     "10x 3' v2": 444,
+     "Seq-Well": 102
+    },
+    "is_primary_data_all_true": true,
+    "any_tabula_sapiens_dataset": false,
+    "sample_drawn": true,
+    "filters": {
+     "census_cells_matching_the_value_filter": 122079,
+     "after_adult_filter": 105531,
+     "tabula_sapiens_cells_removed": 69539,
+     "after_tabula_sapiens_exclusion": 35992,
+     "subsampled_to": 5000
+    },
+    "obs_query": {
+     "value_filter": "cell_type == 'neutrophil' and is_primary_data == True and disease == 'normal'",
+     "rows": 122079,
+     "default_index_is_0_to_n_minus_1": true,
+     "rows_where_row_position_equals_soma_joinid": 0,
+     "soma_joinid_min": 2737688,
+     "soma_joinid_max": 156208859,
+     "soma_joinid_ascending": true
+    },
+    "fetch": {
+     "requested": 5000,
+     "returned": 5000,
+     "returned_ids_equal_requested_in_order": true,
+     "soma_joinid_min": 3157009,
+     "soma_joinid_max": 124946625,
+     "X_name": "raw (the library default; the script passes none)",
+     "seconds": 374.4
+    },
+    "counts_check": {
+     "stored_nonzero_values": 3340474,
+     "noninteger_nonzero_values": 0,
+     "share_integer_of_stored_nonzero": 1.0,
+     "maximum": 20557.0,
+     "is_counts_by_rule": true
+    }
+   },
+   "pancreatic acinar cell": {
+    "cells_fetched": 5000,
+    "fetched_cells_with_the_requested_cell_type": 5000,
+    "all_carry_the_requested_cell_type": true,
+    "cells_in_hca_download_stats": 5000,
+    "equal_to_hca_download_stats": true,
+    "datasets_among_fetched_cells": 4,
+    "datasets_in_hca_download_stats": 30,
+    "donors_among_fetched_cells": 35,
+    "tissue_general_top5": {
+     "pancreas": 5000
+    },
+    "assay_top5": {
+     "10x 3' v2": 4744,
+     "10x 3' v3": 236,
+     "CEL-seq2": 20
+    },
+    "is_primary_data_all_true": true,
+    "any_tabula_sapiens_dataset": false,
+    "sample_drawn": true,
+    "filters": {
+     "census_cells_matching_the_value_filter": 80164,
+     "after_adult_filter": 72688,
+     "tabula_sapiens_cells_removed": 5482,
+     "after_tabula_sapiens_exclusion": 67206,
+     "subsampled_to": 5000
+    },
+    "obs_query": {
+     "value_filter": "cell_type == 'pancreatic acinar cell' and is_primary_data == True and disease == 'normal'",
+     "rows": 80164,
+     "default_index_is_0_to_n_minus_1": true,
+     "rows_where_row_position_equals_soma_joinid": 0,
+     "soma_joinid_min": 467953,
+     "soma_joinid_max": 156158582,
+     "soma_joinid_ascending": true
+    },
+    "fetch": {
+     "requested": 5000,
+     "returned": 5000,
+     "returned_ids_equal_requested_in_order": true,
+     "soma_joinid_min": 467954,
+     "soma_joinid_max": 79774181,
+     "X_name": "raw (the library default; the script passes none)",
+     "seconds": 162.0
+    },
+    "counts_check": {
+     "stored_nonzero_values": 4177922,
+     "noninteger_nonzero_values": 0,
+     "share_integer_of_stored_nonzero": 1.0,
+     "maximum": 34195.0,
+     "is_counts_by_rule": true
+    }
+   },
+   "pancreatic ductal cell": {
+    "cells_fetched": 5000,
+    "fetched_cells_with_the_requested_cell_type": 5000,
+    "all_carry_the_requested_cell_type": true,
+    "cells_in_hca_download_stats": 5000,
+    "equal_to_hca_download_stats": true,
+    "datasets_among_fetched_cells": 5,
+    "datasets_in_hca_download_stats": 11,
+    "donors_among_fetched_cells": 42,
+    "tissue_general_top5": {
+     "pancreas": 5000
+    },
+    "assay_top5": {
+     "10x 3' v2": 4084,
+     "10x 3' v3": 813,
+     "Smart-seq2": 52,
+     "CEL-seq2": 51
+    },
+    "is_primary_data_all_true": true,
+    "any_tabula_sapiens_dataset": false,
+    "sample_drawn": true,
+    "filters": {
+     "census_cells_matching_the_value_filter": 44958,
+     "after_adult_filter": 28355,
+     "tabula_sapiens_cells_removed": 2721,
+     "after_tabula_sapiens_exclusion": 25634,
+     "subsampled_to": 5000
+    },
+    "obs_query": {
+     "value_filter": "cell_type == 'pancreatic ductal cell' and is_primary_data == True and disease == 'normal'",
+     "rows": 44958,
+     "default_index_is_0_to_n_minus_1": true,
+     "rows_where_row_position_equals_soma_joinid": 0,
+     "soma_joinid_min": 186561,
+     "soma_joinid_max": 156129063,
+     "soma_joinid_ascending": true
+    },
+    "fetch": {
+     "requested": 5000,
+     "returned": 5000,
+     "returned_ids_equal_requested_in_order": true,
+     "soma_joinid_min": 186642,
+     "soma_joinid_max": 79774481,
+     "X_name": "raw (the library default; the script passes none)",
+     "seconds": 394.2
+    },
+    "counts_check": {
+     "stored_nonzero_values": 8306023,
+     "noninteger_nonzero_values": 0,
+     "share_integer_of_stored_nonzero": 1.0,
+     "maximum": 33755.0,
+     "is_counts_by_rule": true
+    }
+   },
+   "smooth muscle cell": {
+    "cells_fetched": 5000,
+    "fetched_cells_with_the_requested_cell_type": 5000,
+    "all_carry_the_requested_cell_type": true,
+    "cells_in_hca_download_stats": 5000,
+    "equal_to_hca_download_stats": true,
+    "datasets_among_fetched_cells": 32,
+    "datasets_in_hca_download_stats": 33,
+    "donors_among_fetched_cells": 307,
+    "tissue_general_top5": {
+     "musculature": 777,
+     "heart": 757,
+     "fallopian tube": 740,
+     "uterus": 700,
+     "adipose tissue": 485
+    },
+    "assay_top5": {
+     "10x 3' v3": 2365,
+     "microwell-seq": 1605,
+     "10x 3' v2": 637,
+     "10x 5' v1": 249,
+     "10x multiome": 97
+    },
+    "is_primary_data_all_true": true,
+    "any_tabula_sapiens_dataset": false,
+    "sample_drawn": true,
+    "filters": {
+     "census_cells_matching_the_value_filter": 149741,
+     "after_adult_filter": 80348,
+     "tabula_sapiens_cells_removed": 18425,
+     "after_tabula_sapiens_exclusion": 61923,
+     "subsampled_to": 5000
+    },
+    "obs_query": {
+     "value_filter": "cell_type == 'smooth muscle cell' and is_primary_data == True and disease == 'normal'",
+     "rows": 149741,
+     "default_index_is_0_to_n_minus_1": true,
+     "rows_where_row_position_equals_soma_joinid": 0,
+     "soma_joinid_min": 1300478,
+     "soma_joinid_max": 156208906,
+     "soma_joinid_ascending": true
+    },
+    "fetch": {
+     "requested": 5000,
+     "returned": 5000,
+     "returned_ids_equal_requested_in_order": true,
+     "soma_joinid_min": 1300478,
+     "soma_joinid_max": 151886864,
+     "X_name": "raw (the library default; the script passes none)",
+     "seconds": 1093.9
+    },
+    "counts_check": {
+     "stored_nonzero_values": 6615002,
+     "noninteger_nonzero_values": 0,
+     "share_integer_of_stored_nonzero": 1.0,
+     "maximum": 4129.0,
+     "is_counts_by_rule": true
+    }
+   },
+   "stromal cell": {
+    "cells_fetched": 5000,
+    "fetched_cells_with_the_requested_cell_type": 5000,
+    "all_carry_the_requested_cell_type": true,
+    "cells_in_hca_download_stats": 5000,
+    "equal_to_hca_download_stats": true,
+    "datasets_among_fetched_cells": 9,
+    "datasets_in_hca_download_stats": 51,
+    "donors_among_fetched_cells": 68,
+    "tissue_general_top5": {
+     "fallopian tube": 2291,
+     "ovary": 2092,
+     "omentum": 182,
+     "stomach": 133,
+     "lung": 105
+    },
+    "assay_top5": {
+     "10x 3' v3": 4319,
+     "microwell-seq": 476,
+     "Drop-seq": 197,
+     "10x 3' v2": 7,
+     "10x 5' v1": 1
+    },
+    "is_primary_data_all_true": true,
+    "any_tabula_sapiens_dataset": false,
+    "sample_drawn": true,
+    "filters": {
+     "census_cells_matching_the_value_filter": 488551,
+     "after_adult_filter": 136733,
+     "tabula_sapiens_cells_removed": 3458,
+     "after_tabula_sapiens_exclusion": 133275,
+     "subsampled_to": 5000
+    },
+    "obs_query": {
+     "value_filter": "cell_type == 'stromal cell' and is_primary_data == True and disease == 'normal'",
+     "rows": 488551,
+     "default_index_is_0_to_n_minus_1": true,
+     "rows_where_row_position_equals_soma_joinid": 0,
+     "soma_joinid_min": 3209290,
+     "soma_joinid_max": 156086970,
+     "soma_joinid_ascending": true
+    },
+    "fetch": {
+     "requested": 5000,
+     "returned": 5000,
+     "returned_ids_equal_requested_in_order": true,
+     "soma_joinid_min": 4752482,
+     "soma_joinid_max": 142940051,
+     "X_name": "raw (the library default; the script passes none)",
+     "seconds": 472.7
+    },
+    "counts_check": {
+     "stored_nonzero_values": 7466324,
+     "noninteger_nonzero_values": 0,
+     "share_integer_of_stored_nonzero": 1.0,
+     "maximum": 2970.0,
+     "is_counts_by_rule": true
+    }
+   }
+  },
+  "download_stats_as_the_script_writes_them": {
+   "B cell": {
+    "n_cells": 5000,
+    "n_datasets": 81,
+    "status": "PASS"
+   },
+   "CD4-positive, alpha-beta T cell": {
+    "n_cells": 5000,
+    "n_datasets": 36,
+    "status": "PASS"
+   },
+   "CD8-positive, alpha-beta T cell": {
+    "n_cells": 5000,
+    "n_datasets": 16,
+    "status": "PASS"
+   },
+   "T cell": {
+    "n_cells": 5000,
+    "n_datasets": 66,
+    "status": "PASS"
+   },
+   "basal cell": {
+    "n_cells": 5000,
+    "n_datasets": 17,
+    "status": "PASS"
+   },
+   "endothelial cell": {
+    "n_cells": 5000,
+    "n_datasets": 124,
+    "status": "PASS"
+   },
+   "enterocyte of epithelium of large intestine": {
+    "n_cells": 2016,
+    "n_datasets": 1,
+    "status": "PASS"
+   },
+   "epithelial cell": {
+    "n_cells": 5000,
+    "n_datasets": 15,
+    "status": "PASS"
+   },
+   "fibroblast": {
+    "n_cells": 5000,
+    "n_datasets": 81,
+    "status": "PASS"
+   },
+   "granulocyte": {
+    "n_cells": 539,
+    "n_datasets": 8,
+    "status": "PASS"
+   },
+   "hematopoietic precursor cell": {
+    "n_cells": 5000,
+    "n_datasets": 9,
+    "status": "PASS"
+   },
+   "hepatocyte": {
+    "n_cells": 15358,
+    "n_datasets": 5,
+    "status": "PASS"
+   },
+   "luminal epithelial cell of mammary gland": {
+    "n_cells": 5000,
+    "n_datasets": 3,
+    "status": "PASS"
+   },
+   "macrophage": {
+    "n_cells": 5000,
+    "n_datasets": 57,
+    "status": "PASS"
+   },
+   "mesenchymal stem cell": {
+    "n_cells": 5000,
+    "n_datasets": 4,
+    "status": "PASS"
+   },
+   "monocyte": {
+    "n_cells": 5000,
+    "n_datasets": 37,
+    "status": "PASS"
+   },
+   "myeloid dendritic cell": {
+    "n_cells": 1347,
+    "n_datasets": 5,
+    "status": "PASS"
+   },
+   "natural killer cell": {
+    "n_cells": 5000,
+    "n_datasets": 79,
+    "status": "PASS"
+   },
+   "neutrophil": {
+    "n_cells": 5000,
+    "n_datasets": 20,
+    "status": "PASS"
+   },
+   "pancreatic acinar cell": {
+    "n_cells": 5000,
+    "n_datasets": 4,
+    "status": "PASS"
+   },
+   "pancreatic ductal cell": {
+    "n_cells": 5000,
+    "n_datasets": 5,
+    "status": "PASS"
+   },
+   "smooth muscle cell": {
+    "n_cells": 5000,
+    "n_datasets": 32,
+    "status": "PASS"
+   },
+   "stromal cell": {
+    "n_cells": 5000,
+    "n_datasets": 9,
+    "status": "PASS"
+   }
+  },
+  "centroids": {
+   "path": "analysis/redteam/revision/rv9_hca_centroids_corrected.csv",
+   "shape": [
+    23,
+    16959
+   ],
+   "sha256": "a215a068ad34835fd78cfcbfeb95ff4e807f5327d5f308cb055183a92615e0a5"
+  },
+  "marker_table_six_types": {
+   "genes": {
+    "ALB": "ENSG00000163631",
+    "APOA1": "ENSG00000118137",
+    "CD79A": "ENSG00000105369",
+    "MS4A1": "ENSG00000156738",
+    "CD3E": "ENSG00000198851",
+    "CD4": "ENSG00000010610",
+    "CD8A": "ENSG00000153563",
+    "PECAM1": "ENSG00000261371",
+    "VWF": "ENSG00000110799",
+    "C1QA": "ENSG00000173372",
+    "PTPRC": "ENSG00000081237"
+   },
+   "corrected_hca_centroids": {
+    "B cell": {
+     "ALB": 0.0335,
+     "APOA1": 0.032,
+     "CD79A": 1.9439,
+     "MS4A1": 2.5645,
+     "CD3E": 0.055,
+     "CD4": 0.0207,
+     "CD8A": 0.0187,
+     "PECAM1": 0.1372,
+     "VWF": 0.0085,
+     "C1QA": 0.0187,
+     "PTPRC": 1.8883
+    },
+    "CD4-positive, alpha-beta T cell": {
+     "ALB": 0.0246,
+     "APOA1": 0.0236,
+     "CD79A": 0.0726,
+     "MS4A1": 0.0446,
+     "CD3E": 1.5321,
+     "CD4": 0.2559,
+     "CD8A": 0.0912,
+     "PECAM1": 0.0285,
+     "VWF": 0.001,
+     "C1QA": 0.0164,
+     "PTPRC": 1.9152
+    },
+    "CD8-positive, alpha-beta T cell": {
+     "ALB": 0.0483,
+     "APOA1": 0.0528,
+     "CD79A": 0.0569,
+     "MS4A1": 0.0487,
+     "CD3E": 2.0343,
+     "CD4": 0.0369,
+     "CD8A": 1.2446,
+     "PECAM1": 0.1632,
+     "VWF": 0.0014,
+     "C1QA": 0.0158,
+     "PTPRC": 2.2665
+    },
+    "endothelial cell": {
+     "ALB": 0.029,
+     "APOA1": 0.0166,
+     "CD79A": 0.0053,
+     "MS4A1": 0.0041,
+     "CD3E": 0.0067,
+     "CD4": 0.0358,
+     "CD8A": 0.0072,
+     "PECAM1": 1.6164,
+     "VWF": 1.691,
+     "C1QA": 0.0739,
+     "PTPRC": 0.0543
+    },
+    "hepatocyte": {
+     "ALB": 4.4404,
+     "APOA1": 2.7697,
+     "CD79A": 0.0023,
+     "MS4A1": 0.0019,
+     "CD3E": 0.012,
+     "CD4": 0.051,
+     "CD8A": 0.0077,
+     "PECAM1": 0.0282,
+     "VWF": 0.0476,
+     "C1QA": 0.1459,
+     "PTPRC": 0.0572
+    },
+    "macrophage": {
+     "ALB": 0.0446,
+     "APOA1": 0.0236,
+     "CD79A": 0.0273,
+     "MS4A1": 0.0038,
+     "CD3E": 0.0089,
+     "CD4": 0.4589,
+     "CD8A": 0.0042,
+     "PECAM1": 0.6091,
+     "VWF": 0.0389,
+     "C1QA": 1.8347,
+     "PTPRC": 1.286
+    }
+   }
+  }
+ },
+ "step2_mca": {
+  "downloads": [
+   {
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE108nnn/GSE108097/suppl/GSE108097_MCA_Figure2_BatchRemoved_dge.txt.tar.gz",
+    "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv9/downloads/geo/GSE108097_MCA_Figure2_BatchRemoved_dge.txt.tar.gz",
+    "bytes": 64141421,
+    "sha256": "286ceb685c05889811ce89aa3acd83ce32c7aa94f1061230e2d49d682cfdbf58",
+    "head_response": {
+     "last-modified": "Wed, 14 Feb 2018 21:45:38 GMT",
+     "content-length": "64141421",
+     "content-type": "application/x-gzip"
+    },
+    "started": "2026-11-20 05:55:21 EST",
+    "seconds": 17.4,
+    "finished": "2026-11-20 05:55:38 EST",
+    "note": "GEO_DGE_URL of scripts/12_t1a_mca_download.py",
+    "bytes_equal_content_length": true
+   },
+   {
+    "url": "https://ndownloader.figshare.com/files/11083451",
+    "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv9/downloads/figshare/MCA_CellAssignments.csv",
+    "bytes": 40592809,
+    "sha256": "b0f4e456c28864b61fdd32863f4adca06cd988151f72f8cc66e5615ececa0cd5",
+    "head_response": {
+     "content-type": "text/plain;charset=UTF-8",
+     "content-length": "0"
+    },
+    "started": "2026-11-20 05:55:39 EST",
+    "seconds": 2.6,
+    "finished": "2026-11-20 05:55:41 EST",
+    "note": "FigShare dataset 5435866 (10.6084/m9.figshare.5435866.v8), file MCA_CellAssignments.csv; md5 in the FigShare record add9e5098d965ba8d799e29cbee5a1bd, size in the record 40592809",
+    "bytes_equal_content_length": false
+   }
+  ],
+  "text_file": {
+   "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv9/mca/raw_downloads/Figure2-batch-removed.txt",
+   "bytes": 3101475559,
+   "sha256": "e52199621372ebed302b2d68be9d671239d57eef9fd254ac1546447a977261e2",
+   "tar_members": [
+    {
+     "name": "Figure2-batch-removed.txt",
+     "size": 3101475559,
+     "is_file": true
+    }
+   ]
+  },
+  "counts_gate": {
+   "whole_file": {
+    "matrix": "every value of Figure2-batch-removed.txt (all genes x all cells)",
+    "stored_values_tested": 1549122721,
+    "stored_nonzero_values": 49485077,
+    "noninteger_nonzero_values": 0,
+    "share_integer_of_stored_nonzero": 1.0,
+    "maximum": 581.0,
+    "minimum_nonzero": 1.0,
+    "negative_values": 0,
+    "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+    "is_counts_by_rule": true
+   },
+   "parsed_matrix": {
+    "matrix": "the parsed matrix: the cells scripts/12 keeps x the ortholog genes it keeps, before normalization",
+    "stored_values_tested": 352173535,
+    "stored_nonzero_values": 15198057,
+    "noninteger_nonzero_values": 0,
+    "share_integer_of_stored_nonzero": 1.0,
+    "maximum": 504.0,
+    "minimum_nonzero": 1.0,
+    "negative_values": 0,
+    "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+    "is_counts_by_rule": true
+   },
+   "gene_rows_in_file": 25133,
+   "cells_in_file": 61637,
+   "gene_rows_kept": 14819,
+   "cells_kept": 23765,
+   "per_cell_total_of_parsed_matrix_percentiles_min_25_50_75_max": [
+    210.0,
+    652.0,
+    825.0,
+    1190.0,
+    9911.0
+   ]
+  },
+  "gate_passed": true,
+  "type_mapping_entries": 264,
+  "cell_assignment_rows": 270848,
+  "cells_parsed_by_phase_1b": 23765,
+  "cells_parsed_by_type": {
+   "stromal cell": 6144,
+   "macrophage": 2405,
+   "B cell": 2047,
+   "T cell": 1984,
+   "mesenchymal stem cell": 1677,
+   "endothelial cell": 1464,
+   "epithelial cell": 1248,
+   "neutrophil": 1128,
+   "hematopoietic precursor cell": 1022,
+   "myeloid dendritic cell": 903,
+   "luminal epithelial cell of mammary gland": 794,
+   "enterocyte of epithelium of large intestine": 713,
+   "natural killer cell": 329,
+   "monocyte": 323,
+   "CD8-positive, alpha-beta T cell": 306,
+   "smooth muscle cell": 278,
+   "pancreatic acinar cell": 272,
+   "pancreatic ductal cell": 236,
+   "basal cell": 195,
+   "granulocyte": 123,
+   "hepatocyte": 104,
+   "fibroblast": 70
+  },
+  "rescue_stats": {
+   "cd4_marker_present": true,
+   "cd8a_marker_present": true,
+   "cd8b_marker_present": false,
+   "n_generic_t_cells": 1984,
+   "n_classified_cd4": 136,
+   "n_classified_cd8": 713,
+   "n_ambiguous_both": 157,
+   "n_neither": 978
+  },
+  "final_n_cells": 22002,
+  "final_n_genes": 16959,
+  "final_types": [
+   "B cell",
+   "CD8-positive, alpha-beta T cell",
+   "endothelial cell",
+   "enterocyte of epithelium of large intestine",
+   "epithelial cell",
+   "hematopoietic precursor cell",
+   "luminal epithelial cell of mammary gland",
+   "macrophage",
+   "mesenchymal stem cell",
+   "monocyte",
+   "myeloid dendritic cell",
+   "natural killer cell",
+   "neutrophil",
+   "pancreatic acinar cell",
+   "pancreatic ductal cell",
+   "smooth muscle cell",
+   "stromal cell"
+  ],
+  "excluded_types": [
+   "T cell",
+   "basal cell",
+   "fibroblast",
+   "granulocyte",
+   "hepatocyte",
+   "CD4-positive, alpha-beta T cell"
+  ],
+  "per_type_counts": {
+   "B cell": 2047,
+   "CD8-positive, alpha-beta T cell": 1019,
+   "endothelial cell": 1464,
+   "enterocyte of epithelium of large intestine": 713,
+   "epithelial cell": 1248,
+   "hematopoietic precursor cell": 1022,
+   "luminal epithelial cell of mammary gland": 794,
+   "macrophage": 2405,
+   "mesenchymal stem cell": 1677,
+   "monocyte": 323,
+   "myeloid dendritic cell": 903,
+   "natural killer cell": 329,
+   "neutrophil": 1128,
+   "pancreatic acinar cell": 272,
+   "pancreatic ductal cell": 236,
+   "smooth muscle cell": 278,
+   "stromal cell": 6144
+  },
+  "deposited_mca_download_stats": {
+   "rescue_stats": {
+    "cd4_marker_present": true,
+    "cd8a_marker_present": true,
+    "cd8b_marker_present": false,
+    "n_generic_t_cells": 1984,
+    "n_classified_cd4": 136,
+    "n_classified_cd8": 713,
+    "n_ambiguous_both": 157,
+    "n_neither": 978
+   },
+   "final_n_cells": 22002,
+   "final_n_genes": 16959,
+   "final_n_types": 17,
+   "final_types": [
+    "B cell",
+    "CD8-positive, alpha-beta T cell",
+    "endothelial cell",
+    "enterocyte of epithelium of large intestine",
+    "epithelial cell",
+    "hematopoietic precursor cell",
+    "luminal epithelial cell of mammary gland",
+    "macrophage",
+    "mesenchymal stem cell",
+    "monocyte",
+    "myeloid dendritic cell",
+    "natural killer cell",
+    "neutrophil",
+    "pancreatic acinar cell",
+    "pancreatic ductal cell",
+    "smooth muscle cell",
+    "stromal cell"
+   ],
+   "excluded_types": [
+    "T cell",
+    "basal cell",
+    "fibroblast",
+    "granulocyte",
+    "hepatocyte",
+    "CD4-positive, alpha-beta T cell"
+   ],
+   "download_stats": {
+    "source": "GSE108097_MCA_Figure2_BatchRemoved_dge.txt",
+    "excluded_tissues": []
+   },
+   "cd4_included": false,
+   "per_type_counts": {
+    "B cell": 2047,
+    "CD8-positive, alpha-beta T cell": 1019,
+    "endothelial cell": 1464,
+    "enterocyte of epithelium of large intestine": 713,
+    "epithelial cell": 1248,
+    "hematopoietic precursor cell": 1022,
+    "luminal epithelial cell of mammary gland": 794,
+    "macrophage": 2405,
+    "mesenchymal stem cell": 1677,
+    "monocyte": 323,
+    "myeloid dendritic cell": 903,
+    "natural killer cell": 329,
+    "neutrophil": 1128,
+    "pancreatic acinar cell": 272,
+    "pancreatic ductal cell": 236,
+    "smooth muscle cell": 278,
+    "stromal cell": 6144
+   }
+  },
+  "same_as_deposited_stats": {
+   "final_n_cells": true,
+   "final_types": true,
+   "per_type_counts": true,
+   "rescue_stats": true,
+   "excluded_types": true
+  },
+  "seconds": 102.5,
+  "peak_rss_bytes": 6545145856
+ },
+ "step3_tabula": {
+  "selection": {
+   "census_version": "2025-11-08",
+   "shared_project_names": [
+    "B cells",
+    "CD4+ T cells",
+    "CD8+ T cells",
+    "Endothelial cells",
+    "Hepatocytes",
+    "Macrophages"
+   ],
+   "human": {
+    "organism": "Homo sapiens",
+    "collection_dataset_ids": 35,
+    "value_filter_characters": 1612,
+    "cell_type_names": [
+     "B cell",
+     "CD4-positive, alpha-beta T cell",
+     "CD8-positive, alpha-beta T cell",
+     "endothelial cell",
+     "hepatocyte",
+     "macrophage"
+    ],
+    "obs_rows_matching_filter": 398091,
+    "obs_joinids_ascending": true,
+    "cells_per_type_matching": {
+     "B cell": 114495,
+     "CD4-positive, alpha-beta T cell": 97130,
+     "CD8-positive, alpha-beta T cell": 76277,
+     "endothelial cell": 33703,
+     "hepatocyte": 7414,
+     "macrophage": 69072
+    },
+    "selected_total": 12000,
+    "selected_per_type": {
+     "B cell": 2000,
+     "CD4-positive, alpha-beta T cell": 2000,
+     "CD8-positive, alpha-beta T cell": 2000,
+     "endothelial cell": 2000,
+     "hepatocyte": 2000,
+     "macrophage": 2000
+    },
+    "subsample_log": [
+     "Subsampling to \u22642,000 cells per type (seed=42)...",
+     "    B cell: 114,495 \u2192 2,000 (subsampled)",
+     "    CD4-positive, alpha-beta T cell: 97,130 \u2192 2,000 (subsampled)",
+     "    CD8-positive, alpha-beta T cell: 76,277 \u2192 2,000 (subsampled)",
+     "    endothelial cell: 33,703 \u2192 2,000 (subsampled)",
+     "    hepatocyte: 7,414 \u2192 2,000 (subsampled)",
+     "    macrophage: 69,072 \u2192 2,000 (subsampled)"
+    ],
+    "census_var_rows": 61497,
+    "obs_read_seconds": 16.2
+   },
+   "mouse": {
+    "organism": "Mus musculus",
+    "collection_dataset_ids": 42,
+    "value_filter_characters": 1892,
+    "cell_type_names": [
+     "B cell",
+     "CD4-positive, alpha-beta T cell",
+     "CD8-positive, alpha-beta T cell",
+     "endothelial cell",
+     "hepatocyte",
+     "macrophage"
+    ],
+    "obs_rows_matching_filter": 68554,
+    "obs_joinids_ascending": true,
+    "cells_per_type_matching": {
+     "B cell": 36349,
+     "CD4-positive, alpha-beta T cell": 1721,
+     "CD8-positive, alpha-beta T cell": 1940,
+     "endothelial cell": 14822,
+     "hepatocyte": 4091,
+     "macrophage": 9631
+    },
+    "selected_total": 11661,
+    "selected_per_type": {
+     "B cell": 2000,
+     "CD4-positive, alpha-beta T cell": 1721,
+     "CD8-positive, alpha-beta T cell": 1940,
+     "endothelial cell": 2000,
+     "hepatocyte": 2000,
+     "macrophage": 2000
+    },
+    "subsample_log": [
+     "Subsampling to \u22642,000 cells per type (seed=42)...",
+     "    B cell: 36,349 \u2192 2,000 (subsampled)",
+     "    CD4-positive, alpha-beta T cell: 1,721 (kept all)",
+     "    CD8-positive, alpha-beta T cell: 1,940 (kept all)",
+     "    endothelial cell: 14,822 \u2192 2,000 (subsampled)",
+     "    hepatocyte: 4,091 \u2192 2,000 (subsampled)",
+     "    macrophage: 9,631 \u2192 2,000 (subsampled)"
+    ],
+    "census_var_rows": 53384,
+    "obs_read_seconds": 16.8
+   }
+  },
+  "counts_check": {
+   "human": {
+    "matrix": "Census X['raw'] of the selected human Tabula cells, all genes",
+    "stored_values_tested": 36780953,
+    "stored_nonzero_values": 36780953,
+    "noninteger_nonzero_values": 0,
+    "share_integer_of_stored_nonzero": 1.0,
+    "maximum": 928762.0,
+    "minimum_nonzero": 1.0,
+    "negative_values": 0,
+    "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+    "is_counts_by_rule": true
+   },
+   "mouse": {
+    "matrix": "Census X['raw'] of the selected mouse Tabula cells, all genes",
+    "stored_values_tested": 21366126,
+    "stored_nonzero_values": 21366126,
+    "noninteger_nonzero_values": 0,
+    "share_integer_of_stored_nonzero": 1.0,
+    "maximum": 1084135.0,
+    "minimum_nonzero": 1.0,
+    "negative_values": 0,
+    "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+    "is_counts_by_rule": true
+   }
+  },
+  "aligned": {
+   "human_shape": [
+    12000,
+    16959
+   ],
+   "mouse_shape": [
+    11661,
+    16959
+   ],
+   "var_names_equal_the_16959_deposited_genes_in_order": true,
+   "gate_cells_pass": true,
+   "gate_genes_pass": true
+  },
+  "centroid_gate": {
+   "human": {
+    "deposited_table": "output/phase2/centroids_human.csv",
+    "cells_before_qc": 12000,
+    "cells_after_qc": 12000,
+    "cells_per_type_after_qc": {
+     "B cell": 2000,
+     "CD4-positive, alpha-beta T cell": 2000,
+     "CD8-positive, alpha-beta T cell": 2000,
+     "endothelial cell": 2000,
+     "hepatocyte": 2000,
+     "macrophage": 2000
+    },
+    "same_types_and_genes_in_order": true,
+    "max_abs_difference": 0.0,
+    "per_type_max_abs_difference": {
+     "B cell": 0.0,
+     "CD4-positive, alpha-beta T cell": 0.0,
+     "CD8-positive, alpha-beta T cell": 0.0,
+     "endothelial cell": 0.0,
+     "hepatocyte": 0.0,
+     "macrophage": 0.0
+    },
+    "tolerance": 1e-05,
+    "passed": true
+   },
+   "mouse": {
+    "deposited_table": "output/phase2/centroids_mouse.csv",
+    "cells_before_qc": 11661,
+    "cells_after_qc": 11661,
+    "cells_per_type_after_qc": {
+     "B cell": 2000,
+     "CD4-positive, alpha-beta T cell": 1721,
+     "CD8-positive, alpha-beta T cell": 1940,
+     "endothelial cell": 2000,
+     "hepatocyte": 2000,
+     "macrophage": 2000
+    },
+    "same_types_and_genes_in_order": true,
+    "max_abs_difference": 0.0,
+    "per_type_max_abs_difference": {
+     "B cell": 0.0,
+     "CD4-positive, alpha-beta T cell": 0.0,
+     "CD8-positive, alpha-beta T cell": 0.0,
+     "endothelial cell": 0.0,
+     "hepatocyte": 0.0,
+     "macrophage": 0.0
+    },
+    "tolerance": 1e-05,
+    "passed": true
+   }
+  },
+  "gate_passed": true,
+  "peak_rss_bytes": 3234676736
+ },
+ "step4": {
+  "check_on_step3_same_types_cross_species_comparison": {
+   "deposited": 0.3165590104695723,
+   "here": 0.3165599765441293,
+   "abs_difference": 9.660745570183593e-07,
+   "tolerance": 0.001,
+   "passed": true,
+   "deposited_p": 0.0022997700229977,
+   "p_here": 0.0022997700229977
+  },
+  "mca_x_hca": {
+   "deposited": {
+    "obs_null_ratio": 1.0030533272695865,
+    "p_value": 0.5423457654234577,
+    "n_types": 17,
+    "n_components": 14,
+    "ranking_rho": 0.12009803921568628
+   },
+   "corrected": {
+    "obs_null_ratio": 0.7326589731196835,
+    "p_value": 9.999000099990002e-05,
+    "n_types": 17,
+    "n_components": 21,
+    "distance": 41.20357289961321,
+    "scaling": 1.1420922750887876,
+    "null_median": 56.238406149817806,
+    "ranking_rho": 0.46323529411764713,
+    "ranking_p": 0.061113371302034855,
+    "per_type_residuals": {
+     "B cell": {
+      "t1a_residual": 8.988342565377259,
+      "mca_cells": 2047,
+      "hca_cells": 5000
+     },
+     "CD8-positive, alpha-beta T cell": {
+      "t1a_residual": 7.171090269967064,
+      "mca_cells": 1019,
+      "hca_cells": 5000
+     },
+     "endothelial cell": {
+      "t1a_residual": 8.9077705316057,
+      "mca_cells": 1464,
+      "hca_cells": 5000
+     },
+     "enterocyte of epithelium of large intestine": {
+      "t1a_residual": 12.193024586025953,
+      "mca_cells": 713,
+      "hca_cells": 2016
+     },
+     "epithelial cell": {
+      "t1a_residual": 15.313078332022453,
+      "mca_cells": 1248,
+      "hca_cells": 5000
+     },
+     "hematopoietic precursor cell": {
+      "t1a_residual": 14.936482366130955,
+      "mca_cells": 1022,
+      "hca_cells": 5000
+     },
+     "luminal epithelial cell of mammary gland": {
+      "t1a_residual": 11.915450399065893,
+      "mca_cells": 794,
+      "hca_cells": 5000
+     },
+     "macrophage": {
+      "t1a_residual": 6.4096486667971355,
+      "mca_cells": 2405,
+      "hca_cells": 5000
+     },
+     "mesenchymal stem cell": {
+      "t1a_residual": 8.121410910555014,
+      "mca_cells": 1677,
+      "hca_cells": 5000
+     },
+     "monocyte": {
+      "t1a_residual": 6.756933050522998,
+      "mca_cells": 323,
+      "hca_cells": 5000
+     },
+     "myeloid dendritic cell": {
+      "t1a_residual": 7.607918940788556,
+      "mca_cells": 903,
+      "hca_cells": 1347
+     },
+     "natural killer cell": {
+      "t1a_residual": 5.67736433708557,
+      "mca_cells": 329,
+      "hca_cells": 5000
+     },
+     "neutrophil": {
+      "t1a_residual": 10.59151282528779,
+      "mca_cells": 1128,
+      "hca_cells": 5000
+     },
+     "pancreatic acinar cell": {
+      "t1a_residual": 12.939330771639481,
+      "mca_cells": 272,
+      "hca_cells": 5000
+     },
+     "pancreatic ductal cell": {
+      "t1a_residual": 11.722831292037728,
+      "mca_cells": 236,
+      "hca_cells": 5000
+     },
+     "smooth muscle cell": {
+      "t1a_residual": 5.327352464006517,
+      "mca_cells": 278,
+      "hca_cells": 5000
+     },
+     "stromal cell": {
+      "t1a_residual": 7.050722761872339,
+      "mca_cells": 6144,
+      "hca_cells": 5000
+     }
+    },
+    "original_6_in_replication": {
+     "count": 4,
+     "types": [
+      "B cell",
+      "CD8-positive, alpha-beta T cell",
+      "endothelial cell",
+      "macrophage"
+     ],
+     "missing": [
+      "CD4-positive, alpha-beta T cell",
+      "hepatocyte"
+     ]
+    }
+   },
+   "replicates_p_below_0.05": true
+  },
+  "within_human_control_hca_vs_tabula_sapiens": {
+   "deposited": {
+    "obs_null_ratio": 0.7280671588986555,
+    "p_value": 0.0029997000299970002,
+    "n_types": 6,
+    "pca_components": 6,
+    "distance": 14.31705629283679
+   },
+   "corrected": {
+    "obs_null_ratio": 0.27479935127241767,
+    "p_value": 9.999000099990002e-05,
+    "n_types": 6,
+    "cell_types": [
+     "B cell",
+     "CD4-positive, alpha-beta T cell",
+     "CD8-positive, alpha-beta T cell",
+     "endothelial cell",
+     "hepatocyte",
+     "macrophage"
+    ],
+    "pca_components": 6,
+    "distance": 10.477477135956683,
+    "scaling": 0.9481412774614352,
+    "null_median": 38.12773606430393,
+    "per_type_residuals": {
+     "B cell": {
+      "magnitude": 4.0916291190889185,
+      "pct_ssr": 15.250324255952158
+     },
+     "CD4-positive, alpha-beta T cell": {
+      "magnitude": 3.792290268328591,
+      "pct_ssr": 13.10055514517114
+     },
+     "CD8-positive, alpha-beta T cell": {
+      "magnitude": 4.804808775867287,
+      "pct_ssr": 21.02997578399359
+     },
+     "endothelial cell": {
+      "magnitude": 5.522317570641204,
+      "pct_ssr": 27.779812632917206
+     },
+     "hepatocyte": {
+      "magnitude": 4.323637993944869,
+      "pct_ssr": 17.028845512051532
+     },
+     "macrophage": {
+      "magnitude": 2.525590738958207,
+      "pct_ssr": 5.810486669914367
+     }
+    }
+   },
+   "replicates_p_below_0.05": true
+  },
+  "same_types_cross_species_tabula": {
+   "obs_null_ratio": 0.3165599765441293,
+   "p_value": 0.0022997700229977,
+   "n_types": 6,
+   "pca_components": 7,
+   "distance": 12.42737147942534
+  },
+  "scripts15_own_verdict": {
+   "verdict": "A_SUPPORTED",
+   "detail": "HYPOTHESIS A SUPPORTED: HCA-vs-Tabula is significant (obs/null < 0.80, p < 0.05). Human centroids are geometrically stable across independent atlases. MCA failure is technology-specific. Primary result survives \u2014 need 10x mouse replication.",
+   "decision_logic": {
+    "near_null": "obs/null >= 0.95 \u2192 Hypothesis B (Tabula idiosyncratic)",
+    "significant": "obs/null < 0.80 AND p < 0.05 \u2192 Hypothesis A (MCA sparse)",
+    "ambiguous": "otherwise \u2192 ambiguous"
+   }
+  }
+ },
+ "reading_rule": "PLAN.md, 'Rules common to RV8 to RV12', for MCA x HCA and for the within-human control separately",
+ "verdict": {
+  "mca_x_hca": "replicates (p < 0.05)",
+  "within_human_control": "replicates (p < 0.05)",
+  "contrast_within_human_clears_its_null_where_mca_x_hca_does_not": false
+ }
+}
