@@ -389,3 +389,17 @@ on all four pooled pairs, using the Fisher interval of step 3.
   this number of types, gives both intervals, and describes the ordering as reproducible without
   claiming that it measures divergence.
 The other four measures are tabulated without a rule.
+
+2026-11-20. Brief 6, amendment 1 to RV16. Written by the adviser after both sets of RV16 numbers
+were seen.
+
+Step 1 as registered did not say over which types the genes are standardized. It is fixed here:
+step 1 is computed on the types of the comparison (the 14 common types), as the 1b script and RV10
+compute every cross-atlas value. Reasons: the ordering whose reproducibility the paper reports is
+the one computed that way; and step 2 can only be computed on those types, so the two distances
+are like for like only under this reading.
+
+Under it both intervals include zero, which is the second branch. Because the other reading gives
+an interval that excludes zero in the human baseline, the second branch is tightened: the
+manuscript reports both readings with their intervals, says that the result depends on the
+standardization set, and makes no statement that a shared ordering is absent.
