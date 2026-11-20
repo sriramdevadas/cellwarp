@@ -832,3 +832,43 @@ interval [−0.731, +0.076]).
 ### Verdict
 
 **RV13: run condition met (RV10 and RV11 both changed residuals). ρ = −0.401, p = 0.080, n = 20, Fisher interval [−0.730, +0.079]: second branch of RV3's rule (interval includes zero and ρ ≤ −0.30). This value replaces RV3's −0.332, and with it −0.41, wherever it appears, including S13 row T59.**
+
+---
+
+## Summary, closing checks and commits
+
+| Item | Gate | Deposited | Corrected | Branch of the rule |
+|---|---|---|---|---|
+| RV8, Andrews | passed (72,116 of 72,116 cells; 11 of 11 labels) | obs/null 0.797, p = 0.116 | **0.656, p = 0.024**, n = 6 | Replicates. The explanation given for its non-replication is not carried over |
+| RV9, MCA × HCA | passed (human arm 114,260 of 114,260 cells; Mouse Cell Atlas matrix is counts; Tabula centroids reproduced, difference 0.0; check 0.317 reproduced) | 1.003, p = 0.542 | **0.733, p = 1.0e-04**, n = 17 | Replicates. The explanation given for its non-replication is not carried over |
+| RV9, within-human control | as above | 0.728, p = 0.003 | **0.275, p = 1.0e-04**, n = 6 | Clears its null. The contrast sentence is rewritten: both pairs now clear their nulls |
+| RV11, mouse lemur | none; the deposited treatment is identified (no transformation of `X`, which is not counts) | 0.346, p = 1.0e-04 | **0.344, p = 1.0e-04**, n = 15 | Second branch: the common rules with the corrected value. Replicates |
+| RV12, PanSci | passed (three matrices are counts; tracked centroids reproduced, difference 0.0) | 0.552 | not recomputed; the rebuild is byte-identical | First branch: the PanSci values stand as reported |
+| RV10, pan-Census | no gate; the set of all 15 files reproduces the deposit (to 1e-16), the set at or under 5 GB does not | 0.811, p = 1.0e-04 | **0.812, p = 1.0e-04**, 22 types (a correction of the same cells) | Replicates. Matched-n ρ = −0.304 [−0.659, +0.161]: the interval includes zero, the statement stays. `pearson_dist_genestd` excludes zero on 4 of 4 pairs; the others 2, 2, 2 or 1, and 0 of 4 |
+| RV13 | run condition met | −0.410 deposited; −0.332 in RV3 | **ρ = −0.401, p = 0.080**, n = 20, interval [−0.730, +0.079] | Second branch of RV3's rule (interval includes zero, ρ ≤ −0.30). Replaces RV3's value |
+
+Nothing was stopped. No stop point of the brief was reached: Step 0 passed, no gate failed, the PanSci files
+total 13.5 GB (limit 30 GB), and no run reached 20 GiB.
+
+One point for the adviser that stops nothing (RV10, facts, item 2): for `euclidean` the count of pairs whose
+interval excludes zero is 2 of 4 with the Fisher interval and 1 of 4 with the bootstrap interval.
+
+**Checks after the last change.** Run after every analysis file was final: `195 passed in 1.72s` (pytest) and
+`232/232 passed | 0 failed | 0 errors` (`reproduce/validate.py`), the same as before the first change
+(`195 passed in 2.33s`, `232/232`). `md5sum -c reproduce/MANUSCRIPT_MD5`: 3 of 3 OK.
+`git diff 002baf5` outside `analysis/redteam/revision/`: no file changed; within it, `PLAN.md` has 98
+insertions and no deletion. Only this section, `IMPLEMENTATION_NOTES_brief5.md` and the command log were written
+after these checks.
+
+**Commits on `plosone-revision`** (local; no push, no tag, no rebase):
+
+| Commit | Content |
+|---|---|
+| `46ffb3d` | `PLAN.md` with the brief 5 block, alone, before any script |
+| `f07b7fd` | RV8: script, JSON, corrected centroids, results section; the two helper files |
+| `6dd9042` | RV9: script, JSON, corrected HCA centroids, results section |
+| `a93498f` | RV11: script, JSON, corrected centroids, results section |
+| `4da96b6` | RV12: script, JSON, results section |
+| `649b1b2` | RV10: script, JSON, corrected human and mouse centroids, results section |
+| `2e3c286` | RV13: script, JSON, results section |
+| the commit that adds this section | `IMPLEMENTATION_NOTES_brief5.md`, `COMMANDS_brief5.log`, this section |

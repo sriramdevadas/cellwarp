@@ -1,0 +1,615 @@
+# COMMANDS_brief5.log
+# Every shell command of the brief 5 session, in run order. Session date 2026-11-20 (EST).
+# Each entry is "[n hh:mm:ss] command"; a command that spans lines is logged as written.
+# Unless a command starts with its own cd, the working directory is /Users/raxraja/cellwarpnext/cellwarp.
+# Entries 1-20 were run before this file existed; they were written here from the session record straight
+# after the PLAN commit (46ffb3d), so they carry no clock time. They ran between 05:40 and 05:50.
+# Lines starting "# READ" are files opened with the session's file-read tool (not shell commands).
+# Lines starting "# NOTE" are remarks. S = the session scratch folder,
+#   /private/tmp/claude-501/-Users-raxraja-cellwarpnext-cellwarp/4b95df95-a6b4-481e-a541-147e46b63143/scratchpad
+
+[1] cd /Users/raxraja/cellwarpnext/cellwarp && git status --porcelain=v1 -b && git rev-parse HEAD && git log --oneline -8 && ls analysis/redteam/revision/
+# READ ~/Downloads/revision_discovery_for_adviser/STATE.md (lines 1-474 and 1172-1526: summary, A, B, E, F, leads)
+# READ analysis/redteam/revision/LOOKUPS_brief4.md (whole file)
+# READ analysis/redteam/revision/RESULTS_brief3.md (whole file)
+# READ ~/.claude/projects/-Users-raxraja-cellwarpnext-cellwarp/memory/revision-stop-point-questions.md
+[2] cd ~/Downloads/revision_discovery_for_adviser && grep -n '^## \|^### ' STATE.md | sed -n '1,200p'
+[3] cd /Users/raxraja/cellwarpnext/cellwarp && wc -l analysis/redteam/revision/*.md analysis/redteam/revision/*.log && git check-ignore -v data/revision || true; ls data/ data/revision 2>/dev/null | head -50; df -h . | tail -1; sysctl -n hw.memsize
+# NOTE [3]: data/revision is git-ignored (.gitignore:2 "data/"); 348 GiB free; hw.memsize 25,769,803,776.
+# READ analysis/redteam/revision/PLAN.md (whole file, as at 002baf5)
+[4] cd /Users/raxraja/cellwarpnext/cellwarp && git status --porcelain=v1 --untracked-files=all | wc -l && git stash list | wc -l && git rev-parse --abbrev-ref HEAD && git rev-parse --short HEAD && (.venv/bin/python -m pytest -q 2>&1 | tail -3) && (.venv/bin/python reproduce/validate.py 2>&1 | tail -3)
+# NOTE [4]: 0 status lines; 0 stashes; plosone-revision; 002baf5; "195 passed in 2.33s".
+[5] cd /Users/raxraja/cellwarpnext/cellwarp && head -60 analysis/redteam/revision/COMMANDS_brief4.log && echo ------- && tail -40 analysis/redteam/revision/COMMANDS_brief4.log
+# READ analysis/redteam/revision/IMPLEMENTATION_NOTES_brief4.md (whole file)
+[6] cd /Users/raxraja/cellwarpnext/cellwarp && .venv/bin/python reproduce/validate.py 2>&1 | grep -E "passed \|"; echo "exit=$?"; git status --porcelain=v1 | wc -l; date '+%Y-%m-%d %H:%M:%S %Z'; ls -la ~/.claude/paste-cache/ 2>&1 | tail -8; grep -l "Engineer brief 5" ~/.claude/paste-cache/* 2>/dev/null
+# NOTE [6]: "232/232 passed | 0 failed | 0 errors"; 0 status lines; 2026-11-20 05:45:50 EST.
+[7] f=~/.claude/paste-cache/c333ec4917fa5423.txt; ls -la "$f"; wc -lc "$f"; grep -n '^```' "$f"; grep -n '^## ' "$f"; head -3 "$f"; file "$f"; shasum -a 256 "$f"; tail -c 80 /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision/PLAN.md | xxd | tail -3
+# NOTE [6]-[7]: the brief as pasted into this session is cached by the session tool at
+#   ~/.claude/paste-cache/c333ec4917fa5423.txt (11,647 bytes, 163 lines, sha256 c333ec4917fa5423...455a4de1).
+#   Its fenced "PLAN text" block is lines 32-126 (the fences are lines 31 and 127).
+[8] cd /Users/raxraja/cellwarpnext/cellwarp && ls -la scripts/31_andrews_replication.py scripts/13_t1a_hca_download.py scripts/12_t1a_mca_download.py scripts/14_t1a_replication.py scripts/15_hca_centroid_comparison.py scripts/pansci_replication.py analysis/mouse_lemur/01_run_pipeline.py analysis/census_replication/02_run_replication.py analysis/census_replication/02d_download_h5ad.py data/replication/andrews_download_stats.json data/replication/hca_download_stats.json data/replication/pan_census_manifest.csv output/phase2/centroids_human.csv output/phase2/centroids_mouse.csv data/centroids/pansci_16type_centroids.csv output/phase2/scaled_35types/centroids_mouse_35.csv 2>&1; ls scripts/ | head -80; wc -l scripts/01* scripts/02* 2>&1
+# READ scripts/31_andrews_replication.py (whole file)
+[9] cd /Users/raxraja/cellwarpnext/cellwarp && cat data/replication/andrews_download_stats.json && echo && cat data/replication/hca_download_stats.json && ls -la output/validation/andrews_replication/ output/validation/t1a_replication/ output/validation/hca_centroid_comparison/ 2>&1 && cat output/validation/andrews_replication/andrews_replication_results.json
+# READ scripts/13_t1a_hca_download.py, scripts/12_t1a_mca_download.py, scripts/14_t1a_replication.py,
+#      scripts/15_hca_centroid_comparison.py, scripts/01_download_data.py, scripts/02_qc_and_normalize.py (whole files)
+[10] cd /Users/raxraja/cellwarpnext/cellwarp && wc -l src/cellwarp/*.py && ls -la data/phase1 data/phase2 data/replication data/centroids data/validation output/phase2 output/validation/mca_feasibility 2>&1 | head -80
+# READ src/cellwarp/data_loader.py, src/cellwarp/qc.py, analysis/census_replication/02_run_replication.py,
+#      analysis/census_replication/02d_download_h5ad.py (whole files)
+[11] cd /Users/raxraja/cellwarpnext/cellwarp && ls -la analysis/census_replication/ && cat analysis/census_replication/replication_results.json && cat analysis/census_replication/.gitignore && head -5 data/replication/pan_census_manifest.csv | cut -c1-400
+# READ analysis/mouse_lemur/01_run_pipeline.py (whole file)
+[12] cd /Users/raxraja/cellwarpnext/cellwarp && ls -la analysis/mouse_lemur/ && cat data/replication/tabula_microcebus_metadata.csv && echo && python3 -c "(prints n_types, gene_space, procrustes, permutation_test, pca k, cell types and residual magnitudes of analysis/mouse_lemur/procrustes_results.json)" && grep -rn -i "microcebus\|mouse_lemur\|lemur" --include=*.md --include=*.py --include=*.txt --include=*.csv -l . | grep -v '^./analysis/redteam\|^./.venv' | head -30
+# NOTE [12]: the grep failed ("no matches found: --include=*.md", an unquoted glob under zsh) and was rerun quoted in [13].
+[13] cd /Users/raxraja/cellwarpnext/cellwarp && grep -n -i "http\|download\|a392ab34\|version\|curl\|wget\|\.h5ad\|raw" analysis/mouse_lemur/00_feasibility_check.py | cut -c1-220 | head -60; echo ----; sed -n 1,60p analysis/mouse_lemur/feasibility_check.md | cut -c1-220; echo ----; grep -rn -i "a392ab34\|tabula_microcebus\|LCA_complete" --include='*.md' --include='*.py' --include='*.txt' --include='*.json' --include='*.csv' --include='*.sh' . 2>/dev/null | grep -v '^./analysis/redteam\|^./.venv' | cut -c1-260 | head -30
+# READ scripts/pansci_replication.py (lines 1-699)
+[14] cd /Users/raxraja/cellwarpnext/cellwarp && grep -n -i "pansci" DATA_SOURCES.md README.md reproduce/README.md 2>/dev/null | cut -c1-300 | head -40; echo ----; sed -n 1,60p DATA_SOURCES.md | cut -c1-260; echo ----; python3 - <<'EOF'  (heredoc: prints the keys, the "dataset" block and the "procrustes" block of output/validation/pansci_replication/pansci_replication.json)
+[15] cd /Users/raxraja/cellwarpnext/cellwarp && ls -la analysis/redteam/gate1/ analysis/redteam/gate1/followup/ | cut -c1-150 && grep -n "^## \|^### " analysis/redteam/PLAN.md | head -60
+[16] cd /Users/raxraja/cellwarpnext/cellwarp && sed -n 24,66p analysis/redteam/PLAN.md && sed -n 358,400p analysis/redteam/PLAN.md && echo ======V8 && cat analysis/redteam/gate1/followup/v8_matched_n_reruns.py
+[17] cd /Users/raxraja/cellwarpnext/cellwarp && cat analysis/redteam/gate1/gate1_genespace_concordance.py && echo =====JSON && python3 -c "(prints the first 6,000 characters of analysis/redteam/gate1/gate1_genespace_concordance_results.json)"
+[18] cd /Users/raxraja/cellwarpnext/cellwarp && python3 - <<'EOF'  (heredoc: prints comparison_a and comparison_b of output/validation/hca_centroid_comparison/hca_centroid_comparison.json, the t1a_procrustes, ranking_comparison, t1b, per-type cell counts, cd4_rescue and original_6 blocks of output/validation/t1a_replication/t1a_results.json, and data/replication/mca_download_stats.json)
+# NOTE [12],[14],[17],[18]: these four read-only prints of tracked JSON files used the system python3, not
+#   .venv/bin/python. Nothing was computed or written by them. Everything from here on uses .venv/bin/python.
+# NOTE: before the PLAN commit the brief was compared with STATE.md, LOOKUPS_brief4.md (L4) and RESULTS_brief3.md
+#   (RV3) and with the deposited files it names (paths, counts, deposited values 0.797/0.116, 1.003/0.542,
+#   0.728/0.003, 0.317, 0.811 with 41,857 and 41,226 cells and 22 types, 0.346). No disagreement was found.
+[19] cd /Users/raxraja/cellwarpnext/cellwarp && f=~/.claude/paste-cache/c333ec4917fa5423.txt && S="<S>" && mkdir -p "$S" && sed -n '30,33p;125,128p' "$f" | cut -c1-140 && wc -lc analysis/redteam/revision/PLAN.md && cp analysis/redteam/revision/PLAN.md "$S/PLAN_before_brief5.md" && { printf '\n%s\n\n' '2026-11-20. Brief 5. Reading rules written by the adviser before any script below existed.'; sed -n '32,126p' "$f"; } >> analysis/redteam/revision/PLAN.md && wc -lc analysis/redteam/revision/PLAN.md && git diff --stat && git diff | grep -c '^-[^-]'; diff <(sed -n '32,126p' "$f") <(tail -n 95 analysis/redteam/revision/PLAN.md) && echo "BLOCK IDENTICAL TO BRIEF"; diff <(head -n 213 analysis/redteam/revision/PLAN.md) "$S/PLAN_before_brief5.md" && echo "EARLIER TEXT UNCHANGED"; sed -n '212,218p' analysis/redteam/revision/PLAN.md | cut -c1-120; tail -3 analysis/redteam/revision/PLAN.md | cut -c1-120
+# NOTE [19]: PLAN.md went from 213 lines / 13,830 bytes to 311 lines / 19,927 bytes; 98 insertions, 0 deletions;
+#   "BLOCK IDENTICAL TO BRIEF"; "EARLIER TEXT UNCHANGED".
+[20] cd /Users/raxraja/cellwarpnext/cellwarp && git add analysis/redteam/revision/PLAN.md && git status --porcelain=v1 && git commit -q -m "Revision plan: brief 5 reading rules" && git log --oneline -3 && git show --stat --format='%H%n%an%n%ad%n%s' HEAD | head -10
+# NOTE [20]: PLAN.md committed alone as 46ffb3d at 05:49:59 -0500, before any analysis script was written.
+# NOTE: this log file was created next (session file-write tool), together with the logging helper S/runlog
+#   (created with a shell here-document: it reads the command text from stdin, appends it here with a running
+#   number and the clock time, then evals it from the clone root). Every later command goes through it.
+[21 05:52:24] head -3 analysis/redteam/revision/l4c_pan_census_records.csv | cut -c1-900; ls -la data/revision/l4 | head -30; grep -n "watchdog\|ru_maxrss\|psutil\|20 \* 1024\|GiB" analysis/redteam/revision/rv4_layer2_primary_gate.py | head -20; .venv/bin/python -c "import psutil; print(psutil.__version__)" 2>&1 | tail -1; .venv/bin/python -c "import cellxgene_census, tiledbsoma, anndata, scanpy, scipy, numpy, pandas, h5py; print(cellxgene_census.__version__, tiledbsoma.__version__, anndata.__version__, scanpy.__version__, scipy.__version__, numpy.__version__, pandas.__version__, h5py.__version__)"
+[22 05:52:35] mkdir -p data/revision/rv11/meta data/revision/rv12/meta data/revision/rv9/meta && curl -sS -m 60 -o data/revision/rv11/meta/discover_dataset_versions_a392ab34.json -w 'versions http=%{http_code} bytes=%{size_download}\n' "https://api.cellxgene.cziscience.com/curation/v1/datasets/a392ab34-9016-4f48-b45d-5b3a9cfa39fe/versions"; curl -sS -m 60 -o data/revision/rv11/meta/discover_collection_dataset_a392ab34.json -w 'dataset http=%{http_code} bytes=%{size_download}\n' "https://api.cellxgene.cziscience.com/curation/v1/collections/a137437b-d284-4a27-b1e9-36958a8f92c1/datasets/a392ab34-9016-4f48-b45d-5b3a9cfa39fe"; curl -sS -m 60 -o data/revision/rv12/meta/geo_GSE247719_suppl_listing.html -w 'geo pansci http=%{http_code} bytes=%{size_download}\n' "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE247nnn/GSE247719/suppl/"; curl -sS -m 60 -I "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE108nnn/GSE108097/suppl/GSE108097_MCA_Figure2_BatchRemoved_dge.txt.tar.gz" | head -12; curl -sS -m 60 -o data/revision/rv9/meta/figshare_article_5435866.json -w 'figshare http=%{http_code} bytes=%{size_download}\n' "https://api.figshare.com/v2/articles/5435866"
+[23 05:52:46] .venv/bin/python -I - <<'PY'
+import json, re
+v=json.load(open('data/revision/rv11/meta/discover_dataset_versions_a392ab34.json'))
+print('versions:', len(v))
+for x in v:
+    h=[a for a in x.get('assets',[]) if a.get('filetype')=='H5AD']
+    print(x.get('dataset_version_id'), x.get('published_at'), x.get('cell_count'), x.get('schema_version'), x.get('raw_data_location'), x.get('x_approximate_distribution'), [(a.get('url'), a.get('filesize')) for a in h])
+d=json.load(open('data/revision/rv11/meta/discover_collection_dataset_a392ab34.json'))
+print('current:', d.get('dataset_version_id'), d.get('title'), d.get('cell_count'), d.get('raw_data_location'), d.get('x_approximate_distribution'), d.get('published_at'), d.get('revised_at'), d.get('schema_version'))
+print([ (a.get('filetype'), a.get('url'), a.get('filesize')) for a in d.get('assets',[])])
+html=open('data/revision/rv12/meta/geo_GSE247719_suppl_listing.html').read()
+print(re.sub(r'<[^>]+>','',html))
+f=json.load(open('data/revision/rv9/meta/figshare_article_5435866.json'))
+print(f.get('title'), f.get('doi'), f.get('version'))
+for x in f.get('files',[]): print(x.get('name'), x.get('size'), x.get('download_url'), x.get('supplied_md5'), x.get('computed_md5'))
+PY
+[24 05:52:58] curl -sS -m 60 -o data/revision/rv12/meta/geo_GSE247719_filelist.txt -w 'filelist http=%{http_code} bytes=%{size_download}\n' "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE247nnn/GSE247719/suppl/filelist.txt" && cat data/revision/rv12/meta/geo_GSE247719_filelist.txt
+[25 05:53:45] sed -n 1,200p .venv/lib/python3.12/site-packages/cellxgene_census/_get_anndata.py
+[26 05:55:20] mkdir -p data/revision/logs && (.venv/bin/python -I -B analysis/redteam/revision/brief5_downloads.py rv9 && .venv/bin/python -I -B analysis/redteam/revision/brief5_downloads.py rv11 && .venv/bin/python -I -B analysis/redteam/revision/brief5_downloads.py rv12) > data/revision/logs/downloads_rv9_rv11_rv12.log 2>&1
+[27 05:55:22] mkdir -p data/revision/logs && .venv/bin/python -I -B analysis/redteam/revision/brief5_downloads.py rv10 > data/revision/logs/downloads_rv10.log 2>&1
+[28 05:55:28] grep -n "^def \|^class \|^[A-Z_]* = " src/cellwarp/procrustes.py; sed -n 60,140p src/cellwarp/procrustes.py
+[29 05:55:31] sed -n 143,225p src/cellwarp/procrustes.py; sed -n 368,545p src/cellwarp/procrustes.py
+[30 05:55:41] .venv/bin/python -I -B - <<'PY'
+import pandas as pd, numpy as np
+o=pd.read_csv('data/phase1/orthologs_human_mouse.csv'); print('ortholog rows',len(o), list(o.columns), 'unique human',o.human_ensembl_id.nunique(),'unique mouse',o.mouse_ensembl_id.nunique(), 'unique mouse names', o.mouse_gene_name.nunique(), o.orthology_type.value_counts().to_dict())
+def cols(p):
+    with open(p) as f: return f.readline().rstrip('\n').split(',')[1:]
+a=cols('output/validation/andrews_replication/centroids_andrews_human.csv')
+h6=cols('output/phase2/centroids_human.csv'); m6=cols('output/phase2/centroids_mouse.csv')
+h35=cols('output/phase2/scaled_35types/centroids_human_35.csv'); m35=cols('output/phase2/scaled_35types/centroids_mouse_35.csv')
+ch=cols('output/validation/cellhint_replication/centroids_cellhint.csv')
+for n,c in [('andrews',a),('h6',h6),('m6',m6),('h35',h35),('m35',m35),('cellhint',ch)]:
+    print(n,len(c),'sorted' if c==sorted(c) else 'NOT sorted', 'equal to andrews cols' if c==a else 'differs', c[:2])
+print('all in ortholog table:', set(a)<=set(o.human_ensembl_id), 'sorted ortholog table == andrews cols:', sorted(o.human_ensembl_id.values)==a)
+A=pd.read_csv('output/validation/andrews_replication/centroids_andrews_human.csv',index_col=0)
+print(A.index.tolist()); print('row sums expm1', np.expm1(A.values).sum(1).round(1))
+H6=pd.read_csv('output/phase2/centroids_human.csv',index_col=0); M6=pd.read_csv('output/phase2/centroids_mouse.csv',index_col=0)
+print(H6.index.tolist(), M6.index.tolist(), H6.shape, M6.shape)
+print(open('output/phase2/centroids_human.csv').readline()[:80]); print(open('output/phase2/centroids_human.csv').readlines()[1][:120])
+PY
+git ls-files output/phase2/centroids_human.csv output/phase2/centroids_mouse.csv scripts/04_procrustes_analysis.py; grep -n "centroids_human\|centroids_mouse\|compute_centroids\|read_h5ad\|to_csv" scripts/04_procrustes_analysis.py src/cellwarp/procrustes.py | head -30
+[31 05:57:55] mkdir -p data/revision/rv8 && /usr/bin/time -l .venv/bin/python -I -B analysis/redteam/revision/rv8_andrews_rebuild.py > data/revision/logs/rv8_run.log 2>&1; echo "exit=$?" >> data/revision/logs/rv8_run.log
+[32 05:57:59] cat analysis/redteam/gate1/prep1d_primary_cells.py; sed -n 1,80p scripts/04_procrustes_analysis.py | grep -n "data_dir\|output_dir" 
+[33 05:58:02] grep -v "^    \|^  Querying\|^$" data/revision/logs/rv8_run.log | cut -c1-400 | tail -150
+[34 05:58:13] .venv/bin/python -I -B - <<'PY'
+import sys; sys.dont_write_bytecode=True
+sys.path.insert(0,'analysis/redteam/revision')
+import json, numpy as np, pandas as pd
+import rv8_andrews_rebuild as r
+from brief5_common import load_script, ROOT
+m31 = load_script(r.DEP_SCRIPT, "dep31_andrews")
+mouse = pd.read_csv(m31.MOUSE_CENTROIDS_PATH, index_col=0)
+dep = json.load(open(r.DEP_RESULTS))
+for dt in (np.float64, np.float32):
+    c = pd.read_csv(r.DEP_CENTROIDS, index_col=0, dtype={g: dt for g in r.header_genes(r.DEP_CENTROIDS)})
+    a = r.analysis(m31, c, mouse)
+    print(dt.__name__, repr(a['obs_null_ratio']), repr(dep['obs_null_ratio']), a['obs_null_ratio']-dep['obs_null_ratio'], a['p_value']-dep['p_value'], a['procrustes_distance']-dep['procrustes_distance'], a['scaling']-dep['scaling'], a['null_median']-dep['null_median'])
+PY
+[35 05:58:26] /usr/bin/time -l .venv/bin/python -I -B analysis/redteam/revision/rv8_andrews_rebuild.py > data/revision/logs/rv8_run.log 2>&1; echo "exit=$?" >> data/revision/logs/rv8_run.log
+[36 05:59:45] .venv/bin/python -I -B -c "
+import sys; sys.dont_write_bytecode=True
+import cellwarp.qc as q, cellwarp.data_loader as d, umap, seaborn, pynndescent, numba
+print('qc ok', umap.__version__, seaborn.__version__, numba.__version__, d.DATA_DIR, d.OBS_COLUMNS)
+" 2>&1 | tail -2; grep -v "^    \|^$" data/revision/logs/rv8_run.log | cut -c1-200 | tail -30; tail -3 data/revision/logs/downloads_rv9_rv11_rv12.log; tail -3 data/revision/logs/downloads_rv10.log; ls -la data/revision/rv10/h5ad 2>/dev/null | tail -20; du -sh data/revision/rv12/downloads data/revision/rv11/downloads data/revision/rv9/downloads 2>/dev/null
+[37 05:59:54] sed -n 1,40p data/revision/logs/rv8_run.log | cut -c1-200
+[38 05:59:59] sed -n 200,262p .venv/lib/python3.12/site-packages/cellxgene_census/_get_anndata.py
+[39 06:00:06] /usr/bin/time -l .venv/bin/python -I -B analysis/redteam/revision/rv8_andrews_rebuild.py > data/revision/logs/rv8_run.log 2>&1; echo "exit=$?" >> data/revision/logs/rv8_run.log
+[40 06:04:13] grep -n "Raw Census\|After 10x\|Downloaded:\|rss\|Error\|exit=" data/revision/logs/rv8_run.log | cut -c1-160 | tail -40; date '+%H:%M:%S'; tail -2 data/revision/logs/downloads_rv9_rv11_rv12.log; tail -2 data/revision/logs/downloads_rv10.log; ps -o pid,rss,etime,command -ax | grep -E "rv8_andrews|brief5_downloads" | grep -v grep | cut -c1-150
+[41 06:04:27] mkdir -p data/revision/rv9/logs && /usr/bin/time -l .venv/bin/python -I -B analysis/redteam/revision/rv9_hca_mca_rebuild.py mca > data/revision/rv9/logs/mca.log 2>&1; echo "exit=$?" >> data/revision/rv9/logs/mca.log
+[42 06:04:30] mkdir -p data/revision/rv9/logs && /usr/bin/time -l .venv/bin/python -I -B analysis/redteam/revision/rv9_hca_mca_rebuild.py hca-select > data/revision/rv9/logs/hca_select.log 2>&1; echo "exit=$?" >> data/revision/rv9/logs/hca_select.log
+[43 06:04:38] cat data/revision/rv11/downloads.json | head -30; .venv/bin/python -I -B - <<'PY'
+import h5py, numpy as np
+f=h5py.File('data/revision/rv11/downloads/49f31029-ba87-4a53-a92f-acd7fdc2336a.h5ad','r')
+print(list(f.keys()))
+def desc(g, name):
+    if isinstance(g,h5py.Group):
+        print(name, dict(g.attrs), {k:(v.shape,str(v.dtype)) for k,v in g.items() if isinstance(v,h5py.Dataset)})
+    else: print(name, g.shape, g.dtype, dict(g.attrs))
+desc(f['X'],'X')
+if 'raw' in f:
+    print('raw keys', list(f['raw'].keys())); desc(f['raw/X'],'raw/X'); print('raw/var', list(f['raw/var'].keys())[:20], dict(f['raw/var'].attrs))
+print('obs', list(f['obs'].keys())); print('var', list(f['var'].keys()), dict(f['var'].attrs))
+print('layers', list(f['layers'].keys()) if 'layers' in f else None, 'uns', list(f['uns'].keys())[:40])
+idx=f['var'][f['var'].attrs['_index']][:5]; print(idx)
+print('X data head', f['X/data'][:12], 'raw head', f['raw/X/data'][:12] if 'raw' in f else None)
+PY
+[44 06:06:24] cat data/revision/rv9/logs/mca.log | cut -c1-400 | tail -40; echo ----; cat data/revision/rv9/logs/hca_select.log | cut -c1-330 | tail -30; echo ----; grep -n "rss\|Error\|exit=" data/revision/logs/rv8_run.log | cut -c1-200 | tail; date '+%H:%M:%S'
+[45 06:06:31] /usr/bin/time -l .venv/bin/python -I -B analysis/redteam/revision/rv11_mouse_lemur_rebuild.py > data/revision/logs/rv11_run.log 2>&1; echo "exit=$?" >> data/revision/logs/rv11_run.log
+[46 06:07:33] ls -la data/revision/rv12/downloads/ | cut -c1-120; .venv/bin/python -I -B - <<'PY'
+import pandas as pd, json, gzip
+m=pd.read_csv('data/revision/rv12/downloads/GSM7899265_PanSci_lung_df_cell.csv.gz')
+print(m.shape, list(m.columns)); print(m.head(3).to_string())
+print(m['genotype'].value_counts().to_dict()); print(m['age_group'].value_counts().to_dict())
+k=(m['genotype']=='WT')&(m['age_group']=='06_months'); print('WT 06_months', int(k.sum()))
+g=pd.read_csv('data/revision/rv12/downloads/GSM7899265_PanSci_lung_df_gene.csv.gz'); print(g.shape, list(g.columns)); print(g.head(3).to_string()); print('dup gene names', int(g['gene_name'].duplicated().sum()))
+d=json.load(open('output/validation/pansci_replication/pansci_replication.json'))
+print(json.dumps(d['cell_count_audit'])[:1500])
+PY
+[47 06:07:45] grep -v "^  warn\|Warning" data/revision/logs/rv11_run.log | cut -c1-330 | head -40; .venv/bin/python -I -B - <<'PY'
+import json
+d=json.load(open('analysis/redteam/revision/rv11_mouse_lemur_rebuild.json'))
+print('stopped' in d, d.get('verdict'))
+c=d['content']
+for k in ('X','raw_X'):
+    print(k, c[k]['storage'], c[k]['shape'], c[k]['dtype'], {kk:c[k]['counts_check'][kk] for kk in ('stored_nonzero_values','noninteger_nonzero_values','share_integer_of_stored_nonzero','maximum','minimum_nonzero','is_counts_by_rule')}); print('  row sample', c[k].get('row_sample'))
+print(c['X_against_raw_on_a_sample']); print(d['selection']['cells_selected'], d['selection']['same_cells_per_type_as_deposited_centroid_cell_counts'], d['ortholog_set'])
+print(d['script_own_treatment_check'])
+for k,v in d['reproduction_each_treatment_applied_to_X'].items(): print(k, v['obs_null_ratio'], v['p_value'], v['within_0.001_of_deposited'], v['max_abs_difference_of_per_type_residuals_from_deposited'])
+print(d.get('deposited_treatment'))
+co=d.get('corrected',{}); print({k:co.get(k) for k in ('obs_null_ratio','p_value','n_types','pca_components','distance','null_median','counts_taken_from','any_residual_changed','ranking_vs_primary')})
+print(co.get('per_type_residuals')); print(d['deposited']['per_type_residuals']); print(co.get('per_type_rank_deposited_and_corrected_rank1_largest')); print(d['counts_check_matrices_used'])
+PY
+[48 06:08:09] sed -n 699,830p scripts/pansci_replication.py; grep -n "Path(\|open(\|savefig\|to_csv\|np.save" scripts/pansci_replication.py
+[49 06:09:33] date '+%H:%M:%S'; grep -n "rss\|Error\|exit=\|Traceback" data/revision/logs/rv8_run.log | cut -c1-260 | tail -6; echo ---; cut -c1-200 data/revision/rv9/logs/hca_select.log | tail -8; echo ---; tail -2 data/revision/logs/downloads_rv9_rv11_rv12.log; tail -2 data/revision/logs/downloads_rv10.log; ls -la data/revision/rv10/h5ad | wc -l; ls -la data/revision/rv12/downloads | tail -4 | cut -c1-110; ps -o pid,rss,etime,command -ax | grep -E "rv8_andrews|rv9_hca" | grep -v grep | cut -c1-120
+[50 06:09:47] /usr/bin/time -l .venv/bin/python -I -B analysis/redteam/revision/rv11_mouse_lemur_rebuild.py > data/revision/logs/rv11_run.log 2>&1; echo "exit=$?" >> data/revision/logs/rv11_run.log; grep "rss\|exit=\|maximum resident\|real" data/revision/logs/rv11_run.log | cut -c1-250; .venv/bin/python -I -B -c "
+import json; d=json.load(open('analysis/redteam/revision/rv11_mouse_lemur_rebuild.json')); print(json.dumps(d['content']['X_against_raw_on_a_sample'],indent=1)); print(d['verdict']); print(d['corrected']['obs_null_ratio'], d['corrected']['p_value'], d['corrected']['permuted_distances_at_or_below_observed'])"
+[51 06:10:49] grep -n -i "all three\|all four\|three pairs\|four pairs\|genestd\|gene-standard\|pan-Census" analysis/redteam/MANUSCRIPT_CORRECTIONS.md | cut -c1-420 | head -30; echo ----; grep -n "Test 1b" analysis/redteam/gate1/RESULTS.md | head; awk '/^## Test 1b/{f=1} /^## Test 1c/{f=0} f' analysis/redteam/gate1/RESULTS.md | cut -c1-330 | head -70
+[52 06:13:42] date '+%H:%M:%S'; grep -n "rss\|Error\|exit=\|Traceback" data/revision/logs/rv8_run.log | cut -c1-260 | tail -6; echo ---; cut -c1-120 data/revision/rv9/logs/hca_select.log | tail -4; echo ---; tail -1 data/revision/logs/downloads_rv9_rv11_rv12.log; tail -1 data/revision/logs/downloads_rv10.log; ls data/revision/rv10/h5ad | wc -l; ls -la data/revision/rv10/h5ad | grep part | cut -c1-120; ps -o pid,rss,etime,command -ax | grep -E "rv8_andrews|rv9_hca" | grep -v "grep\|zsh\|time -l" | cut -c1-60; vm_stat | head -8 | tr '\n' ' '
+[53 06:13:54] grep -n "maximum resident\| real " data/revision/logs/rv8_run.log; .venv/bin/python -I -B - <<'PY'
+import json
+d=json.load(open('analysis/redteam/revision/rv8_andrews_rebuild.json'))
+g=d['gate']; print('gate', g['passed'], g['fetched_cells'], g['fetched_cells_with_the_requested_cell_type'], g['labels_fetched'], g['labels_in_download_stats'])
+for k,v in g['per_label'].items(): print('  ',k[:48].ljust(48), v['cells_fetched'], v['fetched_cells_with_the_requested_cell_type'], v['cells_in_andrews_download_stats'], v['equal_to_download_stats'], v['donors_among_selected_cells'], v['donors_in_andrews_download_stats'], v['donors_among_fetched_cells'])
+for q in d['obs_queries_in_label_order']: print('  obs', q['label'][:40].ljust(40), q['rows'], q['default_index_is_0_to_n_minus_1'], q['rows_where_row_position_equals_soma_joinid'], q['soma_joinid_min'], q['soma_joinid_max'])
+for q in d['fetches_in_label_order']: print('  fetch', q['label'][:40].ljust(40), q['requested'], q['returned'], q['returned_ids_equal_requested_in_order'], q['soma_joinid_min'], q['soma_joinid_max'], q['seconds'])
+print(d['counts_check'])
+c=d['fetched_cells_context']; print({k:c[k] for k in c if k not in ('datasets_of_the_andrews_collection',)})
+print(d['control_mirrored_analysis_on_deposited_centroids'])
+r=d['corrected']; print({k:r[k] for k in r if 'per_type' not in k and k!='types'}); print(r['per_type_ssr_fraction_as_the_script_computes_it']); print(r['per_type_residual_magnitude_aligned_minus_centred_reference'])
+print(d['deposited'])
+mt=d['marker_table']; print(list(mt['genes']))
+for name,t in mt['tables'].items():
+    print(name)
+    for ct,v in t.items(): print('   ', ct[:34].ljust(34), ' '.join(f"{v[g]:7.3f}" for g in mt['genes']))
+print(d['centroid_table']); print(d['verdict']); print(d['resources']); print(d['environment']['census_summary'])
+PY
+[54 06:15:07] git add analysis/redteam/revision/brief5_common.py analysis/redteam/revision/brief5_downloads.py analysis/redteam/revision/rv8_andrews_rebuild.py analysis/redteam/revision/rv8_andrews_rebuild.json analysis/redteam/revision/rv8_andrews_centroids_corrected.csv analysis/redteam/revision/RESULTS_brief5.md && git status --porcelain=v1 && git commit -q -m "Revision RV8: Andrews rebuilt with the cells selected by id; gate passes" && git log --oneline -3
+[55 06:15:11] /usr/bin/time -l .venv/bin/python -I -B analysis/redteam/revision/rv9_hca_mca_rebuild.py tabula-select > data/revision/rv9/logs/tabula_select.log 2>&1; echo "exit=$?" >> data/revision/rv9/logs/tabula_select.log
+[56 06:15:36] date '+%H:%M:%S'; cut -c1-100 data/revision/rv9/logs/hca_select.log | tail -3; tail -2 data/revision/rv9/logs/tabula_select.log | cut -c1-200; tail -1 data/revision/logs/downloads_rv9_rv11_rv12.log; tail -1 data/revision/logs/downloads_rv10.log; ls -la data/revision/rv10/h5ad | grep part | cut -c1-120; ls -la data/revision/rv12/downloads | grep -c mtx
+[57 06:15:43] .venv/bin/python -I -B analysis/redteam/revision/rv12_pansci_counts_check.py sizes && (/usr/bin/time -l .venv/bin/python -I -B analysis/redteam/revision/rv12_pansci_counts_check.py load lung > data/revision/logs/rv12_load_lung.log 2>&1; echo "exit=$?" >> data/revision/logs/rv12_load_lung.log)
+[58 06:15:49] cat analysis/redteam/revision/rv3_precision_vs_shift.py
+[59 06:16:01] date '+%H:%M:%S'; cut -c1-100 data/revision/rv9/logs/hca_select.log | tail -2; tail -3 data/revision/rv9/logs/tabula_select.log | cut -c1-200; cat data/revision/logs/rv12_load_lung.log | cut -c1-220 | tail -5; tail -1 data/revision/logs/downloads_rv9_rv11_rv12.log; tail -1 data/revision/logs/downloads_rv10.log; ls -la data/revision/rv10/h5ad | grep part | cut -c1-120
+[60 06:16:51] date '+%H:%M:%S'; cut -c1-100 data/revision/rv9/logs/hca_select.log | tail -2; tail -3 data/revision/rv9/logs/tabula_select.log | cut -c1-200; cut -c1-200 data/revision/logs/rv12_load_lung.log | tail -3; tail -1 data/revision/logs/downloads_rv9_rv11_rv12.log; tail -1 data/revision/logs/downloads_rv10.log; ls -la data/revision/rv10/h5ad | grep part | cut -c1-120
+[61 06:17:05] .venv/bin/python -I -B - <<'PY'
+import json
+d=json.load(open('analysis/redteam/revision/rv11_mouse_lemur_rebuild.json'))
+dep=json.load(open('analysis/mouse_lemur/procrustes_results.json'))
+print('dep pca', dep['pca']['n_components'], dep['pca']['cumulative_variance'], dep['procrustes'], dep['permutation_test'], dep['ranking_correlation'])
+co=d['corrected']; print('cor', co['pca_components'], co['pca_cumulative_variance'], co['distance'], co['scaling'], co['null_median'], co['null_mean'], co['ranking_vs_primary'], co['count_total_over_ortholog_genes_per_cell_percentiles_min_25_50_75_max'])
+print(d['download']['discover_versions_of_the_dataset']); print(d['download']['record']['sha256'], d['download']['record']['bytes'])
+print(d['selection']['assay_counts'], d['selection']['cells_10x_3prime_v2'], d['selection']['cells_after_type_filter'], d['selection']['donors_among_selected'])
+print('| Type | Cells | Deposited residual | Corrected residual | Difference | Rank deposited | Rank corrected |'); print('|---|---:|---:|---:|---:|---:|---:|')
+for ct in dep['cell_types']:
+    r=co['per_type_rank_deposited_and_corrected_rank1_largest'][ct]
+    print(f"| {ct} | {d['selection']['per_type'][ct]['selected']:,} | {d['deposited']['per_type_residuals'][ct]:.3f} | {co['per_type_residuals'][ct]:.3f} | {co['per_type_residual_differences_from_deposited'][ct]:+.3f} | {r[0]} | {r[1]} |")
+for k,v in d['reproduction_each_treatment_applied_to_X'].items(): print(f"| {k} | {v['obs_null_ratio']:.4f} | {v['abs_difference_from_deposited_obs_null']:.4f} | {v['p_value']:.1e} | {v['max_abs_difference_of_per_type_residuals_from_deposited']:.2g} | {v['within_0.001_of_deposited']} |")
+import numpy as np
+from scipy.stats import spearmanr
+a=[d['deposited']['per_type_residuals'][c] for c in dep['cell_types']]; b=[co['per_type_residuals'][c] for c in dep['cell_types']]
+print('spearman deposited vs corrected residuals', spearmanr(a,b))
+PY
+[62 06:17:48] date '+%H:%M:%S'; cut -c1-100 data/revision/rv9/logs/hca_select.log | tail -2; tail -4 data/revision/rv9/logs/tabula_select.log | cut -c1-200; cut -c1-260 data/revision/logs/rv12_load_lung.log | tail -4; tail -1 data/revision/logs/downloads_rv9_rv11_rv12.log; tail -1 data/revision/logs/downloads_rv10.log; ls -la data/revision/rv10/h5ad | grep part | cut -c1-120
+[63 06:18:15] sleep 100; date '+%H:%M:%S'; cut -c1-100 data/revision/rv9/logs/hca_select.log | tail -2; tail -4 data/revision/rv9/logs/tabula_select.log | cut -c1-200; cut -c1-330 data/revision/logs/rv12_load_lung.log | tail -3; tail -1 data/revision/logs/downloads_rv9_rv11_rv12.log; tail -1 data/revision/logs/downloads_rv10.log
+[64 06:20:01] grep "rss\|exit=\|maximum resident\| real" data/revision/logs/rv12_load_lung.log | cut -c1-400 | tail -6; echo ---; grep "rss\|exit=\|maximum resident\| real" data/revision/rv9/logs/tabula_select.log | cut -c1-300; .venv/bin/python -I -B - <<'PY'
+import json
+s=json.load(open('data/revision/rv9/tabula/selection.json'))
+print(s['shared_project_names'])
+for sp in ('human','mouse'):
+    v=s[sp]; print(sp, v['collection_dataset_ids'], v['obs_rows_matching_filter'], v['obs_joinids_ascending'], v['cells_per_type_matching'], v['selected_total'], v['selected_per_type'], v['census_var_rows'])
+d=json.load(open('data/revision/rv12/parts/load_lung.json'))
+print({k:d[k] for k in ('matrixmarket_banner','genes_rows','nuclei_columns','entries','nuclei_WT_06_months','entries_of_WT_06_months_nuclei','stored_values_after_summing_duplicate_coordinates','duplicate_coordinates_among_kept_entries','seconds','peak_rss_bytes')})
+print(d['counts_check_whole_matrix']); print(d['counts_check_rows_used'])
+print(json.load(open('data/revision/rv12/parts/sizes.json')))
+PY
+[65 06:20:08] .venv/bin/python -I -B analysis/redteam/revision/rv9_hca_mca_rebuild.py tabula-fetch-all 3 > data/revision/rv9/logs/tabula_fetch_all.log 2>&1; echo "exit=$?" >> data/revision/rv9/logs/tabula_fetch_all.log
+[66 06:20:13] sleep 45; date '+%H:%M:%S'; cut -c1-100 data/revision/rv9/logs/hca_select.log | tail -2; ls -la data/revision/rv12/downloads | grep mtx | cut -c1-120; ls -la data/revision/rv10/h5ad | grep -c "h5ad$"; ls -la data/revision/rv10/h5ad | grep part | cut -c1-120; tail -2 data/revision/rv9/logs/rv9_tabula-fetch_worker0.log | cut -c1-160
+[67 06:21:04] mkdir -p data/revision/rv10/logs && tail -3 data/revision/logs/downloads_rv10.log && .venv/bin/python -I -B analysis/redteam/revision/rv10_pan_census_rebuild.py inspect-all 3 > data/revision/rv10/logs/inspect_all.log 2>&1; echo "exit=$?" >> data/revision/rv10/logs/inspect_all.log
+[68 06:21:10] /usr/bin/time -l .venv/bin/python -I -B analysis/redteam/revision/rv10_pan_census_rebuild.py select > data/revision/rv10/logs/select.log 2>&1; echo "exit=$?" >> data/revision/rv10/logs/select.log; grep "rss\|exit=\|maximum resident\| real\|Error\|Traceback" data/revision/rv10/logs/select.log | cut -c1-300; tail -5 data/revision/rv10/logs/select.log | cut -c1-300
+[69 06:21:36] .venv/bin/python -I -B - <<'PY'
+import json
+s=json.load(open('data/revision/rv10/selection/selection.json'))
+print(s['mouse_selection_identical_in_both_sets'], s['human_selection_identical_in_both_sets'])
+for st in ('all_15','at_or_under_5GB'):
+    print('==', st, 'absent:', [f[:8] for f in s[st]['files_absent']])
+    for sp in ('mouse','human'):
+        v=s[st][sp]
+        for r in v['per_file']:
+            print('  ', sp, r['read_order'], r['file'][:8], round(r['bytes']/1e9,2), r.get('status'), r.get('cells_in_file'), r.get('matching_cells'), r.get('selected_cells'), r.get('types_selected'), r.get('random_draws'))
+        print('   type_cells', {k:v2 for k,v2 in sorted(v['type_cells'].items())}, 'total', v['selected_total'])
+PY
+[70 06:21:45] date '+%H:%M:%S'; grep -c "hca-select \[" data/revision/rv9/logs/hca_select.log; tail -4 data/revision/rv9/logs/hca_select.log | cut -c1-140; for w in 0 1 2; do tail -1 data/revision/rv9/logs/rv9_tabula-fetch_worker$w.log | cut -c1-140; done; for w in 0 1 2; do tail -1 data/revision/rv10/logs/rv10_inspect_worker$w.log | cut -c1-170; done; ls data/revision/rv9/tabula | grep -c "chunk_[0-9]*.npz"
+[71 06:21:50] sleep 60; date '+%H:%M:%S'; grep -c "hca-select \[" data/revision/rv9/logs/hca_select.log; grep "exit=" data/revision/rv9/logs/hca_select.log; for w in 0 1 2; do tail -2 data/revision/rv9/logs/rv9_tabula-fetch_worker$w.log | cut -c1-140; done; cat data/revision/rv10/logs/inspect_all.log | cut -c1-300; ls data/revision/rv10/parts | wc -l
+[72 06:22:58] .venv/bin/python -I -B analysis/redteam/revision/rv9_hca_mca_rebuild.py hca-fetch-all 4 > data/revision/rv9/logs/hca_fetch_all.log 2>&1; echo "exit=$?" >> data/revision/rv9/logs/hca_fetch_all.log
+[73 06:23:08] .venv/bin/python -I -B - <<'PY'
+import json, glob
+sel=json.load(open('data/revision/rv9/hca/selection.json'))
+print('ts excluded', len(sel['tabula_sapiens_dataset_ids_excluded']), 'seconds', sel['seconds'])
+dep=json.load(open('data/replication/hca_download_stats.json'))['per_type']
+for ct,v in sel['types'].items():
+    f=v['filters']; print(f"{v['index']:2d} {ct[:42].ljust(42)} match {f['census_cells_matching_the_value_filter']:>8} adult {f['after_adult_filter']:>8} ts_removed {f['tabula_sapiens_cells_removed']:>7} after {f['after_tabula_sapiens_exclusion']:>8} sub {f['subsampled_to']} sel {v['selected']:>6} dep {dep[ct]['n_cells']:>6} draw {v['generator_advanced']} pos==jid {v['obs_query']['rows_where_row_position_equals_soma_joinid']}")
+print('total selected', sum(v['selected'] for v in sel['types'].values()))
+print('---- pan-Census inspection')
+for p in sorted(glob.glob('data/revision/rv10/parts/inspect_*.json')):
+    d=json.load(open(p)); x=d['X']; r=d['raw_X']; s=d.get('X_against_raw_on_a_sample') or {}
+    print(d['species'][:1], d['file'][:8], f"{d['bytes']/1e9:5.2f}GB", d['n_obs'], d['n_vars'], 'X', x['storage'], x['dtype'], x['stored_values'], x['counts_check']['stored_values_tested'], f"int {x['counts_check']['share_integer_of_stored_nonzero']:.6f} max {x['counts_check']['maximum']:.3f} counts {x['counts_check']['is_counts_by_rule']}", '| raw', None if not r else (r['storage'], r['stored_values'], r['counts_check']['stored_values_tested'], f"int {r['counts_check']['share_integer_of_stored_nonzero']:.6f} max {r['counts_check']['maximum']:.0f} counts {r['counts_check']['is_counts_by_rule']}"), '| src', d['counts_source_for_the_corrected_run'], '| rawvar', d.get('raw_var_names_equal_var_names_in_order'), '| filt', d['feature_is_filtered_true'], '| t', d['seconds'])
+    if s: print('      spread', [f"{v:.2g}" for v in s['relative_spread_within_a_cell_of_expm1_x_over_count']], 'target', [f"{v:.0f}" for v in s['implied_target_sum_median_ratio_times_raw_cell_total']], 'sumexpm1', [f"{v:.0f}" for v in s['sum_of_expm1_x_per_cell']], 'cells compared', s['cells_compared'])
+    else: print('      X row sample', x.get('row_sample',{}).get('row_sum_of_x'))
+PY
+[74 06:23:53] RV10_FORCE=1 .venv/bin/python -I -B analysis/redteam/revision/rv10_pan_census_rebuild.py inspect-all 3 > data/revision/rv10/logs/inspect_all.log 2>&1; echo "exit=$?" >> data/revision/rv10/logs/inspect_all.log; tail -2 data/revision/rv10/logs/inspect_all.log | cut -c1-200; .venv/bin/python -I -B - <<'PY'
+import json, glob
+for p in sorted(glob.glob('data/revision/rv10/parts/inspect_*-*.json')):
+    d=json.load(open(p)); s=d.get('X_against_raw_on_a_sample') or {}
+    print(d['species'][:1], d['file'][:8], d['dataset_title'][:40].ljust(40), '|', s.get('what_X_holds', 'X is counts' if d['X']['counts_check']['is_counts_by_rule'] else '?')[:150], '|', s.get('median_relative_spread_by_base'))
+PY
+[75 06:25:39] .venv/bin/python -I -B analysis/redteam/revision/rv10_pan_census_rebuild.py fetch-all 3 > data/revision/rv10/logs/fetch_all.log 2>&1; echo "exit=$?" >> data/revision/rv10/logs/fetch_all.log
+[76 06:25:44] sleep 90; date '+%H:%M:%S'; for w in 0 1 2 3; do tail -1 data/revision/rv9/logs/rv9_hca-fetch_worker$w.log | cut -c1-150; done; ls data/revision/rv9/tabula | grep -c "chunk_[0-9]*.npz"; ls data/revision/rv9/hca | grep -c "type_[0-9]*.h5ad"; for w in 0 1 2; do tail -1 data/revision/rv10/logs/rv10_fetch_worker$w.log | cut -c1-150; done; ls -la data/revision/rv12/downloads | grep mtx | cut -c1-120; tail -1 data/revision/logs/downloads_rv9_rv11_rv12.log | cut -c1-150
+[77 06:27:18] /usr/bin/time -l .venv/bin/python -I -B analysis/redteam/revision/rv12_pansci_counts_check.py load liver > data/revision/logs/rv12_load_liver.log 2>&1; echo "exit=$?" >> data/revision/logs/rv12_load_liver.log
+[78 06:27:22] cat data/revision/rv10/logs/fetch_all.log | cut -c1-200; /usr/bin/time -l .venv/bin/python -I -B analysis/redteam/revision/rv10_pan_census_rebuild.py analyze > data/revision/rv10/logs/analyze.log 2>&1; echo "exit=$?" >> data/revision/rv10/logs/analyze.log; grep "rss\|exit=\|maximum resident\| real\|Error\|Traceback\|line " data/revision/rv10/logs/analyze.log | cut -c1-400 | tail -20
+[79 06:28:06] .venv/bin/python -I -B - <<'PY'
+import json
+d=json.load(open('analysis/redteam/revision/rv10_pan_census_rebuild.json'))
+for s,r in d['step2_reproduction'].items():
+    print(s, r['human_cells'], r['mouse_cells'], r['n_cell_types'], r['n_shared_genes'], r['permutation_test']['obs_null_ratio'], r['permutation_test']['p_value'], r['criteria'], r['types_dropped_below_200'])
+    print('   pre-norm', {k:(v['share_integer_of_stored_nonzero'], v['maximum']) for k,v in r['matrix_entering_normalization'].items()}, r['row_total_before_normalization_percentiles_min_25_50_75_max'])
+    print('   ranking', r['ranking_correlation_with_the_35_type_primary_as_the_script_computes_it'])
+    print('   per file after', r['cells_per_file_after_the_shared_type_filter_by_file_prefix'])
+c=d['step3_corrected']
+print('CORRECTED', c['label']); print(c['human_cells'], c['mouse_cells'], c['n_cell_types'], c['n_shared_genes'], c['permutation_test'], c['procrustes'])
+print('   pre-norm', {k:(v['share_integer_of_stored_nonzero'], v['maximum'], v['stored_nonzero_values']) for k,v in c['matrix_entering_normalization'].items()}, c['row_total_before_normalization_percentiles_min_25_50_75_max'])
+print('   files', [(u['file'][:8], u['cells'], u['matrix']) for sp in ('mouse','human') for u in c['files_used'][sp]])
+print('   ranking(projected)', c['ranking_correlation_with_the_35_type_primary_as_the_script_computes_it'], 'any changed', c['any_residual_changed'])
+dep=d['deposited']['per_type_residuals']
+print('| Type | Human cells | Mouse cells | Deposited | Corrected | Difference |')
+import pandas as pd
+dr=pd.Series(dep).rank(ascending=False); cr=pd.Series(c['per_type_residuals']).rank(ascending=False)
+for ct in c['cell_types']:
+    print(f"| {ct} | {c['cells_per_type'][ct][0]:,} | {c['cells_per_type'][ct][1]:,} | {dep[ct]:.3f} | {c['per_type_residuals'][ct]:.3f} | {c['per_type_residuals'][ct]-dep[ct]:+.3f} | {int(dr[ct])} | {int(cr[ct])} |")
+print(d['step4_ranking_at_matched_n_as_V8'] if False else {k:v for k,v in d['step4_ranking_at_matched_n_as_V8'].items() if k!='corrected'})
+mc=d['step4_ranking_at_matched_n_as_V8']['corrected']; print({k:v for k,v in mc.items() if k!='primary_matched_n_residuals'})
+a=d['step4_alternative_measures_as_1b']; print(a['gene_space']); 
+for m,v in a['corrected']['metrics'].items(): print('  cor', m, v)
+for s in a['context_X_as_it_comes']:
+    for m,v in a['context_X_as_it_comes'][s]['metrics'].items(): print('  ctx', s, m, v['rho'], v['ci95_fisher'], v['ci95_bootstrap'])
+for m,v in a['four_pair_counts_per_measure'].items(): print('  count', m, v['rho_by_pair'], 'fisher', v['pairs_fisher_excludes_zero'], 'boot', v['pairs_bootstrap_excludes_zero'], 'above F', v['pairs_fisher_interval_entirely_above_zero'], 'above B', v['pairs_bootstrap_interval_entirely_above_zero'], 'agree', v['fisher_and_bootstrap_agree_on_exclusion_for_pan_census'])
+print(json.dumps(d['reading_rules'], indent=1))
+from scipy.stats import spearmanr
+print('spearman dep vs corr residuals', spearmanr([dep[t] for t in c['cell_types']], [c['per_type_residuals'][t] for t in c['cell_types']]))
+PY
+[80 06:28:32] /usr/bin/time -l .venv/bin/python -I -B analysis/redteam/revision/rv13_precision_vs_shift_corrected.py > data/revision/logs/rv13_run.log 2>&1; echo "exit=$?" >> data/revision/logs/rv13_run.log; grep -v "^  \|^$" data/revision/logs/rv13_run.log | cut -c1-400 | head -30
+[81 06:28:45] date '+%H:%M:%S'; for w in 0 1 2 3; do tail -1 data/revision/rv9/logs/rv9_hca-fetch_worker$w.log | cut -c1-150; done; ls data/revision/rv9/tabula | grep -c "chunk_[0-9]*.npz"; ls data/revision/rv9/hca | grep -c "type_[0-9]*.h5ad"; grep "rss" data/revision/logs/rv12_load_liver.log | tail -2 | cut -c1-250; ls -la data/revision/rv12/downloads | grep colon_genecount | cut -c1-120; ps -o pid,rss,etime,command -ax | grep -E "rv9_hca_mca_rebuild.py (hca|tabula)-fetch [0-9]" | grep -v grep | awk '{print $1, $2/1048576 " GiB", $3, $(NF-1), $NF}'
+[82 06:28:52] sysctl vm.swapusage; memory_pressure 2>/dev/null | tail -3; top -l 1 -o cpu -n 14 -stats pid,cpu,mem,time,command 2>/dev/null | tail -16 | cut -c1-90
+[83 06:29:05] ps -o pid,rss,time,etime,state,command -p 57061,57062,57063,57289,57290,57291,57292 | cut -c1-70; sleep 30; ps -o pid,rss,time,etime,state -p 57061,57062,57063,57289,57290,57291,57292; nettop -P -L 1 -t external 2>/dev/null | grep -i python | cut -c1-120 | head -8; ls data/revision/rv9/tabula | grep -c "chunk_[0-9]*.npz"
+[84 06:29:46] grep "rss\|exit=\|maximum resident\| real" data/revision/logs/rv12_load_liver.log | tail -4 | cut -c1-300; .venv/bin/python -I -B - <<'PY'
+import json
+d=json.load(open('analysis/redteam/revision/rv13_precision_vs_shift_corrected.json'))
+print(d['run_condition'], d['control_rv3_value_reproduced'])
+s=d['rv13']; print({k:s[k] for k in ('rho','p','n','fisher_ci95','fisher_se')}, s['bootstrap_over_types'])
+print(d['rv3'], d['deposited_statistic'], d['inclusion'], d['reading_rule'])
+for nm in ('Pan_Census','Mouse_lemur'):
+    c=d['columns_replaced'][nm]; print(nm, {k:v for k,v in c.items() if k!='per_type'})
+    for t,v in c['per_type'].items(): print('   ', t[:40].ljust(40), v['primary_rank_rv3'], v['primary_rank_here'], v['replication_rank_rv3'], v['replication_rank_corrected'], v['rank_shift_rv3'], v['rank_shift_corrected'])
+print(d['one_substitution_at_a_time_no_rule'])
+ch=[(t,v['mean_rank_shift_rv3'],v['mean_rank_shift_rv13']) for t,v in d['per_type_mean_rank_shift'].items() if v['included']]
+print(len(ch), sum(1 for t,a,b in ch if abs(a-b)>1e-12))
+for t,a,b in ch: print('   ', t[:40].ljust(40), round(a,3), round(b,3))
+PY
+[85 06:30:17] .venv/bin/python -I -B - <<'PY'
+import json
+d=json.load(open('analysis/redteam/revision/rv10_pan_census_rebuild.json'))
+dep=json.load(open('analysis/census_replication/replication_results.json'))
+order={}
+import importlib.util,sys
+sys.path.insert(0,'analysis/redteam/revision'); sys.dont_write_bytecode=True
+from brief5_common import load_script
+m=load_script('analysis/census_replication/02_run_replication.py','dep02x')
+for i,f in enumerate(m.MOUSE_FILES,1): order[f]=f"mouse {i}"
+for i,f in enumerate(m.HUMAN_FILES,1): order[f]=f"human {i}"
+print('| Read order | Dataset (id) | Size, GB | Above 5 GB | Cells × genes | `X`: share of integers | `X`: maximum | What `X` holds | `raw.X`: share of integers | `raw.X`: maximum | Counts taken from |')
+print('|---|---|---:|---|---|---:|---:|---|---:|---:|---|')
+tot_x=tot_r=0
+det=d['step1_detail_per_file']
+for r in d['step1_files_by_content']:
+    f=r['file']; s=(det[f].get('X_against_raw_on_a_sample') or {})
+    if r['X_is_counts']: w='counts'
+    else:
+        b=min(s['median_relative_spread_by_base'], key=lambda k:s['median_relative_spread_by_base'][k])
+        tgt=(s['implied_target_sum_median_ratio_times_raw_cell_total'][2] if b=='e' else None)
+        import re
+        mm=re.search(r'median ([\d,]+)', s['what_X_holds']); w=f"log{'' if b=='e' else b}(1 + count × per-cell factor), target {mm.group(1)}" if b!='e' else f"ln(1 + count × per-cell factor), target {mm.group(1)}"
+    tot_x+=det[f]['X']['counts_check']['stored_values_tested']; tot_r+=(det[f]['raw_X']['counts_check']['stored_values_tested'] if det[f]['raw_X'] else 0)
+    xs=r['X_share_integer']; rs=r['raw_share_integer']
+    print(f"| {order[f]} | {r['dataset_title'][:58]} (`{f[:8]}`) | {r['bytes']/1e9:.2f} | {'**yes**' if r['above_5GB_limit_of_02d'] else 'no'} | {r['cells']:,} × {r['genes']:,} | {xs:.1e} | {r['X_maximum']:,.3f} | {w} | {'none' if rs is None else f'{rs:.1f}'} | {'' if r['raw_maximum'] is None else f'{int(r['raw_maximum']):,}'} | `{r['counts_source_for_the_corrected_run']}` |")
+print('stored values tested: X', f"{tot_x:,}", 'raw', f"{tot_r:,}")
+print('filtered features', {f[:8]:det[f]['feature_is_filtered_true'] for f in det}, 'rawvar equal', all(det[f].get('raw_var_names_equal_var_names_in_order', True) for f in det))
+print('n_obs vs manifest', {f[:8]:(det[f]['n_obs'], det[f]['manifest_total_cell_count']) for f in det if det[f]['n_obs']!=det[f]['manifest_total_cell_count']})
+print('sha all verified', all(det[f]['sha256_verified'] for f in det), 'total bytes', sum(det[f]['bytes'] for f in det))
+print()
+print('| Read order | File | All 15: matching cells | All 15: selected | All 15: after the type filter | At or under 5 GB: selected | At or under 5 GB: after the type filter |'); print('|---|---|---:|---:|---:|---:|---:|')
+sel=d['selection']; rp=d['step2_reproduction']
+for sp in ('mouse','human'):
+    a={r['file']:r for r in sel['all_15'][sp]['per_file']}; b={r['file']:r for r in sel['at_or_under_5GB'][sp]['per_file']}
+    for f in a:
+        aa=rp['all_15']['cells_per_file_after_the_shared_type_filter_by_file_prefix'][sp].get(f[:8],0); bb=rp['at_or_under_5GB']['cells_per_file_after_the_shared_type_filter_by_file_prefix'][sp].get(f[:8],0)
+        bsel = 'absent' if 'MISSING' in b[f]['status'] else f"{b[f].get('selected_cells',0):,}"
+        print(f"| {order[f]} | `{f[:8]}` | {a[f]['matching_cells']:,} | {a[f]['selected_cells']:,} | {aa:,} | {bsel} | {'absent' if bsel=='absent' else f'{bb:,}'} |")
+for s in ('all_15','at_or_under_5GB'):
+    r=rp[s]; print(s, r['procrustes'], r['permutation_test']['null_median'], r['permutation_test']['permuted_distances_at_or_below_observed'], r['types_dropped_below_200'])
+c=d['step3_corrected']; print('dep', dep['procrustes'], dep['permutation_test']); print('cor', c['procrustes'], c['permutation_test'])
+print(d['resources'])
+print(d['step1_detail_per_file'][m.HUMAN_FILES[4]]['X'].get('row_sample'))
+PY
+[86 06:30:26] date '+%H:%M:%S'; for w in 0 1 2 3; do grep "hca-fetch \[" data/revision/rv9/logs/rv9_hca-fetch_worker$w.log | tail -2 | cut -c1-150; done; ls data/revision/rv9/tabula | grep -c "chunk_[0-9]*.npz"; ls data/revision/rv9/hca | grep -c "type_[0-9]*.h5ad"; ls -la data/revision/rv12/downloads | grep colon_genecount | cut -c1-120; grep -h "tabula-fetch" data/revision/rv9/logs/rv9_tabula-fetch_worker*.log | tail -4 | cut -c1-130
+[87 06:31:52] .venv/bin/python -I -B - <<'PY'
+import json, glob
+for p in sorted(glob.glob('data/revision/rv10/parts/inspect_*-*.json')):
+    d=json.load(open(p)); s=d.get('X_against_raw_on_a_sample')
+    if not s: continue
+    b=min(s['median_relative_spread_by_base'], key=lambda k:s['median_relative_spread_by_base'][k])
+    sp=s['relative_spread_within_a_cell_of_expm1_x_over_count'] if b=='e' else s['relative_spread_within_a_cell_base_'+b]
+    print(d['file'][:8], b, 'max spread', f"{sp[4]:.2g}", 'cells', s['cells_compared'])
+PY
+date '+%H:%M:%S'; for w in 0 1 2 3; do grep "hca-fetch \[" data/revision/rv9/logs/rv9_hca-fetch_worker$w.log | tail -2 | cut -c1-150; done; ls data/revision/rv9/tabula | grep -c "chunk_[0-9]*.npz"; ls -la data/revision/rv12/downloads | grep colon_genecount | cut -c1-120
+[88 06:32:35] grep " real" data/revision/logs/rv13_run.log; date '+%H:%M:%S'; for w in 0 1 2 3; do grep "hca-fetch \[" data/revision/rv9/logs/rv9_hca-fetch_worker$w.log | tail -2 | cut -c1-150; done; ls data/revision/rv9/tabula | grep -c "chunk_[0-9]*.npz"; ls -la data/revision/rv12/downloads | grep colon_genecount | cut -c1-120; ps -o pid,rss,time,etime -p 57289,57290,57291,57292 | tail -4
+[89 06:32:52] sleep 240; date '+%H:%M:%S'; for w in 0 1 2 3; do grep "hca-fetch \[" data/revision/rv9/logs/rv9_hca-fetch_worker$w.log | tail -2 | cut -c1-150; done; ls data/revision/rv9/tabula | grep -c "chunk_[0-9]*.npz"; ls -la data/revision/rv12/downloads | grep colon_genecount | cut -c1-120; tail -2 data/revision/rv9/logs/tabula_fetch_all.log | cut -c1-200
+[90 06:36:59] /usr/bin/time -l .venv/bin/python -I -B analysis/redteam/revision/rv12_pansci_counts_check.py load colon > data/revision/logs/rv12_load_colon.log 2>&1; echo "exit=$?" >> data/revision/logs/rv12_load_colon.log; grep "rss\|exit=\|maximum resident\| real" data/revision/logs/rv12_load_colon.log | tail -4 | cut -c1-300; tail -3 data/revision/logs/downloads_rv9_rv11_rv12.log | cut -c1-200
+[91 06:38:10] /usr/bin/time -l .venv/bin/python -I -B analysis/redteam/revision/rv9_hca_mca_rebuild.py tabula-build > data/revision/rv9/logs/tabula_build.log 2>&1; echo "exit=$?" >> data/revision/rv9/logs/tabula_build.log; grep "rss\|exit=\|maximum resident\| real\|Error\|Traceback" data/revision/rv9/logs/tabula_build.log | cut -c1-300; tail -4 data/revision/rv9/logs/tabula_build.log | cut -c1-300
+[92 06:38:46] memory_pressure 2>/dev/null | tail -1; sysctl vm.swapusage; /usr/bin/time -l .venv/bin/python -I -B analysis/redteam/revision/rv12_pansci_counts_check.py run > data/revision/logs/rv12_run.log 2>&1; echo "exit=$?" >> data/revision/logs/rv12_run.log
+[93 06:38:55] .venv/bin/python -I -B - <<'PY'
+import json
+t=json.load(open('data/revision/rv9/parts/tabula.json'))
+print(t['aligned'], t['gate_passed'], t['peak_rss_bytes'])
+for sp in ('human','mouse'):
+    g=t['centroid_gate'][sp]; print(sp, {k:g[k] for k in g if k!='per_type_max_abs_difference'}); print('  ', g['per_type_max_abs_difference']); print('  counts', {k:t['counts_check'][sp][k] for k in ('stored_nonzero_values','noninteger_nonzero_values','share_integer_of_stored_nonzero','maximum','is_counts_by_rule')})
+    s=t['selection'][sp]; print('  sel', s['collection_dataset_ids'], s['obs_rows_matching_filter'], s['selected_total'], s['selected_per_type'])
+m=json.load(open('data/revision/rv9/parts/mca.json'))
+print('MCA', m['gate_passed'], m['cells_parsed_by_phase_1b'], m['final_n_cells'], len(m['final_types']), m['same_as_deposited_stats'], m['rescue_stats'])
+c=m['counts_gate']; print({k:c[k] for k in ('gene_rows_in_file','cells_in_file','gene_rows_kept','cells_kept','per_cell_total_of_parsed_matrix_percentiles_min_25_50_75_max')})
+for k in ('whole_file','parsed_matrix'): print(k, {kk:c[k][kk] for kk in ('stored_values_tested','stored_nonzero_values','noninteger_nonzero_values','share_integer_of_stored_nonzero','maximum','minimum_nonzero','negative_values','is_counts_by_rule')})
+print(m['text_file']); print([ (d['url'], d['bytes'], d['sha256']) for d in m['downloads']]); print(m['excluded_types'], m['cells_parsed_by_type'])
+PY
+date '+%H:%M:%S'; for w in 0 1 2 3; do grep "hca-fetch \[" data/revision/rv9/logs/rv9_hca-fetch_worker$w.log | tail -2 | cut -c1-150; done
+[94 06:39:38] grep "rss\|exit=\|maximum resident\| real\|Error\|Traceback\|percentage\|swapusage" data/revision/logs/rv12_run.log | cut -c1-300; .venv/bin/python -I -B - <<'PY'
+import json
+d=json.load(open('analysis/redteam/revision/rv12_pansci_counts_check.json'))
+print(d.get('stopped'), d['gate_condition_1_matrices_are_counts'], d['gate_passed'], d['verdict'])
+g=d['gate_condition_2_centroids_reproduced_to_1e-4']; print({k:g[k] for k in g if k!='per_type_max_abs_difference'}); print(g['per_type_max_abs_difference'])
+print(d['values_from_this_run_beside_the_deposited_ones']); print(d['sizes']['total_bytes_listed_by_geo'], d['sizes']['total_bytes_downloaded'], d['sizes']['downloaded_sizes_equal_geo_listing'], d['resources'])
+for t,v in d['per_tissue'].items():
+    print(t, v['matrixmarket_banner'], v['genes_rows'], v['nuclei_columns'], v['entries'], v['nuclei_WT_06_months'], v['entries_of_WT_06_months_nuclei'], v['duplicate_coordinates_among_kept_entries'], 'whole', v['counts_check_whole_matrix']['share_integer_of_stored_nonzero'], v['counts_check_whole_matrix']['maximum'], v['counts_check_whole_matrix']['noninteger_nonzero_values'], 'used', v['counts_check_rows_used']['share_integer_of_stored_nonzero'], v['counts_check_rows_used']['maximum'])
+    for s,r in v['files'].items(): print('    ', r['url'].split('/')[-1], r['bytes'], r['sha256'])
+PY
+grep -n "Median genes\|WT 6-month\|QC (\|rv12 loader\|Task 0c\|Shared types\|Centroids saved" data/revision/rv12/script_stdout.log | cut -c1-200
+[95 06:39:45] git status --porcelain=v1; git diff --stat | tail -1; date '+%H:%M:%S'; for w in 0 1 2 3; do grep "hca-fetch \[" data/revision/rv9/logs/rv9_hca-fetch_worker$w.log | tail -2 | cut -c1-150; done; ps -o pid,rss,time,etime -p 57289,57290,57291,57292 | tail -4; nettop -P -L 1 -t external 2>/dev/null | grep -E "Python.5728|Python.5729" | cut -d, -f2,5,6
+[96 06:40:22] .venv/bin/python -I -B analysis/redteam/revision/rv9_hca_mca_rebuild.py hca-fetch-extra 20,16 21,17 22,18,15,19 > data/revision/rv9/logs/hca_fetch_extra.log 2>&1; echo "exit=$?" >> data/revision/rv9/logs/hca_fetch_extra.log
+[97 06:41:39] date '+%H:%M:%S'; grep -h "hca-fetch \[" data/revision/rv9/logs/rv9_hca-fetch_worker*.log data/revision/rv9/logs/rv9_hca-fetch-extra_worker*.log 2>/dev/null | cut -c1-150; ls data/revision/rv9/hca | grep -c "type_[0-9]*.h5ad"; ps -o pid,rss,time,etime,command -ax | grep -E "rv9_hca_mca_rebuild.py hca-fetch" | grep -v "grep\|fetch-all\|fetch-extra" | awk '{print $1, int($2/1024) " MB", $3, $4, $(NF-1), $NF}'
+[98 06:42:02] .venv/bin/python -I -B - <<'PY'
+import json, re
+d=json.load(open('analysis/redteam/revision/rv8_andrews_rebuild.json'))
+txt=open('analysis/redteam/revision/RESULTS_brief5.md').read()
+miss=[]
+for lab,v in d['gate']['per_label'].items():
+    row=f"| {lab} | {v['mapped_to']} | {v['cells_fetched']:,} | {v['fetched_cells_with_the_requested_cell_type']:,} | {v['cells_in_andrews_download_stats']:,} | {v['donors_among_selected_cells']} / {v['donors_in_andrews_download_stats']} / {v['donors_among_fetched_cells']} |"
+    if row not in txt: miss.append(row)
+mt=d['marker_table']
+for name,t in mt['tables'].items():
+    for ct,v in t.items():
+        row=f"| {ct} | "+" | ".join(f"{v[g]:.3f}" for g in mt['genes'])+" |"
+        if txt.count(row)<1: miss.append((name[:20],row))
+r=d['corrected']; dp=d['deposited']
+for s in (f"{r['obs_null_ratio']:.5f}", f"{r['p_value']:.5f}", f"{dp['obs_null_ratio']:.5f}", f"{dp['p_value']:.5f}", f"{r['procrustes_distance']:.3f}", f"{dp['procrustes_distance']:.3f}", f"{r['null_median']:.3f}", f"{dp['null_median']:.3f}", f"{r['scaling']:.3f}", f"{dp['scaling']:.3f}", f"{d['counts_check']['stored_nonzero_values']:,}", f"{int(d['counts_check']['maximum']):,}", str(r['permuted_distances_at_or_below_observed'])):
+    if s not in txt: miss.append(s)
+print('RV8 rows or numbers not found in RESULTS_brief5.md:', miss)
+PY
+[99 06:42:29] sleep 285; date '+%H:%M:%S'; grep -h "hca-fetch \[" data/revision/rv9/logs/rv9_hca-fetch_worker*.log data/revision/rv9/logs/rv9_hca-fetch-extra_worker*.log 2>/dev/null | cut -c1-150; ls data/revision/rv9/hca | grep -c "type_[0-9]*.h5ad"
+[100 06:48:00] .venv/bin/python -I -B analysis/redteam/revision/rv9_hca_mca_rebuild.py hca-monitor > data/revision/rv9/logs/hca_monitor.log 2>&1; echo "exit=$?" >> data/revision/rv9/logs/hca_monitor.log
+[101 06:48:08] sleep 240; date '+%H:%M:%S'; grep -h "hca-fetch \[" data/revision/rv9/logs/rv9_hca-fetch_worker*.log data/revision/rv9/logs/rv9_hca-fetch-extra_worker*.log 2>/dev/null | cut -c1-150; ls data/revision/rv9/hca | grep -c "type_[0-9]*.h5ad"; cat data/revision/rv9/logs/hca_monitor.log | tail -2
+[102 06:52:16] .venv/bin/python -I -B - <<'PY'
+import json, glob, anndata as ad, numpy as np
+dep=json.load(open('data/replication/hca_download_stats.json'))['per_type']
+for p in sorted(glob.glob('data/revision/rv9/hca/type_[0-9][0-9].json')):
+    r=json.load(open(p)); a=ad.read_h5ad(p.replace('.json','.h5ad'))
+    ok=int((a.obs['cell_type'].astype(str)==r['cell_type']).sum())
+    print(r['index'], r['cell_type'][:30].ljust(30), a.shape, 'with label', ok, 'datasets', r['datasets_among_fetched_cells'], 'dep datasets', dep[r['cell_type']]['n_datasets'], 'counts', r['counts_check']['share_integer_of_stored_nonzero'], r['counts_check']['maximum'], 'ids ok', r['fetch']['returned_ids_equal_requested_in_order'], 'sec', r['seconds'], 'tissues', dict(a.obs['tissue_general'].astype(str).value_counts().head(3)))
+PY
+[103 06:52:39] sleep 290; date '+%H:%M:%S'; grep -h "hca-fetch \[" data/revision/rv9/logs/rv9_hca-fetch_worker*.log data/revision/rv9/logs/rv9_hca-fetch-extra_worker*.log 2>/dev/null | cut -c40-140 | sort; ls data/revision/rv9/hca | grep -c "type_[0-9]*.h5ad"
+[104 06:57:42] sleep 295; date '+%H:%M:%S'; ls data/revision/rv9/hca | grep -c "type_[0-9]*.h5ad"; grep -h "hca-fetch \[" data/revision/rv9/logs/rv9_hca-fetch_worker*.log data/revision/rv9/logs/rv9_hca-fetch-extra_worker*.log 2>/dev/null | cut -c40-140 | sort | tail -5
+[105 07:03:06] md5 -q data/revision/rv9/downloads/figshare/MCA_CellAssignments.csv; .venv/bin/python -I -B -c "
+import json; a=json.load(open('data/revision/rv9/meta/figshare_article_5435866.json')); print([ (f['name'], f['computed_md5']) for f in a['files'] if f['name']=='MCA_CellAssignments.csv'])"; head -c 300 data/revision/rv9/logs/hca_fetch_all.log; ls -la --time-style=full-iso data/revision/rv9/logs/ 2>/dev/null | head -3; stat -f '%SB %N' data/revision/rv9/logs/rv9_hca-fetch_worker0.log data/revision/rv9/logs/hca_monitor.log; date '+%H:%M:%S'; ls data/revision/rv9/hca | grep -c "type_[0-9]*.h5ad"
+[106 07:03:12] sleep 295; date '+%H:%M:%S'; ls data/revision/rv9/hca | grep -c "type_[0-9]*.h5ad"; grep -h "hca-fetch \[" data/revision/rv9/logs/rv9_hca-fetch_worker*.log data/revision/rv9/logs/rv9_hca-fetch-extra_worker*.log 2>/dev/null | cut -c40-140 | sort -t'[' -k2 -n | cut -c1-80
+[107 07:08:13] sleep 295; date '+%H:%M:%S'; ls data/revision/rv9/hca | grep -c "type_[0-9]*.h5ad"; ps -o pid,etime,command -ax | grep -E "rv9_hca_mca_rebuild.py hca-fetch" | grep -v "grep\|fetch-all\|fetch-extra" | awk '{print $1, $2, $(NF-1), $NF}'
+[108 07:13:39] sleep 298; date '+%H:%M:%S'; ls data/revision/rv9/hca | grep -c "type_[0-9]*.h5ad"; ps -o pid,etime,command -ax | grep -E "rv9_hca_mca_rebuild.py hca-fetch" | grep -v "grep\|fetch-all\|fetch-extra" | awk '{print $1, $2, $(NF-1), $NF}'
+[109 07:18:43] sleep 298; date '+%H:%M:%S'; ls data/revision/rv9/hca | grep -c "type_[0-9]*.h5ad"; ls data/revision/rv9/hca | grep "type_[0-9]*.h5ad" | tr '\n' ' '; ps -o pid,etime,command -ax | grep -E "rv9_hca_mca_rebuild.py hca-fetch" | grep -v "grep\|fetch-all\|fetch-extra" | awk '{print $1, $2, $(NF-1), $NF}'
+[110 07:23:46] sleep 298; date '+%H:%M:%S'; ls data/revision/rv9/hca | grep -c "type_[0-9]*.h5ad"; ps -o pid,etime,command -ax | grep -E "rv9_hca_mca_rebuild.py hca-fetch" | grep -v "grep\|fetch-all\|fetch-extra" | awk '{print $1, $2, $(NF-1), $NF}'
+[111 07:28:50] sleep 298; date '+%H:%M:%S'; ls data/revision/rv9/hca | grep -c "type_[0-9]*.h5ad"; ps -o pid,etime,command -ax | grep -E "rv9_hca_mca_rebuild.py hca-fetch" | grep -v "grep\|fetch-all\|fetch-extra" | awk '{print $1, $2, $(NF-1), $NF}'
+[112 07:33:54] sleep 240; date '+%H:%M:%S'; ls data/revision/rv9/hca | grep -c "type_[0-9]*.h5ad"; ps -o pid,etime,command -ax | grep -E "rv9_hca_mca_rebuild.py hca-fetch" | grep -v "grep\|fetch-all\|fetch-extra" | awk '{print $1, $2, $(NF-1), $NF}'; tail -2 data/revision/rv9/logs/hca_fetch_all.log | cut -c1-250; tail -2 data/revision/rv9/logs/hca_fetch_extra.log | cut -c1-300
+[113 07:37:59] sleep 270; date '+%H:%M:%S'; ls data/revision/rv9/hca | grep -c "type_[0-9]*.h5ad"; ps -o pid,etime,command -ax | grep -E "rv9_hca_mca_rebuild.py hca-fetch" | grep -v "grep\|fetch-all\|fetch-extra" | awk '{print $1, $2, $(NF-1), $NF}'; tail -2 data/revision/rv9/logs/hca_fetch_all.log | cut -c1-250
+[114 07:42:34] sleep 285; date '+%H:%M:%S'; ls data/revision/rv9/hca | grep -c "type_[0-9]*.h5ad"; ps -o pid,etime,time,command -ax | grep -E "rv9_hca_mca_rebuild.py hca-fetch" | grep -v "grep\|fetch-all\|fetch-extra" | awk '{print $1, $2, $3, $(NF-1), $NF}'; tail -2 data/revision/rv9/logs/hca_fetch_all.log | cut -c1-250; grep -h "hca-fetch \[" data/revision/rv9/logs/rv9_hca-fetch_worker1.log | cut -c1-120
+[115 07:47:25] cat data/revision/rv9/logs/hca_monitor.log | tail -2 | cut -c1-200; /usr/bin/time -l .venv/bin/python -I -B analysis/redteam/revision/rv9_hca_mca_rebuild.py hca-collect > data/revision/rv9/logs/hca_collect.log 2>&1; echo "exit=$?" >> data/revision/rv9/logs/hca_collect.log; grep "rss\|exit=\|maximum resident\| real\|Error\|Traceback" data/revision/rv9/logs/hca_collect.log | cut -c1-300; tail -3 data/revision/rv9/logs/hca_collect.log | cut -c1-300
+[116 07:47:36] ls -la data/revision/rv9/replication/ data/revision/rv9/phase1/ analysis/redteam/revision/rv9_hca_centroids_corrected.csv | cut -c1-120; /usr/bin/time -l .venv/bin/python -I -B analysis/redteam/revision/rv9_hca_mca_rebuild.py compare > data/revision/rv9/logs/compare.log 2>&1; echo "exit=$?" >> data/revision/rv9/logs/compare.log; grep -v "^  warn\|Warning\|^$" data/revision/rv9/logs/compare.log | cut -c1-300 | head -60
+[117 07:48:00] .venv/bin/python -I -B analysis/redteam/revision/rv9_hca_mca_rebuild.py collect 2>&1 | tail -2 | cut -c1-200; .venv/bin/python -I -B "/private/tmp/claude-501/-Users-raxraja-cellwarpnext-cellwarp/4b95df95-a6b4-481e-a541-147e46b63143/scratchpad/mk_rv9.py"
+[118 07:48:21] .venv/bin/python -I -B - <<'PY'
+import json
+d=json.load(open('analysis/redteam/revision/rv9_hca_mca_rebuild.json'))
+s=d['step4']; a=s['mca_x_hca']; b=s['within_human_control_hca_vs_tabula_sapiens']
+dep14=json.load(open('output/validation/t1a_replication/t1a_results.json')); dep15=json.load(open('output/validation/hca_centroid_comparison/hca_centroid_comparison.json'))
+c=json.load(open('data/revision/rv9/parts/compare.json'))
+print('dep14', dep14['t1a_procrustes'], dep14['ranking_comparison']['p_value'])
+print('cor14', c['script14']['t1a_procrustes'], c['script14']['null_median'], c['script14']['ranking_comparison'], c['script14']['t1b_obs_null_comparison'])
+print('depA', {k:dep15['comparison_a'][k] for k in ('p_value','distance','obs_null_ratio','scaling','null_median','pca_components','pca_variance')})
+print('corA', {k:c['script15']['comparison_a'][k] for k in ('p_value','distance','obs_null_ratio','scaling','null_median','pca_components','pca_variance')})
+print('depB', {k:dep15['comparison_b'][k] for k in ('p_value','distance','obs_null_ratio','scaling','null_median','pca_components')})
+print('corB', {k:c['script15']['comparison_b'][k] for k in ('p_value','distance','obs_null_ratio','scaling','null_median','pca_components')})
+import numpy as np
+n14=np.load('data/revision/rv9/out_script14/null_distribution.npy'); print('n<=obs 14', int((n14<=c['script14']['t1a_procrustes']['distance']).sum()))
+na=np.load('data/revision/rv9/out_script15/null_a_hca_vs_tabula.npy'); print('n<=obs A', int((na<=c['script15']['comparison_a']['distance']).sum()), len(np.unique(np.round(na,9))))
+h=d['step1_hca']; print('hca sel seconds', json.load(open('data/revision/rv9/hca/selection.json'))['seconds'])
+print(d['step3_tabula']['selection']['human']['obs_read_seconds'], d['step3_tabula']['selection']['mouse']['obs_read_seconds'])
+print([ (k, round(v.get('peak_total_rss_bytes', v.get('peak_total_rss_bytes_all_hca_fetch_workers',0))/2**30,2), v.get('seconds')) for k,v in d['worker_runs'].items()])
+print(c['peak_rss_bytes']/2**30, d['step2_mca']['peak_rss_bytes']/2**30, d['step3_tabula']['peak_rss_bytes']/2**30)
+print('total HCA donors', None)
+PY
+grep " real\|maximum resident" data/revision/rv9/logs/hca_select.log data/revision/rv9/logs/tabula_select.log data/revision/rv9/logs/mca.log data/revision/rv9/logs/hca_collect.log data/revision/rv9/logs/tabula_build.log data/revision/rv9/logs/compare.log | cut -c1-120
+[119 07:49:23] .venv/bin/python -I -B -c "
+import json; d=json.load(open('output/validation/hca_centroid_comparison/hca_centroid_comparison.json')); print(d['interpretation']['verdict'])
+r=json.load(open('analysis/redteam/revision/rv9_hca_mca_rebuild.json')); print(r['step4']['scripts15_own_verdict']['verdict'], r['verdict'])"
+[120 07:49:32] S="/private/tmp/claude-501/-Users-raxraja-cellwarpnext-cellwarp/4b95df95-a6b4-481e-a541-147e46b63143/scratchpad"; cat "$S/results_rv9.md" >> analysis/redteam/revision/RESULTS_brief5.md && git add analysis/redteam/revision/rv9_hca_mca_rebuild.py analysis/redteam/revision/rv9_hca_mca_rebuild.json analysis/redteam/revision/rv9_hca_centroids_corrected.csv analysis/redteam/revision/RESULTS_brief5.md analysis/redteam/revision/brief5_common.py && git status --porcelain=v1 | grep -v '^??' && git commit -q -m "Revision RV9: pooled-Census human arm by id, Mouse Cell Atlas from counts, Tabula caches; MCA x HCA and the within-human control recomputed" && git log --oneline -3
+[121 07:49:43] S="/private/tmp/claude-501/-Users-raxraja-cellwarpnext-cellwarp/4b95df95-a6b4-481e-a541-147e46b63143/scratchpad"; R=analysis/redteam/revision
+cat "$S/results_rv11.md" >> $R/RESULTS_brief5.md && git add $R/rv11_mouse_lemur_rebuild.py $R/rv11_mouse_lemur_rebuild.json $R/rv11_mouse_lemur_centroids_corrected.csv $R/RESULTS_brief5.md && git commit -q -m "Revision RV11: mouse lemur; deposited treatment identified, corrected run from raw counts" && git log --oneline -1
+cat "$S/results_rv12.md" >> $R/RESULTS_brief5.md && git add $R/rv12_pansci_counts_check.py $R/rv12_pansci_counts_check.json $R/RESULTS_brief5.md && git commit -q -m "Revision RV12: PanSci matrices are counts; tracked centroids reproduced exactly" && git log --oneline -1
+cat "$S/results_rv10.md" >> $R/RESULTS_brief5.md && git add $R/rv10_pan_census_rebuild.py $R/rv10_pan_census_rebuild.json $R/rv10_pan_census_centroids_human_corrected.csv $R/rv10_pan_census_centroids_mouse_corrected.csv $R/RESULTS_brief5.md && git commit -q -m "Revision RV10: pan-Census; all 15 files reproduce the deposit, corrected run from raw counts" && git log --oneline -1
+cat "$S/results_rv13.md" >> $R/RESULTS_brief5.md && git add $R/rv13_precision_vs_shift_corrected.py $R/rv13_precision_vs_shift_corrected.json $R/RESULTS_brief5.md && git commit -q -m "Revision RV13: RV3 with the corrected pan-Census and mouse lemur columns" && git log --oneline -1
+git status --porcelain=v1; git log --oneline -8
+[122 07:50:16] .venv/bin/python -I -B - <<'PY'
+import json, pandas as pd
+R='analysis/redteam/revision/'
+txt=open(R+'RESULTS_brief5.md').read()
+miss=[]
+def need(s, tag):
+    if s not in txt: miss.append((tag, s))
+# ---- RV9
+d=json.load(open(R+'rv9_hca_mca_rebuild.json')); h=d['step1_hca']
+for ct,v in h['per_type'].items():
+    f=v['filters']
+    need(f"| {ct} | {f['census_cells_matching_the_value_filter']:,} | {f['after_tabula_sapiens_exclusion']:,} | {v['cells_fetched']:,} | {v['fetched_cells_with_the_requested_cell_type']:,} | {v['cells_in_hca_download_stats']:,} | {v['datasets_among_fetched_cells']} | {v['datasets_in_hca_download_stats']} | {v['donors_among_fetched_cells']:,} |", 'rv9 hca')
+mt=h['marker_table_six_types']
+for ct,v in mt['corrected_hca_centroids'].items(): need(f"| {ct} | "+" | ".join(f"{v[g]:.3f}" for g in mt['genes'])+" |", 'rv9 markers')
+s=d['step4']; a=s['mca_x_hca']; b=s['within_human_control_hca_vs_tabula_sapiens']
+dep14=json.load(open('output/validation/t1a_replication/t1a_results.json')); dep15=json.load(open('output/validation/hca_centroid_comparison/hca_centroid_comparison.json'))
+for ct,v in a['corrected']['per_type_residuals'].items(): need(f"| {ct} | {v['mca_cells']:,} | {v['hca_cells']:,} | {dep14['per_type_residuals'][ct]['t1a_residual']:.3f} | {v['t1a_residual']:.3f} |", 'rv9 resid14')
+for ct,v in b['corrected']['per_type_residuals'].items(): need(f"| {ct} | {dep15['comparison_a']['per_type_residuals'][ct]['magnitude']:.3f} | {v['magnitude']:.3f} |", 'rv9 resid15')
+for x in (f"{a['corrected']['obs_null_ratio']:.5f}", f"{b['corrected']['obs_null_ratio']:.5f}", f"{a['corrected']['distance']:.3f}", f"{a['corrected']['null_median']:.3f}", f"{a['corrected']['scaling']:.3f}", f"{b['corrected']['distance']:.3f}", f"{b['corrected']['null_median']:.3f}", f"{b['corrected']['scaling']:.3f}", f"{a['corrected']['ranking_rho']:.3f}", f"{a['corrected']['ranking_p']:.3f}", f"{h['counts_check_all_types']['stored_nonzero_values']:,}", f"{int(h['counts_check_all_types']['maximum']):,}", f"{d['step2_mca']['counts_gate']['parsed_matrix']['stored_values_tested']:,}", f"{d['step2_mca']['counts_gate']['whole_file']['stored_values_tested']:,}", f"{d['step2_mca']['counts_gate']['whole_file']['stored_nonzero_values']:,}", f"{d['step2_mca']['counts_gate']['parsed_matrix']['stored_nonzero_values']:,}"): need(x,'rv9 number')
+# ---- RV11
+d=json.load(open(R+'rv11_mouse_lemur_rebuild.json')); co=d['corrected']; dep=json.load(open('analysis/mouse_lemur/procrustes_results.json'))
+for ct in dep['cell_types']:
+    r=co['per_type_rank_deposited_and_corrected_rank1_largest'][ct]
+    need(f"| {ct} | {d['selection']['per_type'][ct]['selected']:,} | {d['deposited']['per_type_residuals'][ct]:.3f} | {co['per_type_residuals'][ct]:.3f} | {co['per_type_residual_differences_from_deposited'][ct]:+.3f} | {r[0]} | {r[1]} |", 'rv11 resid')
+for x in (f"{co['obs_null_ratio']:.5f}", f"{d['deposited']['obs_null_ratio']:.5f}", f"{co['distance']:.3f}", f"{co['null_median']:.3f}", f"{d['content']['X']['counts_check']['noninteger_nonzero_values']:,}", f"{int(d['content']['raw_X']['counts_check']['maximum']):,}", f"{d['counts_check_matrices_used']['raw_selected_cells_ortholog_genes']['stored_nonzero_values']:,}", d['download']['record']['sha256']): need(x,'rv11 number')
+# ---- RV12
+d=json.load(open(R+'rv12_pansci_counts_check.json'))
+for t,v in d['per_tissue'].items():
+    need(f"| {t} | 0 | 1.0 | {int(v['counts_check_whole_matrix']['maximum']):,} | {v['counts_check_rows_used']['stored_nonzero_values']:,} | 0 | {int(v['counts_check_rows_used']['maximum']):,} | **yes** |", 'rv12 counts')
+    need(f"{v['entries']:,} | {v['nuclei_WT_06_months']:,} |", 'rv12 files')
+need(d['gate_condition_2_centroids_reproduced_to_1e-4']['rebuilt_sha256'], 'rv12 sha'); need(f"{sum(v['entries'] for v in d['per_tissue'].values()):,}", 'rv12 total'); need(f"{d['sizes']['total_bytes_listed_by_geo']:,}", 'rv12 bytes')
+# ---- RV10
+d=json.load(open(R+'rv10_pan_census_rebuild.json')); c=d['step3_corrected']; dp=d['deposited']['per_type_residuals']
+dr=pd.Series(dp).rank(ascending=False); cr=pd.Series(c['per_type_residuals']).rank(ascending=False)
+for ct in c['cell_types']: need(f"| {ct} | {c['cells_per_type'][ct][0]:,} | {c['cells_per_type'][ct][1]:,} | {dp[ct]:.3f} | {c['per_type_residuals'][ct]:.3f} | {c['per_type_residuals'][ct]-dp[ct]:+.3f} | {int(dr[ct])} | {int(cr[ct])} |", 'rv10 resid')
+for r in d['step1_files_by_content']:
+    need(f"(`{r['file'][:8]}`) | {r['bytes']/1e9:.2f} |", 'rv10 file size'); need(f"| {r['cells']:,} × {r['genes']:,} |", 'rv10 shape')
+    if r['raw_maximum'] is not None: need(f"| 1.0 | {int(r['raw_maximum']):,} | `raw.X` |", 'rv10 rawmax')
+al=d['step4_alternative_measures_as_1b']
+def cell(v): return f"{v['rho']:+.3f} [{v['ci95_fisher'][0]:.3f}, {v['ci95_fisher'][1]:.3f}] {{{v['ci95_bootstrap'][0]:.3f}, {v['ci95_bootstrap'][1]:.3f}}}".replace('-','−')
+for m,v in al['corrected']['metrics'].items(): need(cell(v), 'rv10 alt '+m)
+for m,v in al['context_X_as_it_comes']['all_15']['metrics'].items(): need(cell(v), 'rv10 ctx '+m)
+for m,v in al['four_pair_counts_per_measure'].items():
+    need(f"{v['pairs_fisher_excludes_zero']} of 4", 'rv10 cnt'); need(", ".join(f"{x:+.3f}".replace('-','−') for x in v['rho_by_pair'].values()), 'rv10 rhos '+m)
+mn=d['step4_ranking_at_matched_n_as_V8']['corrected']; need(f"{mn['matched_n_rho']:.3f}".replace('-','−'), 'rv10 rho'); need(f"[{mn['matched_n_ci95_fisher'][0]:.3f}, +{mn['matched_n_ci95_fisher'][1]:.3f}]".replace('-','−'), 'rv10 ci')
+for x in (f"{c['permutation_test']['obs_null_ratio']:.5f}", f"{c['procrustes']['distance']:.3f}", f"{c['permutation_test']['null_median']:.3f}", f"{sum(x['bytes'] for x in d['step1_files_by_content']):,}"): need(x, 'rv10 number')
+# ---- RV13
+d=json.load(open(R+'rv13_precision_vs_shift_corrected.json')); s=d['rv13']
+for x in (f"{s['rho']:.5f}".replace('-','−'), f"{s['p']:.5f}", f"[{s['fisher_ci95'][0]:.3f}, +{s['fisher_ci95'][1]:.3f}]".replace('-','−'), f"[{s['bootstrap_over_types']['ci95_percentile'][0]:.3f}, +{s['bootstrap_over_types']['ci95_percentile'][1]:.3f}]".replace('-','−')): need(x, 'rv13 number')
+print('not found:', len(miss))
+for m in miss: print('  ', m)
+PY
+[123 07:50:25] date '+%Y-%m-%d %H:%M:%S %Z'; .venv/bin/python -m pytest 2>&1 | tail -1; .venv/bin/python reproduce/validate.py 2>&1 | grep -E "passed \|"; md5sum -c reproduce/MANUSCRIPT_MD5 2>&1 | grep -c OK; git status --porcelain=v1; git diff --name-only 002baf5 HEAD -- . ':!analysis/redteam/revision' | wc -l; git diff --stat 002baf5 HEAD -- analysis/redteam/revision/PLAN.md | tail -1; find . -newermt '2026-11-20 05:40:00' -type f -not -path './data/revision/*' -not -path './analysis/redteam/revision/*' -not -path './.git/*' 2>/dev/null | head -40; find analysis/redteam/revision -name '__pycache__' -o -name '.DS_Store' | head; du -sh data/revision | cut -f1
+[124 07:50:42] grep -h "hca-fetch \[" data/revision/rv9/logs/rv9_hca-fetch_worker*.log data/revision/rv9/logs/rv9_hca-fetch-extra_worker*.log | sed 's/.*hca-fetch \[\([0-9]*\)\/23\] \(.*\): \([0-9]*\) cells in \([0-9]*\) s/\1|\2|\3|\4/' | sort -t'|' -k1 -n | awk -F'|' '{c[$1]++; print $1, $2, $3, $4} END {for (k in c) if (c[k]>1) print "DUPLICATE type index", k, c[k]}'; grep -c "hca-fetch \[" data/revision/rv9/logs/rv9_hca-fetch_worker*.log data/revision/rv9/logs/rv9_hca-fetch-extra_worker*.log; grep -l "Error\|Traceback" data/revision/rv9/logs/*.log | head
+[125 07:50:56] grep -h "monocyte" data/revision/rv9/logs/rv9_hca-fetch_worker*.log data/revision/rv9/logs/rv9_hca-fetch-extra_worker*.log | cut -c1-110; stat -f '%Sm %z %N' data/revision/rv9/hca/type_15.h5ad data/revision/rv9/hca/type_15.json data/revision/rv9/hca/type_15_joinids.npy; .venv/bin/python -I -B -c "
+import anndata as ad, numpy as np, json
+a=ad.read_h5ad('data/revision/rv9/hca/type_15.h5ad'); ids=np.load('data/revision/rv9/hca/type_15_joinids.npy'); sel=np.load('data/revision/rv9/hca/sel_15.npy')
+print(a.shape, a.X.nnz, a.X.dtype, np.array_equal(ids, sel), (a.obs['cell_type'].astype(str)=='monocyte').all(), a.obs['dataset_id'].nunique(), float(a.X.sum()))
+h=ad.read_h5ad('data/revision/rv9/replication/hca_t1a.h5ad', backed='r'); m=(h.obs['our_cell_type_label'].astype(str)=='monocyte').to_numpy(); print(int(m.sum()), np.array_equal(h.obs['soma_joinid'].to_numpy()[m], sel))"
+[126 07:51:56] cat >> analysis/redteam/revision/RESULTS_brief5.md <<'MD'
+
+---
+
+## Summary, closing checks and commits
+
+| Item | Gate | Deposited | Corrected | Branch of the rule |
+|---|---|---|---|---|
+| RV8, Andrews | passed (72,116 of 72,116 cells; 11 of 11 labels) | obs/null 0.797, p = 0.116 | **0.656, p = 0.024**, n = 6 | Replicates. The explanation given for its non-replication is not carried over |
+| RV9, MCA × HCA | passed (human arm 114,260 of 114,260 cells; Mouse Cell Atlas matrix is counts; Tabula centroids reproduced, difference 0.0; check 0.317 reproduced) | 1.003, p = 0.542 | **0.733, p = 1.0e-04**, n = 17 | Replicates. The explanation given for its non-replication is not carried over |
+| RV9, within-human control | as above | 0.728, p = 0.003 | **0.275, p = 1.0e-04**, n = 6 | Clears its null. The contrast sentence is rewritten: both pairs now clear their nulls |
+| RV11, mouse lemur | none; the deposited treatment is identified (no transformation of `X`, which is not counts) | 0.346, p = 1.0e-04 | **0.344, p = 1.0e-04**, n = 15 | Second branch: the common rules with the corrected value. Replicates |
+| RV12, PanSci | passed (three matrices are counts; tracked centroids reproduced, difference 0.0) | 0.552 | not recomputed; the rebuild is byte-identical | First branch: the PanSci values stand as reported |
+| RV10, pan-Census | no gate; the set of all 15 files reproduces the deposit (to 1e-16), the set at or under 5 GB does not | 0.811, p = 1.0e-04 | **0.812, p = 1.0e-04**, 22 types (a correction of the same cells) | Replicates. Matched-n ρ = −0.304 [−0.659, +0.161]: the interval includes zero, the statement stays. `pearson_dist_genestd` excludes zero on 4 of 4 pairs; the others 2, 2, 2 or 1, and 0 of 4 |
+| RV13 | run condition met | −0.410 deposited; −0.332 in RV3 | **ρ = −0.401, p = 0.080**, n = 20, interval [−0.730, +0.079] | Second branch of RV3's rule (interval includes zero, ρ ≤ −0.30). Replaces RV3's value |
+
+Nothing was stopped. No stop point of the brief was reached: Step 0 passed, no gate failed, the PanSci files
+total 13.5 GB (limit 30 GB), and no run reached 20 GiB.
+
+One point for the adviser that stops nothing (RV10, facts, item 2): for `euclidean` the count of pairs whose
+interval excludes zero is 2 of 4 with the Fisher interval and 1 of 4 with the bootstrap interval.
+
+**Checks after the last change.** Run after every analysis file was final: `195 passed in 1.72s` (pytest) and
+`232/232 passed | 0 failed | 0 errors` (`reproduce/validate.py`), the same as before the first change
+(`195 passed in 2.33s`, `232/232`). `md5sum -c reproduce/MANUSCRIPT_MD5`: 3 of 3 OK.
+`git diff 002baf5` outside `analysis/redteam/revision/`: no file changed; within it, `PLAN.md` has 98
+insertions and no deletion. Only this section, `IMPLEMENTATION_NOTES_brief5.md` and the command log were written
+after these checks.
+
+**Commits on `plosone-revision`** (local; no push, no tag, no rebase):
+
+| Commit | Content |
+|---|---|
+| `46ffb3d` | `PLAN.md` with the brief 5 block, alone, before any script |
+| `f07b7fd` | RV8: script, JSON, corrected centroids, results section; the two helper files |
+| `6dd9042` | RV9: script, JSON, corrected HCA centroids, results section |
+| `a93498f` | RV11: script, JSON, corrected centroids, results section |
+| `4da96b6` | RV12: script, JSON, results section |
+| `649b1b2` | RV10: script, JSON, corrected human and mouse centroids, results section |
+| `2e3c286` | RV13: script, JSON, results section |
+| the commit that adds this section | `IMPLEMENTATION_NOTES_brief5.md`, `COMMANDS_brief5.log`, this section |
+MD
+tail -5 analysis/redteam/revision/RESULTS_brief5.md | cut -c1-120; wc -l analysis/redteam/revision/RESULTS_brief5.md; cat "/private/tmp/claude-501/-Users-raxraja-cellwarpnext-cellwarp/4b95df95-a6b4-481e-a541-147e46b63143/scratchpad/runlog.count"; git diff --stat | tail -2
+[127 07:52:15] .venv/bin/python -I -B - <<'PY'
+import json
+for it in ('rv9','rv10','rv11','rv12'):
+    reg=json.load(open(f'data/revision/{it}/downloads.json'))
+    print(it, len(reg), 'with content-length', sum('bytes_equal_content_length' in r for r in reg), 'equal', sum(r.get('bytes_equal_content_length', False) for r in reg), 'total bytes', sum(r['bytes'] for r in reg), [r['url'].split('/')[-1][:30] for r in reg if 'bytes_equal_content_length' not in r])
+PY
+[128 07:52:21] .venv/bin/python -I -B -c "
+import json
+for r in json.load(open('data/revision/rv9/downloads.json')): print(r['url'], r['bytes'], r['head_response'], r.get('bytes_equal_content_length'), r['sha256'][:16])"; curl -sS -I -L -m 60 "https://ndownloader.figshare.com/files/11083451" | grep -i "^HTTP\|content-length\|location" | cut -c1-160
+# NOTE: files written or changed with the session's file tools (not shell commands): the six test scripts, the
+#   two helper files, IMPLEMENTATION_NOTES_brief5.md, the RV8 section of RESULTS_brief5.md, and, in the scratch
+#   folder S, the drafts of the other results sections (results_rv9.md ... results_rv13.md) and mk_rv9.py.
+#   The scratch helper S/runlog was created by a shell here-document before this log existed (see the note above).
+# NOTE: entries 129 to 131 are the last commands of the session. They were written here before they were run (the
+#   timestamp is the time of writing), so that the log that is committed and zipped already contains them.
+[129 07:52:46] cd /Users/raxraja/cellwarpnext/cellwarp && git add analysis/redteam/revision/RESULTS_brief5.md analysis/redteam/revision/IMPLEMENTATION_NOTES_brief5.md && git add -f analysis/redteam/revision/COMMANDS_brief5.log && git status --porcelain=v1 && git commit -q -m "Revision brief 5: closing section, notes and command log" && git log --oneline -9
+[130 07:52:46] cd /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam && zip -r -X -q ~/Downloads/revision_brief5_for_adviser.zip revision -x '*.DS_Store' && cd /Users/raxraja/cellwarpnext/cellwarp && unzip -l ~/Downloads/revision_brief5_for_adviser.zip | tail -2 && shasum -a 256 ~/Downloads/revision_brief5_for_adviser.zip
+[131 07:52:46] cd /Users/raxraja/cellwarpnext/cellwarp && git status --porcelain=v1 --ignored analysis/redteam/revision; git status --porcelain=v1 | wc -l; git status -sb | head -1; git log --oneline -9; git branch --format='%(refname:short) %(objectname:short)'; git ls-files analysis/redteam/revision | wc -l; unzip -Z1 ~/Downloads/revision_brief5_for_adviser.zip | grep -v '/$' | wc -l; diff <(git ls-files analysis/redteam/revision | sed 's|analysis/redteam/||' | sort) <(unzip -Z1 ~/Downloads/revision_brief5_for_adviser.zip | grep -v '/$' | sort) && echo "ZIP HOLDS EXACTLY THE TRACKED FILES OF THE FOLDER"; .venv/bin/python -m pytest 2>&1 | tail -1; .venv/bin/python reproduce/validate.py 2>&1 | grep -E "passed \|"; md5sum -c reproduce/MANUSCRIPT_MD5 2>&1 | grep -c OK; git diff --name-only 002baf5 HEAD -- . ':!analysis/redteam/revision' | wc -l
