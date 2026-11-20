@@ -240,7 +240,7 @@ types and cells; no rule):
 
 ### Verdict
 
-**RV14: gate passed (the unadjusted statistics on all 35 types are bit-for-bit RV4's). Orientation claim: first branch, it stays as written (k = 5 before / after: A 0.454 / 0.219, B 0.475 / 0.235, C 0.442 / 0.228, every p at the floor 1.0e-04). Ribosomal caveat: second branch, the adjustment does not remove it (25 unadjusted; 23 under A, 13 under B, 20 under C; neither A nor C is below 18). k = 1: the existing caveat stays (after rotation p = 0.99, 0.96 and 0.96 under A, B and C). Spearman between unadjusted and adjusted per-type S at k = 5: 0.92 / 0.84 (A), 0.93 / 0.85 (B), 0.89 / 0.84 (C).**
+**RV14: gate passed (the unadjusted statistics on all 35 types are bit-for-bit RV4's). Orientation claim: first branch, it stays as written (k = 5 before / after: A 0.454 / 0.219, B 0.475 / 0.235, C 0.442 / 0.227, every p at the floor 1.0e-04). Ribosomal caveat: second branch, the adjustment does not remove it (25 unadjusted; 23 under A, 13 under B, 20 under C; neither A nor C is below 18). k = 1: the existing caveat stays (after rotation p = 0.99, 0.96 and 0.96 under A, B and C). Spearman between unadjusted and adjusted per-type S at k = 5: 0.92 / 0.84 (A), 0.93 / 0.85 (B), 0.89 / 0.84 (C).**
 
 ---
 
@@ -649,3 +649,37 @@ allocator regions, 9.1G of it swapped). It stayed below 20 GiB as well, by 0.3 G
 **RV15: gate passed (the unadjusted mean S, null means, p and rank-1 drivers on the full type sets equal RV6's exactly, in all three pairs and both weightings). Types kept under B and C: 47, 46 and 47, as L3(b) expects. Reading rule, unscaled weighting at k = 5: the replication holds in 3 of 3 pairs under A, 3 of 3 under B and 3 of 3 under C (S before / after: Human–Macaque 0.594 / 0.457, 0.678 / 0.499, 0.627 / 0.477; Human–Marmoset 0.559 / 0.352, 0.648 / 0.384, 0.583 / 0.362; Macaque–Marmoset 0.527 / 0.375, 0.602 / 0.434, 0.563 / 0.404; every p at the floor 1.0e-04); no pair is named. It holds in at least two pairs under A and under C, so the replication sentence in the abstract is unchanged by this test. Ribosomal rank-1 drivers: 0 in every version.**
 
 ---
+
+## Summary, closing checks and commits
+
+| Item | Gate | Result | Branch of the rule |
+|---|---|---|---|
+| RV14, primary pair | passed: the unadjusted statistics on all 35 types are bit-for-bit RV4's | k = 5, S before / after, every p at the floor: A 0.454 / 0.219; B 0.475 / 0.235; C 0.442 / 0.227 (unadjusted 0.483 / 0.230). 35 of 35 types kept under B and C; cells kept 57,539 of 62,708 human and 50,499 of 59,745 mouse. Ribosomal rank-1 drivers: 25 unadjusted, 23 (A), 13 (B), 20 (C) | Orientation claim: first branch, stays as written. Ribosomal caveat: second branch, the adjustment does not remove it (the rule reads A and C). k = 1: the existing caveat stays (after rotation p = 0.99, 0.96, 0.96) |
+| RV16, same-species baseline | none; control passed (the stored 1b cross-atlas values are reproduced) | Gene-standardized correlation, n = 14 per species. Step 1 once on the 35 types: human ρ = +0.596 [+0.060, +0.865], mouse +0.244 [−0.360, +0.704]. Step 1 recomputed on the 14 common types: human +0.288 [−0.319, +0.727], mouse +0.429 [−0.167, +0.795] | **Stopped (stop point 4): the first reading gives the first branch, the second gives the second. No branch is named** |
+| RV15, basal ganglia | passed: mean S, null means, p and rank-1 drivers on the full type sets equal RV6's exactly, three pairs and both weightings | Types kept under B and C: 47, 46, 47 (L3(b): 47, 46, 47). Unscaled, k = 5, S before / after, every p at the floor: Human–Macaque A 0.594 / 0.457, B 0.678 / 0.499, C 0.627 / 0.477; Human–Marmoset 0.559 / 0.352, 0.648 / 0.384, 0.583 / 0.362; Macaque–Marmoset 0.527 / 0.375, 0.602 / 0.434, 0.563 / 0.404. Ribosomal rank-1 drivers: 0 in every version | The replication holds in 3 of 3 pairs under A, under B and under C; no pair is named; the abstract's replication sentence is unchanged by this test |
+
+**Stopped: RV16.** The ruling it needs: whether the per-type cross-species distance of step 1 is the one computed
+once on the primary's 35 types (each type then has one distance, whatever it is compared with), or the one
+recomputed on the common types of each comparison (as the 1b script and RV10 compute the pooled-pair values the
+rule's measure was chosen on). Both sets of numbers are in the RV16 section and its JSON; neither needs a rerun.
+
+Nothing else was stopped. Step 0 passed, both gates passed, and no run reached 20 GiB of resident memory (the
+largest was 8.5 GiB; the macOS footprint figure of the RV15 streaming runs reached 19.7 GiB, see RV15).
+
+**Checks after the last change.** Run after every analysis file was final: `195 passed in 1.80s` (pytest) and
+`232/232 passed | 0 failed | 0 errors` (`reproduce/validate.py`), the same as before the first change
+(`195 passed in 2.28s`, `232/232`). `md5sum -c reproduce/MANUSCRIPT_MD5`: 3 of 3 OK.
+`git diff 6ef2ed1` outside `analysis/redteam/revision/`: no file changed; within it, `PLAN.md` has 80
+insertions and no deletion. Only this section, `IMPLEMENTATION_NOTES_brief6.md` and the command log were written
+after these checks. Two further checks of this file against its sources: the 127 table rows rebuilt from the three
+JSON files are all found in it, and its 63 quoted lines are all lines of `PLAN.md`.
+
+**Commits on `plosone-revision`** (local; no push, no tag, no rebase):
+
+| Commit | Content |
+|---|---|
+| `93820d5` | `PLAN.md` with the brief 6 block, alone, before any script |
+| `53c4804` | RV14: script, JSON, results section |
+| `a83f38c` | RV16: script, JSON, results section, recorded as stopped |
+| `5bc4a54` | RV15: script, JSON, results section |
+| the commit that adds this section | `IMPLEMENTATION_NOTES_brief6.md`, `COMMANDS_brief6.log`, this section, and one figure of the RV14 verdict line corrected in the third decimal (C after rotation at k = 5 is 0.227, i.e. 0.2275 in the tables; `53c4804` printed 0.228) |
