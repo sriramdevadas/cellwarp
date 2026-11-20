@@ -355,3 +355,113 @@ Per-type residuals, within-human control:
 **RV9, within-human control: corrected obs/null 0.275, p = 1.0e-04 (the permutation floor), n = 6 (deposited 0.728, p = 0.003). Common rules: the corrected value is the value the manuscript reports; p < 0.05, so the within-human pair clears its null.**
 
 **RV9, the contrast sentence: the corrected values no longer show the contrast (both pairs clear their nulls), so the sentence is rewritten from them.**
+
+---
+
+## RV11: mouse lemur
+
+Script `rv11_mouse_lemur_rebuild.py`, output `rv11_mouse_lemur_rebuild.json`, corrected centroids
+`rv11_mouse_lemur_centroids_corrected.csv` (15 types × 13,796 genes). Run time 22 s, peak memory 2.25 GiB.
+
+### Rule (quoted from PLAN.md)
+
+> Design.
+> 1. Download the file analysis/mouse_lemur/01_run_pipeline.py names. By content: what X holds,
+>    and whether a raw matrix exists and holds counts.
+> 2. Reproduction. With the script's own selection, apply each of its three treatments to X in
+>    turn. The one that gives obs/null within 0.001 of 0.346 is the treatment the deposited run
+>    used.
+> 3. Corrected run. Counts (the raw matrix if X is not counts), the script's selection, one
+>    normalization over the script's ortholog set; obs/null, p, per-type residuals. Save the
+>    centroids.
+> Reading rule. If the deposited treatment was "normalize and log" applied to counts, the deposited
+> value stands and the text is unchanged. Otherwise the common rules, with the corrected value.
+
+### Step 1. The file, and what it holds
+
+- **Which file.** The script names a local path (`data/mouse_lemur/tabula_microcebus_LCA_complete.h5ad`). The
+  tracked `data/replication/tabula_microcebus_metadata.csv` gives the Discover dataset (`a392ab34-…`) and the
+  download date, 2026-04-05. Discover lists two versions of that dataset: `49f31029-…`, published 2025-11-11
+  (1,655,525,193 bytes), and `ada2175b-…`, published 2026-06-11 (1,661,231,325 bytes). The version current on
+  the download date was fetched. Its size is the 1.54 GB (GiB) that `analysis/mouse_lemur/feasibility_check.md`
+  records.
+- URL `https://datasets.cellxgene.cziscience.com/49f31029-ba87-4a53-a92f-acd7fdc2336a.h5ad`, 1,655,525,193
+  bytes, sha256 `2cde6a80757a5efffce585a96d3b4d1a4c6f343758eadbb0097aa43614defa4e`.
+
+Every stored value of both matrices was tested (244,081 cells × 16,400 genes; 316,982,130 stored values each).
+
+| Matrix | Storage | Non-integer stored values | Share of integers | Maximum | Counts by the rule |
+|---|---|---:|---:|---:|---|
+| `X` | sparse, float32 | 316,982,129 | 3.2e-09 | 9.143 | **no** |
+| `raw.X` | sparse, float32 | 0 | 1.0 | 8,422,696 | **yes** |
+
+- **A raw matrix exists and holds counts.** It has the same genes in the same order as `X`.
+- **What `X` holds.** On 2,000 sampled cells `X` and `raw.X` have the same non-zero pattern, and within each
+  cell expm1(`X`) divided by the count is one constant (largest relative spread 6.9e-07). So
+  `X` = log1p(count × a per-cell factor). The factor times the cell's count total over the file's 16,400 genes
+  is 1,615 to 9,789 (median 8,995), not 10,000: `X` differs from log1p of counts per 10,000 over the file's
+  genes by up to 1.81. Those sums are what a normalization to 10,000 over more genes than the file keeps would
+  give; the file does not say how `X` was made.
+
+### Step 2. Which treatment the deposited run used
+
+The script's selection is reproduced: 10x 3' v2 only (231,752 of 244,081 cells), the 15 types, at most 2,000
+cells per type with `default_rng(42)`: 24,917 cells from 4 donors, with the same cells per type as the
+deposited `centroid_cell_counts.csv`, and 13,796 ortholog genes, the deposited gene space.
+
+| Treatment applied to `X` | obs/null | Difference from the deposited 0.34626 | p | Largest difference in a per-type residual | Within 0.001 |
+|---|---:|---:|---:|---:|---|
+| normalize to 10,000, then log1p (the script's branch for a maximum above 50) | 0.3640 | 0.0177 | 1.0e-04 | 4.4 | no |
+| log1p only (maximum above 15) | 0.4423 | 0.0961 | 1.0e-04 | 5.4 | no |
+| **nothing** (maximum 15 or below) | **0.3463** | **0.0000** | 1.0e-04 | 4.4e-14 | **yes** |
+
+- Exactly one treatment reproduces the deposit: **nothing**. It reproduces obs/null to 1e-15 and every
+  per-type residual to 4e-14, so the deposited run read this file's `X` as it is.
+- The script's own test gives the same answer on this file: the largest value among the first 100 selected
+  cells is 5.758, which takes its third branch ("already log-normalized. No transformation needed").
+
+### Step 3. Corrected run
+
+Counts from `raw.X` (the selected cells × the 13,796 ortholog genes: 21,240,799 stored values, 0 non-integer,
+maximum 7,949; counts by the rule), the script's selection, `normalize_total(1e4)` over the 13,796 genes and
+`log1p`, once. Median count total per cell over those genes: 1,473.
+
+| | Deposited (`X` as it is) | Corrected (counts, normalized once) |
+|---|---:|---:|
+| **obs/null** | **0.346** (0.34626) | **0.344** (0.34448) |
+| **p** (10,000 permutations, seed 42) | 1.0e-04 (floor) | **1.0e-04 (floor; no permuted distance at or below the observed one)** |
+| n (types) | 15 | 15 |
+| Cells | 24,917 | 24,917 (the same cells) |
+| Genes | 13,796 | 13,796 |
+| PCA components at 95% variance | 15 | 16 |
+| Procrustes distance | 21.765 | 21.349 |
+| Null median | 62.858 | 61.976 |
+| Ranking correlation with the 35-type primary, as the script computes it | ρ = 0.157 (p = 0.576) | ρ = 0.318 (p = 0.248) |
+
+Per-type residuals (rank 1 = largest):
+
+| Type | Cells | Deposited residual | Corrected residual | Difference | Rank deposited | Rank corrected |
+|---|---:|---:|---:|---:|---:|---:|
+| B cell | 2,000 | 6.221 | 5.443 | -0.778 | 4 | 7 |
+| CD4-positive, alpha-beta T cell | 2,000 | 5.160 | 5.191 | +0.030 | 8 | 9 |
+| CD8-positive, alpha-beta T cell | 2,000 | 2.958 | 3.288 | +0.331 | 13 | 13 |
+| T cell | 2,000 | 9.844 | 9.542 | -0.302 | 1 | 1 |
+| endothelial cell | 878 | 9.235 | 6.986 | -2.249 | 2 | 2 |
+| enterocyte of epithelium of large intestine | 633 | 4.899 | 6.002 | +1.103 | 9 | 5 |
+| fibroblast | 2,000 | 2.365 | 2.428 | +0.063 | 15 | 15 |
+| macrophage | 2,000 | 3.605 | 3.263 | -0.342 | 12 | 14 |
+| mature NK T cell | 1,826 | 3.962 | 3.521 | -0.441 | 10 | 12 |
+| mesenchymal stem cell | 546 | 5.496 | 5.929 | +0.433 | 6 | 6 |
+| monocyte | 2,000 | 6.538 | 6.209 | -0.329 | 3 | 4 |
+| natural killer cell | 2,000 | 5.325 | 4.611 | -0.714 | 7 | 10 |
+| neutrophil | 2,000 | 5.877 | 6.799 | +0.922 | 5 | 3 |
+| pancreatic acinar cell | 1,034 | 3.960 | 3.762 | -0.198 | 11 | 11 |
+| plasma cell | 2,000 | 2.762 | 5.315 | +2.554 | 14 | 8 |
+
+All 15 residuals changed; 9 of the 15 ranks changed. The largest changes are plasma cell (+2.55) and
+endothelial cell (−2.25). The Spearman correlation between the deposited and the corrected residuals is 0.85.
+So RV13 runs.
+
+### Verdict
+
+**RV11: the deposited run applied no transformation (the script's third branch) to `X`, which is not counts; `raw.X` exists and is counts. Second branch of the rule: the common rules apply to the corrected value. Corrected obs/null 0.344, p = 1.0e-04 (the permutation floor), n = 15 (deposited 0.346, same p): the corrected value is the value the manuscript reports, and mouse lemur replicates.**

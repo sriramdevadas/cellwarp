@@ -1,0 +1,726 @@
+{
+ "test": "RV11",
+ "title": "mouse lemur",
+ "script": "analysis/redteam/revision/rv11_mouse_lemur_rebuild.py",
+ "date": "2026-11-20 06:10:07 EST",
+ "deposited_script": {
+  "path": "analysis/mouse_lemur/01_run_pipeline.py",
+  "sha256": "1938ad061dc2c6c3d52e6e131636dda9d4249aa0b6c95750da18aeba051567fb",
+  "functions_run_unchanged": [
+   "step2_procrustes (lines 266-302)",
+   "step3_residuals_and_ranking (305-418)"
+  ],
+  "lines_mirrored": "117, 122, 126-139, 145-157, 162-212, 217-234, 238-250"
+ },
+ "environment": {
+  "python": "3.12.13",
+  "numpy": "2.4.3",
+  "pandas": "2.3.3",
+  "scipy": "1.17.1",
+  "anndata": "0.12.10",
+  "scanpy": "1.12"
+ },
+ "download": {
+  "record": {
+   "url": "https://datasets.cellxgene.cziscience.com/49f31029-ba87-4a53-a92f-acd7fdc2336a.h5ad",
+   "path": "/Users/raxraja/cellwarpnext/cellwarp/data/revision/rv11/downloads/49f31029-ba87-4a53-a92f-acd7fdc2336a.h5ad",
+   "bytes": 1655525193,
+   "sha256": "2cde6a80757a5efffce585a96d3b4d1a4c6f343758eadbb0097aa43614defa4e",
+   "head_response": {
+    "content-type": "binary/octet-stream",
+    "content-length": "1655525193",
+    "last-modified": "Mon, 10 Nov 2025 21:06:41 GMT",
+    "etag": "\"420caf53b51187659cf5d8207528397b-198\""
+   },
+   "started": "2026-11-20 05:55:42 EST",
+   "seconds": 96.1,
+   "finished": "2026-11-20 05:57:18 EST",
+   "note": "Tabula Microcebus 'LCA complete', Discover dataset a392ab34-9016-4f48-b45d-5b3a9cfa39fe, the dataset version current on the deposited download date 2026-04-05",
+   "bytes_equal_content_length": true
+  },
+  "which_file": "analysis/mouse_lemur/01_run_pipeline.py line 78 names data/mouse_lemur/tabula_microcebus_LCA_complete.h5ad; data/replication/tabula_microcebus_metadata.csv gives the Discover dataset and the download date",
+  "tracked_metadata": {
+   "dataset_id": "a392ab34-9016-4f48-b45d-5b3a9cfa39fe",
+   "species": "Microcebus murinus",
+   "collection_id": "a137437b-d284-4a27-b1e9-36958a8f92c1",
+   "collection_name": "Tabula Microcebus",
+   "dataset_title": "LCA complete (full atlas)",
+   "dataset_total_cell_count": 244081,
+   "collection_doi": "10.1038/s41586-025-09113-9",
+   "source": "CELLxGENE Discover",
+   "download_date": "2026-04-05",
+   "analysis_assay_filter": "10x 3' v2"
+  },
+  "discover_versions_of_the_dataset": [
+   {
+    "dataset_version_id": "ada2175b-2339-46f5-a705-7d4c9b65609a",
+    "published_at": "2026-06-11T16:54:10+00:00",
+    "cell_count": 244081,
+    "schema_version": "7.1.0",
+    "raw_data_location_per_record": "raw.X",
+    "h5ad_bytes": 1661231325
+   },
+   {
+    "dataset_version_id": "49f31029-ba87-4a53-a92f-acd7fdc2336a",
+    "published_at": "2025-11-11T21:05:02+00:00",
+    "cell_count": 244081,
+    "schema_version": "7.0.0",
+    "raw_data_location_per_record": "raw.X",
+    "h5ad_bytes": 1655525193
+   }
+  ],
+  "version_fetched": "49f31029-ba87-4a53-a92f-acd7fdc2336a",
+  "why": "the version published 2025-11-11 was the current one on the deposited download date 2026-04-05; the other version was published 2026-06-11. Its size, 1,655,525,193 bytes (1.54 GiB), is the 1.54 GB that analysis/mouse_lemur/feasibility_check.md records."
+ },
+ "content": {
+  "X": {
+   "matrix": "X of the mouse lemur file, all cells and genes",
+   "h5_path": "X",
+   "storage": "csr_matrix",
+   "shape": [
+    244081,
+    16400
+   ],
+   "dtype": "float32",
+   "stored_values": 316982130,
+   "row_sample": {
+    "rows_sampled": 2000,
+    "seed": 42,
+    "percentiles": "min, 1, 25, 50, 75, 99, max",
+    "row_sum_of_x": [
+     112.11346896737814,
+     443.61312409877775,
+     1457.9660612344742,
+     1799.1207663714886,
+     2234.963665777119,
+     3308.561576781869,
+     3933.730580508709
+    ],
+    "row_sum_of_expm1_x": [
+     1614.5741469607399,
+     5038.627289762381,
+     8752.808548879439,
+     8994.930641321233,
+     9222.516117276047,
+     9644.996933298242,
+     9788.977348736516
+    ],
+    "stored_values_per_row": [
+     45.0,
+     109.98,
+     729.25,
+     1037.5,
+     1658.0,
+     4077.6499999999996,
+     6725.0
+    ]
+   },
+   "counts_check": {
+    "matrix": "X of the mouse lemur file, all cells and genes",
+    "stored_values_tested": 316982130,
+    "stored_nonzero_values": 316982130,
+    "noninteger_nonzero_values": 316982129,
+    "share_integer_of_stored_nonzero": 3.1547520151775643e-09,
+    "maximum": 9.143315315246582,
+    "minimum_nonzero": 0.0003291578032076359,
+    "negative_values": 0,
+    "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+    "is_counts_by_rule": false
+   }
+  },
+  "raw_X": {
+   "matrix": "raw.X of the mouse lemur file, all cells and genes",
+   "h5_path": "raw/X",
+   "storage": "csr_matrix",
+   "shape": [
+    244081,
+    16400
+   ],
+   "dtype": "float32",
+   "stored_values": 316982130,
+   "row_sample": {
+    "rows_sampled": 2000,
+    "seed": 42,
+    "percentiles": "min, 1, 25, 50, 75, 99, max",
+    "row_sum_of_x": [
+     92.0,
+     145.86,
+     1781.5,
+     3267.0,
+     6470.25,
+     1273601.8299999996,
+     6668498.0
+    ],
+    "row_sum_of_expm1_x": [
+     166.93940554426982,
+     599.6245263797631,
+     2.0916662051165565e+24,
+     8.344716494264775e+69,
+     1.299194275491233e+190,
+     4.0786635633976656e+306,
+     1.334943492179602e+307
+    ],
+    "stored_values_per_row": [
+     45.0,
+     109.98,
+     729.25,
+     1037.5,
+     1658.0,
+     4077.6499999999996,
+     6725.0
+    ]
+   },
+   "counts_check": {
+    "matrix": "raw.X of the mouse lemur file, all cells and genes",
+    "stored_values_tested": 316982130,
+    "stored_nonzero_values": 316982130,
+    "noninteger_nonzero_values": 0,
+    "share_integer_of_stored_nonzero": 1.0,
+    "maximum": 8422696.0,
+    "minimum_nonzero": 1.0,
+    "negative_values": 0,
+    "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+    "is_counts_by_rule": true
+   }
+  },
+  "raw_exists": true,
+  "raw_var_names_equal_var_names_in_order": true,
+  "X_against_raw_on_a_sample": {
+   "cells_sampled": 2000,
+   "seed": 42,
+   "same_nonzero_pattern_as_raw": true,
+   "within_a_cell_expm1_x_over_count_is_one_constant_largest_relative_spread_over_cells": 6.884533074247268e-07,
+   "reading": "X = log1p(count x a per-cell factor): within each sampled cell expm1(X)/raw is constant to the spread given (float32 storage); the factor times the cell's raw total over the file's 16,400 genes is the 'implied target sum' below, which is not 10,000",
+   "max_abs_difference_between_X_and_log1p_of_1e4_times_raw_over_cell_total": 1.8127480925304775,
+   "implied_target_sum_expm1_x_over_count_times_cell_total_percentiles_min_1_50_99_max": [
+    1614.5741223902132,
+    5038.627462193111,
+    8994.930573419328,
+    9644.996624026595,
+    9788.9781996969
+   ],
+   "raw_cell_total_percentiles_min_1_50_99_max": [
+    92.0,
+    145.86,
+    3267.0,
+    1273601.8299999996,
+    6668498.0
+   ]
+  }
+ },
+ "selection": {
+  "cells_in_file": 244081,
+  "genes_in_file": 16400,
+  "assay_counts": {
+   "10x 3' v2": 231752,
+   "Smart-seq2": 12329
+  },
+  "cells_10x_3prime_v2": 231752,
+  "cells_after_type_filter": 129761,
+  "final_types": [
+   "B cell",
+   "CD4-positive, alpha-beta T cell",
+   "CD8-positive, alpha-beta T cell",
+   "T cell",
+   "endothelial cell",
+   "enterocyte of epithelium of large intestine",
+   "fibroblast",
+   "macrophage",
+   "mature NK T cell",
+   "mesenchymal stem cell",
+   "monocyte",
+   "natural killer cell",
+   "neutrophil",
+   "pancreatic acinar cell",
+   "plasma cell"
+  ],
+  "types_dropped_below_500": [],
+  "cells_selected": 24917,
+  "per_type": {
+   "B cell": {
+    "available": 6917,
+    "selected": 2000
+   },
+   "CD4-positive, alpha-beta T cell": {
+    "available": 16283,
+    "selected": 2000
+   },
+   "CD8-positive, alpha-beta T cell": {
+    "available": 7748,
+    "selected": 2000
+   },
+   "T cell": {
+    "available": 3365,
+    "selected": 2000
+   },
+   "endothelial cell": {
+    "available": 878,
+    "selected": 878
+   },
+   "enterocyte of epithelium of large intestine": {
+    "available": 633,
+    "selected": 633
+   },
+   "fibroblast": {
+    "available": 7199,
+    "selected": 2000
+   },
+   "macrophage": {
+    "available": 8861,
+    "selected": 2000
+   },
+   "mature NK T cell": {
+    "available": 1826,
+    "selected": 1826
+   },
+   "mesenchymal stem cell": {
+    "available": 546,
+    "selected": 546
+   },
+   "monocyte": {
+    "available": 8853,
+    "selected": 2000
+   },
+   "natural killer cell": {
+    "available": 4936,
+    "selected": 2000
+   },
+   "neutrophil": {
+    "available": 56317,
+    "selected": 2000
+   },
+   "pancreatic acinar cell": {
+    "available": 1034,
+    "selected": 1034
+   },
+   "plasma cell": {
+    "available": 4365,
+    "selected": 2000
+   }
+  },
+  "donors_among_selected": 4,
+  "deposited_cell_counts": {
+   "B cell": 2000,
+   "CD4-positive, alpha-beta T cell": 2000,
+   "CD8-positive, alpha-beta T cell": 2000,
+   "T cell": 2000,
+   "endothelial cell": 878,
+   "enterocyte of epithelium of large intestine": 633,
+   "fibroblast": 2000,
+   "macrophage": 2000,
+   "mature NK T cell": 1826,
+   "mesenchymal stem cell": 546,
+   "monocyte": 2000,
+   "natural killer cell": 2000,
+   "neutrophil": 2000,
+   "pancreatic acinar cell": 1034,
+   "plasma cell": 2000
+  },
+  "same_cells_per_type_as_deposited_centroid_cell_counts": true
+ },
+ "ortholog_set": {
+  "ortholog_table_rows": 16655,
+  "lemur_genes_in_file": 16400,
+  "usable_ortholog_pairs": 13796,
+  "deposited_gene_space": 13796,
+  "equal_to_deposited_gene_space": true,
+  "human_ids_unique": true,
+  "lemur_ids_unique": true,
+  "note": "the pairs are sorted by human id; with unique human ids the order does not depend on set iteration"
+ },
+ "counts_check_matrices_used": {
+  "X_selected_cells_ortholog_genes": {
+   "matrix": "X, the selected cells x the script's ortholog genes",
+   "stored_values_tested": 21240799,
+   "stored_nonzero_values": 21240799,
+   "noninteger_nonzero_values": 21240799,
+   "share_integer_of_stored_nonzero": 0.0,
+   "maximum": 8.580756187438965,
+   "minimum_nonzero": 0.05352161452174187,
+   "negative_values": 0,
+   "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+   "is_counts_by_rule": false
+  },
+  "raw_selected_cells_ortholog_genes": {
+   "matrix": "raw.X, the selected cells x the script's ortholog genes",
+   "stored_values_tested": 21240799,
+   "stored_nonzero_values": 21240799,
+   "noninteger_nonzero_values": 0,
+   "share_integer_of_stored_nonzero": 1.0,
+   "maximum": 7949.0,
+   "minimum_nonzero": 1.0,
+   "negative_values": 0,
+   "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+   "is_counts_by_rule": true
+  }
+ },
+ "script_own_treatment_check": {
+  "largest_value_in_first_100_selected_cells": 5.757637977600098,
+  "mean_of_those_cells": 0.07565794885158539,
+  "branch_the_script_takes_on_this_file": "nothing (the script's branch for max <= 15)"
+ },
+ "reproduction_each_treatment_applied_to_X": {
+  "normalize_total(1e4) then log1p (the script's branch for max > 50)": {
+   "obs_null_ratio": 0.36397165273936033,
+   "p_value": 9.999000099990002e-05,
+   "permuted_distances_at_or_below_observed": 0,
+   "n_permutations": 10000,
+   "n_types": 15,
+   "cell_types": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "T cell",
+    "endothelial cell",
+    "enterocyte of epithelium of large intestine",
+    "fibroblast",
+    "macrophage",
+    "mature NK T cell",
+    "mesenchymal stem cell",
+    "monocyte",
+    "natural killer cell",
+    "neutrophil",
+    "pancreatic acinar cell",
+    "plasma cell"
+   ],
+   "distance": 22.65958215091195,
+   "scaling": 1.1123216116796417,
+   "null_median": 62.256447666649606,
+   "null_mean": 61.95817369641355,
+   "pca_components": 16,
+   "pca_cumulative_variance": 0.9571323048670639,
+   "per_type_residuals": {
+    "B cell": 5.8768050598147585,
+    "CD4-positive, alpha-beta T cell": 5.529208736729521,
+    "CD8-positive, alpha-beta T cell": 3.918961713854764,
+    "T cell": 9.24672405268138,
+    "endothelial cell": 6.928281909035703,
+    "enterocyte of epithelium of large intestine": 6.944987138321348,
+    "fibroblast": 2.275672903558645,
+    "macrophage": 3.3392987458487466,
+    "mature NK T cell": 3.4502250517482835,
+    "mesenchymal stem cell": 5.691813883620184,
+    "monocyte": 6.564430414588825,
+    "natural killer cell": 4.738108263659503,
+    "neutrophil": 7.1152077425255875,
+    "pancreatic acinar cell": 4.814784963863765,
+    "plasma cell": 7.160546039216416
+   },
+   "ranking_vs_primary": {
+    "rho": 0.48214285714285704,
+    "p": 0.06874953772064371,
+    "n_types": 15
+   },
+   "abs_difference_from_deposited_obs_null": 0.01771241167440829,
+   "within_0.001_of_deposited": false,
+   "max_abs_difference_of_per_type_residuals_from_deposited": 4.398897446374597
+  },
+  "log1p only (the script's branch for 15 < max <= 50)": {
+   "obs_null_ratio": 0.4423480760724316,
+   "p_value": 9.999000099990002e-05,
+   "permuted_distances_at_or_below_observed": 0,
+   "n_permutations": 10000,
+   "n_types": 15,
+   "cell_types": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "T cell",
+    "endothelial cell",
+    "enterocyte of epithelium of large intestine",
+    "fibroblast",
+    "macrophage",
+    "mature NK T cell",
+    "mesenchymal stem cell",
+    "monocyte",
+    "natural killer cell",
+    "neutrophil",
+    "pancreatic acinar cell",
+    "plasma cell"
+   ],
+   "distance": 28.63744886342757,
+   "scaling": 3.434351431775603,
+   "null_median": 64.73962567599904,
+   "null_mean": 64.47626973836533,
+   "pca_components": 11,
+   "pca_cumulative_variance": 0.9570085730601855,
+   "per_type_residuals": {
+    "B cell": 7.177927747101208,
+    "CD4-positive, alpha-beta T cell": 6.051986182223986,
+    "CD8-positive, alpha-beta T cell": 5.319303065918198,
+    "T cell": 10.721571626165543,
+    "endothelial cell": 10.769121664700183,
+    "enterocyte of epithelium of large intestine": 6.305965517717484,
+    "fibroblast": 3.435750000433093,
+    "macrophage": 4.7282826728239105,
+    "mature NK T cell": 4.958470895595491,
+    "mesenchymal stem cell": 6.593521349496603,
+    "monocyte": 10.594703014814252,
+    "natural killer cell": 6.7801752668047675,
+    "neutrophil": 11.296365355255581,
+    "pancreatic acinar cell": 6.025751477620071,
+    "plasma cell": 2.9342760423398655
+   },
+   "ranking_vs_primary": {
+    "rho": 0.12857142857142856,
+    "p": 0.6479163294665075,
+    "n_types": 15
+   },
+   "abs_difference_from_deposited_obs_null": 0.09608883500747956,
+   "within_0.001_of_deposited": false,
+   "max_abs_difference_of_per_type_residuals_from_deposited": 5.418962048123936
+  },
+  "nothing (the script's branch for max <= 15)": {
+   "obs_null_ratio": 0.346259241064952,
+   "p_value": 9.999000099990002e-05,
+   "permuted_distances_at_or_below_observed": 0,
+   "n_permutations": 10000,
+   "n_types": 15,
+   "cell_types": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "T cell",
+    "endothelial cell",
+    "enterocyte of epithelium of large intestine",
+    "fibroblast",
+    "macrophage",
+    "mature NK T cell",
+    "mesenchymal stem cell",
+    "monocyte",
+    "natural killer cell",
+    "neutrophil",
+    "pancreatic acinar cell",
+    "plasma cell"
+   ],
+   "distance": 21.765139275566654,
+   "scaling": 1.3845360860933071,
+   "null_median": 62.85793040100815,
+   "null_mean": 62.56252183075198,
+   "pca_components": 15,
+   "pca_cumulative_variance": 0.9551396264500528,
+   "per_type_residuals": {
+    "B cell": 6.220927165784155,
+    "CD4-positive, alpha-beta T cell": 5.160481788560841,
+    "CD8-positive, alpha-beta T cell": 2.957540519789915,
+    "T cell": 9.844196808008663,
+    "endothelial cell": 9.235492164093708,
+    "enterocyte of epithelium of large intestine": 4.8993187235174345,
+    "fibroblast": 2.3651016313633213,
+    "macrophage": 3.605034361852428,
+    "mature NK T cell": 3.9619769894229426,
+    "mesenchymal stem cell": 5.495860597769247,
+    "monocyte": 6.537530668954941,
+    "natural killer cell": 5.325170425156207,
+    "neutrophil": 5.877403307131633,
+    "pancreatic acinar cell": 3.959651583529482,
+    "plasma cell": 2.7616485928418077
+   },
+   "ranking_vs_primary": {
+    "rho": 0.15714285714285714,
+    "p": 0.5759526006037947,
+    "n_types": 15
+   },
+   "abs_difference_from_deposited_obs_null": 5.551115123125783e-17,
+   "within_0.001_of_deposited": true,
+   "max_abs_difference_of_per_type_residuals_from_deposited": 4.440892098500626e-14
+  }
+ },
+ "deposited": {
+  "obs_null_ratio": 0.34625924106495204,
+  "p_value": 9.999000099990002e-05,
+  "n_types": 15,
+  "gene_space": 13796,
+  "per_type_residuals": {
+   "B cell": 6.220927165784162,
+   "CD4-positive, alpha-beta T cell": 5.160481788560844,
+   "CD8-positive, alpha-beta T cell": 2.9575405197899065,
+   "T cell": 9.84419680800865,
+   "endothelial cell": 9.235492164093724,
+   "enterocyte of epithelium of large intestine": 4.899318723517461,
+   "fibroblast": 2.3651016313633106,
+   "macrophage": 3.605034361852422,
+   "mature NK T cell": 3.961976989422945,
+   "mesenchymal stem cell": 5.495860597769291,
+   "monocyte": 6.537530668954944,
+   "natural killer cell": 5.325170425156211,
+   "neutrophil": 5.877403307131646,
+   "pancreatic acinar cell": 3.9596515835294817,
+   "plasma cell": 2.7616485928418193
+  },
+  "ranking_vs_primary": {
+   "rho": 0.15714285714285714,
+   "p": 0.5759526006037947,
+   "n_types": 15
+  },
+  "source": "analysis/mouse_lemur/procrustes_results.json"
+ },
+ "treatments_within_0.001_of_deposited": [
+  "nothing (the script's branch for max <= 15)"
+ ],
+ "deposited_treatment": {
+  "treatment": "nothing (the script's branch for max <= 15)",
+  "X_is_counts_by_rule": false,
+  "same_as_the_branch_the_script_takes_on_this_file": true,
+  "is_normalize_and_log_applied_to_counts": false
+ },
+ "corrected": {
+  "obs_null_ratio": 0.344477072964483,
+  "p_value": 9.999000099990002e-05,
+  "permuted_distances_at_or_below_observed": 0,
+  "n_permutations": 10000,
+  "n_types": 15,
+  "cell_types": [
+   "B cell",
+   "CD4-positive, alpha-beta T cell",
+   "CD8-positive, alpha-beta T cell",
+   "T cell",
+   "endothelial cell",
+   "enterocyte of epithelium of large intestine",
+   "fibroblast",
+   "macrophage",
+   "mature NK T cell",
+   "mesenchymal stem cell",
+   "monocyte",
+   "natural killer cell",
+   "neutrophil",
+   "pancreatic acinar cell",
+   "plasma cell"
+  ],
+  "distance": 21.34944411312249,
+  "scaling": 1.1027830820781848,
+  "null_median": 61.97638620589332,
+  "null_mean": 61.67051365773125,
+  "pca_components": 16,
+  "pca_cumulative_variance": 0.9576033341787502,
+  "per_type_residuals": {
+   "B cell": 5.443024046791033,
+   "CD4-positive, alpha-beta T cell": 5.190723587588634,
+   "CD8-positive, alpha-beta T cell": 3.2882798797405526,
+   "T cell": 9.542203131260296,
+   "endothelial cell": 6.986221319557443,
+   "enterocyte of epithelium of large intestine": 6.002402872206838,
+   "fibroblast": 2.4280850005591836,
+   "macrophage": 3.2627307347456043,
+   "mature NK T cell": 3.5207227668496546,
+   "mesenchymal stem cell": 5.9287371060913125,
+   "monocyte": 6.208574594052691,
+   "natural killer cell": 4.611274488936323,
+   "neutrophil": 6.798911682199294,
+   "pancreatic acinar cell": 3.7620204621590134,
+   "plasma cell": 5.315206304270576
+  },
+  "ranking_vs_primary": {
+   "rho": 0.3178571428571428,
+   "p": 0.24829056581701822,
+   "n_types": 15
+  },
+  "counts_taken_from": "raw.X (X is not counts by the rule; raw.X is)",
+  "normalization": "scanpy normalize_total(target_sum=1e4) over the script's ortholog genes, then log1p, once",
+  "genes": 13796,
+  "cells": 24917,
+  "count_total_over_ortholog_genes_per_cell_percentiles_min_25_50_75_max": [
+   38.0,
+   931.0,
+   1473.0,
+   2565.0,
+   63547.0
+  ],
+  "replicates_p_below_0.05": true,
+  "per_type_residual_differences_from_deposited": {
+   "B cell": -0.7779031189931294,
+   "CD4-positive, alpha-beta T cell": 0.030241799027789895,
+   "CD8-positive, alpha-beta T cell": 0.3307393599506461,
+   "T cell": -0.30199367674835464,
+   "endothelial cell": -2.249270844536281,
+   "enterocyte of epithelium of large intestine": 1.1030841486893772,
+   "fibroblast": 0.062983369195873,
+   "macrophage": -0.34230362710681783,
+   "mature NK T cell": -0.4412542225732903,
+   "mesenchymal stem cell": 0.4328765083220212,
+   "monocyte": -0.3289560749022531,
+   "natural killer cell": -0.7138959362198873,
+   "neutrophil": 0.9215083750676483,
+   "pancreatic acinar cell": -0.19763112137046823,
+   "plasma cell": 2.5535577114287564
+  },
+  "any_residual_changed": true,
+  "centroid_table": {
+   "path": "analysis/redteam/revision/rv11_mouse_lemur_centroids_corrected.csv",
+   "shape": [
+    15,
+    13796
+   ],
+   "sha256": "663f5868ec35a2fb4c7d53cc725c7e5e1c456b781726ae39c8574c28346ac8f1"
+  },
+  "per_type_rank_deposited_and_corrected_rank1_largest": {
+   "B cell": [
+    4,
+    7
+   ],
+   "CD4-positive, alpha-beta T cell": [
+    8,
+    9
+   ],
+   "CD8-positive, alpha-beta T cell": [
+    13,
+    13
+   ],
+   "T cell": [
+    1,
+    1
+   ],
+   "endothelial cell": [
+    2,
+    2
+   ],
+   "enterocyte of epithelium of large intestine": [
+    9,
+    5
+   ],
+   "fibroblast": [
+    15,
+    15
+   ],
+   "macrophage": [
+    12,
+    14
+   ],
+   "mature NK T cell": [
+    10,
+    12
+   ],
+   "mesenchymal stem cell": [
+    6,
+    6
+   ],
+   "monocyte": [
+    3,
+    4
+   ],
+   "natural killer cell": [
+    7,
+    10
+   ],
+   "neutrophil": [
+    5,
+    3
+   ],
+   "pancreatic acinar cell": [
+    11,
+    11
+   ],
+   "plasma cell": [
+    14,
+    8
+   ]
+  }
+ },
+ "reading_rule": "PLAN.md RV11: if the deposited treatment was 'normalize and log' applied to counts, the deposited value stands and the text is unchanged; otherwise the common rules, with the corrected value",
+ "verdict": "second branch: the deposited treatment was not normalize-and-log applied to counts; the common rules apply to the corrected value, which replicates (p < 0.05)",
+ "resources": {
+  "wall_seconds": 19.9,
+  "peak_rss_bytes": 2414362624,
+  "memory_limit_bytes": 21474836480
+ }
+}
