@@ -309,3 +309,83 @@ Design. RV3's primary recomputation exactly as registered, with the pan-Census r
 and the mouse lemur residuals of RV11 in place of the deposited ones (at matched n where RV3
 used matched n). Run only if RV10 or RV11 changed a residual.
 Reading rule. RV3's rule as registered, applied to this value, which then replaces RV3's.
+
+2026-11-20. Brief 6. Reading rules written by the adviser before any script below existed.
+
+## Definitions common to RV14 and RV15
+
+The deposited Layer 2 computation works on each cell's coordinates in the joint PCA space. Three
+adjusted versions of those coordinates are made within each type and species, and every Layer 2
+statistic is recomputed from each.
+- A, covariates: the residuals of a linear regression (with intercept) of the coordinates on two
+  per-cell covariates, the detection rate (share of the analysed genes with a non-zero value) and
+  the log10 of the cell's total count.
+- B, donors: the coordinates centred on the mean of the cell's donor group; groups with fewer
+  than 50 cells of the type are dropped; a type is kept only if both species have at least two
+  such groups.
+- C, both: B, then A.
+For each version the unadjusted statistic is also recomputed on the same types and cells, so that
+the effect of the adjustment is separated from the effect of dropping types or cells.
+Statistics: mean S at k = 1, 3, 5 before and after the centroid-optimal rotation, each with its
+permutation null and p; per-type S; the rank-1 CPC1 driver of each type.
+
+## RV14: primary pair
+
+Data. The Gate 1 cells, through the RV4 script. Total count: Census raw_sum by soma_joinid.
+Donor group: donor by assay; mouse donor labels are first mapped to the 32 animals or pools of
+LOOKUPS_brief3.md L1.
+Gate. The unadjusted statistics on all 35 types equal RV4's. If not, stop.
+
+Reading rules (fixed).
+- The orientation claim (abstract: matched types agree more closely than mismatched types,
+  before and after the centroid-optimal rotation). It stays as written if, under each of A, B and
+  C, mean S at k = 5 exceeds its null at p < 0.05 both before and after rotation. If it fails
+  under a version, the abstract and Discussion name the adjustment that removes it and limit the
+  claim to the unadjusted data.
+- The ribosomal caveat. The text gives, for each version, how many of the 35 types have a
+  ribosomal-protein rank-1 driver (25 unadjusted). If the number under A or C is below 18, the
+  text says the ribosomal dominance is tied to library complexity; otherwise that the adjustment
+  does not remove it.
+- k = 1. Reported as found, with its p, for each version. The existing caveat stays unless k = 1
+  exceeds its null at p < 0.05 before and after rotation under all three versions.
+- The Spearman correlation across types between unadjusted and adjusted per-type S is reported
+  for each version, without a rule.
+
+## RV15: basal ganglia, on the recovered counts
+
+Data. The RV5 log1p CP10K mirror and counts file; detection rate and total count from the counts
+file; donor group: donor. The three pairs, both weightings, as the deposit.
+Gate. The unadjusted statistics on the full type sets equal RV6's. If not, stop.
+
+Reading rule (fixed). A pair holds under a version if, under the unscaled weighting at k = 5, the
+post-rotation statistic exceeds its permutation null at p < 0.05 and the rotation lowers the
+statistic. The manuscript states, for each of A, B and C, in how many of the three pairs the
+replication holds, and names any pair where it does not. The replication sentence in the abstract
+is unchanged by this test unless the replication holds in fewer than two pairs under A or under
+C; in that case the abstract adds that the replication does not survive that adjustment.
+
+## RV16: is the ordering of types shared with a same-species baseline?
+
+Data. Gene-space centroids (16,959 genes): the two primary arms; CellHint; the corrected pooled
+human arm of RV9; Sun2023 and PanSci as deposited; the Mouse Cell Atlas arm of RV9. Per-type
+distances by the divergences() function of the 1b script.
+Design.
+1. Cross-species distance per type on the primary pair, for each of the five measures.
+2. Independent same-species distance per type: human, CellHint against the pooled human arm;
+   mouse, Sun2023 against PanSci. Neither shares a centroid with the primary pair.
+3. For each species and measure: Spearman rho across the types common to the primary 35 and to
+   both atlases, between 1 and 2, with the Fisher interval (SE 1.06/sqrt(n - 3)) and a percentile
+   bootstrap over types (10,000, seed 42).
+4. Context, no rule: the same against the baselines that share an arm with the primary (Tabula
+   Sapiens against CellHint and against the pooled human arm; Tabula Muris Senis against Sun2023,
+   PanSci and the Mouse Cell Atlas).
+
+Reading rule (fixed), on gene-standardized correlation, the measure whose interval excludes zero
+on all four pooled pairs, using the Fisher interval of step 3.
+- The interval excludes zero with rho > 0 in either species: the manuscript says that the
+  reproducible ordering is also seen between two atlases of one species, and does not describe
+  it as an ordering by divergence.
+- Both intervals include zero: the manuscript says that no such shared ordering is detected at
+  this number of types, gives both intervals, and describes the ordering as reproducible without
+  claiming that it measures divergence.
+The other four measures are tabulated without a rule.
