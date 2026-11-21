@@ -11,7 +11,8 @@ Files of this pass, under `analysis/redteam/revision/`:
 - `census_printed_tests.py`, `.csv` and `.json`: the census, 544 lines. 372 checks, all passing.
 - `s13_inventory_final.py`, `.csv` and `.json`: the final table. It imports the row builder of the ruled script,
   checks that it returns the committed ruled table cell for cell, and applies the rulings and the census. 290 checks,
-  all passing. Every number below is in one of the two JSON files.
+  all passing. Every number of items 1 to 7 is in one of the three JSON files or is a sum of numbers in them; item 8
+  is read from the stored CSV.
 
 Before the first change: `195 passed in 2.31s` (pytest) and `232/232 passed | 0 failed | 0 errors`
 (`reproduce/validate.py`). The same two checks after the last change are at the end of this file.
@@ -27,7 +28,10 @@ Three things need the adviser:
    at 179 or more T95 is no longer below 0.05. They are in item 2.
 2. **Three of the four joining tests have no stored result.** The transcription-factor census and the
    non-transcription-factor markers are stated in the texts as failing to beat their nulls; the script that computes
-   them writes a file that is not on disk. The rows are listed without a p.
+   them writes a file that is not on disk. The rows are listed without a p. A p could be stored only by running that
+   script again, which this brief does not allow. Its input, a third-party census file, is not tracked; the script
+   looks for it in its own folder, where it is not, and a copy that gate 3 fetched is on disk under
+   `data/redteam_gate3/step0/tf/`.
 3. **The fourth joining test has a stored count, not a stored p.** The derangement control has 0 of 1,000 draws at or
    below the real value. The row takes p ≤ 1/1,001 by the paper's own convention; at this family that cannot be shown
    below 0.05 after correction.
@@ -95,19 +99,23 @@ number.
 | **All** | **544** | **379** | **5** | **2** | **2** | **4** | **81** | **1** | **24** | **12** | **34** |
 
 - **Source 4.** Every one of the 129 matches maps to a row or to P1 to P3, except the ruling A item (which joins)
-  and 20 that are not the p of a comparison: sentences on how p-values are computed, the key to the marks of S2 Fig,
-  the title of reference 24, and "k/p = 0.152", where p is a dimension.
+  and 20 that are not the p of a comparison: sentences and captions on how p-values are computed or reported (13),
+  the key to the marks of S2 Fig F (4), the title of reference 24 (2), and "k/p = 0.152", where p is a dimension.
 - **Source 1.** Thirteen tables, every sheet and file. S5, S6, S7, S11, S12 and the second S9 file print no p. The
   paper has no S8 Table.
-- **Source 2.** For all ten figures both checks were done: the producing script was read and the mark was seen in the
-  rendered, deposited file. No q-value and no dagger is drawn anywhere. The only stars and "n.s." are in S2 Fig F.
+- **Source 2.** For all ten figures both checks were done, by the two delegated reading passes (see the notes): the
+  producing script was read, and each mark was looked for in the rendered, deposited file. All were seen there but
+  one, which is not a test: the tick-label colours of Fig 3, which the script sets and the render does not show. The
+  passes found no p and no mark in Fig 4. No q-value and no dagger is drawn anywhere. Stars and "n.s." beside a p are
+  drawn only in S2 Fig F; S5 Fig A colours its points by p < 0.05 and says so on its axis ("blue p<0.05, red n.s.").
   The census script re-reads each of the 51 cited source lines.
 - **Source 3.** The census script checks that each of the 218 quotes stands on the line cited. As an independent
   look, 61 lines of the three texts use a word of significance; 57 carry a statement or a printed p, and the other
   four were read and state no comparison with a null (manuscript lines 33, 98, 142; S1 Text line 50).
-- **"Not a test"** among the figures and statements: colour codes by a bootstrap stability category, a star-shaped
-  data marker, axis labels and reference lines, "all 35 types stable" (an interval-width rule, no null), and
-  "outperforms the full unselected gene space in all forty comparisons" (two arms, no null).
+- **"Not a test"** among the figures (8 lines) and statements (6): colour codes by a bootstrap stability category,
+  tick-label colours set by a typed flag, a star-shaped data marker, axis labels and reference lines, "all 35 types
+  stable" (an interval-width rule, no null), and "outperforms the full unselected gene space in all forty
+  comparisons" (two arms, no null).
 
 **The 24 "joins" lines are 16 rows.**
 
@@ -115,8 +123,8 @@ number.
 |---|---|---|---|
 | T196 | Ruling A: filtered transcription-factor pool against the expression-matched null | ≤ 1/100,001 | S1 Text line 100 |
 | T197 to T207 | Ruling E: eleven per-type features against the residual | 0.080 to 0.94 | S1 Table, sheet "Biological Predictors" |
-| **T216** | Full transcription-factor census (1,217 genes) against the expression-matched null | **no stored result** | "shows no enrichment" (manuscript lines 105, 190; S1 Text lines 80, 96) |
-| **T217** | Non-transcription-factor markers against the joint null | **no stored result** | "sit at the jointly matched null" (the same four lines) |
+| **T216** | Full transcription-factor census (1,217 genes) against the expression-matched null | **no stored result** | "shows no enrichment" (manuscript lines 105, 190; S1 Text line 80); "indistinguishable from the expression-matched null" (S1 Text line 96) |
+| **T217** | Non-transcription-factor markers against the joint null | **no stored result** | "sit at the jointly matched null" (manuscript lines 105, 190; S1 Text lines 80, 96) |
 | **T218** | Conserved-quartile configuration against the correspondence-derangement null | ≤ 1/1,001, from the stored count | S1 Text line 74 ("z = −29.5, 0 of 1,000 draws at or below the real value"); manuscript line 188 |
 | **T220** | Full transcription-factor census against the joint null | **no stored result** | "below the jointly matched one" (S1 Text line 96) |
 
@@ -317,13 +325,15 @@ of each set against 200 foreground genes). The submitted footnote lists the **si
 The three sets outside the footnote's six are the negative control (Myc_Targets_V1) and the two
 differentiation-output sets (Bile_Acid_Metabolism, Oxidative_Phosphorylation). The footnote's "all q > 0.05 after
 FDR" holds over the nine as well. A second file of the same folder holds the same nine tests for the differentiated
-foreground; nothing prints them.
+foreground; the census found no place that prints them.
 
 ---
 
 ## 9. Premises of the rulings that the record does not bear out
 
-**None.** Each premise of amendment 3 that a file can bear out was checked by the final script or the census script.
+**None.** The premises of rulings A, E and F, the family of 170, the adjusted rows and RV21 are checked by the scripts
+of this pass. Those of rulings B, C and D were read in the stored files while the census was built, and read again by
+code in the review after the closing commit (command log, entries 57, 59 and 60).
 
 | Ruling | Premise | What the record shows |
 |---|---|---|
@@ -361,4 +371,23 @@ file, `IMPLEMENTATION_NOTES_brief8_census.md` and the command log were written a
 | `a31557d` | `rv21_nested_labels_ratio.py` and `.json` |
 | `81a90a9` | `census_printed_tests.py`, `.csv` and `.json` |
 | `f77cedc` | `s13_inventory_final.py`, `.csv` and `.json` |
-| the commit that adds this file | this file, `IMPLEMENTATION_NOTES_brief8_census.md`, `COMMANDS_brief8_census.log` |
+| `1fce43e` | this file, `IMPLEMENTATION_NOTES_brief8_census.md`, `COMMANDS_brief8_census.log` |
+| the commit after it | the review below: wording in this file and in the notes, and an addendum to the log. No script, table or number changed |
+
+**Review after `1fce43e`, before the send-back.** I compared this file with the stored tables by script: every
+value, p, corrected p, status and headroom of item 3; the status lists of item 4; the counts of items 1, 2, 5 and 6;
+RV21; the T44 lookup; the lines cited for the joining rows, the pass-rate rows and the borderline items; and the
+quotations. No number differed. The review changed wording only:
+
+- the list of files at the top: where the numbers of each item are stored;
+- the second of the three things for the adviser: where the census file is;
+- item 2, source 2: who read the rendered files, the one mark that a render does not show, and the "n.s." on the
+  axis of S5 Fig A;
+- item 2, source 4 and "not a test": counts added, and the tick-label colours of Fig 3 added to the list;
+- item 2, T216: its wording on S1 Text line 96 quoted separately;
+- item 8: "nothing prints them" narrowed to what the census found;
+- item 9: which premises a script checks and which were read in the files (rulings B, C and D);
+- in the notes: flags 2 and 4, the count of matches that give more than one line, and two items seen in passing.
+
+The review also compared the command log with the session's own record of its commands. What it found there, and
+the commands of the review itself, are in an addendum at the end of the log.

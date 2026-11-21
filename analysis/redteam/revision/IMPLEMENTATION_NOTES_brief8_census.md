@@ -13,17 +13,23 @@ of a ruling failed, and every source of the census could be read.
    them and 182 with all of them. T95 has a headroom of 178, so its status turns on them.
 2. **Three joining rows have no stored result: T216, T217 and T220** (the transcription-factor census against the two
    matched nulls; the non-transcription-factor markers against the joint null). The texts state their outcome in
-   words. `analysis/conserved_contribution/block2_w3_tfcensus.py` computes them, writes `block2_w3_results.json`, and
-   reads a third-party census file; neither file is tracked or on disk. The rows are in the family with no p, as P4
-   says ("the row is listed with that fact and reported"). Storing their p needs that script run with the census
-   file, which is a rerun and was not done.
+   words. `analysis/conserved_contribution/block2_w3_tfcensus.py` computes them and writes `block2_w3_results.json`,
+   which is neither tracked nor anywhere in the clone. The rows are in the family with no p, as P4 says ("the row is
+   listed with that fact and reported"). Storing their p needs that script run again, which is new analysis under
+   ground rule 3 and was not done. Its input is a third-party census file, `DatabaseExtract_v_1.01.csv`, which is not
+   tracked. The script looks for it in its own folder, where it is not. A file of that name, fetched for gate 3, is
+   on disk under `data/redteam_gate3/step0/tf/` (`data/` is ignored by git); its sha256 is the one that
+   `analysis/redteam/gate3/r5c_tf_genes_by_dataset.json` records. The script as tracked draws 50,000 sets per null.
+   (The first version of this flag said the census file was not on disk. That was wrong; the review after the closing
+   commit found the file.)
 3. **T218 takes a p that no file stores as a p.** The derangement summary stores the count (0 of 1,000 draws at or
    below the real value) and an "empirical percentile" of 0.0. The row takes (0 + 1)/(1,000 + 1), the convention the
    paper states for its permutation tests, as a bound. The other reading of P4 would list the row with no p. Either
    way the family is the same; only this row's status differs. With 1,000 draws its corrected p cannot be shown below
    0.05 at any family above 50.
-4. **The outcome of the 37 statements that had no row is my reading of the rules.** Four join (the three above and
-   T218), seven fall in three new pass-rate rows, twelve are the six borderline items, and six are "not a test": the
+4. **The outcome of the 37 statements that had no row is my reading of the rules.** Twelve state the four joining
+   tests (the three above and T218), seven fall in three new pass-rate rows, twelve are the six borderline items, and
+   six are "not a test": the
    four sentences "all 35 types stable" (a rule on the width of a bootstrap interval; no null) and the two sentences
    "outperforms the full unselected gene space in all forty comparisons" (two arms of one split; no null). If either
    kind were read as a test, it would be a pass-rate row, outside the family.
@@ -92,8 +98,8 @@ of a ruling failed, and every source of the census could be read.
   64 rows of S13 are lines too, each mapped to itself, with three footnote sentences on sub-tests.
 - **Source 4, the printed p-values of the texts,** uses the search pattern of the ruling pass unchanged. It gives the
   same 129 matches (95, 31, 3). A table in the script maps every match, line by line, and the script fails if a line
-  has more or fewer matches than the table. Three matches cover tests with different outcomes and give more than one
-  line, hence 132 lines.
+  has more or fewer matches than the table. Two matches cover tests with different outcomes and give two and three
+  lines (manuscript line 331; S1 Text line 100), hence 132 lines.
 - **Sources 2 and 3** were located by delegated passes (next section) and are re-read by the script.
 - **Two cells of S2 Table** (the false-positive rate at 0.01 and the mean null p) are mapped to the descriptive row
   T63 as the same calibration check, not placed under P1: they are a rejection rate and a mean, not p-values, and
@@ -161,8 +167,8 @@ statements without a number. Each was given the rules in writing: read-only in t
 
 1. **The out-of-sample numbers of S1 Text line 76 have no stored result.** `block1_form_a.py`, `block3_form_b.py` and
    `item1_retention.py` write `block1_form_a_results.json`, `block3_form_b_results.json` and
-   `item1_retention_results.json`; none is tracked or on disk. This covers "all forty comparisons", the margins 0.121
-   and 0.092, z = −8.9 and −12.4, the 90% retention and the three mean C values.
+   `item1_retention_results.json`; none is tracked or anywhere in the clone. This covers "all forty comparisons", the
+   margins 0.121 and 0.092, z = −8.9 and −12.4, the 90% retention and the three mean C values.
 2. **Typed values in figure scripts.** The seven p-values, the obs/null values and the "success" or "failure" type of
    S2 Fig F are typed in `scripts/56_add_figs2_panel_f.py`; the hatching of Fig 3 follows a typed flag in
    `scripts/generate_phase1_figures.py`; "p < 10⁻⁶" in Fig 1A and S1 Fig A and "all p < 10⁻⁴" in Fig 2C are typed.
@@ -173,6 +179,12 @@ statements without a number. Each was given the rules in writing: read-only in t
    the result file (reported by the main-figure pass).
 5. **S1 Text line 25** says the Layer 1 conclusion "is invariant across all of these definitions" of the ribosomal
    set. Two were run (68 genes; 1,158 genes); the 71- and 147-gene sets it names were not.
+6. **Places that print a submitted value where the row has since been corrected**, as the census lines note them.
+   Tables and figures only, and not a full list: S13 Table and the texts are not covered. S1 Table, sheet
+   "Three-Species Summary", and Fig 1D (T13: obs/null 0.346, now 0.344); Fig 3 (T23: p = 0.12; T24: p = 0.54); S2 Fig F
+   (T23: 0.797, p = 0.116, "n.s."; T24: 1.003, p = 0.542, "n.s."; T90: 0.728, p = 0.0030, "**"); S3 Fig B (T59:
+   ρ = −0.410, p = 0.073; now −0.401, p = 0.080). T24 is now among the rows significant after correction, and Fig 3
+   hatches it as one of the two comparisons that the submitted text calls non-replications.
 
 ## Other
 
@@ -184,5 +196,11 @@ statements without a number. Each was given the rules in writing: read-only in t
   through `.venv/bin/python -I -B -`), the scratch generators that built the figure and statement tables, and the
   runs between those edits did not go through the helper; each group is described in a NOTE at the place where it
   happened. Entry numbers in the notes were computed from the helper's counter, not written from memory.
+- **Review after the closing commit.** Before the send-back I compared `RESULTS_brief8_census.md` and this file with
+  the stored tables by script, and the command log with the session's own record of its commands (entries 45 to 68
+  of the log). No number was wrong. Wordings were corrected in both documents; the results file lists them. In the
+  log, the entry numbers cited in the notes are right; a few commands that ran outside the helper had not been
+  named, and two counts in its notes were wrong. The addendum at the end of the log lists them. This added one
+  commit after `1fce43e`.
 - Scratch folder (outside the repository, cleared on restart): the helper, the scratch copy of the log, the three
   passes' folders, the generators and small printing scripts, and the send-back text.

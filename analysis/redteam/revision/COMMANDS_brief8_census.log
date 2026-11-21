@@ -708,3 +708,746 @@ NOTE closing. Commits so far: 0820a45 (PLAN.md alone), a31557d (RV21), 81a90a9 (
   Then the send-back text is written to <S>/brief8_census_send_back.txt with the file writer, copied with cp to ~/Downloads/revision_brief8_census_for_adviser.txt (beside the zip), and shown with 'open -R'. Nothing else follows.
   No push, no tag, no rebase. No git command in ~/cellwarp. The basal-ganglia repository was not touched. The zips of the earlier passes in ~/Downloads are left where they are.
 [44 15:00:30] git add analysis/redteam/revision/RESULTS_brief8_census.md analysis/redteam/revision/IMPLEMENTATION_NOTES_brief8_census.md && git add -f analysis/redteam/revision/COMMANDS_brief8_census.log && git status --porcelain && git commit -q -m "Revision brief 8, census pass: results, notes and command log" && git log --oneline -6 && git status --porcelain | wc -l
+[45 15:04:16] L=analysis/redteam/revision/COMMANDS_brief8_census.log; sed -n '1,17p' $L | cut -c1-600; echo "--- READ lines of my own part (before the delegated block):"; awk '/^==== COMMANDS OF THE THREE DELEGATED/{exit} /^READ/{print NR": "substr($0,1,200)}' $L; echo "--- lines that begin READ in the whole file: $(grep -c '^READ' $L)"; echo "--- tail:"; tail -n 4 $L | cut -c1-260
+[46 15:04:44] .venv/bin/python -I -B - <<'PY'
+# Review after the closing commit: what this session's own record shows of the tools used in the census pass.
+# Reads the session transcript (outside the repository); writes nothing.
+import json, os, collections, datetime
+p = os.path.expanduser("~/.claude/projects/-Users-raxraja-cellwarpnext-cellwarp/3d2dda4f-73a1-41a8-ad33-f52d9e9a25e0.jsonl")
+rows = []
+with open(p, encoding="utf-8") as f:
+    for i, line in enumerate(f):
+        try:
+            rows.append(json.loads(line))
+        except Exception as e:
+            print("unreadable line", i, e)
+print("records", len(rows), "| types", dict(collections.Counter(r.get("type") for r in rows)))
+hits = [i for i, r in enumerate(rows) if "census pass: complete the inventory" in json.dumps(r, ensure_ascii=False)]
+print("records that hold the title of the census brief:", len(hits), "| first five:", [(i, rows[i].get("type"), rows[i].get("timestamp"), bool(rows[i].get("isSidechain"))) for i in hits[:5]])
+start = hits[0]
+def local(ts):
+    if not ts:
+        return "?"
+    t = datetime.datetime.fromisoformat(ts.replace("Z", "+00:00")) - datetime.timedelta(hours=5)
+    return t.strftime("%H:%M:%S")
+seen, names, reads, bash, other = set(), collections.Counter(), [], [], []
+for r in rows[start:]:
+    if r.get("type") != "assistant" or r.get("isSidechain"):
+        continue
+    content = (r.get("message") or {}).get("content") or []
+    if not isinstance(content, list):
+        continue
+    for b in content:
+        if isinstance(b, dict) and b.get("type") == "tool_use" and b.get("id") not in seen:
+            seen.add(b.get("id"))
+            names[b["name"]] += 1
+            inp = b.get("input") or {}
+            if b["name"] == "Read":
+                reads.append((local(r.get("timestamp")), inp.get("file_path"), inp.get("offset"), inp.get("limit")))
+            elif b["name"] == "Bash":
+                bash.append((local(r.get("timestamp")), inp.get("command", "")))
+            elif b["name"] in ("Write", "Edit"):
+                other.append((local(r.get("timestamp")), b["name"], inp.get("file_path")))
+            else:
+                other.append((local(r.get("timestamp")), b["name"], (inp.get("description") or "")[:80]))
+print("tool calls of the main session since the census brief:", dict(names))
+print("--- Read calls:", len(reads))
+for x in reads:
+    print("   ", x)
+print("--- Write, Edit and other calls:")
+for x in other:
+    print("   ", x[0], x[1], str(x[2]).replace("<S>", "<S>").replace("/Users/raxraja/cellwarpnext/cellwarp/", ""))
+helper = [c for c in bash if "runlog_c\" <<" in c[1] or "runlog_c <<" in c[1]]
+print("--- Bash calls:", len(bash), "| with the helper:", len(helper), "| helper invocations in them:", sum(c[1].count("runlog_c\" <<") + c[1].count("runlog_c <<") for c in bash))
+print("--- Bash calls with no helper invocation:")
+for t, c in bash:
+    if c in [h[1] for h in helper]:
+        continue
+    c1 = c.replace("<S>", "<S>")
+    print("   ", t, "|", len(c), "chars |", " // ".join(ln.strip() for ln in c1.split("\n")[:6])[:330])
+PY
+[47 15:05:08] L=analysis/redteam/revision/COMMANDS_brief8_census.log; awk '/^==== COMMANDS OF THE THREE DELEGATED/{exit} /^NOTE/{print NR": "$0; print ""}' $L; echo "=== after the delegated block:"; awk 'f && /^(NOTE|READ)/{print NR": "$0; print ""} /^==== end of the delegated/{f=1}' $L
+[48 15:05:35] L=analysis/redteam/revision/COMMANDS_brief8_census.log; echo "=== entries 9 to 11 (lines 38 to 47)"; sed -n '38,47p' $L | cut -c1-420; echo "=== entries 19 to 25 (lines 159 to 228)"; sed -n '159,210p;212,228p' $L | cut -c1-230; echo "=== entries 33 to 44, in full"; sed -n '327,341p;343,345p;347,349p' $L | cut -c1-900
+[49 15:06:08] .venv/bin/python -I -B - <<'PY'
+# Review after the closing commit, second part: in the shell calls that DID use the helper, what else ran in the
+# same call, outside the helper's here-documents. Reads the session transcript; writes nothing.
+import json, os, datetime, re
+p = os.path.expanduser("~/.claude/projects/-Users-raxraja-cellwarpnext-cellwarp/3d2dda4f-73a1-41a8-ad33-f52d9e9a25e0.jsonl")
+rows = [json.loads(line) for line in open(p, encoding="utf-8")]
+start = [i for i, r in enumerate(rows) if "census pass: complete the inventory" in json.dumps(r, ensure_ascii=False)][0]
+SP = "<S>"
+def local(ts):
+    t = datetime.datetime.fromisoformat(ts.replace("Z", "+00:00")) - datetime.timedelta(hours=5)
+    return t.strftime("%H:%M:%S")
+seen, n_calls, n_inv = set(), 0, 0
+for r in rows[start:]:
+    if r.get("type") != "assistant" or r.get("isSidechain"):
+        continue
+    content = (r.get("message") or {}).get("content") or []
+    if not isinstance(content, list):
+        continue
+    for b in content:
+        if not (isinstance(b, dict) and b.get("type") == "tool_use" and b.get("name") == "Bash") or b.get("id") in seen:
+            continue
+        seen.add(b.get("id"))
+        cmd = (b.get("input") or {}).get("command", "")
+        if "runlog_c" not in cmd or 'runlog_c" <<' not in cmd and "runlog_c <<" not in cmd:
+            continue
+        n_calls += 1
+        rest, inside, tag = [], False, None
+        for ln in cmd.split("\n"):
+            if not inside:
+                m = re.search(r'runlog_c"? <<-?\s*\'?"?(\w+)', ln)
+                if m:
+                    inside, tag = True, m.group(1)
+                    n_inv += 1
+                    before = ln[:m.start()].replace('"$S/', "").strip()
+                    if before and before not in ('"$S/', ""):
+                        rest.append("(before a helper call on its line) " + before)
+                    continue
+                rest.append(ln)
+            elif ln.strip() == tag:
+                inside = False
+        rest = [x for x in rest if x.strip() and not re.fullmatch(r"S=\S+", x.strip())]
+        if rest:
+            print(local(r.get("timestamp")), "|", len(rest), "line(s) outside the helper:")
+            for x in rest[:14]:
+                print("      ", x.replace(SP, "<S>")[:260])
+            if len(rest) > 14:
+                print("       ... and", len(rest) - 14, "more line(s)")
+print("shell calls with the helper:", n_calls, "| helper invocations:", n_inv)
+PY
+[50 15:06:32] .venv/bin/python -I -B - <<'PY'
+# Review after the closing commit, third part: the shell calls with no helper invocation, as skeletons
+# (here-document bodies collapsed), to count the scripted edits and runs that the notes describe in words.
+import json, os, datetime, re
+p = os.path.expanduser("~/.claude/projects/-Users-raxraja-cellwarpnext-cellwarp/3d2dda4f-73a1-41a8-ad33-f52d9e9a25e0.jsonl")
+rows = [json.loads(line) for line in open(p, encoding="utf-8")]
+start = [i for i, r in enumerate(rows) if "census pass: complete the inventory" in json.dumps(r, ensure_ascii=False)][0]
+SP = "<S>"
+def local(ts):
+    t = datetime.datetime.fromisoformat(ts.replace("Z", "+00:00")) - datetime.timedelta(hours=5)
+    return t.strftime("%H:%M:%S")
+seen = set()
+for r in rows[start:]:
+    if r.get("type") != "assistant" or r.get("isSidechain"):
+        continue
+    content = (r.get("message") or {}).get("content") or []
+    if not isinstance(content, list):
+        continue
+    for b in content:
+        if not (isinstance(b, dict) and b.get("type") == "tool_use" and b.get("name") == "Bash") or b.get("id") in seen:
+            continue
+        seen.add(b.get("id"))
+        cmd = (b.get("input") or {}).get("command", "")
+        if 'runlog_c" <<' in cmd or "runlog_c <<" in cmd:
+            continue
+        t = local(r.get("timestamp"))
+        if not ("14:04:00" <= t <= "14:05:00" or "14:20:00" <= t <= "14:54:00"):
+            continue
+        out, inside, tag, body, target = [], False, None, 0, ""
+        for ln in cmd.split("\n"):
+            if not inside:
+                m = re.search(r"<<-?\s*'?\"?(\w+)", ln)
+                if m:
+                    inside, tag, body = True, m.group(1), 0
+                    target = ln
+                    continue
+                out.append(ln)
+            elif ln.strip() == tag:
+                inside = False
+                out.append(f"{target}  [{body} lines]")
+            else:
+                body += 1
+                if re.match(r'\s*(p|g) = "', ln) or "open(p, \"w\"" in ln or "print(" in ln and body > 3 and "rep(" not in ln and len(ln) < 170:
+                    pass
+        print(t, "|", len(cmd), "chars")
+        for x in out:
+            if x.strip() and not re.fullmatch(r"S=\S+", x.strip()):
+                print("      ", x.replace(SP, "<S>")[:330])
+PY
+[51 15:06:51] .venv/bin/python -I -B - <<'PY'
+import json
+R = "analysis/redteam/revision/"
+d = json.load(open(R + "s13_inventory_final.json")); c = json.load(open(R + "census_printed_tests.json"))
+print("final keys:", list(d.keys()))
+by = {r["number"]: r for r in d["rows"]}
+for n in ("T95", "T218", "T216", "T214"):
+    print(n, {k: (v if len(str(v)) < 90 else str(v)[:90] + "…") for k, v in by[n].items()})
+for k, v in d.items():
+    if k not in ("rows", "checks", "changes_against_the_ruled_table"):
+        s = json.dumps(v, ensure_ascii=False)
+        print("##", k, "|", s[:1500] + ("…" if len(s) > 1500 else ""))
+print("census keys:", list(c.keys()))
+print("census line keys:", list(c["lines"][0].keys()))
+for k, v in c.items():
+    if k not in ("lines", "checks"):
+        s = json.dumps(v, ensure_ascii=False)
+        print("##", k, "|", s[:1100] + ("…" if len(s) > 1100 else ""))
+PY
+[52 15:07:04] .venv/bin/python -I -B - <<'PY'
+import json
+R = "analysis/redteam/revision/"
+d = json.load(open(R + "s13_inventory_final.json")); c = json.load(open(R + "census_printed_tests.json"))
+by = {r["number"]: r for r in d["rows"]}
+print("row keys:", list(by["T95"].keys()))
+print("T95 tail:", {k: by["T95"][k] for k in list(by["T95"].keys())[-4:]})
+print("T218 tail:", {k: by["T218"][k] for k in ("raw_p", "raw_p_bound", "corrected_p", "corrected_p_bound", "raw_p_below_0.05", "corrected_p_below_0.05", "largest_family_with_corrected_p_below_0.05", "significance_status", "significance_status_at_321")})
+for k in ("family_size", "family_size_in_the_ruled_table", "family_size_before_the_census", "guard", "counts", "family_if_every_borderline_item_joined", "item_6_status_differs_at_the_widest_reading", "item_4_status_differs_from_the_ruled_table_at_158", "item_4_no_p", "item_4_before_correction_with_a_bound_not_shown_after"):
+    print("##", k, "|", json.dumps(d[k], ensure_ascii=False)[:700])
+print("## widest_reading |", json.dumps(d["widest_reading"], ensure_ascii=False)[:2600])
+print("## item_5_reading_rules |", json.dumps(d["item_5_reading_rules"], ensure_ascii=False)[:1800])
+print("## item_3_values: type", type(d["item_3_values"]).__name__, "| first:", json.dumps(d["item_3_values"], ensure_ascii=False)[:500])
+print("## applied keys:", list(d["applied"].keys()))
+print("census top keys:", list(c.keys()))
+print("census line keys:", list(c["lines"][0].keys()))
+for k, v in c.items():
+    if k not in ("lines", "checks"):
+        s = json.dumps(v, ensure_ascii=False)
+        print("##", k, "|", s[:520] + ("…" if len(s) > 520 else ""))
+PY
+[53 15:07:53] .venv/bin/python -I -B - <<'PY'
+import json, collections
+R = "analysis/redteam/revision/"
+d = json.load(open(R + "s13_inventory_final.json")); c = json.load(open(R + "census_printed_tests.json"))
+L = c["lines"]
+short = lambda f: f.split("/")[-1].replace("manuscript_combined.txt", "manuscript").replace("S1_Text.txt", "S1 Text").replace("S2_Text.txt", "S2 Text")
+print("=== census lines by new-row key (rows added by the census or by rulings A and E)")
+g = collections.OrderedDict()
+for x in L:
+    if x["new_row_key"]:
+        g.setdefault(x["new_row_key"], []).append(x)
+for k, xs in g.items():
+    print(f"{k} | outcome {sorted(set(x['outcome'] for x in xs))} | lines {len(xs)}: " + "; ".join(f"{x['id']} {x['source']} {short(x['source_file'])} {x['where']}" for x in xs)[:420])
+print("=== census lines by borderline key")
+g = collections.OrderedDict()
+for x in L:
+    if x["borderline_key"]:
+        g.setdefault(x["borderline_key"], []).append(x)
+for k, xs in g.items():
+    print(f"{k} | {len(xs)}: " + "; ".join(f"{x['id']} {short(x['source_file'])} {x['where']}" for x in xs))
+    print("     note:", xs[0]["note"][:520])
+print("=== figure lines that are not a test, and P3")
+for x in L:
+    if x["source"] == "figure" and x["outcome"] in ("not a test", "P3", "P2"):
+        print(f"  {x['id']} {x['outcome']} | {short(x['source_file'])} | {x['where']} | {x['printed'][:60]!r} | row {x['row']} {x['new_row_key']} | {x['note'][:200]}")
+print("=== statements: not a test")
+for x in L:
+    if x["source"] == "statement" and x["outcome"] == "not a test":
+        print(f"  {x['id']} {short(x['source_file'])} {x['where']} | {x['printed'][:140]!r}")
+st = [x for x in L if x["source"] == "statement"]
+print("=== statements:", len(st), "| with a row:", sum(bool(x["row"]) for x in st), "| by outcome and whether a new-row key:", dict(collections.Counter((x["outcome"], bool(x["row"]), bool(x["new_row_key"])) for x in st)))
+print("=== statements under P2 with a new-row key:", [(x["id"], x["new_row_key"][:40], short(x["source_file"]), x["where"]) for x in st if x["outcome"] == "P2" and x["new_row_key"]])
+print("=== adjusted rows:", json.dumps(d["applied"]["adjusted_rows_at_n_minus_5"], ensure_ascii=False)[:900])
+print("=== item_4 lists: types", {k: (type(v).__name__, len(v), type(v[0]).__name__) for k, v in d.items() if k.startswith("item_4")})
+print("=== applied.census_rows:", json.dumps(d["applied"]["census_rows"], ensure_ascii=False)[:1500])
+print("=== figure items seen in the render:", dict(collections.Counter(("seen" if "seen in the rendered file" in x["note"] else "other") for x in L if x["source"] == "figure")))
+print([ (x["id"], x["note"][-200:]) for x in L if x["source"] == "figure"][:3])
+PY
+[54 15:09:17] .venv/bin/python -I -B - <<'PY'
+# Review after the closing commit, fourth part: the numbers of RESULTS_brief8_census.md against the stored tables.
+# Reads the results document and the JSON and CSV files of this pass; writes nothing.
+import json, re, csv, collections
+R = "analysis/redteam/revision/"
+txt = open(R + "RESULTS_brief8_census.md", encoding="utf-8").read()
+d = json.load(open(R + "s13_inventory_final.json")); c = json.load(open(R + "census_printed_tests.json"))
+by = {r["number"]: r for r in d["rows"]}
+K = d["family_size"]
+n_checks, fails = 0, []
+def ok(cond, what):
+    global n_checks
+    n_checks += 1
+    if not cond:
+        fails.append(what); print("FAIL:", what)
+def sec(n):
+    return re.search(rf"^## {n}\. .*?(?=^## \d+\. |^## Closing|\Z)", txt, re.S | re.M).group(0)
+def cells(line):
+    return [x.strip() for x in line.strip().strip("|").split("|")]
+def clean(s):
+    return s.replace("**", "").replace(",", "").replace("−", "-").replace("≤", "").replace("+", "").strip()
+def tol(s):
+    s = clean(s)
+    if "e" in s:
+        m, e = s.split("e"); dec = len(m.split(".")[1]) if "." in m else 0
+        return 0.5 * 10 ** (-dec) * 10 ** int(e)
+    return 0.5 * 10 ** (-(len(s.split(".")[1]) if "." in s else 0))
+def near(stored, printed):
+    return abs(float(stored) - float(clean(printed))) <= tol(printed) * 1.000001
+STATUS = {"before correction only": "significant before correction only", "not significant": "not significant",
+          "significant after correction": "significant after correction", "significant after correction (a bound)": "significant after correction"}
+# ---- item 3, main table
+s3 = sec(3)
+rows3 = [cells(l) for l in s3.split("\n") if re.match(r"\| T\d+ \|", l)]
+main = [r for r in rows3 if len(r) == 7]; adj = [r for r in rows3 if len(r) == 9]
+print("item 3: rows in the main table", len(main), "| rows in the table of T131 to T134:", len(adj))
+for num, test, value, raw, corr, status, head in main:
+    r = by[num]
+    ok(near(r["value"], value), f"{num} value {value} vs {r['value']}")
+    rw = raw.replace(",", "")
+    ok(("≤" in rw) == (r["raw_p_bound"] == "<="), f"{num} raw bound")
+    m = re.search(r"(\d+)/(\d+)", rw)
+    if m:
+        ok(abs(int(m.group(1)) / int(m.group(2)) - r["raw_p"]) < 1e-15, f"{num} fraction {raw} vs {r['raw_p']!r}")
+    if "=" in rw:
+        ok(near(r["raw_p"], rw.split("=")[1]), f"{num} raw decimal {raw} vs {r['raw_p']}")
+    elif not m:
+        ok(near(r["raw_p"], rw), f"{num} raw {raw} vs {r['raw_p']}")
+    cc = corr.replace("**", "")
+    ok(("≤" in cc) == (r["corrected_p_bound"] == "<="), f"{num} corrected bound")
+    m = re.search(r"174 × p = ([\d.]+)", cc)
+    if m:
+        ok(near(K * r["raw_p"], m.group(1)), f"{num} k x p {m.group(1)} vs {K * r['raw_p']}")
+        ok(r["corrected_p"] == 1.0, f"{num} capped")
+    first = cc.split("(")[0].strip()
+    ok(near(r["corrected_p"], first), f"{num} corrected {first} vs {r['corrected_p']}")
+    ok(abs(min(1.0, K * r["raw_p"]) - r["corrected_p"]) < 1e-15, f"{num} corrected p is min(1, K x raw)")
+    ok(STATUS[status.replace("**", "")] == r["significance_status"], f"{num} status {status} vs {r['significance_status']}")
+    ok(str(r["headroom"]) in (head.replace(",", ""),) or (head == "0" and r["headroom"] in (0, "")), f"{num} headroom {head} vs {r['headroom']!r}")
+aj = {x["number"]: x for x in d["applied"]["adjusted_rows_at_n_minus_5"]}
+for num, pair, n, rho, p5, c5, p2, c2, status in adj:
+    r, a = by[num], aj[num]
+    ok(int(n) == int(r["n"]) == a["n"], f"{num} n")
+    ok(near(a["adjusted_rho"], rho) and near(r["value"], rho), f"{num} rho {rho}")
+    ok(near(r["raw_p"], p5) and r["raw_p"] == a["p_n_minus_5"], f"{num} p at n-5 {p5} vs {r['raw_p']}")
+    first = c5.split("(")[0].strip(); ok(near(r["corrected_p"], first), f"{num} corrected {c5}")
+    m = re.search(r"174 × p = ([\d.]+)", c5)
+    if m: ok(near(K * r["raw_p"], m.group(1)), f"{num} k x p {c5}")
+    ok(near(a["p_n_minus_2_spearmanr"], p2), f"{num} p at n-2 {p2} vs {a['p_n_minus_2_spearmanr']}")
+    ok(near(min(1.0, K * a["p_n_minus_2_spearmanr"]), c2), f"{num} corrected at n-2 {c2} vs {min(1.0, K * a['p_n_minus_2_spearmanr'])}")
+    ok(STATUS[status] == r["significance_status"], f"{num} status")
+    ok(f"{a['p_n_minus_2_spearmanr']:.3g}"[:5] in r["note"] or "spearmanr" in r["note"], f"{num} note names the spearmanr p")
+fam = [r for r in d["rows"] if r["class"] == "family"]
+floors = collections.Counter((round(1 / r["raw_p"]) - 1) for r in fam if r["raw_p_bound"] == "<=")
+print("family rows at a floor, by number of draws:", dict(floors), "| not in the family at a bound:", [r["number"] for r in d["rows"] if r["class"] != "family" and r.get("raw_p_bound") == "<="])
+for draws, names in ((100000, ["T88", "T89", "T196"]), (1000000, ["T01", "T05", "T93", "T94"]), (1000, ["T218"])):
+    got = sorted(r["number"] for r in fam if r["raw_p_bound"] == "<=" and round(1 / r["raw_p"]) - 1 == draws)
+    ok(got == sorted(names), f"floor of {draws}: {got}")
+f10 = [r for r in fam if r["raw_p_bound"] == "<=" and round(1 / r["raw_p"]) - 1 == 10000]
+ok(len(f10) == 45 and all(r["headroom"] == 500 and r["significance_status"] == "significant after correction" for r in f10), "45 rows at the 10,000 floor, headroom 500, significant")
+ok(near(K / 10001, "0.0174") and near(K / 100001, "0.0017") and near(K / 1000001, "1.74e-4") and near(K / 1001, "0.174") and near(321 / 10001, "0.0321"), "floor bounds")
+# ---- item 4
+s4 = sec(4)
+def expand(par):
+    out = []
+    for tok in par.replace("\n", " ").rstrip(".").split(","):
+        m = re.fullmatch(r"T(\d+)(?: to T(\d+))?", tok.strip())
+        assert m, tok
+        out += [f"T{i:02d}" if i < 100 else f"T{i}" for i in range(int(m.group(1)), int(m.group(2) or m.group(1)) + 1)]
+    return out
+pars = [p for p in re.split(r"\n\s*\n", s4) if re.match(r"T\d+, T\d+", p.strip())]
+print("item 4: lists found", len(pars), [len(expand(p)) for p in pars])
+sig = sorted(r["number"] for r in fam if r["significance_status"] == "significant after correction")
+before = sorted(r["number"] for r in fam if r["significance_status"] == "significant before correction only")
+ok(sorted(expand(pars[0])) == sig == sorted(d["item_4_corrected_p_below_0.05"]) and len(sig) == 76, "the 76 rows")
+ok(sorted(expand(pars[1])) == before == sorted(d["item_4_significant_before_correction_only"]) and len(before) == 25, "the 25 rows")
+ok(sum(r["significance_status"] == "not significant" for r in fam) == 68, "68 not significant")
+ok(sorted(r["number"] for r in fam if r["raw_p"] == "") == ["T11", "T216", "T217", "T220"], "no p")
+ok(all(r["corrected_p"] < 0.05 for r in fam if r["number"] in sig) and all(r["raw_p"] < 0.05 <= r["corrected_p"] for r in fam if r["number"] in before), "status lists agree with the p-values")
+ok([x["number"] for x in d["item_4_status_differs_from_the_ruled_table_at_158"]] == ["T189"], "T189 only")
+ruled = {r["number"]: r for r in csv.DictReader(open(R + "s13_inventory_ruled.csv", encoding="utf-8"))}
+diff = [n for n, r in by.items() if n in ruled and ruled[n]["class"] == "family" and r["class"] == "family" and ruled[n]["significance_status"] != r["significance_status"]]
+ok(diff == ["T189"], f"status differs from the ruled CSV: {diff}")
+ok(near(float(ruled["T189"]["corrected_p"]), "0.0474") and near(by["T189"]["corrected_p"], "0.0522") and near(float(ruled["T95"]["corrected_p"]), "0.0442") and near(by["T95"]["corrected_p"], "0.0487"), "T189 and T95 at 158 and 174")
+heads = sorted((r["headroom"], r["number"]) for r in fam if r["significance_status"] == "significant after correction")
+print("smallest headrooms:", heads[:2], "...", [h for h in heads if h[0] > 500][:3])
+at321 = [r["number"] for r in fam if r["significance_status_at_321"] != r["significance_status"]]
+ok(at321 == ["T95"] and near(321 * by["T95"]["raw_p"], "0.0899"), f"differs at 321: {at321}")
+# ---- item 1
+cl = collections.Counter(r["class"] for r in d["rows"])
+ok((len(d["rows"]), cl["family"], cl["pass rate"], cl["descriptive"]) == (215, 174, 19, 22), f"classes {dict(cl)}")
+rc = collections.Counter(r["class"] for r in ruled.values())
+ok((len(ruled), rc["family"], rc["pass rate"], rc["descriptive"]) == (190, 158, 15, 17), f"ruled classes {dict(rc)}")
+new = {n: by[n]["class"] for n in by if n not in ruled}
+ok(sorted(new) == [f"T{i}" for i in range(196, 221)], "new rows are T196 to T220")
+ok(all(new[f"T{i}"] == "family" for i in list(range(196, 208)) + [216, 217, 218, 220]) and all(new[f"T{i}"] == "descriptive" for i in range(208, 213)) and all(new[f"T{i}"] == "pass rate" for i in (213, 214, 215, 219)), f"classes of the new rows {new}")
+for n, cellsp in (("T213", (52, 52)), ("T214", (300, 300)), ("T215", (200, 200)), ("T219", (4, 4))):
+    ok((int(by[n]["cells"]), int(by[n]["cells_passing"])) == cellsp, f"{n} cells {by[n]['cells']} {by[n]['cells_passing']}")
+ok(all(by[n]["block"] == "amd3" for n in new), "block label")
+ch = d["changes_against_the_ruled_table"]
+print("changes_against_the_ruled_table:", type(ch).__name__, len(ch), "|", json.dumps(ch, ensure_ascii=False)[:300])
+# ---- item 2
+s2 = sec(2)
+t2 = [cells(l) for l in s2.split("\n") if re.match(r"\| (\d\.|\*\*All)", l)]
+bs = c["counts"]["by_source_and_outcome"]; outs = c["outcomes"]
+print("census sources:", list(bs.keys()))
+for row, src in zip(t2, list(bs.keys()) + ["ALL"]):
+    got = [int(x.replace("*", "") or 0) for x in row[2:]]
+    exp = [bs[src][o] for o in outs] if src != "ALL" else [c["counts"]["by_outcome"][o] for o in outs]
+    ok(got == exp and int(row[1].replace("*", "")) == sum(exp), f"census table row {src}: {got} vs {exp}")
+ok(len(c["lines"]) == 544 and len(c["checks"]) == 372 and c["checks_failed"] == 0 and len(d["checks"]) == 290 and d["checks_failed"] == 0, f"lines and checks: {len(c['lines'])} {len(c['checks'])} {len(d['checks'])}")
+ok(d["family_if_every_borderline_item_joined"] == 182 and near(182 * by["T95"]["raw_p"], "0.0510") and 178 * by["T95"]["raw_p"] < 0.05 <= 179 * by["T95"]["raw_p"], "182 and T95")
+# ---- item 6
+w = d["widest_reading"]; g = collections.Counter()
+for it in w["items"]:
+    g[it["kept_out_by"]] += it["p_values"]
+ok(dict(g) == {"R0": 98, "P1 iv": 41, "P1 iii": 1, "P1 ii": 2, "P1 i": 4, "P3": 1} and w["widest_reading"] == 321 and w["added"] == 147, f"widest reading {dict(g)}")
+t6 = [cells(l) for l in sec(6).split("\n") if re.match(r"\| (R0|P1|P3) ", l)]
+ok(sum(int(r[2]) for r in t6) == 147 and [int(r[2]) for r in t6] == [9, 1, 2, 2, 2, 76, 2, 4, 2, 2, 2, 1, 41, 1], f"item 6 table {[r[2] for r in t6]}")
+print("not counted:", json.dumps(w.get("not_counted"), ensure_ascii=False)[:400])
+# ---- item 5
+i5 = d["item_5_reading_rules"]
+print("item 5:", {k: {a: b for a, b in v.items() if not isinstance(b, (list, dict))} if isinstance(v, dict) else v for k, v in i5.items()})
+print("item 5 keys:", {k: list(v.keys()) if isinstance(v, dict) else type(v).__name__ for k, v in i5.items()})
+print("checks", n_checks, "| failed", len(fails))
+PY
+[55 15:09:56] .venv/bin/python -I -B - <<'PY'
+# Review, fifth part: the three checks of the fourth part that failed on my own status strings (rows at a floor carry
+# "significant after correction (a bound)"), repeated; then items 5, 7 and 8 and the counts cited in the notes.
+import json, re, csv, collections
+R = "analysis/redteam/revision/"
+txt = open(R + "RESULTS_brief8_census.md", encoding="utf-8").read()
+d = json.load(open(R + "s13_inventory_final.json")); c = json.load(open(R + "census_printed_tests.json"))
+by = {r["number"]: r for r in d["rows"]}; fam = [r for r in d["rows"] if r["class"] == "family"]
+print("status values in the family:", dict(collections.Counter(r["significance_status"] for r in fam)))
+SIG = ("significant after correction", "significant after correction (a bound)")
+sig = sorted(r["number"] for r in fam if r["significance_status"] in SIG)
+def expand(par):
+    out = []
+    for tok in par.replace("\n", " ").rstrip(".").split(","):
+        m = re.fullmatch(r"T(\d+)(?: to T(\d+))?", tok.strip())
+        out += [f"T{i:02d}" if i < 100 else f"T{i}" for i in range(int(m.group(1)), int(m.group(2) or m.group(1)) + 1)]
+    return out
+s4 = re.search(r"^## 4\. .*?(?=^## 5\. )", txt, re.S | re.M).group(0)
+pars = [p for p in re.split(r"\n\s*\n", s4) if re.match(r"T\d+, T\d+", p.strip())]
+print("the 76 rows agree:", sorted(expand(pars[0])) == sig == sorted(d["item_4_corrected_p_below_0.05"]), len(sig), "| all with corrected p below 0.05:", all(r["corrected_p"] < 0.05 for r in fam if r["number"] in sig), "| at a bound:", sum(by[n]["raw_p_bound"] == "<=" for n in sig))
+f10 = [r for r in fam if r["raw_p_bound"] == "<=" and round(1 / r["raw_p"]) - 1 == 10000]
+print("rows at the 10,000 floor:", len(f10), "| headroom 500 for all:", all(r["headroom"] == 500 for r in f10), "| status:", set(r["significance_status"] for r in f10))
+print("T196 status:", by["T196"]["significance_status"], "| headroom", by["T196"]["headroom"])
+heads = sorted((r["headroom"], r["number"]) for r in fam if r["significance_status"] in SIG)
+print("smallest headrooms:", heads[0], heads[1], "...", [h for h in heads if h[0] > 500][:4])
+print("--- item 5, adjusted pairs:", [(p["pair"], p["number"], [round(x, 3) for x in p["interval"]], p["interval_excludes_zero"], round(p["corrected_p"], 4)) for p in d["item_5_reading_rules"]["gene_standardized_adjusted"]["pairs"]])
+try:
+    rj = json.load(open(R + "s13_inventory_ruled.json"))
+    k5 = [k for k in rj if "item_5" in k or "reading" in k]
+    print("ruled JSON keys for item 5:", k5)
+    a = rj[k5[0]]; b = d["item_5_reading_rules"]
+    print("  at 158:", {k: {x: y for x, y in v.items() if not isinstance(y, (list, dict))} if isinstance(v, dict) else [(m["measure"], m["version"], m["pairings_with_corrected_p_below_0.05"]) for m in v] for k, v in a.items()})
+    print("  at 174:", {k: {x: y for x, y in v.items() if not isinstance(y, (list, dict))} if isinstance(v, dict) else [(m["measure"], m["version"], m["pairings_with_corrected_p_below_0.05"]) for m in v] for k, v in b.items()})
+except Exception as e:
+    print("ruled JSON item 5 not compared:", repr(e)[:200])
+print("--- item 7, RV21")
+rv = json.load(open(R + "rv21_nested_labels_ratio.json"))
+print("gate", rv["gate"], "| checks", len(rv["checks"]), "failed", rv["checks_failed"])
+for k, t in rv["runs"].items():
+    print(k, {a: b for a, b in t.items() if not isinstance(b, (list, dict))})
+    print("   against the submitted run:", {a: b for a, b in t["against_the_submitted_run"].items() if not isinstance(b, (list, dict))})
+print("--- item 8, T44")
+F = "output/phase2/progenitor_analysis/niche_hypothesis/fisher_progenitor_divergence.csv"
+rows = list(csv.DictReader(open(F, encoding="utf-8")))
+print(list(rows[0].keys()))
+for r in rows:
+    print("  ", {k: (v[:24] if len(v) > 24 else v) for k, v in r.items() if k not in ("genes", "overlap_genes")})
+print("T44 row:", {k: by["T44"][k] for k in ("value", "raw_p", "corrected_p", "significance_status")}, "|", by["T44"]["note"][:500])
+print("--- Fig 3 lines of the census, and every figure line not seen in the render")
+for x in c["lines"]:
+    if x["source"] == "figure" and ("Fig 3" in x["where"] or "Seen in the rendered file" not in x["note"]):
+        print(f"  {x['id']} {x['outcome']} | {x['where']} | row {x['row']} | {x['printed'][:90]!r} | {x['note'][:230]}")
+print("figure lines by figure:", dict(collections.Counter(x["where"].split(",")[0] for x in c["lines"] if x["source"] == "figure")))
+print("--- text p lines by outcome:", dict(collections.Counter(x["outcome"] for x in c["lines"] if x["source"] == "text p")), "| S13 lines:", sum(1 for x in c["lines"] if x["source"] == "table" and "S13" in x["source_file"] + x["where"]), "| tables:", [(t["table"], t["cells_that_print_a_p_q_or_mark"]) for t in c["tables_read"]])
+PY
+[56 15:10:35] .venv/bin/python -I -B - <<'PY'
+# Review, sixth part: the statements of RESULTS_brief8_census.md that are made in words (items 1, 2 and 9).
+import json, re, collections
+R = "analysis/redteam/revision/"
+d = json.load(open(R + "s13_inventory_final.json")); c = json.load(open(R + "census_printed_tests.json")); rj = json.load(open(R + "s13_inventory_ruled.json"))
+by = {r["number"]: r for r in d["rows"]}; L = c["lines"]
+short = lambda f: f.split("/")[-1].replace("manuscript_combined.txt", "manuscript").replace("S1_Text.txt", "S1 Text").replace("S2_Text.txt", "S2 Text")
+def brief(v):
+    return {k: {x: y for x, y in u.items() if not isinstance(y, (list, dict))} if isinstance(u, dict) else [(m["measure"], m["version"], m["pairings_with_corrected_p_below_0.05"], m["of"]) for m in u] for k, u in v.items()}
+a, b = brief(rj["item_4_reading_rules"]), brief(d["item_5_reading_rules"])
+print("reading-rule counts at 158 and at 174 equal:", a == b); print("  at 158:", a)
+print("=== lines under P1 or P3")
+for x in L:
+    if x["outcome"].startswith("P1") or x["outcome"] == "P3":
+        print(f"  {x['id']} {x['outcome']} | {x['source']} {short(x['source_file'])} | {x['where'][:70]} | row {x['row']} | key: {x['kept_out_key'][:80]} ({x['kept_out_p_values']}) | printed {x['printed'][:70]!r}")
+print("=== text p lines that are not a test")
+for x in L:
+    if x["source"] == "text p" and x["outcome"] == "not a test":
+        print(f"  {x['id']} {short(x['source_file'])} {x['where']} | {x['printed'][:60]!r} | {x['note'][:110]}")
+print("=== figure lines: marks in the drawn text")
+for x in L:
+    if x["source"] == "figure":
+        t = x["printed"]
+        marks = [m for m in ("*", "n.s.", "†", "q =", "q <", "q-value", "FDR", "star") if m in t]
+        if marks:
+            print(f"  {x['id']} {x['outcome']} | {x['where'][:34]} | {marks} | {t[:150]!r}")
+print("=== lines whose note says the printed value is the submitted one, superseded in the row")
+for x in L:
+    if re.search(r"submitted value|corrected value|superseded|since been|no longer", x["note"]):
+        print(f"  {x['id']} {x['source']} {short(x['source_file'])} | {x['where'][:44]} | row {x['row']} | {x['printed'][:50]!r} | {x['note'][:170]}")
+print("=== rows named in item 9")
+for n in ("T93", "T94", "T98", "T27", "T01", "T108", "T139"):
+    print(n, "| value", by[n]["value"], "| note …", by[n]["note"][-430:])
+for n in ("T196",) + tuple(f"T{i}" for i in range(208, 214)):
+    print(n, "|", by[n]["label"], "|", by[n]["class"], "|", by[n]["membership_ground"][:330])
+print("T60:", by["T60"]["value"], "| T61:", by["T61"]["value"], "|", by["T60"]["note"][-260:])
+print("rulings applied:", json.dumps(d["applied"]["rulings"], ensure_ascii=False)[:1800])
+PY
+[57 15:11:43] .venv/bin/python -I -B - <<'PY'
+# Review, seventh part: the premises of item 9 as the final script checked them, and the quotations of the results document.
+import json, re, csv
+R = "analysis/redteam/revision/"
+d = json.load(open(R + "s13_inventory_final.json")); by = {r["number"]: r for r in d["rows"]}
+ch = d["checks"]
+print("checks:", type(ch).__name__, len(ch), "| first:", json.dumps(ch[0], ensure_ascii=False)[:200])
+for x in ch:
+    s = json.dumps(x, ensure_ascii=False)
+    if re.search(r"ruling [A-G]|premise|corrections", s):
+        print("  ", s[:330])
+for n in ("T196", "T208", "T209", "T210", "T211", "T212", "T213"):
+    print(n, "| how:", by[n]["raw_p_how"][:160], "| note:", by[n]["note"][:300])
+T = {"manuscript": "docs/submission/plosone/manuscript_combined.txt", "S1 Text": "docs/submission/plosone/S1_Text.txt", "S2 Text": "docs/submission/plosone/S2_Text.txt"}
+txt = {k: open(v, encoding="utf-8").read().split("\n") for k, v in T.items()}
+quotes = [">11 SD below", "11 SD", "falls below all one hundred", "also passes, at 0.522", "executed; null under its own", "preregistered but unreported", "catalogued in SCOPE.md",
+          "shows no enrichment", "sit at the jointly matched null", "below the jointly matched one", "0 of 1,000 draws at or below the real value", "z = −29.5", "significant across the full range tested",
+          "as a contrast", "rather than as an absolute effect", "z = −25.3", "z = −22.8", "z = −8.9", "−12.4", "all forty comparisons", "0.525"]
+for q in quotes:
+    hits = [(k, i + 1) for k, ls in txt.items() for i, l in enumerate(ls) if q in l]
+    print(f"  {q!r}: {hits[:8]}")
+for k, i in (("S1 Text", 64), ("S1 Text", 98), ("manuscript", 188)):
+    l = txt[k][i - 1]
+    for q in ("null under its own", "SD below", "as a contrast"):
+        j = l.find(q)
+        if j >= 0:
+            print(f"--- {k} line {i}, around {q!r}: …{l[max(0, j - 160):j + 200]}…")
+print("--- S3 and S4 Table rows of ruling C")
+for f in ("docs/supplementary_materials/table_S3.csv", "docs/supplementary_materials/table_S4.csv"):
+    for r in csv.reader(open(f, encoding="utf-8")):
+        s = " | ".join(r)
+        if re.search(r"superseded|Level 3|Original", s):
+            print("  ", f.split("/")[-1], "|", s[:520])
+PY
+[58 15:11:58] .venv/bin/python -I -B - <<'PY'
+# Review, eighth part: where the premises of rulings B, C and D are checked, and the wording of the joining statements.
+import json, re
+R = "analysis/redteam/revision/"
+d = json.load(open(R + "s13_inventory_final.json")); c = json.load(open(R + "census_printed_tests.json"))
+for name, ch in (("census", c["checks"]), ("final", d["checks"])):
+    for x in ch:
+        s = json.dumps(x, ensure_ascii=False)
+        if re.search(r"100,000|Level 3|Level 2|anchor|K = 1|K=1|supersed|unrestricted|same test|same statistic|null median|T93|T94|T98|T27\b", s):
+            print(f"  [{name}] {s[:300]}")
+print("--- census lines of the four joining tests and of ruling A")
+for x in c["lines"]:
+    if x["new_row_key"].startswith("P4") or x["new_row_key"] == "ruling A":
+        print(f"  {x['id']} {x['where']:9s} {x['new_row_key'][4:52]:50s} | {x['printed'][:210]!r} | stored p {x['stored_p']!r}")
+print("--- the three pass-rate rows")
+for x in c["lines"]:
+    if x["new_row_key"].startswith("P2"):
+        print(f"  {x['id']} {x['source']:9s} {x['where'][:40]:40s} | {x['printed'][:150]!r}")
+PY
+[59 15:12:24] .venv/bin/python -I -B - <<'PY'
+# Review, ninth part: the premises of rulings B, C and D, read again from the stored files.
+import json, csv
+R = "analysis/redteam/revision/"
+d = json.load(open(R + "s13_inventory_final.json")); by = {r["number"]: r for r in d["rows"]}
+def walk(o, path="", depth=0, maxdepth=3):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            p = f"{path}.{k}" if path else k
+            if isinstance(v, (dict, list)) and depth < maxdepth:
+                walk(v, p, depth + 1, maxdepth)
+            else:
+                print("   ", p, "=", (json.dumps(v)[:90] if not isinstance(v, (dict, list)) else f"<{type(v).__name__} {len(v)}>"))
+    elif isinstance(o, list):
+        print("   ", path, f"<list {len(o)}>", json.dumps(o[0])[:160] if o else "")
+for n in ("T93", "T94", "T95", "T196", "T98", "T01"):
+    print(n, "|", by[n]["source_file"], "|", by[n]["source_field"], "| value", by[n]["value"], "| p", by[n]["raw_p"], by[n]["raw_p_bound"], "|", by[n]["raw_p_how"][:150])
+print("=== ruling B: analysis/conserved_contribution/breadth_sensitivity_results.json")
+b = json.load(open("analysis/conserved_contribution/breadth_sensitivity_results.json"))
+print("  top keys:", list(b.keys()))
+walk(b.get("enrichment", {}), "enrichment", 0, 2)
+print("=== ruling D: analysis/sensitivity_analyses/markernull_results.json")
+m = json.load(open("analysis/sensitivity_analyses/markernull_results.json"))
+print("  top keys:", list(m.keys()))
+for k, v in m.items():
+    if not isinstance(v, (dict, list)):
+        print("   ", k, "=", json.dumps(v)[:200])
+    elif isinstance(v, dict):
+        print("   ", k, "<dict>", {a: (c if not isinstance(c, (dict, list)) else f"<{type(c).__name__} {len(c)}>") for a, c in list(v.items())[:14]})
+    else:
+        print("   ", k, f"<list {len(v)}>", json.dumps(v[0])[:420] if v else "")
+print("=== ruling C: S4 Table, all rows")
+for r in csv.reader(open("docs/supplementary_materials/table_S4.csv", encoding="utf-8")):
+    print("   ", " | ".join(r)[:200])
+PY
+[60 15:12:34] .venv/bin/python -I -B -c "
+import json, csv
+m = json.load(open('analysis/sensitivity_analyses/markernull_results.json'))
+print('anchors:', json.dumps(m['anchors'])[:600])
+print('ward K=1:', json.dumps(m['ward_sweep']['1'])[:500])
+print('ward K=5:', json.dumps(m['ward_sweep']['5'])[:300])
+for r in csv.reader(open('docs/supplementary_materials/table_S10_markernull.csv', encoding='utf-8')):
+    print('   S10 |', ' | '.join(r)[:210])
+g = json.load(open('analysis/sensitivity_analyses/genestd_results.json'))
+print('genestd keys:', list(g.keys())[:12])
+print({k: (v if not isinstance(v, (dict, list)) else {a: b for a, b in list(v.items())[:8] if not isinstance(b, (dict, list))}) for k, v in list(g.items())[:6] if not isinstance(v, list)})
+"; grep -n "Primary" docs/supplementary_materials/table_S9_genestd_standardization.csv | cut -c1-260; date +%H:%M:%S
+[61 15:13:40] .venv/bin/python -I -B - <<'PY'
+# Review, tenth part: the statements of IMPLEMENTATION_NOTES_brief8_census.md that name files or values.
+import json, re, os, subprocess, collections
+R = "analysis/redteam/revision/"
+d = json.load(open(R + "s13_inventory_final.json")); c = json.load(open(R + "census_printed_tests.json")); by = {r["number"]: r for r in d["rows"]}
+for x in d["checks"]:
+    s = json.dumps(x, ensure_ascii=False)
+    if re.search(r"170|side of 0\.05|changes side|n - 5|n − 5|cell for cell|byte|RV21|guard|400", s):
+        print("  [final check]", s[:260])
+ch = d["changes_against_the_ruled_table"]
+print("changes:", len(ch), dict(collections.Counter("new row" if "new" in x["change"] else "existing row" for x in ch)), "| kinds:", dict(collections.Counter(x["change"] for x in ch)))
+print("--- rows whose printed value the census notes as the submitted one")
+for n in ("T13", "T23", "T24", "T59", "T90"):
+    r = by[n]
+    print(f"  {n} | now: value {r['value']} p {r['raw_p']}{r['raw_p_bound']} corrected {r['corrected_p']} {r['significance_status']} | submitted: value {r['submitted_value']} p {r['submitted_raw_p']} | {r['description'][:90]}")
+print("--- result files that the notes call neither tracked nor on disk")
+tracked = set(subprocess.run(["git", "ls-files", "analysis/conserved_contribution"], capture_output=True, text=True).stdout.split("\n"))
+for f in ("block1_form_a_results.json", "block2_w3_results.json", "block3_form_b_results.json", "item1_retention_results.json"):
+    hits = [os.path.join(dp, f) for dp, dn, fn in os.walk("analysis/conserved_contribution") if f in fn]
+    print(f"  {f}: on disk under analysis/conserved_contribution: {hits} | tracked: {[t for t in tracked if t.endswith(f)]}")
+for s in ("block1_form_a.py", "block2_w3_tfcensus.py", "block3_form_b.py", "item1_retention.py"):
+    src = open("analysis/conserved_contribution/" + s, encoding="utf-8").read()
+    outs = sorted(set(re.findall(r"[\w./-]+\.json", src))); ins = sorted(set(re.findall(r"[\w./-]+\.(?:csv|tsv|txt|xlsx|gz|h5ad|parquet|npz|npy|pkl)", src)))
+    print(f"  {s}: json names {outs} | other files named {ins[:10]}")
+    for f in ins:
+        cand = [p for p in (f, os.path.join("analysis/conserved_contribution", f), os.path.join("analysis/conserved_contribution", os.path.basename(f))) if os.path.exists(p)]
+        print(f"      {f}: exists at {cand}" if cand else f"      {f}: not found at the path named, in the module folder or by its base name there")
+ds = json.load(open("analysis/conserved_contribution/donor_stability/donor_stability_results.json"))
+def find(o, key, path=""):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if key in k:
+                print("   ", f"{path}.{k}", "=", v if not isinstance(v, (dict, list)) else type(v).__name__)
+            find(v, key, f"{path}.{k}")
+find(ds, "frac_halves")
+l25 = open("docs/submission/plosone/S1_Text.txt", encoding="utf-8").read().split("\n")[24]
+j = l25.find("invariant across")
+print("--- S1 Text line 25:", "…" + l25[max(0, j - 520):j + 120] + "…")
+for n in ("T82", "T83"):
+    print(n, "|", by[n]["description"][:330], "| value", by[n]["value"], "| p", by[n]["raw_p"], by[n]["raw_p_bound"])
+PY
+[62 15:14:21] find . -name "DatabaseExtract_v_1.01*" -not -path "./.git/*" 2>/dev/null | head -5; echo "--- found above: $(find . -name 'DatabaseExtract_v_1.01*' -not -path './.git/*' 2>/dev/null | wc -l | tr -d ' ') file(s); tracked: $(git ls-files | grep -c 'DatabaseExtract')"; ls docs/supplementary_materials | grep -i "S8"; echo "--- 'S8 Table' or 'Table S8' in the three texts: $(cat docs/submission/plosone/manuscript_combined.txt docs/submission/plosone/S1_Text.txt docs/submission/plosone/S2_Text.txt | grep -c -E 'S8 Table|Table S8')"; .venv/bin/python -I -B - <<'PY'
+import json, csv, collections, re
+c = json.load(open("analysis/redteam/revision/census_printed_tests.json"))
+tp = [x for x in c["lines"] if x["source"] == "text p"]
+g = collections.defaultdict(list)
+for x in tp:
+    g[(x["source_file"].split("/")[-1], x["where"], x["printed"])].append(x["id"] + " " + x["outcome"] + " " + (x["row"] or x["new_row_key"]))
+multi = {k: v for k, v in g.items() if len(v) > 1}
+print("text p lines:", len(tp), "| distinct (file, line, match):", len(g), "| matches with more than one line:", len(multi))
+for k, v in multi.items():
+    print("   ", k[0], k[1], "|", k[2][:90], "->", v)
+F = "output/phase2/progenitor_analysis/niche_hypothesis/fisher_differentiated_divergence.csv"
+rows = list(csv.DictReader(open(F, encoding="utf-8")))
+print("differentiated file:", len(rows), "sets |", [(r["gene_set"], r["category"], round(float(r["p_value"]), 4), round(float(r["q_value"]), 3)) for r in rows])
+texts = {k: open("docs/submission/plosone/" + k, encoding="utf-8").read() for k in ("manuscript_combined.txt", "S1_Text.txt", "S2_Text.txt")}
+for r in rows:
+    p = float(r["p_value"])
+    if p < 0.999:
+        forms = {f"{p:.3f}", f"{p:.2f}", f"{p:.4f}", f"{p:.2g}", f"{p:.3g}"}
+        hits = [(k, f, [m.start() for m in re.finditer(re.escape(f), t)][:3]) for k, t in texts.items() for f in forms if f in t]
+        print("   ", r["gene_set"], sorted(forms), "->", hits)
+print("texts that name the file or 'differentiated' with Fisher:", [(k, len(re.findall(r"fisher_differentiated|differentiated[^.]{0,80}Fisher|Fisher[^.]{0,120}differentiated", t))) for k, t in texts.items()])
+PY
+[63 15:14:42] echo "--- result files of the four scripts anywhere in the clone:"; find . \( -name "block1_form_a_results.json" -o -name "block2_w3_results.json" -o -name "block3_form_b_results.json" -o -name "item1_retention_results.json" -o -name "agg_human_cap10000.npz" \) -not -path "./.git/*" 2>/dev/null | head; echo "(end of list)"; echo "--- block2_w3_tfcensus.py: lines that name a path, a file or an output"; grep -n -E "DatabaseExtract|\.json|\.csv|\.npz|open\(|read_csv|np\.load|argv|environ|Path\(|os\.path|^[A-Z_]+ *=|def main|n_draws|N_DRAWS|seed|SEED" analysis/conserved_contribution/block2_w3_tfcensus.py | cut -c1-210 | head -60; wc -l analysis/conserved_contribution/block2_w3_tfcensus.py; ls -la data/redteam_gate3/step0/tf/ | cut -c1-120; git check-ignore -v data/redteam_gate3/step0/tf/DatabaseExtract_v_1.01.csv | cut -c1-160; grep -rn "DatabaseExtract" --include="*.md" --include="*.py" --include="*.json" analysis/redteam reproduce SCOPE.md 2>/dev/null | cut -c1-230 | head -12
+[64 15:14:51] sed -n '1,40p' analysis/conserved_contribution/block2_w3_tfcensus.py | cut -c1-200; echo "--- the same lines of the three other scripts (paths only):"; for f in block1_form_a.py block3_form_b.py item1_retention.py; do echo "== $f"; grep -n -E "^(HERE|REPO|CC|W3|OUT|SCRATCH|TMP|WORK|BASE|ROOT)[A-Z_0-9]* *=|NOT TRACKED|scratch|/tmp|write_text|json\.dump|expanduser|Path\.home" analysis/conserved_contribution/$f | cut -c1-200 | head -14; done
+[65 15:15:09] echo "--- tracked files that hold 1217 or 1,217 (the census size the texts give):"; git grep -l -E "1,217|\b1217\b" -- '*.json' '*.csv' '*.md' '*.py' '*.txt' | grep -v -E "^analysis/redteam/revision/(census_printed_tests|s13_inventory_final|RESULTS_brief8_census|IMPLEMENTATION_NOTES_brief8_census|COMMANDS_brief8_census)" | head -30; echo "--- rows R5a to R5c of brief 3's lookup:"; .venv/bin/python -I -B - <<'PY'
+import csv, json, os, re
+rows = list(csv.DictReader(open("analysis/redteam/revision/l2_postsubmission_tests.csv", encoding="utf-8")))
+print(list(rows[0].keys()))
+for r in rows:
+    if r.get("test", r.get("id", "")).startswith("R5") or any(str(v).startswith("R5") for v in list(r.values())[:2]):
+        print({k: (v[:260] if isinstance(v, str) else v) for k, v in r.items()})
+for f in sorted(os.listdir("analysis/redteam/gate3")):
+    if re.search(r"r5|tf", f, re.I):
+        print("gate3 file:", f, os.path.getsize("analysis/redteam/gate3/" + f))
+PY
+[66 15:16:41] shasum -a 256 data/redteam_gate3/step0/tf/DatabaseExtract_v_1.01.csv | cut -c1-64; grep -n "DatabaseExtract_v_1.01.csv" analysis/redteam/gate3/r5c_tf_genes_by_dataset.json | cut -c1-140; L76=$(sed -n '76p' docs/submission/plosone/S1_Text.txt); for q in "90%" "retain" "mean C" "margin median 0.121, minimum 0.092" "forty"; do echo "S1 Text line 76 holds '$q': $(printf '%s' "$L76" | grep -c -F "$q")"; done; printf '%s\n' "$L76" | grep -o -E ".{120}(retain|90%).{160}" | head -3; echo "--- entries of the review so far:"; grep -n -E "^\[(4[5-9]|[5-9][0-9]) [0-9:]+\]" analysis/redteam/revision/COMMANDS_brief8_census.log | cut -c1-150; awk '/^\[4[5-9] |^\[[5-9][0-9] /{f=1} f && /^# Review/{print "      "$0}' analysis/redteam/revision/COMMANDS_brief8_census.log | cut -c1-140
+[67 15:17:14] git status --porcelain; git diff --stat | cat; git diff -U0 -- analysis/redteam/revision/RESULTS_brief8_census.md analysis/redteam/revision/IMPLEMENTATION_NOTES_brief8_census.md | grep -E "^[+-]" | grep -v -E "^(\+\+\+|---)" | cut -c1-330; echo "--- lines over 118 characters outside tables: $(awk 'length($0) > 118 && substr($0,1,1) != "|"' analysis/redteam/revision/RESULTS_brief8_census.md analysis/redteam/revision/IMPLEMENTATION_NOTES_brief8_census.md | wc -l | tr -d ' ')"; date +%H:%M:%S
+[68 15:18:18] .venv/bin/python -I -B - <<'PY'
+# Review, last part: git commands and writes into the repository among the commands that ran outside the helper.
+import json, os, datetime, re
+p = os.path.expanduser("~/.claude/projects/-Users-raxraja-cellwarpnext-cellwarp/3d2dda4f-73a1-41a8-ad33-f52d9e9a25e0.jsonl")
+rows = [json.loads(line) for line in open(p, encoding="utf-8")]
+start = [i for i, r in enumerate(rows) if "census pass: complete the inventory" in json.dumps(r, ensure_ascii=False)][0]
+def local(ts):
+    return (datetime.datetime.fromisoformat(ts.replace("Z", "+00:00")) - datetime.timedelta(hours=5)).strftime("%H:%M:%S")
+seen, n, edits = set(), 0, {"Write": 0, "Edit": 0}
+for r in rows[start:]:
+    if r.get("type") != "assistant" or r.get("isSidechain"):
+        continue
+    content = (r.get("message") or {}).get("content") or []
+    if not isinstance(content, list):
+        continue
+    for b in content:
+        if not (isinstance(b, dict) and b.get("type") == "tool_use") or b.get("id") in seen:
+            continue
+        seen.add(b.get("id"))
+        t = local(r.get("timestamp"))
+        if b["name"] in edits and t > "15:04:00":
+            edits[b["name"]] += 1
+            print("   after 15:04:", t, b["name"], (b.get("input") or {}).get("file_path", "").split("/")[-1])
+        if b["name"] != "Bash":
+            continue
+        cmd = (b.get("input") or {}).get("command", "")
+        rest, inside, tag = [], False, None
+        for ln in cmd.split("\n"):
+            if not inside:
+                m = re.search(r'runlog_c"? <<-?\s*\'?"?(\w+)', ln)
+                if m:
+                    inside, tag = True, m.group(1)
+                    continue
+                rest.append(ln)
+            elif ln.strip() == tag:
+                inside = False
+        outside = "\n".join(rest)
+        n += 1
+        for m in re.finditer(r"(?<![\w./-])git (\S+)", outside):
+            line = [l for l in rest if m.group(0) in l][0]
+            print(f"   {t} git outside the helper: git {m.group(1)} | {line.strip()[:150]}")
+        for m in re.finditer(r"post_commit\w*\.sh\"?\s*$", outside, re.M):
+            print(f"   {t} runs a post-commit script outside the helper (its text is in the closing note)")
+print("shell calls examined:", n, "| writes and edits with the file tools after 15:04:", edits)
+PY
+
+==== ADDENDUM: review after the closing commit 1fce43e (entries 45 to 68) ====
+NOTE the closing note above says that nothing follows the send-back text. That did not hold. Before giving the send-back in chat I reviewed the results document, the notes and this log; the review is entries 45 to 68, and it led to one more commit. The send-back text of 15:01 and the zip of 15:00 are replaced at the end of this addendum.
+NOTE what the review did. Entries 45, 47 and 48 print this log's header, its notes and the entries whose numbers the notes cite. Entries 46, 49, 50 and 68 read the session's own transcript (a file under ~/.claude/projects, outside the repository) and list this session's tool calls since the census brief. Entries 51 to 53 print the structure of the final and census JSON files and the census lines behind each new row and each borderline item (the output of entry 51 was too long for the session to show; entry 52 repeats it in compact form). Entries 54 to 56 compare RESULTS_brief8_census.md with the stored tables; entry 54 makes 249 comparisons, of which 3 failed on a status string of my own checker (rows at a floor carry 'significant after correction (a bound)') and are repeated correctly in entry 55. Entries 57 to 60 read the premises of the rulings and the quotations again. Entries 61 to 66 check the statements of the notes that name files or values. Entry 67 shows the changes made to the two documents.
+NOTE what the review found in this log.
+  (1) Every entry number cited in a note above is right, including those that the script of 14:59 corrected.
+  (2) The READ line above is right: the transcript shows no call of the file reader by this session since the census brief. Before the review the file writer wrote six files (the three scripts, the notes, the results, the send-back text) and the file editor made four edits (two of s13_inventory_final.py, one of the results, one of the notes).
+  (3) The note on line 679 says that 'two small scripts' corrected entry numbers. It was one script, at 14:59:44, after two listings of this file.
+  (4) The note on line 326 says that 'three small search-and-replace scripts' ran between 14:21 and 14:53. There were four, each followed by a run of the script it edited: one edited census_printed_tests.py (14:52:24) and three edited s13_inventory_final.py (14:53:18; 14:53:27, the loop variable; 14:53:43, the two failed checks).
+  (5) Commands outside the helper that no note names: at 14:51:59 a grep for 'non-tf', 'nontf' and 'marker' in analysis/conserved_contribution/block2_w3_tfcensus.py; at 14:52:24, after the census run, a print of the coverage section and of two counts of census_printed_tests.json with '.venv/bin/python -I -B -c'; at 14:53:43 'git status --porcelain' after the last trial run; at 14:57:48 wc and head on the three passes' command records; at 15:00:23 tail, wc and grep on this file; and reads of the clock and of the helper's counter (date, cat) beside several commands, with a cat of the helper itself at 15:04:16. All are read-only.
+  (6) Outside the helper the transcript shows no other git command than that 'git status --porcelain' and the post-commit script whose text the closing note gives, and no write into the repository other than the edits that the notes describe.
+NOTE what the review found in the two documents. No number was wrong. Wordings were corrected with the file editor (ten edits of RESULTS_brief8_census.md, seven of IMPLEMENTATION_NOTES_brief8_census.md); the results file lists them under 'Review after 1fce43e'. The one of substance: the notes said that the census file which block2_w3_tfcensus.py reads is not on disk. A file of that name is on disk, untracked, under data/redteam_gate3/step0/tf/, with the checksum that gate 3 recorded (entries 62 to 66). The script's result file is not on disk, so T216, T217 and T220 still have no stored result.
+NOTE commands of the review outside the helper: <S>/post_commit_census2.sh was written with cat; this addendum was appended by a script run with '.venv/bin/python -I -B -', which read the helper's counter (68) before citing it, and this sentence was completed by a second such script; cat of the counter, date and a tail of this file beside those commands.
+NOTE closing of the addendum. The commit of the two documents and of this log is the next entry, 69, which the helper writes here before it runs. After it <S>/post_commit_census2.sh is run once, without the helper. Its text, in full:
+    | #!/bin/bash
+    | # post_commit_census2.sh: the commands that follow the commit of the review after 1fce43e. Its text is given in
+    | # full in the addendum of COMMANDS_brief8_census.log; it is run once, without the helper.
+    | S=<S>
+    | Z=revision_brief8_census_for_adviser.zip
+    | cd /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam || exit 1
+    | rm -f "$S/$Z"
+    | zip -r -X -q "$S/$Z" revision -x '*.DS_Store'
+    | cd /Users/raxraja/cellwarpnext/cellwarp || exit 1
+    | unzip -Z1 "$S/$Z" | grep -v '/$' | sed 's#^#analysis/redteam/#' | sort > "$S/zip_list.txt"
+    | git ls-files analysis/redteam/revision | sort > "$S/git_list.txt"
+    | wc -l < "$S/zip_list.txt"; wc -l < "$S/git_list.txt"
+    | diff "$S/zip_list.txt" "$S/git_list.txt" && echo "zip file list = tracked files of analysis/redteam/revision"
+    | ls -la ~/Downloads/"$Z" 2>/dev/null
+    | mv -f "$S/$Z" ~/Downloads/"$Z"
+    | .venv/bin/python -m pytest 2>&1 | tail -1
+    | .venv/bin/python reproduce/validate.py > "$S/validate_final_census2.txt" 2>&1; echo "validate exit $?"
+    | grep -n "passed |" "$S/validate_final_census2.txt" | tail -1
+    | md5sum -c reproduce/MANUSCRIPT_MD5
+    | git status --porcelain --ignored analysis/redteam/revision
+    | git status -sb; git status --porcelain | wc -l; git stash list | wc -l
+    | git rev-parse HEAD; git log --oneline -7 | cut -c1-110
+    | git diff --stat 6e2cedf | cat
+    | git diff --diff-filter=M --numstat 6e2cedf
+    | git diff --name-only 2f739b3 -- . ':(exclude)analysis/redteam/revision' | wc -l
+    | git diff --stat 1fce43e | cat
+    | ls -la ~/Downloads/"$Z"; shasum -a 256 ~/Downloads/"$Z"; unzip -tq ~/Downloads/"$Z" | tail -1
+    | date +%H:%M:%S
+  Then the send-back text <S>/brief8_census_send_back.txt is rewritten with the file writer (the tip, the checksum of the zip, the corrected flag on the census file), copied with cp over ~/Downloads/revision_brief8_census_for_adviser.txt, and shown with 'open -R'. The script replaces the zip of 15:00 in ~/Downloads. No push, no tag, no rebase; no git command in ~/cellwarp; the basal-ganglia repository was not touched.
+[69 15:19:01] git add analysis/redteam/revision/RESULTS_brief8_census.md analysis/redteam/revision/IMPLEMENTATION_NOTES_brief8_census.md analysis/redteam/revision/COMMANDS_brief8_census.log && git status --porcelain && git commit -q -m "Revision brief 8, census pass: review of the results and notes against the stored tables (wording corrected, no number changed) and the addendum of the command log" && git log --oneline -3 | cut -c1-120 && git status --porcelain | wc -l
