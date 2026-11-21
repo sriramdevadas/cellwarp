@@ -459,13 +459,46 @@ NOTE commands that did not go through the helper, besides the three set-up comma
   (d) listings of this file itself (grep, wc, the helper's counter, date) and of the closing block of COMMANDS_brief8.log, with "ls -la ~/Downloads/revision_brief8*_for_adviser.zip", "git ls-files analysis/redteam/revision | wc -l", "ls -A" and "find" for .DS_Store or __pycache__ in the revision folder, to check entry numbers and the closing method of brief 8;
   (e) <S>/fix_log_notes.py rewrote thirteen NOTE lines of this file whose entry numbers had been written from memory and were wrong; no command line or time was changed;
   (f) wc, awk (line lengths) and grep (headings) on the two new documents.
-NOTE closing. Commits so far: ef58ca8 (PLAN.md alone), fa941a5 (RV20), c4e1c27 (the ruled table), 4c9f9c7 (its evidence block), d7754c6 (T83's description). The closing commit (results, notes, this log) is the next entry, 72, which the helper writes here before it runs. The commands that follow it are not in this file, so that the committed log is the final one. They are, in order:
-  (1) cd /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam && zip -r -X -q <S>/revision_brief8_ruling_for_adviser.zip revision -x '*.DS_Store'
-      then a comparison of the zip's file list with 'git ls-files analysis/redteam/revision', and
-      mv <S>/revision_brief8_ruling_for_adviser.zip ~/Downloads/ (only if no file of that name is there);
-  (2) .venv/bin/python -m pytest; .venv/bin/python reproduce/validate.py; md5sum -c reproduce/MANUSCRIPT_MD5;
-      git status --porcelain --ignored analysis/redteam/revision; git status -sb; git log --oneline -8; git diff --stat 2f739b3;
-      shasum -a 256 ~/Downloads/revision_brief8_ruling_for_adviser.zip;
-  (3) the send-back text written to <S>/brief8_ruling_send_back.txt with the file writer, and 'open -R' on it.
-  No push, no tag, no rebase. No git command in ~/cellwarp. The basal-ganglia repository was not touched. The zip of brief 8 in ~/Downloads is left where it is.
+NOTE closing. Commits so far: ef58ca8 (PLAN.md alone), fa941a5 (RV20), c4e1c27 (the ruled table), 4c9f9c7 (its evidence block), d7754c6 (T83's description). The commit of the results, the notes and this log is the next entry, 72, which the helper writes here before it runs. The commands that follow it are in the note after it. (As first written, this note listed them in summary and left out a few read-only ones; it was replaced by this text and by the note after entry 72, and the log was committed again alone by entry 73.)
 [72 12:58:10] git add analysis/redteam/revision/RESULTS_brief8_ruling.md analysis/redteam/revision/IMPLEMENTATION_NOTES_brief8_ruling.md && git add -f analysis/redteam/revision/COMMANDS_brief8_ruling.log && git status --porcelain && git commit -q -m "Revision brief 8, ruling pass: results, notes and command log" && git log --oneline -7 && git status --porcelain | wc -l
+NOTE after entry 72 (commit aa9d451) these commands were run without the helper, in this order:
+  cat <S>/runlog_r.count; tail -n 1 of this file;
+  rm -f <S>/revision_brief8_ruling_for_adviser.zip (no such file was there); cd analysis/redteam && zip -r -X -q <S>/revision_brief8_ruling_for_adviser.zip revision -x '*.DS_Store';
+  unzip -Z1 of that zip, less directories, sorted, against 'git ls-files analysis/redteam/revision | sort' with diff (134 files each, no difference);
+  ls -la ~/Downloads/revision_brief8_ruling_for_adviser.zip (not there); mv of the zip to ~/Downloads/; ls -la of it (7,404,936 bytes);
+  .venv/bin/python -m pytest 2>&1 | tail -1 (195 passed in 1.67s); .venv/bin/python reproduce/validate.py > <S>/validate_final.txt 2>&1 (exit 0; 232/232 passed | 0 failed | 0 errors); md5sum -c reproduce/MANUSCRIPT_MD5 (3 of 3 OK);
+  git status --porcelain --ignored analysis/redteam/revision (nothing); git status -sb; git status --porcelain | wc -l (0); git log --oneline -8; git diff --stat 2f739b3 | cat;
+  git diff --diff-filter=M --numstat 2f739b3 (PLAN.md 67 0); git diff --name-only 2f739b3 -- . ':(exclude)analysis/redteam/revision' | wc -l (0);
+  shasum -a 256 and unzip -tq of the zip in ~/Downloads; git rev-parse HEAD (aa9d451); git stash list | wc -l (0); date.
+  Then, to see how brief 8 had closed its log and to write this note: grep, sed and awk on COMMANDS_brief8.log and on this file; <S>/post_commit.sh written with cat; <S>/fix_log_closing.py written with cat and run.
+NOTE the final commit is entry 73, which follows: it commits this file alone, with the two closing notes completed. That zip was made before entry 73, so it does not hold the final log; it is replaced below.
+  After entry 73 the script <S>/post_commit.sh is run once, without the helper. Its text, in full:
+    | #!/bin/bash
+    | # post_commit.sh: the commands that follow the final commit of the ruling pass. Its text is given in full in the
+    | # closing note of COMMANDS_brief8_ruling.log; it is run once, without the helper.
+    | S=<S>
+    | Z=revision_brief8_ruling_for_adviser.zip
+    | cd /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam || exit 1
+    | rm -f "$S/$Z"
+    | zip -r -X -q "$S/$Z" revision -x '*.DS_Store'
+    | cd /Users/raxraja/cellwarpnext/cellwarp || exit 1
+    | unzip -Z1 "$S/$Z" | grep -v '/$' | sed 's#^#analysis/redteam/#' | sort > "$S/zip_list.txt"
+    | git ls-files analysis/redteam/revision | sort > "$S/git_list.txt"
+    | wc -l < "$S/zip_list.txt"; wc -l < "$S/git_list.txt"
+    | diff "$S/zip_list.txt" "$S/git_list.txt" && echo "zip file list = tracked files of analysis/redteam/revision"
+    | mv -f "$S/$Z" ~/Downloads/"$Z"
+    | .venv/bin/python -m pytest 2>&1 | tail -1
+    | .venv/bin/python reproduce/validate.py > "$S/validate_final.txt" 2>&1; echo "validate exit $?"
+    | grep -n "passed |" "$S/validate_final.txt" | tail -1
+    | md5sum -c reproduce/MANUSCRIPT_MD5
+    | git status --porcelain --ignored analysis/redteam/revision
+    | git status -sb; git status --porcelain | wc -l; git stash list | wc -l
+    | git rev-parse HEAD; git log --oneline -9
+    | git diff --stat 2f739b3 | cat
+    | git diff --diff-filter=M --numstat 2f739b3
+    | git diff --name-only 2f739b3 -- . ':(exclude)analysis/redteam/revision' | wc -l
+    | ls -la ~/Downloads/"$Z"; shasum -a 256 ~/Downloads/"$Z"; unzip -tq ~/Downloads/"$Z" | tail -1
+    | date +%H:%M:%S
+  Then the send-back text is written to <S>/brief8_ruling_send_back.txt with the file writer and shown with 'open -R'. Nothing else follows.
+  No push, no tag, no rebase. No git command in ~/cellwarp. The basal-ganglia repository was not touched. The zip of brief 8 in ~/Downloads is left where it is.
+[73 12:59:39] git add -f analysis/redteam/revision/COMMANDS_brief8_ruling.log && git status --porcelain && git commit -q -m "Revision brief 8, ruling pass: the command log's closing notes completed" && git log --oneline -3 && git status --porcelain | wc -l
