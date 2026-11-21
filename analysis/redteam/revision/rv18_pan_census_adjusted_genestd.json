@@ -1,0 +1,840 @@
+{
+ "test": "RV18",
+ "title": "Gene-standardized agreement on the pan-Census pair after adjustment",
+ "script": "analysis/redteam/revision/rv18_pan_census_adjusted_genestd.py",
+ "date": "2026-11-20 22:05:39 EST",
+ "environment": {
+  "python": "3.12.13",
+  "numpy": "2.4.3",
+  "pandas": "2.3.3",
+  "scipy": "1.17.1"
+ },
+ "imported_scripts_sha256": {
+  "analysis/redteam/gate1/gate1_genespace_concordance.py": "0b31bf8edf9db22c23734b2bdceebfe05c7f9704ca12d302bf39a3373575b09c",
+  "analysis/redteam/gate1/followup/v3_divergence_vs_distinctiveness.py": "61d3616cba827be6a61c091335ecfcfaeaee8964a5f63f2b43107f6a4d1d66ac"
+ },
+ "inputs_sha256": {
+  "analysis/redteam/revision/rv10_pan_census_centroids_human_corrected.csv": "f3b2b0b1c61112cb2c58b0ace9beea12109ab0078bff7194496baebc46e2b810",
+  "analysis/redteam/revision/rv10_pan_census_centroids_mouse_corrected.csv": "760d36331673ee89d94d2f0de577a8f46590431c10d8f3b204df16c525d32424",
+  "analysis/redteam/revision/rv10_pan_census_rebuild.json": "015872b7cad614462f053b8dcb895e650f82fa9a322e2f6b0fb257b7b3d15b6e",
+  "analysis/redteam/gate1/followup/v3_divergence_vs_distinctiveness.json": "7bbee694a9068b8c10b3b1be2d8655c12c387cea941e19e3d8830e6628123333",
+  "analysis/redteam/gate1/gate1_genespace_concordance_results.json": "d46c5a726496f2895408891604d828b4bf5f10a905cba6fffc32656990ce0d27",
+  "analysis/redteam/gate1/prep1d_primary_cells.json": "fb525150a639e9efb0445de085b0ac9ad68e3428a07d40294f6e569acb08acc2",
+  "analysis/redteam/gate1/followup/prepV2_tms_cells.json": "ab95efa3f5d4a068d780b58107054a566259b5de7231d4254794eb24572127c4",
+  "output/phase2/scaled_35types/centroids_human_35.csv": "d15cdbad63ab1d338aab00eee18dafe4d60b0a3168fc29b62d4bd3260cca6472",
+  "output/phase2/scaled_35types/centroids_mouse_35.csv": "f6ed30ac05c8c2b0bf70ce48cab62b1d5763474f3dcba17dbf8d3113bb27bbdd"
+ },
+ "specnorm_genes_used": {
+  "human": 16745,
+  "mouse": 16041,
+  "of": 16959
+ },
+ "gate": {
+  "rule": "the same function returns V3's three stored adjusted values (0.668, 0.038, 0.761)",
+  "covariate_table_max_abs_difference_from_v3_json": {
+   "cells_h": 0.0,
+   "cells_m": 0.0,
+   "specnorm_h": 0.0,
+   "specnorm_m": 0.0,
+   "cells_min": 0.0
+  },
+  "covariate_table_equals_v3": true,
+  "pairs": {
+   "Sun2023": {
+    "n": 15,
+    "adjusted": 0.6678571428571428,
+    "adjusted_ci95": [
+     0.11384853117060512,
+     0.9050371458447506
+    ],
+    "se": 0.35333333333333333,
+    "adjusted_rounded": 0.668,
+    "adjusted_ci95_rounded": [
+     0.114,
+     0.905
+    ],
+    "interval_excludes_zero": true,
+    "raw": 0.657142857142857,
+    "raw_rounded": 0.657,
+    "genes": 16959,
+    "arm_replaced": "mouse",
+    "one_b_stored_raw": 0.657,
+    "v3_stored": {
+     "n": 15,
+     "raw": 0.657,
+     "adjusted": 0.668,
+     "adjusted_ci95": [
+      0.114,
+      0.905
+     ]
+    },
+    "plan_value": 0.668,
+    "equals_v3_stored": true,
+    "equals_plan_value": true
+   },
+   "PanSci": {
+    "n": 16,
+    "adjusted": 0.03823529411764706,
+    "adjusted_ci95": [
+     -0.5502423193410613,
+     0.6013356015038785
+    ],
+    "se": 0.3352014319778482,
+    "adjusted_rounded": 0.038,
+    "adjusted_ci95_rounded": [
+     -0.55,
+     0.601
+    ],
+    "interval_excludes_zero": false,
+    "raw": 0.7529411764705882,
+    "raw_rounded": 0.753,
+    "genes": 16959,
+    "arm_replaced": "mouse",
+    "one_b_stored_raw": 0.753,
+    "v3_stored": {
+     "n": 16,
+     "raw": 0.753,
+     "adjusted": 0.038,
+     "adjusted_ci95": [
+      -0.55,
+      0.601
+     ]
+    },
+    "plan_value": 0.038,
+    "equals_v3_stored": true,
+    "equals_plan_value": true
+   },
+   "CellHint": {
+    "n": 15,
+    "adjusted": 0.7607142857142856,
+    "adjusted_ci95": [
+     0.2962352941483516,
+     0.9342018151974354
+    ],
+    "se": 0.35333333333333333,
+    "adjusted_rounded": 0.761,
+    "adjusted_ci95_rounded": [
+     0.296,
+     0.934
+    ],
+    "interval_excludes_zero": true,
+    "raw": 0.932142857142857,
+    "raw_rounded": 0.932,
+    "genes": 16959,
+    "arm_replaced": "human",
+    "one_b_stored_raw": 0.932,
+    "v3_stored": {
+     "n": 15,
+     "raw": 0.932,
+     "adjusted": 0.761,
+     "adjusted_ci95": [
+      0.296,
+      0.934
+     ]
+    },
+    "plan_value": 0.761,
+    "equals_v3_stored": true,
+    "equals_plan_value": true
+   }
+  },
+  "passed": true
+ },
+ "pan_census": {
+  "types": [
+   "B cell",
+   "CD4-positive, alpha-beta T cell",
+   "CD8-positive, alpha-beta T cell",
+   "T cell",
+   "basal cell",
+   "endothelial cell",
+   "epithelial cell",
+   "fibroblast",
+   "fibroblast of cardiac tissue",
+   "granulocyte",
+   "hepatocyte",
+   "macrophage",
+   "mature NK T cell",
+   "mesenchymal stem cell",
+   "monocyte",
+   "myeloid leukocyte",
+   "natural killer cell",
+   "neutrophil",
+   "pancreatic ductal cell",
+   "plasma cell",
+   "smooth muscle cell",
+   "stromal cell"
+  ],
+  "n": 22,
+  "genes": 12816,
+  "unadjusted": {
+   "rho": 0.6307171089779786,
+   "ci95_fisher_as_1b_SE_1.06_over_sqrt_n_minus_3": [
+    0.2598727589838043,
+    0.8394299070354281
+   ],
+   "rv10_stored": {
+    "rho": 0.631,
+    "n": 22,
+    "ci95_fisher": [
+     0.26,
+     0.839
+    ],
+    "ci95_bootstrap": [
+     0.24,
+     0.838
+    ]
+   },
+   "equals_rv10_stored": true
+  },
+  "reading_A_v3_covariates_as_they_are": {
+   "n": 22,
+   "adjusted": 0.3269339356295879,
+   "adjusted_ci95": [
+    -0.17807997356181468,
+    0.6956295111875149
+   ],
+   "se": 0.265,
+   "adjusted_rounded": 0.327,
+   "adjusted_ci95_rounded": [
+    -0.178,
+    0.696
+   ],
+   "interval_excludes_zero": false
+  },
+  "reading_B_smaller_of_the_four_cell_counts": {
+   "n": 22,
+   "adjusted": 0.3721061547148504,
+   "adjusted_ci95": [
+    -0.12782188373736378,
+    0.7212550968745658
+   ],
+   "se": 0.265,
+   "adjusted_rounded": 0.372,
+   "adjusted_ci95_rounded": [
+    -0.128,
+    0.721
+   ],
+   "interval_excludes_zero": false
+  },
+  "readings_agree_on_the_value_to_three_decimals": false,
+  "readings_agree_on_whether_the_interval_excludes_zero": true,
+  "types_whose_cell_count_covariate_differs_between_A_and_B": [
+   "mature NK T cell",
+   "myeloid leukocyte",
+   "smooth muscle cell"
+  ],
+  "rank_of_each_type_on_the_cell_count_covariate": {
+   "cells_min_reading_A": {
+    "B cell": 16.5,
+    "CD4-positive, alpha-beta T cell": 8.0,
+    "CD8-positive, alpha-beta T cell": 9.0,
+    "T cell": 16.5,
+    "basal cell": 16.5,
+    "endothelial cell": 16.5,
+    "epithelial cell": 4.0,
+    "fibroblast": 16.5,
+    "fibroblast of cardiac tissue": 10.0,
+    "granulocyte": 5.0,
+    "hepatocyte": 16.5,
+    "macrophage": 16.5,
+    "mature NK T cell": 16.5,
+    "mesenchymal stem cell": 16.5,
+    "monocyte": 16.5,
+    "myeloid leukocyte": 1.0,
+    "natural killer cell": 16.5,
+    "neutrophil": 3.0,
+    "pancreatic ductal cell": 2.0,
+    "plasma cell": 6.0,
+    "smooth muscle cell": 7.0,
+    "stromal cell": 16.5
+   },
+   "cells_min_reading_B": {
+    "B cell": 17.0,
+    "CD4-positive, alpha-beta T cell": 9.0,
+    "CD8-positive, alpha-beta T cell": 10.0,
+    "T cell": 17.0,
+    "basal cell": 17.0,
+    "endothelial cell": 17.0,
+    "epithelial cell": 5.0,
+    "fibroblast": 17.0,
+    "fibroblast of cardiac tissue": 11.0,
+    "granulocyte": 6.0,
+    "hepatocyte": 17.0,
+    "macrophage": 17.0,
+    "mature NK T cell": 4.0,
+    "mesenchymal stem cell": 17.0,
+    "monocyte": 17.0,
+    "myeloid leukocyte": 1.0,
+    "natural killer cell": 17.0,
+    "neutrophil": 3.0,
+    "pancreatic ductal cell": 2.0,
+    "plasma cell": 8.0,
+    "smooth muscle cell": 7.0,
+    "stromal cell": 17.0
+   }
+  },
+  "fisher_threshold_abs_rho_for_an_interval_that_excludes_zero": 0.47722942742352437,
+  "covariates_for_the_22_types": {
+   "specnorm_h": {
+    "B cell": 110.78538002243964,
+    "CD4-positive, alpha-beta T cell": 98.26686242143326,
+    "CD8-positive, alpha-beta T cell": 95.96767497390387,
+    "T cell": 107.0874442017109,
+    "basal cell": 141.7953686433317,
+    "endothelial cell": 131.1308293354007,
+    "epithelial cell": 124.98962647463377,
+    "fibroblast": 102.32228356674607,
+    "fibroblast of cardiac tissue": 137.89824272270167,
+    "granulocyte": 150.4862438252255,
+    "hepatocyte": 193.42154360232053,
+    "macrophage": 94.60079236335922,
+    "mature NK T cell": 97.73770241413553,
+    "mesenchymal stem cell": 119.22131466519522,
+    "monocyte": 94.00605201213875,
+    "myeloid leukocyte": 109.96412201777174,
+    "natural killer cell": 115.55071200163005,
+    "neutrophil": 173.56137726593002,
+    "pancreatic ductal cell": 156.04918999238433,
+    "plasma cell": 126.80546200209442,
+    "smooth muscle cell": 139.21034118122435,
+    "stromal cell": 153.24358812010357
+   },
+   "specnorm_m": {
+    "B cell": 93.26549070465464,
+    "CD4-positive, alpha-beta T cell": 92.91919892573445,
+    "CD8-positive, alpha-beta T cell": 88.1589706639695,
+    "T cell": 80.88064640572145,
+    "basal cell": 149.27553809119803,
+    "endothelial cell": 123.85368155297957,
+    "epithelial cell": 172.82591382040815,
+    "fibroblast": 115.43480249428929,
+    "fibroblast of cardiac tissue": 123.19017766341165,
+    "granulocyte": 124.48558004215211,
+    "hepatocyte": 167.69716809796236,
+    "macrophage": 75.08516445050509,
+    "mature NK T cell": 88.76036608955721,
+    "mesenchymal stem cell": 103.1553063978624,
+    "monocyte": 86.62436966236818,
+    "myeloid leukocyte": 83.21696977201174,
+    "natural killer cell": 81.69529893976808,
+    "neutrophil": 136.09604854576673,
+    "pancreatic ductal cell": 167.7020938193404,
+    "plasma cell": 109.00077121446104,
+    "smooth muscle cell": 135.7369869145713,
+    "stromal cell": 104.49137675870492
+   },
+   "cells_primary_human": {
+    "B cell": 2000.0,
+    "CD4-positive, alpha-beta T cell": 2000.0,
+    "CD8-positive, alpha-beta T cell": 2000.0,
+    "T cell": 2000.0,
+    "basal cell": 2000.0,
+    "endothelial cell": 2000.0,
+    "epithelial cell": 1675.0,
+    "fibroblast": 2000.0,
+    "fibroblast of cardiac tissue": 1947.0,
+    "granulocyte": 769.0,
+    "hepatocyte": 2000.0,
+    "macrophage": 2000.0,
+    "mature NK T cell": 2000.0,
+    "mesenchymal stem cell": 2000.0,
+    "monocyte": 2000.0,
+    "myeloid leukocyte": 1002.0,
+    "natural killer cell": 2000.0,
+    "neutrophil": 2000.0,
+    "pancreatic ductal cell": 2000.0,
+    "plasma cell": 2000.0,
+    "smooth muscle cell": 2000.0,
+    "stromal cell": 2000.0
+   },
+   "cells_primary_mouse": {
+    "B cell": 2000.0,
+    "CD4-positive, alpha-beta T cell": 1721.0,
+    "CD8-positive, alpha-beta T cell": 1940.0,
+    "T cell": 2000.0,
+    "basal cell": 2000.0,
+    "endothelial cell": 2000.0,
+    "epithelial cell": 764.0,
+    "fibroblast": 2000.0,
+    "fibroblast of cardiac tissue": 2000.0,
+    "granulocyte": 2000.0,
+    "hepatocyte": 2000.0,
+    "macrophage": 2000.0,
+    "mature NK T cell": 2000.0,
+    "mesenchymal stem cell": 2000.0,
+    "monocyte": 2000.0,
+    "myeloid leukocyte": 516.0,
+    "natural killer cell": 2000.0,
+    "neutrophil": 705.0,
+    "pancreatic ductal cell": 651.0,
+    "plasma cell": 1646.0,
+    "smooth muscle cell": 1704.0,
+    "stromal cell": 2000.0
+   },
+   "cells_min_reading_A": {
+    "B cell": 2000.0,
+    "CD4-positive, alpha-beta T cell": 1721.0,
+    "CD8-positive, alpha-beta T cell": 1940.0,
+    "T cell": 2000.0,
+    "basal cell": 2000.0,
+    "endothelial cell": 2000.0,
+    "epithelial cell": 764.0,
+    "fibroblast": 2000.0,
+    "fibroblast of cardiac tissue": 1947.0,
+    "granulocyte": 769.0,
+    "hepatocyte": 2000.0,
+    "macrophage": 2000.0,
+    "mature NK T cell": 2000.0,
+    "mesenchymal stem cell": 2000.0,
+    "monocyte": 2000.0,
+    "myeloid leukocyte": 516.0,
+    "natural killer cell": 2000.0,
+    "neutrophil": 705.0,
+    "pancreatic ductal cell": 651.0,
+    "plasma cell": 1646.0,
+    "smooth muscle cell": 1704.0,
+    "stromal cell": 2000.0
+   },
+   "cells_pan_census_human": {
+    "B cell": 2000.0,
+    "CD4-positive, alpha-beta T cell": 2000.0,
+    "CD8-positive, alpha-beta T cell": 2000.0,
+    "T cell": 2000.0,
+    "basal cell": 2000.0,
+    "endothelial cell": 2000.0,
+    "epithelial cell": 2000.0,
+    "fibroblast": 2000.0,
+    "fibroblast of cardiac tissue": 2000.0,
+    "granulocyte": 1635.0,
+    "hepatocyte": 2000.0,
+    "macrophage": 2000.0,
+    "mature NK T cell": 2000.0,
+    "mesenchymal stem cell": 2000.0,
+    "monocyte": 2000.0,
+    "myeloid leukocyte": 222.0,
+    "natural killer cell": 2000.0,
+    "neutrophil": 2000.0,
+    "pancreatic ductal cell": 2000.0,
+    "plasma cell": 2000.0,
+    "smooth muscle cell": 2000.0,
+    "stromal cell": 2000.0
+   },
+   "cells_pan_census_mouse": {
+    "B cell": 2000.0,
+    "CD4-positive, alpha-beta T cell": 2000.0,
+    "CD8-positive, alpha-beta T cell": 2000.0,
+    "T cell": 2000.0,
+    "basal cell": 2000.0,
+    "endothelial cell": 2000.0,
+    "epithelial cell": 2000.0,
+    "fibroblast": 2000.0,
+    "fibroblast of cardiac tissue": 2000.0,
+    "granulocyte": 2000.0,
+    "hepatocyte": 2000.0,
+    "macrophage": 2000.0,
+    "mature NK T cell": 739.0,
+    "mesenchymal stem cell": 2000.0,
+    "monocyte": 2000.0,
+    "myeloid leukocyte": 1255.0,
+    "natural killer cell": 2000.0,
+    "neutrophil": 2000.0,
+    "pancreatic ductal cell": 2000.0,
+    "plasma cell": 2000.0,
+    "smooth muscle cell": 1232.0,
+    "stromal cell": 2000.0
+   },
+   "cells_min_reading_B": {
+    "B cell": 2000.0,
+    "CD4-positive, alpha-beta T cell": 1721.0,
+    "CD8-positive, alpha-beta T cell": 1940.0,
+    "T cell": 2000.0,
+    "basal cell": 2000.0,
+    "endothelial cell": 2000.0,
+    "epithelial cell": 764.0,
+    "fibroblast": 2000.0,
+    "fibroblast of cardiac tissue": 1947.0,
+    "granulocyte": 769.0,
+    "hepatocyte": 2000.0,
+    "macrophage": 2000.0,
+    "mature NK T cell": 739.0,
+    "mesenchymal stem cell": 2000.0,
+    "monocyte": 2000.0,
+    "myeloid leukocyte": 222.0,
+    "natural killer cell": 2000.0,
+    "neutrophil": 705.0,
+    "pancreatic ductal cell": 651.0,
+    "plasma cell": 1646.0,
+    "smooth muscle cell": 1232.0,
+    "stromal cell": 2000.0
+   },
+   "cells_min_pan_census_only": {
+    "B cell": 2000.0,
+    "CD4-positive, alpha-beta T cell": 2000.0,
+    "CD8-positive, alpha-beta T cell": 2000.0,
+    "T cell": 2000.0,
+    "basal cell": 2000.0,
+    "endothelial cell": 2000.0,
+    "epithelial cell": 2000.0,
+    "fibroblast": 2000.0,
+    "fibroblast of cardiac tissue": 2000.0,
+    "granulocyte": 1635.0,
+    "hepatocyte": 2000.0,
+    "macrophage": 2000.0,
+    "mature NK T cell": 739.0,
+    "mesenchymal stem cell": 2000.0,
+    "monocyte": 2000.0,
+    "myeloid leukocyte": 222.0,
+    "natural killer cell": 2000.0,
+    "neutrophil": 2000.0,
+    "pancreatic ductal cell": 2000.0,
+    "plasma cell": 2000.0,
+    "smooth muscle cell": 1232.0,
+    "stromal cell": 2000.0
+   },
+   "specnorm_h_primary_on_the_22_types_and_12816_genes": {
+    "B cell": 95.31456081972706,
+    "CD4-positive, alpha-beta T cell": 80.38046518479617,
+    "CD8-positive, alpha-beta T cell": 77.73149113087479,
+    "T cell": 88.56533652342824,
+    "basal cell": 128.93946904801967,
+    "endothelial cell": 111.40864796140878,
+    "epithelial cell": 120.59608615216122,
+    "fibroblast": 94.87919130674248,
+    "fibroblast of cardiac tissue": 115.70812481915802,
+    "granulocyte": 131.7702209216718,
+    "hepatocyte": 159.8648003401105,
+    "macrophage": 91.23463990611617,
+    "mature NK T cell": 81.77999062201759,
+    "mesenchymal stem cell": 105.27146144663949,
+    "monocyte": 95.06486827304198,
+    "myeloid leukocyte": 101.22340248146033,
+    "natural killer cell": 100.2985677036664,
+    "neutrophil": 162.066111132361,
+    "pancreatic ductal cell": 141.8554201632821,
+    "plasma cell": 120.88977106533106,
+    "smooth muscle cell": 118.30057773199115,
+    "stromal cell": 114.48135895944975
+   },
+   "specnorm_m_primary_on_the_22_types_and_12816_genes": {
+    "B cell": 87.90164599613358,
+    "CD4-positive, alpha-beta T cell": 91.1101145001037,
+    "CD8-positive, alpha-beta T cell": 84.18937467999683,
+    "T cell": 74.424072732962,
+    "basal cell": 150.5703866077226,
+    "endothelial cell": 110.33104076792941,
+    "epithelial cell": 128.37529130303625,
+    "fibroblast": 104.38847409988693,
+    "fibroblast of cardiac tissue": 128.15975947803443,
+    "granulocyte": 128.24388716532468,
+    "hepatocyte": 151.14093971268628,
+    "macrophage": 77.27549753594835,
+    "mature NK T cell": 85.870231108668,
+    "mesenchymal stem cell": 97.62963247703779,
+    "monocyte": 91.88322102348748,
+    "myeloid leukocyte": 89.40293450218708,
+    "natural killer cell": 78.43809592347588,
+    "neutrophil": 140.8288912026791,
+    "pancreatic ductal cell": 172.29240933719078,
+    "plasma cell": 108.36087374895594,
+    "smooth muscle cell": 122.0352538606832,
+    "stromal cell": 102.19628188696588
+   },
+   "specnorm_h_pan_census": {
+    "B cell": 72.33266307766422,
+    "CD4-positive, alpha-beta T cell": 87.40710882050847,
+    "CD8-positive, alpha-beta T cell": 93.17935001098486,
+    "T cell": 71.64482702181935,
+    "basal cell": 84.85572290315056,
+    "endothelial cell": 82.19068389722582,
+    "epithelial cell": 75.90196429672841,
+    "fibroblast": 77.02061402994038,
+    "fibroblast of cardiac tissue": 265.6828186707023,
+    "granulocyte": 134.56842212112358,
+    "hepatocyte": 154.5828847166554,
+    "macrophage": 72.60791658975201,
+    "mature NK T cell": 80.23240731629535,
+    "mesenchymal stem cell": 87.90476453054558,
+    "monocyte": 80.33156859835948,
+    "myeloid leukocyte": 149.74350654430938,
+    "natural killer cell": 94.32061985636103,
+    "neutrophil": 78.36322136326672,
+    "pancreatic ductal cell": 184.95446208910812,
+    "plasma cell": 83.74035391255413,
+    "smooth muscle cell": 83.0897005057442,
+    "stromal cell": 73.90053847294766
+   },
+   "specnorm_m_pan_census": {
+    "B cell": 80.08072822939113,
+    "CD4-positive, alpha-beta T cell": 74.15079666686714,
+    "CD8-positive, alpha-beta T cell": 74.23291595878806,
+    "T cell": 103.45021260041237,
+    "basal cell": 127.62463259178033,
+    "endothelial cell": 124.39571603523011,
+    "epithelial cell": 155.79961485738113,
+    "fibroblast": 135.59426738344905,
+    "fibroblast of cardiac tissue": 101.26638727323372,
+    "granulocyte": 120.24576692701727,
+    "hepatocyte": 138.50213975561695,
+    "macrophage": 103.58278165571306,
+    "mature NK T cell": 135.89073886607295,
+    "mesenchymal stem cell": 118.06057209310848,
+    "monocyte": 102.46787211812973,
+    "myeloid leukocyte": 107.4751738033658,
+    "natural killer cell": 78.72351410181132,
+    "neutrophil": 120.1702918687342,
+    "pancreatic ductal cell": 121.89331998327982,
+    "plasma cell": 91.9109493174192,
+    "smooth muscle cell": 111.13455327747185,
+    "stromal cell": 118.4503420757608
+   }
+  },
+  "per_type_pearson_dist_genestd": {
+   "primary_pair_on_the_22_types_and_12816_genes": {
+    "B cell": 1.0660603676428437,
+    "CD4-positive, alpha-beta T cell": 1.1323063999155218,
+    "CD8-positive, alpha-beta T cell": 1.163451601730637,
+    "T cell": 1.253423657061124,
+    "basal cell": 1.0272221750213955,
+    "endothelial cell": 0.854745028093585,
+    "epithelial cell": 1.074680163769365,
+    "fibroblast": 0.9711569957851974,
+    "fibroblast of cardiac tissue": 1.0176476331163786,
+    "granulocyte": 0.9387148879918294,
+    "hepatocyte": 0.869699166185946,
+    "macrophage": 1.1849631832806307,
+    "mature NK T cell": 1.188305967155481,
+    "mesenchymal stem cell": 0.9547755490288871,
+    "monocyte": 1.0841171036752475,
+    "myeloid leukocyte": 1.2375029734679026,
+    "natural killer cell": 1.1329405305170435,
+    "neutrophil": 0.7142984704211257,
+    "pancreatic ductal cell": 0.9224062469733266,
+    "plasma cell": 0.9345482364454524,
+    "smooth muscle cell": 0.8885695253281735,
+    "stromal cell": 1.024342195828969
+   },
+   "pan_census_pair": {
+    "B cell": 1.1894741894359802,
+    "CD4-positive, alpha-beta T cell": 0.9662382877029546,
+    "CD8-positive, alpha-beta T cell": 0.9906004472738443,
+    "T cell": 1.221252523992574,
+    "basal cell": 1.0632528730431763,
+    "endothelial cell": 0.8620015710983298,
+    "epithelial cell": 1.020790169587103,
+    "fibroblast": 1.0216606367585304,
+    "fibroblast of cardiac tissue": 0.9762992065372512,
+    "granulocyte": 1.1121116856670026,
+    "hepatocyte": 0.6851748534979794,
+    "macrophage": 1.0877128632962545,
+    "mature NK T cell": 1.011219940065874,
+    "mesenchymal stem cell": 0.9012420779554531,
+    "monocyte": 1.148316684779002,
+    "myeloid leukocyte": 1.0298990599952778,
+    "natural killer cell": 0.9651950624900775,
+    "neutrophil": 0.8179394577418876,
+    "pancreatic ductal cell": 0.8131477612824216,
+    "plasma cell": 0.9908420325624104,
+    "smooth muscle cell": 0.9596331551594959,
+    "stromal cell": 0.8892768817542599
+   }
+  },
+  "spearman_of_each_vector_with_each_covariate": {
+   "primary_pair": {
+    "specnorm_h": -0.7651044607566347,
+    "specnorm_m": -0.7730095990965559,
+    "cells_primary_human": -0.10908044162607153,
+    "cells_primary_mouse": 0.12380112150398562,
+    "cells_min_reading_A": 0.19855615960089884,
+    "cells_pan_census_human": -0.1403114490683284,
+    "cells_pan_census_mouse": -0.21662646966233093,
+    "cells_min_reading_B": 0.0645607546464225,
+    "cells_min_pan_census_only": -0.15942526083810454,
+    "specnorm_h_primary_on_the_22_types_and_12816_genes": -0.7628458498023717,
+    "specnorm_m_primary_on_the_22_types_and_12816_genes": -0.7910784867306607,
+    "specnorm_h_pan_census": -0.23884810841332585,
+    "specnorm_m_pan_census": -0.3709768492377189
+   },
+   "pan_census_pair": {
+    "specnorm_h": -0.5911914172783739,
+    "specnorm_m": -0.4714850367024281,
+    "cells_primary_human": -0.26431030086317336,
+    "cells_primary_mouse": 0.26594314989745055,
+    "cells_min_reading_A": 0.16957435990759995,
+    "cells_pan_census_human": -0.2953329694099493,
+    "cells_pan_census_mouse": -0.025541112143593604,
+    "cells_min_reading_B": 0.15747997161417077,
+    "cells_min_pan_census_only": -0.16362066243910728,
+    "specnorm_h_primary_on_the_22_types_and_12816_genes": -0.4376058723884812,
+    "specnorm_m_primary_on_the_22_types_and_12816_genes": -0.47374364765669114,
+    "specnorm_h_pan_census": -0.41614906832298143,
+    "specnorm_m_pan_census": -0.21626199887069456
+   }
+  },
+  "specnorm_genes_used_context": {
+   "primary_human_22": 12812,
+   "primary_mouse_22": 12666,
+   "pan_census_human": 12812,
+   "pan_census_mouse": 12816
+  },
+  "context_no_rule_reads_it": {
+   "cell_count_from_the_pan_census_arms_only": {
+    "n": 22,
+    "adjusted": 0.2207792207792208,
+    "adjusted_ci95": [
+     -0.28665259515813957,
+     0.631474967290655
+    ],
+    "se": 0.265,
+    "adjusted_rounded": 0.221,
+    "adjusted_ci95_rounded": [
+     -0.287,
+     0.631
+    ],
+    "interval_excludes_zero": false
+   },
+   "specificity_norms_of_the_primary_arms_recomputed_on_the_22_types_and_12816_genes_cell_count_A": {
+    "n": 22,
+    "adjusted": 0.40824392998306047,
+    "adjusted_ci95": [
+     -0.08567775275049312,
+     0.7410897861625443
+    ],
+    "se": 0.265,
+    "adjusted_rounded": 0.408,
+    "adjusted_ci95_rounded": [
+     -0.086,
+     0.741
+    ],
+    "interval_excludes_zero": false
+   },
+   "specificity_norms_of_the_pan_census_arms_cell_count_B": {
+    "n": 22,
+    "adjusted": 0.5742518351214004,
+    "adjusted_ci95": [
+     0.13364886138327373,
+     0.8253062015965222
+    ],
+    "se": 0.265,
+    "adjusted_rounded": 0.574,
+    "adjusted_ci95_rounded": [
+     0.134,
+     0.825
+    ],
+    "interval_excludes_zero": true
+   },
+   "note": "These three depart from V3's adjustment: V3 took its specificity norms from the primary arms over their 35 types and all genes, and its cell count from the primary arms. They show how far the adjusted value moves with the definition of the covariates. No rule reads them."
+  }
+ },
+ "four_pairs": {
+  "three_one_arm_pairs": [
+   {
+    "pair": "Sun2023",
+    "n": 15,
+    "unadjusted": 0.657142857142857,
+    "unadjusted_ci95_fisher": [
+     0.186,
+     0.883
+    ],
+    "adjusted": 0.6678571428571428,
+    "adjusted_ci95": [
+     0.11384853117060512,
+     0.9050371458447506
+    ],
+    "adjusted_rounded": 0.668,
+    "adjusted_ci95_rounded": [
+     0.114,
+     0.905
+    ],
+    "interval_excludes_zero": true
+   },
+   {
+    "pair": "PanSci",
+    "n": 16,
+    "unadjusted": 0.7529411764705882,
+    "unadjusted_ci95_fisher": [
+     0.383,
+     0.915
+    ],
+    "adjusted": 0.03823529411764706,
+    "adjusted_ci95": [
+     -0.5502423193410613,
+     0.6013356015038785
+    ],
+    "adjusted_rounded": 0.038,
+    "adjusted_ci95_rounded": [
+     -0.55,
+     0.601
+    ],
+    "interval_excludes_zero": false
+   },
+   {
+    "pair": "CellHint",
+    "n": 15,
+    "unadjusted": 0.932142857142857,
+    "unadjusted_ci95_fisher": [
+     0.791,
+     0.979
+    ],
+    "adjusted": 0.7607142857142856,
+    "adjusted_ci95": [
+     0.2962352941483516,
+     0.9342018151974354
+    ],
+    "adjusted_rounded": 0.761,
+    "adjusted_ci95_rounded": [
+     0.296,
+     0.934
+    ],
+    "interval_excludes_zero": true
+   }
+  ],
+  "pan_census_reading_A": {
+   "pair": "pan-Census",
+   "n": 22,
+   "unadjusted": 0.6307171089779786,
+   "unadjusted_ci95_fisher": [
+    0.2598727589838043,
+    0.8394299070354281
+   ],
+   "adjusted": 0.3269339356295879,
+   "adjusted_ci95": [
+    -0.17807997356181468,
+    0.6956295111875149
+   ],
+   "adjusted_rounded": 0.327,
+   "adjusted_ci95_rounded": [
+    -0.178,
+    0.696
+   ],
+   "interval_excludes_zero": false
+  },
+  "pan_census_reading_B": {
+   "pair": "pan-Census",
+   "n": 22,
+   "unadjusted": 0.6307171089779786,
+   "unadjusted_ci95_fisher": [
+    0.2598727589838043,
+    0.8394299070354281
+   ],
+   "adjusted": 0.3721061547148504,
+   "adjusted_ci95": [
+    -0.12782188373736378,
+    0.7212550968745658
+   ],
+   "adjusted_rounded": 0.372,
+   "adjusted_ci95_rounded": [
+    -0.128,
+    0.721
+   ],
+   "interval_excludes_zero": false
+  },
+  "k_reading_A": 2,
+  "k_reading_B": 2
+ },
+ "reading_rule": {
+  "rule": "the manuscript gives the adjusted value and interval for each of the four pairs and says that the agreement holds after adjustment 'on k of the four pairs', where a pair counts if its adjusted interval excludes zero",
+  "the_two_readings_give_the_same_k": true,
+  "the_two_readings_give_the_same_value_and_interval": false
+ },
+ "runtime_seconds": 0.9
+}

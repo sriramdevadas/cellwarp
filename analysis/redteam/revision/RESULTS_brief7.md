@@ -250,3 +250,142 @@ Nothing was decided here; the branch for (b) waits for the adviser.
 **RV19 (d), S4 Fig control: gate passed (identity relabeling equal to the deposited distance; every draw, regenerated and deposited, among the 720). Exact p = 6/720 = 0.0083. First rule: the exact p is reported and obs/null stays as the deposited script defines it (0.607; second decimal unchanged). Third rule: exact p below 0.05, so the pair is said to clear its null, and the exact p is given.**
 
 ---
+
+## RV18: gene-standardized agreement on the pan-Census pair after adjustment
+
+Script `rv18_pan_census_adjusted_genestd.py`, output `rv18_pan_census_adjusted_genestd.json`. The corrected
+pan-Census centroids of RV10, the two primary centroid tables, V3's stored result and the cell counts on record;
+no network. Run time 1 s.
+
+**The gate passes. The count is the same under both readings of the cell-count covariate: the agreement holds
+after adjustment on 2 of the four pairs. The adjusted value of the pan-Census pair differs between the two
+readings (0.327 and 0.372, both with an interval that includes zero); which one the manuscript gives is a question
+for the adviser.**
+
+### Rule (quoted from PLAN.md)
+
+> Data. The corrected pan-Census centroids of RV10 and the primary pair on the same 22 types and
+> 12,816 genes; cells per type from RV10 and from the primary.
+> Method. V3's adjustment, unchanged: both per-type vectors rank-residualized on the specificity
+> norm in each species and on the smaller cell count; Fisher interval with standard error
+> 1.06/sqrt(n - 6).
+> Gate. The same function returns V3's three stored adjusted values (0.668, 0.038, 0.761). If not,
+> stop.
+> Reading rule (fixed). The manuscript gives the adjusted value and interval for each of the four
+> pairs and says that the agreement holds after adjustment "on k of the four pairs", where a pair
+> counts if its adjusted interval excludes zero. No other wording follows from this test.
+
+### How it was computed
+
+- **Imported and called unchanged:** `load_primary` and `divergences` of the 1b script
+  (`analysis/redteam/gate1/gate1_genespace_concordance.py`); `specnorm`, `rank_resid`, `COVS` and `Z` of the V3
+  script (`analysis/redteam/gate1/followup/v3_divergence_vs_distinctiveness.py`).
+- **Mirrored from V3's `main()`:** lines 60 to 72 (the covariate table of the primary pair) and lines 88 to 107
+  (the adjusted concordance of one pair). The second is one function here, called for the three one-arm pairs of
+  the gate and for the pan-Census pair.
+- **The covariate table rebuilt here equals V3's stored one exactly** (largest difference 0 in all five columns).
+- **The pan-Census pair,** as RV10 formed it (its lines 568 to 571 mirrored): the 22 types, the 12,816 shared
+  genes; the replication vector is `pearson_dist_genestd` between the pan-Census human and mouse centroids, the
+  primary vector is the same measure between Tabula Sapiens and Tabula Muris Senis on the same types and genes.
+  The unadjusted value is RV10's: +0.631 [+0.260, +0.839].
+- **The adjustment** (V3's): each vector is ranked and regressed, with intercept, on the ranks of three covariates;
+  the adjusted value is the Spearman correlation of the two residual vectors; its interval is Fisher's with
+  standard error 1.06/√(n − 6).
+
+### Gate: passed
+
+The same function, on V3's inputs, returns V3's three stored values and intervals.
+
+| Pair (arm replaced) | n | Genes | Unadjusted, here | Adjusted, here | Interval, here | V3 stored: unadjusted, adjusted, interval | Equal |
+|---|---:|---:|---:|---:|---|---|---|
+| Sun2023 (mouse) | 15 | 16,959 | 0.657 | 0.668 | [+0.114, +0.905] | 0.657, 0.668, [+0.114, +0.905] | yes |
+| PanSci (mouse) | 16 | 16,959 | 0.753 | 0.038 | [−0.550, +0.601] | 0.753, 0.038, [−0.550, +0.601] | yes |
+| CellHint (human) | 15 | 16,959 | 0.932 | 0.761 | [+0.296, +0.934] | 0.932, 0.761, [+0.296, +0.934] | yes |
+
+### The three covariates for the 22 types, and two readings of the third
+
+V3 took all three covariates from the primary arms and restricted them to the matched types: the specificity norm
+of each type among the 35 Tabula Sapiens centroids, the same among the 35 Tabula Muris Senis centroids (16,745 and
+16,041 genes with non-zero spread), and the smaller of the two primary cell counts. It used no cell count of a
+replication arm.
+
+PLAN.md says "V3's adjustment, unchanged" and lists as data "cells per type from RV10 and from the primary". The
+two cannot both be taken literally for the cell-count covariate, so both readings were computed; they were fixed
+in the script before any value was seen.
+
+- **Reading A:** V3's covariate table as it is. RV10's cell counts are not used.
+- **Reading B:** the same two specificity norms, and the smaller of the four cell counts of the type (pan-Census
+  human, pan-Census mouse, primary human, primary mouse).
+
+The covariate differs in three types (bold): mature NK T cell, myeloid leukocyte and smooth muscle cell.
+
+| Type | Specificity norm, human | Specificity norm, mouse | Cells: primary human | primary mouse | pan-Census human | pan-Census mouse | Smaller count, reading A | Smaller count, reading B |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| B cell | 110.8 | 93.3 | 2,000 | 2,000 | 2,000 | 2,000 | 2,000 | 2,000 |
+| CD4-positive, alpha-beta T cell | 98.3 | 92.9 | 2,000 | 1,721 | 2,000 | 2,000 | 1,721 | 1,721 |
+| CD8-positive, alpha-beta T cell | 96.0 | 88.2 | 2,000 | 1,940 | 2,000 | 2,000 | 1,940 | 1,940 |
+| T cell | 107.1 | 80.9 | 2,000 | 2,000 | 2,000 | 2,000 | 2,000 | 2,000 |
+| basal cell | 141.8 | 149.3 | 2,000 | 2,000 | 2,000 | 2,000 | 2,000 | 2,000 |
+| endothelial cell | 131.1 | 123.9 | 2,000 | 2,000 | 2,000 | 2,000 | 2,000 | 2,000 |
+| epithelial cell | 125.0 | 172.8 | 1,675 | 764 | 2,000 | 2,000 | 764 | 764 |
+| fibroblast | 102.3 | 115.4 | 2,000 | 2,000 | 2,000 | 2,000 | 2,000 | 2,000 |
+| fibroblast of cardiac tissue | 137.9 | 123.2 | 1,947 | 2,000 | 2,000 | 2,000 | 1,947 | 1,947 |
+| granulocyte | 150.5 | 124.5 | 769 | 2,000 | 1,635 | 2,000 | 769 | 769 |
+| hepatocyte | 193.4 | 167.7 | 2,000 | 2,000 | 2,000 | 2,000 | 2,000 | 2,000 |
+| macrophage | 94.6 | 75.1 | 2,000 | 2,000 | 2,000 | 2,000 | 2,000 | 2,000 |
+| mature NK T cell | 97.7 | 88.8 | 2,000 | 2,000 | 2,000 | 739 | 2,000 | **739** |
+| mesenchymal stem cell | 119.2 | 103.2 | 2,000 | 2,000 | 2,000 | 2,000 | 2,000 | 2,000 |
+| monocyte | 94.0 | 86.6 | 2,000 | 2,000 | 2,000 | 2,000 | 2,000 | 2,000 |
+| myeloid leukocyte | 110.0 | 83.2 | 1,002 | 516 | 222 | 1,255 | 516 | **222** |
+| natural killer cell | 115.6 | 81.7 | 2,000 | 2,000 | 2,000 | 2,000 | 2,000 | 2,000 |
+| neutrophil | 173.6 | 136.1 | 2,000 | 705 | 2,000 | 2,000 | 705 | 705 |
+| pancreatic ductal cell | 156.0 | 167.7 | 2,000 | 651 | 2,000 | 2,000 | 651 | 651 |
+| plasma cell | 126.8 | 109.0 | 2,000 | 1,646 | 2,000 | 2,000 | 1,646 | 1,646 |
+| smooth muscle cell | 139.2 | 135.7 | 2,000 | 1,704 | 2,000 | 1,232 | 1,704 | **1,232** |
+| stromal cell | 153.2 | 104.5 | 2,000 | 2,000 | 2,000 | 2,000 | 2,000 | 2,000 |
+
+### Values
+
+| Pair | n | Unadjusted (1b), Fisher interval with SE 1.06/√(n − 3) | Adjusted | Adjusted 95% interval, SE 1.06/√(n − 6) | Interval excludes zero |
+|---|---:|---|---:|---|---|
+| Sun2023 | 15 | +0.657 [+0.186, +0.883] | **+0.668** | [+0.114, +0.905] | **yes** |
+| PanSci | 16 | +0.753 [+0.383, +0.915] | **+0.038** | [−0.550, +0.601] | no |
+| CellHint | 15 | +0.932 [+0.791, +0.979] | **+0.761** | [+0.296, +0.934] | **yes** |
+| pan-Census, reading A: V3's covariates as they are | 22 | +0.631 [+0.260, +0.839] | **+0.327** | [−0.178, +0.696] | no |
+| pan-Census, reading B: the smaller of the four cell counts | 22 | +0.631 [+0.260, +0.839] | **+0.372** | [−0.128, +0.721] | no |
+
+With n = 22 and three covariates the interval excludes zero when |ρ| is above 0.477.
+
+Under both readings the pan-Census interval includes zero. A pair counts if its adjusted interval excludes zero:
+Sun2023 and CellHint count, PanSci and pan-Census do not, so **k = 2** under either reading.
+
+### Facts for the adviser (no rule reads them)
+
+1. **Both vectors follow the specificity norm.** Spearman correlation of each per-type vector with each covariate,
+   over the 22 types:
+
+| Per-type vector | Specificity norm, human | Specificity norm, mouse | Smaller count, reading A | Smaller count, reading B |
+|---|---:|---:|---:|---:|
+| Primary pair, on the 22 types and 12,816 genes | −0.765 | −0.773 | +0.199 | +0.065 |
+| pan-Census pair | −0.591 | −0.471 | +0.170 | +0.157 |
+
+2. **The adjusted value moves with the definition of the covariates.** Three variants that depart from V3's
+   adjustment (V3 took its specificity norms from the primary arms over their 35 types and all genes, and its
+   cell count from the primary arms):
+
+| Variant (none is V3's adjustment) | Adjusted | 95% interval | Excludes zero |
+|---|---:|---|---|
+| Cell count: the smaller of the two pan-Census counts only; specificity norms as V3 | +0.221 | [−0.287, +0.631] | no |
+| Specificity norms of the primary arms recomputed on the 22 types and 12,816 genes; cell count as reading A | +0.408 | [−0.086, +0.741] | no |
+| Specificity norms of the pan-Census arms (22 types, 12,816 genes); cell count as reading B | +0.574 | [+0.134, +0.825] | **yes** |
+
+   The third takes the specificity norms from the pan-Census arms themselves; its interval excludes zero. It is
+   not V3's adjustment, and no rule reads it. It is listed because the count would be 3 of 4 under it.
+3. **Unadjusted against adjusted.** Sun2023 does not fall (0.657 to 0.668); CellHint falls from 0.932 to 0.761;
+   PanSci from 0.753 to 0.038; pan-Census from 0.631 to 0.327 (A) or 0.372 (B).
+
+### Verdict
+
+**RV18: gate passed (the same function returns V3's 0.668, 0.038 and 0.761 with their intervals; the covariate table equals V3's). Pan-Census, n = 22: unadjusted +0.631 [+0.260, +0.839]; adjusted +0.327 [−0.178, +0.696] with V3's covariates as they are (reading A) and +0.372 [−0.128, +0.721] with the smaller of the four cell counts (reading B). Both intervals include zero. Branch: the agreement holds after adjustment on 2 of the four pairs (Sun2023 and CellHint), under both readings. The rule gives one count and two values for the pan-Census row; which of the two the manuscript gives is for the adviser to say. No other wording follows from this test.**
+
+---
