@@ -1,0 +1,444 @@
+COMMANDS_brief8_closing.log
+Commands of the closing pass of engineer brief 8 (paper PONE-D-26-42571, major revision), 2026-11-21.
+Clone: ~/cellwarpnext/cellwarp, branch plosone-revision. Times are local (EST).
+
+How this log is kept. Every shell command is passed on standard input to a small helper in the session scratch
+folder (written <S> below), which appends "[n hh:mm:ss] command" to this file BEFORE it runs the command from the
+clone root. Until the PLAN commit of step 0 the log is kept in the scratch folder, so that the clone stays clean
+and that commit holds PLAN.md alone; it is copied here after that commit. Files read with the editor's file
+reader instead of a shell command are listed on lines that begin with READ. Lines that begin with NOTE are
+comments. Entry numbers cited in a NOTE are read from the file, not written from memory. Commands that ran outside
+the helper are named in the NOTE nearest to them; before the closing commit the session's own record of its
+commands is compared with these notes (see the last NOTE block).
+
+[setup 16:22] date; ls of <S>; grep -l "Engineer brief 8, closing pass" ~/.claude/paste-cache/*; wc -l, grep -n '^```', grep -n '^## ', file and a count of non-ASCII lines on the file found
+    (the brief as pasted is cached at ~/.claude/paste-cache/261b6857938ab9e6.txt: 152 lines, ASCII; its block "PLAN text"
+     is lines 28 to 93, between the fences on lines 27 and 94)
+[setup 16:23] the helper <S>/runlog_cl was made from the census pass's helper with sed (name and one word of its comment); its
+    target and count files and this header were written with echo and cat; cat of the helper to check it.
+
+[1 16:23:08] git status --porcelain | wc -l; git status -sb | head -2; git rev-parse HEAD; git log --oneline -2 | cut -c1-100; git stash list | wc -l; echo "outside analysis/redteam/revision/ since 2f739b3: $(git diff --name-only 2f739b3 -- . ':(exclude)analysis/redteam/revision' | wc -l)"; git status --porcelain --ignored | grep -v -E "^!! (\.venv|data|output|\.DS_Store|.*__pycache__|.*\.pytest_cache)" | head -20; echo "(end of status with ignored files, less the usual ignored folders)"
+[2 16:23:08] .venv/bin/python -m pytest 2>&1 | tail -1
+[3 16:23:11] .venv/bin/python reproduce/validate.py > <S>/validate_before_closing.txt 2>&1; echo "exit $?"; grep -n "passed |" <S>/validate_before_closing.txt | tail -1; git status --porcelain | wc -l; date +%H:%M:%S
+[4 16:23:19] P=~/.claude/paste-cache/261b6857938ab9e6.txt; F=analysis/redteam/revision/PLAN.md; wc -l $F; tail -c 1 $F | od -c | head -1; grep -n -E "^20[0-9]{2}-[0-9]{2}-[0-9]{2}\. " $F | cut -c1-170; tail -n 3 $F | cut -c1-120; cp $F <S>/PLAN_before_brief8_closing.md; sed -n '28p;93p' $P | cut -c1-110; date +%Y-%m-%d
+[5 16:23:32] P=~/.claude/paste-cache/261b6857938ab9e6.txt; F=analysis/redteam/revision/PLAN.md; { printf '\n%s\n\n' "2026-11-21. Brief 8, amendment 4. Written by the adviser after the census, the final table and the six borderline items of RESULTS_brief8_census.md had been seen."; sed -n '28,93p' $P; } >> $F; wc -l $F; tail -c 1 $F | od -c | head -1; sed -n '28,93p' $P > <S>/plan_block_closing.txt; tail -n 66 $F | diff - <S>/plan_block_closing.txt && echo "appended block = lines 28 to 93 of the brief"; sed -n '720,725p' $F | cut -c1-150; git diff --numstat; head -c 2900 <S>/PLAN_before_brief8_closing.md | cmp -s - <(head -c 2900 $F) && echo "head unchanged"; cmp -s <(head -n 721 $F) <S>/PLAN_before_brief8_closing.md && echo "first 721 lines = the file as it was"
+[6 16:23:32] git add analysis/redteam/revision/PLAN.md && git status --porcelain && git commit -q -m "Revision plan: brief 8, amendment 4" && git log --oneline -2 | cut -c1-100 && git show --stat --format='%h %s' HEAD | tail -3 && git status --porcelain | wc -l
+NOTE 16:23 step 0 passed (entries 1 to 3: clean, tip 5bebba1, nothing outside the revision folder differs from 2f739b3; 195 passed; 232/232). Entry 4 looks at the end of PLAN.md and at the form of its dated lines; entry 5 appends the PLAN text (lines 28 to 93 of the brief) under a dated line; entry 6 commits PLAN.md alone. The log is then copied from the scratch folder to analysis/redteam/revision/COMMANDS_brief8_closing.log with cp, and the helper writes there from entry 7 on. Outside the helper: this note (echo), the cp, and reads of the counter and the clock.
+[7 16:23:37] cd analysis/conserved_contribution && wc -l block2_w3_tfcensus.py highN_tf_pvalues.py gate_lib.py block1_form_a.py block3_form_b.py item1_retention.py && cat -n block2_w3_tfcensus.py | sed -n '41,188p' | cut -c1-190
+[8 16:23:44] cd analysis/conserved_contribution && cat -n highN_tf_pvalues.py | cut -c1-200 && echo "=================== gate_lib.py" && cat -n gate_lib.py | cut -c1-200
+[9 16:24:31] cd analysis/conserved_contribution && cat -n block1_form_a.py | cut -c1-200
+[10 16:24:35] cd analysis/conserved_contribution && cat -n block3_form_b.py | cut -c1-200
+[11 16:24:49] cd analysis/conserved_contribution && echo "=== item1_retention.py" && cat -n item1_retention.py | cut -c1-190 && echo "=== donor_stability folder" && ls -la donor_stability | cut -c1-120 && git ls-files donor_stability && echo "=== run_donor_stability.py, lines 1 to 120" && cat -n donor_stability/run_donor_stability.py | sed -n '1,120p' | cut -c1-190
+[12 16:25:18] echo "--- in the clone (following links):"; find -L . \( -name "agg_human_cap*" -o -name "agg_mouse_cap*" \) -not -path "./.git/*" 2>/dev/null | head -20; echo "(end)"; echo "--- by Spotlight:"; mdfind -name "agg_human_cap10000" 2>/dev/null | head -10; mdfind -name "agg_mouse_cap10000" 2>/dev/null | head -10; echo "(end)"; echo "--- under the home folder, by find (names only, no git):"; find ~ -maxdepth 7 \( -name "agg_human_cap*" -o -name "agg_mouse_cap*" \) -not -path "*/Library/*" -not -path "*/.Trash/*" 2>/dev/null | head -20; echo "(end)"; ls -d ~/cellwarp ~/cellwarpnext ~/cellwarp_plans 2>/dev/null; ls ~/cellwarpnext | head; ls -la ~/cellwarp/analysis/conserved_contribution/donor_stability 2>/dev/null | cut -c1-120
+[13 16:26:34] for f in output/phase2/scaled_35types/centroids_human_35.csv output/phase2/scaled_35types/centroids_mouse_35.csv data/phase1/orthologs_human_mouse.csv data/validation/cellmarker/cellmarker_human_filtered.csv output/phase2/mechanistic/tf_complexity/tf_activity_human.csv analysis/gene_conservation/gene_conservation_table.csv analysis/conserved_contribution/gene_conservation_core.csv analysis/conserved_contribution/highN_tf_pvalues.json docs/supplementary_materials/table_S11_gene_conservation.csv analysis/conserved_contribution/run_gate.py data/redteam_gate3/step0/tf/DatabaseExtract_v_1.01.csv; do if [ -e "$f" ]; then printf '%-78s %10s bytes  tracked:%s  ignored:%s\n' "$f" "$(stat -f %z "$f")" "$(git ls-files --error-unmatch "$f" >/dev/null 2>&1 && echo yes || echo no)" "$(git check-ignore -q "$f" && echo yes || echo no)"; else echo "$f  MISSING"; fi; done; echo "=== run_gate.py: obs_null_ratio"; grep -n "def obs_null_ratio" -A 22 analysis/conserved_contribution/run_gate.py | cut -c1-170; echo "=== cellwarp.procrustes: signatures"; grep -n -E "^def |^    def |seed|random_state|default_rng|RandomState" src/cellwarp/procrustes.py | cut -c1-170 | head -60; git check-ignore -v analysis/conserved_contribution/block2_w3_results.json analysis/conserved_contribution/block1_form_a_results.json; echo "check-ignore exit $?"
+[14 16:27:47] cat -n analysis/conserved_contribution/donor_stability/run_donor_stability.py | sed -n '120,277p' | cut -c1-200; echo "=== donor_stability_results.json"; cat analysis/conserved_contribution/donor_stability/donor_stability_results.json | cut -c1-1200; echo; echo "=== S11 header"; head -2 docs/supplementary_materials/table_S11_gene_conservation.csv | cut -c1-600
+NOTE entries 7 to 14 read the submitted scripts and look for their inputs: 7 block2_w3_tfcensus.py; 8 highN_tf_pvalues.py and gate_lib.py; 9 block1_form_a.py; 10 block3_form_b.py; 11 item1_retention.py, the donor_stability folder and the first part of run_donor_stability.py; 12 a search for the per-donor aggregates that block3_form_b.py reads (the clone with links followed, Spotlight, and the home folder by name: they are not in this clone; a set is in the other clone, ~/cellwarp/analysis/conserved_contribution/donor_stability/, listed with ls, no git command); 13 the inputs of the census script (all tracked but the census file) and the geometry function and permutation test that block3 calls; 14 the rest of run_donor_stability.py, its stored results and the header of S11 Table. READ lines below name files read with the file reader. rv22_tf_census_nulls.py was written with the file writer; entry 15 checks its syntax and runs it in the background.
+READ 16:24 three of this session's own memory notes (outside the repository): redteam-gate2-state.md, revision-stop-point-questions.md, readonly-repos-git-no-optional-locks.md
+[15 16:30:04] .venv/bin/python -I -B -c "import ast; ast.parse(open('analysis/redteam/revision/rv22_tf_census_nulls.py').read()); print('syntax ok')" && .venv/bin/python -I -B analysis/redteam/revision/rv22_tf_census_nulls.py > <S>/rv22_run.out 2>&1; echo "exit $?" >> <S>/rv22_run.out; tail -n 12 <S>/rv22_run.out | cut -c1-330; git status --porcelain
+[16 16:30:41] echo "=== S1 Text line 76"; sed -n '76p' docs/submission/plosone/S1_Text.txt | fold -w 220; echo; echo "=== manuscript line 105"; sed -n '105p' docs/submission/plosone/manuscript_combined.txt | fold -w 220; echo; echo "=== other lines of the three texts with 'out-of-sample', 'out of sample', 'forty' or 'one hundred'"; grep -n -i -E "out-of-sample|out of sample|forty|one hundred" docs/submission/plosone/manuscript_combined.txt docs/submission/plosone/S1_Text.txt docs/submission/plosone/S2_Text.txt | cut -c1-90
+NOTE entry 15 is the first run of rv22_tf_census_nulls.py (gate passed; 22 checks, 1 failed: a check of my own that counted the text 'ns["obs"] = o' twice, because 'ns["obs"] = obs' begins with it). Entry 16 reads S1 Text line 76 and manuscript line 105. The check was corrected with the file editor (a regular expression; 'import re' added); entry 17 runs the script again, which overwrites both result files with the same values. rv23_out_of_sample_selection.py was written with the file writer meanwhile. Outside the helper: cat of the two output files of entry 15.
+[17 16:33:07] shasum -a 256 analysis/conserved_contribution/block2_w3_results.json | cut -c1-64; .venv/bin/python -I -B -c "import ast; ast.parse(open('analysis/redteam/revision/rv22_tf_census_nulls.py').read()); print('syntax ok')" && .venv/bin/python -I -B analysis/redteam/revision/rv22_tf_census_nulls.py > <S>/rv22_run2.out 2>&1; echo "exit $?"; tail -n 6 <S>/rv22_run2.out | cut -c1-330; grep -c "CHECK FAILED" <S>/rv22_run2.out; shasum -a 256 analysis/conserved_contribution/block2_w3_results.json | cut -c1-64; diff <(grep -v -E "^(wrote|CHECK)" <S>/rv22_run.out) <(grep -v -E "^(wrote|CHECK)" <S>/rv22_run2.out) && echo "printed report identical to the first run"; date +%H:%M:%S
+[18 16:33:29] .venv/bin/python -I -B -c "import ast; ast.parse(open('analysis/redteam/revision/rv23_out_of_sample_selection.py').read()); print('syntax ok')" && .venv/bin/python -I -B -u analysis/redteam/revision/rv23_out_of_sample_selection.py > <S>/rv23_run.out 2>&1; echo "exit $?"; grep -c "" <S>/rv23_run.out; grep -n "CHECK FAILED" <S>/rv23_run.out | cut -c1-300; tail -n 22 <S>/rv23_run.out | cut -c1-260; git status --porcelain; date +%H:%M:%S
+[19 16:33:37] cat -n analysis/redteam/revision/s13_inventory_final.py | sed -n '1,330p' | cut -c1-230
+[20 16:34:01] .venv/bin/python -I -B -c "
+import json
+d = json.load(open('analysis/redteam/revision/rv23_out_of_sample_selection.json'))
+a = d['aggregates']
+print(json.dumps({k: v for k, v in a.items() if k != 'identity'}, indent=1)[:1800])
+print(json.dumps(a['identity'], indent=1))
+print('stopped:', d.get('stopped'))
+"
+[21 16:34:57] .venv/bin/python -I -B - <<'PY'
+# Diagnostic of the identity check of RV23: why two of the three stored values differ in the eighth decimal while the
+# Jaccard median and the two S11 columns are returned exactly. Reads the aggregates in the other clone; writes nothing.
+import ast, json
+from fractions import Fraction
+from pathlib import Path
+import numpy as np, pandas as pd, scipy
+from scipy import stats
+REPO = Path.cwd(); CC = REPO / "analysis/conserved_contribution"; DONOR = CC / "donor_stability"
+AGG = Path.home() / "cellwarp/analysis/conserved_contribution/donor_stability"
+print("numpy", np.__version__, "| scipy", scipy.__version__, "| pandas", pd.__version__)
+src = (DONOR / "run_donor_stability.py").read_text()
+ns = dict(np=np, pd=pd, stats=stats)
+for node in ast.parse(src).body:
+    if isinstance(node, (ast.FunctionDef, ast.ClassDef)) and node.name in {"Agg", "Cvec"}:
+        exec(compile(ast.Module(body=[node], type_ignores=[]), "run_donor_stability.py", "exec"), ns)
+ns["HERE"] = AGG
+core = pd.read_csv(CC / "gene_conservation_core.csv")
+genes = list(np.load(AGG / "agg_human_cap10000.npz", allow_pickle=True)["genes"])
+core = core.set_index("gene_id").loc[genes].reset_index(); ns["NG"] = len(genes)
+valid = core["C_pearson"].notna().values & np.isfinite(core["mean_expression"].values.astype(float))
+H, M = ns["Agg"]("human", 10000), ns["Agg"]("mouse", 10000); Cvec = ns["Cvec"]
+print("gsums dtype:", H.gsums.dtype, M.gsums.dtype, "| shapes", H.gsums.shape, M.gsums.shape, "| count dtype", H.count.dtype)
+hd, md = H.all_donors(), M.all_donors()
+def exact(a, b):
+    ra, rb = stats.rankdata(a), stats.rankdata(b)
+    ties = (len(np.unique(a)) < len(a)) or (len(np.unique(b)) < len(b))
+    n = len(a)
+    if ties:
+        return None, True
+    d2 = int(np.sum((ra.astype(np.int64) - rb.astype(np.int64)) ** 2))
+    return float(1 - Fraction(6 * d2, n * (n * n - 1))), False
+sc, pr, ex, nm, tie = [], [], [], [], 0
+for s in range(100):
+    rs = np.random.default_rng(100 + s)
+    hp, mp = rs.permutation(hd), rs.permutation(md)
+    CA, _ = Cvec(H.centroid(set(hp[:len(hp)//2])), M.centroid(set(mp[:len(mp)//2])))
+    CB, _ = Cvec(H.centroid(set(hp[len(hp)//2:])), M.centroid(set(mp[len(mp)//2:])))
+    m = ~np.isnan(CA) & ~np.isnan(CB) & valid
+    a, b = CA[m], CB[m]
+    sc.append(stats.spearmanr(a, b)[0])
+    pr.append(float(np.corrcoef(stats.rankdata(a), stats.rankdata(b))[0, 1]))
+    e, t = exact(a, b); ex.append(e); tie += t; nm.append(int(m.sum()))
+    if s < 3:
+        print(f"split {s}: n {m.sum()} | scipy {sc[-1]!r} | corrcoef of ranks {pr[-1]!r} | exact {e!r} | ties {t} | dtype {a.dtype}")
+stored = json.load(open(DONOR / "donor_stability_results.json"))["donor_split_cap10000"]
+print("splits with ties:", tie, "| genes per split: min", min(nm), "max", max(nm))
+for name, v in (("scipy.stats.spearmanr", sc), ("np.corrcoef of ranks", pr), ("exact formula on integer ranks", ex if tie == 0 else None)):
+    if v is None:
+        print(name, ": not computed (ties)"); continue
+    print(f"{name}: median {np.median(v)!r} (stored {stored['cross_half_C_spearman_median']!r}, diff {np.median(v) - stored['cross_half_C_spearman_median']:.3e}) | p2.5 {np.percentile(v, 2.5)!r} (stored {stored['cross_half_C_spearman_p2_5']!r}, diff {np.percentile(v, 2.5) - stored['cross_half_C_spearman_p2_5']:.3e})")
+print("largest |scipy - exact| over the splits:", max(abs(x - y) for x, y in zip(sc, ex)) if tie == 0 else "n/a")
+PY
+NOTE entries 17 to 21. 17: the second run of rv22_tf_census_nulls.py (the same values; the check still failed, because the submitted script READS ns["tf_pos"] once and my check looked for the text, not for an assignment). 18: the first run of rv23_out_of_sample_selection.py, which stopped before running any submitted script: its identity criterion for the per-donor aggregates (three stored values within 1e-9) failed on two rank correlations, by 4e-8 and 1e-7, while the Jaccard median and the two donor-split columns of S11 Table were returned (S11 within 1.1e-16 for every gene). 19: the first half of s13_inventory_final.py (read for step 3). 20: the identity block of the stopped run. 21: a diagnostic, read-only: the aggregates are float32 sums, C is float64, 28 of the 100 splits have exactly tied C values, scipy and a correlation of ranks agree with each other, and both differ from the stored median by 3.7e-8. Outside the helper: cat of the output files of entries 17 and 18; a listing of this log's entries; a one-line test of the corrected check of the RV22 script on the submitted source. Both scripts were then corrected with the file editor: in RV22 the check now looks for an assignment; in RV23 the identity criterion is now the S11 columns gene by gene (1e-12), the Jaccard median (1e-12) and the two rank correlations within 1e-6, and the result file records the first criterion, its failure and the reason for the change. Entries 22 and 23 run the two scripts again.
+[22 16:37:04] .venv/bin/python -I -B -c "import ast; ast.parse(open('analysis/redteam/revision/rv22_tf_census_nulls.py').read()); print('syntax ok')" && .venv/bin/python -I -B analysis/redteam/revision/rv22_tf_census_nulls.py > <S>/rv22_run3.out 2>&1; echo "exit $?"; tail -n 5 <S>/rv22_run3.out | cut -c1-330; echo "CHECK FAILED lines: $(grep -c 'CHECK FAILED' <S>/rv22_run3.out)"; shasum -a 256 analysis/conserved_contribution/block2_w3_results.json | cut -c1-64; diff <(grep -v -E "^(wrote|CHECK|exit)" <S>/rv22_run.out) <(grep -v -E "^(wrote|CHECK|exit)" <S>/rv22_run3.out) && echo "printed report identical to the first run"; date +%H:%M:%S
+[23 16:37:55] .venv/bin/python -I -B -c "import ast; ast.parse(open('analysis/redteam/revision/rv23_out_of_sample_selection.py').read()); print('syntax ok')" && .venv/bin/python -I -B -u analysis/redteam/revision/rv23_out_of_sample_selection.py > <S>/rv23_run2.out 2>&1; echo "exit $?"; grep -c "" <S>/rv23_run2.out; grep -n "CHECK FAILED" <S>/rv23_run2.out | cut -c1-300; tail -n 24 <S>/rv23_run2.out | cut -c1-260; git status --porcelain; date +%H:%M:%S
+[24 16:37:58] cat -n analysis/redteam/revision/s13_inventory_final.py | sed -n '330,703p' | cut -c1-240
+[25 16:38:59] .venv/bin/python -I -B - <<'PY'
+import json, os
+def show(o, depth=0, maxdepth=2, pre=""):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if isinstance(v, dict) and depth < maxdepth:
+                print(f"{pre}{k}:"); show(v, depth + 1, maxdepth, pre + "   ")
+            elif isinstance(v, list):
+                print(f"{pre}{k}: <list {len(v)}> {json.dumps(v[:4])[:150]}")
+            else:
+                print(f"{pre}{k}: {json.dumps(v)[:170]}")
+print("=== analysis/conserved_contribution/gate_results.json"); g = json.load(open("analysis/conserved_contribution/gate_results.json")); print(list(g.keys())); show(g.get("secondary", {}), pre="   ")
+for f in ("selection_null_summary_derangement.json", "selection_null_summary_labelshuffle.json"):
+    print("===", f); show(json.load(open("analysis/selection_null/outputs/" + f)), maxdepth=2, pre="   ")
+print("=== files of analysis/selection_null/outputs:", sorted(os.listdir("analysis/selection_null/outputs")))
+d = json.load(open("output/dilirank/dilirank_results.json"))
+ps = []
+def walk(o, path=""):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            walk(v, f"{path}.{k}" if path else k)
+    elif isinstance(o, list):
+        for i, v in enumerate(o):
+            walk(v, f"{path}[{i}]")
+    elif isinstance(o, (int, float)) and ("pval" in path.lower().split(".")[-1] or path.split(".")[-1] in ("p", "p_value", "pvalue") or path.lower().split(".")[-1].startswith("p_")):
+        ps.append((path, o))
+walk(d)
+print("=== output/dilirank/dilirank_results.json: fields that look like p-values:", len(ps)); [print("   ", p, v) for p, v in ps]
+print("=== S1 Text line 98"); print(open("docs/submission/plosone/S1_Text.txt", encoding="utf-8").read().split("\n")[97])
+PY
+[26 16:39:14] .venv/bin/python -I -B - <<'PY'
+import json, csv
+d = json.load(open("output/dilirank/dilirank_results.json"))
+def walk(o, path=""):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            yield from walk(v, f"{path}.{k}" if path else k)
+    elif isinstance(o, list):
+        if len(o) <= 6:
+            for i, v in enumerate(o):
+                yield from walk(v, f"{path}[{i}]")
+        else:
+            yield path, f"<list {len(o)}>"
+    else:
+        yield path, o
+allf = list(walk(d))
+print("fields:", len(allf))
+for p, v in allf:
+    print("   ", p, "=", json.dumps(v)[:110])
+c = [x for x in csv.DictReader(open("analysis/redteam/revision/census_printed_tests.csv", encoding="utf-8")) if x["borderline_key"].startswith("B6")]
+print("census line of B6:", {k: v[:500] for k, v in c[0].items() if v})
+PY
+NOTE entries 22 to 26. 22: the third run of rv22_tf_census_nulls.py (gate passed; 22 checks, none failed; the printed report and the result file of the submitted script are the same as in the first two runs). 23: the second run of rv23_out_of_sample_selection.py (identity criterion met; the three submitted scripts ran; 15 checks, none failed; block3 took 76 seconds). 24: the second half of s13_inventory_final.py. 25 and 26: the stored results behind the borderline items (gate_results.json, the two selection-null summaries, the fields of dilirank_results.json, S1 Text line 98) and the census line of B6. Outside the helper: cat and grep of the output files of entries 22 and 23. The next entries print the two result files and commit RV22 and RV23, each on its own.
+[27 16:39:39] .venv/bin/python -I -B -c "
+import json
+d = json.load(open('analysis/redteam/revision/rv23_out_of_sample_selection.json'))
+i = d['aggregates']['identity']
+print(json.dumps({k: v for k, v in i.items() if k not in ('first_criterion', 'criterion', 'what')}, indent=1))
+print('first criterion met:', i['first_criterion']['met'], '| criterion met:', i['criterion_met'])
+print('run seconds:', d['run_time_seconds'], '| total', d['total_seconds'], '| block3 wall', d['block3_wall_sec_as_the_script_records_it'])
+print('counts:', json.dumps(d['counts']))
+print('summary:', json.dumps({k: v for k, v in d['summary'].items() if k != 'rule'}))
+print('result files:', json.dumps(d['result_files'], indent=1)[:900])
+print('keys:', list(d.keys()))
+r = json.load(open('analysis/redteam/revision/rv22_tf_census_nulls.json'))
+print('RV22 keys:', list(r.keys()), '| checks', len(r['checks']), 'failed', r['checks_failed'], '| run seconds', r['run']['seconds'], '| replay', r['replay_seconds'], '| warnings', r['run']['warnings'], '| existed before', r['run']['result_file_existed_before_the_run'])
+print(json.dumps(r['other_p_values_this_run_stores'], indent=1)[:900])
+"
+[28 16:39:55] git add analysis/redteam/revision/rv22_tf_census_nulls.py analysis/redteam/revision/rv22_tf_census_nulls.json && git commit -q -m "Revision brief 8, closing pass: RV22 (the census script as tracked, census file read in place; gate passed: 1,217 genes, median 0.532; T216 p = 27,993/50,001 = 0.560, T217 p = 31,431/50,001 = 0.629, T220 p = 49,929/50,001 = 0.9986; the null draws are matched to the 73 master regulators)" && git log --oneline -1 | cut -c1-120 && git add analysis/redteam/revision/rv23_out_of_sample_selection.py analysis/redteam/revision/rv23_out_of_sample_selection.json analysis/redteam/revision/rv23_block1_form_a_results.json analysis/redteam/revision/rv23_block3_form_b_results.json analysis/redteam/revision/rv23_item1_retention_results.json && git commit -q -m "Revision brief 8, closing pass: RV23 (the three selection scripts as tracked, aggregates read in place from the other clone; 40 of 40 and 100 of 100 in both directions; every printed number returned at the printed precision)" && git log --oneline -3 | cut -c1-120 && git status --porcelain
+[29 16:40:05] cd analysis/redteam/revision && grep -n -E "^def |^[A-Z_]+ = |^class " s13_inventory_ruled.py | cut -c1-200 && echo "=== ruled: blank, recompute, status_at, headroom, fmt, frac_text, lines_of" && awk '/^def (blank|recompute|status_at|headroom|fmt|frac_text|lines_of|ground)\(/{f=1} f{print NR": "$0} /^def /{if(f && !/^def (blank|recompute|status_at|headroom|fmt|frac_text|lines_of|ground)\(/){f=0}}' s13_inventory_ruled.py | cut -c1-220 | head -150
+[30 16:41:22] head -3 analysis/selection_null/outputs/sigma_null_draws_derangement.csv | cut -c1-200; wc -l analysis/selection_null/outputs/sigma_null_draws_derangement.csv analysis/selection_null/outputs/sigma_null_draws_labelshuffle.csv; cd analysis/redteam/revision && echo "=== draft: p_fraction, below, largest_family, is_floor, check, jget, jload, cload, l2row, reading_rules (head)" && awk '/^def (p_fraction|below|largest_family|is_floor|check|jget|jload|cload|l2row|_note_file|corr_p_rho_n)\(/{f=1} f{print NR": "$0} /^$/{if(f) c++; if(c>=2){f=0;c=0}}' s13_inventory_draft.py | cut -c1-200 | head -120; echo "=== draft: where the 81 stored p-values of block B are counted"; grep -n -E "\b81\b|b_stored|stored_only|not_reported|EXTRA\[" s13_inventory_draft.py | cut -c1-210 | head -40
+[31 16:41:32] cd analysis/redteam/revision && grep -l "tf_p_10x" *.json *.csv *.md *.py 2>/dev/null; .venv/bin/python -c 1 2>/dev/null; cd ../../.. && .venv/bin/python -I -B - <<'PY'
+import json, re
+R = "analysis/redteam/revision/"
+for f in ("s13_inventory_draft.json", "s13_inventory_ruled.json", "s13_inventory_final.json"):
+    s = open(R + f, encoding="utf-8").read()
+    hits = [m.start() for m in re.finditer("tf_p_10x|tf_p_SS", s)]
+    print(f, "| mentions of tf_p_10x / tf_p_SS:", len(hits))
+    for h in hits[:3]:
+        print("    …", s[max(0, h - 260):h + 200].replace("\n", " "), "…")
+d = json.load(open(R + "s13_inventory_draft.json"))
+print("draft keys:", list(d.keys()))
+for k, v in d.items():
+    s = json.dumps(v, ensure_ascii=False)
+    if "81" in s and k not in ("rows", "checks"):
+        i = s.find(" 81")
+        print("##", k, "| …", s[max(0, i - 300):i + 500], "…")
+PY
+[32 16:41:43] .venv/bin/python -I -B - <<'PY'
+import json
+R = "analysis/redteam/revision/"
+d = json.load(open(R + "s13_inventory_draft.json"))
+for it in d["upper_bound"]["items"]:
+    print(f"  {it['p_values']:5d} | fam {it['of_which_family_rows']:3d} | +{it['added_to_the_family']:4d} | {it['test'][:70]} | {it['how_counted'][:260]}")
+PY
+grep -n -E "block B|Block B|stored p-values" analysis/redteam/revision/s13_inventory_draft.py | cut -c1-200 | head -30; grep -n -E "81" analysis/redteam/revision/RESULTS_brief8.md | cut -c1-260 | head -12
+[33 16:41:50] sed -n '247p' analysis/redteam/revision/RESULTS_brief8.md | fold -w 230; echo; grep -n -i -E "donor.stability|cross.protocol|tf_p|81 stored|of the 81" analysis/redteam/revision/RESULTS_brief8.md analysis/redteam/revision/RESULTS_brief8_ruling.md analysis/redteam/revision/IMPLEMENTATION_NOTES_brief8.md analysis/redteam/revision/IMPLEMENTATION_NOTES_brief8_ruling.md | cut -c1-330 | head -20; ls analysis/redteam/revision | grep -i -E "brief8|block_b|stored" | head -30
+[34 16:41:58] grep -n -i -E "cross_protocol|tf_p_10x|tf_p_SS|donor_stability_results" analysis/redteam/revision/LOOKUPS_brief8.md analysis/redteam/revision/COMMANDS_brief8.log 2>/dev/null | cut -c1-260 | head -12; echo "--- scratch lists of brief 8 (not in the repository):"; grep -n -i -E "cross_protocol|tf_p_10x|tf_p_SS|donor_stability" <S>/sources_B.txt <S>/sources_T_part2_final.txt 2>/dev/null | cut -c1-300 | head -12; grep -n -i -E "overlap tests|transcription-factor draws" -A 12 <S>/sources_B.txt 2>/dev/null | cut -c1-240 | head -40
+[35 16:42:04] ls -la <S>/agentB | cut -c1-110 | head -30; grep -l -i -E "tf_p_10x|cross_protocol" <S>/agentB/* 2>/dev/null | head; grep -n -i -E "tf_p_10x|tf_p_SS|cross_protocol" <S>/agentB/*.json <S>/agentB/*.md <S>/agentB/*.txt 2>/dev/null | cut -c1-420 | head -12
+[36 16:42:14] .venv/bin/python -I -B - <<'PY'
+import json, collections
+S = "<S>"
+d = json.load(open(S + "/agentB/sources.json"))
+print(type(d).__name__, list(d.keys())[:12] if isinstance(d, dict) else len(d))
+cells = d["cells"] if isinstance(d, dict) and "cells" in d else d
+print("cells:", len(cells), "| keys of one:", list(cells[0].keys()))
+for i, c in enumerate(cells):
+    s = json.dumps(c)
+    if "tf_p_10x" in s or "tf_p_SS" in s:
+        print(i, {k: (v if len(json.dumps(v)) < 220 else json.dumps(v)[:220] + "…") for k, v in c.items() if k not in ("locators",)})
+for k in cells[0]:
+    vals = [json.dumps(c.get(k))[:40] for c in cells]
+    cnt = collections.Counter(vals)
+    if len(cnt) <= 12:
+        print("field", k, dict(cnt))
+PY
+[37 16:42:20] .venv/bin/python -I -B - <<'PY'
+import json, collections
+S = "<S>"
+d = json.load(open(S + "/agentB/sources.json"))
+u = d["unreported_cells"]
+print("tests:", len(d["tests"]), "| unreported_cells:", type(u).__name__, len(u))
+items = u if isinstance(u, list) else list(u.values())
+print("keys of one:", list(items[0].keys()) if isinstance(items[0], dict) else items[0])
+n_p = 0
+for i, c in enumerate(items):
+    s = json.dumps(c)
+    has_p = '"p"' in s or "p_value" in s or "tf_p" in s
+    if "tf_p_10x" in s or "tf_p_SS" in s:
+        print("item", i, json.dumps({k: v for k, v in c.items()})[:700])
+print("groups:", dict(collections.Counter(str(c.get("group", c.get("test", c.get("analysis", ""))))[:60] for c in items)))
+PY
+NOTE entries 27 to 37. 27 prints parts of the two result files. 28 commits RV22 (344bd88) and RV23 (d720815), each on its own; the four files that the submitted scripts wrote beside themselves stay untracked. 29 to 37 read what step 3 needs: the helper functions of the ruled and draft scripts (29, 30); the header of the stored derangement draws (30); how brief 8 counted its 81 stored p-values (31 to 33: the tracked tables do not list them one by one; RESULTS_brief8.md line 247 gives the groups) and whether the two protocol p-values of ruling B5 are among them (34 to 37: they are items 79 and 80 of the list that brief 8's delegated pass kept in the scratch folder, <S>/agentB/sources.json, in its group of 16 'other transcription-factor draws and overlap tests'; entry 36 failed on a key name of mine and entry 37 repeats it). s13_inventory_closed.py was written with the file writer and one stray line removed with the file editor; entry 38 checks its syntax and runs it.
+[38 16:45:44] .venv/bin/python -I -B -c "import ast; ast.parse(open('analysis/redteam/revision/s13_inventory_closed.py').read()); print('syntax ok')" && .venv/bin/python -I -B analysis/redteam/revision/s13_inventory_closed.py; echo "exit $?"; git status --porcelain | grep -v conserved_contribution; ls analysis/redteam/revision | grep -c pycache
+[39 16:46:06] .venv/bin/python -I -B - <<'PY'
+import json
+d = json.load(open("analysis/redteam/revision/s13_inventory_closed.json"))
+by = {r["number"]: r for r in d["rows"]}
+def g(x): return f"{x:.6g}" if isinstance(x, float) else str(x)
+for n in ("T216", "T217", "T220", "T221", "T222", "T223", "T224"):
+    r = by[n]
+    print(f"== {n} | {r['class']} | {r['block']} | n {g(r['n'])} | {r['test_type']} | {r['statistic'][:60]} = {g(r['value'])} | p {g(r['raw_p'])}{r['raw_p_bound']} ({r.get('raw_p_as_a_fraction', '')}) | corr {g(r['corrected_p'])}{r['corrected_p_bound']} | cells {r['cells']}/{r['cells_passing']} | {r['significance_status']} | headroom {r['headroom']} | at widest: {r[d['columns'][-1]]}")
+    print("   desc:", r["description"]); print("   ground:", r["membership_ground"]); print("   how:", r["raw_p_how"]); print("   src:", r["source_file"], "|", r["source_field"]); print("   note:", r["note"])
+print("== T218 note:", by["T218"]["note"])
+print("== columns tail:", d["columns"][-4:])
+W = d["widest_reading"]
+print("== widest:", {k: v for k, v in W.items() if k not in ("items", "not_counted", "definition")})
+for it in W["items"]:
+    print(f"   {it['p_values']:3d} | {it['kept_out_by']} | {it['what'][:170]}")
+for it in W["not_counted"]:
+    print(f"   not counted {it['p_values']:3d} | {it['kept_out_by']} | {it['what'][:150]}")
+print("== changes:", d["changes_against_the_final_table"])
+print("== counts:", json.dumps(d["counts"]))
+print("== B6:", json.dumps(d["applied"]["rulings"]["B6"], ensure_ascii=False)[:900])
+PY
+[40 16:46:20] shasum -a 256 analysis/redteam/revision/s13_inventory_closed.csv | cut -c1-16; .venv/bin/python -I -B analysis/redteam/revision/s13_inventory_closed.py 2>/dev/null | tail -2; shasum -a 256 analysis/redteam/revision/s13_inventory_closed.csv | cut -c1-16; head -1 analysis/redteam/revision/s13_inventory_closed.csv | tr ',' '\n' | tail -3 | tr '\n' ' '; echo; wc -l analysis/redteam/revision/s13_inventory_closed.csv; git diff --stat | tail -1; git add analysis/redteam/revision/s13_inventory_closed.py analysis/redteam/revision/s13_inventory_closed.csv analysis/redteam/revision/s13_inventory_closed.json && git commit -q -m "Revision brief 8, closing pass: the closed test inventory (219 entries; family 175; B1 joins as T221; pass-rate rows T222 to T224; T216, T217, T220 take the p of RV22; no row with a p changes status; widest reading 330)" && git log --oneline -1 | cut -c1-130 && git status --porcelain
+[41 16:46:31] .venv/bin/python -I -B - <<'PY'
+import csv, re, collections
+L = list(csv.DictReader(open("analysis/redteam/revision/census_printed_tests.csv", encoding="utf-8")))
+short = lambda f: f.split("/")[-1].replace("manuscript_combined.txt", "MS").replace("S1_Text.txt", "S1T").replace("S2_Text.txt", "S2T").replace("table_", "")
+print("lines", len(L), "| columns", list(L[0].keys()))
+for x in L:
+    if x["source"] == "table":
+        print(f"{x['id']} {short(x['source_file'])[:22]:22s} {x['where'][:44]:44s} {x['outcome'][:9]:9s} {(x['row'] or x['new_row_key'] or x['borderline_key'])[:14]:14s} | {x['printed'][:120]} || stored {x['stored_p'][:40]}")
+PY
+[42 16:46:42] .venv/bin/python -I -B - <<'PY'
+import csv, re, collections
+L = list(csv.DictReader(open("analysis/redteam/revision/census_printed_tests.csv", encoding="utf-8")))
+short = lambda f: f.split("/")[-1].replace("manuscript_combined.txt", "MS").replace("S1_Text.txt", "S1T").replace("S2_Text.txt", "S2T")
+print("=== figure lines")
+for x in L:
+    if x["source"] == "figure":
+        print(f"{x['id']} {short(x['source_file'])[:26]:26s} {x['where'][:30]:30s} {x['outcome'][:9]:9s} {(x['row'] or x['new_row_key'])[:12]:12s} | {x['printed'][:112]} || stored {x['stored_p'][:36]}")
+print("=== text p lines")
+for x in L:
+    if x["source"] == "text p":
+        print(f"{x['id']} {short(x['source_file'])[:4]:4s} {x['where'][:9]:9s} {x['outcome'][:9]:9s} {(x['row'] or x['new_row_key'])[:16]:16s} | {x['printed'][:118]} || stored {x['stored_p'][:44]}")
+PY
+[43 16:47:31] .venv/bin/python -I -B - <<'PY'
+import csv, re, collections
+L = list(csv.DictReader(open("analysis/redteam/revision/census_printed_tests.csv", encoding="utf-8")))
+tp = [x for x in L if x["source"] == "text p"]
+forms = collections.Counter()
+for x in tp:
+    m = re.search(r"\[\[(.*?)\]\](.{0,22})", x["printed"])
+    forms[(m.group(1), re.sub(r"[A-Za-z].*", "", m.group(2)).strip()[:14]) if m else ("NO MARK", "")] += 1
+print("text p lines:", len(tp), "| distinct marked forms:", len(forms))
+print("; ".join(f"{a}|{b} x{n}" for (a, b), n in sorted(forms.items(), key=lambda t: -t[1])))
+st = [x for x in L if x["source"] == "statement"]
+print("statements:", len(st), "| with a digit in the quote:", sum(bool(re.search(r"\d", x["printed"])) for x in st))
+print("what_is_tested, first words:", collections.Counter(" ".join(x["what_is_tested"].split()[:2]) for x in st).most_common(12))
+tails = collections.Counter(x["what_is_tested"].rsplit(";", 1)[-1].strip()[:40] for x in st)
+print("what_is_tested, part after the last ';':", tails.most_common(25))
+for x in st[:14]:
+    print(f"  {x['id']} {x['where']:9s} {x['outcome'][:6]:6s} {x['row'][:12]:12s} | T: {x['what_is_tested'][:110]} | Q: {x['printed'][:110]}")
+fg = [x for x in L if x["source"] == "figure"]
+print("figure printed forms (first 60 chars), all 51:")
+for x in fg:
+    print(f"  {x['id']} {x['outcome'][:6]:6s} {(x['row'] or x['new_row_key'])[:10]:10s} | {x['printed'][:86]}")
+PY
+[44 16:49:20] .venv/bin/python -I -B - <<'PY'
+import json, collections
+d = json.load(open("analysis/redteam/revision/s13_inventory_closed.json"))
+rows = d["rows"]
+print("status values:", dict(collections.Counter(r["status"] for r in rows)))
+sub = [r for r in rows if r["submitted_value"] != "" or r["submitted_raw_p"] != ""]
+print("rows with a submitted value or p:", len(sub))
+def g(x): return f"{x:.6g}" if isinstance(x, float) else str(x)
+print("rows whose status is 'corrected' or whose submitted columns are filled and differ in type:")
+for r in rows:
+    if r["status"].startswith("corrected") or r["number"] in ("T01", "T12", "T60", "T61", "T80", "T81", "T82", "T83", "T63", "T03", "T18", "T44", "T62", "T11"):
+        print(f"  {r['number']} {r['status'][:22]:22s} {r['class'][:6]:6s} | value {g(r['value'])[:22]:22s} p {g(r['raw_p'])}{r['raw_p_bound']} corr {g(r['corrected_p'])} | submitted: value {r['submitted_value']!r} p {r['submitted_raw_p']!r} corr55 {r['submitted_corrected_p_k55']!r} stored {str(r['submitted_raw_p_stored'])[:12]!r} repro {str(r['submitted_raw_p_reproduced'])[:14]!r} | cells {r['cells']}/{r['cells_passing']}")
+f = json.load(open("analysis/redteam/revision/s13_inventory_final.json"))
+print("final applied.rulings E:", f["applied"]["rulings"]["E"][:3], "... | census_rows:", [(x["number"], x["key"][:30]) for x in f["applied"]["census_rows"]])
+c = json.load(open("analysis/redteam/revision/census_printed_tests.json"))
+print("new rows in census order:", c["new_rows_in_the_order_of_this_file"])
+PY
+NOTE entries 38 to 44. 38: the first run of s13_inventory_closed.py (family 175; 319 checks, none failed; three inherited checks set aside). 39: its new and changed rows and the widest reading, printed. 40: a second run (the CSV is the same to the byte) and the commit of the closed table (734791d). 41 to 44: the census lines by source and the columns of the closed table that record submitted values, read to write step 4 (the output of entry 42 was too long for the session to show; entry 43 repeats the part needed). Outside the helper: a scripted correction of the entry numbers in the note before this one. census_stale_values.py was written with the file writer (twice: the first text was replaced before it was run); the next entries are trial runs, each followed by a look at what it lists.
+[45 16:52:45] .venv/bin/python -I -B -c "import ast; ast.parse(open('analysis/redteam/revision/census_stale_values.py').read()); print('syntax ok')" && .venv/bin/python -I -B analysis/redteam/revision/census_stale_values.py; echo "exit $?"
+[46 16:53:04] .venv/bin/python -I -B - <<'PY'
+import csv
+rows = list(csv.DictReader(open("analysis/redteam/revision/census_stale_values.csv", encoding="utf-8")))
+sf = lambda f: f.split("/")[-1].replace("manuscript_combined.txt", "MS").replace("S1_Text.txt", "S1T").replace("S2_Text.txt", "S2T").replace("table_", "")[:14]
+for o in rows:
+    print(f"{o['census_line']} {o['source'][:5]:5s} {sf(o['source_file']):14s} {o['where'][:24]:24s} {o['row']:5s} | {o['what_differs'][:28]:28s} | {o['printed'][:62]:62s} | now v {o['current_value'][:9]} p {o['current_raw_p'][:11]} c {o['current_corrected_p'][:10]} | sub v {o['submitted_value'][:7]} p {o['submitted_raw_p'][:8]}")
+PY
+[47 16:54:22] .venv/bin/python -I -B - <<'PY'
+import csv, json
+L = {x["id"]: x for x in csv.DictReader(open("analysis/redteam/revision/census_printed_tests.csv", encoding="utf-8"))}
+d = json.load(open("analysis/redteam/revision/s13_inventory_closed.json")); by = {r["number"]: r for r in d["rows"]}
+for i in ("C013", "C113", "C112", "C260", "C315", "C341", "C360", "C257", "C258", "C259", "C264", "C342", "C369", "C276", "C280", "C162", "C184"):
+    x = L[i]
+    print(f"== {i} | {x['source']} | {x['source_file'].split('/')[-1]} | {x['where']} | {x['outcome']} | rows {x['row']} | tested: {x['what_is_tested'][:150]}\n   printed: {x['printed'][:420]}\n   note: {x['note'][:260]}")
+for n in ("T49", "T99", "T100", "T101", "T78", "T72", "T73", "T90"):
+    r = by[n]
+    print(f"== {n} | {r['status']} | {r['description'][:150]} | {r['statistic'][:50]} = {r['value']} | p {r['raw_p']} | src {r['source_file']} :: {r['source_field'][:80]} | sub {r['submitted_value']!r}\n   note: {r['note'][:520]}")
+PY
+[48 16:55:23] .venv/bin/python -I -B -c "import ast; ast.parse(open('analysis/redteam/revision/census_stale_values.py').read()); print('syntax ok')" && .venv/bin/python -I -B analysis/redteam/revision/census_stale_values.py | cut -c1-400 | grep -v "^    ('C" ; echo "exit $?"; .venv/bin/python -I -B - <<'PY'
+import csv
+S = "<S>"
+a = {(o["census_line"], o["row"]): o for o in csv.DictReader(open(S + "/stale_run1.csv", encoding="utf-8"))}
+b = {(o["census_line"], o["row"]): o for o in csv.DictReader(open("analysis/redteam/revision/census_stale_values.csv", encoding="utf-8"))}
+print("first run", len(a), "| this run", len(b))
+for k in sorted(set(a) - set(b)):
+    print("  no longer listed:", k, "|", a[k]["what_differs"][:30], "|", a[k]["printed"][:60])
+for k in sorted(set(b) - set(a)):
+    print("  newly listed:", k, "|", b[k]["source"], b[k]["where"][:26], "|", b[k]["what_differs"][:60], "|", b[k]["printed"][:70], "|", b[k]["printed_text_of_the_census_line"][:110])
+for k in sorted(set(a) & set(b)):
+    if a[k]["what_differs"] != b[k]["what_differs"] or a[k]["printed"] != b[k]["printed"]:
+        print("  changed:", k, "|", a[k]["what_differs"][:34], "->", b[k]["what_differs"][:60], "|", b[k]["printed"][:80])
+PY
+[49 16:56:01] .venv/bin/python -I -B -c "import ast; ast.parse(open('analysis/redteam/revision/census_stale_values.py').read()); print('syntax ok')" && .venv/bin/python -I -B analysis/redteam/revision/census_stale_values.py | cut -c1-600 | grep -v "^    ('C"; echo "exit $?"; shasum -a 256 analysis/redteam/revision/census_stale_values.csv | cut -c1-16; .venv/bin/python -I -B analysis/redteam/revision/census_stale_values.py > /dev/null; shasum -a 256 analysis/redteam/revision/census_stale_values.csv | cut -c1-16; wc -l analysis/redteam/revision/census_stale_values.csv; .venv/bin/python -I -B - <<'PY'
+import csv, collections
+rows = list(csv.DictReader(open("analysis/redteam/revision/census_stale_values.csv", encoding="utf-8")))
+print(collections.Counter(o["what_differs"] for o in rows).most_common())
+for o in rows:
+    if o["census_line"] in ("C013", "C095", "C096", "C162", "C258", "C280", "C281", "C360", "C513", "C113"):
+        print({k: (v[:150] if len(v) > 150 else v) for k, v in o.items() if k != "source_file"})
+PY
+NOTE entries 45 to 49 are the trial runs of census_stale_values.py and the looks at what they list: 45 the first run (90 rows); 46 its rows, printed; 47 the census lines and table rows behind the doubtful ones; 48 the second run after the rules were refined, with a comparison against the first (six pairs no longer listed, six newly listed, thirteen relabelled); 49 the third run, twice, with the same checksum. Between them the script was edited by three small search-and-replace scripts run outside the helper with '.venv/bin/python -I -B -': (1) the two patterns for the cells of S13 no longer match the first digits of a range; 'percentile' is a value label only for a median percentile; rule (b) is kept for cells of tables and labels of figures and, in the texts, for rows with no submitted value; an equality with 0.05 is read as the level, not as a p; a bare number equal to a row's submitted corrected p is read as that corrected p; a statement or a mark of a figure about a row that crossed 0.05 is listed as its own kind; one pair read and set aside by hand (C315, T72); (2) sign-only differences are marked, and two sentences of the header; (3) the current value is written with five significant digits. Also outside the helper: cp of the first run's CSV to <S>/stale_run1.csv for the comparison. Entry 50 is the run whose output is committed.
+[50 16:56:21] .venv/bin/python -I -B -c "import ast; ast.parse(open('analysis/redteam/revision/census_stale_values.py').read()); print('syntax ok')" && .venv/bin/python -I -B analysis/redteam/revision/census_stale_values.py | grep -v "^    ('C" | cut -c1-330; shasum -a 256 analysis/redteam/revision/census_stale_values.csv | cut -c1-16; .venv/bin/python -I -B analysis/redteam/revision/census_stale_values.py > /dev/null; shasum -a 256 analysis/redteam/revision/census_stale_values.csv | cut -c1-16; grep -c "" analysis/redteam/revision/census_stale_values.csv; grep "C360" analysis/redteam/revision/census_stale_values.csv | cut -c1-200; git add analysis/redteam/revision/census_stale_values.py analysis/redteam/revision/census_stale_values.csv && git commit -q -m "Revision brief 8, closing pass: the places that still print an old value (90 rows from 85 census lines: 76 lines print a number that differs, 9 are statements or marks about T23 and T24, which have crossed 0.05)" && git log --oneline -1 | cut -c1-120 && git status --porcelain
+[51 16:56:42] echo "=== tracked files that name the census file, its site or Lambert"; git grep -n -I -E "DatabaseExtract|humantfs|Lambert" -- . ':(exclude)analysis/redteam/revision' | cut -c1-230 | head -40; echo "=== copies of the census file under the home folder (by name; no git)"; find ~ -maxdepth 9 -name "DatabaseExtract_v_1.01*" -not -path "*/Library/*" -not -path "*/.Trash/*" 2>/dev/null; echo "=== the folder of the copy"; ls -la data/redteam_gate3/step0/ data/redteam_gate3/step0/tf | cut -c1-110; echo "=== prep0_tf_list.py, head"; sed -n '1,60p' analysis/redteam/gate3/prep0_tf_list.py | cut -c1-200; echo "=== r5c_tf_genes_by_dataset.json, head"; head -c 1500 analysis/redteam/gate3/r5c_tf_genes_by_dataset.json
+[52 16:57:08] echo "=== the four result files under the home folder, by name (no git)"; find ~ -maxdepth 9 \( -name "block1_form_a_results.json" -o -name "block2_w3_results.json" -o -name "block3_form_b_results.json" -o -name "item1_retention_results.json" \) -not -path "*/Library/*" -not -path "*/.Trash/*" 2>/dev/null | while read f; do printf '%s  %s bytes  %s  sha256 %s\n' "$f" "$(stat -f %z "$f")" "$(stat -f '%Sm' -t '%Y-%m-%d %H:%M' "$f")" "$(shasum -a 256 "$f" | cut -c1-16)"; done; echo "=== ~/scratchpad"; ls -la ~/scratchpad 2>/dev/null | cut -c1-110 | head -40; echo "=== ~/scratchpad/w3"; ls -la ~/scratchpad/w3 2>/dev/null | cut -c1-120 | head -60; shasum -a 256 ~/scratchpad/w3/DatabaseExtract_v_1.01.csv 2>/dev/null | cut -c1-64
+[53 16:57:57] echo "=== ~/scratchpad/w2"; ls -la ~/scratchpad/w2 | cut -c1-120; echo "=== full checksums: the August files and the files of this pass"; for f in block1_form_a_results.json block3_form_b_results.json item1_retention_results.json; do echo "$f"; shasum -a 256 ~/scratchpad/w2/$f analysis/conserved_contribution/$f | cut -c1-64; done; echo block2_w3_results.json; shasum -a 256 ~/scratchpad/w3/block2_w3_results.json analysis/conserved_contribution/block2_w3_results.json | cut -c1-64; echo "=== the scripts: August copy against the tracked one (diff, first 40 lines of each)"; for pair in "w3/block2_w3_tfcensus.py:block2_w3_tfcensus.py" "w2/block1_form_a.py:block1_form_a.py" "w2/block3_form_b.py:block3_form_b.py" "w2/item1_retention.py:item1_retention.py"; do a=~/scratchpad/${pair%%:*}; b=analysis/conserved_contribution/${pair##*:}; if [ -e "$a" ]; then echo "--- $a vs $b: $(diff "$a" "$b" | grep -c '^[<>]') differing lines"; diff "$a" "$b" | cut -c1-170 | head -40; else echo "--- $a: not there"; fi; done
+NOTE entries 50 to 53. 50: the run of census_stale_values.py whose output is committed (0cafad1). 51: what the repository records about the census file, and a search for copies of it under the home folder (lookup L8). That search found a second copy in ~/scratchpad/w3, outside any repository. 52: a search of the home folder for the four result files, which found copies of all four in ~/scratchpad/w2 and ~/scratchpad/w3, dated 2 August 2026. 53: their checksums against the files of this pass (three of four byte for byte; block3 differs) and a diff of the four August scripts against the tracked ones. rv22_rv23_earlier_runs.py, a record that only compares files, was written with the file writer; entry 54 runs it. Nothing was written in ~/scratchpad or copied from it.
+[54 16:58:57] .venv/bin/python -I -B -c "import ast; ast.parse(open('analysis/redteam/revision/rv22_rv23_earlier_runs.py').read()); print('syntax ok')" && .venv/bin/python -I -B analysis/redteam/revision/rv22_rv23_earlier_runs.py; echo "exit $?"
+[55 16:59:05] diff <(sed -n '/^def extract/,/^    return got/p' ~/scratchpad/w2/block3_form_b.py) <(sed -n '/^def extract/,/^    return got/p' analysis/conserved_contribution/block3_form_b.py); echo "diff exit $?"; .venv/bin/python -I -B -c "
+import json
+d = json.load(open('analysis/redteam/revision/rv22_rv23_earlier_runs.json'))
+print(json.dumps(d['census_file'], indent=1)); print({k: (v['earlier_modified'], v['identical_byte_for_byte'], v['identical_in_every_field_but_run_times']) for k, v in d['result_files'].items()})
+"; sed -n '318,332p' analysis/redteam/gate3/FEASIBILITY.md | cut -c1-240
+[56 16:59:18] git add analysis/redteam/revision/rv22_rv23_earlier_runs.py analysis/redteam/revision/rv22_rv23_earlier_runs.json && git commit -q -m "Revision brief 8, closing pass: a record of the August result files found outside the repository (three of the four are byte for byte the files RV22 and RV23 wrote; the fourth differs only in its run times)" && git log --oneline -1 | cut -c1-110; echo "=== data/validation/cellmarker"; ls -la data/validation/cellmarker | cut -c1-110; git ls-files data/validation/cellmarker; echo "=== rows T34, T35, T217"; .venv/bin/python -I -B -c "
+import json
+d = json.load(open('analysis/redteam/revision/s13_inventory_closed.json')); by = {r['number']: r for r in d['rows']}
+for n in ('T34', 'T35', 'T217'):
+    r = by[n]; print(n, '|', r['description'][:160], '|', r['statistic'][:40], r['value'], '| p', r['raw_p'], '| src', r['source_file'], '::', r['source_field'][:60], '| note:', r['note'][:300])
+"; echo "=== tracked files that name CellMarker (file list)"; git grep -l -i -E "cellmarker" -- . ':(exclude)analysis/redteam/revision' | head -40; echo "=== lines that give a source, an address, a version or a date for CellMarker"; git grep -n -i -E "cellmarker.{0,80}(http|www\.|version|v2|2\.0|download|accessed|xteam|hrbmu|bio-bigdata)|(http|download|accessed).{0,80}cellmarker" -- . ':(exclude)analysis/redteam/revision' | cut -c1-260 | head -30
+[57 16:59:39] echo "=== DATA_SOURCES.md, lines 150 to 166"; sed -n '150,166p' DATA_SOURCES.md | cut -c1-700; echo "=== DATA_SOURCES.md: lines that name Lambert, a TF census or humantfs: $(grep -c -i -E 'lambert|humantfs|transcription factor census|TF census' DATA_SOURCES.md)"; echo "=== docs/declarations.txt, lines 70 to 80"; sed -n '70,80p' docs/declarations.txt | cut -c1-300; echo "=== DEPOSIT_MANIFEST.md, lines 20 to 40"; sed -n '20,40p' DEPOSIT_MANIFEST.md | cut -c1-600; echo "=== the marker file each script reads"; grep -n -E "cellmarker|CellMarker|read_csv|read_excel|\.xlsx|\.csv" scripts/cellmarker_35type_rerun.py scripts/cellmarker_background_validated.py | grep -i -E "cellmarker.*(csv|xlsx|path|=)|read_" | cut -c1-200 | head -24; echo "=== checksum and shape of the tracked marker file"; shasum -a 256 data/validation/cellmarker/cellmarker_human_filtered.csv | cut -c1-64; head -3 data/validation/cellmarker/cellmarker_human_filtered.csv; wc -l data/validation/cellmarker/cellmarker_human_filtered.csv; git log --format='%h %ad %s' --date=short -- data/validation/cellmarker/cellmarker_human_filtered.csv | head -3; echo "=== the three texts: lines that name CellMarker, Lambert or the census site"; grep -n -o -i -E ".{70}(cellmarker|lambert|humantfs).{90}" docs/submission/plosone/manuscript_combined.txt docs/submission/plosone/S1_Text.txt docs/submission/plosone/S2_Text.txt | cut -c1-330
+[58 17:00:12] for f in data/validation/cellmarker/cellmarker_human_filtered.csv analysis/redteam/gate3/r5c_tf_list_lambert2018.csv analysis/redteam/gate3/r5c_tf_genes_by_dataset.json analysis/conserved_contribution/block2_w3_tfcensus.py analysis/conserved_contribution/DatabaseExtract_v_1.01.csv; do if git cat-file -e 5e77414:$f 2>/dev/null; then echo "in the deposited commit 5e77414: $f"; else echo "NOT in the deposited commit 5e77414: $f"; fi; done; git log -1 --format='%h %ad %s' --date=short 5e77414 | cut -c1-110; git log --format='%h %ad %s' --date=short --diff-filter=A -- analysis/redteam/gate3/r5c_tf_list_lambert2018.csv analysis/conserved_contribution/block2_w3_tfcensus.py | cut -c1-130; echo "=== dates recorded for the census download"; grep -n -i -E "2026-0[89]-[0-9]{2}|download|fetched|accessed" analysis/redteam/gate3/FEASIBILITY.md | sed -n '1,12p' | cut -c1-200; grep -n -i -E "tf_names|DatabaseExtract|humantfs|lambert" analysis/redteam/gate3/RESULTS_gate3.md analysis/redteam/gate3/IMPLEMENTATION_NOTES.md 2>/dev/null | cut -c1-220 | head -8; echo "=== SCOPE.md and CROSSWALK.md on CellMarker"; grep -n -i "cellmarker" SCOPE.md CROSSWALK.md | cut -c1-260 | head -8; echo "=== other copies of the marker file under the home folder, by name"; find ~ -maxdepth 8 -name "cellmarker_human_filtered.csv" -not -path "*/Library/*" 2>/dev/null | sed "s#$HOME#~#"; shasum -a 256 ~/cellwarp/data/validation/cellmarker/cellmarker_human_filtered.csv 2>/dev/null | cut -c1-64; echo "=== availability statement of the manuscript"; grep -n -i -E "data availab|availability|zenodo" docs/submission/plosone/manuscript_combined.txt | cut -c1-400 | head -6
+[59 17:00:29] sed -n '196p' docs/submission/plosone/manuscript_combined.txt | fold -w 230; echo; echo "reference list: entries $(grep -c -E '^[0-9]+\. ' docs/submission/plosone/manuscript_combined.txt); naming Lambert, CellMarker or Hu C: $(grep -E '^[0-9]+\. ' docs/submission/plosone/manuscript_combined.txt | grep -c -i -E 'lambert|cellmarker|Hu C')"; grep -n -i -E "master|identity transcription factors|curated" docs/submission/plosone/manuscript_combined.txt | cut -c1-40 | head -12; grep -n -o -i -E ".{120}(seventy-three|73 (canonical|master|curated)).{160}" docs/submission/plosone/manuscript_combined.txt docs/submission/plosone/S1_Text.txt | cut -c1-420 | head -6
+[60 17:00:54] .venv/bin/python -I -B <S>/results_tables_closing.py
+[61 17:01:33] echo "=== tracked scripts that write or name the marker subset"; git grep -n -E "cellmarker_human_filtered" -- '*.py' '*.sh' '*.md' ':(exclude)analysis/redteam/revision' | cut -c1-190 | head -24; echo "=== a writer of the subset (to_csv near the name)"; git grep -n -E "to_csv\(.*cellmarker|cellmarker.*to_csv|Cell_marker|cell_marker_human|CellMarker.*xlsx" -- '*.py' | cut -c1-200 | head -8; echo "(end)"; shasum -a 256 ~/cellwarp_plans/cellwarp-selection-null/cellwarp/data/validation/cellmarker/cellmarker_human_filtered.csv | cut -c1-64; echo "CellMarker named in the three texts: $(cat docs/submission/plosone/manuscript_combined.txt docs/submission/plosone/S1_Text.txt docs/submission/plosone/S2_Text.txt | grep -c -i cellmarker)"; .venv/bin/python -I -B -c "
+import csv, collections
+r = list(csv.DictReader(open('data/validation/cellmarker/cellmarker_human_filtered.csv', encoding='utf-8')))
+print(len(r), 'rows |', len({x['gene_symbol'] for x in r if x['gene_symbol']}), 'unique symbols |', len({x['cell_type'] for x in r}), 'cell types | marker_source', dict(collections.Counter(x['marker_source'] for x in r)), '| cell_category', dict(collections.Counter(x['cell_category'] for x in r)))
+"; sed -n '2p' .gitignore; sed -n '37p' analysis/redteam/gate3/prep0_tf_list.py; sed -n '28p' analysis/conserved_contribution/gate_lib.py; grep -n "CELLMARKER_H" analysis/conserved_contribution/*.py analysis/conserved_contribution/donor_stability/*.py | cut -c1-150
+[62 17:06:17] .venv/bin/python -I -B <S>/review_closing.py
+[63 17:07:03] .venv/bin/python -I -B <S>/review_quotes_closing.py
+[64 17:07:12] .venv/bin/python -I -B -c "
+import re
+t = re.sub(r'\s+', ' ', open('analysis/redteam/revision/PLAN.md', encoding='utf-8').read())
+for q in ('it tests no claim of this paper (the ground of T62)', 'as F6 does for tests run after submission', 'One pass-rate row for the two', 'Do not substitute another input', 'read it where it is, through a mirrored code path'):
+    print(q in t, '|', q)
+b = re.sub(r'\s+', ' ', open('$HOME/.claude/paste-cache/261b6857938ab9e6.txt', encoding='utf-8').read())
+for q in ('Do not substitute another input without asking', 'read it where it is, through a mirrored code path if the script cannot be pointed at it', 'An input of RV23 is not on disk'):
+    print('brief:', q in b, '|', q)
+"
+[65 17:07:28] .venv/bin/python -I -B <S>/audit_closing.py
+NOTE entries 54 to 65. 54: the run of rv22_rv23_earlier_runs.py (9 checks, none failed). 55: the one function that differs between the two versions of block3_form_b.py (a message string), the census part of the record, and gate 3's note on the census source. 56: the commit of the record (5eb8f17), then the marker file, rows T34, T35 and T217, and where the repository names CellMarker. 57 to 59 and 61: the rest of lookup L8 (DATA_SOURCES.md, docs/declarations.txt, DEPOSIT_MANIFEST.md, the scripts that read the marker file, which files are in the deposited commit 5e77414, copies of the marker file in two other clones by name and checksum, the availability statement and the reference list, and a search for a script that makes the marker subset). 60: the numbers of the results file, printed by a scratch script. 62 to 64: the review before closing: the numbers of RESULTS_brief8_closing.md and of the notes against the result files (230 comparisons, none failed), and every quotation and line number of the three documents (43, of which three run over a line break in PLAN.md and are checked in entry 64 with three of the brief). 65: this session's own tool calls since the closing brief, from its transcript, to compare with these notes.
+NOTE outside the helper since the note before this one: LOOKUPS_brief8_closing.md, RESULTS_brief8_closing.md and IMPLEMENTATION_NOTES_brief8_closing.md were written with the file writer; RESULTS was then edited twice and the notes once with the file editor (three quotations made exact). Four scratch scripts were written with cat: <S>/results_tables_closing.py, <S>/review_closing.py, <S>/review_quotes_closing.py and <S>/audit_closing.py. A listing of this log's entries with the counter and the clock (grep, cat, date). One scripted correction of this log: the READ line near the top said 16:27; the transcript gives 16:24 for the three reads, and the line now says so. This note was appended with cat.
+NOTE what entry 65 showed. File reader: three calls, the three memory notes of the READ line. File writer: nine calls (the five scripts of this pass, one of them twice, and the three documents). File editor: nine calls before this note (three on rv22_tf_census_nulls.py, three on rv23_out_of_sample_selection.py, one on s13_inventory_closed.py, two on RESULTS_brief8_closing.md), and one more on the notes after it. Every shell command outside the helper is of a kind a note above names: the setup, the notes themselves, cat and grep of the output files of the background runs, listings of this log, scripted edits and scripted corrections, cp of two files into the scratch folder, and scratch scripts written with cat. None was a git command, and none wrote in the repository other than the edits named.
+[66 17:08:09] .venv/bin/python -m pytest 2>&1 | tail -1
+[67 17:08:12] .venv/bin/python reproduce/validate.py > <S>/validate_after_closing.txt 2>&1; echo "exit $?"; grep -n "passed |" <S>/validate_after_closing.txt | tail -1; md5sum -c reproduce/MANUSCRIPT_MD5 2>&1 | tail -3; echo "--- outside analysis/redteam/revision/ since 2f739b3: $(git diff --name-only 2f739b3 -- . ':(exclude)analysis/redteam/revision' | wc -l)"; echo "--- existing files modified since 5bebba1:"; git diff --diff-filter=M --numstat 5bebba1; echo "--- deleted or renamed since 5bebba1: $(git diff --diff-filter=DR --name-status 5bebba1 | wc -l)"; git diff --stat 5bebba1 | tail -1; git status --porcelain; git log --oneline cac0576~1..HEAD | cut -c1-90; date +%H:%M:%S
+[68 17:08:41] .venv/bin/python -I -B <S>/review_closing.py && .venv/bin/python -I -B <S>/review_quotes_closing.py | tail -3; wc -l analysis/redteam/revision/RESULTS_brief8_closing.md analysis/redteam/revision/IMPLEMENTATION_NOTES_brief8_closing.md analysis/redteam/revision/LOOKUPS_brief8_closing.md | head -3; git log --oneline -7 | cut -c1-60; git status --porcelain | wc -l
+NOTE entries 66 to 68. 66 and 67: the two checks after the last change to a script or a result file (195 passed; 232/232), the checksums of the three texts, and the checks on what changed (no tracked file outside the revision folder differs from 2f739b3; PLAN.md is the only existing file modified since 5bebba1, 69 insertions and no deletion; nothing deleted or renamed). 68: the two review scripts once more, after the closing section of the results file was written (230 comparisons, none failed; the three quotations reported as not found are the three of PLAN.md that run over a line break, checked in entry 64).
+NOTE outside the helper since the note before this one: the closing section of RESULTS_brief8_closing.md was written by a small script run with '.venv/bin/python -I -B -' (it replaced a placeholder), followed by a grep for leftover placeholders in the three documents; the counter and the clock were read (cat, date); <S>/post_commit_closing.sh was written with cat; and this block was appended by a script run with '.venv/bin/python -I -B -', which read the helper's counter (68) before citing it.
+NOTE closing. Commits so far: cac0576 (PLAN.md alone), 344bd88 (RV22), d720815 (RV23), 734791d (the closed table), 0cafad1 (the list of stale values), 5eb8f17 (the record of the August files). The closing commit (the results, the lookup, the notes, this log) is the next entry, 69, which the helper writes here before it runs. After it the script <S>/post_commit_closing.sh is run once, without the helper. Its text, in full:
+    | #!/bin/bash
+    | # post_commit_closing.sh: the commands that follow the closing commit of the closing pass of brief 8. Its text is
+    | # given in full in the closing note of COMMANDS_brief8_closing.log; it is run once, without the helper.
+    | S=<S>
+    | Z=revision_brief8_closing_for_adviser.zip
+    | cd /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam || exit 1
+    | rm -f "$S/$Z"
+    | zip -r -X -q "$S/$Z" revision -x '*.DS_Store'
+    | cd /Users/raxraja/cellwarpnext/cellwarp || exit 1
+    | unzip -Z1 "$S/$Z" | grep -v '/$' | sed 's#^#analysis/redteam/#' | sort > "$S/zip_list.txt"
+    | git ls-files analysis/redteam/revision | sort > "$S/git_list.txt"
+    | wc -l < "$S/zip_list.txt"; wc -l < "$S/git_list.txt"
+    | diff "$S/zip_list.txt" "$S/git_list.txt" && echo "zip file list = tracked files of analysis/redteam/revision"
+    | ls -la ~/Downloads/"$Z" 2>/dev/null
+    | mv -f "$S/$Z" ~/Downloads/"$Z"
+    | .venv/bin/python -m pytest 2>&1 | tail -1
+    | .venv/bin/python reproduce/validate.py > "$S/validate_final_closing.txt" 2>&1; echo "validate exit $?"
+    | grep -n "passed |" "$S/validate_final_closing.txt" | tail -1
+    | md5sum -c reproduce/MANUSCRIPT_MD5
+    | git status --porcelain --ignored analysis/redteam/revision
+    | git status -sb; git status --porcelain; git stash list | wc -l
+    | git rev-parse HEAD; git log --oneline -8 | cut -c1-100
+    | git diff --stat 5bebba1 | cat
+    | git diff --diff-filter=M --numstat 5bebba1
+    | git diff --name-only 2f739b3 -- . ':(exclude)analysis/redteam/revision' | wc -l
+    | ls -la ~/Downloads/"$Z"; shasum -a 256 ~/Downloads/"$Z"; unzip -tq ~/Downloads/"$Z" | tail -1
+    | date +%H:%M:%S
+  Then the send-back text is written to <S>/brief8_closing_send_back.txt with the file writer, copied with cp to ~/Downloads/revision_brief8_closing_for_adviser.txt (beside the zip), and shown with 'open -R'. Last, one of this session's own memory notes (outside the repository) is read and edited with the file tools. Nothing else follows.
+  No push, no tag, no rebase. No git command in ~/cellwarp. The basal-ganglia repository was not touched. Four untracked files stay in analysis/conserved_contribution/, as ground rule 4 says. The zips of the earlier passes in ~/Downloads are left where they are.
+[69 17:09:08] git add analysis/redteam/revision/RESULTS_brief8_closing.md analysis/redteam/revision/LOOKUPS_brief8_closing.md analysis/redteam/revision/IMPLEMENTATION_NOTES_brief8_closing.md && git add -f analysis/redteam/revision/COMMANDS_brief8_closing.log && git status --porcelain && git commit -q -m "Revision brief 8, closing pass: results, lookup, notes and command log" && git log --oneline -1 | cut -c1-100 && git status --porcelain | wc -l
