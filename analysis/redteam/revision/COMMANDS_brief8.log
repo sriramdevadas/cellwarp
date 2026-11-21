@@ -1961,7 +1961,8 @@ for k,v in c.items(): print('%3d  %s' % (v,k))
 #
 # NOTE: the commands that follow the closing commit are not in this file, so that the committed log is the final one.
 #   They are, in order:
-#   (1) the closing commit itself is the last entry above this line's block, logged before it ran;
+#   (1) the closing commit (5368dbd) is the entry that follows this block, logged before it ran; a second commit,
+#       made without the helper, changes this one line only (it first said that entry was above the block);
 #   (2) cd /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam && zip -r -X -q <S>/revision_brief8_for_adviser.zip revision -x '*.DS_Store'
 #       then a diff of the zip's file list against 'git ls-files analysis/redteam/revision', and
 #       mv <S>/revision_brief8_for_adviser.zip ~/Downloads/ (only if no file of that name is there);
