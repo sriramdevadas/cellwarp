@@ -389,3 +389,150 @@ Sun2023 and CellHint count, PanSci and pan-Census do not, so **k = 2** under eit
 **RV18: gate passed (the same function returns V3's 0.668, 0.038 and 0.761 with their intervals; the covariate table equals V3's). Pan-Census, n = 22: unadjusted +0.631 [+0.260, +0.839]; adjusted +0.327 [−0.178, +0.696] with V3's covariates as they are (reading A) and +0.372 [−0.128, +0.721] with the smaller of the four cell counts (reading B). Both intervals include zero. Branch: the agreement holds after adjustment on 2 of the four pairs (Sun2023 and CellHint), under both readings. The rule gives one count and two values for the pan-Census row; which of the two the manuscript gives is for the adviser to say. No other wording follows from this test.**
 
 ---
+
+## RV17: variance components of the Procrustes-residual ranking, with the corrected columns
+
+Script `rv17_variance_components_corrected.py`, output `rv17_variance_components_corrected.json`. Tracked result
+files and RV10's corrected residuals; no network. Run time 223 s (two runs of 1f and V5: 112 s on the deposited
+columns, 111 s with the corrected column).
+
+**The gate passes: with the deposited columns the same code returns every stored value of 1f and V5. Only the
+pan-Census column changes. The intraclass correlation is still 0.000; its interval is [0.000, 0.087].**
+
+### Rule (quoted from PLAN.md)
+
+> Data. The inputs of tests 1f and V5, with the pan-Census column replaced by the corrected
+> matched-n ranks of RV10 and the mouse lemur column, if it enters either test, by those of RV11.
+> Nothing else changes: the same types, statistics and code, imported or mirrored.
+> Gate. With the deposited columns the same code returns the stored 1f and V5 values. If not, stop.
+> Reading rule (fixed). The recomputed values replace the old ones wherever the manuscript quotes
+> them: the intraclass correlation with its interval, Kendall's W with its p, the top-set overlap
+> p, and the count of atlases in which the consensus is no better than the median single atlas.
+> The sentence "cell type accounts for none of the variance in rank" stays if the intraclass
+> correlation rounds to 0.00. If it is positive and the upper end of its interval is below 0.25,
+> the text says "little of the variance" and gives the value and interval. Otherwise the text
+> gives the value and interval with no such phrase.
+
+### Which columns enter, and which changed
+
+Test 1f reads five human-mouse comparisons, each with the per-type residual magnitudes of its own Procrustes run.
+Its docstring says "Macaque and mouse lemur are excluded (different species pairs)". V5 reads no data file of its
+own: it takes 1f's result (the z-table and the statistics) and adds one statistic, Kendall's W over all 17 types.
+So the same five columns enter both tests.
+
+| Column | Types | File and field read by 1f | Changed in this test |
+|---|---:|---|---|
+| primary | 35 | `output/phase2/scaled_35types/residuals_ranked.csv`, `residual_magnitude` | no |
+| Sun2023 | 15 | `output/validation/sun2023_replication_expanded/ranking_comparison.csv`, `sun2023_residual` | no |
+| PanSci | 16 | `output/validation/pansci_replication/ranking_comparison.csv`, `pansci_residual` | no |
+| CellHint level 0 | 15 | `analysis/harmonized_replication/harmonized_residuals_cellhint_level0.csv`, `residual_magnitude` | no |
+| pan-Census | 22 | `analysis/census_replication/replication_residuals.csv`, `residual_magnitude` | **yes**: replaced by RV10's corrected residuals |
+
+- **Mouse lemur enters neither test,** so RV11's corrected residuals are not used here.
+- **The replacement.** 1f takes residual magnitudes and derives z-scores and ranks from them itself, so the
+  corrected column is RV10's corrected per-type residuals of the pan-Census pair on its 22 types; their ranks are
+  RV10's corrected ranks. PLAN.md calls them "the corrected matched-n ranks of RV10": the column is the pan-Census
+  run's own, at its own n of 22, as in 1f.
+- All 22 residuals changed and 15 of the 22 ranks; the Spearman correlation between the deposited and the
+  corrected column is 0.94. Sixteen of the 22 types are in 1f's 17-type analysis set. The other four columns are
+  the deposited ones, unchanged.
+
+### How it was computed
+
+- **Imported and called unchanged** from `analysis/redteam/gate1/test1f_atlas_variance.py`: `load`,
+  `master_table_check`, `icc_mixedlm`, `icc1_anova`, `boot_icc`, `kendall_w` and the constants (seed 42, 2,000
+  bootstrap resamples, 10,000 permutations, three optimizers). From
+  `analysis/redteam/gate1/followup/v5_1f_statistics.py`: `w_incomplete` and its constants.
+- **Mirrored,** because each `main()` writes its JSON beside the deposited script: 1f `main()` lines 154 to 235
+  and V5 `main()` lines 41 to 75, line for line, with the columns (for 1f) and the 1f result (for V5) handed in.
+  V5 receives the 1f result as the script stores it (the z-table rounded to four decimals).
+- The same types, statistics and code: the 17-type analysis set, the 12-type complete block and the per-atlas
+  type counts are identical in the two runs.
+
+### Gate: passed
+
+With the deposited columns the rerun was compared with every value in the two stored files.
+
+| Stored file | Numbers compared | Largest difference | Other fields that differ |
+|---|---:|---:|---|
+| `analysis/redteam/gate1/test1f_atlas_variance.json` | 245 | 0 | none |
+| `analysis/redteam/gate1/followup/v5_1f_statistics.json` | 34 | 0 | none |
+
+### Old and new values
+
+| Quantity | Old: deposited columns (stored 1f and V5, reproduced) | New: corrected pan-Census column |
+|---|---|---|
+| **ICC(type)**, REML, z scale, with the 95% bootstrap interval over types | **0.000 [0.000, 0.112]** | **0.000 [0.000, 0.087]** |
+| Variance components: type, atlas, residual | 0.000, 0.000, 0.846 | 0.000, 0.000, 0.816 |
+| Bootstrap resamples: completed, failed | 2,000, 0 | 2,000, 0 |
+| ANOVA ICC(1), cross-check | −0.037 | −0.063 |
+| ICC(type), rank/n scale (sensitivity) | 0.000 [0.000, 0.079] | 0.000 [0.000, 0.064] |
+| Sensitivity: statsmodels' default L-BFGS alone, z scale | point 0.076; interval [0.0010, 0.114]; below the REML maximum in 1,911 of 2,000 resamples | point 0.092; interval [0.0026, 0.119]; below the REML maximum in 1,952 of 2,000 resamples |
+| **Kendall's W**, complete block (12 types × 5 comparisons) | **W = 0.124**; χ² p = 0.81; **permutation p = 0.85** | **W = 0.103**; χ² p = 0.90; **permutation p = 0.92** |
+| Kendall's W, all 17 types (V5; incomplete block) | W = 0.153; mean pairwise Spearman −0.059 over 10 pairs; permutation p = 0.73 | W = 0.142; mean pairwise Spearman −0.072 over 10 pairs; permutation p = 0.79 |
+| **Top-set overlap** (top quartile, 4 per comparison; types in the top set of 3 or more) | observed 2 (hepatocyte, myeloid leukocyte); null mean 1.55 (SD 0.90); **permutation p = 0.51** | observed 1 (myeloid leukocyte); null mean 1.55 (SD 0.90); **permutation p = 0.89** |
+| **Atlases in which the consensus is no better than the median single atlas** | **4 of 5** | **4 of 5** |
+| Atlases in which the consensus beats the best single atlas | 0 of 5 | 0 of 5 |
+
+Bold marks the four quantities the rule names. Full precision is in the JSON; the new intraclass correlation is
+1.2e-09 (the variance attributed to type is 9.4e-10 against a residual variance of 0.816).
+
+Leave-one-atlas-out, old and new. "Consensus" is the correlation of the held-out comparison with the consensus of
+the others; "best" and "median" are over the single comparisons.
+
+| Held-out | n | Consensus: old, new | Best single: old, new | Median single: old, new | Beats best: old, new | At or below the median: old, new |
+|---|---:|---|---|---|---|---|
+| primary | 17 | −0.012, −0.049 | +0.238 (pan-Census), +0.212 (pan-Census) | +0.168, +0.168 | no, no | yes, yes |
+| Sun2023 | 15 | −0.089, −0.129 | +0.146 (primary), +0.146 (primary) | −0.026, −0.088 | no, no | yes, yes |
+| PanSci | 15 | −0.225, −0.261 | +0.189 (primary), +0.189 (primary) | −0.186, −0.149 | no, no | yes, yes |
+| CellHint level 0 | 15 | −0.136, −0.179 | +0.042 (Sun2023), +0.042 (Sun2023) | −0.131, −0.160 | no, no | yes, yes |
+| pan-Census | 16 | +0.215, +0.103 | +0.238 (primary), +0.212 (primary) | −0.066, −0.084 | no, no | no, no |
+
+The pan-Census column, deposited and corrected:
+
+| Type | In the 17-type analysis set | Residual: deposited | corrected | Rank (1 = largest): deposited | corrected | z within the column: deposited | corrected |
+|---|---|---:|---:|---:|---:|---:|---:|
+| B cell | yes | 9.532 | 8.493 | 12 | 17 | −0.494 | −0.622 |
+| CD4-positive, alpha-beta T cell | yes | 11.637 | 12.145 | 9 | 8 | −0.058 | +0.135 |
+| CD8-positive, alpha-beta T cell | yes | 11.409 | 12.392 | 10 | 7 | −0.106 | +0.186 |
+| T cell | yes | 11.169 | 10.229 | 11 | 11 | −0.155 | −0.262 |
+| basal cell | no | 6.210 | 5.997 | 22 | 22 | −1.180 | −1.139 |
+| endothelial cell | yes | 8.709 | 8.541 | 17 | 15 | −0.664 | −0.612 |
+| epithelial cell | yes | 9.284 | 9.101 | 13 | 13 | −0.545 | −0.496 |
+| fibroblast | yes | 9.041 | 8.887 | 15 | 14 | −0.595 | −0.540 |
+| fibroblast of cardiac tissue | no | 25.401 | 27.121 | 1 | 1 | +2.787 | +3.238 |
+| granulocyte | yes | 15.464 | 12.461 | 6 | 6 | +0.733 | +0.200 |
+| hepatocyte | yes | 16.218 | 12.103 | 5 | 9 | +0.889 | +0.126 |
+| macrophage | yes | 7.552 | 7.925 | 20 | 19 | −0.903 | −0.740 |
+| mature NK T cell | no | 17.258 | 18.192 | 4 | 2 | +1.104 | +1.388 |
+| mesenchymal stem cell | no | 9.169 | 8.524 | 14 | 16 | −0.569 | −0.616 |
+| monocyte | yes | 8.196 | 8.125 | 18 | 18 | −0.770 | −0.698 |
+| myeloid leukocyte | yes | 14.706 | 15.566 | 7 | 4 | +0.576 | +0.844 |
+| natural killer cell | yes | 8.731 | 9.693 | 16 | 12 | −0.659 | −0.373 |
+| neutrophil | yes | 18.500 | 17.106 | 2 | 3 | +1.360 | +1.163 |
+| pancreatic ductal cell | no | 17.848 | 14.998 | 3 | 5 | +1.226 | +0.726 |
+| plasma cell | yes | 12.090 | 10.968 | 8 | 10 | +0.035 | −0.109 |
+| smooth muscle cell | yes | 6.321 | 6.492 | 21 | 21 | −1.157 | −1.037 |
+| stromal cell | no | 7.790 | 7.812 | 19 | 20 | −0.854 | −0.763 |
+
+### Facts for the adviser (no rule reads them)
+
+1. **Top-set overlap fell from 2 types to 1.** The pan-Census top set was neutrophil, hepatocyte, granulocyte and
+   myeloid leukocyte; with the corrected column it is neutrophil, myeloid leukocyte, granulocyte and CD8-positive,
+   alpha-beta T cell. Hepatocyte is now in two top sets, not three. The other four top sets are unchanged.
+2. **Every statistic moved away from agreement:** the interval of the intraclass correlation narrowed towards zero
+   (upper end 0.112 to 0.087), both values of W fell, and every p rose.
+3. **The reading still depends on reaching the REML maximum,** as Gate 1 recorded. statsmodels' default optimizer
+   alone gives a point of 0.092 with an interval of [0.0026, 0.119]; it falls short of the REML maximum in 1,952
+   of 2,000 resamples. The value the rule reads is the REML maximum over the three optimizers, as registered in 1f.
+4. **1f's check against the deposited master table** reports identical ranks for four columns and, as expected,
+   not for the corrected pan-Census column: `analysis/cross_reference/master_ranking_table.csv` still holds the
+   deposited pan-Census ranks.
+5. In the leave-one-atlas-out table the consensus is at or below the median single atlas in the same four
+   held-out comparisons as before, and above it when pan-Census is held out (+0.103 against −0.084).
+
+### Verdict
+
+**RV17: gate passed (245 values of the stored 1f result and 34 of the stored V5 result reproduced with a largest difference of 0). The pan-Census column is the only one that changes; mouse lemur enters neither test. New values, which replace the old ones wherever the manuscript quotes them: intraclass correlation 0.000 with interval [0.000, 0.087] (old 0.000 [0.000, 0.112]); Kendall's W = 0.103, permutation p = 0.92 (old 0.124, p = 0.85), and over all 17 types W = 0.142, p = 0.79 (old 0.153, p = 0.73); top-set overlap p = 0.89 (old 0.51); the consensus is no better than the median single atlas in 4 of 5 atlases (old 4 of 5). Branch: first. The intraclass correlation rounds to 0.00, so the sentence "cell type accounts for none of the variance in rank" stays.**
+
+---
