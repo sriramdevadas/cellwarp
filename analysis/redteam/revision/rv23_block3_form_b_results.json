@@ -1,0 +1,1437 @@
+{
+  "config": {
+    "nperm": 2000,
+    "n_matched_draws": 100,
+    "n_splits_TIDF": 20,
+    "seed_matched": 7,
+    "n_genes": 16959,
+    "n_deposit_valid": 15940,
+    "n_human_donors": 24,
+    "n_mouse_donors": 44
+  },
+  "splits": [
+    {
+      "split": 0,
+      "n_human_A": 12,
+      "n_human_B": 12,
+      "n_mouse_A": 22,
+      "n_mouse_B": 22,
+      "n_types_A": 34,
+      "n_types_B": 35,
+      "n_types_frame_A": 34,
+      "n_types_frame_B": 35,
+      "n_universe": 15901,
+      "spearman_CA_CB": 0.8177387665710694,
+      "select_A_eval_B": {
+        "T top-quartile by C_A (OUT-of-sample)": {
+          "n_genes": 3976,
+          "obs": 39.55707705072686,
+          "null_median": 84.17131378604688,
+          "ratio": 0.4699591258760209,
+          "sec": 0.25
+        },
+        "I top-quartile by C_B (IN-sample)": {
+          "n_genes": 3976,
+          "obs": 37.77583042792301,
+          "null_median": 84.06812956151984,
+          "ratio": 0.4493478161694939,
+          "sec": 0.23
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15901,
+          "obs": 68.39871144052645,
+          "null_median": 116.5211519214885,
+          "ratio": 0.5870068250493545,
+          "sec": 0.29
+        },
+        "D bottom-quartile by C_A (divergent)": {
+          "n_genes": 3976,
+          "obs": 27.78723646106217,
+          "null_median": 37.594737729365576,
+          "ratio": 0.7391256899062584,
+          "sec": 0.23
+        },
+        "M expr-matched random (published sampler)": {
+          "n_draws": 100,
+          "n_genes": 3976,
+          "mean": 0.5926354573488369,
+          "sd": 0.013851237392978326,
+          "p5": 0.5723215952548635,
+          "p50": 0.5913992099308863,
+          "p95": 0.6165476398854403,
+          "min": 0.5618799381427743,
+          "max": 0.6301784976173045,
+          "ratios": [
+            0.5993533643164325,
+            0.596495379404092,
+            0.5928648336068432,
+            0.5911487361858137,
+            0.5883199156380962,
+            0.601663374320521,
+            0.5986189527244853,
+            0.5980549216992541,
+            0.5718633684380866,
+            0.5803811310524134,
+            0.5718743724611666,
+            0.6012410101302458,
+            0.5931758407993784,
+            0.6165796557414963,
+            0.6013284092633898,
+            0.5859443304418555,
+            0.5922875244499822,
+            0.5970244981350025,
+            0.5804837034767323,
+            0.58380830677979,
+            0.6013459530137112,
+            0.5652577900632083,
+            0.6122219765378473,
+            0.5724167213458138,
+            0.6058489206052222,
+            0.5958555345903754,
+            0.6301784976173045,
+            0.6038337830617628,
+            0.5783806824440476,
+            0.6034505763302895,
+            0.5760305429379136,
+            0.5894335617049486,
+            0.6036123015326814,
+            0.5618799381427743,
+            0.6122576163880192,
+            0.5776299976274122,
+            0.6150159359339921,
+            0.5897154444709345,
+            0.5882472560491353,
+            0.5878596400904317,
+            0.5965893434543276,
+            0.5776285316929802,
+            0.5975152614943419,
+            0.5936683013262936,
+            0.5901465478373557,
+            0.5982353157468971,
+            0.6106304294566562,
+            0.5937907822365007,
+            0.5789892128608055,
+            0.5887142340312564,
+            0.6205185897105281,
+            0.5882663098610472,
+            0.576781144346542,
+            0.572345133296637,
+            0.5905650532869681,
+            0.5842251913576473,
+            0.6106503269141099,
+            0.5891795685309408,
+            0.575767054674938,
+            0.5814204472647496,
+            0.5797372755367394,
+            0.5868710955807943,
+            0.5791931666274889,
+            0.6092804620482152,
+            0.5809118411905463,
+            0.5761974100840782,
+            0.5862700864592073,
+            0.5913180196040824,
+            0.5852653358998515,
+            0.5915874416691993,
+            0.613845843946028,
+            0.5782869274504329,
+            0.582406493486134,
+            0.6181333834394952,
+            0.6127493976903249,
+            0.5965767417613004,
+            0.5742367619083393,
+            0.607049213372525,
+            0.579612333911506,
+            0.5917246081208725,
+            0.5787807021038714,
+            0.6132013695504571,
+            0.5876872221749435,
+            0.5920940217209578,
+            0.5908819550794723,
+            0.601722813994318,
+            0.5702723304428011,
+            0.6020897609744421,
+            0.6147584685860541,
+            0.5823736537519834,
+            0.5840077691700881,
+            0.6165459548403847,
+            0.5809674893494308,
+            0.5914804002576903,
+            0.5941527984665316,
+            0.601634120275443,
+            0.6026953788390612,
+            0.5899535316040848,
+            0.5966561970378423,
+            0.62172487794225
+          ],
+          "sec": 27.13
+        }
+      },
+      "select_B_eval_A": {
+        "T top-quartile by C_B (OUT-of-sample)": {
+          "n_genes": 3976,
+          "obs": 31.707032437686703,
+          "null_median": 83.51339384228507,
+          "ratio": 0.37966403925058284,
+          "sec": 0.2
+        },
+        "I top-quartile by C_A (IN-sample)": {
+          "n_genes": 3976,
+          "obs": 32.341746482540216,
+          "null_median": 83.79323843914258,
+          "ratio": 0.38597083827986195,
+          "sec": 0.2
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15901,
+          "obs": 61.41286663860614,
+          "null_median": 115.44124407092163,
+          "ratio": 0.5319837561770989,
+          "sec": 0.25
+        },
+        "D bottom-quartile by C_B (divergent)": {
+          "n_genes": 3976,
+          "obs": 25.277265627690685,
+          "null_median": 35.78512082941661,
+          "ratio": 0.7063624501419007,
+          "sec": 0.19
+        },
+        "M expr-matched random (published sampler)": {
+          "n_draws": 100,
+          "n_genes": 3976,
+          "mean": 0.5444946025291894,
+          "sd": 0.013294604150059255,
+          "p5": 0.5221053101515778,
+          "p50": 0.5456629130957931,
+          "p95": 0.5652793529372152,
+          "min": 0.5082505862825448,
+          "max": 0.5724442426706531,
+          "ratios": [
+            0.5518094789690635,
+            0.5456231506244734,
+            0.5680892055467766,
+            0.5525439871200792,
+            0.5358244371361975,
+            0.5221186285804631,
+            0.5281409058106148,
+            0.5420399435809079,
+            0.5352440966963152,
+            0.5263876967250144,
+            0.5449517950283841,
+            0.5483355833590264,
+            0.5565807078071112,
+            0.5436828770818155,
+            0.5624887701805529,
+            0.5466648558779865,
+            0.5276981326667228,
+            0.5457488236935741,
+            0.5487186423153227,
+            0.5361672847967748,
+            0.5407671849121187,
+            0.5509091135098688,
+            0.515071449924165,
+            0.5368318953184998,
+            0.5615756576981017,
+            0.5495072878446247,
+            0.565646812327222,
+            0.5436748616590471,
+            0.5546134337560255,
+            0.5431097407173673,
+            0.5205977944165695,
+            0.5258489534859234,
+            0.5480378567776496,
+            0.5618319066101738,
+            0.554702182308966,
+            0.5567982000852242,
+            0.537542995906797,
+            0.5601309078148506,
+            0.5485204347090358,
+            0.5667585773543816,
+            0.5226354101816495,
+            0.5513295819250923,
+            0.5298073596382484,
+            0.521852260002757,
+            0.536790895905375,
+            0.5434672268574215,
+            0.5536194804551864,
+            0.553780297296495,
+            0.5724442426706531,
+            0.5256550712655397,
+            0.5382714641961577,
+            0.5469510831822328,
+            0.5652600129693202,
+            0.5566586887340089,
+            0.548177575059797,
+            0.5327359683744098,
+            0.5449429759936021,
+            0.5457026755671128,
+            0.5470253685050375,
+            0.551890335937222,
+            0.5611596998797208,
+            0.5474745210554552,
+            0.5328991982196015,
+            0.5386435304716042,
+            0.5401693683955419,
+            0.5437398512522991,
+            0.5606268979775975,
+            0.5270329978118244,
+            0.5672200175934208,
+            0.5268246843566866,
+            0.5368751552421092,
+            0.5504679989655565,
+            0.5246644691633975,
+            0.562256968787012,
+            0.5315730747449878,
+            0.5291948221820634,
+            0.5537135395154353,
+            0.551023572206012,
+            0.5605212261345672,
+            0.5082505862825448,
+            0.5195522126206822,
+            0.5429145435532109,
+            0.5496421715159407,
+            0.5437713485937161,
+            0.5342586355089943,
+            0.5512928513844637,
+            0.5378555863518064,
+            0.539450346442361,
+            0.5380243463547081,
+            0.535424639408652,
+            0.5622865826625658,
+            0.5482252384839068,
+            0.5626142266802792,
+            0.5609570669631625,
+            0.5342150542243405,
+            0.5516018387794475,
+            0.5336603157174045,
+            0.5547218176736345,
+            0.5495006207545905,
+            0.5448244035565136
+          ],
+          "sec": 20.97
+        }
+      }
+    },
+    {
+      "split": 1,
+      "n_human_A": 12,
+      "n_human_B": 12,
+      "n_mouse_A": 22,
+      "n_mouse_B": 22,
+      "n_types_A": 34,
+      "n_types_B": 34,
+      "n_types_frame_A": 34,
+      "n_types_frame_B": 34,
+      "n_universe": 15887,
+      "spearman_CA_CB": 0.8114049631204262,
+      "select_A_eval_B": {
+        "T top-quartile by C_A (OUT-of-sample)": {
+          "n_genes": 3972,
+          "obs": 38.636356700097146,
+          "null_median": 83.92776646528955,
+          "ratio": 0.4603524950956033,
+          "sec": 0.2
+        },
+        "I top-quartile by C_B (IN-sample)": {
+          "n_genes": 3972,
+          "obs": 35.03037312456207,
+          "null_median": 81.98629647119604,
+          "ratio": 0.42727107617148147,
+          "sec": 0.2
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15887,
+          "obs": 66.63577792233397,
+          "null_median": 115.30934639288984,
+          "ratio": 0.5778870491147181,
+          "sec": 0.25
+        }
+      },
+      "select_B_eval_A": {
+        "T top-quartile by C_B (OUT-of-sample)": {
+          "n_genes": 3972,
+          "obs": 32.58009660420252,
+          "null_median": 82.89654497591005,
+          "ratio": 0.3930211640746955,
+          "sec": 0.21
+        },
+        "I top-quartile by C_A (IN-sample)": {
+          "n_genes": 3972,
+          "obs": 34.48463419879149,
+          "null_median": 84.8902450063303,
+          "ratio": 0.4062261122726169,
+          "sec": 0.21
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15887,
+          "obs": 61.16287935321154,
+          "null_median": 116.23609637965608,
+          "ratio": 0.5261952290056122,
+          "sec": 0.26
+        }
+      }
+    },
+    {
+      "split": 2,
+      "n_human_A": 12,
+      "n_human_B": 12,
+      "n_mouse_A": 22,
+      "n_mouse_B": 22,
+      "n_types_A": 35,
+      "n_types_B": 33,
+      "n_types_frame_A": 35,
+      "n_types_frame_B": 33,
+      "n_universe": 15890,
+      "spearman_CA_CB": 0.8044980331571819,
+      "select_A_eval_B": {
+        "T top-quartile by C_A (OUT-of-sample)": {
+          "n_genes": 3973,
+          "obs": 33.57559137838663,
+          "null_median": 80.93378654174059,
+          "ratio": 0.4148525951034114,
+          "sec": 0.2
+        },
+        "I top-quartile by C_B (IN-sample)": {
+          "n_genes": 3973,
+          "obs": 35.76978728052675,
+          "null_median": 82.84574853577405,
+          "ratio": 0.4317637043870853,
+          "sec": 0.19
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15890,
+          "obs": 58.83679904985203,
+          "null_median": 113.10182620471095,
+          "ratio": 0.520210866828615,
+          "sec": 0.22
+        }
+      },
+      "select_B_eval_A": {
+        "T top-quartile by C_B (OUT-of-sample)": {
+          "n_genes": 3973,
+          "obs": 37.79687255181301,
+          "null_median": 84.48451129415753,
+          "ratio": 0.447382271292452,
+          "sec": 0.21
+        },
+        "I top-quartile by C_A (IN-sample)": {
+          "n_genes": 3973,
+          "obs": 33.16879269624627,
+          "null_median": 84.36304716039606,
+          "ratio": 0.3931673145137086,
+          "sec": 0.21
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15890,
+          "obs": 62.705182388489014,
+          "null_median": 116.06360958254481,
+          "ratio": 0.5402656578924756,
+          "sec": 0.27
+        }
+      }
+    },
+    {
+      "split": 3,
+      "n_human_A": 12,
+      "n_human_B": 12,
+      "n_mouse_A": 22,
+      "n_mouse_B": 22,
+      "n_types_A": 34,
+      "n_types_B": 34,
+      "n_types_frame_A": 34,
+      "n_types_frame_B": 34,
+      "n_universe": 15900,
+      "spearman_CA_CB": 0.8049018106953162,
+      "select_A_eval_B": {
+        "T top-quartile by C_A (OUT-of-sample)": {
+          "n_genes": 3975,
+          "obs": 34.51367190767162,
+          "null_median": 80.48908060997545,
+          "ratio": 0.42879943025953954,
+          "sec": 0.21
+        },
+        "I top-quartile by C_B (IN-sample)": {
+          "n_genes": 3975,
+          "obs": 35.95865747234315,
+          "null_median": 82.70973908235561,
+          "ratio": 0.43475723501604147,
+          "sec": 0.2
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15900,
+          "obs": 63.27564530023051,
+          "null_median": 114.50138150499842,
+          "ratio": 0.5526190554955731,
+          "sec": 0.25
+        }
+      },
+      "select_B_eval_A": {
+        "T top-quartile by C_B (OUT-of-sample)": {
+          "n_genes": 3975,
+          "obs": 37.02255096930068,
+          "null_median": 85.96921632719928,
+          "ratio": 0.43064892936086174,
+          "sec": 0.21
+        },
+        "I top-quartile by C_A (IN-sample)": {
+          "n_genes": 3975,
+          "obs": 32.57612431069186,
+          "null_median": 84.43656716224295,
+          "ratio": 0.38580588251648806,
+          "sec": 0.2
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15900,
+          "obs": 65.04331556859103,
+          "null_median": 117.79421314568927,
+          "ratio": 0.5521775122190823,
+          "sec": 0.24
+        }
+      }
+    },
+    {
+      "split": 4,
+      "n_human_A": 12,
+      "n_human_B": 12,
+      "n_mouse_A": 22,
+      "n_mouse_B": 22,
+      "n_types_A": 34,
+      "n_types_B": 35,
+      "n_types_frame_A": 34,
+      "n_types_frame_B": 35,
+      "n_universe": 15911,
+      "spearman_CA_CB": 0.7938714314490317,
+      "select_A_eval_B": {
+        "T top-quartile by C_A (OUT-of-sample)": {
+          "n_genes": 3978,
+          "obs": 35.50152783010534,
+          "null_median": 85.82334559436728,
+          "ratio": 0.41365816706678654,
+          "sec": 0.21
+        },
+        "I top-quartile by C_B (IN-sample)": {
+          "n_genes": 3978,
+          "obs": 34.98084797866457,
+          "null_median": 86.25085340089589,
+          "ratio": 0.4055710361041045,
+          "sec": 0.2
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15911,
+          "obs": 63.43033578690222,
+          "null_median": 118.04237666464917,
+          "ratio": 0.5373522422977279,
+          "sec": 0.26
+        }
+      },
+      "select_B_eval_A": {
+        "T top-quartile by C_B (OUT-of-sample)": {
+          "n_genes": 3978,
+          "obs": 38.057691007366394,
+          "null_median": 82.68656528647094,
+          "ratio": 0.46026450458443874,
+          "sec": 0.21
+        },
+        "I top-quartile by C_A (IN-sample)": {
+          "n_genes": 3978,
+          "obs": 36.20940578608134,
+          "null_median": 82.89716554556335,
+          "ratio": 0.4367990817029722,
+          "sec": 0.21
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15911,
+          "obs": 63.98062736042381,
+          "null_median": 115.83493357370052,
+          "ratio": 0.5523431091684948,
+          "sec": 0.26
+        }
+      }
+    },
+    {
+      "split": 5,
+      "n_human_A": 12,
+      "n_human_B": 12,
+      "n_mouse_A": 22,
+      "n_mouse_B": 22,
+      "n_types_A": 35,
+      "n_types_B": 35,
+      "n_types_frame_A": 35,
+      "n_types_frame_B": 35,
+      "n_universe": 15905,
+      "spearman_CA_CB": 0.82725495691464,
+      "select_A_eval_B": {
+        "T top-quartile by C_A (OUT-of-sample)": {
+          "n_genes": 3977,
+          "obs": 36.74203063739055,
+          "null_median": 83.79692417399428,
+          "ratio": 0.4384651465380772,
+          "sec": 0.21
+        },
+        "I top-quartile by C_B (IN-sample)": {
+          "n_genes": 3977,
+          "obs": 35.129354795788146,
+          "null_median": 83.53493134762363,
+          "ratio": 0.42053490951707706,
+          "sec": 0.21
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15905,
+          "obs": 66.3184506924054,
+          "null_median": 117.1164433070878,
+          "ratio": 0.5662607983962903,
+          "sec": 0.26
+        }
+      },
+      "select_B_eval_A": {
+        "T top-quartile by C_B (OUT-of-sample)": {
+          "n_genes": 3977,
+          "obs": 36.15610376978443,
+          "null_median": 85.20037648477478,
+          "ratio": 0.424365539936851,
+          "sec": 0.25
+        },
+        "I top-quartile by C_A (IN-sample)": {
+          "n_genes": 3977,
+          "obs": 36.05944612089023,
+          "null_median": 85.37108670517459,
+          "ratio": 0.42238476178029677,
+          "sec": 0.23
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15905,
+          "obs": 67.18149935510071,
+          "null_median": 118.01093256085346,
+          "ratio": 0.5692819969917442,
+          "sec": 0.29
+        }
+      }
+    },
+    {
+      "split": 6,
+      "n_human_A": 12,
+      "n_human_B": 12,
+      "n_mouse_A": 22,
+      "n_mouse_B": 22,
+      "n_types_A": 34,
+      "n_types_B": 34,
+      "n_types_frame_A": 34,
+      "n_types_frame_B": 34,
+      "n_universe": 15893,
+      "spearman_CA_CB": 0.7689468929526969,
+      "select_A_eval_B": {
+        "T top-quartile by C_A (OUT-of-sample)": {
+          "n_genes": 3974,
+          "obs": 45.12817834516141,
+          "null_median": 82.83156310235492,
+          "ratio": 0.544818625351746,
+          "sec": 0.21
+        },
+        "I top-quartile by C_B (IN-sample)": {
+          "n_genes": 3974,
+          "obs": 40.385652996503055,
+          "null_median": 82.2477375339381,
+          "ratio": 0.4910244853828181,
+          "sec": 0.21
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15893,
+          "obs": 76.69617347437998,
+          "null_median": 120.14442482897442,
+          "ratio": 0.6383664792066462,
+          "sec": 0.26
+        }
+      },
+      "select_B_eval_A": {
+        "T top-quartile by C_B (OUT-of-sample)": {
+          "n_genes": 3974,
+          "obs": 33.264022964008234,
+          "null_median": 83.92807470222412,
+          "ratio": 0.39633964060332155,
+          "sec": 0.2
+        },
+        "I top-quartile by C_A (IN-sample)": {
+          "n_genes": 3974,
+          "obs": 35.08803380066265,
+          "null_median": 84.95122497387021,
+          "ratio": 0.4130374083652735,
+          "sec": 0.2
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15893,
+          "obs": 61.53719701412122,
+          "null_median": 116.40845164142377,
+          "ratio": 0.5286316942319272,
+          "sec": 0.25
+        }
+      }
+    },
+    {
+      "split": 7,
+      "n_human_A": 12,
+      "n_human_B": 12,
+      "n_mouse_A": 22,
+      "n_mouse_B": 22,
+      "n_types_A": 34,
+      "n_types_B": 35,
+      "n_types_frame_A": 34,
+      "n_types_frame_B": 35,
+      "n_universe": 15883,
+      "spearman_CA_CB": 0.7949770225608431,
+      "select_A_eval_B": {
+        "T top-quartile by C_A (OUT-of-sample)": {
+          "n_genes": 3971,
+          "obs": 34.86403658491404,
+          "null_median": 84.56583207419607,
+          "ratio": 0.41227095778263206,
+          "sec": 0.23
+        },
+        "I top-quartile by C_B (IN-sample)": {
+          "n_genes": 3971,
+          "obs": 33.591101680712846,
+          "null_median": 84.217411550028,
+          "ratio": 0.3988617206640053,
+          "sec": 0.21
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15883,
+          "obs": 61.71712731260286,
+          "null_median": 117.66486314669659,
+          "ratio": 0.524516203581167,
+          "sec": 0.26
+        }
+      },
+      "select_B_eval_A": {
+        "T top-quartile by C_B (OUT-of-sample)": {
+          "n_genes": 3971,
+          "obs": 38.40490440779628,
+          "null_median": 82.3756997770218,
+          "ratio": 0.4662164268316067,
+          "sec": 0.21
+        },
+        "I top-quartile by C_A (IN-sample)": {
+          "n_genes": 3971,
+          "obs": 36.83995638522261,
+          "null_median": 83.14723302950225,
+          "ratio": 0.4430689397944376,
+          "sec": 0.21
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15883,
+          "obs": 66.25458460872969,
+          "null_median": 113.93063016607977,
+          "ratio": 0.5815344347007348,
+          "sec": 0.27
+        }
+      }
+    },
+    {
+      "split": 8,
+      "n_human_A": 12,
+      "n_human_B": 12,
+      "n_mouse_A": 22,
+      "n_mouse_B": 22,
+      "n_types_A": 32,
+      "n_types_B": 35,
+      "n_types_frame_A": 32,
+      "n_types_frame_B": 35,
+      "n_universe": 15890,
+      "spearman_CA_CB": 0.763659822624541,
+      "select_A_eval_B": {
+        "T top-quartile by C_A (OUT-of-sample)": {
+          "n_genes": 3973,
+          "obs": 32.96700972757602,
+          "null_median": 85.68840278457702,
+          "ratio": 0.3847312898392561,
+          "sec": 0.21
+        },
+        "I top-quartile by C_B (IN-sample)": {
+          "n_genes": 3973,
+          "obs": 34.09851589944481,
+          "null_median": 86.90585066227649,
+          "ratio": 0.39236156875046924,
+          "sec": 0.21
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15890,
+          "obs": 61.315104604440734,
+          "null_median": 119.0001052440175,
+          "ratio": 0.5152525241781097,
+          "sec": 0.26
+        }
+      },
+      "select_B_eval_A": {
+        "T top-quartile by C_B (OUT-of-sample)": {
+          "n_genes": 3973,
+          "obs": 37.47683821114102,
+          "null_median": 77.10421780698057,
+          "ratio": 0.48605432072417815,
+          "sec": 0.2
+        },
+        "I top-quartile by C_A (IN-sample)": {
+          "n_genes": 3973,
+          "obs": 32.92486055486449,
+          "null_median": 75.82600157786493,
+          "ratio": 0.4342159664195704,
+          "sec": 0.21
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15890,
+          "obs": 65.64523247486554,
+          "null_median": 106.26509400423811,
+          "ratio": 0.6177497238392077,
+          "sec": 0.26
+        }
+      }
+    },
+    {
+      "split": 9,
+      "n_human_A": 12,
+      "n_human_B": 12,
+      "n_mouse_A": 22,
+      "n_mouse_B": 22,
+      "n_types_A": 35,
+      "n_types_B": 33,
+      "n_types_frame_A": 35,
+      "n_types_frame_B": 33,
+      "n_universe": 15897,
+      "spearman_CA_CB": 0.7648970867500648,
+      "select_A_eval_B": {
+        "T top-quartile by C_A (OUT-of-sample)": {
+          "n_genes": 3975,
+          "obs": 46.84426416137028,
+          "null_median": 80.98395894502023,
+          "ratio": 0.5784388016048057,
+          "sec": 0.21
+        },
+        "I top-quartile by C_B (IN-sample)": {
+          "n_genes": 3975,
+          "obs": 41.7947689712661,
+          "null_median": 79.20883236559285,
+          "ratio": 0.5276528857079975,
+          "sec": 0.2
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15897,
+          "obs": 79.49586603557346,
+          "null_median": 117.52143940472335,
+          "ratio": 0.6764371372427082,
+          "sec": 0.25
+        }
+      },
+      "select_B_eval_A": {
+        "T top-quartile by C_B (OUT-of-sample)": {
+          "n_genes": 3975,
+          "obs": 34.45693483524815,
+          "null_median": 83.76393899893925,
+          "ratio": 0.4113576229466059,
+          "sec": 0.24
+        },
+        "I top-quartile by C_A (IN-sample)": {
+          "n_genes": 3975,
+          "obs": 35.08696131206867,
+          "null_median": 86.54468385704027,
+          "ratio": 0.405420180054357,
+          "sec": 0.21
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15897,
+          "obs": 61.407521158802254,
+          "null_median": 118.21678287529981,
+          "ratio": 0.5194484206491863,
+          "sec": 0.26
+        }
+      }
+    },
+    {
+      "split": 10,
+      "n_human_A": 12,
+      "n_human_B": 12,
+      "n_mouse_A": 22,
+      "n_mouse_B": 22,
+      "n_types_A": 35,
+      "n_types_B": 33,
+      "n_types_frame_A": 35,
+      "n_types_frame_B": 33,
+      "n_universe": 15893,
+      "spearman_CA_CB": 0.7998574420101437,
+      "select_A_eval_B": {
+        "T top-quartile by C_A (OUT-of-sample)": {
+          "n_genes": 3974,
+          "obs": 32.25094254669555,
+          "null_median": 81.58217516228667,
+          "ratio": 0.39531849307205436,
+          "sec": 0.19
+        },
+        "I top-quartile by C_B (IN-sample)": {
+          "n_genes": 3974,
+          "obs": 31.67459500885466,
+          "null_median": 82.01277279323367,
+          "ratio": 0.38621538975046,
+          "sec": 0.19
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15893,
+          "obs": 58.83131088017251,
+          "null_median": 114.59186216294317,
+          "ratio": 0.5133986809335352,
+          "sec": 0.21
+        }
+      },
+      "select_B_eval_A": {
+        "T top-quartile by C_B (OUT-of-sample)": {
+          "n_genes": 3974,
+          "obs": 38.2086828598193,
+          "null_median": 82.99182185130192,
+          "ratio": 0.4603909398239088,
+          "sec": 0.23
+        },
+        "I top-quartile by C_A (IN-sample)": {
+          "n_genes": 3974,
+          "obs": 36.55861200659761,
+          "null_median": 83.88386941756596,
+          "ratio": 0.43582410134912,
+          "sec": 0.23
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15893,
+          "obs": 67.31449955756743,
+          "null_median": 115.88218506315569,
+          "ratio": 0.5808873859332311,
+          "sec": 0.29
+        }
+      }
+    },
+    {
+      "split": 11,
+      "n_human_A": 12,
+      "n_human_B": 12,
+      "n_mouse_A": 22,
+      "n_mouse_B": 22,
+      "n_types_A": 34,
+      "n_types_B": 34,
+      "n_types_frame_A": 34,
+      "n_types_frame_B": 34,
+      "n_universe": 15880,
+      "spearman_CA_CB": 0.7936146867001012,
+      "select_A_eval_B": {
+        "T top-quartile by C_A (OUT-of-sample)": {
+          "n_genes": 3970,
+          "obs": 34.796414565995924,
+          "null_median": 85.70032828474272,
+          "ratio": 0.40602428558247133,
+          "sec": 0.2
+        },
+        "I top-quartile by C_B (IN-sample)": {
+          "n_genes": 3970,
+          "obs": 33.31682095211461,
+          "null_median": 85.31166065326303,
+          "ratio": 0.39053068123390583,
+          "sec": 0.2
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15880,
+          "obs": 61.043312355050446,
+          "null_median": 117.2878328953048,
+          "ratio": 0.5204573300415554,
+          "sec": 0.25
+        }
+      },
+      "select_B_eval_A": {
+        "T top-quartile by C_B (OUT-of-sample)": {
+          "n_genes": 3970,
+          "obs": 35.548805670394664,
+          "null_median": 82.85751455325943,
+          "ratio": 0.42903538516768425,
+          "sec": 0.2
+        },
+        "I top-quartile by C_A (IN-sample)": {
+          "n_genes": 3970,
+          "obs": 35.11357331138708,
+          "null_median": 84.09927323684093,
+          "ratio": 0.41752528838745134,
+          "sec": 0.2
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15880,
+          "obs": 60.65299156528826,
+          "null_median": 113.24197276211653,
+          "ratio": 0.5356052185058616,
+          "sec": 0.26
+        }
+      }
+    },
+    {
+      "split": 12,
+      "n_human_A": 12,
+      "n_human_B": 12,
+      "n_mouse_A": 22,
+      "n_mouse_B": 22,
+      "n_types_A": 34,
+      "n_types_B": 34,
+      "n_types_frame_A": 34,
+      "n_types_frame_B": 34,
+      "n_universe": 15891,
+      "spearman_CA_CB": 0.7587483364243451,
+      "select_A_eval_B": {
+        "T top-quartile by C_A (OUT-of-sample)": {
+          "n_genes": 3973,
+          "obs": 37.04840616001353,
+          "null_median": 82.39108172191905,
+          "ratio": 0.4496652475695958,
+          "sec": 0.21
+        },
+        "I top-quartile by C_B (IN-sample)": {
+          "n_genes": 3973,
+          "obs": 34.2107605170084,
+          "null_median": 82.85821251944174,
+          "ratio": 0.4128831587934779,
+          "sec": 0.2
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15891,
+          "obs": 64.5675050461025,
+          "null_median": 113.91931097397048,
+          "ratio": 0.5667827912060983,
+          "sec": 0.25
+        }
+      },
+      "select_B_eval_A": {
+        "T top-quartile by C_B (OUT-of-sample)": {
+          "n_genes": 3973,
+          "obs": 34.498288283434164,
+          "null_median": 83.6405035376571,
+          "ratio": 0.4124591175841278,
+          "sec": 0.2
+        },
+        "I top-quartile by C_A (IN-sample)": {
+          "n_genes": 3973,
+          "obs": 34.777021856393525,
+          "null_median": 84.15288569123877,
+          "ratio": 0.41326000375069954,
+          "sec": 0.2
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15891,
+          "obs": 63.4407358638623,
+          "null_median": 116.08492137578226,
+          "ratio": 0.5465028111488851,
+          "sec": 0.24
+        }
+      }
+    },
+    {
+      "split": 13,
+      "n_human_A": 12,
+      "n_human_B": 12,
+      "n_mouse_A": 22,
+      "n_mouse_B": 22,
+      "n_types_A": 33,
+      "n_types_B": 34,
+      "n_types_frame_A": 33,
+      "n_types_frame_B": 34,
+      "n_universe": 15906,
+      "spearman_CA_CB": 0.7566911063932852,
+      "select_A_eval_B": {
+        "T top-quartile by C_A (OUT-of-sample)": {
+          "n_genes": 3977,
+          "obs": 37.07082453371524,
+          "null_median": 85.0755974443453,
+          "ratio": 0.43573980844467425,
+          "sec": 0.2
+        },
+        "I top-quartile by C_B (IN-sample)": {
+          "n_genes": 3977,
+          "obs": 34.026568587167326,
+          "null_median": 83.62068938694549,
+          "ratio": 0.40691566688374387,
+          "sec": 0.2
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15906,
+          "obs": 64.22130084242725,
+          "null_median": 116.0159384570643,
+          "ratio": 0.5535558449686167,
+          "sec": 0.22
+        }
+      },
+      "select_B_eval_A": {
+        "T top-quartile by C_B (OUT-of-sample)": {
+          "n_genes": 3977,
+          "obs": 33.642784281037684,
+          "null_median": 82.05205592106181,
+          "ratio": 0.41001756632891356,
+          "sec": 0.2
+        },
+        "I top-quartile by C_A (IN-sample)": {
+          "n_genes": 3977,
+          "obs": 34.18440766173275,
+          "null_median": 84.54834227715403,
+          "ratio": 0.4043178936575056,
+          "sec": 0.19
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15906,
+          "obs": 61.777828157144114,
+          "null_median": 115.05449864770343,
+          "ratio": 0.5369440472406704,
+          "sec": 0.22
+        }
+      }
+    },
+    {
+      "split": 14,
+      "n_human_A": 12,
+      "n_human_B": 12,
+      "n_mouse_A": 22,
+      "n_mouse_B": 22,
+      "n_types_A": 34,
+      "n_types_B": 34,
+      "n_types_frame_A": 34,
+      "n_types_frame_B": 34,
+      "n_universe": 15899,
+      "spearman_CA_CB": 0.8086125982893261,
+      "select_A_eval_B": {
+        "T top-quartile by C_A (OUT-of-sample)": {
+          "n_genes": 3975,
+          "obs": 33.583304390888685,
+          "null_median": 82.51171616079753,
+          "ratio": 0.4070125547436448,
+          "sec": 0.21
+        },
+        "I top-quartile by C_B (IN-sample)": {
+          "n_genes": 3975,
+          "obs": 35.23253306566174,
+          "null_median": 84.25989633617209,
+          "ratio": 0.4181411869425325,
+          "sec": 0.2
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15899,
+          "obs": 61.43414104109582,
+          "null_median": 114.28252637957877,
+          "ratio": 0.5375637290083004,
+          "sec": 0.25
+        }
+      },
+      "select_B_eval_A": {
+        "T top-quartile by C_B (OUT-of-sample)": {
+          "n_genes": 3975,
+          "obs": 36.7324533615482,
+          "null_median": 85.06496768031761,
+          "ratio": 0.43181646173771937,
+          "sec": 0.2
+        },
+        "I top-quartile by C_A (IN-sample)": {
+          "n_genes": 3975,
+          "obs": 31.752071354652802,
+          "null_median": 83.41084183516162,
+          "ratio": 0.3806707935810306,
+          "sec": 0.2
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15899,
+          "obs": 64.54413670432466,
+          "null_median": 117.97194466574899,
+          "ratio": 0.5471142896491039,
+          "sec": 0.25
+        }
+      }
+    },
+    {
+      "split": 15,
+      "n_human_A": 12,
+      "n_human_B": 12,
+      "n_mouse_A": 22,
+      "n_mouse_B": 22,
+      "n_types_A": 34,
+      "n_types_B": 35,
+      "n_types_frame_A": 34,
+      "n_types_frame_B": 35,
+      "n_universe": 15880,
+      "spearman_CA_CB": 0.7760821739899317,
+      "select_A_eval_B": {
+        "T top-quartile by C_A (OUT-of-sample)": {
+          "n_genes": 3970,
+          "obs": 33.942379434658804,
+          "null_median": 85.48823358542256,
+          "ratio": 0.3970415343854602,
+          "sec": 0.23
+        },
+        "I top-quartile by C_B (IN-sample)": {
+          "n_genes": 3970,
+          "obs": 34.28745257931449,
+          "null_median": 86.16046148473812,
+          "ratio": 0.3979488037606198,
+          "sec": 0.21
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15880,
+          "obs": 64.99270402599684,
+          "null_median": 118.47415149286626,
+          "ratio": 0.5485812998619389,
+          "sec": 0.29
+        }
+      },
+      "select_B_eval_A": {
+        "T top-quartile by C_B (OUT-of-sample)": {
+          "n_genes": 3970,
+          "obs": 36.52378255111234,
+          "null_median": 83.05615065077271,
+          "ratio": 0.4397480772337304,
+          "sec": 0.21
+        },
+        "I top-quartile by C_A (IN-sample)": {
+          "n_genes": 3970,
+          "obs": 33.9630406286676,
+          "null_median": 82.41411285786445,
+          "ratio": 0.41210224136298085,
+          "sec": 0.2
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15880,
+          "obs": 64.6427609650816,
+          "null_median": 114.91481993110375,
+          "ratio": 0.5625276270183224,
+          "sec": 0.26
+        }
+      }
+    },
+    {
+      "split": 16,
+      "n_human_A": 12,
+      "n_human_B": 12,
+      "n_mouse_A": 22,
+      "n_mouse_B": 22,
+      "n_types_A": 35,
+      "n_types_B": 33,
+      "n_types_frame_A": 35,
+      "n_types_frame_B": 33,
+      "n_universe": 15895,
+      "spearman_CA_CB": 0.8034800314839083,
+      "select_A_eval_B": {
+        "T top-quartile by C_A (OUT-of-sample)": {
+          "n_genes": 3974,
+          "obs": 32.65619809008822,
+          "null_median": 81.55193081322892,
+          "ratio": 0.40043439516935264,
+          "sec": 0.2
+        },
+        "I top-quartile by C_B (IN-sample)": {
+          "n_genes": 3974,
+          "obs": 34.26193007477309,
+          "null_median": 84.47268715672594,
+          "ratio": 0.40559772901749186,
+          "sec": 0.19
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15895,
+          "obs": 62.40406493022552,
+          "null_median": 116.17557323558493,
+          "ratio": 0.5371530623195666,
+          "sec": 0.22
+        }
+      },
+      "select_B_eval_A": {
+        "T top-quartile by C_B (OUT-of-sample)": {
+          "n_genes": 3974,
+          "obs": 38.51960777323896,
+          "null_median": 84.72888290384498,
+          "ratio": 0.454621924107664,
+          "sec": 0.21
+        },
+        "I top-quartile by C_A (IN-sample)": {
+          "n_genes": 3974,
+          "obs": 33.92359663226467,
+          "null_median": 83.3356107736586,
+          "ratio": 0.4070720345999734,
+          "sec": 0.2
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15895,
+          "obs": 67.08417114469827,
+          "null_median": 116.98329268721108,
+          "ratio": 0.5734508715194686,
+          "sec": 0.26
+        }
+      }
+    },
+    {
+      "split": 17,
+      "n_human_A": 12,
+      "n_human_B": 12,
+      "n_mouse_A": 22,
+      "n_mouse_B": 22,
+      "n_types_A": 34,
+      "n_types_B": 34,
+      "n_types_frame_A": 34,
+      "n_types_frame_B": 34,
+      "n_universe": 15876,
+      "spearman_CA_CB": 0.8002602476527175,
+      "select_A_eval_B": {
+        "T top-quartile by C_A (OUT-of-sample)": {
+          "n_genes": 3969,
+          "obs": 35.664916424236715,
+          "null_median": 82.03868996678779,
+          "ratio": 0.43473288565035784,
+          "sec": 0.23
+        },
+        "I top-quartile by C_B (IN-sample)": {
+          "n_genes": 3969,
+          "obs": 35.15920792046967,
+          "null_median": 82.55025663486474,
+          "ratio": 0.4259127633725651,
+          "sec": 0.21
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15876,
+          "obs": 64.2685647453488,
+          "null_median": 115.15690698862312,
+          "ratio": 0.5580956142882353,
+          "sec": 0.26
+        }
+      },
+      "select_B_eval_A": {
+        "T top-quartile by C_B (OUT-of-sample)": {
+          "n_genes": 3969,
+          "obs": 38.54102306641386,
+          "null_median": 84.85844032464743,
+          "ratio": 0.4541801960885143,
+          "sec": 0.2
+        },
+        "I top-quartile by C_A (IN-sample)": {
+          "n_genes": 3969,
+          "obs": 35.751570521827965,
+          "null_median": 84.39103422661768,
+          "ratio": 0.42364181040634297,
+          "sec": 0.2
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15876,
+          "obs": 70.90681232439118,
+          "null_median": 119.77530446306895,
+          "ratio": 0.5919985980603732,
+          "sec": 0.25
+        }
+      }
+    },
+    {
+      "split": 18,
+      "n_human_A": 12,
+      "n_human_B": 12,
+      "n_mouse_A": 22,
+      "n_mouse_B": 22,
+      "n_types_A": 34,
+      "n_types_B": 35,
+      "n_types_frame_A": 34,
+      "n_types_frame_B": 35,
+      "n_universe": 15897,
+      "spearman_CA_CB": 0.8240516330491726,
+      "select_A_eval_B": {
+        "T top-quartile by C_A (OUT-of-sample)": {
+          "n_genes": 3975,
+          "obs": 37.02712395560908,
+          "null_median": 83.53838564842158,
+          "ratio": 0.44323485147822805,
+          "sec": 0.23
+        },
+        "I top-quartile by C_B (IN-sample)": {
+          "n_genes": 3975,
+          "obs": 35.13876923558342,
+          "null_median": 81.95727452346225,
+          "ratio": 0.4287449703506685,
+          "sec": 0.23
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15897,
+          "obs": 65.94074372539167,
+          "null_median": 115.58040941782485,
+          "ratio": 0.5705183435283996,
+          "sec": 0.29
+        }
+      },
+      "select_B_eval_A": {
+        "T top-quartile by C_B (OUT-of-sample)": {
+          "n_genes": 3975,
+          "obs": 32.90167402146229,
+          "null_median": 82.66040029442289,
+          "ratio": 0.39803429337714175,
+          "sec": 0.21
+        },
+        "I top-quartile by C_A (IN-sample)": {
+          "n_genes": 3975,
+          "obs": 32.50824864188295,
+          "null_median": 84.36595052878698,
+          "ratio": 0.3853242740481022,
+          "sec": 0.2
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15897,
+          "obs": 61.47101424050269,
+          "null_median": 116.38400205242831,
+          "ratio": 0.5281740888478076,
+          "sec": 0.24
+        }
+      }
+    },
+    {
+      "split": 19,
+      "n_human_A": 12,
+      "n_human_B": 12,
+      "n_mouse_A": 22,
+      "n_mouse_B": 22,
+      "n_types_A": 34,
+      "n_types_B": 33,
+      "n_types_frame_A": 34,
+      "n_types_frame_B": 33,
+      "n_universe": 15843,
+      "spearman_CA_CB": 0.7252041750841699,
+      "select_A_eval_B": {
+        "T top-quartile by C_A (OUT-of-sample)": {
+          "n_genes": 3961,
+          "obs": 36.739128302713645,
+          "null_median": 79.2852918706134,
+          "ratio": 0.4633788617776505,
+          "sec": 0.2
+        },
+        "I top-quartile by C_B (IN-sample)": {
+          "n_genes": 3961,
+          "obs": 32.709776825029905,
+          "null_median": 77.86165147095475,
+          "ratio": 0.42010124633988594,
+          "sec": 0.2
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15843,
+          "obs": 64.46606637802658,
+          "null_median": 111.857677786937,
+          "ratio": 0.576322230654739,
+          "sec": 0.22
+        }
+      },
+      "select_B_eval_A": {
+        "T top-quartile by C_B (OUT-of-sample)": {
+          "n_genes": 3961,
+          "obs": 34.31975179747998,
+          "null_median": 80.83982438770047,
+          "ratio": 0.4245401577431138,
+          "sec": 0.21
+        },
+        "I top-quartile by C_A (IN-sample)": {
+          "n_genes": 3961,
+          "obs": 35.28376614000115,
+          "null_median": 84.89969069350809,
+          "ratio": 0.41559357698224386,
+          "sec": 0.2
+        },
+        "F all valid genes (FLOOR)": {
+          "n_genes": 15843,
+          "obs": 62.1473105147636,
+          "null_median": 115.19032662846479,
+          "ratio": 0.5395184850479131,
+          "sec": 0.26
+        }
+      }
+    }
+  ],
+  "wall_sec": 75.8
+}

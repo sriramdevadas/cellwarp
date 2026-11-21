@@ -1,0 +1,68 @@
+{
+  "corpus": {
+    "n_rows": 16959,
+    "n_A": 15959,
+    "n_B": 15928,
+    "n_paired": 15914
+  },
+  "spearman": {
+    "rho": 0.8176376252881992,
+    "p": 0.0,
+    "pearson": 0.825679899749921,
+    "n": 15914
+  },
+  "quartiles": {
+    "q75_A": 0.5688468360951465,
+    "q75_B": 0.5486422786818673,
+    "n_topA": 3979,
+    "n_topB": 3979
+  },
+  "jaccard": {
+    "intersection": 3011,
+    "union": 4947,
+    "jaccard": 0.6086517081059227
+  },
+  "select_A_eval_B": {
+    "eval_on": "B",
+    "selected_on": "A",
+    "mean_all": 0.3182665652085931,
+    "se_all": 0.002446839808752441,
+    "n_all": 15914,
+    "mean_in_sample": 0.7303309643946956,
+    "se_in_sample": 0.001976407273807177,
+    "n_in_sample": 3979,
+    "mean_out_of_sample": 0.6630781366233727,
+    "se_out_of_sample": 0.0034077683899262985,
+    "n_out_of_sample": 3979,
+    "earned_retention__oos_minus_all": 0.3448115714147796,
+    "manufactured__in_minus_oos": 0.06725282777132291
+  },
+  "select_B_eval_A": {
+    "eval_on": "A",
+    "selected_on": "B",
+    "mean_all": 0.33388509259024246,
+    "se_all": 0.0024620882959533815,
+    "n_all": 15914,
+    "mean_in_sample": 0.747583118601855,
+    "se_in_sample": 0.0019863808628672384,
+    "n_in_sample": 3979,
+    "mean_out_of_sample": 0.6851714175393718,
+    "se_out_of_sample": 0.0031682215982896094,
+    "n_out_of_sample": 3979,
+    "earned_retention__oos_minus_all": 0.35128632494912937,
+    "manufactured__in_minus_oos": 0.06241170106248317
+  },
+  "negative_control": {
+    "k": 3979,
+    "n_draws": 1000,
+    "seed": 42,
+    "mean_all": 0.3182665652085931,
+    "random_mean": 0.31830314063437776,
+    "random_sd": 0.0042781320159673,
+    "random_p2_5": 0.3098621617483224,
+    "random_p97_5": 0.32711814843350734,
+    "abs_gap_random_vs_all": 3.6575425784668436e-05,
+    "observed_oos_mean": 0.6630781366233727,
+    "z_vs_random": 80.59007873113521
+  }
+}
