@@ -1,0 +1,657 @@
+{
+ "what": "RV22: the three comparisons of the transcription-factor census (rows T216, T217, T220), from a run of the submitted script as tracked, with the census file read where it is",
+ "script": "analysis/redteam/revision/rv22_tf_census_nulls.py",
+ "plan": "analysis/redteam/revision/PLAN.md, 'Brief 8, amendment 4 (2026-11-21)' (commit cac0576)",
+ "date": "2026-11-21 16:37:05 EST",
+ "environment": {
+  "python": "3.12.13",
+  "numpy": "2.4.3",
+  "pandas": "2.3.3",
+  "scipy": "1.17.1",
+  "platform": "macOS-26.5.2-arm64-arm-64bit"
+ },
+ "census_file": {
+  "read_from": "data/redteam_gate3/step0/tf/DatabaseExtract_v_1.01.csv",
+  "bytes": 2107299,
+  "sha256": "5438940ddef71b6fb8017af609e7599338159f47e2e03ca0439dc0711a8d4cc9",
+  "tracked": false,
+  "note": "data/ is ignored by git; the file was fetched for gate 3 (prep0_tf_list.py)",
+  "where_the_submitted_script_looks_for_it": "analysis/conserved_contribution/DatabaseExtract_v_1.01.csv",
+  "present_where_the_script_looks": false,
+  "record_that_names_it": "analysis/redteam/gate3/r5c_tf_genes_by_dataset.json",
+  "record_sha256": "888c7e32f1d3c2a6d7329e66603a854e79d8d1319dbb9fbfe8c06e8334331718",
+  "record_entries": [
+   {
+    "path_in_record": "source.sha256.DatabaseExtract_v_1.01.csv",
+    "sha256": "5438940ddef71b6fb8017af609e7599338159f47e2e03ca0439dc0711a8d4cc9"
+   }
+  ]
+ },
+ "code_path": {
+  "how": "mirrored: the source of the submitted script is executed in this process with one line changed (the path of the census file); it is not imported, because it reads the census file from its own folder at the top level and cannot be pointed at another path",
+  "submitted_script": "analysis/conserved_contribution/block2_w3_tfcensus.py",
+  "submitted_script_sha256": "d81df3ac50d7a65886bd9dea12b551fa9af0dde6ca23a878b069f5202aa1fe9d",
+  "line_in_the_submitted_script": "LAMBERT = W3 / \"DatabaseExtract_v_1.01.csv\"",
+  "line_as_run": "LAMBERT = REPO / \"data/redteam_gate3/step0/tf/DatabaseExtract_v_1.01.csv\"",
+  "reused_by_the_submitted_script": {
+   "analysis/conserved_contribution/highN_tf_pvalues.py": "e05f0dea543214827704cc9f46dfb620f51b0c4b36e6f732cf26259fdf8eb667",
+   "analysis/conserved_contribution/gate_lib.py": "1836418de0e3413133d8f7199244cda34beb119485e7b61ffa1113c8d9db1a69"
+  },
+  "draws": 50000,
+  "seeds": "the script's own: 20240601/20240602 (master regulators), 20240701/20240702 (census), 20240801/20240802 (non-transcription-factor markers)"
+ },
+ "run": {
+  "seconds": 34.3,
+  "aborted": null,
+  "warnings": {
+   "ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/raxraja/cellwarpnext/cellwarp/analysis/conse": 1
+  },
+  "result_file_existed_before_the_run": true,
+  "printed_report": [
+   "published setup exec'd; the deposited-median assert passed (obs == 0.9377038895859473)",
+   "valid genes 15940   master TFs in space 73   obs median 0.937704",
+   "",
+   "==============================================================================",
+   "FAITHFULNESS GATE -- reproduce 0.94 / 0.54 / 0.76 (N=50,000)",
+   "==============================================================================",
+   "[expr-matched (20-bin)] N=50,000  obs_median=0.9377  null_median=0.5400  null_mean=0.5393  null_sd=0.0534",
+   "    exceedances=0  p_empirical=2.000e-05  z=7.46  p_normal_approx=4.35e-14",
+   "[joint expr+Tau (10x10)] N=50,000  obs_median=0.9377  null_median=0.7607  null_mean=0.7581  null_sd=0.0597",
+   "    exceedances=0  p_empirical=2.000e-05  z=3.01  p_normal_approx=1.32e-03",
+   "",
+   "  quantity                                     here  deposited       diff",
+   "  obs median C-percentile (73 TFs)           0.9377     0.9377    +0.0000",
+   "  expr-matched null median                   0.5400     0.5400    +0.0000",
+   "  joint expr+Tau null median                 0.7607     0.7611    -0.0004",
+   "  -> GATE PASS (tolerance 0.02 on the null medians; they are Monte-Carlo estimates at 50,000 vs the deposited 1,000,000)",
+   "",
+   "==============================================================================",
+   "GENE SETS",
+   "==============================================================================",
+   "  Lambert v_1.01: 2765 rows, Is TF?==Yes: 1639, unique Ensembl IDs: 1639",
+   "  ARM A full TF census inside the 15940-gene valid space: 1217",
+   "    ...of which are among the 73 master TFs: 70 / 73",
+   "    (a symbol-keyed join would have found 1212; Ensembl join used)",
+   "  CellMarker symbols: 1101 unique; in valid space: 256",
+   "  ARM B non-TF markers (CellMarker minus Lambert census): 232",
+   "    removed as TFs: 24",
+   "",
+   "==============================================================================",
+   "PER-BIN CANDIDATE COUNTS -- can the matched null actually draw?",
+   "==============================================================================",
+   "  73 master TFs x expr(20): 19 occupied bins, need/avail max 0.010, median 0.0050",
+   "    bins where the query needs >50% of the bin: 0   bins where it needs ALL of them (draw is deterministic): 0",
+   "  73 master TFs x joint(10x10): 29 occupied bins, need/avail max 0.067, median 0.0137",
+   "    bins where the query needs >50% of the bin: 0   bins where it needs ALL of them (draw is deterministic): 0",
+   "  TF census x expr(20): 20 occupied bins, need/avail max 0.114, median 0.0740",
+   "    bins where the query needs >50% of the bin: 0   bins where it needs ALL of them (draw is deterministic): 0",
+   "  TF census x joint(10x10): 86 occupied bins, need/avail max 0.500, median 0.0707",
+   "    bins where the query needs >50% of the bin: 0   bins where it needs ALL of them (draw is deterministic): 0",
+   "  non-TF markers x expr(20): 20 occupied bins, need/avail max 0.021, median 0.0138",
+   "    bins where the query needs >50% of the bin: 0   bins where it needs ALL of them (draw is deterministic): 0",
+   "  non-TF markers x joint(10x10): 66 occupied bins, need/avail max 0.200, median 0.0162",
+   "    bins where the query needs >50% of the bin: 0   bins where it needs ALL of them (draw is deterministic): 0",
+   "",
+   "==============================================================================",
+   "RESULTS -- median C percentile vs both matched nulls (N=50,000 draws)",
+   "==============================================================================",
+   "[73 master TFs / expr] N=50,000  obs_median=0.9377  null_median=0.5400  null_mean=0.5393  null_sd=0.0534",
+   "    exceedances=0  p_empirical=2.000e-05  z=7.46  p_normal_approx=4.35e-14",
+   "[73 master TFs / joint] N=50,000  obs_median=0.9377  null_median=0.7607  null_mean=0.7581  null_sd=0.0597",
+   "    exceedances=0  p_empirical=2.000e-05  z=3.01  p_normal_approx=1.32e-03",
+   "",
+   "  73 master TFs  (n=73)",
+   "    observed median C percentile      : 0.9377",
+   "    expression-matched null median    : 0.5400   p = 2.000e-05   z = +7.46",
+   "    joint expr+Tau-matched null median: 0.7607   p = 2.000e-05   z = +3.01",
+   "[full TF census (Lambert v_1.01) / expr] N=50,000  obs_median=0.5324  null_median=0.5405  null_mean=0.5395  null_sd=0.0533",
+   "    exceedances=27992  p_empirical=5.598e-01  z=-0.13  p_normal_approx=5.53e-01",
+   "[full TF census (Lambert v_1.01) / joint] N=50,000  obs_median=0.5324  null_median=0.7603  null_mean=0.7576  null_sd=0.0594",
+   "    exceedances=49928  p_empirical=9.986e-01  z=-3.79  p_normal_approx=1.00e+00",
+   "",
+   "  full TF census (Lambert v_1.01)  (n=1217)",
+   "    observed median C percentile      : 0.5324",
+   "    expression-matched null median    : 0.5405   p = 5.598e-01   z = -0.13",
+   "    joint expr+Tau-matched null median: 0.7603   p = 9.986e-01   z = -3.79",
+   "[marker-matched non-TF background / expr] N=50,000  obs_median=0.7434  null_median=0.5397  null_mean=0.5396  null_sd=0.0535",
+   "    exceedances=2  p_empirical=6.000e-05  z=3.81  p_normal_approx=6.91e-05",
+   "[marker-matched non-TF background / joint] N=50,000  obs_median=0.7434  null_median=0.7603  null_mean=0.7578  null_sd=0.0592",
+   "    exceedances=31430  p_empirical=6.286e-01  z=-0.24  p_normal_approx=5.96e-01",
+   "",
+   "  marker-matched non-TF background  (n=232)",
+   "    observed median C percentile      : 0.7434",
+   "    expression-matched null median    : 0.5397   p = 6.000e-05   z = +3.81",
+   "    joint expr+Tau-matched null median: 0.7603   p = 6.286e-01   z = -0.24",
+   "",
+   "wrote /Users/raxraja/cellwarpnext/cellwarp/analysis/conserved_contribution/block2_w3_results.json",
+   ""
+  ]
+ },
+ "written_by_the_submitted_script": {
+  "file": "analysis/conserved_contribution/block2_w3_results.json",
+  "sha256": "f0a87578a99a4cda1642603d9a2bf625a03a2e8531bd5e76610bd068a2d55d38",
+  "bytes": 5031,
+  "tracked": false,
+  "note": "left where the script put it, untracked (ground rule 4); its whole content is under 'block2_w3_results' below"
+ },
+ "block2_w3_results": {
+  "n_draws": 50000,
+  "n_valid": 15940,
+  "obs_median_73TF": 0.9377038895859473,
+  "gate": {
+   "passed": true,
+   "expr": {
+    "n_draws": 50000,
+    "obs_median": 0.9377038895859473,
+    "null_median": 0.5399623588456712,
+    "null_mean": 0.5393071593475534,
+    "null_sd": 0.05341041371544724,
+    "exceedances": 0,
+    "p_empirical": 1.999960000799984e-05,
+    "z": 7.459158290009099,
+    "p_normal_approx": 4.35384733071318e-14
+   },
+   "joint": {
+    "n_draws": 50000,
+    "obs_median": 0.9377038895859473,
+    "null_median": 0.7606649937264742,
+    "null_mean": 0.7580652120451694,
+    "null_sd": 0.059738999734668126,
+    "exceedances": 0,
+    "p_empirical": 1.999960000799984e-05,
+    "z": 3.0070586775581516,
+    "p_normal_approx": 0.0013189441975034089
+   },
+   "deposited_expr_median": 0.5399623588456712,
+   "deposited_joint_median": 0.7611041405269762
+  },
+  "sets": {
+   "master_tf": 73,
+   "tf_census": 1217,
+   "master_in_census": 70,
+   "symbol_join_would_find": 1212,
+   "cellmarker_in_space": 256,
+   "marker_nontf": 232,
+   "lambert_rows": 2765,
+   "lambert_is_tf_yes": 1639
+  },
+  "bins": {
+   "73 master TFs": {
+    "expr": {
+     "n_bins": 19,
+     "max_ratio": 0.010037641154328732,
+     "median_ratio": 0.005018820577164366,
+     "n_gt_half": 0,
+     "n_exhausted": 0,
+     "min_avail": 797
+    },
+    "joint": {
+     "n_bins": 29,
+     "max_ratio": 0.06666666666666667,
+     "median_ratio": 0.0136986301369863,
+     "n_gt_half": 0,
+     "n_exhausted": 0,
+     "min_avail": 30
+    }
+   },
+   "TF census": {
+    "expr": {
+     "n_bins": 20,
+     "max_ratio": 0.11417816813048934,
+     "median_ratio": 0.07402760351317442,
+     "n_gt_half": 0,
+     "n_exhausted": 0,
+     "min_avail": 797
+    },
+    "joint": {
+     "n_bins": 86,
+     "max_ratio": 0.5,
+     "median_ratio": 0.07070344544708777,
+     "n_gt_half": 0,
+     "n_exhausted": 0,
+     "min_avail": 4
+    }
+   },
+   "non-TF markers": {
+    "expr": {
+     "n_bins": 20,
+     "max_ratio": 0.02132998745294856,
+     "median_ratio": 0.013801756587202008,
+     "n_gt_half": 0,
+     "n_exhausted": 0,
+     "min_avail": 797
+    },
+    "joint": {
+     "n_bins": 66,
+     "max_ratio": 0.2,
+     "median_ratio": 0.016226514255682563,
+     "n_gt_half": 0,
+     "n_exhausted": 0,
+     "min_avail": 9
+    }
+   }
+  },
+  "results": {
+   "73 master TFs": {
+    "n_genes": 73,
+    "obs_median": 0.9377038895859473,
+    "expr": {
+     "n_draws": 50000,
+     "obs_median": 0.9377038895859473,
+     "null_median": 0.5399623588456712,
+     "null_mean": 0.5393071593475534,
+     "null_sd": 0.05341041371544724,
+     "exceedances": 0,
+     "p_empirical": 1.999960000799984e-05,
+     "z": 7.459158290009099,
+     "p_normal_approx": 4.35384733071318e-14
+    },
+    "joint": {
+     "n_draws": 50000,
+     "obs_median": 0.9377038895859473,
+     "null_median": 0.7606649937264742,
+     "null_mean": 0.7580652120451694,
+     "null_sd": 0.059738999734668126,
+     "exceedances": 0,
+     "p_empirical": 1.999960000799984e-05,
+     "z": 3.0070586775581516,
+     "p_normal_approx": 0.0013189441975034089
+    }
+   },
+   "full TF census (Lambert v_1.01)": {
+    "n_genes": 1217,
+    "obs_median": 0.5323713927227102,
+    "expr": {
+     "n_draws": 50000,
+     "obs_median": 0.5323713927227102,
+     "null_median": 0.5404642409033877,
+     "null_mean": 0.5395223776662484,
+     "null_sd": 0.053276087094787726,
+     "exceedances": 27992,
+     "p_empirical": 0.5598488030239395,
+     "z": -0.13422504041663924,
+     "p_normal_approx": 0.5533876871565049
+    },
+    "joint": {
+     "n_draws": 50000,
+     "obs_median": 0.5323713927227102,
+     "null_median": 0.760288582183187,
+     "null_mean": 0.7575828243412798,
+     "null_sd": 0.05941778169293754,
+     "exceedances": 49928,
+     "p_empirical": 0.998560028799424,
+     "z": -3.7903035960250007,
+     "p_normal_approx": 0.9999247683668997
+    }
+   },
+   "marker-matched non-TF background": {
+    "n_genes": 232,
+    "obs_median": 0.7433500627352572,
+    "expr": {
+     "n_draws": 50000,
+     "obs_median": 0.7433500627352572,
+     "null_median": 0.5397114178168131,
+     "null_mean": 0.5395703375156838,
+     "null_sd": 0.053465885408293314,
+     "exceedances": 2,
+     "p_empirical": 5.999880002399952e-05,
+     "z": 3.8113971865125835,
+     "p_normal_approx": 6.909176419410012e-05
+    },
+    "joint": {
+     "n_draws": 50000,
+     "obs_median": 0.7433500627352572,
+     "null_median": 0.760288582183187,
+     "null_mean": 0.7577526047678795,
+     "null_sd": 0.05917785206261883,
+     "exceedances": 31430,
+     "p_empirical": 0.628607427851443,
+     "z": -0.24337723541203168,
+     "p_normal_approx": 0.5961434113874822
+    }
+   }
+  }
+ },
+ "gate": {
+  "rule": "the run reproduces the two values the texts print for the census: 1,217 genes in the ortholog space with a defined C, and a median conservation percentile of 0.53 to two decimals",
+  "census_genes_in_the_valid_space": 1217,
+  "printed": "1,217",
+  "genes_agree": true,
+  "census_median_percentile": 0.5323713927227102,
+  "to_two_decimals": "0.53",
+  "printed_median": "0.53",
+  "median_agrees": true,
+  "valid_space_genes": 15940,
+  "where_printed": {
+   "manuscript": {
+    "lines_with_1,217": [
+     190
+    ],
+    "lines_with_percentile_0.53": [
+     190
+    ]
+   },
+   "S1 Text": {
+    "lines_with_1,217": [
+     96
+    ],
+    "lines_with_percentile_0.53": [
+     96
+    ]
+   }
+  },
+  "passed": true,
+  "the_script's_own_gate": {
+   "what": "the master regulators' median and the two null medians against the deposited 1,000,000-draw file, tolerance 0.02",
+   "passed": true,
+   "observed_median_73": 0.9377038895859473,
+   "null_median_expression_matched": 0.5399623588456712,
+   "deposited": 0.5399623588456712,
+   "null_median_joint": 0.7606649937264742,
+   "deposited_joint": 0.7611041405269762
+  }
+ },
+ "replay_seconds": 9.8,
+ "comparisons": {
+  "T216": {
+   "row": "T216",
+   "comparison": "Full transcription-factor census against the expression-matched null",
+   "gene_set_in_the_script": "full TF census (Lambert v_1.01)",
+   "set_size": 1217,
+   "observed_median_percentile": 0.5323713927227102,
+   "null": "expression-matched (20 equal-frequency bins of mean expression)",
+   "null_draws_are_matched_to": "the 73 master regulators: each draw holds 73 genes with the master regulators' composition over the bins, not the size or the composition of the set under test (the script's high_n draws for its tf_pos, which the census script does not rebind)",
+   "null_draw_sizes_in_the_replay": [
+    73
+   ],
+   "null_median": 0.5404642409033877,
+   "null_mean": 0.5395223776662484,
+   "null_sd": 0.053276087094787726,
+   "n_draws": 50000,
+   "seed": 20240701,
+   "count_of_null_medians_at_or_above_the_observed": 27992,
+   "count_in_the_replay": 27992,
+   "p": 0.5598488030239395,
+   "p_as_a_fraction": "27993/50001",
+   "p_definition": "(number of null medians at or above the observed median + 1) / (draws + 1): one-sided for enrichment, as the script computes it (p_empirical), the form T93 to T95 take",
+   "other_p_the_script_stores": {
+    "p_normal_approx": 0.5533876871565049,
+    "z": -0.13422504041663924,
+    "note": "normal-tail p of z = (observed - null mean) / null sd; context, not the p of the row"
+   },
+   "observed_minus_null_median": -0.00809284818067757,
+   "rule": {
+    "sentence": "shows no enrichment against the expression-matched background",
+    "p_is_0.05_or_more": true,
+    "outcome": "the sentence stays"
+   }
+  },
+  "T217": {
+   "row": "T217",
+   "comparison": "Non-transcription-factor markers (CellMarker genes less the census) against the joint null",
+   "gene_set_in_the_script": "marker-matched non-TF background",
+   "set_size": 232,
+   "observed_median_percentile": 0.7433500627352572,
+   "null": "joint expression-and-specificity-matched (10 x 10 bins of mean expression and Tau)",
+   "null_draws_are_matched_to": "the 73 master regulators: each draw holds 73 genes with the master regulators' composition over the bins, not the size or the composition of the set under test (the script's high_n draws for its tf_pos, which the census script does not rebind)",
+   "null_draw_sizes_in_the_replay": [
+    73
+   ],
+   "null_median": 0.760288582183187,
+   "null_mean": 0.7577526047678795,
+   "null_sd": 0.05917785206261883,
+   "n_draws": 50000,
+   "seed": 20240802,
+   "count_of_null_medians_at_or_above_the_observed": 31430,
+   "count_in_the_replay": 31430,
+   "p": 0.628607427851443,
+   "p_as_a_fraction": "31431/50001",
+   "p_definition": "(number of null medians at or above the observed median + 1) / (draws + 1): one-sided for enrichment, as the script computes it (p_empirical), the form T93 to T95 take",
+   "other_p_the_script_stores": {
+    "p_normal_approx": 0.5961434113874822,
+    "z": -0.24337723541203168,
+    "note": "normal-tail p of z = (observed - null mean) / null sd; context, not the p of the row"
+   },
+   "observed_minus_null_median": -0.01693851944792979,
+   "rule": {
+    "sentence": "sit at the jointly matched null",
+    "p_is_0.05_or_more": true,
+    "outcome": "the sentence stays"
+   }
+  },
+  "T220": {
+   "row": "T220",
+   "comparison": "Full transcription-factor census against the joint null",
+   "gene_set_in_the_script": "full TF census (Lambert v_1.01)",
+   "set_size": 1217,
+   "observed_median_percentile": 0.5323713927227102,
+   "null": "joint expression-and-specificity-matched (10 x 10 bins of mean expression and Tau)",
+   "null_draws_are_matched_to": "the 73 master regulators: each draw holds 73 genes with the master regulators' composition over the bins, not the size or the composition of the set under test (the script's high_n draws for its tf_pos, which the census script does not rebind)",
+   "null_draw_sizes_in_the_replay": [
+    73
+   ],
+   "null_median": 0.760288582183187,
+   "null_mean": 0.7575828243412798,
+   "null_sd": 0.05941778169293754,
+   "n_draws": 50000,
+   "seed": 20240702,
+   "count_of_null_medians_at_or_above_the_observed": 49928,
+   "count_in_the_replay": 49928,
+   "p": 0.998560028799424,
+   "p_as_a_fraction": "49929/50001",
+   "p_definition": "(number of null medians at or above the observed median + 1) / (draws + 1): one-sided for enrichment, as the script computes it (p_empirical), the form T93 to T95 take",
+   "other_p_the_script_stores": {
+    "p_normal_approx": 0.9999247683668997,
+    "z": -3.7903035960250007,
+    "note": "normal-tail p of z = (observed - null mean) / null sd; context, not the p of the row"
+   },
+   "observed_minus_null_median": -0.2279171894604768,
+   "rule": {
+    "sentence": "below the jointly matched one",
+    "census_median_below_the_joint_null_median": true,
+    "outcome": "the sentence stays; the row carries the script's p either way"
+   }
+  }
+ },
+ "sets": {
+  "master_tf": 73,
+  "tf_census": 1217,
+  "master_in_census": 70,
+  "symbol_join_would_find": 1212,
+  "cellmarker_in_space": 256,
+  "marker_nontf": 232,
+  "lambert_rows": 2765,
+  "lambert_is_tf_yes": 1639
+ },
+ "per_bin_candidate_counts_of_the_script": {
+  "73 master TFs": {
+   "expr": {
+    "n_bins": 19,
+    "max_ratio": 0.010037641154328732,
+    "median_ratio": 0.005018820577164366,
+    "n_gt_half": 0,
+    "n_exhausted": 0,
+    "min_avail": 797
+   },
+   "joint": {
+    "n_bins": 29,
+    "max_ratio": 0.06666666666666667,
+    "median_ratio": 0.0136986301369863,
+    "n_gt_half": 0,
+    "n_exhausted": 0,
+    "min_avail": 30
+   }
+  },
+  "TF census": {
+   "expr": {
+    "n_bins": 20,
+    "max_ratio": 0.11417816813048934,
+    "median_ratio": 0.07402760351317442,
+    "n_gt_half": 0,
+    "n_exhausted": 0,
+    "min_avail": 797
+   },
+   "joint": {
+    "n_bins": 86,
+    "max_ratio": 0.5,
+    "median_ratio": 0.07070344544708777,
+    "n_gt_half": 0,
+    "n_exhausted": 0,
+    "min_avail": 4
+   }
+  },
+  "non-TF markers": {
+   "expr": {
+    "n_bins": 20,
+    "max_ratio": 0.02132998745294856,
+    "median_ratio": 0.013801756587202008,
+    "n_gt_half": 0,
+    "n_exhausted": 0,
+    "min_avail": 797
+   },
+   "joint": {
+    "n_bins": 66,
+    "max_ratio": 0.2,
+    "median_ratio": 0.016226514255682563,
+    "n_gt_half": 0,
+    "n_exhausted": 0,
+    "min_avail": 9
+   }
+  }
+ },
+ "other_p_values_this_run_stores": {
+  "note": "empirical p-values of the run that belong to no row: the master regulators against both nulls at 50,000 draws (the tests of T93 and T94 at another number of draws; the script computes them twice with the same seeds, as its own gate and as a result) and the non-transcription-factor markers against the expression-matched null. A normal-approximation p is stored beside each of the six.",
+  "master_regulators_expression_matched": 1.999960000799984e-05,
+  "master_regulators_joint": 1.999960000799984e-05,
+  "gate_equals_result_for_the_master_regulators": true,
+  "markers_expression_matched": {
+   "p": 5.999880002399952e-05,
+   "null_median": 0.5397114178168131,
+   "observed_median": 0.7433500627352572,
+   "set_size": 232
+  },
+  "distinct_empirical_p_values_outside_the_three_rows": 3
+ },
+ "inputs_read_sha256": {
+  "output/phase2/scaled_35types/centroids_human_35.csv": "d15cdbad63ab1d338aab00eee18dafe4d60b0a3168fc29b62d4bd3260cca6472",
+  "output/phase2/scaled_35types/centroids_mouse_35.csv": "f6ed30ac05c8c2b0bf70ce48cab62b1d5763474f3dcba17dbf8d3113bb27bbdd",
+  "data/phase1/orthologs_human_mouse.csv": "59dab19e1f0d237c664d64351a26d827bb043534baa36bd4146504a98289cc5f",
+  "data/validation/cellmarker/cellmarker_human_filtered.csv": "006d08098298838662dee9490b8778fb1f8d448fdc24d7bf446c6debe5f871d8",
+  "analysis/conserved_contribution/highN_tf_pvalues.json": "a50576e3384763bfe6b6c7ff06425e190354abefa641c8c9572d77865039f8de",
+  "data/redteam_gate3/step0/tf/DatabaseExtract_v_1.01.csv": "5438940ddef71b6fb8017af609e7599338159f47e2e03ca0439dc0711a8d4cc9"
+ },
+ "total_seconds": 44.3,
+ "checks": [
+  {
+   "check": "the gate 3 record names the census file",
+   "ok": true,
+   "detail": "['source.sha256.DatabaseExtract_v_1.01.csv']"
+  },
+  {
+   "check": "the census file read has the sha256 that the gate 3 record holds",
+   "ok": true,
+   "detail": "5438940ddef71b6fb8017af609e7599338159f47e2e03ca0439dc0711a8d4cc9"
+  },
+  {
+   "check": "the line that names the census file occurs once in the submitted script",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "the source that is run differs from the submitted script in that one line only",
+   "ok": true,
+   "detail": "['-LAMBERT = W3 / \"DatabaseExtract_v_1.01.csv\"', '+LAMBERT = REPO / \"data/redteam_gate3/step0/tf/DatabaseExtract_v_1.01.csv\"']"
+  },
+  {
+   "check": "the submitted script sets 50,000 draws",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "high_n draws its null sets with G.matched_draws(tf_pos, bins, k, rng)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "the census script rebinds ns['obs'] for each gene set and never assigns ns['tf_pos']",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "the submitted script ran to its end",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "the file the script wrote beside itself holds the results of this run",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "the texts print 1,217 genes and a median percentile of 0.53 for the census",
+   "ok": true,
+   "detail": "{'manuscript': {'lines_with_1,217': [190], 'lines_with_percentile_0.53': [190]}, 'S1 Text': {'lines_with_1,217': [96], 'lines_with_percentile_0.53': [96]}}"
+  },
+  {
+   "check": "gate of amendment 4: 1,217 census genes in the valid space",
+   "ok": true,
+   "detail": "1217"
+  },
+  {
+   "check": "gate of amendment 4: census median percentile 0.53 to two decimals",
+   "ok": true,
+   "detail": "0.5323713927227102"
+  },
+  {
+   "check": "the positions the sampler matches are the 73 master regulators",
+   "ok": true,
+   "detail": "73"
+  },
+  {
+   "check": "T216: the replay with draws matched to the 73 master regulators returns the script's count",
+   "ok": true,
+   "detail": "replay 27992, script 27992"
+  },
+  {
+   "check": "T216: every null draw holds 73 genes",
+   "ok": true,
+   "detail": "[73]"
+  },
+  {
+   "check": "T216: the p is (count + 1) / (draws + 1)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "T217: the replay with draws matched to the 73 master regulators returns the script's count",
+   "ok": true,
+   "detail": "replay 31430, script 31430"
+  },
+  {
+   "check": "T217: every null draw holds 73 genes",
+   "ok": true,
+   "detail": "[73]"
+  },
+  {
+   "check": "T217: the p is (count + 1) / (draws + 1)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "T220: the replay with draws matched to the 73 master regulators returns the script's count",
+   "ok": true,
+   "detail": "replay 49928, script 49928"
+  },
+  {
+   "check": "T220: every null draw holds 73 genes",
+   "ok": true,
+   "detail": "[73]"
+  },
+  {
+   "check": "T220: the p is (count + 1) / (draws + 1)",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "checks_failed": 0
+}
