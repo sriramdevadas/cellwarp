@@ -2,7 +2,7 @@
  "what": "The test inventory of the revised paper after the adviser's ruling on the nine borderline items (brief 8, ruling pass, step 2). Not the S13 file: a table for the adviser. The draft of brief 8 stays as it is.",
  "script": "analysis/redteam/revision/s13_inventory_ruled.py",
  "plan": "analysis/redteam/revision/PLAN.md: 'Brief 8: the test inventory of the revised paper' (commit 06853f5); 'Brief 8, amendment 1' and 'Brief 8, amendment 2' (commit ef58ca8)",
- "date": "2026-11-21 12:47:46 EST",
+ "date": "2026-11-21 12:49:48 EST",
  "environment": {
   "python": "3.12.13",
   "numpy": "2.4.3",
@@ -9950,7 +9950,9 @@
     "rho": -0.0594,
     "p": 0.7347,
     "is_the_stored_value_of_univariate_correlations_csv": true,
-    "submitted_row_with_the_same_value_and_p": []
+    "submitted_row_with_the_same_value_and_p": [
+     "T47 (its sub-test on the same per-type column, avg_mean_expr)"
+    ]
    },
    {
     "feature": "Chromatin conservation",
@@ -9976,12 +9978,16 @@
     "submitted_row_with_the_same_value_and_p": []
    }
   ],
+  "how_a_row_is_matched": "a submitted family row that prints the same |rho| and p; or a family row whose stored value and p are the same numbers; or the sub-test of T47 computed on the same per-type column with the same stored rho and p",
   "features_with_a_submitted_row": {
    "Is progenitor": [
     "T40"
    ],
    "Inter-donor variance": [
     "T46"
+   ],
+   "Mean expression level": [
+    "T47 (its sub-test on the same per-type column, avg_mean_expr)"
    ],
    "Chromatin conservation": [
     "T49"
@@ -9997,11 +10003,10 @@
    "Tissue breadth",
    "Transcriptomic complexity",
    "Is endoderm",
-   "Mean expression level",
    "Log min cell count",
    "N marker genes"
   ],
-  "n_with_no_row": 12,
+  "n_with_no_row": 11,
   "smallest_p_among_them": 0.0797,
   "source": "docs/supplementary_materials/table_S1.xlsx; analysis/biological_predictors/univariate_correlations.csv"
  },
@@ -10011,7 +10016,7 @@
   "S4 Table, CellHint Level 3 (identical to Level 2, T98)": 1,
   "S10 Table, Ward K = 5, 8 and 10 (cells of the sweep row T108)": 3,
   "S10 Table, the K = 1 anchor at 100,000 permutations (the test of T01)": 1,
-  "S1 Table, predictor sheet: features with no row": 12
+  "S1 Table, predictor sheet: features with no row": 11
  },
  "item_8_family_sizes_if_they_joined": {
   "ruled": {
@@ -10046,21 +10051,21 @@
    "T189_below_0.05": true,
    "floor_rows_corrected_p_bound": 0.0165983401659834
   },
-  "with the twelve features of S1 Table that have no row": {
-   "family": 170,
-   "T95_corrected_p": 0.047599524004759954,
+  "with the 11 features of S1 Table's predictor sheet that have no row": {
+   "family": 169,
+   "T95_corrected_p": 0.047319526804731955,
    "T95_below_0.05": true,
-   "T189_corrected_p": 0.050994900509949,
+   "T189_corrected_p": 0.05069493050694931,
    "T189_below_0.05": false,
-   "floor_rows_corrected_p_bound": 0.016998300169983
+   "floor_rows_corrected_p_bound": 0.0168983101689831
   },
   "with all of the above": {
-   "family": 178,
-   "T95_corrected_p": 0.04983950160498395,
+   "family": 177,
+   "T95_corrected_p": 0.049559504404955955,
    "T95_below_0.05": true,
-   "T189_corrected_p": 0.053394660533946606,
+   "T189_corrected_p": 0.053094690530946904,
    "T189_below_0.05": false,
-   "floor_rows_corrected_p_bound": 0.017798220177982202
+   "floor_rows_corrected_p_bound": 0.017698230176982303
   }
  },
  "corrected_p_printed_in_the_submitted_texts": {
@@ -12233,6 +12238,11 @@
    "check": "ruling 7: the three p-values S1 Text line 100 reports as that run's floor are stored as 1/100,001",
    "ok": true,
    "detail": "{'unfiltered pool, expression-matched (100,000 draws)': 9.99990000099999e-06, 'unfiltered pool, expression-and-specificity-matched (100,000 draws)': 9.99990000099999e-06, 'filtered pool (genes detected in all 35 types), expression-matched (100,000 draws)': 9.99990000099999e-06}"
+  },
+  {
+   "check": "T47's sub-test table has 11 rows",
+   "ok": true,
+   "detail": ""
   },
   {
    "check": "S1 Table, predictor sheet: 15 features, each the stored value of univariate_correlations.csv",

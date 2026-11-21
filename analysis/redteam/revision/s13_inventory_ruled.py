@@ -599,21 +599,34 @@ def evidence(rows, by):
     feats = [x for x in ws.iter_rows(values_only=True)][1:]
     uni_rel = "analysis/biological_predictors/univariate_correlations.csv"
     uni = {x["feature"]: x for x in draft.cload(uni_rel)}
-    sub = [r for r in rows if int(r["number"][1:]) <= 69 and r["class"] == "family"]
+    fam_rows = [r for r in rows if r["class"] == "family"]
+    t47_sub = {x["column"]: x for x in draft.cload("output/phase2/diagnostics/expression_level_vs_rigidity/correlations.csv")}
+    check("T47's sub-test table has 11 rows", len(t47_sub) == 11)
     listed = []
     for f in feats:
         name, rho, p = f[0], float(f[1]), float(f[2])
-        ok_file = name in uni and abs(float(uni[name]["spearman_rho"]) - rho) < 5e-5 and abs(float(uni[name]["p_value"]) - p) < 5e-5
+        full_rho, full_p = float(uni[name]["spearman_rho"]), float(uni[name]["p_value"])
+        ok_file = abs(full_rho - rho) < 5e-5 and abs(full_p - p) < 5e-5
         match = []
-        for r in sub:
+        for r in fam_rows:
+            # (1) a submitted row that prints the same |rho| and p; (2) any family row whose stored value and p are the
+            # same numbers; (3), below the loop: the sub-test of T47 computed on the same per-type column
             try:
                 sv, sp = float(r["submitted_value"]), float(r["submitted_raw_p"])
+                a1, _ = draft.agrees(abs(rho), abs(sv))
+                a2, _ = draft.agrees(p, sp)
+                if a1 and a2:
+                    match.append(r["number"])
+                    continue
             except ValueError:
-                continue
-            a1, _ = draft.agrees(abs(rho), abs(sv))
-            a2, _ = draft.agrees(p, sp)
-            if a1 and a2:
+                pass
+            if isinstance(r["value"], float) and isinstance(r["raw_p"], float) and abs(abs(r["value"]) - abs(full_rho)) < 1e-9 \
+                    and abs(r["raw_p"] - full_p) < 1e-9:
                 match.append(r["number"])
+                continue
+        col = uni[name]["column"]
+        if col in t47_sub and abs(float(t47_sub[col]["rho"]) - full_rho) < 1e-12 and abs(float(t47_sub[col]["pval"]) - full_p) < 1e-12:
+            match.append(f"T47 (its sub-test on the same per-type column, {col})")
         listed.append({"feature": name, "rho": rho, "p": p, "is_the_stored_value_of_univariate_correlations_csv": ok_file,
                        "submitted_row_with_the_same_value_and_p": match})
     no_row = [x for x in listed if not x["submitted_row_with_the_same_value_and_p"]]
@@ -624,6 +637,9 @@ def evidence(rows, by):
                  "correlations between 15 biological features and the Procrustes residual'), prints a p for each of 15 features. "
                  "Brief 3's list of tests reported without a row (L2) covered the three texts and S10 Table, not this sheet."),
         "features": listed,
+        "how_a_row_is_matched": ("a submitted family row that prints the same |rho| and p; or a family row whose stored value and p "
+                                 "are the same numbers; or the sub-test of T47 computed on the same per-type column with the same "
+                                 "stored rho and p"),
         "features_with_a_submitted_row": {x["feature"]: x["submitted_row_with_the_same_value_and_p"] for x in listed if x["submitted_row_with_the_same_value_and_p"]},
         "features_with_no_row": [x["feature"] for x in no_row],
         "n_with_no_row": len(no_row),
@@ -757,7 +773,7 @@ def main():
              "with the one test of S1 Text line 100 that has no row": what_if(1),
              "with the four printed p-values that ruling 7 covers (S1 Text line 100: 3; S4 Table: 1)": what_if(4),
              "with those four and the four cells S10 Table prints": what_if(8),
-             "with the twelve features of S1 Table that have no row": what_if(beside["n_with_no_row"]),
+             f"with the {beside['n_with_no_row']} features of S1 Table's predictor sheet that have no row": what_if(beside["n_with_no_row"]),
              "with all of the above": what_if(8 + beside["n_with_no_row"])}
 
     bad = [c for c in draft.CHECKS if not c["ok"]]
