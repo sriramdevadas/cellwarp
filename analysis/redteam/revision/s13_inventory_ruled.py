@@ -126,6 +126,16 @@ def apply_rv20(by):
                             "permutations_at_or_below_the_observed_distance": cnt, "p_value": t["p_value"],
                             "p_value_as_a_fraction": t["p_value_as_a_fraction"], "p_above_1.0e-4": t["p_value_above_1.0e-4"],
                             "gate": t["gate"], "draft_row_before": before}
+    # ---- T83's description, carried from the draft, called the 1,158 excluded genes "further" genes. RV20 stores the
+    #      counts: 1,158 is everything excluded, the ribosomal-protein genes of T82 included.
+    n82, n83 = d["tests"]["T82"]["genes_excluded"], d["tests"]["T83"]["genes_excluded"]
+    old_par = "(1,158 further genes)"
+    check("T83: the parenthesis of the draft description that RV20's counts correct is found", by["T83"]["description"].count(old_par) == 1
+          and n83 == 1158 and n82 == 68)
+    new_par = f"({n83:,} genes in all: the {n82} ribosomal-protein genes of T82 and {n83 - n82:,} further housekeeping genes)"
+    out["T83_description"] = {"draft": by["T83"]["description"], "ruled": by["T83"]["description"].replace(old_par, new_par),
+                              "genes_excluded": {"T82": n82, "T83": n83, "housekeeping_genes_beyond_the_ribosomal_ones": n83 - n82}}
+    by["T83"]["description"] = out["T83_description"]["ruled"]
     draft.PRINTED_BOUND_NO_STORED_P.clear()
     out["applied"] = True
     return out

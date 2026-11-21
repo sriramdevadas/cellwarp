@@ -2,7 +2,7 @@
  "what": "The test inventory of the revised paper after the adviser's ruling on the nine borderline items (brief 8, ruling pass, step 2). Not the S13 file: a table for the adviser. The draft of brief 8 stays as it is.",
  "script": "analysis/redteam/revision/s13_inventory_ruled.py",
  "plan": "analysis/redteam/revision/PLAN.md: 'Brief 8: the test inventory of the revised paper' (commit 06853f5); 'Brief 8, amendment 1' and 'Brief 8, amendment 2' (commit ef58ca8)",
- "date": "2026-11-21 12:49:48 EST",
+ "date": "2026-11-21 12:51:57 EST",
  "environment": {
   "python": "3.12.13",
   "numpy": "2.4.3",
@@ -2781,7 +2781,7 @@
    "number": "T83",
    "block": "B",
    "category": "Global coherence",
-   "description": "Layer 1 after excluding ribosomal-protein and housekeeping genes (1,158 further genes)",
+   "description": "Layer 1 after excluding ribosomal-protein and housekeeping genes (1,158 genes in all: the 68 ribosomal-protein genes of T82 and 1,090 further housekeeping genes)",
    "class": "family",
    "status": "new",
    "label": "",
@@ -6885,6 +6885,15 @@
      }
     }
    },
+   "T83_description": {
+    "draft": "Layer 1 after excluding ribosomal-protein and housekeeping genes (1,158 further genes)",
+    "ruled": "Layer 1 after excluding ribosomal-protein and housekeeping genes (1,158 genes in all: the 68 ribosomal-protein genes of T82 and 1,090 further housekeeping genes)",
+    "genes_excluded": {
+     "T82": 68,
+     "T83": 1158,
+     "housekeeping_genes_beyond_the_ribosomal_ones": 1090
+    }
+   },
    "applied": true
   },
   "rulings_3_to_9": "no row is added and no row changes: an item ruled outside keeps whatever row the draft gives it"
@@ -7946,7 +7955,7 @@
    },
    {
     "number": "T83",
-    "description": "Layer 1 after excluding ribosomal-protein and housekeeping genes (1,158 further genes)",
+    "description": "Layer 1 after excluding ribosomal-protein and housekeeping genes (1,158 genes in all: the 68 ribosomal-protein genes of T82 and 1,090 further housekeeping genes)",
     "n": 35,
     "statistic": "obs/null",
     "value": 0.4787880927582253,
@@ -9627,6 +9636,15 @@
     }
    }
   },
+  "T83_description": {
+   "draft": "Layer 1 after excluding ribosomal-protein and housekeeping genes (1,158 further genes)",
+   "ruled": "Layer 1 after excluding ribosomal-protein and housekeeping genes (1,158 genes in all: the 68 ribosomal-protein genes of T82 and 1,090 further housekeeping genes)",
+   "genes_excluded": {
+    "T82": 68,
+    "T83": 1158,
+    "housekeeping_genes_beyond_the_ribosomal_ones": 1090
+   }
+  },
   "applied": true
  },
  "item_7_T60_T61": {
@@ -10405,7 +10423,7 @@
    },
    {
     "number": "T83",
-    "description": "Layer 1 after excluding ribosomal-protein and housekeeping genes (1,158 further genes)",
+    "description": "Layer 1 after excluding ribosomal-protein and housekeeping genes (1,158 genes in all: the 68 ribosomal-protein genes of T82 and 1,090 further housekeeping genes)",
     "raw_p": 9.999000099990002e-05,
     "raw_p_bound": "<=",
     "corrected_p": 0.015798420157984203,
@@ -12071,6 +12089,11 @@
   },
   {
    "check": "T83: the sentence of the draft note that RV20 replaces is found",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "T83: the parenthesis of the draft description that RV20's counts correct is found",
    "ok": true,
    "detail": ""
   },
