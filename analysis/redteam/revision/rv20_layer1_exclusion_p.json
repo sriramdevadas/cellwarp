@@ -1,0 +1,773 @@
+{
+ "what": "RV20: the permutation p-values of T82 and T83 (Layer 1 after gene exclusion, S7 Table), which the submitted run computed and did not store. Two submitted tests repeated; nothing else.",
+ "plan": "analysis/redteam/revision/PLAN.md, 'Brief 8, amendment 2 (2026-11-21): RV20' (commit ef58ca8)",
+ "script": "analysis/redteam/revision/rv20_layer1_exclusion_p.py",
+ "date": "2026-11-21 12:36:20 EST",
+ "environment": {
+  "python": "3.12.13",
+  "numpy": "2.4.3",
+  "scipy": "1.17.1",
+  "scikit-learn": "1.8.0",
+  "pandas": "2.3.3"
+ },
+ "seed": 42,
+ "n_permutations": 10000,
+ "code_path": {
+  "how": "mirrored",
+  "why": "analysis/sensitivity_analyses/layer1_exclusion.py is a flat script: importing it runs its three variants and rewrites four tracked files, and its run_variant() discards the p. Its statements are repeated in this script; the two package functions it calls are imported unchanged.",
+  "script_of_the_submitted_run": "analysis/sensitivity_analyses/layer1_exclusion.py",
+  "functions_imported_unchanged": [
+   "cellwarp.procrustes.procrustes_align",
+   "cellwarp.procrustes.permutation_test"
+  ],
+  "statements_repeated_and_the_line_of_the_submitted_script_where_each_occurs": {
+   "SEED, NPERM = 42, 10000": [
+    19
+   ],
+   "RIBO_RE = re.compile(r\"^(RPL|RPS|Rpl|Rps)\\d\")": [
+    20
+   ],
+   "hk_src = (REPO / \"scripts/12_housekeeping_ratio.py\").read_text()": [
+    23
+   ],
+   "m = re.search(r\"HOUNKPE_HK_GENES\\s*=\\s*(\\{.*?\\})\", hk_src, re.S)": [
+    24
+   ],
+   "HK_SYMBOLS = ast.literal_eval(m.group(1))": [
+    25
+   ],
+   "hc = pd.read_csv(REPO/\"output/phase2/scaled_35types/centroids_human_35.csv\", index_col=0)": [
+    29
+   ],
+   "mc = pd.read_csv(REPO/\"output/phase2/scaled_35types/centroids_mouse_35.csv\", index_col=0)": [
+    30
+   ],
+   "saved = np.load(REPO/\"output/phase2/scaled_35types/pca_centroids_35.npz\", allow_pickle=True)": [
+    31
+   ],
+   "cell_types = [str(c) for c in saved[\"cell_types\"]]": [
+    32
+   ],
+   "hc = hc.loc[cell_types]; mc = mc.loc[cell_types]": [
+    33
+   ],
+   "genes = [c for c in hc.columns if c.startswith(\"ENSG\")]": [
+    34
+   ],
+   "orth = pd.read_csv(REPO/\"data/phase1/orthologs_human_mouse.csv\")": [
+    37
+   ],
+   "ribo_mask = orth[\"human_gene_name\"].astype(str).str.match(RIBO_RE) | orth[\"mouse_gene_name\"].astype(str).str.match(RIBO_RE)": [
+    38
+   ],
+   "ribo_ens = set(orth.loc[ribo_mask, \"human_ensembl_id\"])": [
+    39
+   ],
+   "sym2ens = dict(zip(orth[\"human_gene_name\"], orth[\"human_ensembl_id\"]))": [
+    40
+   ],
+   "hk_ens = set(sym2ens[s] for s in HK_SYMBOLS if s in sym2ens)": [
+    41
+   ],
+   "full_rank = pd.read_csv(REPO/\"output/phase2/scaled_35types/residuals_ranked.csv\").set_index(\"cell_type\")[\"residual_magnitude\"]": [
+    44
+   ],
+   "kept = [g for g in genes if g not in excluded]": [
+    47
+   ],
+   "H = hc[kept].values; M = mc[kept].values": [
+    48
+   ],
+   "combined = np.vstack([H, M])": [
+    49
+   ],
+   "pca = PCA(n_components=0.95, svd_solver=\"full\", random_state=SEED)": [
+    50
+   ],
+   "Z = pca.fit_transform(combined)": [
+    51
+   ],
+   "Hp, Mp = Z[:n], Z[n:]": [
+    53
+   ],
+   "res = procrustes_align(Hp, Mp)": [
+    54
+   ],
+   "_, null = permutation_test(Hp, Mp, n_permutations=NPERM, seed=SEED)": [
+    55
+   ],
+   "obs_null = float(res.distance / np.median(null))": [
+    56
+   ],
+   "resid = np.linalg.norm(res.centered_reference - res.aligned_target, axis=1)": [
+    57
+   ],
+   "rho, p = spearmanr(rank_s.loc[common].values, full_rank.loc[common].values)": [
+    60
+   ],
+   "(\"ribosomal_only\", ribo_ens),": [
+    77
+   ],
+   "(\"ribosomal_plus_housekeeping\", ribo_ens | hk_ens),": [
+    78
+   ]
+  },
+  "p_value_definition": "(permutations at or below the observed distance + 1) / (permutations + 1), as permutation_test returns it",
+  "variants_run": [
+   "ribosomal_only",
+   "ribosomal_plus_housekeeping"
+  ],
+  "variant_of_the_submitted_script_not_run": "full_sanity (no gene excluded): not one of the two tests RV20 names"
+ },
+ "inputs": {
+  "human centroids": "output/phase2/scaled_35types/centroids_human_35.csv",
+  "mouse centroids": "output/phase2/scaled_35types/centroids_mouse_35.csv",
+  "cell-type order": "output/phase2/scaled_35types/pca_centroids_35.npz",
+  "ortholog table (gene names)": "data/phase1/orthologs_human_mouse.csv",
+  "housekeeping list (parsed from the script that holds it)": "scripts/12_housekeeping_ratio.py",
+  "full-space ranking": "output/phase2/scaled_35types/residuals_ranked.csv"
+ },
+ "tests": {
+  "T82": {
+   "row": "T82",
+   "variant": "ribosomal_only",
+   "test": "Layer 1 after excluding ribosomal-protein genes",
+   "genes_excluded": 68,
+   "genes_kept": 16891,
+   "n_types": 35,
+   "pca_components": 33,
+   "pca_cumulative_variance": 0.9500339371422678,
+   "observed_distance": 57.141924432219646,
+   "null_median": 114.01119620516863,
+   "obs_null": 0.501195727561616,
+   "permutations": 10000,
+   "permutations_at_or_below_the_observed_distance": 0,
+   "p_value": 9.999000099990002e-05,
+   "p_value_as_a_fraction": "1/10001",
+   "p_value_is_the_floor_of_the_permutations": true,
+   "p_value_above_1.0e-4": false,
+   "null_minimum": 102.1663989042033,
+   "null_minimum_over_observed": 1.7879411643790644,
+   "null_maximum": 119.82346324656685,
+   "observed_distance_inside_permutation_test": 57.141924432219646,
+   "count_as_permutation_test_printed_it": 0,
+   "printed_by_the_two_functions": [
+    "Procrustes alignment (mouse → human):",
+    "Dimensions: 35 points × 33 PCA components",
+    "Optimal scaling: 0.914533",
+    "Rotation determinant: +1.000000 (expect +1.0)",
+    "Sum of squared residuals (SSR): 3265.199528",
+    "Procrustes distance (√SSR): 57.141924",
+    "Permutation test (10,000 iterations, seed=42):",
+    "Observed Procrustes distance: 57.141924",
+    "Null distribution: median=114.011196, mean=113.860955",
+    "Null range: [102.166399, 119.823463]",
+    "Permuted distances ≤ observed: 0 / 10000",
+    "p-value: 0.000100",
+    "Significant at α=0.01: YES ✓",
+    "Note: 35 cell types → 35! = 10333147966386144929666651337523200000000 unique permutations"
+   ],
+   "warnings_raised_inside_the_two_functions": {
+    "counts": {
+     "RuntimeWarning: divide by zero encountered in det (_linalg.py:2406)": 10004,
+     "RuntimeWarning: overflow encountered in det (_linalg.py:2406)": 10004,
+     "RuntimeWarning: invalid value encountered in det (_linalg.py:2406)": 10004
+    },
+    "all_values_finite": true,
+    "rotation_orthogonal": true,
+    "det_calls_inside_the_block": 10004,
+    "note": "numpy's det raises these floating-point warnings on every call in this environment (numpy built on Apple Accelerate): two calls in procrustes_align, one per permutation and one for the observed distance in permutation_test, and one more for this script's own copy of the observed distance. The values it returns are finite; see IMPLEMENTATION_NOTES_brief8_ruling.md."
+   },
+   "ranking_rho_vs_fullspace": 0.9408963585434175,
+   "gate": {
+    "S7_Table_value": 0.5012,
+    "PLAN_value": "0.501",
+    "obs_null_to_three_decimals": "0.501",
+    "passed": true
+   },
+   "against_the_submitted_run": {
+    "every_stored_number_identical": false,
+    "stored_numbers_identical": 6,
+    "stored_numbers_compared": 10,
+    "largest_relative_difference": 7.28386586539275e-16,
+    "values": {
+     "n_excluded": {
+      "here": 68,
+      "stored_by_the_submitted_run": 68,
+      "identical": true,
+      "relative_difference": 0.0
+     },
+     "n_kept": {
+      "here": 16891,
+      "stored_by_the_submitted_run": 16891,
+      "identical": true,
+      "relative_difference": 0.0
+     },
+     "pca_components": {
+      "here": 33,
+      "stored_by_the_submitted_run": 33,
+      "identical": true,
+      "relative_difference": 0.0
+     },
+     "pca_cumvar": {
+      "here": 0.9500339371422678,
+      "stored_by_the_submitted_run": 0.9500339371422679,
+      "identical": false,
+      "relative_difference": 1.1686140686350031e-16
+     },
+     "procrustes_distance": {
+      "here": 57.141924432219646,
+      "stored_by_the_submitted_run": 57.141924432219646,
+      "identical": true,
+      "relative_difference": 0.0
+     },
+     "scaling_s": {
+      "here": 0.9145333358485399,
+      "stored_by_the_submitted_run": 0.9145333358485392,
+      "identical": false,
+      "relative_difference": 7.28386586539275e-16
+     },
+     "null_median": {
+      "here": 114.01119620516863,
+      "stored_by_the_submitted_run": 114.01119620516862,
+      "identical": false,
+      "relative_difference": 1.2464437869443006e-16
+     },
+     "obs_null_ratio": {
+      "here": 0.501195727561616,
+      "stored_by_the_submitted_run": 0.5011957275616161,
+      "identical": false,
+      "relative_difference": 2.2151486207325414e-16
+     },
+     "ranking_rho_vs_fullspace": {
+      "here": 0.9408963585434175,
+      "stored_by_the_submitted_run": 0.9408963585434175,
+      "identical": true,
+      "relative_difference": 0.0
+     },
+     "ranking_rho_p": {
+      "here": 4.445608067156652e-17,
+      "stored_by_the_submitted_run": 4.445608067156652e-17,
+      "identical": true,
+      "relative_difference": 0.0
+     }
+    },
+    "top5_flexible_identical": true,
+    "top5_rigid_identical": true,
+    "ranking_table": {
+     "file": "analysis/sensitivity_analyses/layer1_exclusion_ranking_ribosomal_only.csv",
+     "same_order": true,
+     "largest_absolute_difference": 5.773159728050814e-14
+    }
+   }
+  },
+  "T83": {
+   "row": "T83",
+   "variant": "ribosomal_plus_housekeeping",
+   "test": "Layer 1 after excluding ribosomal-protein and housekeeping genes",
+   "genes_excluded": 1158,
+   "genes_kept": 15801,
+   "n_types": 35,
+   "pca_components": 34,
+   "pca_cumulative_variance": 0.952892631137137,
+   "observed_distance": 53.37564321164419,
+   "null_median": 111.48072397572636,
+   "obs_null": 0.4787880927582253,
+   "permutations": 10000,
+   "permutations_at_or_below_the_observed_distance": 0,
+   "p_value": 9.999000099990002e-05,
+   "p_value_as_a_fraction": "1/10001",
+   "p_value_is_the_floor_of_the_permutations": true,
+   "p_value_above_1.0e-4": false,
+   "null_minimum": 99.25151692370208,
+   "null_minimum_over_observed": 1.859490789275394,
+   "null_maximum": 117.09535619912562,
+   "observed_distance_inside_permutation_test": 53.37564321164419,
+   "count_as_permutation_test_printed_it": 0,
+   "printed_by_the_two_functions": [
+    "Procrustes alignment (mouse → human):",
+    "Dimensions: 35 points × 34 PCA components",
+    "Optimal scaling: 0.938462",
+    "Rotation determinant: +1.000000 (expect +1.0)",
+    "Sum of squared residuals (SSR): 2848.959288",
+    "Procrustes distance (√SSR): 53.375643",
+    "Permutation test (10,000 iterations, seed=42):",
+    "Observed Procrustes distance: 53.375643",
+    "Null distribution: median=111.480724, mean=111.337540",
+    "Null range: [99.251517, 117.095356]",
+    "Permuted distances ≤ observed: 0 / 10000",
+    "p-value: 0.000100",
+    "Significant at α=0.01: YES ✓",
+    "Note: 35 cell types → 35! = 10333147966386144929666651337523200000000 unique permutations"
+   ],
+   "warnings_raised_inside_the_two_functions": {
+    "counts": {
+     "RuntimeWarning: divide by zero encountered in det (_linalg.py:2406)": 10004,
+     "RuntimeWarning: overflow encountered in det (_linalg.py:2406)": 10004,
+     "RuntimeWarning: invalid value encountered in det (_linalg.py:2406)": 10004
+    },
+    "all_values_finite": true,
+    "rotation_orthogonal": true,
+    "det_calls_inside_the_block": 10004,
+    "note": "numpy's det raises these floating-point warnings on every call in this environment (numpy built on Apple Accelerate): two calls in procrustes_align, one per permutation and one for the observed distance in permutation_test, and one more for this script's own copy of the observed distance. The values it returns are finite; see IMPLEMENTATION_NOTES_brief8_ruling.md."
+   },
+   "ranking_rho_vs_fullspace": 0.9081232492997199,
+   "gate": {
+    "S7_Table_value": 0.4788,
+    "PLAN_value": "0.479",
+    "obs_null_to_three_decimals": "0.479",
+    "passed": true
+   },
+   "against_the_submitted_run": {
+    "every_stored_number_identical": false,
+    "stored_numbers_identical": 5,
+    "stored_numbers_compared": 10,
+    "largest_relative_difference": 7.987269394873638e-16,
+    "values": {
+     "n_excluded": {
+      "here": 1158,
+      "stored_by_the_submitted_run": 1158,
+      "identical": true,
+      "relative_difference": 0.0
+     },
+     "n_kept": {
+      "here": 15801,
+      "stored_by_the_submitted_run": 15801,
+      "identical": true,
+      "relative_difference": 0.0
+     },
+     "pca_components": {
+      "here": 34,
+      "stored_by_the_submitted_run": 34,
+      "identical": true,
+      "relative_difference": 0.0
+     },
+     "pca_cumvar": {
+      "here": 0.952892631137137,
+      "stored_by_the_submitted_run": 0.9528926311371368,
+      "identical": false,
+      "relative_difference": 1.1651082066824979e-16
+     },
+     "procrustes_distance": {
+      "here": 53.37564321164419,
+      "stored_by_the_submitted_run": 53.375643211644146,
+      "identical": false,
+      "relative_difference": 7.987269394873638e-16
+     },
+     "scaling_s": {
+      "here": 0.9384623377577987,
+      "stored_by_the_submitted_run": 0.9384623377577985,
+      "identical": false,
+      "relative_difference": 2.3660470536894076e-16
+     },
+     "null_median": {
+      "here": 111.48072397572636,
+      "stored_by_the_submitted_run": 111.4807239757263,
+      "identical": false,
+      "relative_difference": 5.09894597322359e-16
+     },
+     "obs_null_ratio": {
+      "here": 0.4787880927582253,
+      "stored_by_the_submitted_run": 0.4787880927582252,
+      "identical": false,
+      "relative_difference": 2.3188192050251937e-16
+     },
+     "ranking_rho_vs_fullspace": {
+      "here": 0.9081232492997199,
+      "stored_by_the_submitted_run": 0.9081232492997199,
+      "identical": true,
+      "relative_difference": 0.0
+     },
+     "ranking_rho_p": {
+      "here": 5.029748174864896e-14,
+      "stored_by_the_submitted_run": 5.029748174864896e-14,
+      "identical": true,
+      "relative_difference": 0.0
+     }
+    },
+    "top5_flexible_identical": true,
+    "top5_rigid_identical": true,
+    "ranking_table": {
+     "file": "analysis/sensitivity_analyses/layer1_exclusion_ranking_ribosomal_plus_housekeeping.csv",
+     "same_order": true,
+     "largest_absolute_difference": 3.197442310920451e-14
+    }
+   }
+  }
+ },
+ "gate": {
+  "rule": "obs/null equals the values of S7 Table (0.501 and 0.479) to three decimals",
+  "passed": true
+ },
+ "rule": {
+  "text": "Each row takes the stored p. If a stored p is above 1.0e-4, the revised texts replace 'p < 10^-4' for that test by the stored value.",
+  "rows_with_a_stored_p_above_1.0e-4": []
+ },
+ "checks": [
+  {
+   "check": "mirrored statement occurs in analysis/sensitivity_analyses/layer1_exclusion.py: SEED, NPERM = 42, 10000",
+   "ok": true,
+   "detail": "lines [19]"
+  },
+  {
+   "check": "mirrored statement occurs in analysis/sensitivity_analyses/layer1_exclusion.py: RIBO_RE = re.compile(r\"^(RPL|RPS|Rpl|Rps)\\d\")",
+   "ok": true,
+   "detail": "lines [20]"
+  },
+  {
+   "check": "mirrored statement occurs in analysis/sensitivity_analyses/layer1_exclusion.py: hk_src = (REPO / \"scripts/12_housekeeping_ratio.py\").read_text()",
+   "ok": true,
+   "detail": "lines [23]"
+  },
+  {
+   "check": "mirrored statement occurs in analysis/sensitivity_analyses/layer1_exclusion.py: m = re.search(r\"HOUNKPE_HK_GENES\\s*=\\s*(\\{.*?\\})\", hk_src, re.S)",
+   "ok": true,
+   "detail": "lines [24]"
+  },
+  {
+   "check": "mirrored statement occurs in analysis/sensitivity_analyses/layer1_exclusion.py: HK_SYMBOLS = ast.literal_eval(m.group(1))",
+   "ok": true,
+   "detail": "lines [25]"
+  },
+  {
+   "check": "mirrored statement occurs in analysis/sensitivity_analyses/layer1_exclusion.py: hc = pd.read_csv(REPO/\"output/phase2/scaled_35types/centroids_human_35",
+   "ok": true,
+   "detail": "lines [29]"
+  },
+  {
+   "check": "mirrored statement occurs in analysis/sensitivity_analyses/layer1_exclusion.py: mc = pd.read_csv(REPO/\"output/phase2/scaled_35types/centroids_mouse_35",
+   "ok": true,
+   "detail": "lines [30]"
+  },
+  {
+   "check": "mirrored statement occurs in analysis/sensitivity_analyses/layer1_exclusion.py: saved = np.load(REPO/\"output/phase2/scaled_35types/pca_centroids_35.np",
+   "ok": true,
+   "detail": "lines [31]"
+  },
+  {
+   "check": "mirrored statement occurs in analysis/sensitivity_analyses/layer1_exclusion.py: cell_types = [str(c) for c in saved[\"cell_types\"]]",
+   "ok": true,
+   "detail": "lines [32]"
+  },
+  {
+   "check": "mirrored statement occurs in analysis/sensitivity_analyses/layer1_exclusion.py: hc = hc.loc[cell_types]; mc = mc.loc[cell_types]",
+   "ok": true,
+   "detail": "lines [33]"
+  },
+  {
+   "check": "mirrored statement occurs in analysis/sensitivity_analyses/layer1_exclusion.py: genes = [c for c in hc.columns if c.startswith(\"ENSG\")]",
+   "ok": true,
+   "detail": "lines [34]"
+  },
+  {
+   "check": "mirrored statement occurs in analysis/sensitivity_analyses/layer1_exclusion.py: orth = pd.read_csv(REPO/\"data/phase1/orthologs_human_mouse.csv\")",
+   "ok": true,
+   "detail": "lines [37]"
+  },
+  {
+   "check": "mirrored statement occurs in analysis/sensitivity_analyses/layer1_exclusion.py: ribo_mask = orth[\"human_gene_name\"].astype(str).str.match(RIBO_RE) | o",
+   "ok": true,
+   "detail": "lines [38]"
+  },
+  {
+   "check": "mirrored statement occurs in analysis/sensitivity_analyses/layer1_exclusion.py: ribo_ens = set(orth.loc[ribo_mask, \"human_ensembl_id\"])",
+   "ok": true,
+   "detail": "lines [39]"
+  },
+  {
+   "check": "mirrored statement occurs in analysis/sensitivity_analyses/layer1_exclusion.py: sym2ens = dict(zip(orth[\"human_gene_name\"], orth[\"human_ensembl_id\"]))",
+   "ok": true,
+   "detail": "lines [40]"
+  },
+  {
+   "check": "mirrored statement occurs in analysis/sensitivity_analyses/layer1_exclusion.py: hk_ens = set(sym2ens[s] for s in HK_SYMBOLS if s in sym2ens)",
+   "ok": true,
+   "detail": "lines [41]"
+  },
+  {
+   "check": "mirrored statement occurs in analysis/sensitivity_analyses/layer1_exclusion.py: full_rank = pd.read_csv(REPO/\"output/phase2/scaled_35types/residuals_r",
+   "ok": true,
+   "detail": "lines [44]"
+  },
+  {
+   "check": "mirrored statement occurs in analysis/sensitivity_analyses/layer1_exclusion.py: kept = [g for g in genes if g not in excluded]",
+   "ok": true,
+   "detail": "lines [47]"
+  },
+  {
+   "check": "mirrored statement occurs in analysis/sensitivity_analyses/layer1_exclusion.py: H = hc[kept].values; M = mc[kept].values",
+   "ok": true,
+   "detail": "lines [48]"
+  },
+  {
+   "check": "mirrored statement occurs in analysis/sensitivity_analyses/layer1_exclusion.py: combined = np.vstack([H, M])",
+   "ok": true,
+   "detail": "lines [49]"
+  },
+  {
+   "check": "mirrored statement occurs in analysis/sensitivity_analyses/layer1_exclusion.py: pca = PCA(n_components=0.95, svd_solver=\"full\", random_state=SEED)",
+   "ok": true,
+   "detail": "lines [50]"
+  },
+  {
+   "check": "mirrored statement occurs in analysis/sensitivity_analyses/layer1_exclusion.py: Z = pca.fit_transform(combined)",
+   "ok": true,
+   "detail": "lines [51]"
+  },
+  {
+   "check": "mirrored statement occurs in analysis/sensitivity_analyses/layer1_exclusion.py: Hp, Mp = Z[:n], Z[n:]",
+   "ok": true,
+   "detail": "lines [53]"
+  },
+  {
+   "check": "mirrored statement occurs in analysis/sensitivity_analyses/layer1_exclusion.py: res = procrustes_align(Hp, Mp)",
+   "ok": true,
+   "detail": "lines [54]"
+  },
+  {
+   "check": "mirrored statement occurs in analysis/sensitivity_analyses/layer1_exclusion.py: _, null = permutation_test(Hp, Mp, n_permutations=NPERM, seed=SEED)",
+   "ok": true,
+   "detail": "lines [55]"
+  },
+  {
+   "check": "mirrored statement occurs in analysis/sensitivity_analyses/layer1_exclusion.py: obs_null = float(res.distance / np.median(null))",
+   "ok": true,
+   "detail": "lines [56]"
+  },
+  {
+   "check": "mirrored statement occurs in analysis/sensitivity_analyses/layer1_exclusion.py: resid = np.linalg.norm(res.centered_reference - res.aligned_target, ax",
+   "ok": true,
+   "detail": "lines [57]"
+  },
+  {
+   "check": "mirrored statement occurs in analysis/sensitivity_analyses/layer1_exclusion.py: rho, p = spearmanr(rank_s.loc[common].values, full_rank.loc[common].va",
+   "ok": true,
+   "detail": "lines [60]"
+  },
+  {
+   "check": "mirrored statement occurs in analysis/sensitivity_analyses/layer1_exclusion.py: (\"ribosomal_only\", ribo_ens),",
+   "ok": true,
+   "detail": "lines [77]"
+  },
+  {
+   "check": "mirrored statement occurs in analysis/sensitivity_analyses/layer1_exclusion.py: (\"ribosomal_plus_housekeeping\", ribo_ens | hk_ens),",
+   "ok": true,
+   "detail": "lines [78]"
+  },
+  {
+   "check": "line 55 of the submitted script discards the p",
+   "ok": true,
+   "detail": "_, null = permutation_test(Hp, Mp, n_permutations=NPERM, seed=SEED)"
+  },
+  {
+   "check": "the stored run used seed 42 and 10,000 permutations",
+   "ok": true,
+   "detail": "42, 10000"
+  },
+  {
+   "check": "T82: the observed distance, the scaling and all 10000 permuted distances are finite",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "T82: the fitted rotation is orthogonal (R R^T = I within 1e-9)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "T82: the three counts agree",
+   "ok": true,
+   "detail": "printed 0, from p 0, counted 0"
+  },
+  {
+   "check": "T82: the count is the same against the distance procrustes_align returns",
+   "ok": true,
+   "detail": "0 vs 0; the two distances differ by 0.000e+00"
+  },
+  {
+   "check": "T82: p = (count + 1) / (permutations + 1)",
+   "ok": true,
+   "detail": "9.999000099990002e-05"
+  },
+  {
+   "check": "T82: 10000 permuted distances returned",
+   "ok": true,
+   "detail": "(10000,)"
+  },
+  {
+   "check": "T82: n_excluded equals the stored value",
+   "ok": true,
+   "detail": "68 vs 68"
+  },
+  {
+   "check": "T82: n_kept equals the stored value",
+   "ok": true,
+   "detail": "16891 vs 16891"
+  },
+  {
+   "check": "T82: pca_components equals the stored value",
+   "ok": true,
+   "detail": "33 vs 33"
+  },
+  {
+   "check": "T82: pca_cumvar equals the stored value",
+   "ok": true,
+   "detail": "0.9500339371422678 vs 0.9500339371422679"
+  },
+  {
+   "check": "T82: procrustes_distance equals the stored value",
+   "ok": true,
+   "detail": "57.141924432219646 vs 57.141924432219646"
+  },
+  {
+   "check": "T82: scaling_s equals the stored value",
+   "ok": true,
+   "detail": "0.9145333358485399 vs 0.9145333358485392"
+  },
+  {
+   "check": "T82: null_median equals the stored value",
+   "ok": true,
+   "detail": "114.01119620516863 vs 114.01119620516862"
+  },
+  {
+   "check": "T82: obs_null_ratio equals the stored value",
+   "ok": true,
+   "detail": "0.501195727561616 vs 0.5011957275616161"
+  },
+  {
+   "check": "T82: ranking_rho_vs_fullspace equals the stored value",
+   "ok": true,
+   "detail": "0.9408963585434175 vs 0.9408963585434175"
+  },
+  {
+   "check": "T82: ranking_rho_p equals the stored value",
+   "ok": true,
+   "detail": "4.445608067156652e-17 vs 4.445608067156652e-17"
+  },
+  {
+   "check": "T82: the five largest and five smallest residuals are the stored ones, in order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "T82: the per-type ranking table of the submitted run is reproduced (order and magnitudes)",
+   "ok": true,
+   "detail": "same order True; largest absolute difference 5.773e-14"
+  },
+  {
+   "check": "T82: gate, obs/null to three decimals equals S7 Table",
+   "ok": true,
+   "detail": "0.501 vs PLAN 0.501, S7 0.5012"
+  },
+  {
+   "check": "T83: the observed distance, the scaling and all 10000 permuted distances are finite",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "T83: the fitted rotation is orthogonal (R R^T = I within 1e-9)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "T83: the three counts agree",
+   "ok": true,
+   "detail": "printed 0, from p 0, counted 0"
+  },
+  {
+   "check": "T83: the count is the same against the distance procrustes_align returns",
+   "ok": true,
+   "detail": "0 vs 0; the two distances differ by 0.000e+00"
+  },
+  {
+   "check": "T83: p = (count + 1) / (permutations + 1)",
+   "ok": true,
+   "detail": "9.999000099990002e-05"
+  },
+  {
+   "check": "T83: 10000 permuted distances returned",
+   "ok": true,
+   "detail": "(10000,)"
+  },
+  {
+   "check": "T83: n_excluded equals the stored value",
+   "ok": true,
+   "detail": "1158 vs 1158"
+  },
+  {
+   "check": "T83: n_kept equals the stored value",
+   "ok": true,
+   "detail": "15801 vs 15801"
+  },
+  {
+   "check": "T83: pca_components equals the stored value",
+   "ok": true,
+   "detail": "34 vs 34"
+  },
+  {
+   "check": "T83: pca_cumvar equals the stored value",
+   "ok": true,
+   "detail": "0.952892631137137 vs 0.9528926311371368"
+  },
+  {
+   "check": "T83: procrustes_distance equals the stored value",
+   "ok": true,
+   "detail": "53.37564321164419 vs 53.375643211644146"
+  },
+  {
+   "check": "T83: scaling_s equals the stored value",
+   "ok": true,
+   "detail": "0.9384623377577987 vs 0.9384623377577985"
+  },
+  {
+   "check": "T83: null_median equals the stored value",
+   "ok": true,
+   "detail": "111.48072397572636 vs 111.4807239757263"
+  },
+  {
+   "check": "T83: obs_null_ratio equals the stored value",
+   "ok": true,
+   "detail": "0.4787880927582253 vs 0.4787880927582252"
+  },
+  {
+   "check": "T83: ranking_rho_vs_fullspace equals the stored value",
+   "ok": true,
+   "detail": "0.9081232492997199 vs 0.9081232492997199"
+  },
+  {
+   "check": "T83: ranking_rho_p equals the stored value",
+   "ok": true,
+   "detail": "5.029748174864896e-14 vs 5.029748174864896e-14"
+  },
+  {
+   "check": "T83: the five largest and five smallest residuals are the stored ones, in order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "T83: the per-type ranking table of the submitted run is reproduced (order and magnitudes)",
+   "ok": true,
+   "detail": "same order True; largest absolute difference 3.197e-14"
+  },
+  {
+   "check": "T83: gate, obs/null to three decimals equals S7 Table",
+   "ok": true,
+   "detail": "0.479 vs PLAN 0.479, S7 0.4788"
+  }
+ ],
+ "checks_failed": 0,
+ "files_read_sha256": {
+  "output/phase2/scaled_35types/centroids_human_35.csv": "d15cdbad63ab1d338aab00eee18dafe4d60b0a3168fc29b62d4bd3260cca6472",
+  "output/phase2/scaled_35types/centroids_mouse_35.csv": "f6ed30ac05c8c2b0bf70ce48cab62b1d5763474f3dcba17dbf8d3113bb27bbdd",
+  "output/phase2/scaled_35types/pca_centroids_35.npz": "5715b694db323d4b4805c85c682d728e2ca118cc678dfe9e485a0ffe59bfe56e",
+  "data/phase1/orthologs_human_mouse.csv": "59dab19e1f0d237c664d64351a26d827bb043534baa36bd4146504a98289cc5f",
+  "scripts/12_housekeeping_ratio.py": "c1160e7c0a178868c7d2ef4f5a806c38e30fa5cda74ba73b4ec6a07262713aa9",
+  "output/phase2/scaled_35types/residuals_ranked.csv": "77fac2f2b9007adc967193902b7eb058d7ffc2a8d3329df62dd6f2afc78b8c77",
+  "analysis/sensitivity_analyses/layer1_exclusion.py": "9c9ff4c3e8ff51e665ccc1340657286d8da4dfa67be58fdd4fef4072bd89b6a0",
+  "analysis/sensitivity_analyses/layer1_exclusion_results.json": "acdb9d2dcf6fae1dadb27c07e96e033f41db544e74d1ca3b3d11afd77d821448",
+  "docs/supplementary_materials/table_S7_layer1_housekeeping_exclusion.csv": "af1ad3965b5bc7fe97e48ae653b7c1d26651fbc4582bf31b1767631499e6d0ce",
+  "src/cellwarp/procrustes.py": "c58a2e6fb4138619268896bb74ae34e363d51dd928ff9ded461a032c646652d0",
+  "analysis/sensitivity_analyses/layer1_exclusion_ranking_ribosomal_only.csv": "937a6b1c21a574d21144d439e423663822c2e012383ec6208f9ba038fe72e283",
+  "analysis/sensitivity_analyses/layer1_exclusion_ranking_ribosomal_plus_housekeeping.csv": "09d37110d24baf9b35369ef09a212742988f2cb6c8122f567f1455d468e3ce78"
+ }
+}
