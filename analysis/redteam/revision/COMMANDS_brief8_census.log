@@ -1,0 +1,710 @@
+COMMANDS_brief8_census.log
+Commands of the census pass of engineer brief 8 (paper PONE-D-26-42571, major revision), 2026-11-21.
+Clone: ~/cellwarpnext/cellwarp, branch plosone-revision. Times are local (EST).
+
+How this log is kept. Every shell command is passed on standard input to a small helper in the session scratch
+folder (written <S> below), which appends "[n hh:mm:ss] command" to this file BEFORE it runs the command from the
+clone root. Until the PLAN commit of step 0 the log is kept in the scratch folder, so that the clone stays clean
+and that commit holds PLAN.md alone; it is copied here after that commit. Files read with the editor's file
+reader instead of a shell command are listed on lines that begin with READ. Lines that begin with NOTE are
+comments. Entry numbers cited in a NOTE are read from the file, not written from memory.
+
+[setup 13:54] date; grep -l "Engineer brief 8, census pass" ~/.claude/paste-cache/*; wc -l, grep -n '^```', grep -n '^## ', file and a count of non-ASCII lines on the file found; cat <S>/runlog_r
+    (the brief as pasted is cached at ~/.claude/paste-cache/7c091e35137f75dd.txt: 165 lines, ASCII; its block "PLAN text"
+     is lines 28 to 103, between the fences on lines 27 and 104)
+[setup 13:54] the helper <S>/runlog_c was made from the ruling pass's helper with sed (name and one word of its comment); its
+    target and count files and this header were written with echo and cat.
+
+[1 13:54:22] git status --porcelain | wc -l; git status -sb | head -2; git rev-parse HEAD; git log --oneline -3; git stash list | wc -l; git merge-base --is-ancestor d7754c6 HEAD && echo "d7754c6 is an ancestor of the tip"; echo "files outside analysis/redteam/revision/ that differ from 2f739b3: $(git diff --name-only 2f739b3 -- . ':(exclude)analysis/redteam/revision' | wc -l)"
+[2 13:54:22] .venv/bin/python -m pytest 2>&1 | tail -1
+[3 13:54:26] .venv/bin/python reproduce/validate.py > <S>/validate_before_census.txt 2>&1; echo "exit $?"; grep -n "passed |" <S>/validate_before_census.txt | tail -1; git status --porcelain | wc -l
+[4 13:54:34] P=~/.claude/paste-cache/7c091e35137f75dd.txt; F=analysis/redteam/revision/PLAN.md; wc -l $F; tail -c 1 $F | od -c | head -1; cp $F <S>/PLAN_before_brief8_census.md; sed -n '27,28p;103,104p' $P; printf '\n%s\n\n' "2026-11-21. Brief 8, amendment 3. Written by the adviser after the ruled table and item 8 of RESULTS_brief8_ruling.md had been seen." >> $F; sed -n '28,103p' $P >> $F; wc -l $F; git diff --numstat; tail -n 76 $F | diff - <(sed -n '28,103p' $P) && echo "appended block identical to lines 28-103 of the brief"; head -n 642 $F | cmp - <S>/PLAN_before_brief8_census.md && echo "first 642 lines unchanged"; sed -n '641,646p' $F | cut -c1-130
+[5 13:54:34] git add analysis/redteam/revision/PLAN.md && git status --porcelain && git commit -q -m "Revision plan: brief 8, amendment 3" && git log --oneline -2 && git show --stat --format='%H %ad' HEAD | head -5 && git status --porcelain | wc -l
+NOTE 13:54 step 0 passed (entries 1 to 3: clean, tip 6e2cedf, d7754c6 an ancestor, nothing outside the revision folder differs from 2f739b3; 195 passed; 232/232). Entry 4 appends the PLAN text (lines 28 to 103 of the brief) under a dated line; entry 5 commits PLAN.md alone as 0820a45 (79 insertions, no deletion). The log is copied from the scratch folder to analysis/redteam/revision/COMMANDS_brief8_census.log with cp, and the helper writes there from entry 6 on.
+[6 13:54:42] cat reproduce/figure_script_map.md | cut -c1-260; echo; ls docs/submission/plosone/figures | head -40; ls docs/figures 2>/dev/null | head -30; ls docs/supplementary_materials | head -30
+NOTE entry 6 reads reproduce/figure_script_map.md and lists the figure and table folders. Three scratch folders (<S>/census_figA, census_figB, census_txt) were made with mkdir for three delegated read-only passes of this session (main figures; supplementary figures; statements of significance without a number in the three texts). Each keeps its own command record, appended to this file at the end.
+[7 13:56:05] ls -la analysis/sensitivity/parent_child/; git ls-files analysis/sensitivity/parent_child; wc -l analysis/sensitivity/parent_child/run.py; cat -n analysis/sensitivity/parent_child/run.py | sed -n '1,200p'
+[8 13:56:10] cat -n analysis/sensitivity/parent_child/run.py | sed -n '200,277p'; cat analysis/sensitivity/parent_child/summary.csv; .venv/bin/python -I -B -c "
+import json
+d = json.load(open('analysis/sensitivity/parent_child/results.json'))
+print(list(d.keys()))
+for k, v in d.items():
+    if isinstance(v, dict) and 'obs_distance' in v:
+        print(k, {kk: vv for kk, vv in v.items() if kk not in ('residuals', 'cell_types')})
+    elif not isinstance(v, (dict, list)):
+        print(k, v)
+"
+NOTE entries 7 and 8 read analysis/sensitivity/parent_child/run.py and its stored results. The script rv21_nested_labels_ratio.py was written with the file writer; entry 9 checks its syntax and runs it.
+[9 13:57:16] .venv/bin/python -I -B -c "import ast; ast.parse(open('analysis/redteam/revision/rv21_nested_labels_ratio.py').read()); print('syntax ok')" && .venv/bin/python -I -B analysis/redteam/revision/rv21_nested_labels_ratio.py; echo "exit $?"; git status --porcelain; git status --porcelain --ignored analysis/sensitivity | head
+[10 13:57:31] .venv/bin/python -I -B -c "
+import json
+d = json.load(open('analysis/redteam/revision/rv21_nested_labels_ratio.json'))
+print('gate', d['gate']['passed'], '| checks', len(d['checks']), 'failed', d['checks_failed'], '|', d['code_path']['how'])
+for r, t in d['runs'].items():
+    a = t['against_the_submitted_run']
+    print(r, repr(t['observed_distance']), repr(t['null_mean']), repr(t['null_median']), repr(t['obs_over_null_mean']), repr(t['obs_over_null_median']), t['permutations_at_or_below_the_observed_distance'], t['p_value_as_a_fraction'], t['p_equals_the_stored_one'], '| stored identical', a['stored_numbers_identical'], 'of', a['stored_numbers_compared'], 'max rel', a['largest_relative_difference'], '| ranking', a['ranking_identical'], a['largest_residual_difference'], '| null min', round(t['null_minimum'], 3), '| warnings', sorted(set(t['warnings_raised']['counts'].values())))
+"; git add analysis/redteam/revision/rv21_nested_labels_ratio.py analysis/redteam/revision/rv21_nested_labels_ratio.json && git commit -q -m "Revision brief 8, census pass: RV21 (T80 and T81: obs/null against the null median is 0.520 and 0.543, against the null mean 0.521 and 0.544 as printed; p = 1/10,001 for both, as stored; gate passed)" && git log --oneline -2 && git status --porcelain | wc -l
+[11 13:57:44] cd docs/supplementary_materials && echo "--- S9 schemeB" && cat table_S9_schemeB_CPC1_markers.csv | cut -c1-220 && echo "--- S12" && cat table_S12_software_environment.csv | cut -c1-160 | head -40 && cd ../.. && .venv/bin/python -I -B - <<'PY'
+import openpyxl, csv
+wb = openpyxl.load_workbook("docs/supplementary_materials/table_S2.xlsx", read_only=True, data_only=True)
+for ws in wb.worksheets:
+    rows = list(ws.iter_rows(values_only=True))
+    print("== S2 /", ws.title, len(rows), "rows")
+    if ws.title.startswith("Simulation"):
+        for r in rows:
+            print("  ", [("" if c is None else str(c)[:150]) for c in r])
+wb = openpyxl.load_workbook("docs/supplementary_materials/table_S13_test_inventory.xlsx", read_only=True, data_only=True)
+for ws in wb.worksheets:
+    rows = list(ws.iter_rows(values_only=True))
+    print("== S13 /", ws.title, len(rows), "rows; header:", rows[0])
+wb = openpyxl.load_workbook("docs/supplementary_materials/table_S1.xlsx", read_only=True, data_only=True)
+for ws in wb.worksheets:
+    rows = list(ws.iter_rows(values_only=True))
+    print("== S1 /", ws.title, len(rows), "rows; header:", rows[0])
+    if ws.title == "Cross-Atlas Ranking":
+        print("   last rows:", rows[-2:], )
+rows = list(csv.DictReader(open("docs/supplementary_materials/table_S14_layer2_dimension.csv")))
+print("== S14", len(rows), "rows; p_pre distinct", sorted({r['p_pre'] for r in rows}), "p_post distinct", sorted({r['p_post'] for r in rows}))
+rows = list(csv.reader(open("docs/supplementary_materials/table_S11_gene_conservation.csv")))
+print("== S11", len(rows) - 1, "rows; header", rows[0])
+rows = list(csv.reader(open("docs/supplementary_materials/table_S7_layer1_housekeeping_exclusion.csv")))
+print("== S7", rows)
+PY
+[12 13:59:14] .venv/bin/python -I -B - <<'PY'
+import csv, json
+rows = list(csv.DictReader(open("analysis/redteam/revision/l2_postsubmission_tests.csv", encoding="utf-8")))
+print(len(rows), list(rows[0].keys()))
+for r in rows:
+    if r["id"] in ("V2", "G1", "C1", "G5", "A4", "G4"):
+        print("==", r["id"])
+        for k, v in r.items():
+            print(f"   {k}: {str(v)[:420]}")
+print("ids:", [r["id"] for r in rows])
+PY
+[13 13:59:34] .venv/bin/python -I -B - <<'PY'
+import csv, json, re
+rows = list(csv.DictReader(open("analysis/redteam/revision/l2_postsubmission_tests.csv", encoding="utf-8")))
+for r in rows:
+    if r["id"] in ("C1a", "C1b"):
+        print("==", r["id"])
+        for k in ("question", "statistic", "value", "value_source", "n_p_values_in_test", "all_p_values", "json", "corrections_rows", "notes"):
+            print(f"   {k}: {str(r[k])[:520]}")
+txt = open("analysis/redteam/MANUSCRIPT_CORRECTIONS.md", encoding="utf-8").read().split("\n")
+for i, ln in enumerate(txt, 1):
+    cells = [c.strip() for c in ln.split("|")]
+    if len(cells) >= 8 and re.search(r"\b(V2|G1|C1|C1a|C1b|G5|A4|G4)\b", cells[-3]):
+        print(f"corrections line {i}, row {cells[1]}: tests cited: {cells[-3]}")
+g4 = json.load(open("analysis/redteam/gate2/g4_phylogenetic_validity.json"))
+print("G4 top keys:", list(g4.keys()))
+ps = []
+for series in ("jorstad", "hmba"):
+    for name, blk in g4[series].items():
+        if isinstance(blk, dict) and "pairs" in blk:
+            pp = [p["p_value"] for p in blk["pairs"]]
+            ps += pp
+            print("  ", series, name, len(pp), "pairs; p values", sorted(set(pp)))
+print("G4 p-values:", len(ps), "| below 0.05:", sum(1 for p in ps if p < 0.05))
+a4 = json.load(open("analysis/redteam/gate2/prep1_hmba.json"))
+print("A4:", a4["ii_native_T1"]["ours"].get("p_value"), a4["ii_native_T1"]["deposit"].get("p_value"), a4["iii_converted_T1"]["ours"].get("p_value"))
+g1 = json.load(open("analysis/redteam/gate2/g1_benchmark_transfer.json"))
+print("G1:", {k: g1["datasets"][k]["target"].get("p_value") for k in ("hmba", "jorstad")}, {k: g1["datasets"][k]["target"].get("obs_null") or g1["datasets"][k]["target"].get("obs_null_ratio") for k in ("hmba", "jorstad")})
+PY
+[14 13:59:44] .venv/bin/python -I -B - <<'PY'
+import json
+m = json.load(open("analysis/sensitivity_analyses/markernull_results.json"))
+print("markernull keys:", list(m.keys()))
+for k, v in m.items():
+    if k in ("ward_sweep", "correlation_linkage"):
+        print(k, {kk: {x: (round(y, 6) if isinstance(y, float) else y) for x, y in vv.items() if not isinstance(y, (list, dict))} for kk, vv in v.items() if kk in ("1", "5", "8", "10", "15")})
+    elif isinstance(v, dict):
+        print(k, {x: (round(y, 6) if isinstance(y, float) else (y if not isinstance(y, (list, dict)) else type(y).__name__)) for x, y in v.items()})
+    else:
+        print(k, v if not isinstance(v, list) else f"list({len(v)})")
+g = json.load(open("analysis/sensitivity_analyses/genestd_results.json"))
+print("genestd keys:", list(g.keys())); print("layer1:", {k: {x: y for x, y in v.items() if not isinstance(y, (list, dict))} for k, v in g["layer1"].items()})
+PY
+NOTE entry 10 commits RV21 (a31557d). Entries 11 to 14 read the supporting tables not opened before (second S9 file, S12, S2 sheet 1), brief 3's lookup rows for the six tests of ruling F with their stored p-values, and the anchors of the marker-null and standardization result files. census_printed_tests.py was written with the file writer; its table and text parts are run first (entry 15), before the figure and statement parts exist.
+[15 14:02:20] .venv/bin/python -I -B -c "import ast; ast.parse(open('analysis/redteam/revision/census_printed_tests.py').read()); print('syntax ok')" && .venv/bin/python -I -B analysis/redteam/revision/census_printed_tests.py 2>&1 | tail -30
+[16 14:02:28] .venv/bin/python -I -B - <<'PY'
+import csv, json
+rows = list(csv.DictReader(open("analysis/redteam/revision/census_printed_tests.csv", encoding="utf-8")))
+for r in rows:
+    if r["outcome"] not in ("row", "P2", "not a test") or "Lineage" in r["where"] or "detection" in r["where"]:
+        print(f"{r['id']} | {r['source']} | {r['source_file'].split('/')[-1]} | {r['where'][:60]} | {r['printed'][:70]} | stored {r['stored_p'][:40]} | {r['outcome']} | {r['row']} | {r['new_row_key']} | {r['note'][:80]}")
+m = json.load(open("analysis/sensitivity_analyses/markernull_results.json"))
+print(m["anchors"])
+PY
+NOTE after entry 16 (which reviewed the census lines that are not plain row matches): the census script was edited by a small search-and-replace script run with '.venv/bin/python -I -B -' (kept-out bookkeeping for the widest reading; the lineage anchor of S10 is P1 ii, not P1 i; the two calibration summaries of S2 Table map to the descriptive row T63; the T47 sentence of the S13 footnote), then checked with ast.parse and run once more, outside the helper: 275 lines, 103 checks, none failed.
+[17 14:04:27] F=output/phase2/progenitor_analysis/niche_hypothesis/fisher_progenitor_divergence.csv; head -1 $F; cat $F | cut -c1-230; ls output/phase2/progenitor_analysis/niche_hypothesis/ | head -20; grep -n -i "fdr\|multipletests\|q_value\|qval\|category" scripts/12_niche_hypothesis.py | cut -c1-170 | head -30
+[18 14:04:46] git ls-files | grep -i -E "pca_sensitiv|pca_k|sensitivity/pca" | head -12; .venv/bin/python -I -B - <<'PY'
+import json, glob, os
+d = json.load(open("analysis/simulation_study/simulation_results.json"))
+print("simulation keys:", list(d.keys()))
+def walk(o, pre="", depth=0):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if isinstance(v, dict) and depth < 2:
+                print("  " * depth + f"{k}: dict({len(v)}) keys {list(v)[:8]}")
+                walk(v, pre + "." + k, depth + 1)
+            elif not isinstance(v, (dict, list)):
+                print("  " * depth + f"{k} = {v}")
+            else:
+                print("  " * depth + f"{k}: {type(v).__name__}({len(v)})")
+for k in d:
+    if any(s in k.lower() for s in ("power", "detect", "calib", "null", "fpr", "false")):
+        print("==", k); walk(d[k] if isinstance(d[k], dict) else {"value": d[k]}, depth=1)
+PY
+grep -n -i "significant across the full range\|k = 10 to k = 50" docs/submission/plosone/manuscript_combined.txt | cut -c1-80
+NOTE entries 17 and 18 read T44's stored Fisher tests and located the stored simulation and PCA-sweep results. s13_inventory_final.py was written with the file writer; entry 19 is a first trial run against the partial census (tables and text lines only), to find errors; its outputs are overwritten later.
+[19 14:07:36] .venv/bin/python -I -B -c "import ast; ast.parse(open('analysis/redteam/revision/s13_inventory_final.py').read()); print('syntax ok')" && .venv/bin/python -I -B analysis/redteam/revision/s13_inventory_final.py 2>&1 | tail -14
+[20 14:07:50] .venv/bin/python -I -B - <<'PY'
+import json, csv
+d = json.load(open("analysis/simulation_study/simulation_results.json"))
+pc = d["power_curve"]
+print("power_curve entries:", len(pc), "| keys:", list(pc[0].keys()))
+for e in pc:
+    print("  ", {k: (round(v, 4) if isinstance(v, float) else v) for k, v in e.items() if not isinstance(v, (list, dict))})
+print("parameters:", {k: v for k, v in d["parameters"].items() if not isinstance(v, (list, dict))})
+p = json.load(open("output/phase2/diagnostics/pca_sensitivity/pca_sensitivity_results.json"))
+print("pca_sensitivity keys:", list(p.keys())[:12] if isinstance(p, dict) else type(p))
+print(open("output/phase2/diagnostics/pca_sensitivity/pca_sensitivity_summary.csv").read()[:1500])
+PY
+[21 14:08:29] .venv/bin/python -I -B -c "
+import json
+p = json.load(open('output/phase2/diagnostics/pca_sensitivity/pca_sensitivity_results.json'))
+for k in ('10','20','33','50'):
+    print(k, {a: (round(b, 6) if isinstance(b, float) else b) for a, b in p[k].items() if not isinstance(b, (list, dict))})
+print({k: p[k] for k in ('verdict','criterion','baseline_k')})
+"; grep -n "detection_rate\|< 0.05\|ALPHA\|alpha" analysis/simulation_study/simulation_study.py | cut -c1-150 | head -14; git ls-files output/phase2/diagnostics/pca_sensitivity scripts/17_pca_sensitivity.py scripts/18_pca_sensitivity_v2.py | head; ls output/phase2/sensitivity 2>/dev/null | head
+[22 14:16:45] .venv/bin/python -I -B - <<'PY'
+import json
+d = json.load(open("<S>/census_figA/figures.json"))
+print(list(d.keys()))
+for f in d["figures"]:
+    print("FIG", {k: (v if not isinstance(v, (list, dict)) else "…") for k, v in f.items()})
+for it in d["items"]:
+    ns = it.get("number_source", {})
+    print(f"- {it.get('id','')} | {it['figure']} {it['panel']} | {it['script']}:{it['line']} | drawn: {str(it.get('drawn_text'))[:70]!r} | seen: {it.get('seen_in_render')} | render: {str(it.get('render_transcription'))[:60]!r} | src: {ns.get('kind')} {str(ns.get('file'))[:60]} {str(ns.get('field'))[:50]} {str(ns.get('value'))[:22]} | {it.get('mark_type','')[:40]} | inst: {str(it.get('instance',''))[:30]}")
+    print(f"      line: {it['source_line'][:150]}")
+PY
+[23 14:16:59] F=analysis/conserved_contribution/donor_stability/donor_stability_results.json; git ls-files --error-unmatch $F >/dev/null 2>&1 && echo tracked; .venv/bin/python -I -B -c "
+import json
+d = json.load(open('$F'))
+print(list(d.keys()))
+for k, v in d.items():
+    if isinstance(v, dict):
+        print(k, {a: (round(b, 5) if isinstance(b, float) else (b if not isinstance(b, (list, dict)) else type(b).__name__ + str(len(b)))) for a, b in v.items()})
+    else:
+        print(k, v if not isinstance(v, list) else 'list' + str(len(v)))
+"; sed -n '185,206p' analysis/conserved_contribution/donor_stability/run_donor_stability.py | cut -c1-170; sed -n '296,299p' analysis/conserved_contribution/make_figure7.py | cut -c1-170
+[24 14:20:00] .venv/bin/python -I -B - <<'PY'
+import json
+d = json.load(open("<S>/census_figB/figures.json"))
+print(list(d.keys()))
+for f in d["figures"]:
+    print("FIG", f["figure"], "|", f["rendered_file"], "| script", f["script_check_done"], "| render", f["render_check_done"], "|", str(f.get("notes"))[:330])
+for i, it in enumerate(d["items"]):
+    ns = it.get("number_source", {})
+    print(f"- B{i:02d} | {it['figure']} {it['panel']} | {it['script']}:{it['line']} | drawn: {str(it.get('drawn_text'))[:64]!r} | seen: {it.get('seen_in_render')} | src: {ns.get('kind')} {str(ns.get('file'))[:58]} {str(ns.get('field'))[:44]} {str(ns.get('value'))[:22]} | {str(it.get('what_is_drawn',''))[:60]}")
+    print(f"      line: {it['source_line'][:140]}")
+PY
+NOTE entries 20 to 24: the stored simulation power curve and PCA sweep (20, 21); the stored donor-split result behind Fig 5D (23); and the lists of the two figure passes (22, 24) (<S>/census_figA/figures.json, <S>/census_figB/figures.json), printed compactly. Outside the helper: listings of the three scratch folders with ls and date (to see whether the passes had finished); <S>/gen_figure_items.py, a scratch generator written with cat and run with '.venv/bin/python -I -B', which turns the two passes' lists and my outcome for each item into the FIGURE_ITEMS and FIGURES tables of census_printed_tests.py; two small search-and-replace scripts run the same way, which inserted that block and the stored-value locator; and the census script itself, run after each change (326 lines, 154 checks, none failed, at 14:20). The edits of s13_inventory_final.py (three row builders) were made with the file editor.
+[25 14:46:26] .venv/bin/python -I -B - <<'PY'
+import json, collections
+d = json.load(open("<S>/census_txt/statements.json"))
+its = d["items"]
+print(len(its), list(its[0].keys()))
+print(collections.Counter(i["claim"].split(" ")[0] for i in its))
+tags = collections.Counter()
+for i in its:
+    for t in ("summary-level", "heading", "shared p in own clause", "paraphrase"):
+        if t in str(i.get("notes", "")) or t in str(i.get("tags", "")):
+            tags[t] += 1
+print(tags)
+norow = [i for i in its if str(i["row"]).lower().startswith("no row")]
+print("no row:", len(norow))
+for i in norow:
+    print(f"\n[{i['file'].split('/')[-1][:10]}:{i['line']}] claim={i['claim'][:40]} | cmp: {i['comparison'][:230]}\n   quote: {i['quote'][:300]}\n   notes: {str(i.get('notes'))[:260]}")
+PY
+[26 14:47:17] .venv/bin/python -I -B - <<'PY'
+base = "docs/submission/plosone/"
+s1 = open(base + "S1_Text.txt", encoding="utf-8").read().split("\n")
+for n in (25, 64, 74, 76, 80):
+    print(f"=== S1_Text.txt:{n} ({len(s1[n-1])} chars)\n{s1[n-1]}\n")
+PY
+ls -la analysis/selection_null/ | cut -c1-110
+[27 14:47:40] ls -la analysis/selection_null/outputs/ | cut -c1-110; .venv/bin/python -I -B - <<'PY'
+import json, glob, os
+for f in sorted(glob.glob("analysis/selection_null/outputs/*.json")):
+    d = json.load(open(f))
+    print("==", f)
+    def show(o, depth=0, pre=""):
+        for k, v in o.items():
+            if isinstance(v, dict) and depth < 2:
+                print("  " * depth + f"{k}:")
+                show(v, depth + 1)
+            elif isinstance(v, (list, dict)):
+                print("  " * depth + f"{k}: {type(v).__name__}({len(v)})")
+            else:
+                print("  " * depth + f"{k} = {str(v)[:110]}")
+    show(d)
+g = json.load(open("analysis/conserved_contribution/gate_results.json"))
+print("== gate_results.json keys:", list(g.keys()))
+for k, v in g.items():
+    if isinstance(v, dict):
+        print(k, {a: (round(b, 5) if isinstance(b, float) else (b if not isinstance(b, (list, dict)) else type(b).__name__ + str(len(b)))) for a, b in v.items()})
+    elif not isinstance(v, list):
+        print(k, "=", v)
+PY
+[28 14:48:23] .venv/bin/python -I -B - <<'PY'
+import json
+g = json.load(open("analysis/conserved_contribution/gate_results.json"))
+s = g["secondary"]
+print("secondary.conserved:", s["conserved"]); print("secondary.divergent:", s["divergent"])
+r = sorted(s["matched_random_ratios"]); print("matched_random_ratios: n", len(r), "min", round(r[0], 4), "max", round(r[-1], 4), "| at or below conserved:", sum(1 for x in r if x <= s["conserved"]["ratio"] if "ratio" in s["conserved"]) if "ratio" in s["conserved"] else "?")
+print("check3b:", json.dumps(g["check3b"])[:400])
+PY
+git ls-files | grep -i -E "out_of_sample|oos|outofsample|selection_oos|winner|census_tf|lambert|tf_census|nontf|non_tf|dili|liver_injury|landmark_test" | head -20; grep -rl -i -E "forty|out-of-sample|out_of_sample" --include=*.py --include=*.json --include=*.md analysis scripts 2>/dev/null | head -12; grep -n -i -E "DILI|liver-injury|liver injury|hepatocyte-rigidity" SCOPE.md 2>/dev/null | cut -c1-260 | head -8; ls SCOPE.md docs/SCOPE.md 2>/dev/null
+[29 14:49:02] .venv/bin/python -I -B - <<'PY'
+base = "docs/submission/plosone/"
+ms = open(base + "manuscript_combined.txt", encoding="utf-8").read().split("\n")
+for n in (105, 186, 188, 190, 192):
+    print(f"=== manuscript:{n} ({len(ms[n-1])} chars)\n{ms[n-1]}\n")
+PY
+ls analysis/conserved_contribution/ | tr '\n' ' '; echo; git ls-files analysis/conserved_contribution | wc -l
+[30 14:49:11] cd analysis/conserved_contribution && for f in block1_form_a.py block2_w3_tfcensus.py block3_form_b.py item1_retention.py; do echo "== $f ($(wc -l < $f) lines)"; sed -n '1,14p' $f | cut -c1-170; grep -n -E "json.dump|to_csv|np.save|open\(.*\"w\"|OUT|out_path|write_text|print\(f?\"(RESULT|z =|p =)" $f | cut -c1-170 | head -12; done; cd ../.. ; ls analysis/conserved_contribution/*.json analysis/conserved_contribution/*.csv 2>/dev/null | tr '\n' ' '; echo; grep -n -i "block1\|block2\|block3\|item1\|form_a\|form_b\|tfcensus" reproduce/figure_script_map.md analysis/conserved_contribution/PHASE0_REPORT.md 2>/dev/null | cut -c1-240 | head -12
+[31 14:50:33] .venv/bin/python -I -B - <<'PY'
+import csv, json
+rows = list(csv.DictReader(open("analysis/redteam/revision/l2_postsubmission_tests.csv", encoding="utf-8")))
+for r in rows:
+    if r["id"] in ("R5a", "R5b", "R5c"):
+        print("==", r["id"])
+        for k in ("question", "statistic", "value", "value_source", "n_p_values_in_test", "all_p_values", "json", "corrections_rows", "notes"):
+            print(f"   {k}: {str(r[k])[:560]}")
+d = json.load(open("output/dilirank/dilirank_results.json"))
+print("== dilirank keys:", list(d.keys()))
+def show(o, depth=0):
+    for k, v in o.items():
+        if isinstance(v, dict) and depth < 2:
+            print("  " * depth + f"{k}:"); show(v, depth + 1)
+        elif isinstance(v, (list, dict)):
+            print("  " * depth + f"{k}: {type(v).__name__}({len(v)})")
+        else:
+            print("  " * depth + f"{k} = {str(v)[:120]}")
+show(d)
+PY
+sed -n '74,80p' SCOPE.md | cut -c1-900
+[32 14:50:49] .venv/bin/python -I -B - <<'PY'
+import json, re, collections, csv
+d = json.load(open("<S>/census_txt/statements.json"))
+its = d["items"]
+ruled = {r["number"]: r for r in csv.DictReader(open("analysis/redteam/revision/s13_inventory_ruled.csv", encoding="utf-8"))}
+c = collections.Counter()
+odd = []
+for i in its:
+    row = str(i["row"])
+    nums = re.findall(r"T\d{2,3}", row)
+    if row.lower().startswith("no row"):
+        c["no row"] += 1; continue
+    rest = re.sub(r"T\d{2,3}", "", row)
+    rest = re.sub(r"[,;\s]|and|to", "", rest)
+    if rest:
+        odd.append((i["file"].split("/")[-1][:6], i["line"], row[:150]))
+    classes = {ruled[n]["class"] for n in nums if n in ruled}
+    c["|".join(sorted(classes))] += 1
+    bad = [n for n in nums if n not in ruled]
+    if bad: print("UNKNOWN ROW", bad, row)
+print(c)
+print("row fields with extra text:", len(odd))
+for o in odd: print("  ", o)
+rng = [i for i in its if re.search(r"T\d+\s*(to|-|–)\s*T\d+", str(i["row"]))]
+print("ranges:", [(i["line"], i["row"][:60]) for i in rng][:20])
+# lines covered
+lines = collections.Counter((i["file"].split("/")[-1], i["line"]) for i in its)
+print("distinct lines with statements:", len(lines))
+PY
+NOTE entries 25 to 32: the list of the statements pass (<S>/census_txt/statements.json) and how it maps its items to rows; S1 Text lines 25, 64, 74, 76 and 80 and manuscript lines 105 and 186 to 192; the stored results of the derangement null, of the conserved-set comparison and of the unreported liver-injury test; the four scripts of the conserved-gene module whose result files are not on disk; brief 3's lookup rows for R5a to R5c. Outside the helper, between 14:21 and 14:53: <S>/kw_scan.py (a keyword scan of the three texts, written with cat and run); <S>/gen_statements.py (a scratch generator, written with cat and run, which turns the statements pass's list and my outcome for each of its 37 items without a row into the STATEMENTS table); three small search-and-replace scripts run with '.venv/bin/python -I -B -' that inserted that table, a coverage check and the borderline column into census_printed_tests.py and the remaining row builders and the borderline summary into s13_inventory_final.py; ast.parse on both scripts; and runs of both scripts after each change (the first run of the final script after these edits stopped on a variable of mine that a loop had overwritten; the second had two failed checks of my own wording, corrected). Entries 33 and 34 are the runs through the helper whose outputs are reviewed and committed.
+[33 14:53:59] .venv/bin/python -I -B analysis/redteam/revision/census_printed_tests.py; echo "exit $?"
+[34 14:53:59] .venv/bin/python -I -B analysis/redteam/revision/s13_inventory_final.py; echo "exit $?"; git status --porcelain | wc -l; ls analysis/redteam/revision | grep -c pycache
+[35 14:54:15] .venv/bin/python -I -B <S>/show_final.py new | cut -c1-420
+[36 14:54:26] .venv/bin/python -I -B <S>/show_final.py applied | cut -c1-420; echo =====; .venv/bin/python -I -B <S>/show_final.py widest | cut -c1-260; echo =====; .venv/bin/python -I -B <S>/show_final.py changes | cut -c1-200
+[37 14:54:43] .venv/bin/python -I -B - <<'PY'
+import json, random, csv
+d = json.load(open("analysis/redteam/revision/census_printed_tests.json"))
+ruled = {r["number"]: r for r in csv.DictReader(open("analysis/redteam/revision/s13_inventory_ruled.csv", encoding="utf-8"))}
+st = [x for x in d["lines"] if x["source"] == "statement" and x["row"]]
+random.seed(42)
+for x in random.sample(st, 26):
+    rows = x["row"].split(",")
+    print(f"{x['id']} {x['source_file'].split('/')[-1][:6]} {x['where']:9s} {x['outcome']:4s} {x['row'][:34]:34s} | {x['printed'][:150]}")
+    print(f"        -> {rows[0]}: {ruled[rows[0]]['description'][:110]}")
+PY
+NOTE entries 35 to 37 print parts of the final JSON through a scratch script (<S>/show_final.py, written with cat) and a random sample of 26 statements with the rows assigned to them. Then one more search-and-replace script, run outside the helper with '.venv/bin/python -I -B -', edited s13_inventory_final.py (wording of two grounds and one note; a note in T108 for ruling D; two more checks), followed by ast.parse. Entry 38 is the run whose outputs are committed, after the census files are committed in the same entry.
+[38 14:55:05] .venv/bin/python -I -B analysis/redteam/revision/census_printed_tests.py | tail -1 && git add analysis/redteam/revision/census_printed_tests.py analysis/redteam/revision/census_printed_tests.csv analysis/redteam/revision/census_printed_tests.json && git commit -q -m "Revision brief 8, census pass: the census of printed p-values and of statements of significance (544 lines; 4 tests join by P4, 3 pass-rate rows by P2, 6 borderline items not applied)" && git log --oneline -1 && .venv/bin/python -I -B analysis/redteam/revision/s13_inventory_final.py | tail -8; echo "exit $?"; git status --porcelain
+[39 14:55:19] shasum -a 256 analysis/redteam/revision/s13_inventory_final.csv | cut -c1-16; .venv/bin/python -I -B analysis/redteam/revision/s13_inventory_final.py | head -1; shasum -a 256 analysis/redteam/revision/s13_inventory_final.csv | cut -c1-16; head -1 analysis/redteam/revision/s13_inventory_final.csv | tr ',' '\n' | tail -5 | tr '\n' ' '; echo; wc -l analysis/redteam/revision/s13_inventory_final.csv analysis/redteam/revision/census_printed_tests.csv; git diff --stat; git add analysis/redteam/revision/s13_inventory_final.py analysis/redteam/revision/s13_inventory_final.csv analysis/redteam/revision/s13_inventory_final.json && git commit -q -m "Revision brief 8, census pass: the final test inventory (215 entries; family 174; 76 rows with corrected p below 0.05; T189 significant before correction only; widest reading 321)" && git log --oneline -3 && git status --porcelain
+[40 14:55:43] .venv/bin/python -I -B <S>/results_tables_census.py
+NOTE entry 38 commits the census files (81a90a9) and runs the final script; entry 39 confirms that the final CSV is byte-stable and commits the final table (f77cedc); entry 40 prints the numbers of the results file through a scratch script (<S>/results_tables_census.py, written with cat); entry 41 repeats entry 40 with its output discarded (run by mistake while this note was being numbered). RESULTS_brief8_census.md was written with the file writer; IMPLEMENTATION_NOTES_brief8_census.md was written with the file writer and completed by a small script run with '.venv/bin/python -I -B -'. Entries 42 and 43 are the two checks after the last analysis file was committed, with the checks on what changed.
+[41 14:59:03] .venv/bin/python -I -B <S>/results_tables_census.py > /dev/null && echo "tables printed again (output above, entry not repeated)"
+[42 14:59:03] .venv/bin/python -m pytest 2>&1 | tail -1
+[43 14:59:06] .venv/bin/python reproduce/validate.py > <S>/validate_after_census.txt 2>&1; echo "exit $?"; grep -n "passed |" <S>/validate_after_census.txt | tail -1; md5sum -c reproduce/MANUSCRIPT_MD5 2>&1 | tail -3; echo "--- outside analysis/redteam/revision/ since 2f739b3: $(git diff --name-only 2f739b3 -- . ':(exclude)analysis/redteam/revision' | wc -l)"; echo "--- existing files modified since 6e2cedf:"; git diff --diff-filter=M --numstat 6e2cedf; echo "--- deleted or renamed since 6e2cedf: $(git diff --diff-filter=DR --name-status 6e2cedf | wc -l)"; git diff --stat 6e2cedf | tail -1; git status --porcelain; date +%H:%M:%S
+
+==== COMMANDS OF THE THREE DELEGATED READ-ONLY PASSES ====
+Each pass kept its own record in its scratch folder; the three records follow as they were written, with the scratch path
+shortened to <S> and each line prefixed by the pass's tag and a running number. Lines that begin READ or NOTE are the pass's own.
+None of these commands wrote in the repository.
+
+---- pass FA: main figures (Fig 1 to Fig 5); 147 lines of <S>/census_figA/commands.log ----
+[FA-1] 13:55:33 mkdir -p <S>/census_figA
+[FA-2] 13:55:33 ls -la <S>/census_figA
+[FA-3] NOTE 13:55:55 helper runlog.sh written to the scratch folder with the file-writing tool; every later shell call sources it (. <S>/census_figA/runlog.sh) and logs through run/runs/rd; the source line and the log-append itself are not logged separately
+[FA-4] READ 13:55:55 /Users/raxraja/cellwarpnext/cellwarp/reproduce/figure_script_map.md
+[FA-5] 13:55:55 wc -l /Users/raxraja/cellwarpnext/cellwarp/reproduce/figure_script_map.md
+[FA-6] 13:56:02 wc -l /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/build_main_figures.py /Users/raxraja/cellwarpnext/cellwarp/scripts/generate_phase1_figures.py /Users/raxraja/cellwarpnext/cellwarp/scripts/generate_phase2_figures.py /Users/raxraja/cellwarpnext/cellwarp/scripts/generate_phase3_figures.py /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/build_fig2c_bg.py /Users/raxraja/cellwarpnext/cellwarp/analysis/conserved_contribution/make_figure7.py /Users/raxraja/cellwarpnext/cellwarp/src/cellwarp/figure_style.py
+[FA-7] 13:56:02 ls -la /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/ /Users/raxraja/cellwarpnext/cellwarp/figures/panels/ /Users/raxraja/cellwarpnext/cellwarp/figures/main/
+[FA-8] READ 13:56:02 /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/build_main_figures.py
+[FA-9] READ 13:56:16 /Users/raxraja/cellwarpnext/cellwarp/scripts/generate_phase1_figures.py (whole file, lines 1-1019)
+[FA-10] READ 13:56:33 /Users/raxraja/cellwarpnext/cellwarp/scripts/generate_phase2_figures.py (whole file)
+[FA-11] READ 13:56:33 /Users/raxraja/cellwarpnext/cellwarp/src/cellwarp/figure_style.py (whole file)
+[FA-12] READ 13:56:39 /Users/raxraja/cellwarpnext/cellwarp/scripts/generate_phase3_figures.py (whole file, lines 1-1059)
+[FA-13] READ 13:56:50 /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/build_fig2c_bg.py (whole file)
+[FA-14] READ 13:56:50 /Users/raxraja/cellwarpnext/cellwarp/analysis/conserved_contribution/make_figure7.py (whole file)
+[FA-15] NOTE 13:58:16 wrote <S>/census_figA/dump_sources.py with the file-writing tool (reads stored JSON/CSV only)
+[FA-16] 13:58:16 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/dump_sources.py /Users/raxraja/cellwarpnext/cellwarp
+[FA-17] 13:58:34 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B -c "import importlib.util as u; print({m: bool(u.find_spec(m)) for m in ('fitz','pymupdf','pypdf','PyPDF2','pdfplumber','pdfminer','PIL','numpy','pytesseract','cv2')})"
+[FA-18] 13:58:34 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B -c "import sys, PIL; print(sys.version); print('PIL', PIL.__version__)"
+[FA-19] NOTE 13:58:48 wrote <S>/census_figA/pdf_text.py with the file-writing tool (PyMuPDF/PIL read-only)
+[FA-20] 13:58:48 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/pdf_text.py png /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig1_configuration_conserved.png /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig2_two_layers_bg.png /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig3_configuration_robust.png /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig4_pertype_not_resolvable.png /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig5_conserved_identity_genes.png /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig2C_bg_replication.png /Users/raxraja/cellwarpnext/cellwarp/figures/panels/fig1a_pipeline_schematic.png /Users/raxraja/cellwarpnext/cellwarp/figures/panels/fig1b_null_1M.png /Users/raxraja/cellwarpnext/cellwarp/figures/panels/fig1c_lineage_stratified.png /Users/raxraja/cellwarpnext/cellwarp/figures/panels/fig3a_ellipsoid_heatmap.png /Users/raxraja/cellwarpnext/cellwarp/figures/panels/fig3b_pre_post.png /Users/raxraja/cellwarpnext/cellwarp/figures/panels/fig4d_replication_summary.png /Users/raxraja/cellwarpnext/cellwarp/figures/main/fig7_conserved_contribution.png
+[FA-21] 13:58:50 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/pdf_text.py pdfwords /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig1_configuration_conserved.pdf /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig2_two_layers_bg.pdf /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig3_configuration_robust.pdf /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig4_pertype_not_resolvable.pdf /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig5_conserved_identity_genes.pdf
+[FA-22] READ 13:58:59 /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig1_configuration_conserved.png (image)
+[FA-23] READ 13:58:59 /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig2_two_layers_bg.png (image)
+[FA-24] READ 13:58:59 /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig3_configuration_robust.png (image)
+[FA-25] READ 13:58:59 /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig4_pertype_not_resolvable.png (image)
+[FA-26] READ 13:58:59 /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig5_conserved_identity_genes.png (image)
+[FA-27] NOTE 13:59:17 wrote <S>/census_figA/crop.py with the file-writing tool (crops go to <S>/census_figA/crops only)
+[FA-28] 13:59:17 mkdir -p <S>/census_figA/crops
+[FA-29] 13:59:17 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/crop.py /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig1_configuration_conserved.png <S>/census_figA/crops/fig1_A_footer.png 740 380 1540 450 3
+[FA-30] 13:59:17 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/crop.py /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig1_configuration_conserved.png <S>/census_figA/crops/fig1_B_box.png 380 900 640 1020 5
+[FA-31] 13:59:17 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/crop.py /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig1_configuration_conserved.png <S>/census_figA/crops/fig1_C_box.png 960 700 1400 940 4
+[FA-32] 13:59:17 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/crop.py /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig1_configuration_conserved.png <S>/census_figA/crops/fig1_D_text.png 1560 620 2120 900 3
+[FA-33] READ 13:59:21 <S>/census_figA/crops/fig1_A_footer.png (image)
+[FA-34] READ 13:59:21 <S>/census_figA/crops/fig1_B_box.png (image)
+[FA-35] READ 13:59:21 <S>/census_figA/crops/fig1_C_box.png (image)
+[FA-36] READ 13:59:21 <S>/census_figA/crops/fig1_D_text.png (image)
+[FA-37] 13:59:44 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/crop.py /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig2_two_layers_bg.png <S>/census_figA/crops/fig2_B_left.png 1300 620 1700 830 5
+[FA-38] 13:59:44 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/crop.py /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig2_two_layers_bg.png <S>/census_figA/crops/fig2_B_right.png 1540 400 1990 700 4
+[FA-39] 13:59:44 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/crop.py /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig2_two_layers_bg.png <S>/census_figA/crops/fig2_B_legend.png 1300 380 1620 520 4
+[FA-40] 13:59:44 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/crop.py /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig2_two_layers_bg.png <S>/census_figA/crops/fig2_C_footnotes.png 600 1580 1700 1660 2.2
+[FA-41] 13:59:44 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/crop.py /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig2_two_layers_bg.png <S>/census_figA/crops/fig2_C_right_top.png 1200 1110 1800 1260 3.2
+[FA-42] READ 13:59:44 <S>/census_figA/crops/fig2_B_left.png (image)
+[FA-43] READ 13:59:44 <S>/census_figA/crops/fig2_B_right.png (image)
+[FA-44] READ 13:59:44 <S>/census_figA/crops/fig2_B_legend.png (image)
+[FA-45] READ 13:59:44 <S>/census_figA/crops/fig2_C_footnotes.png (image)
+[FA-46] READ 13:59:44 <S>/census_figA/crops/fig2_C_right_top.png (image)
+[FA-47] 14:00:11 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/crop.py /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig3_configuration_robust.png <S>/census_figA/crops/fig3_labels_left.png 400 360 1300 500 2.4
+[FA-48] 14:00:11 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/crop.py /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig3_configuration_robust.png <S>/census_figA/crops/fig3_labels_right.png 1280 170 2000 340 2.8
+[FA-49] 14:00:11 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/crop.py /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig3_configuration_robust.png <S>/census_figA/crops/fig3_legend_chance.png 390 195 1000 300 3
+[FA-50] 14:00:12 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/crop.py /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig3_configuration_robust.png <S>/census_figA/crops/fig3_xticks.png 400 670 2000 760 1.4
+[FA-51] READ 14:00:12 <S>/census_figA/crops/fig3_labels_left.png (image)
+[FA-52] READ 14:00:12 <S>/census_figA/crops/fig3_labels_right.png (image)
+[FA-53] READ 14:00:12 <S>/census_figA/crops/fig3_legend_chance.png (image)
+[FA-54] READ 14:00:12 <S>/census_figA/crops/fig3_xticks.png (image)
+[FA-55] NOTE 14:00:41 wrote <S>/census_figA/colors.py with the file-writing tool (read-only pixel colour report)
+[FA-56] 14:00:41 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/colors.py /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig3_configuration_robust.png tick_Primary:470,692,610,752 tick_Sun2023:690,692,825,752 tick_PanSci:900,692,1040,752 tick_CellHint:1115,692,1260,752 tick_panCensus:1325,692,1480,752 tick_Andrews:1550,692,1690,752 tick_MCAxHCA:1750,692,1920,752 bar_Primary:500,470,580,600 bar_Sun2023:715,470,800,480 bar_PanSci:930,440,1010,470 bar_CellHint:1145,500,1230,600 bar_panCensus:1360,340,1440,460 bar_Andrews:1575,340,1660,500 bar_MCAxHCA:1790,250,1880,400 plabel_Andrews:1560,285,1680,322 plabel_MCA:1780,192,1900,230
+[FA-57] 14:01:04 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/crop.py /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig5_conserved_identity_genes.png <S>/census_figA/crops/fig5_C_title.png 80 860 960 1060 2.2
+[FA-58] 14:01:04 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/crop.py /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig5_conserved_identity_genes.png <S>/census_figA/crops/fig5_D_title_legend.png 960 860 1902 1100 2.1
+[FA-59] 14:01:04 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/crop.py /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig5_conserved_identity_genes.png <S>/census_figA/crops/fig5_A_title.png 90 70 640 260 3
+[FA-60] 14:01:04 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/crop.py /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig5_conserved_identity_genes.png <S>/census_figA/crops/fig5_B_titles.png 640 70 1800 150 1.7
+[FA-61] 14:01:05 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/crop.py /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig4_pertype_not_resolvable.png <S>/census_figA/crops/fig4_A_note.png 280 120 720 210 4
+[FA-62] 14:01:05 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/crop.py /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig4_pertype_not_resolvable.png <S>/census_figA/crops/fig4_B_note.png 1130 130 1460 220 5
+[FA-63] 14:01:05 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/crop.py /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig4_pertype_not_resolvable.png <S>/census_figA/crops/fig4_C_notes.png 1660 120 2220 420 3
+[FA-64] READ 14:01:05 <S>/census_figA/crops/fig5_C_title.png (image)
+[FA-65] READ 14:01:05 <S>/census_figA/crops/fig5_D_title_legend.png (image)
+[FA-66] READ 14:01:05 <S>/census_figA/crops/fig5_A_title.png (image)
+[FA-67] READ 14:01:05 <S>/census_figA/crops/fig5_B_titles.png (image)
+[FA-68] READ 14:01:05 <S>/census_figA/crops/fig4_A_note.png (image)
+[FA-69] READ 14:01:05 <S>/census_figA/crops/fig4_B_note.png (image)
+[FA-70] READ 14:01:05 <S>/census_figA/crops/fig4_C_notes.png (image)
+[FA-71] 14:01:41 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/pdf_text.py pdfwords /Users/raxraja/cellwarpnext/cellwarp/figures/panels/fig1a_pipeline_schematic.pdf /Users/raxraja/cellwarpnext/cellwarp/figures/panels/fig1b_null_1M.pdf /Users/raxraja/cellwarpnext/cellwarp/figures/panels/fig1c_lineage_stratified.pdf /Users/raxraja/cellwarpnext/cellwarp/figures/panels/fig3a_ellipsoid_heatmap.pdf /Users/raxraja/cellwarpnext/cellwarp/figures/panels/fig3b_pre_post.pdf /Users/raxraja/cellwarpnext/cellwarp/figures/panels/fig4d_replication_summary.pdf /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig2C_bg_replication.pdf
+[FA-72] NOTE 14:02:04 wrote <S>/census_figA/compare_embed.py with the file-writing tool (read-only composite-vs-panel comparison)
+[FA-73] 14:02:04 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/compare_embed.py /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig1_configuration_conserved.pdf /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig1_configuration_conserved.png /Users/raxraja/cellwarpnext/cellwarp/figures/panels/fig1a_pipeline_schematic.png /Users/raxraja/cellwarpnext/cellwarp/figures/panels/fig1b_null_1M.png /Users/raxraja/cellwarpnext/cellwarp/figures/panels/fig1c_lineage_stratified.png
+[FA-74] 14:02:05 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/compare_embed.py /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig2_two_layers_bg.pdf /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig2_two_layers_bg.png /Users/raxraja/cellwarpnext/cellwarp/figures/panels/fig3a_ellipsoid_heatmap.png /Users/raxraja/cellwarpnext/cellwarp/figures/panels/fig3b_pre_post.png /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig2C_bg_replication.png
+[FA-75] 14:02:05 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/compare_embed.py /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig3_configuration_robust.pdf /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig3_configuration_robust.png /Users/raxraja/cellwarpnext/cellwarp/figures/panels/fig4d_replication_summary.png /Users/raxraja/cellwarpnext/cellwarp/figures/panels/fig2d_replication_summary.png
+[FA-76] READ 14:02:12 /Users/raxraja/cellwarpnext/cellwarp/figures/panels/fig1a_pipeline_schematic.png (image)
+[FA-77] READ 14:02:12 /Users/raxraja/cellwarpnext/cellwarp/figures/panels/fig1b_null_1M.png (image)
+[FA-78] READ 14:02:12 /Users/raxraja/cellwarpnext/cellwarp/figures/panels/fig1c_lineage_stratified.png (image)
+[FA-79] READ 14:02:12 /Users/raxraja/cellwarpnext/cellwarp/figures/panels/fig3a_ellipsoid_heatmap.png (image)
+[FA-80] READ 14:02:12 /Users/raxraja/cellwarpnext/cellwarp/figures/panels/fig3b_pre_post.png (image)
+[FA-81] READ 14:02:12 /Users/raxraja/cellwarpnext/cellwarp/figures/panels/fig4d_replication_summary.png (image)
+[FA-82] READ 14:02:12 /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig2C_bg_replication.png (image)
+[FA-83] NOTE 14:04:01 wrote <S>/census_figA/eval_drawn.py with the file-writing tool (re-typed format logic, stored files only; writes <S>/census_figA/drawn.json)
+[FA-84] 14:04:01 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/eval_drawn.py /Users/raxraja/cellwarpnext/cellwarp <S>/census_figA/drawn.json
+[FA-85] 14:04:12 grep -rn --include='*.py' -e 'frac_halves_BOTH' -e 'frac_halves_tf_recovered' -e 'frac_halves_tf_enrich_sig' -e 'null_shuffle_spearman_95' /Users/raxraja/cellwarpnext/cellwarp/analysis/conserved_contribution | cut -c1-400
+[FA-86] 14:04:12 grep -rn --include='*.py' -e 'dip_multimodal' -e 'dip_p' -e 'dip_D' /Users/raxraja/cellwarpnext/cellwarp/analysis/conserved_contribution | cut -c1-300
+[FA-87] 14:04:12 grep -n -e 'STABLE' -e 'category' /Users/raxraja/cellwarpnext/cellwarp/analysis/bootstrap_rankings/bootstrap_ranking_analysis.py | cut -c1-300
+[FA-88] READ 14:04:21 /Users/raxraja/cellwarpnext/cellwarp/analysis/conserved_contribution/donor_stability/run_donor_stability.py (lines 100-262)
+[FA-89] READ 14:04:21 /Users/raxraja/cellwarpnext/cellwarp/analysis/conserved_contribution/run_robustness.py (lines 30-110)
+[FA-90] READ 14:04:21 /Users/raxraja/cellwarpnext/cellwarp/analysis/bootstrap_rankings/bootstrap_ranking_analysis.py (lines 262-308)
+[FA-91] READ 14:04:34 /Users/raxraja/cellwarpnext/cellwarp/analysis/conserved_contribution/donor_stability/run_donor_stability.py (lines 1-100)
+[FA-92] 14:04:34 grep -n -e 'def emp_p_greater' -A 6 /Users/raxraja/cellwarpnext/cellwarp/analysis/conserved_contribution/gate_lib.py
+[FA-93] 14:04:34 grep -n -e 'def matched_draws' -A 14 /Users/raxraja/cellwarpnext/cellwarp/analysis/conserved_contribution/gate_lib.py
+[FA-94] 14:04:34 grep -n -e 'POSITIVE_CONTROL_TFS' /Users/raxraja/cellwarpnext/cellwarp/analysis/conserved_contribution/gate_lib.py | cut -c1-200
+[FA-95] 14:04:34 ls /Users/raxraja/cellwarpnext/cellwarp/analysis/conserved_contribution/ | head -80
+[FA-96] 14:05:35 grep -n -E "p_value|p_val|pval|p_str|p_label|_fmt_p|format_p|_p_bound|p_empirical|p_normal|dip_p|tf_p|cm_p|p_adj|q_value|qval|fdr|FDR|bonf|Bonf|n\.s\.|NS|signif|Signif|alpha|\\alpha|0\.05|0\.01|0\.001|1e-|10\^|10\$|\*\*|'\*'|"\*"|dagger|†|‡|★|star|hatch|\bok\b|success|95th|percentile|null95|_exp|_pexp|_clear|_vs\b|sig\b" /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/build_main_figures.py | cut -c1-260
+[FA-97] 14:05:35 grep -n -E "p_value|p_val|pval|p_str|p_label|_fmt_p|format_p|_p_bound|p_empirical|p_normal|dip_p|tf_p|cm_p|p_adj|q_value|qval|fdr|FDR|bonf|Bonf|n\.s\.|NS|signif|Signif|alpha|\\alpha|0\.05|0\.01|0\.001|1e-|10\^|10\$|\*\*|'\*'|"\*"|dagger|†|‡|★|star|hatch|\bok\b|success|95th|percentile|null95|_exp|_pexp|_clear|_vs\b|sig\b" /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/build_fig2c_bg.py | cut -c1-260
+[FA-98] 14:05:35 grep -n -E "p_value|p_val|pval|p_str|p_label|_fmt_p|format_p|_p_bound|p_empirical|p_normal|dip_p|tf_p|cm_p|p_adj|q_value|qval|fdr|FDR|bonf|Bonf|n\.s\.|NS|signif|Signif|alpha|\\alpha|0\.05|0\.01|0\.001|1e-|10\^|10\$|\*\*|'\*'|"\*"|dagger|†|‡|★|star|hatch|\bok\b|success|95th|percentile|null95|_exp|_pexp|_clear|_vs\b|sig\b" /Users/raxraja/cellwarpnext/cellwarp/analysis/conserved_contribution/make_figure7.py | cut -c1-260
+[FA-99] 14:05:35 grep -n -E "p_value|p_val|pval|p_str|p_label|_fmt_p|format_p|_p_bound|p_empirical|p_normal|dip_p|tf_p|cm_p|p_adj|q_value|qval|fdr|FDR|bonf|Bonf|n\.s\.|NS|signif|Signif|alpha|\\alpha|0\.05|0\.01|0\.001|1e-|10\^|10\$|\*\*|'\*'|"\*"|dagger|†|‡|★|star|hatch|\bok\b|success|95th|percentile|null95|_exp|_pexp|_clear|_vs\b|sig\b" /Users/raxraja/cellwarpnext/cellwarp/scripts/generate_phase2_figures.py | cut -c1-260
+[FA-100] NOTE 14:05:51 the four grep -n -E commands logged just above failed with a regex quoting error (ugrep: empty (sub)expression) and printed nothing; replaced by <S>/census_figA/scan_patterns.py (written with the file-writing tool; reads the scripts as text only)
+[FA-101] 14:05:51 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/scan_patterns.py /Users/raxraja/cellwarpnext/cellwarp docs/submission/plosone/figures/build_main_figures.py docs/submission/plosone/figures/build_fig2c_bg.py analysis/conserved_contribution/make_figure7.py scripts/generate_phase2_figures.py:1-126
+[FA-102] 14:05:57 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/scan_patterns.py /Users/raxraja/cellwarpnext/cellwarp scripts/generate_phase1_figures.py:56-193 scripts/generate_phase1_figures.py:384-588 scripts/generate_phase3_figures.py:114-204
+[FA-103] NOTE 14:06:33 wrote <S>/census_figA/dump_keys.py with the file-writing tool (reads stored JSON only)
+[FA-104] 14:06:33 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/dump_keys.py /Users/raxraja/cellwarpnext/cellwarp
+[FA-105] 14:07:55 cmp /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig5_conserved_identity_genes.png /Users/raxraja/cellwarpnext/cellwarp/figures/main/fig7_conserved_contribution.png && echo PNG_IDENTICAL
+[FA-106] 14:07:55 cmp /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig5_conserved_identity_genes.pdf /Users/raxraja/cellwarpnext/cellwarp/figures/main/fig7_conserved_contribution.pdf && echo PDF_IDENTICAL
+[FA-107] 14:07:55 ls -la /Users/raxraja/cellwarpnext/cellwarp/analysis/conserved_contribution/donor_stability/ | cut -c1-160
+[FA-108] NOTE 14:10:51 wrote <S>/census_figA/build_json.py with the file-writing tool (reads source lines by number, writes <S>/census_figA/figures.json)
+[FA-109] 14:10:51 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/build_json.py /Users/raxraja/cellwarpnext/cellwarp <S>/census_figA
+[FA-110] 14:11:22 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/crop.py /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig2_two_layers_bg.png <S>/census_figA/crops/fig2_B_p0765_zoom.png 1395 715 1525 775 12
+[FA-111] 14:11:22 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/crop.py /Users/raxraja/cellwarpnext/cellwarp/figures/panels/fig3b_pre_post.png <S>/census_figA/crops/panel_fig3b_p0765_zoom.png 290 455 420 520 10
+[FA-112] 14:11:22 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/crop.py /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig1_configuration_conserved.png <S>/census_figA/crops/fig1_C_observed_zoom.png 990 760 1160 830 9
+[FA-113] 14:11:22 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/crop.py /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/Fig5_conserved_identity_genes.png <S>/census_figA/crops/fig5_D_null_line_zoom.png 1050 920 1500 1100 4
+[FA-114] READ 14:11:23 <S>/census_figA/crops/fig2_B_p0765_zoom.png (image)
+[FA-115] READ 14:11:23 <S>/census_figA/crops/panel_fig3b_p0765_zoom.png (image)
+[FA-116] READ 14:11:23 <S>/census_figA/crops/fig1_C_observed_zoom.png (image)
+[FA-117] READ 14:11:23 <S>/census_figA/crops/fig5_D_null_line_zoom.png (image)
+[FA-118] NOTE 14:12:41 edited <S>/census_figA/build_json.py (wording of four notes, two evidence lists) and wrote <S>/census_figA/verify_json.py, both with the file tools
+[FA-119] 14:12:41 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/build_json.py /Users/raxraja/cellwarpnext/cellwarp <S>/census_figA
+[FA-120] 14:12:41 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/verify_json.py /Users/raxraja/cellwarpnext/cellwarp <S>/census_figA
+[FA-121] NOTE 14:12:52 wrote <S>/census_figA/show_json.py with the file-writing tool (proof-reading view of the scratch JSON)
+[FA-122] 14:12:52 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/show_json.py <S>/census_figA items
+[FA-123] 14:12:57 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/show_json.py <S>/census_figA long
+[FA-124] 14:13:12 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/show_json.py <S>/census_figA figures
+[FA-125] 14:13:12 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/show_json.py <S>/census_figA related
+[FA-126] NOTE 14:13:50 edited <S>/census_figA/build_json.py with the file-editing tool (n field names in the Fig 3 items, wording of two notes)
+[FA-127] 14:13:50 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/build_json.py /Users/raxraja/cellwarpnext/cellwarp <S>/census_figA
+[FA-128] 14:13:50 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/verify_json.py /Users/raxraja/cellwarpnext/cellwarp <S>/census_figA
+[FA-129] NOTE 14:14:27 wrote <S>/census_figA/summary.md with the file-writing tool
+[FA-130] 14:14:27 wc -l <S>/census_figA/summary.md <S>/census_figA/figures.json
+[FA-131] 14:14:27 find /Users/raxraja/cellwarpnext/cellwarp -newer <S>/census_figA/runlog.sh -not -path '*/.git/*' \( -type f -o -type d \) | head -20; echo find_exit=$?
+[FA-132] 14:14:27 ls -la <S>/census_figA <S>/census_figA/crops | cut -c1-150
+[FA-133] NOTE 14:14:56 CORRECTION: the NOTE above that says summary.md was written is wrong. The file-writing tool refused the write (subagents may not write report .md files), so <S>/census_figA/summary.md does NOT exist; the wc on it failed for that reason. The summary text is returned in the final message instead. No other way of writing the file was attempted.
+[FA-134] 14:14:56 stat -f '%Sm  %N' -t '%Y-%m-%d %H:%M:%S' /Users/raxraja/cellwarpnext/cellwarp/.git /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision/s13_inventory_final.csv /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision/rv21_nested_labels_ratio.json /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision/s13_inventory_final.json /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision/census_printed_tests.json /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision/s13_inventory_final.py /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision/census_printed_tests.py /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision/IMPLEMENTATION_NOTES_brief8_census.md /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision/census_printed_tests.csv /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision/COMMANDS_brief8_census.log /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision/rv21_nested_labels_ratio.py <S>/census_figA/runlog.sh
+[FA-135] 14:14:56 find /Users/raxraja/cellwarpnext/cellwarp -newer <S>/census_figA/runlog.sh -not -path '*/.git/*' -not -path '*/analysis/redteam/revision/*' \( -type f -o -type d \) | head -20
+[FA-136] 14:14:56 grep -c '' <S>/census_figA/commands.log; grep -n -E 'redteam|git ' <S>/census_figA/commands.log | cut -c1-200 | head -20
+[FA-137] NOTE 14:15:36 log line 16 (dump_sources.py): the output of that command was additionally piped through '2>&1 | head -400', which the logged line does not show
+[FA-138] READ 14:15:36 <S>/census_figA/commands.log (read back with the file-reading tool to proof-read it)
+[FA-139] 14:15:36 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B -c "import json; [print(p, {k: v for k, v in json.load(open('/Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/bg_results/layer2_results_'+p+'.json')).items() if k in ('n_types','pair')}) for p in ('Human_Macaque','Human_Marmoset','Macaque_Marmoset')]"
+[FA-140] NOTE 14:15:47 edited <S>/census_figA/build_json.py with the file-editing tool (stored n_types added to the Fig 2C note)
+[FA-141] 14:15:47 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B -c "import json; d=json.load(open('/Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/figures/bg_results/layer2_results_Human_Macaque.json')); print(sorted(d['W0_unscaled'].keys()), sorted(d['W0_unscaled']['layer2']['k5'].keys()), [k for k in d if 'perm' in k.lower()])"
+[FA-142] 14:15:47 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/build_json.py /Users/raxraja/cellwarpnext/cellwarp <S>/census_figA
+[FA-143] 14:15:47 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figA/verify_json.py /Users/raxraja/cellwarpnext/cellwarp <S>/census_figA
+[FA-144] 14:15:47 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B -c "import json; d=json.load(open('<S>/census_figA/figures.json')); print(list(d.keys())); print(len(d['items']), len(d['related_not_counted']), d['seen_in_render_but_not_in_a_script']); print([ (f['figure'], f['script_check_done'], f['render_check_done'], f['panels_not_read']) for f in d['figures']])"
+[FA-145] 14:16:01 find /Users/raxraja/cellwarpnext/cellwarp -newer <S>/census_figA/runlog.sh -not -path '*/.git/*' -not -path '*/analysis/redteam/revision/*' -type f | head -20; echo files_changed_outside_git_and_redteam_revision_listed_above
+[FA-146] 14:16:01 ls -la <S>/census_figA/figures.json <S>/census_figA/commands.log; ls <S>/census_figA/summary.md 2>&1 | tail -1
+[FA-147] NOTE 14:16:01 CLOSING: outputs are <S>/census_figA/figures.json (23 items; verify_json.py re-opened 189 cited lines, 0 problems), <S>/census_figA/commands.log, helper scripts and <S>/census_figA/crops/. summary.md was not written (refused by the file-writing tool; text returned in the final message). No git command was run; nothing was written inside the repository by this census.
+
+---- pass FB: supplementary figures (S1 Fig to S5 Fig); 110 lines of <S>/census_figB/commands.log ----
+[FB-1] 13:56:11 mkdir -p <S>/census_figB
+[FB-2] READ 13:56:21 /Users/raxraja/cellwarpnext/cellwarp/reproduce/figure_script_map.md
+[FB-3] 13:56:21 ls -la /Users/raxraja/cellwarpnext/cellwarp/figures/submission/supplementary/ /Users/raxraja/cellwarpnext/cellwarp/docs/supplementary_materials/ | head -100
+[FB-4] 13:56:28 wc -l /Users/raxraja/cellwarpnext/cellwarp/scripts/build_submission_figures.py /Users/raxraja/cellwarpnext/cellwarp/scripts/56_add_figs2_panel_f.py /Users/raxraja/cellwarpnext/cellwarp/scripts/composite_figS3.py /Users/raxraja/cellwarpnext/cellwarp/scripts/49_build_figS7_matched_scale.py /Users/raxraja/cellwarpnext/cellwarp/analysis/sensitivity_analyses/markernull.py /Users/raxraja/cellwarpnext/cellwarp/scripts/17_pca_sensitivity.py /Users/raxraja/cellwarpnext/cellwarp/scripts/18_pca_sensitivity_v2.py /Users/raxraja/cellwarpnext/cellwarp/scripts/14_smartseq2_sensitivity.py /Users/raxraja/cellwarpnext/cellwarp/analysis/expanded_negative_controls/negative_control_figure.py; ls -la /Users/raxraja/cellwarpnext/cellwarp/analysis/independent_pca_sensitivity/ /Users/raxraja/cellwarpnext/cellwarp/analysis/simulation_study/ /Users/raxraja/cellwarpnext/cellwarp/analysis/bootstrap_rankings/ /Users/raxraja/cellwarpnext/cellwarp/analysis/expanded_negative_controls/ /Users/raxraja/cellwarpnext/cellwarp/analysis/sensitivity_analyses/
+[FB-5] READ 13:56:28 /Users/raxraja/cellwarpnext/cellwarp/scripts/build_submission_figures.py
+[FB-6] 13:56:36 cd /Users/raxraja/cellwarpnext/cellwarp && grep -rnE "figS1_independent_pca|figS7_simulation_study|figs3a_pca_ranking|figs3b_pca_obsnull|figs7a_smartseq2|figs7b_smartseq2_fraction|negative_control_distributions|simulation_study_figure" --include="*.py" --include="*.sh" --include="*.md" --exclude-dir=.venv --exclude-dir=.git --exclude-dir=node_modules . | cut -c1-260
+[FB-7] 13:56:43 cd /Users/raxraja/cellwarpnext/cellwarp && grep -rnE "figS1|independent_pca" --include="*.py" --include="*.sh" --exclude-dir=.venv --exclude-dir=.git . | cut -c1-240; echo ---; ls -la figures/supplementary/ figures/panels/ | cut -c1-200; echo ---; ls scripts | head -300
+[FB-8] 13:56:52 cd /Users/raxraja/cellwarpnext/cellwarp && grep -rnIE "S1_independent|indep_pca|figs1a|figs1b_ranking|ranking_scatter" --exclude-dir=.venv --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=__pycache__ . | cut -c1-300 | head -80
+[FB-9] 13:57:55 cd /Users/raxraja/cellwarpnext/cellwarp && wc -l scripts/generate_phase1_figures.py scripts/generate_phase2_figures.py scripts/generate_phase3_figures.py scripts/polish_figS7.py analysis/simulation_study/simulation_figures.py analysis/simulation_study/simulation_study.py analysis/independent_pca_sensitivity/run_independent_pca.py analysis/bootstrap_rankings/bootstrap_ranking_analysis.py analysis/expanded_negative_controls/expanded_negative_controls.py scripts/task_a_fix_s2_labels.py scripts/patch_figs2_panel_f_values.py scripts/57_build_main_composites.py src/cellwarp/figure_style.py scripts/test_35type_human_control.py
+[FB-10] READ 13:57:55 /Users/raxraja/cellwarpnext/cellwarp/scripts/generate_phase1_figures.py
+[FB-11] READ 13:58:05 /Users/raxraja/cellwarpnext/cellwarp/scripts/56_add_figs2_panel_f.py
+[FB-12] READ 13:58:14 /Users/raxraja/cellwarpnext/cellwarp/scripts/patch_figs2_panel_f_values.py
+[FB-13] READ 13:58:14 /Users/raxraja/cellwarpnext/cellwarp/scripts/polish_figS7.py
+[FB-14] READ 13:58:14 /Users/raxraja/cellwarpnext/cellwarp/analysis/simulation_study/simulation_figures.py
+[FB-15] 13:58:26 cd /Users/raxraja/cellwarpnext/cellwarp && grep -nE "detection_rate|rejection_rate|N_PERM|n_perm|p_values|ALPHA|alpha|N_REPS|n_reps|N_NULL|N_SIM|POWER_|RECOVERY_|STABILITY_|NULL_CAL|def |savefig|p_value|0\.05" analysis/simulation_study/simulation_study.py | cut -c1-220
+[FB-16] READ 13:58:30 /Users/raxraja/cellwarpnext/cellwarp/analysis/simulation_study/simulation_study.py
+[FB-17] READ 13:58:41 /Users/raxraja/cellwarpnext/cellwarp/scripts/generate_phase3_figures.py
+[FB-18] READ 13:58:53 /Users/raxraja/cellwarpnext/cellwarp/analysis/expanded_negative_controls/negative_control_figure.py
+[FB-19] 13:58:53 cd /Users/raxraja/cellwarpnext/cellwarp && grep -nE "def |savefig|p_value|p_val|pval|signif|n\.s\.|\bns\b|NS|\*\*|0\.05|alpha|FIGURE_DIR|output_path|text\(|annotate\(|set_title|legend|label=" analysis/expanded_negative_controls/expanded_negative_controls.py | cut -c1-230
+[FB-20] READ 13:59:03 /Users/raxraja/cellwarpnext/cellwarp/analysis/expanded_negative_controls/expanded_negative_controls.py
+[FB-21] READ 13:59:08 /Users/raxraja/cellwarpnext/cellwarp/scripts/composite_figS3.py
+[FB-22] READ 13:59:17 /Users/raxraja/cellwarpnext/cellwarp/scripts/49_build_figS7_matched_scale.py
+[FB-23] READ 13:59:17 /Users/raxraja/cellwarpnext/cellwarp/analysis/sensitivity_analyses/markernull.py
+[FB-24] 13:59:32 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figB/check_env.py
+[FB-25] 13:59:51 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figB/extract_pdf.py <S>/census_figB 300 /Users/raxraja/cellwarpnext/cellwarp/figures/submission/supplementary/figS1_pipeline_validation.pdf /Users/raxraja/cellwarpnext/cellwarp/figures/submission/supplementary/figS2_parameter_protocol_sensitivity.pdf /Users/raxraja/cellwarpnext/cellwarp/figures/submission/supplementary/figS3_bootstrap_rankings.pdf /Users/raxraja/cellwarpnext/cellwarp/figures/submission/supplementary/figS4_matched_scale_control.pdf /Users/raxraja/cellwarpnext/cellwarp/figures/submission/supplementary/figS5_markernull.pdf
+[FB-26] READ 13:59:57 <S>/census_figB/figS1_pipeline_validation.p1.spans.tsv
+[FB-27] READ 13:59:57 <S>/census_figB/figS2_parameter_protocol_sensitivity.p1.spans.tsv
+[FB-28] READ 13:59:57 <S>/census_figB/figS3_bootstrap_rankings.p1.spans.tsv
+[FB-29] READ 13:59:57 <S>/census_figB/figS4_matched_scale_control.p1.spans.tsv
+[FB-30] READ 13:59:57 <S>/census_figB/figS5_markernull.p1.spans.tsv
+[FB-31] READ 14:00:14 <S>/census_figB/figS1_pipeline_validation.p1.300dpi.png
+[FB-32] 14:00:31 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figB/render_clip.py /Users/raxraja/cellwarpnext/cellwarp/figures/submission/supplementary/figS1_pipeline_validation.pdf <S>/census_figB/s1_A_box.png 1200 55 15 125 50
+[FB-33] 14:00:31 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figB/render_clip.py /Users/raxraja/cellwarpnext/cellwarp/figures/submission/supplementary/figS1_pipeline_validation.pdf <S>/census_figB/s1_A_full.png 600 0 0 200 145
+[FB-34] 14:00:31 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figB/render_clip.py /Users/raxraja/cellwarpnext/cellwarp/figures/submission/supplementary/figS1_pipeline_validation.pdf <S>/census_figB/s1_B_box.png 1200 240 8 300 32
+[FB-35] 14:00:31 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figB/render_clip.py /Users/raxraja/cellwarpnext/cellwarp/figures/submission/supplementary/figS1_pipeline_validation.pdf <S>/census_figB/s1_B_full.png 600 215 0 392.75 145
+[FB-36] READ 14:00:31 <S>/census_figB/s1_A_box.png
+[FB-37] READ 14:00:31 <S>/census_figB/s1_B_box.png
+[FB-38] 14:00:56 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figB/json_outline.py 3 /Users/raxraja/cellwarpnext/cellwarp/analysis/independent_pca_sensitivity/independent_pca_results.json 2>&1 | cut -c1-400 | head -150
+[FB-39] 14:01:05 cd /Users/raxraja/cellwarpnext/cellwarp && grep -nE 'spearman|p_value|n_leq|N_PERM|n_permutations|obs_null_ratio|null_median|null_mean|np.median|permutation' analysis/independent_pca_sensitivity/run_independent_pca.py scripts/permutation_1M_independent_pca.py | cut -c1-240
+[FB-40] 14:01:11 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figB/json_outline.py 3 /Users/raxraja/cellwarpnext/cellwarp/analysis/simulation_study/simulation_results.json /Users/raxraja/cellwarpnext/cellwarp/output/phase2/sensitivity/smartseq2/sensitivity_results.json 2>&1 | cut -c1-330 | head -230
+[FB-41] 14:01:21 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figB/render_clip.py /Users/raxraja/cellwarpnext/cellwarp/figures/submission/supplementary/figS2_parameter_protocol_sensitivity.pdf <S>/census_figB/s2_AB.png 400 0 0 385.8 146
+[FB-42] 14:01:21 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figB/render_clip.py /Users/raxraja/cellwarpnext/cellwarp/figures/submission/supplementary/figS2_parameter_protocol_sensitivity.pdf <S>/census_figB/s2_CD.png 400 0 146 385.8 325
+[FB-43] 14:01:21 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figB/render_clip.py /Users/raxraja/cellwarpnext/cellwarp/figures/submission/supplementary/figS2_parameter_protocol_sensitivity.pdf <S>/census_figB/s2_E.png 300 0 325 385.8 632
+[FB-44] 14:01:21 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figB/render_clip.py /Users/raxraja/cellwarpnext/cellwarp/figures/submission/supplementary/figS2_parameter_protocol_sensitivity.pdf <S>/census_figB/s2_F.png 300 0 630 385.8 974.13
+[FB-45] READ 14:01:21 <S>/census_figB/figS2_parameter_protocol_sensitivity.p1.300dpi.png
+[FB-46] READ 14:01:21 <S>/census_figB/s2_AB.png
+[FB-47] READ 14:01:21 <S>/census_figB/s2_CD.png
+[FB-48] 14:01:39 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figB/render_clip.py /Users/raxraja/cellwarpnext/cellwarp/figures/submission/supplementary/figS2_parameter_protocol_sensitivity.pdf <S>/census_figB/s2_C_box.png 1500 26 163 78 183
+[FB-49] 14:01:39 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figB/render_clip.py /Users/raxraja/cellwarpnext/cellwarp/figures/submission/supplementary/figS2_parameter_protocol_sensitivity.pdf <S>/census_figB/s2_D_box.png 1500 205 163 257 183
+[FB-50] READ 14:01:39 <S>/census_figB/s2_C_box.png
+[FB-51] READ 14:01:39 <S>/census_figB/s2_D_box.png
+[FB-52] READ 14:01:46 <S>/census_figB/s2_E.png
+[FB-53] READ 14:01:46 <S>/census_figB/s2_F.png
+[FB-54] READ 14:01:57 <S>/census_figB/figS3_bootstrap_rankings.p1.300dpi.png
+[FB-55] READ 14:01:57 <S>/census_figB/figS4_matched_scale_control.p1.300dpi.png
+[FB-56] READ 14:01:57 <S>/census_figB/figS5_markernull.p1.300dpi.png
+[FB-57] 14:02:10 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figB/json_outline.py 4 /Users/raxraja/cellwarpnext/cellwarp/output/phase2/procrustes_results.json /Users/raxraja/cellwarpnext/cellwarp/output/phase2/negative_control_v2/negctrl_v2_results.json /Users/raxraja/cellwarpnext/cellwarp/analysis/sensitivity_analyses/markernull_results.json 2>&1 | cut -c1-330 | head -300
+[FB-58] 14:02:16 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figB/json_outline.py 4 /Users/raxraja/cellwarpnext/cellwarp/analysis/sensitivity_analyses/markernull_results.json 2>&1 | cut -c1-330 | tail -42
+[FB-59] 14:02:16 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figB/json_outline.py 2 /Users/raxraja/cellwarpnext/cellwarp/output/validation/sun2023_replication_expanded/sun2023_expanded.json /Users/raxraja/cellwarpnext/cellwarp/output/validation/pansci_replication/pansci_replication.json /Users/raxraja/cellwarpnext/cellwarp/output/validation/cellhint_replication/cellhint_replication.json 2>&1 | cut -c1-300 | head -220
+[FB-60] 14:02:22 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figB/json_outline.py 3 /Users/raxraja/cellwarpnext/cellwarp/analysis/census_replication/replication_results.json /Users/raxraja/cellwarpnext/cellwarp/output/validation/andrews_replication/andrews_replication_results.json /Users/raxraja/cellwarpnext/cellwarp/output/validation/t1a_replication/t1a_results.json /Users/raxraja/cellwarpnext/cellwarp/output/validation/hca_centroid_comparison/hca_centroid_comparison.json 2>&1 | cut -c1-300 | head -330
+[FB-61] 14:03:14 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figB/stored_values.py /Users/raxraja/cellwarpnext/cellwarp <S>/census_figB/stored_values.json 2>&1 | cut -c1-600
+[FB-62] 14:03:37 cd /Users/raxraja/cellwarpnext/cellwarp && grep -nE 'def |\.text\(|annotate\(|p <|p =|n\.s\.|signif|\*\*\*|COL1 =|COL15 =|COL2 =|DPI =|FONT_SIZE_ANNOT =' src/cellwarp/figure_style.py | cut -c1-200
+[FB-63] 14:04:02 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figB/compare_panels.py /Users/raxraja/cellwarpnext/cellwarp <S>/census_figB 2>&1 | cut -c1-700
+[FB-64] 14:04:19 cd /Users/raxraja/cellwarpnext/cellwarp && grep -nE 'S1 Fig|S2 Fig|S3 Fig|S4 Fig|S5 Fig' CROSSWALK.md | cut -c1-700; echo ---; grep -rnE 'figs1|FigS1|fig_s1|S1_polished|_polished' --include='*.py' --include='*.sh' --include='*.R' --exclude-dir=.venv --exclude-dir=.git . | cut -c1-220
+[FB-65] READ 14:04:32 /Users/raxraja/cellwarpnext/cellwarp/figures/panels/figs1b_ranking_scatter.png
+[FB-66] READ 14:04:32 /Users/raxraja/cellwarpnext/cellwarp/figures/panels/figs1a_indep_pca_null.png
+[FB-67] READ 14:04:32 <S>/census_figB/s1_embedded_B_xref16.png
+[FB-68] 14:05:12 cd /Users/raxraja/cellwarpnext/cellwarp && grep -nE 'spearman|ss2_fraction|rank_change|p_magnitudes|savefig|OUTPUT_DIR =|sensitivity_results|rigidity_comparison' scripts/14_smartseq2_sensitivity.py | cut -c1-230; echo --- 17; grep -nE 'pca_sensitivity_results|OUTPUT_DIR =|savefig|spearman|p_value|text\(|annotate\(|set_title|N_PERM|n_permutations' scripts/17_pca_sensitivity.py | cut -c1-230; echo --- 18; grep -nE 'pca_sensitivity_results|OUTPUT_DIR =|savefig|spearman|p_value|text\(|annotate\(|set_title|N_PERM|n_permutations' scripts/18_pca_sensitivity_v2.py | cut -c1-230
+[FB-69] READ 14:05:19 /Users/raxraja/cellwarpnext/cellwarp/scripts/14_smartseq2_sensitivity.py
+[FB-70] 14:05:48 cd /Users/raxraja/cellwarpnext/cellwarp && grep -nE 'STABLE_|MODERATE|UNSTABLE|def classify|category|ci_width|N_BOOTSTRAP|savefig|p_value|pval|signif|p <|\.text\(|annotate\(' analysis/bootstrap_rankings/bootstrap_ranking_analysis.py | cut -c1-220
+[FB-71] 14:06:21 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figB/render_clip.py /Users/raxraja/cellwarpnext/cellwarp/figures/submission/supplementary/figS3_bootstrap_rankings.pdf <S>/census_figB/s3_B_box.png 1000 515 88 600 114
+[FB-72] 14:06:22 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figB/render_clip.py /Users/raxraja/cellwarpnext/cellwarp/figures/submission/supplementary/figS4_matched_scale_control.pdf <S>/census_figB/s4_annots.png 600 125 75 301 200
+[FB-73] 14:06:22 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figB/render_clip.py /Users/raxraja/cellwarpnext/cellwarp/figures/submission/supplementary/figS5_markernull.pdf <S>/census_figB/s5_A_right.png 600 230 20 350 250
+[FB-74] 14:06:22 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figB/render_clip.py /Users/raxraja/cellwarpnext/cellwarp/figures/submission/supplementary/figS5_markernull.pdf <S>/census_figB/s5_titles.png 500 0 0 684 40
+[FB-75] 14:06:22 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figB/render_clip.py /Users/raxraja/cellwarpnext/cellwarp/figures/submission/supplementary/figS5_markernull.pdf <S>/census_figB/s5_A_ylabel.png 500 0 10 30 270
+[FB-76] READ 14:06:22 <S>/census_figB/s3_B_box.png
+[FB-77] READ 14:06:22 <S>/census_figB/s4_annots.png
+[FB-78] READ 14:06:22 <S>/census_figB/s5_A_right.png
+[FB-79] READ 14:06:22 <S>/census_figB/s5_titles.png
+[FB-80] READ 14:06:22 <S>/census_figB/s5_A_ylabel.png
+[FB-81] 14:06:41 cmp /Users/raxraja/cellwarpnext/cellwarp/figures/submission/supplementary/figS5_markernull.pdf /Users/raxraja/cellwarpnext/cellwarp/docs/supplementary_materials/figure_S8_markernull.pdf && echo 'figS5_markernull.pdf and figure_S8_markernull.pdf: byte-identical'; cmp /Users/raxraja/cellwarpnext/cellwarp/figures/submission/supplementary/figS4_matched_scale_control.pdf /Users/raxraja/cellwarpnext/cellwarp/figures/supplementary/figS4_matched_scale_control.pdf && echo 'figS4 pdf: submission copy and figures/supplementary copy byte-identical'; cmp /Users/raxraja/cellwarpnext/cellwarp/figures/submission/supplementary/figS4_matched_scale_control.png /Users/raxraja/cellwarpnext/cellwarp/figures/supplementary/figS4_matched_scale_control.png && echo 'figS4 png: submission copy and figures/supplementary copy byte-identical'; shasum -a 256 /Users/raxraja/cellwarpnext/cellwarp/figures/submission/supplementary/*.pdf /Users/raxraja/cellwarpnext/cellwarp/figures/submission/supplementary/*.png /Users/raxraja/cellwarpnext/cellwarp/docs/supplementary_materials/figure_S8_markernull.png /Users/raxraja/cellwarpnext/cellwarp/docs/supplementary_materials/figure_S8_markernull.pdf
+[FB-82] READ 14:06:41 /Users/raxraja/cellwarpnext/cellwarp/figures/submission/supplementary/figS4_matched_scale_control.png
+[FB-83] READ 14:06:41 /Users/raxraja/cellwarpnext/cellwarp/docs/supplementary_materials/figure_S8_markernull.png
+[FB-84] 14:06:52 cd /Users/raxraja/cellwarpnext/cellwarp && grep -nE 'def stratified_permutation|n_perm|p_value|p = |return |<= obs|seed' scripts/test_lineage_stratified_permutation.py | cut -c1-200 | head -60
+[FB-85] 14:07:13 cd /Users/raxraja/cellwarpnext/cellwarp && grep -nE 'q-val|qval|q_val|FDR|fdr|[Bb]onferroni|†|‡|dagger|\*\*\*|"\*\*"|"\*"|n\.s\.|[^A-Za-z]NS[^A-Za-z]|[Ss]ignif|marker="\*"|p_val|pval|prho|p <|p<|p =|p=|p ≥|p≥|p \\|α|alpha =|_p_str|format_p|sig_marker|pmark' scripts/build_submission_figures.py scripts/56_add_figs2_panel_f.py scripts/composite_figS3.py scripts/49_build_figS7_matched_scale.py analysis/sensitivity_analyses/markernull.py scripts/polish_figS7.py analysis/expanded_negative_controls/negative_control_figure.py | cut -c1-260
+[FB-86] 14:07:34 cd /Users/raxraja/cellwarpnext/cellwarp && grep -nE 'matplotlib|savefig|plt\.' analysis/independent_pca_sensitivity/run_independent_pca.py scripts/permutation_1M_independent_pca.py scripts/test_35type_human_control.py scripts/09_negative_control_v2.py | cut -c1-200 | head -40; echo '--- bootstrap_ranking_analysis.py figure outputs'; grep -nE 'savefig|output_path|FIGURE_DIR|FIG_DIR|forest|heatmap' analysis/bootstrap_rankings/bootstrap_ranking_analysis.py | cut -c1-200 | head -40
+[FB-87] READ 14:09:17 /Users/raxraja/cellwarpnext/cellwarp/analysis/bootstrap_rankings/bootstrap_ranking_analysis.py
+[FB-88] 14:09:35 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figB/s2e_values.py /Users/raxraja/cellwarpnext/cellwarp 2>&1 | cut -c1-500
+[FB-89] 14:14:20 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figB/render_clip.py /Users/raxraja/cellwarpnext/cellwarp/figures/submission/supplementary/figS3_bootstrap_rankings.pdf <S>/census_figB/s3_B_legend.png 900 500 255 606 312
+[FB-90] READ 14:14:20 <S>/census_figB/s3_B_legend.png
+[FB-91] 14:14:26 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figB/build_figures_json.py /Users/raxraja/cellwarpnext/cellwarp <S>/census_figB 2>&1 | tail -15
+[FB-92] 14:15:08 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figB/build_figures_json.py /Users/raxraja/cellwarpnext/cellwarp <S>/census_figB 2>&1 | tail -5
+[FB-93] 14:15:08 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figB/verify.py /Users/raxraja/cellwarpnext/cellwarp <S>/census_figB/figures.json 2>&1 | tail -45
+[FB-94] 14:15:24 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figB/verify_linenumbering.py /Users/raxraja/cellwarpnext/cellwarp <S>/census_figB/figures.json 2>&1 | tail -30
+[FB-95] READ 14:15:28 <S>/census_figB/figures.json
+[FB-96] 14:15:28 wc -c <S>/census_figB/figures.json; wc -l <S>/census_figB/figures.json
+[FB-97] 14:16:37 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figB/build_figures_json.py /Users/raxraja/cellwarpnext/cellwarp <S>/census_figB 2>&1 | tail -4
+[FB-98] 14:16:37 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figB/verify.py /Users/raxraja/cellwarpnext/cellwarp <S>/census_figB/figures.json 2>&1 | tail -5
+[FB-99] 14:16:37 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figB/verify_linenumbering.py /Users/raxraja/cellwarpnext/cellwarp <S>/census_figB/figures.json 2>&1 | tail -2
+[FB-100] 14:16:37 wc -l <S>/census_figB/summary.md
+[FB-101] NOTE 14:17:20 summary.md was not written: the file-writing tool refused a report .md from a subagent ("return findings as text"); the wc command above therefore failed; the summary text is returned in the final message instead
+[FB-102] 14:17:20 find /Users/raxraja/cellwarpnext/cellwarp \( -newermt '2026-11-21 13:50:00' -o -newerct '2026-11-21 13:50:00' \) -not -path '*/.git/*' 2>/dev/null | head -40; echo "find exit: done"; ls -la <S>/census_figB | head -80
+[FB-103] 14:17:34 stat -f 'mtime %Sm | ctime %Sc | %N' -t '%Y-%m-%d %H:%M:%S' /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision/s13_inventory_final.csv /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision/rv21_nested_labels_ratio.json /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision/s13_inventory_final.json /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision/census_printed_tests.json /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision/s13_inventory_final.py /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision/census_printed_tests.py /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision/IMPLEMENTATION_NOTES_brief8_census.md /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision/census_printed_tests.csv /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision/PLAN.md /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision/COMMANDS_brief8_census.log /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision/rv21_nested_labels_ratio.py /Users/raxraja/cellwarpnext/cellwarp/.pytest_cache/v/cache/nodeids /Users/raxraja/cellwarpnext/cellwarp/.git; date '+now %Y-%m-%d %H:%M:%S'
+[FB-104] 14:17:41 wc -l <S>/census_figB/commands.log; cut -c1-230 <S>/census_figB/commands.log
+[FB-105] 14:18:12 cd /Users/raxraja/cellwarpnext/cellwarp && grep -rnlE 'imread|mpimg|imshow\(' --include='*.py' --exclude-dir=.venv --exclude-dir=.git . | head -40; echo '--- lines that build a figS name or write into figures/supplementary with a variable stem'; grep -rnE 'figS\{|figS" *\+|f"figS|f.figS|supplementary. */ *f"|SUPP_DIR *, *f"|SUPP */ *f"|FIG_DIR */ *f"' --include='*.py' --exclude-dir=.venv --exclude-dir=.git . | cut -c1-220 | head -40
+[FB-106] 14:18:18 cd /Users/raxraja/cellwarpnext/cellwarp && grep -nE 'savefig|supplementary|figs1|figS|OUT|panels|def |imread' scripts/57_build_main_composites.py | cut -c1-200 | head -50; echo '--- regenerate_figure_s4a.py'; grep -nE 'savefig|supplementary|figS|imread|polished' analysis/cellhint_investigation/regenerate_figure_s4a.py | cut -c1-200 | head -20
+[FB-107] 14:18:29 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figB/build_figures_json.py /Users/raxraja/cellwarpnext/cellwarp <S>/census_figB 2>&1 | tail -3
+[FB-108] 14:18:29 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figB/verify.py /Users/raxraja/cellwarpnext/cellwarp <S>/census_figB/figures.json 2>&1 | tail -4
+[FB-109] 14:18:29 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_figB/verify_linenumbering.py /Users/raxraja/cellwarpnext/cellwarp <S>/census_figB/figures.json 2>&1 | tail -2
+[FB-110] 14:18:29 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B -c "import json,sys; d=json.load(open(sys.argv[1], encoding='utf-8')); print(sorted(d.keys())); print(len(d['items']), [f['figure'] for f in d['figures']]); print(d['figures'][0]['notes'][560:900])" <S>/census_figB/figures.json; shasum -a 256 <S>/census_figB/figures.json; ls -la <S>/census_figB/figures.json
+
+---- pass ST: statements of significance without a number in the three texts; 57 lines of <S>/census_txt/commands.log ----
+[ST-1] 13:56:33 mkdir -p <S>/census_txt
+[ST-2] NOTE 13:56:43 log helper rl.sh written with the file-writing tool; each later line is written by rl.sh before the command runs
+[ST-3] 13:56:43 wc -l -c /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/manuscript_combined.txt /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/S1_Text.txt /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/S2_Text.txt /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision/s13_inventory_ruled.csv
+[ST-4] 13:57:10 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/wrap.py /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/manuscript_combined.txt <S>/census_txt/wrapped_manuscript_combined.txt 700
+[ST-5] 13:57:10 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/wrap.py /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/S1_Text.txt <S>/census_txt/wrapped_S1_Text.txt 700
+[ST-6] 13:57:10 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/wrap.py /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/S2_Text.txt <S>/census_txt/wrapped_S2_Text.txt 700
+[ST-7] READ 13:57:16 <S>/census_txt/wrapped_manuscript_combined.txt output lines 1-110 (reading copy of docs/submission/plosone/manuscript_combined.txt)
+[ST-8] READ 14:01:11 <S>/census_txt/wrapped_manuscript_combined.txt output lines 111-215 (reading copy of docs/submission/plosone/manuscript_combined.txt)
+[ST-9] READ 14:02:52 <S>/census_txt/wrapped_manuscript_combined.txt output lines 216-330 (reading copy of docs/submission/plosone/manuscript_combined.txt)
+[ST-10] READ 14:03:40 <S>/census_txt/wrapped_manuscript_combined.txt output lines 331-444 (reading copy of docs/submission/plosone/manuscript_combined.txt)
+[ST-11] READ 14:04:29 <S>/census_txt/wrapped_S1_Text.txt output lines 1-75 (reading copy of docs/submission/plosone/S1_Text.txt)
+[ST-12] READ 14:06:38 <S>/census_txt/wrapped_S1_Text.txt output lines 76-143 (reading copy of docs/submission/plosone/S1_Text.txt)
+[ST-13] READ 14:06:38 <S>/census_txt/wrapped_S2_Text.txt output lines 1-23 (reading copy of docs/submission/plosone/S2_Text.txt)
+[ST-14] 14:08:19 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/dump_inventory.py /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision/s13_inventory_ruled.csv <S>/census_txt/inventory_reading_copy.txt 600
+[ST-15] 14:08:36 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/dump_inventory.py /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision/s13_inventory_ruled.csv <S>/census_txt/inventory_reading_copy.txt 600
+[ST-16] 14:08:51 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/dump_inventory.py /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision/s13_inventory_ruled.csv <S>/census_txt/inventory_reading_copy_lean.txt 600 lean
+[ST-17] READ 14:08:56 <S>/census_txt/inventory_reading_copy_lean.txt output lines 1-260 (reading copy of analysis/redteam/revision/s13_inventory_ruled.csv)
+[ST-18] READ 14:09:04 <S>/census_txt/inventory_reading_copy_lean.txt output lines 261-560 (reading copy of analysis/redteam/revision/s13_inventory_ruled.csv)
+[ST-19] READ 14:09:10 <S>/census_txt/inventory_reading_copy_lean.txt output lines 561-830 (reading copy of analysis/redteam/revision/s13_inventory_ruled.csv)
+[ST-20] READ 14:09:15 <S>/census_txt/inventory_reading_copy_lean.txt output lines 831-1090 (reading copy of analysis/redteam/revision/s13_inventory_ruled.csv)
+[ST-21] READ 14:09:21 <S>/census_txt/inventory_reading_copy_lean.txt output lines 1091-1324 (reading copy of analysis/redteam/revision/s13_inventory_ruled.csv)
+[ST-22] 14:10:10 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/grep_inventory.py /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision/s13_inventory_ruled.csv 'power' 'derange' 'out.of.sample|selection' 'census' 'non-transcription|marker' 'halves|half' 'quartile|0\.384|0\.709|0\.525' 'stable|stability' 'hepatocyte|DILI|rigidity'
+[ST-23] 14:10:19 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/grep_inventory.py /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision/s13_inventory_ruled.csv 'k = 10|k=10|components|PCA' 'residualiz|length' 'filtered|breadth|detected in all' 'bootstrap' 'simulation|FPR|detection|replicate' 'donor' 'mulatta|ontology' 're-acquisition|fresh|0\.989|0\.521' 'Smart-seq|10x' 'enrich' 'S2 Fig|S1 Fig|S3 Fig|S4 Fig|S5 Fig' | cut -c1-330
+[ST-24] 14:14:59 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/nonascii.py /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/manuscript_combined.txt /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/S1_Text.txt /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/S2_Text.txt
+[ST-25] 14:31:06 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/grep_inventory.py /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision/s13_inventory_ruled.csv 'specificity|Tau|S11|Fig 5' '0\.06\b' 'protocol' '0\.505|0\.715|0\.921' 'liver' '\b200\b' 'tested range|full range|sweep' 'Fig 4|Fig 2|Fig 3|Fig 1' | cut -c1-260
+[ST-26] 14:31:16 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/build.py /Users/raxraja/cellwarpnext/cellwarp <S>/census_txt/spec.py <S>/census_txt
+[ST-27] 14:31:29 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/show.py <S>/census_txt/statements.json 1 110
+[ST-28] 14:31:33 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/show.py <S>/census_txt/statements.json 111 217
+[ST-29] 14:31:53 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/crosswalk_check.py /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision/s13_inventory_ruled.csv <S>/census_txt/statements.json <S>/census_txt/left_out.json
+[ST-30] 14:32:26 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/coverage_scan.py /Users/raxraja/cellwarpnext/cellwarp <S>/census_txt/statements.json <S>/census_txt/left_out.json > <S>/census_txt/coverage_untouched.txt; wc -l -c <S>/census_txt/coverage_untouched.txt; tail -n 2 <S>/census_txt/coverage_untouched.txt
+[ST-31] READ 14:32:31 <S>/census_txt/coverage_untouched.txt lines 1-303 (output of coverage_scan.py: trigger-vocabulary sentences that no entry touches)
+[ST-32] 14:34:48 cut -c1-230 <S>/census_txt/commands.log
+[ST-33] 14:36:53 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/build.py /Users/raxraja/cellwarpnext/cellwarp <S>/census_txt/spec.py <S>/census_txt
+[ST-34] 14:37:19 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/verify.py /Users/raxraja/cellwarpnext/cellwarp <S>/census_txt/statements.json <S>/census_txt/left_out.json
+[ST-35] 14:37:36 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/review_rows.py /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision/s13_inventory_ruled.csv <S>/census_txt/statements.json 1 75 > <S>/census_txt/review_1.txt; /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/review_rows.py /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision/s13_inventory_ruled.csv <S>/census_txt/statements.json 76 150 > <S>/census_txt/review_2.txt; /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/review_rows.py /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision/s13_inventory_ruled.csv <S>/census_txt/statements.json 151 217 > <S>/census_txt/review_3.txt; wc -l -c <S>/census_txt/review_1.txt <S>/census_txt/review_2.txt <S>/census_txt/review_3.txt
+[ST-36] READ 14:37:40 <S>/census_txt/review_1.txt lines 1-489 (items 1-75 beside their inventory rows, output of review_rows.py)
+[ST-37] READ 14:37:54 <S>/census_txt/review_2.txt lines 1-437 (items 76-150 beside their inventory rows, output of review_rows.py)
+[ST-38] READ 14:38:09 <S>/census_txt/review_3.txt lines 1-358 (items 151-217 beside their inventory rows, output of review_rows.py)
+[ST-39] 14:39:08 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/build.py /Users/raxraja/cellwarpnext/cellwarp <S>/census_txt/spec.py <S>/census_txt && /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/verify.py /Users/raxraja/cellwarpnext/cellwarp <S>/census_txt/statements.json <S>/census_txt/left_out.json && /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/crosswalk_check.py /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision/s13_inventory_ruled.csv <S>/census_txt/statements.json <S>/census_txt/left_out.json | tail -n 12 && /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/coverage_scan.py /Users/raxraja/cellwarpnext/cellwarp <S>/census_txt/statements.json <S>/census_txt/left_out.json > <S>/census_txt/coverage_untouched.txt; tail -n 1 <S>/census_txt/coverage_untouched.txt
+[ST-40] 14:40:15 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/summarize.py <S>/census_txt
+[ST-41] 14:40:38 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/p_check.py /Users/raxraja/cellwarpnext/cellwarp <S>/census_txt/statements.json
+[ST-42] 14:41:43 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/show.py <S>/census_txt/left_out.json | cut -c1-330
+[ST-43] 14:41:54 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/summarize.py <S>/census_txt > /dev/null && head -n 40 <S>/census_txt/statements.json && tail -n 8 <S>/census_txt/statements.json && wc -l -c <S>/census_txt/statements.json <S>/census_txt/summary.md <S>/census_txt/left_out.json <S>/census_txt/commands.log
+[ST-44] 14:42:18 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/token_scan.py /Users/raxraja/cellwarpnext/cellwarp <S>/census_txt/statements.json <S>/census_txt/left_out.json > <S>/census_txt/token_outside.txt; tail -n 1 <S>/census_txt/token_outside.txt; wc -l -c <S>/census_txt/token_outside.txt
+[ST-45] READ 14:42:22 <S>/census_txt/token_outside.txt lines 1-245 (output of token_scan.py: outcome words outside every quote)
+[ST-46] 14:43:04 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/build.py /Users/raxraja/cellwarpnext/cellwarp <S>/census_txt/spec.py <S>/census_txt && /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/verify.py /Users/raxraja/cellwarpnext/cellwarp <S>/census_txt/statements.json <S>/census_txt/left_out.json && /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/summarize.py <S>/census_txt | tail -n 3 && /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/p_check.py /Users/raxraja/cellwarpnext/cellwarp <S>/census_txt/statements.json | tail -n 1
+[ST-47] 14:43:58 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/build.py /Users/raxraja/cellwarpnext/cellwarp <S>/census_txt/spec.py <S>/census_txt && /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/scan2.py /Users/raxraja/cellwarpnext/cellwarp <S>/census_txt/statements.json <S>/census_txt/left_out.json > <S>/census_txt/scan2_untouched.txt; tail -n 1 <S>/census_txt/scan2_untouched.txt; wc -l -c <S>/census_txt/scan2_untouched.txt
+[ST-48] READ 14:44:01 <S>/census_txt/scan2_untouched.txt lines 1-136 (output of scan2.py: second-vocabulary sentences that no entry touches)
+[ST-49] 14:44:11 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/build.py /Users/raxraja/cellwarpnext/cellwarp <S>/census_txt/spec.py <S>/census_txt && /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/verify.py /Users/raxraja/cellwarpnext/cellwarp <S>/census_txt/statements.json <S>/census_txt/left_out.json && /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/summarize.py <S>/census_txt && /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/p_check.py /Users/raxraja/cellwarpnext/cellwarp <S>/census_txt/statements.json | tail -n 1 && /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/crosswalk_check.py /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision/s13_inventory_ruled.csv <S>/census_txt/statements.json <S>/census_txt/left_out.json | tail -n 1 && /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/coverage_scan.py /Users/raxraja/cellwarpnext/cellwarp <S>/census_txt/statements.json <S>/census_txt/left_out.json | tail -n 1
+[ST-50] 14:44:24 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/list_norow.py <S>/census_txt
+[ST-51] 14:44:32 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/grep_inventory.py /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision/s13_inventory_ruled.csv 'Gene-level|conserved_contribution|selection_null' 'conserved set|top quartile|top-quartile|conserved-C|divergent' 'transcription' 'matched.random|random set|random gene' 'ranking boot|1,000 iter|1000 iter|CI width' | cut -c1-250
+[ST-52] NOTE 14:44:48 the first shell call (13:56:33) ran, after the mkdir on line 1, also: ls -la <S>/census_txt -- that ls was not logged when it ran
+[ST-53] NOTE 14:44:48 the log lines themselves are written by calls of rl.sh (--read, --note, or the wrapper around a command); those calls are not logged a second time
+[ST-54] NOTE 14:44:48 files written with the file-writing / editing tool, not the shell, all in this folder: rl.sh, wrap.py, dump_inventory.py, grep_inventory.py, nonascii.py, build.py, spec.py, show.py, crosswalk_check.py, coverage_scan.py, verify.py, review_rows.py, summarize.py, p_check.py, token_scan.py, scan2.py, list_norow.py
+[ST-55] NOTE 14:44:48 files written by the logged commands, all in this folder: wrapped_*.txt, inventory_reading_copy*.txt, statements.json, left_out.json, norow_groups.json, summary.md, coverage_untouched.txt, token_outside.txt, scan2_untouched.txt, review_1.txt, review_2.txt, review_3.txt
+[ST-56] 14:44:48 ls -la <S>/census_txt | cut -c1-120; wc -l <S>/census_txt/commands.log; tail -n 12 <S>/census_txt/commands.log | cut -c1-200
+[ST-57] 14:44:57 /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/review_rows.py /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision/s13_inventory_ruled.csv <S>/census_txt/statements.json 127 129 | cut -c1-700; /Users/raxraja/cellwarpnext/cellwarp/.venv/bin/python -I -B <S>/census_txt/review_rows.py /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam/revision/s13_inventory_ruled.csv <S>/census_txt/statements.json 56 56 | cut -c1-700
+
+==== end of the delegated passes' commands ====
+
+READ (file reader, no shell) during this pass: nothing was read with it; the scripts, the results file and the notes file were written with the file writer and edited with the file editor or by the scripted edits named in the notes above.
+NOTE commands that did not go through the helper, besides those named in the notes above: the lines of this file that begin with NOTE or READ were appended with echo or cat; cp copied the scratch log here after the PLAN commit; listings of this file itself (grep, sed) and two small scripts corrected entry numbers that five of its notes had cited one off (no command line or time was changed); one script completed IMPLEMENTATION_NOTES_brief8_census.md and one wrote the closing section of RESULTS_brief8_census.md; wc and grep on the two documents; <S>/post_commit_census.sh was written with cat; and this block was appended by a script run with '.venv/bin/python -I -B -'.
+NOTE closing. Commits so far: 0820a45 (PLAN.md alone), a31557d (RV21), 81a90a9 (the census), f77cedc (the final table). The closing commit (results, notes, this log) is the next entry, 44, which the helper writes here before it runs. After it the script <S>/post_commit_census.sh is run once, without the helper. Its text, in full:
+    | #!/bin/bash
+    | # post_commit_census.sh: the commands that follow the closing commit of the census pass. Its text is given in full
+    | # in the closing note of COMMANDS_brief8_census.log; it is run once, without the helper.
+    | S=<S>
+    | Z=revision_brief8_census_for_adviser.zip
+    | cd /Users/raxraja/cellwarpnext/cellwarp/analysis/redteam || exit 1
+    | rm -f "$S/$Z"
+    | zip -r -X -q "$S/$Z" revision -x '*.DS_Store'
+    | cd /Users/raxraja/cellwarpnext/cellwarp || exit 1
+    | unzip -Z1 "$S/$Z" | grep -v '/$' | sed 's#^#analysis/redteam/#' | sort > "$S/zip_list.txt"
+    | git ls-files analysis/redteam/revision | sort > "$S/git_list.txt"
+    | wc -l < "$S/zip_list.txt"; wc -l < "$S/git_list.txt"
+    | diff "$S/zip_list.txt" "$S/git_list.txt" && echo "zip file list = tracked files of analysis/redteam/revision"
+    | ls -la ~/Downloads/"$Z" 2>/dev/null
+    | mv -f "$S/$Z" ~/Downloads/"$Z"
+    | .venv/bin/python -m pytest 2>&1 | tail -1
+    | .venv/bin/python reproduce/validate.py > "$S/validate_final_census.txt" 2>&1; echo "validate exit $?"
+    | grep -n "passed |" "$S/validate_final_census.txt" | tail -1
+    | md5sum -c reproduce/MANUSCRIPT_MD5
+    | git status --porcelain --ignored analysis/redteam/revision
+    | git status -sb; git status --porcelain | wc -l; git stash list | wc -l
+    | git rev-parse HEAD; git log --oneline -7
+    | git diff --stat 6e2cedf | cat
+    | git diff --diff-filter=M --numstat 6e2cedf
+    | git diff --name-only 2f739b3 -- . ':(exclude)analysis/redteam/revision' | wc -l
+    | ls -la ~/Downloads/"$Z"; shasum -a 256 ~/Downloads/"$Z"; unzip -tq ~/Downloads/"$Z" | tail -1
+    | date +%H:%M:%S
+  Then the send-back text is written to <S>/brief8_census_send_back.txt with the file writer, copied with cp to ~/Downloads/revision_brief8_census_for_adviser.txt (beside the zip), and shown with 'open -R'. Nothing else follows.
+  No push, no tag, no rebase. No git command in ~/cellwarp. The basal-ganglia repository was not touched. The zips of the earlier passes in ~/Downloads are left where they are.
+[44 15:00:30] git add analysis/redteam/revision/RESULTS_brief8_census.md analysis/redteam/revision/IMPLEMENTATION_NOTES_brief8_census.md && git add -f analysis/redteam/revision/COMMANDS_brief8_census.log && git status --porcelain && git commit -q -m "Revision brief 8, census pass: results, notes and command log" && git log --oneline -6 && git status --porcelain | wc -l
