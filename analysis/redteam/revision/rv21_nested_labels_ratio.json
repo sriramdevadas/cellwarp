@@ -1,0 +1,369 @@
+{
+ "what": "RV21: Layer 1 with nested labels dropped (T80, T81). The submitted script divides the observed distance by the mean of its null; the paper defines obs/null against the null median. Both ratios, for the two submitted runs repeated through the submitted script's own functions.",
+ "plan": "analysis/redteam/revision/PLAN.md, 'Brief 8, amendment 3 (2026-11-21)', paragraph 'RV21 (T80, T81)' (commit 0820a45)",
+ "script": "analysis/redteam/revision/rv21_nested_labels_ratio.py",
+ "date": "2026-11-21 13:57:21 EST",
+ "environment": {
+  "python": "3.12.13",
+  "numpy": "2.4.3",
+  "scipy": "1.17.1",
+  "scikit-learn": "1.8.0",
+  "pandas": "2.3.3"
+ },
+ "seed": 42,
+ "n_permutations": 10000,
+ "code_path": {
+  "how": "imported",
+  "what": "run_variant(), procrustes_full() and procrustes_distance() of the submitted script are imported unchanged. run_variant() is called as it is and compared with the stored run; because it does not return its null, its steps (lines 112 to 141) are taken a second time with the same functions, constants and seed, keeping the null, and the two passes are checked to agree to the last bit.",
+  "script_of_the_submitted_run": "analysis/sensitivity/parent_child/run.py",
+  "null_stored_by_the_submitted_run": false
+ },
+ "inputs": {
+  "human centroids": "output/phase2/scaled_35types/centroids_human_35.csv",
+  "mouse centroids": "output/phase2/scaled_35types/centroids_mouse_35.csv",
+  "primary ranking": "output/phase2/scaled_35types/residuals_ranked.csv"
+ },
+ "runs": {
+  "T80": {
+   "row": "T80",
+   "variant": "A_drop_parents",
+   "what": "Layer 1 with nested labels dropped: the five parent labels dropped",
+   "n_types": 30,
+   "pca_components": 32,
+   "observed_distance": 54.541058372409566,
+   "null_mean": 104.68664504632098,
+   "null_median": 104.86692021556001,
+   "obs_over_null_mean": 0.5209934691122887,
+   "obs_over_null_median": 0.5200978369565662,
+   "obs_over_null_mean_to_three_decimals": "0.521",
+   "obs_over_null_median_to_three_decimals": "0.520",
+   "printed_in_S1_Text_line_15": "0.521",
+   "permutations": 10000,
+   "permutations_at_or_below_the_observed_distance": 0,
+   "p_value": 9.999000099990002e-05,
+   "p_value_as_a_fraction": "1/10001",
+   "p_value_stored_by_the_submitted_run": 9.999000099990002e-05,
+   "p_equals_the_stored_one": true,
+   "null_minimum": 94.19396584984604,
+   "null_maximum": 111.78302285616915,
+   "null_mean_minus_median": -0.18027516923903875,
+   "gate": {
+    "printed": "0.521",
+    "ratio_to_the_null_mean_to_three_decimals": "0.521",
+    "p_equals_the_stored_one": true,
+    "passed": true
+   },
+   "against_the_submitted_run": {
+    "values": {
+     "obs_distance": {
+      "repeated": 54.541058372409566,
+      "stored_by_the_submitted_run": 54.541058372409566,
+      "identical": true,
+      "relative_difference": 0.0
+     },
+     "null_mean": {
+      "repeated": 104.68664504632098,
+      "stored_by_the_submitted_run": 104.68664504632099,
+      "identical": false,
+      "relative_difference": 1.3574658648115132e-16
+     },
+     "obs_null_ratio": {
+      "repeated": 0.5209934691122887,
+      "stored_by_the_submitted_run": 0.5209934691122887,
+      "identical": true,
+      "relative_difference": 0.0
+     },
+     "p_value_permutation": {
+      "repeated": 9.999000099990002e-05,
+      "stored_by_the_submitted_run": 9.999000099990002e-05,
+      "identical": true,
+      "relative_difference": 0.0
+     },
+     "scaling": {
+      "repeated": 0.8948616677089501,
+      "stored_by_the_submitted_run": 0.8948616677089498,
+      "identical": false,
+      "relative_difference": 3.721993235449165e-16
+     },
+     "cumulative_variance": {
+      "repeated": 0.9528682786598311,
+      "stored_by_the_submitted_run": 0.952868278659831,
+      "identical": false,
+      "relative_difference": 1.1651379833807022e-16
+     },
+     "n_pca_components": {
+      "repeated": 32,
+      "stored_by_the_submitted_run": 32,
+      "identical": true,
+      "relative_difference": 0.0
+     }
+    },
+    "stored_numbers_identical": 4,
+    "stored_numbers_compared": 7,
+    "largest_relative_difference": 3.721993235449165e-16,
+    "ranking_identical": true,
+    "largest_residual_difference": 2.3092638912203256e-14
+   },
+   "warnings_raised": {
+    "counts": {
+     "RuntimeWarning: divide by zero encountered in det": 20002,
+     "RuntimeWarning: overflow encountered in det": 20002,
+     "RuntimeWarning: invalid value encountered in det": 20002
+    },
+    "all_values_finite": true,
+    "note": "numpy's det raises these floating-point warnings on every call in this environment (see RV20)"
+   }
+  },
+  "T81": {
+   "row": "T81",
+   "variant": "B_drop_children",
+   "what": "Layer 1 with nested labels dropped: the nine child labels dropped",
+   "n_types": 26,
+   "pca_components": 30,
+   "observed_distance": 51.00642996464119,
+   "null_mean": 93.75087255701698,
+   "null_median": 93.92373139441978,
+   "obs_over_null_mean": 0.5440635225407672,
+   "obs_over_null_median": 0.5430622187532852,
+   "obs_over_null_mean_to_three_decimals": "0.544",
+   "obs_over_null_median_to_three_decimals": "0.543",
+   "printed_in_S1_Text_line_15": "0.544",
+   "permutations": 10000,
+   "permutations_at_or_below_the_observed_distance": 0,
+   "p_value": 9.999000099990002e-05,
+   "p_value_as_a_fraction": "1/10001",
+   "p_value_stored_by_the_submitted_run": 9.999000099990002e-05,
+   "p_equals_the_stored_one": true,
+   "null_minimum": 81.71981536084557,
+   "null_maximum": 101.11496546586227,
+   "null_mean_minus_median": -0.17285883740279928,
+   "gate": {
+    "printed": "0.544",
+    "ratio_to_the_null_mean_to_three_decimals": "0.544",
+    "p_equals_the_stored_one": true,
+    "passed": true
+   },
+   "against_the_submitted_run": {
+    "values": {
+     "obs_distance": {
+      "repeated": 51.00642996464119,
+      "stored_by_the_submitted_run": 51.0064299646412,
+      "identical": false,
+      "relative_difference": 1.393045418494618e-16
+     },
+     "null_mean": {
+      "repeated": 93.75087255701698,
+      "stored_by_the_submitted_run": 93.75087255701698,
+      "identical": true,
+      "relative_difference": 0.0
+     },
+     "obs_null_ratio": {
+      "repeated": 0.5440635225407672,
+      "stored_by_the_submitted_run": 0.5440635225407672,
+      "identical": true,
+      "relative_difference": 0.0
+     },
+     "p_value_permutation": {
+      "repeated": 9.999000099990002e-05,
+      "stored_by_the_submitted_run": 9.999000099990002e-05,
+      "identical": true,
+      "relative_difference": 0.0
+     },
+     "scaling": {
+      "repeated": 0.9028236697739874,
+      "stored_by_the_submitted_run": 0.9028236697739875,
+      "identical": false,
+      "relative_difference": 1.2297229922018872e-16
+     },
+     "cumulative_variance": {
+      "repeated": 0.9500116069948888,
+      "stored_by_the_submitted_run": 0.9500116069948887,
+      "identical": false,
+      "relative_difference": 1.1686415370619044e-16
+     },
+     "n_pca_components": {
+      "repeated": 30,
+      "stored_by_the_submitted_run": 30,
+      "identical": true,
+      "relative_difference": 0.0
+     }
+    },
+    "stored_numbers_identical": 4,
+    "stored_numbers_compared": 7,
+    "largest_relative_difference": 1.393045418494618e-16,
+    "ranking_identical": true,
+    "largest_residual_difference": 3.019806626980426e-14
+   },
+   "warnings_raised": {
+    "counts": {},
+    "all_values_finite": true,
+    "note": "numpy's det raises these floating-point warnings on every call in this environment (see RV20)"
+   }
+  }
+ },
+ "gate": {
+  "rule": "the ratio to the null mean equals the printed 0.521 and 0.544 to three decimals and, where the run is repeated, the p equals the stored one",
+  "passed": true
+ },
+ "rule": "The two rows and the revised texts take the ratio to the null median. The p stands.",
+ "checks": [
+  {
+   "check": "the submitted script divides by the mean of the null (its lines 139 and 140)",
+   "ok": true,
+   "detail": "null_mean = float(null.mean()) | obs_null_ratio = obs_d / null_mean"
+  },
+  {
+   "check": "the submitted script's constants: seed 42, 10,000 permutations, 95% variance",
+   "ok": true,
+   "detail": "42, 10000, 0.95"
+  },
+  {
+   "check": "no file stores the null of either run (the folder holds results.json, run.py and summary.csv only)",
+   "ok": true,
+   "detail": "['results.json', 'run.py', 'summary.csv']"
+  },
+  {
+   "check": "the stored run used seed 42 and 10,000 permutations",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "T80: the type set is the stored one",
+   "ok": true,
+   "detail": "30"
+  },
+  {
+   "check": "T80: the observed distance and all 10000 permuted distances are finite",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "T80: the second pass returns the observed distance, the null mean and the p of run_variant() to the last bit",
+   "ok": true,
+   "detail": "54.541058372409566 104.68664504632098 9.999000099990002e-05 vs 54.541058372409566 104.68664504632098 9.999000099990002e-05"
+  },
+  {
+   "check": "T80: obs_distance of the repeated run equals the stored value",
+   "ok": true,
+   "detail": "54.541058372409566 vs 54.541058372409566"
+  },
+  {
+   "check": "T80: null_mean of the repeated run equals the stored value",
+   "ok": true,
+   "detail": "104.68664504632098 vs 104.68664504632099"
+  },
+  {
+   "check": "T80: obs_null_ratio of the repeated run equals the stored value",
+   "ok": true,
+   "detail": "0.5209934691122887 vs 0.5209934691122887"
+  },
+  {
+   "check": "T80: p_value_permutation of the repeated run equals the stored value",
+   "ok": true,
+   "detail": "9.999000099990002e-05 vs 9.999000099990002e-05"
+  },
+  {
+   "check": "T80: scaling of the repeated run equals the stored value",
+   "ok": true,
+   "detail": "0.8948616677089501 vs 0.8948616677089498"
+  },
+  {
+   "check": "T80: cumulative_variance of the repeated run equals the stored value",
+   "ok": true,
+   "detail": "0.9528682786598311 vs 0.952868278659831"
+  },
+  {
+   "check": "T80: n_pca_components of the repeated run equals the stored value",
+   "ok": true,
+   "detail": "32 vs 32"
+  },
+  {
+   "check": "T80: the per-type ranking of the repeated run is the stored one",
+   "ok": true,
+   "detail": "2.309e-14"
+  },
+  {
+   "check": "T80: the ranking correlation of the repeated run is the stored one",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "T80: gate, the ratio to the null mean is the printed 0.521 and the p equals the stored one",
+   "ok": true,
+   "detail": "0.521; p 9.999000099990002e-05 vs 9.999000099990002e-05"
+  },
+  {
+   "check": "T81: the type set is the stored one",
+   "ok": true,
+   "detail": "26"
+  },
+  {
+   "check": "T81: the observed distance and all 10000 permuted distances are finite",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "T81: the second pass returns the observed distance, the null mean and the p of run_variant() to the last bit",
+   "ok": true,
+   "detail": "51.00642996464119 93.75087255701698 9.999000099990002e-05 vs 51.00642996464119 93.75087255701698 9.999000099990002e-05"
+  },
+  {
+   "check": "T81: obs_distance of the repeated run equals the stored value",
+   "ok": true,
+   "detail": "51.00642996464119 vs 51.0064299646412"
+  },
+  {
+   "check": "T81: null_mean of the repeated run equals the stored value",
+   "ok": true,
+   "detail": "93.75087255701698 vs 93.75087255701698"
+  },
+  {
+   "check": "T81: obs_null_ratio of the repeated run equals the stored value",
+   "ok": true,
+   "detail": "0.5440635225407672 vs 0.5440635225407672"
+  },
+  {
+   "check": "T81: p_value_permutation of the repeated run equals the stored value",
+   "ok": true,
+   "detail": "9.999000099990002e-05 vs 9.999000099990002e-05"
+  },
+  {
+   "check": "T81: scaling of the repeated run equals the stored value",
+   "ok": true,
+   "detail": "0.9028236697739874 vs 0.9028236697739875"
+  },
+  {
+   "check": "T81: cumulative_variance of the repeated run equals the stored value",
+   "ok": true,
+   "detail": "0.9500116069948888 vs 0.9500116069948887"
+  },
+  {
+   "check": "T81: n_pca_components of the repeated run equals the stored value",
+   "ok": true,
+   "detail": "30 vs 30"
+  },
+  {
+   "check": "T81: the per-type ranking of the repeated run is the stored one",
+   "ok": true,
+   "detail": "3.020e-14"
+  },
+  {
+   "check": "T81: the ranking correlation of the repeated run is the stored one",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "T81: gate, the ratio to the null mean is the printed 0.544 and the p equals the stored one",
+   "ok": true,
+   "detail": "0.544; p 9.999000099990002e-05 vs 9.999000099990002e-05"
+  }
+ ],
+ "checks_failed": 0,
+ "files_read_sha256": {
+  "output/phase2/scaled_35types/centroids_human_35.csv": "d15cdbad63ab1d338aab00eee18dafe4d60b0a3168fc29b62d4bd3260cca6472",
+  "output/phase2/scaled_35types/centroids_mouse_35.csv": "f6ed30ac05c8c2b0bf70ce48cab62b1d5763474f3dcba17dbf8d3113bb27bbdd",
+  "output/phase2/scaled_35types/residuals_ranked.csv": "77fac2f2b9007adc967193902b7eb058d7ffc2a8d3329df62dd6f2afc78b8c77",
+  "analysis/sensitivity/parent_child/run.py": "94683b91f1b4355b4b24bc38fdffbbdf5b24e9133b1d6598772c684d11314d04",
+  "analysis/sensitivity/parent_child/results.json": "4809cea080a8014855b9c54aa901c340e47e08d25d105cef5b0dd3995b79721c"
+ }
+}
