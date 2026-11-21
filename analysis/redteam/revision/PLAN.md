@@ -469,3 +469,25 @@ belongs to the Tabula Sapiens or Tabula Muris Senis collection and no donor iden
 used cells occurs among the donors of the primary cells. Otherwise the text names the overlap.
 If the used cells include a disease value other than normal, the text says that the pooled set
 is not restricted to normal tissue and gives the share of such cells per species.
+
+2026-11-20. Brief 7, amendment 1 (RV19). Written by the adviser after the RV19 results were
+seen. Condition 1 of the RV19 gate assumed double precision. scripts/15 computes in single
+precision, where two computations of the same arrangement agree to about 1e-7 of the
+distance, so that script cannot meet the condition as written. For a computation that the
+deposited script makes in single precision, condition 1 is replaced by two conditions:
+(1a) the enumeration reproduces the stored run exactly: the stored observed distance, and
+     every stored draw equal to the enumerated distance of the same relabeling;
+(1b) the same computation repeated in double precision returns the identity relabeling
+     within 1e-9 of its observed distance and gives the same count of relabelings at or
+     below the observed one.
+Condition 2 is unchanged. Where 1a, 1b and 2 hold, the gate is passed, the exact p is that
+count over 720, and the reading rules apply as written. This applies to test (b). For test
+(c) the branch stays the one already named from the scripts/04 computation, which passes
+the gate as registered; the scripts/15 computation of (c) stays in the results as computed.
+
+2026-11-20. Brief 7, amendment 2 (RV18). Written by the adviser after both adjusted values
+were seen. The method line governs: V3's covariate table as it is (reading A), because the
+gate's three values and the manuscript's three other pairs are computed with it. The
+manuscript reports reading A for the pan-Census pair. Reading B and the three variants stay
+in the results file and are not reported as the adjusted value. The count k is 2 under
+either reading, so this choice does not change the branch.
