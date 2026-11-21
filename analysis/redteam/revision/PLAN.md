@@ -573,3 +573,70 @@ Reading rules for the text (fixed).
 Before writing these rules the adviser had computed approximate p-values for the 20 cross-atlas
 correlations from their rounded rho values (gene-standardized: about 0.008, 0.0008, 4e-07 and
 0.002), so the abstract rule was written knowing that not all four are likely to survive.
+
+2026-11-21. Brief 8, amendments 1 and 2. Written by the adviser after the draft table of brief 8 had been seen.
+
+## Brief 8, amendment 1 (2026-11-21): ruling on the nine borderline items
+
+Written by the adviser on 2026-11-21, after the draft table of brief 8 (183 entries, family 151)
+and its list of nine borderline items had been seen. Rules F1 to F6 and the reading rules are
+unchanged. Where the classification and a rule give different answers, the rule governs.
+
+R0. One reading of F2 is applied to all nine items. A p-value belongs to a test of this paper
+    only if F2 holds for it: the revised paper or its supporting text prints that p-value or
+    reads the interval against zero; or the row was in the submitted family; or a PLAN reading
+    rule names it. A p-value that a script stores, but that no text prints and no rule names, is
+    not a family member, whatever its size. This is the ground on which the submitted footnote
+    excludes T62: the claim rests on the magnitude, so the p tests a hypothesis the paper does
+    not advance.
+
+Rulings.
+1. RV14, k = 1, before and after rotation, under A, B and C (six cells): JOIN the family. The
+   RV14 rule says they are reported with their p, and the revised text prints all six (F2 a, c).
+2. Correlation linkage at K = 20: JOIN. The revised text prints its p as the first K at which
+   that linkage no longer clears the null, as the submitted text does for Ward at K = 15 (T67)
+   (F2 a). The revised text prints no p for any other cell of either sweep (none at Ward K = 14,
+   none at correlation K = 19); those cells stay in the two pass-rate rows.
+3. The nine other fits of G3: OUTSIDE, descriptive. The revised text gives 0.489, 0.458 and
+   0.391 as magnitudes beside 0.505 and prints no p for any of the nine (R0).
+4. Kendall's W over all 17 types: OUTSIDE. The supporting text reports W on the complete block
+   with its p, which is a family row already, and does not print the 17-type variant.
+5. Layer 1 on the basal ganglia, pooled and restricted: OUTSIDE. S1 Text gives the two ratios as
+   magnitudes and prints no p.
+6. V2, G1, C1, G5, A4 and G4: OUTSIDE, as the descriptive rows of the draft. The revised text
+   uses their values as magnitudes and prints none of their p-values.
+7. The 81 p-values stored in block B's result files that no text reports: OUTSIDE, not listed.
+8. The ranking correlations of MCA x HCA and of the mouse lemur comparison: OUTSIDE. No text
+   prints them.
+9. The matched-n controls of the macaque section and the two p-values stored beside T11:
+   OUTSIDE. S1 Text gives the two control ratios as magnitudes; T11 stays one family row.
+Expected family: 151 + 6 + 1 = 158.
+
+Confirmed without change. Block B governs the conservation-score module: the dip test, the two
+matched nulls and the filtered joint null (T92 to T95) are family rows, and the revised S1 Text
+says so in place of "evaluated outside the k = 55 Bonferroni family". T07 and T08 take their
+stored permutation p in place of the printed "< 0.001".
+
+Sensitivity statement (fixed). The S13 footnote gives the family under the widest reading of the
+nine items (313, as brief 8 reported) and names every row whose status, corrected p below 0.05
+or not, differs between the ruled family and 313.
+
+What the adviser knew when ruling. Two rows have little headroom: T95 (the family could reach
+178) and the k = 1 cell before rotation under A, which joins by ruling 1 (raw p about 3.0e-4,
+headroom about 166). At 158 both stay below 0.05; at 313 neither does. The revised text gives
+both with raw and corrected p and rests no claim on either.
+
+## Brief 8, amendment 2 (2026-11-21): RV20, storing the p-values of T82 and T83
+
+T82 and T83 are Layer 1 after excluding ribosomal-protein genes, and after excluding ribosomal
+plus housekeeping genes (S7 Table). The submitted texts print "p < 10^-4" for each. The script
+that ran them does not store a p-value, so the draft table carries the printed bound.
+RV20 repeats the two tests through the code path of the submitted run (same inputs, same gene
+lists, same number of permutations, seed 42) from a new script, and stores for each: observed
+distance, null median, obs/null, the number of permutations at or below the observed distance,
+and the p-value.
+Gate. obs/null equals the values of S7 Table (0.501 and 0.479) to three decimals. If not, or if
+the inputs are not on disk, stop RV20 and report; the two rows keep the printed bound.
+Rule (fixed). Each row takes the stored p. If a stored p is above 1.0e-4, the revised texts
+replace "p < 10^-4" for that test by the stored value. The rows stay in the family either way,
+and no other result depends on RV20.
