@@ -491,3 +491,85 @@ gate's three values and the manuscript's three other pairs are computed with it.
 manuscript reports reading A for the pan-Census pair. Reading B and the three variants stay
 in the results file and are not reported as the adjusted value. The count k is 2 under
 either reading, so this choice does not change the branch.
+
+2026-11-21. Brief 8. Membership and reading rules written by the adviser before the table below existed.
+
+## Brief 8: the test inventory of the revised paper
+
+The submitted S13 Table lists 64 tests; 55 form the family for the Bonferroni correction. Its
+rule is kept: a test joins the family when it yields one p-value for one hypothesis, and the
+family counts tests performed, not only tests reported.
+
+Membership rules for the revision (fixed).
+F1. A test is one comparison of one statistic with its null that yields one p-value. A
+    correlation reported with an interval that the text reads against zero is a test of zero
+    correlation; its p is the two-sided p of the same correlation on the same per-type vectors,
+    computed as the submitted rows T25 to T28 computed theirs.
+F2. A test joins the family if (a) the revised paper or its supporting text reports its p-value
+    or reads its interval against zero; or (b) it is a family row of the submitted table; or
+    (c) a reading rule in a PLAN file names it as the cell on which a claim rests.
+F3. The remaining cells of a sweep or grid enter as one row per sweep, outside the family, giving
+    the number of cells that pass. Their p-values are uncorrected.
+F4. Quantities with no null (floors, shares, recovery medians, ranks, counts) enter as
+    descriptive rows, outside the family.
+F5. No row leaves the family. A corrected computation keeps its row number and takes the
+    corrected value. T51 and T52 stay in the family, relabelled "performed, not reported".
+F6. A post-submission test that the corrections file does not cite for a verdict on a manuscript
+    claim (rows 1 to 27 and 29) and whose result the revised paper does not report is not part
+    of this study and is not listed; SCOPE.md lists it as held in reserve.
+Corrected p = min(1, family size x raw p). A raw p at a permutation floor stays a bound.
+
+Classification under these rules.
+A. Submitted family rows that take corrected values (F5): T13 (RV11); T16 and T17 (exact p,
+   RV19 d and c); T22 (RV10); T23 (RV8, exact p of RV19 a; described as a replication on six
+   types); T24 (RV9; described as a replication); T25 and T26 (matched-n values of V8); T28
+   (RV10); T59 (RV13). T27 is already at matched n. T67 is unchanged and noted as one cell of the
+   Ward sweep.
+B. Tests the submitted texts report without a row (L2 of brief 3). Family, one row each: the
+   correlation-linkage marker null at K = 15; the five cells of Layer 2 on the primary pair that
+   T30 does not cover (k = 1, 3, 5 before rotation; k = 1, 3 after); the four cells after
+   ribosomal-gene exclusion; Layer 1 with nested labels dropped (2), after gene exclusion (2),
+   with pseudobulk centroids (4) and under per-gene standardization (2); the within-human control
+   of scripts/15 (corrected, exact p of RV19 b); the tissue-matched Sun 2023 variant; the dip
+   test; the transcription-factor matched nulls (2) and the filtered joint null; the protocol
+   rank-change correlation; CellHint harmonization levels 1 and 2.
+C. Basal ganglia (values of RV6). Family: unscaled weighting, k = 5, after rotation, one row per
+   pair (3), the cells the replication rule names. Outside the family, one row each (F3): all 36
+   cells; the Macaca mulatta restriction; the ontology restriction; the length projection; the
+   well-sampled-type restriction; the per-type length correlations of S2 Text.
+D. Marker-similarity null. Outside the family (F3): the Ward sweep and the correlation-linkage
+   sweep, K = 1 to 20, one row each. T67 and the K = 15 row of B are the two family members.
+E. Tests added after submission.
+   Family: the composition-matched cross-species value of G3 (its p). The cross-atlas
+   correlations of the five alternative measures on the four pairs (1b, RV10): 20. The adjusted
+   gene-standardized agreement on the four pairs (V3, RV18 reading A): 4. The same-species
+   baseline of RV16, at matched types and with 35-type standardization, human and mouse: 4.
+   Kendall's W on the complete block and the top-set overlap of RV17, each with its permutation
+   p: 2. Layer 2 sensitivity on the primary pair (RV14): k = 5, before and after rotation, under
+   A, B and C: 6. Layer 2 sensitivity on the basal ganglia (RV15): unscaled, k = 5, after
+   rotation, three pairs under A, B and C: 9. Harmonized-design agreement in the basal ganglia
+   (RV7): the three pairings, for the Procrustes residual, raw correlation and gene-standardized
+   correlation, unadjusted and adjusted: 18.
+   Outside the family (F3): the other cells of RV14 and of RV15, one row each.
+   Descriptive (F4): the within-atlas floors (V6); donor-half stability (V7); the simulation
+   rerun (1e); planted orderings (1d, V4); the intraclass correlation and the consensus count of
+   RV17; the overlap checks (RV1, L5 a); the counts recovery (RV5); harmonized-design agreement
+   in the cortex and for the other measures (S16 Table); the same-species composition-matched
+   values of G3 other than the row above.
+
+Reading rules for the text (fixed).
+- The family size and every corrected p in the text are replaced by the values of this table.
+- "Significant" with no qualifier is used only for a corrected p below 0.05. A raw p below 0.05
+  with a corrected p of 0.05 or more is "significant before correction only".
+- Gene-standardized agreement on the four atlas pairs: the text gives the number of pairs whose
+  interval excludes zero and the number significant after correction. If all four are
+  significant after correction, the abstract keeps "are correlated across all four pairs".
+  Otherwise the abstract describes the agreement by its range of rho, and Results 4 gives both
+  counts.
+- Harmonized design: the text says a measure agrees across arms for the pairings whose corrected
+  p is below 0.05, and gives the count.
+- Guard: results at the 10,000-permutation floor stay below 0.05 after correction only for a
+  family below 500. If the family size exceeds 400, stop and report before anything else.
+Before writing these rules the adviser had computed approximate p-values for the 20 cross-atlas
+correlations from their rounded rho values (gene-standardized: about 0.008, 0.0008, 4e-07 and
+0.002), so the abstract rule was written knowing that not all four are likely to survive.
