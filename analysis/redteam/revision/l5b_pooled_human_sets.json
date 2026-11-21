@@ -1,0 +1,3292 @@
+{
+ "lookup": "L5(b)",
+ "script": "analysis/redteam/revision/l5b_pooled_human_sets.py",
+ "date": "2026-11-20 22:22:41 EST",
+ "census_version": "2025-11-08",
+ "six_shared_types": [
+  "B cell",
+  "CD4-positive, alpha-beta T cell",
+  "CD8-positive, alpha-beta T cell",
+  "endothelial cell",
+  "hepatocyte",
+  "macrophage"
+ ],
+ "set1_scripts09": {
+  "selection_rule": "non-Tabula-Sapiens Census cells that are primary data, disease 'normal' and whose development stage label contains 'adult'; a greedy set cover picks the fewest datasets that give each of the six types at least 50 such cells; from those datasets at most 2,000 cells per type are drawn at random (seed 42)",
+  "replay_check": {
+   "tabula_sapiens_datasets_excluded": 35,
+   "datasets_selected_by_the_set_cover": [
+    "01ad3cd7-3929-4654-84c0-6db05bd5fd59",
+    "61af564d-e5ea-4d34-a0f3-2668a00db376",
+    "76af615b-12fe-4ebb-b8c6-239ad29e26e3"
+   ],
+   "deposited_source_datasets": [
+    "01ad3cd7-3929-4654-84c0-6db05bd5fd59",
+    "61af564d-e5ea-4d34-a0f3-2668a00db376",
+    "76af615b-12fe-4ebb-b8c6-239ad29e26e3"
+   ],
+   "same_datasets_in_the_same_order": true,
+   "types_covered_and_cell_counts_equal_the_deposit": true,
+   "adult_cells_available_per_type": {
+    "B cell": 14604,
+    "CD4-positive, alpha-beta T cell": 26534,
+    "CD8-positive, alpha-beta T cell": 27620,
+    "endothelial cell": 7980,
+    "hepatocyte": 2780,
+    "macrophage": 21405
+   },
+   "deposited_cell_availability": {
+    "B cell": 14604,
+    "CD4-positive, alpha-beta T cell": 26534,
+    "CD8-positive, alpha-beta T cell": 27620,
+    "endothelial cell": 7980,
+    "hepatocyte": 2780,
+    "macrophage": 21405
+   },
+   "cell_availability_equals_the_deposit": true,
+   "obs_rows_of_the_download_filter": 63242,
+   "rows_after_the_adult_filter": 63242,
+   "obs_rows_in_ascending_soma_joinid": true,
+   "cells_selected": 11640,
+   "paper_value": 11640,
+   "cells_selected_equal_the_paper_value": true,
+   "cells_per_type_selected": {
+    "B cell": 2000,
+    "CD4-positive, alpha-beta T cell": 2000,
+    "CD8-positive, alpha-beta T cell": 2000,
+    "endothelial cell": 2000,
+    "hepatocyte": 2000,
+    "macrophage": 1640
+   },
+   "eligible_cells_per_type": {
+    "B cell": 11101,
+    "CD4-positive, alpha-beta T cell": 18815,
+    "CD8-positive, alpha-beta T cell": 24059,
+    "endothelial cell": 5407,
+    "hepatocyte": 2220,
+    "macrophage": 1640
+   },
+   "development_stage_of_selected_cells": {
+    "adult stage": 9640,
+    "prime adult stage": 1122,
+    "young adult stage": 618,
+    "late adult stage": 260
+   },
+   "set_cover_stdout": "data/revision/l5/l5b_scripts09_set_cover_stdout.log"
+  },
+  "per_type": {
+   "B cell": {
+    "cells": 2000,
+    "datasets": 1,
+    "donors": 11,
+    "distinct_donor_id_values": 11,
+    "cells_per_dataset": {
+     "01ad3cd7-3929-4654-84c0-6db05bd5fd59": {
+      "cells": 2000,
+      "collection": "Type I interferon autoantibodies are associated with systemic immune alterations in patients with COVID-19",
+      "title": "Type I interferon autoantibodies are associated with systemic immune alterations in patients with COVID-19"
+     }
+    }
+   },
+   "CD4-positive, alpha-beta T cell": {
+    "cells": 2000,
+    "datasets": 1,
+    "donors": 11,
+    "distinct_donor_id_values": 11,
+    "cells_per_dataset": {
+     "01ad3cd7-3929-4654-84c0-6db05bd5fd59": {
+      "cells": 2000,
+      "collection": "Type I interferon autoantibodies are associated with systemic immune alterations in patients with COVID-19",
+      "title": "Type I interferon autoantibodies are associated with systemic immune alterations in patients with COVID-19"
+     }
+    }
+   },
+   "CD8-positive, alpha-beta T cell": {
+    "cells": 2000,
+    "datasets": 1,
+    "donors": 11,
+    "distinct_donor_id_values": 11,
+    "cells_per_dataset": {
+     "01ad3cd7-3929-4654-84c0-6db05bd5fd59": {
+      "cells": 2000,
+      "collection": "Type I interferon autoantibodies are associated with systemic immune alterations in patients with COVID-19",
+      "title": "Type I interferon autoantibodies are associated with systemic immune alterations in patients with COVID-19"
+     }
+    }
+   },
+   "endothelial cell": {
+    "cells": 2000,
+    "datasets": 1,
+    "donors": 16,
+    "distinct_donor_id_values": 16,
+    "cells_per_dataset": {
+     "61af564d-e5ea-4d34-a0f3-2668a00db376": {
+      "cells": 2000,
+      "collection": "Single-nucleus chromatin accessibility and transcriptomic map of breast tissues of women of diverse genetic ancestry",
+      "title": "snRNA-seq analyses of breast tissues of healthy women of diverse genetic ancestry"
+     }
+    }
+   },
+   "hepatocyte": {
+    "cells": 2000,
+    "datasets": 1,
+    "donors": 23,
+    "distinct_donor_id_values": 23,
+    "cells_per_dataset": {
+     "76af615b-12fe-4ebb-b8c6-239ad29e26e3": {
+      "cells": 2000,
+      "collection": "Single-cell and spatial transcriptomics characterisation of the immunological landscape in the healthy and PSC human liver",
+      "title": "Hepatocyte-2 cells from human healthy donor liver samples"
+     }
+    }
+   },
+   "macrophage": {
+    "cells": 1640,
+    "datasets": 1,
+    "donors": 16,
+    "distinct_donor_id_values": 16,
+    "cells_per_dataset": {
+     "61af564d-e5ea-4d34-a0f3-2668a00db376": {
+      "cells": 1640,
+      "collection": "Single-nucleus chromatin accessibility and transcriptomic map of breast tissues of women of diverse genetic ancestry",
+      "title": "snRNA-seq analyses of breast tissues of healthy women of diverse genetic ancestry"
+     }
+    }
+   }
+  },
+  "datasets": 3,
+  "donors_dataset_donor_pairs": 50,
+  "cells": 11640,
+  "cells_per_collection": {
+   "Type I interferon autoantibodies are associated with systemic immune alterations in patients with COVID-19": 6000,
+   "Single-nucleus chromatin accessibility and transcriptomic map of breast tissues of women of diverse genetic ancestry": 3640,
+   "Single-cell and spatial transcriptomics characterisation of the immunological landscape in the healthy and PSC human liver": 2000
+  },
+  "assay": {
+   "10x 5' transcription profiling": 6000,
+   "10x multiome": 3640,
+   "10x 3' v2": 1037,
+   "10x 5' v1": 963
+  },
+  "tissue": {
+   "blood": 6000,
+   "upper outer quadrant of breast": 2752,
+   "caudate lobe of liver": 2000,
+   "breast": 888
+  }
+ },
+ "set2_scripts13_as_rebuilt_by_rv9": {
+  "selection_rule": "for each of 23 types, non-Tabula-Sapiens Census cells that are primary data, disease 'normal' and adult (an age of 18 years or more, or a stage label containing 'adult', and no fetal, embryonic, newborn, infant, neonatal, child or Carnegie label); 5,000 drawn at random per type (one generator, seed 42, types in the script's order), every hepatocyte kept",
+  "check": {
+   "obs_rows": 114260,
+   "types": 23,
+   "label_equals_census_cell_type_for_every_cell": true,
+   "soma_joinids_distinct": true,
+   "cells_in_the_six_shared_types": 40358,
+   "any_tabula_sapiens_dataset": false,
+   "hca_obs_columns": [
+    "cell_type",
+    "tissue",
+    "tissue_general",
+    "assay",
+    "sex",
+    "dataset_id",
+    "donor_id",
+    "cell_type_ontology_term_id",
+    "is_primary_data",
+    "disease",
+    "development_stage",
+    "our_cell_type_label",
+    "cell_type_label",
+    "census_collection",
+    "soma_joinid"
+   ]
+  },
+  "per_type": {
+   "B cell": {
+    "cells": 5000,
+    "datasets": 81,
+    "donors": 635,
+    "distinct_donor_id_values": 593,
+    "cells_per_dataset": {
+     "d9f3a82c-24bb-4277-b715-8ec92a33dd32": {
+      "cells": 1338,
+      "collection": "Human circulating hematopoietic stem and progenitor cells in aging, cytopenia and MDS",
+      "title": "human cHSPCs - Illumina"
+     },
+     "218acb0f-9f2f-4f76-b90b-15a4b7c7f629": {
+      "cells": 965,
+      "collection": "Single-cell RNA-seq reveals the cell-type-specific molecular and genetic associations to lupus",
+      "title": "multiplexed scRNA-seq of 1.2 million PBMCs from adult lupus samples"
+     },
+     "4a5b00e0-1ba3-4fd4-af89-d3512eb20720": {
+      "cells": 646,
+      "collection": "Human circulating hematopoietic stem and progenitor cells in aging, cytopenia and MDS",
+      "title": "human cHSPCs - Ultima"
+     },
+     "2c820d53-cbd7-4e0a-be7a-a0ad1989a98f": {
+      "cells": 489,
+      "collection": "ScaleBio Single Cell RNA Sequencing of Human PBMCs",
+      "title": "ScaleBio Single Cell RNA Sequencing of Human PBMCs"
+     },
+     "9dbab10c-118d-496b-966a-67f1763a6b7d": {
+      "cells": 318,
+      "collection": "COVID-19 immune features revealed by a large-scale single-cell transcriptome atlas",
+      "title": "Large-scale single-cell analysis reveals critical immune characteristics of COVID-19 patients"
+     },
+     "c838aec3-03ef-4398-b882-0e3912abfff0": {
+      "cells": 158,
+      "collection": "Asian Immune Diversity Atlas (AIDA)",
+      "title": "AIDA Phase 1 Data Freeze v2: Chinese, Indian, Japanese, Korean, Malay, and Thai donors in Japan, Singapore, South Korea, Thailand, and India"
+     },
+     "01ad3cd7-3929-4654-84c0-6db05bd5fd59": {
+      "cells": 154,
+      "collection": "Type I interferon autoantibodies are associated with systemic immune alterations in patients with COVID-19",
+      "title": "Type I interferon autoantibodies are associated with systemic immune alterations in patients with COVID-19"
+     },
+     "2adb1f8a-a6b1-4909-8ee8-484814e2d4bf": {
+      "cells": 87,
+      "collection": "Construction of a human cell landscape at single-cell level",
+      "title": "Construction of a human cell landscape at single-cell level"
+     },
+     "e7bd68ab-df49-44df-9b1e-8486114aeeb5": {
+      "cells": 83,
+      "collection": "LNCS: Atlas of healthy human lymph nodes with and without ex vivo adjuvant stimulation",
+      "title": "Human lymph node slices cultured with and without ex vivo stimulation by liposomal TLR4 and QS-21 adjuvant"
+     },
+     "1a9f3b38-b86d-416d-bbdc-9058ad3ff42d": {
+      "cells": 75,
+      "collection": "Single cell atlas of the human retinal pigment epithelium and the choroid",
+      "title": "snRNA-seq of human of the human retinal pigment epithelium and the choroid - fetal data included"
+     },
+     "b61a921b-7fa3-4b42-b455-aaaf32447920": {
+      "cells": 58,
+      "collection": "A Unique Cellular Organization of Human Distal Airways and Its Disarray in Chronic Obstructive Pulmonary Disease",
+      "title": "A Unique Cellular Organization of Human Distal Airways and Its Disarray in Chronic Obstructive Pulmonary Disease"
+     },
+     "b617ee1b-f8c8-4de9-b82b-e803ab93550d": {
+      "cells": 55,
+      "collection": "Dissecting novel myeloid-derived cell states through single-cell RNA-Seq and its impact on clinical outcome across tumor types",
+      "title": "A multi-tissue single-cell tumor microenvironment atlas"
+     },
+     "9f222629-9e39-47d0-b83f-e08d610c7479": {
+      "cells": 49,
+      "collection": "The integrated Human Lung Cell Atlas",
+      "title": "An integrated cell atlas of the human lung in health and disease (full)"
+     },
+     "edbfa04a-f1dd-496a-8237-df11d70621ca": {
+      "cells": 48,
+      "collection": "LNCS: Atlas of healthy human lymph nodes with and without ex vivo adjuvant stimulation",
+      "title": "Human lymph nodes with partial T and B cell depletion"
+     },
+     "8560f809-5794-484e-9152-b63efa91d134": {
+      "cells": 44,
+      "collection": "Single cell atlas of the human trabecular meshwork and ciliary body",
+      "title": "scRNA-seq of human ocular anterior segment: trabecular meshwork and ciliary body"
+     },
+     "e84f2780-51e8-4cfa-8aa0-13bbfef677c7": {
+      "cells": 33,
+      "collection": "Spatial proteogenomics reveals distinct and evolutionarily conserved hepatic macrophage niches",
+      "title": "All cells from human liver dataset"
+     },
+     "5ed90bc0-12f3-4354-b314-0ce0dbb96458": {
+      "cells": 30,
+      "collection": "Single cell atlas of the human retinal pigment epithelium and the choroid",
+      "title": "scRNA-seq of human of the human retinal pigment epithelium and the choroid"
+     },
+     "ddb22b3d-a75c-4dd1-9730-dff7fc8ca530": {
+      "cells": 30,
+      "collection": "Single-Cell, Single-Nucleus, and Spatial RNA Sequencing of the Human Liver Identifies Cholangiocyte and Mesenchymal Heterogeneity",
+      "title": "Healthy human liver: integrated"
+     },
+     "456e8b9b-f872-488b-871d-94534090a865": {
+      "cells": 23,
+      "collection": "Single-cell atlas of peripheral immune response to SARS-CoV-2 infection",
+      "title": "Single-cell atlas of peripheral immune response to SARS-CoV-2 infection"
+     },
+     "ee195b7d-184d-4dfa-9b1c-51a7e601ac11": {
+      "cells": 22,
+      "collection": "Charting human development using a multi-endodermal organ atlas and organoid models",
+      "title": "Adult duodenum"
+     },
+     "9fcb0b73-c734-40a5-be9c-ace7eea401c9": {
+      "cells": 22,
+      "collection": "An Integrated Single Cell Atlas of Human Periodontitis",
+      "title": "An Integrated Single Cell Meta-atlas of Human Periodontitis"
+     },
+     "978a566a-dc27-478d-b306-26daba116c1f": {
+      "cells": 18,
+      "collection": "Single cell atlas of the human trabecular meshwork and ciliary body",
+      "title": "snRNA-seq of human ocular anterior segment: trabecular meshwork and ciliary body"
+     },
+     "d8da613f-e681-4c69-b463-e94f5e66847f": {
+      "cells": 16,
+      "collection": "A molecular single-cell lung atlas of lethal COVID-19",
+      "title": "A molecular single-cell lung atlas of lethal COVID-19"
+     },
+     "8c42cfd0-0b0a-46d5-910c-fc833d83c45e": {
+      "cells": 15,
+      "collection": "A molecular cell atlas of the human lung from single cell RNA sequencing",
+      "title": "Krasnow Lab Human Lung Cell Atlas, 10X"
+     },
+     "6a270451-b4d9-43e0-aa89-e33aac1ac74b": {
+      "cells": 14,
+      "collection": "HTAN VUMC - Differential pre-malignant programs and microenvironment chart distinct paths to malignancy in human colorectal polyps",
+      "title": "VAL and DIS datasets: Non-Epithelial"
+     },
+     "90d4a63b-5c02-43eb-acde-c49345681601": {
+      "cells": 14,
+      "collection": "A molecular atlas of the human postmenopausal fallopian tube and ovary from single-cell RNA and ATAC sequencing",
+      "title": "Fallopian tube RNA"
+     },
+     "1e5bd3b8-6a0e-4959-8d69-cafed30fe814": {
+      "cells": 14,
+      "collection": "Emphysema Cell Atlas",
+      "title": "immune cells"
+     },
+     "ca46ffe6-0a26-4d8d-82fa-81722daf1102": {
+      "cells": 13,
+      "collection": "A single-cell atlas of human and mouse white adipose tissue",
+      "title": "A Single-Cell Atlas of Human White Adipose Tissue"
+     },
+     "19e46756-9100-4e01-8b0e-23b557558a4c": {
+      "cells": 12,
+      "collection": "Multiomic Profiling of Human Clonal Hematopoiesis Reveals Genotype and Cell-Specific Inflammatory Pathway Activation",
+      "title": "Single Cell Sequencing of Human PBMCs in Clonal Hematopoeisis of Indeterminant Potential"
+     },
+     "9ea768a2-87ab-46b6-a73d-c4e915f25af3": {
+      "cells": 12,
+      "collection": "Spatiotemporal immune zonation of the human kidney",
+      "title": "Mature kidney dataset: full"
+     },
+     "3e524d45-2265-4440-b903-3c30d51a0b17": {
+      "cells": 10,
+      "collection": "Single-cell and spatial mapping Identify cell types and signaling Networks in the human ureter",
+      "title": "Human adult ureter"
+     },
+     "9f1a899f-05a0-44c5-8aa9-39df61ae4324": {
+      "cells": 9,
+      "collection": "Transcriptomic Analysis of the Ocular Posterior Segment Completes a Cell Atlas of the Human Eye",
+      "title": "Transcriptome of human posterior ocular segment"
+     },
+     "4993d61c-1d04-4630-9c61-8d9431f39adc": {
+      "cells": 9,
+      "collection": "Single-cell and spatial transcriptomics characterisation of the immunological landscape in the healthy and PSC human liver",
+      "title": "B cells from human healthy donor liver samples"
+     },
+     "b693123e-95e6-4331-8b50-f367489a767e": {
+      "cells": 8,
+      "collection": "Cellular heterogeneity of human fallopian tubes in normal and hydrosalpinx disease states identified by scRNA-seq",
+      "title": "scRNA-seq analysis of human fallopian tubes in healthy Vs. hydrosalphinx states"
+     },
+     "3c364ffe-d599-44d5-a77f-6c5fd7038cf6": {
+      "cells": 7,
+      "collection": "Single cell atlas of the human optic nerve",
+      "title": "snRNA-seq of human optic nerve and optic nerve head - all cells"
+     },
+     "0b4a15a7-4e9e-4555-9733-2423e5c66469": {
+      "cells": 7,
+      "collection": "HCA kidney seed network: University of Michigan",
+      "title": "Single cell RNA-seq data from normal adult kidney tissue"
+     },
+     "96baf2e0-60c5-48cf-b1d1-cba657851507": {
+      "cells": 6,
+      "collection": "Human subcutaneous and visceral adipocyte atlases uncover classical and non-classical adipocytes and depot-specific patterns",
+      "title": "snRNA-seq of human visceral adipose tissue - all cells"
+     },
+     "8fbed309-d3d4-441b-b3ff-e2dcbcec2d35": {
+      "cells": 6,
+      "collection": "Anomalous Epithelial Variations and Ectopic Inflammatory Response in Chronic Obstructive Pulmonary Disease",
+      "title": "Anomalous Epithelial Variations and Ectopic Inflammatory Response in Chronic Obstructive Pulmonary Disease"
+     },
+     "e3ed2ba4-edf5-40ac-8750-8a417ad1eefe": {
+      "cells": 6,
+      "collection": "Ex vivo modelling of human colorectal cancer liver metastasis by normothermic machine perfusion",
+      "title": "CRLM-NMP-ATLAS"
+     },
+     "de985818-285f-4f59-9dbd-d74968fddba3": {
+      "cells": 5,
+      "collection": "A single-cell atlas of the healthy breast tissues reveals clinically relevant clusters of breast epithelial cells",
+      "title": "A single-cell atlas of the healthy breast tissues reveals clinically relevant clusters of breast epithelial cells"
+     },
+     "429d21fd-bb9a-4abf-922b-c15138524bdd": {
+      "cells": 5,
+      "collection": "Ischemia Reperfusion Responses in Human Lung Transplants at the Single Cell Resolution",
+      "title": "scRNA-seq of lung biopsies from six human lung transplant cases"
+     },
+     "4a90bbba-df97-4a28-83ae-7386fe7d9167": {
+      "cells": 4,
+      "collection": "High-Resolution Transcriptomic Landscape of the Human Submandibular Gland",
+      "title": "High-Resolution Transcriptomic Landscape of the Human Submandibular Gland"
+     },
+     "3bfd5174-5b49-4e58-b233-ed0f4edd0bec": {
+      "cells": 4,
+      "collection": "Comparative Analysis of Commercial Single-Cell RNA Sequencing Technologies",
+      "title": "Fluent-rep3"
+     },
+     "1f1c5c14-5949-4c81-b28e-b272e271b672": {
+      "cells": 4,
+      "collection": "Single-cell reconstruction of follicular remodeling in the human adult ovary",
+      "title": "Single-cell reconstruction of follicular remodeling in the human adult ovary"
+     },
+     "f801b7a9-80a6-4d09-9161-71474deb58ae": {
+      "cells": 3,
+      "collection": "Single-cell analyses of renal cell cancers reveal insights into tumor microenvironment, cell of origin, and therapy response",
+      "title": "normal - Single-cell analyses of renal cell cancers reveal insights into tumor microenvironment, cell of origin, and therapy response"
+     },
+     "eb499fd8-7000-419f-8854-926b9b61b11f": {
+      "cells": 3,
+      "collection": "Human CellCards Multi-Study CellRef 1.0 Atlas",
+      "title": "Human CellCards Multi-Study CellRef 1.0 Atlas"
+     },
+     "2a498ace-872a-4935-984b-1afa70fd9886": {
+      "cells": 3,
+      "collection": "Local and systemic responses to SARS-CoV-2 infection in children and adults",
+      "title": "PBMC"
+     },
+     "a82c43bb-a703-446d-aa24-049bf013121f": {
+      "cells": 3,
+      "collection": "Comparative Analysis of Commercial Single-Cell RNA Sequencing Technologies",
+      "title": "10X_5-rep2"
+     },
+     "3c361813-5d5e-4868-bfe5-e7591e7b5381": {
+      "cells": 2,
+      "collection": "Molecular and cellular evolution of the primate dorsolateral prefrontal cortex",
+      "title": "Single-nucleus transcriptome data from the dlPFC: Human"
+     },
+     "cee9b331-3ba0-4461-8bbd-867819d9fc0a": {
+      "cells": 2,
+      "collection": "Comparative Analysis of Commercial Single-Cell RNA Sequencing Technologies",
+      "title": "10X_FRP-rep1"
+     },
+     "f14bc322-1322-4184-8d16-409557525ea5": {
+      "cells": 2,
+      "collection": "Single-cell RNA-seq analysis of Interstitial Lung Disease (ILD) subtypes",
+      "title": "Single-cell RNA-seq analysis of Interstitial Lung Disease (ILD) subtypes"
+     },
+     "17e9d436-a264-4c94-a42d-48c8daf6fdd9": {
+      "cells": 2,
+      "collection": "Comparative Analysis of Commercial Single-Cell RNA Sequencing Technologies",
+      "title": "10X_5-rep1"
+     },
+     "527641f0-df64-4c80-957c-a65dccd477bc": {
+      "cells": 2,
+      "collection": "Comparative Analysis of Commercial Single-Cell RNA Sequencing Technologies",
+      "title": "10X_FRP-rep2"
+     },
+     "df1edb87-e512-43ae-b5f4-cb179cfc2bb4": {
+      "cells": 2,
+      "collection": "Single cell and spatial transcriptomics in Sj\u00f6gren\u2019s Disease-affected Human Salivary Glands",
+      "title": "scRNA-seq for GZMK+CD8+ T cells Target A Specific Acinar Cell Type in Sj\u00f6gren\u2019s Disease"
+     },
+     "09b518f9-da64-44cc-aec8-70a89d55611f": {
+      "cells": 2,
+      "collection": "Multimodal benchmarking dataset for renal cortex characterization (mBDRC)",
+      "title": "multimodal benchmarking dataset for renal cortex characterization - multiome only (fragment files included)"
+     },
+     "8ff0cef9-393e-43de-9722-a1e12c239727": {
+      "cells": 2,
+      "collection": "Comparative Analysis of Commercial Single-Cell RNA Sequencing Technologies",
+      "title": "Honeycomb-rep1"
+     },
+     "4319097a-acae-4124-beed-d1173ffe1464": {
+      "cells": 2,
+      "collection": "Comparative Analysis of Commercial Single-Cell RNA Sequencing Technologies",
+      "title": "Parse-rep1"
+     },
+     "1b350d0a-4535-4879-beb6-1142f3f94947": {
+      "cells": 2,
+      "collection": "Multimodal profiling reveals tissue-directed signatures of human immune cells altered with age",
+      "title": "Immune aging project - all cells"
+     },
+     "5c97eeeb-7e52-44b3-b010-b832b1f5424c": {
+      "cells": 1,
+      "collection": "Population-scale cross-disorder atlas of the human prefrontal cortex at single-cell resolution",
+      "title": "HBCC_Cohort"
+     },
+     "c7775e88-49bf-4ba2-a03b-93f00447c958": {
+      "cells": 1,
+      "collection": "Single-cell multi-omics analysis of the immune response in COVID-19",
+      "title": "Single-cell multi-omics analysis of the immune response in COVID-19"
+     },
+     "b0e547f0-462b-4f81-b31b-5b0a5d96f537": {
+      "cells": 1,
+      "collection": "Asian Immune Diversity Atlas (AIDA)",
+      "title": "AIDA Phase 1 Data Freeze v1: Chinese, Indian, Japanese, Korean, and Malay donors in Japan, Singapore, and South Korea"
+     },
+     "8ef06ea4-8d0f-4303-a652-7d4604402b1f": {
+      "cells": 1,
+      "collection": "Single cell atlas of the human ocular surface",
+      "title": "scRNA-seq of human ocular surface: cornea, limbus, sclera \u2013 fetal data included"
+     },
+     "c54c9659-1b6b-4d4a-96f0-7dc987410f2d": {
+      "cells": 1,
+      "collection": "Comparative Analysis of Commercial Single-Cell RNA Sequencing Technologies",
+      "title": "10X_3-rep1"
+     },
+     "a12ccb9b-4fbe-457d-8590-ac78053259ef": {
+      "cells": 1,
+      "collection": "An atlas of healthy and injured cell states and niches in the human kidney (Version 1.5)",
+      "title": "Single-nucleus RNA-seq of the Adult Human Kidney (Version 1.5)"
+     },
+     "1d89d081-f43d-401a-be76-bd6ef9259f4e": {
+      "cells": 1,
+      "collection": "Automatic cell-type harmonization and integration across Human Cell Atlas datasets",
+      "title": "Liver"
+     },
+     "4dd00779-7f73-4f50-89bb-e2d3c6b71b18": {
+      "cells": 1,
+      "collection": "Intra- and Inter-cellular Rewiring of the Human Colon during Ulcerative Colitis",
+      "title": "Intra- and Inter-cellular Rewiring of the Human Colon during Ulcerative Colitis"
+     },
+     "867757c1-3b1a-49d9-a0cd-17767eb160cc": {
+      "cells": 1,
+      "collection": "snRNA-seq of human kidney with ureteral obstruction",
+      "title": "snRNA-seq of human kidney with ureteral obstruction"
+     },
+     "27d3952f-fbbc-497d-98d1-f37f3d555235": {
+      "cells": 1,
+      "collection": "Comparative Analysis of Commercial Single-Cell RNA Sequencing Technologies",
+      "title": "Scipio-rep1"
+     },
+     "821a8e3e-87ec-41ee-bd69-cd4377057d38": {
+      "cells": 1,
+      "collection": "Human subcutaneous and visceral adipocyte atlases uncover classical and non-classical adipocytes and depot-specific patterns",
+      "title": "snRNA-seq of human subcutaneous adipose tissue - all cells"
+     },
+     "0920bcb8-4b3a-4e9d-a353-56f529fd3b32": {
+      "cells": 1,
+      "collection": "Cellular and transcriptional diversity over the course of human lactation",
+      "title": "Cellular and transcriptional diversity over the course of human lactation"
+     },
+     "8f3e7fcf-0b16-4a29-a5f1-a7a8b267d689": {
+      "cells": 1,
+      "collection": "Cellular heterogeneity and dynamics of the human uterus in healthy premenopausal women",
+      "title": "All cells type from five healthy donors"
+     },
+     "f6cc8a47-2dea-40aa-8608-d771c5ef8a07": {
+      "cells": 1,
+      "collection": "Comparative Analysis of Commercial Single-Cell RNA Sequencing Technologies",
+      "title": "Honeycomb-rep2"
+     },
+     "9c1b5626-58df-4401-ae7b-f66d068c1551": {
+      "cells": 1,
+      "collection": "Comparative Analysis of Commercial Single-Cell RNA Sequencing Technologies",
+      "title": "10X_3-rep2"
+     },
+     "59632ec0-6f10-48c6-af79-81024e84843e": {
+      "cells": 1,
+      "collection": "Comparative Analysis of Commercial Single-Cell RNA Sequencing Technologies",
+      "title": "BD-rep2"
+     },
+     "c0fb0d06-225b-4611-b802-d2f34b438a29": {
+      "cells": 1,
+      "collection": "Comparative Analysis of Commercial Single-Cell RNA Sequencing Technologies",
+      "title": "BD-rep1"
+     },
+     "0ae6f031-2f9c-4247-8b26-db320d6efd32": {
+      "cells": 1,
+      "collection": "Comparative Analysis of Commercial Single-Cell RNA Sequencing Technologies",
+      "title": "Fluent-rep2"
+     },
+     "432f3af5-6a79-401f-b315-fb2df789f32c": {
+      "cells": 1,
+      "collection": "Comparative Analysis of Commercial Single-Cell RNA Sequencing Technologies",
+      "title": "Fluent-rep1"
+     },
+     "60a29d0b-1a37-4447-ac32-00d701580b47": {
+      "cells": 1,
+      "collection": "Multimodal benchmarking dataset for renal cortex characterization (mBDRC)",
+      "title": "multimodal benchmarking dataset for renal cortex characterization"
+     },
+     "576f193c-75d0-4a11-bd25-8676587e6dc2": {
+      "cells": 1,
+      "collection": "HTAN MSK - Single cell profiling reveals novel tumor and myeloid subpopulations in small cell lung cancer",
+      "title": "Combined samples"
+     },
+     "dea717d4-7bc0-4e46-950f-fd7e1cc8df7d": {
+      "cells": 1,
+      "collection": "An atlas of healthy and injured cell states and niches in the human kidney (Version 1.5)",
+      "title": "Single-cell RNA-seq of the Adult Human Kidney (Version 1.5)"
+     },
+     "37a17b78-4864-4a42-b67b-31c00962795a": {
+      "cells": 1,
+      "collection": "Population-scale cross-disorder atlas of the human prefrontal cortex at single-cell resolution",
+      "title": "MSSM_Cohort"
+     }
+    }
+   },
+   "CD4-positive, alpha-beta T cell": {
+    "cells": 5000,
+    "datasets": 36,
+    "donors": 611,
+    "distinct_donor_id_values": 592,
+    "cells_per_dataset": {
+     "218acb0f-9f2f-4f76-b90b-15a4b7c7f629": {
+      "cells": 2867,
+      "collection": "Single-cell RNA-seq reveals the cell-type-specific molecular and genetic associations to lupus",
+      "title": "multiplexed scRNA-seq of 1.2 million PBMCs from adult lupus samples"
+     },
+     "c838aec3-03ef-4398-b882-0e3912abfff0": {
+      "cells": 588,
+      "collection": "Asian Immune Diversity Atlas (AIDA)",
+      "title": "AIDA Phase 1 Data Freeze v2: Chinese, Indian, Japanese, Korean, Malay, and Thai donors in Japan, Singapore, South Korea, Thailand, and India"
+     },
+     "01ad3cd7-3929-4654-84c0-6db05bd5fd59": {
+      "cells": 267,
+      "collection": "Type I interferon autoantibodies are associated with systemic immune alterations in patients with COVID-19",
+      "title": "Type I interferon autoantibodies are associated with systemic immune alterations in patients with COVID-19"
+     },
+     "9f222629-9e39-47d0-b83f-e08d610c7479": {
+      "cells": 221,
+      "collection": "The integrated Human Lung Cell Atlas",
+      "title": "An integrated cell atlas of the human lung in health and disease (full)"
+     },
+     "01209dce-3575-4bed-b1df-129f57fbc031": {
+      "cells": 214,
+      "collection": "Single-cell transcriptomics of human T cells reveals tissue and activation signatures in health and disease",
+      "title": "Single-cell transcriptomics of human T cells reveals tissue and activation signatures in health and disease"
+     },
+     "b61a921b-7fa3-4b42-b455-aaaf32447920": {
+      "cells": 146,
+      "collection": "A Unique Cellular Organization of Human Distal Airways and Its Disarray in Chronic Obstructive Pulmonary Disease",
+      "title": "A Unique Cellular Organization of Human Distal Airways and Its Disarray in Chronic Obstructive Pulmonary Disease"
+     },
+     "8fbed309-d3d4-441b-b3ff-e2dcbcec2d35": {
+      "cells": 112,
+      "collection": "Anomalous Epithelial Variations and Ectopic Inflammatory Response in Chronic Obstructive Pulmonary Disease",
+      "title": "Anomalous Epithelial Variations and Ectopic Inflammatory Response in Chronic Obstructive Pulmonary Disease"
+     },
+     "19e46756-9100-4e01-8b0e-23b557558a4c": {
+      "cells": 111,
+      "collection": "Multiomic Profiling of Human Clonal Hematopoiesis Reveals Genotype and Cell-Specific Inflammatory Pathway Activation",
+      "title": "Single Cell Sequencing of Human PBMCs in Clonal Hematopoeisis of Indeterminant Potential"
+     },
+     "842c6f5d-4a94-4eef-8510-8c792d1124bc": {
+      "cells": 81,
+      "collection": "A spatially resolved single cell genomic atlas of the adult human breast",
+      "title": "scRNA-seq data - all cells"
+     },
+     "16023185-de21-4c0d-a9c8-73abdd52d142": {
+      "cells": 39,
+      "collection": "Spatially organized multicellular immune hubs in human colorectal cancer",
+      "title": "All Cells"
+     },
+     "d8da613f-e681-4c69-b463-e94f5e66847f": {
+      "cells": 37,
+      "collection": "A molecular single-cell lung atlas of lethal COVID-19",
+      "title": "A molecular single-cell lung atlas of lethal COVID-19"
+     },
+     "43560d7c-acd6-4ede-830d-c9ffc6cd0862": {
+      "cells": 34,
+      "collection": "Single-cell and spatial transcriptomics characterisation of the immunological landscape in the healthy and PSC human liver",
+      "title": "Natural killer T cells from human healthy donor liver samples"
+     },
+     "9ea768a2-87ab-46b6-a73d-c4e915f25af3": {
+      "cells": 32,
+      "collection": "Spatiotemporal immune zonation of the human kidney",
+      "title": "Mature kidney dataset: full"
+     },
+     "432f3af5-6a79-401f-b315-fb2df789f32c": {
+      "cells": 25,
+      "collection": "Comparative Analysis of Commercial Single-Cell RNA Sequencing Technologies",
+      "title": "Fluent-rep1"
+     },
+     "9c1b5626-58df-4401-ae7b-f66d068c1551": {
+      "cells": 19,
+      "collection": "Comparative Analysis of Commercial Single-Cell RNA Sequencing Technologies",
+      "title": "10X_3-rep2"
+     },
+     "3bfd5174-5b49-4e58-b233-ed0f4edd0bec": {
+      "cells": 19,
+      "collection": "Comparative Analysis of Commercial Single-Cell RNA Sequencing Technologies",
+      "title": "Fluent-rep3"
+     },
+     "a82c43bb-a703-446d-aa24-049bf013121f": {
+      "cells": 18,
+      "collection": "Comparative Analysis of Commercial Single-Cell RNA Sequencing Technologies",
+      "title": "10X_5-rep2"
+     },
+     "c54c9659-1b6b-4d4a-96f0-7dc987410f2d": {
+      "cells": 17,
+      "collection": "Comparative Analysis of Commercial Single-Cell RNA Sequencing Technologies",
+      "title": "10X_3-rep1"
+     },
+     "f6cc8a47-2dea-40aa-8608-d771c5ef8a07": {
+      "cells": 17,
+      "collection": "Comparative Analysis of Commercial Single-Cell RNA Sequencing Technologies",
+      "title": "Honeycomb-rep2"
+     },
+     "0ae6f031-2f9c-4247-8b26-db320d6efd32": {
+      "cells": 16,
+      "collection": "Comparative Analysis of Commercial Single-Cell RNA Sequencing Technologies",
+      "title": "Fluent-rep2"
+     },
+     "c0fb0d06-225b-4611-b802-d2f34b438a29": {
+      "cells": 14,
+      "collection": "Comparative Analysis of Commercial Single-Cell RNA Sequencing Technologies",
+      "title": "BD-rep1"
+     },
+     "59632ec0-6f10-48c6-af79-81024e84843e": {
+      "cells": 13,
+      "collection": "Comparative Analysis of Commercial Single-Cell RNA Sequencing Technologies",
+      "title": "BD-rep2"
+     },
+     "17e9d436-a264-4c94-a42d-48c8daf6fdd9": {
+      "cells": 12,
+      "collection": "Comparative Analysis of Commercial Single-Cell RNA Sequencing Technologies",
+      "title": "10X_5-rep1"
+     },
+     "df1edb87-e512-43ae-b5f4-cb179cfc2bb4": {
+      "cells": 12,
+      "collection": "Single cell and spatial transcriptomics in Sj\u00f6gren\u2019s Disease-affected Human Salivary Glands",
+      "title": "scRNA-seq for GZMK+CD8+ T cells Target A Specific Acinar Cell Type in Sj\u00f6gren\u2019s Disease"
+     },
+     "3faad104-2ab8-4434-816d-474d8d2641db": {
+      "cells": 12,
+      "collection": "Single-cell eQTL mapping identifies cell type specific genetic control of autoimmune disease",
+      "title": "Single-cell eQTL mapping identifies cell type specific genetic control of autoimmune disease"
+     },
+     "527641f0-df64-4c80-957c-a65dccd477bc": {
+      "cells": 11,
+      "collection": "Comparative Analysis of Commercial Single-Cell RNA Sequencing Technologies",
+      "title": "10X_FRP-rep2"
+     },
+     "4319097a-acae-4124-beed-d1173ffe1464": {
+      "cells": 10,
+      "collection": "Comparative Analysis of Commercial Single-Cell RNA Sequencing Technologies",
+      "title": "Parse-rep1"
+     },
+     "3f6ab2aa-6c63-4753-b652-3a9b9e7c8ee5": {
+      "cells": 10,
+      "collection": "Comparative Analysis of Commercial Single-Cell RNA Sequencing Technologies",
+      "title": "Scale-rep1"
+     },
+     "cee9b331-3ba0-4461-8bbd-867819d9fc0a": {
+      "cells": 7,
+      "collection": "Comparative Analysis of Commercial Single-Cell RNA Sequencing Technologies",
+      "title": "10X_FRP-rep1"
+     },
+     "8ff0cef9-393e-43de-9722-a1e12c239727": {
+      "cells": 6,
+      "collection": "Comparative Analysis of Commercial Single-Cell RNA Sequencing Technologies",
+      "title": "Honeycomb-rep1"
+     },
+     "2c820d53-cbd7-4e0a-be7a-a0ad1989a98f": {
+      "cells": 4,
+      "collection": "ScaleBio Single Cell RNA Sequencing of Human PBMCs",
+      "title": "ScaleBio Single Cell RNA Sequencing of Human PBMCs"
+     },
+     "b0e547f0-462b-4f81-b31b-5b0a5d96f537": {
+      "cells": 4,
+      "collection": "Asian Immune Diversity Atlas (AIDA)",
+      "title": "AIDA Phase 1 Data Freeze v1: Chinese, Indian, Japanese, Korean, and Malay donors in Japan, Singapore, and South Korea"
+     },
+     "79884ae5-e026-4d4a-858f-e807960bd4f7": {
+      "cells": 2,
+      "collection": "Comparative Analysis of Commercial Single-Cell RNA Sequencing Technologies",
+      "title": "Scipio-rep2"
+     },
+     "27d3952f-fbbc-497d-98d1-f37f3d555235": {
+      "cells": 1,
+      "collection": "Comparative Analysis of Commercial Single-Cell RNA Sequencing Technologies",
+      "title": "Scipio-rep1"
+     },
+     "d18736c3-6292-4379-919a-d6d973204c87": {
+      "cells": 1,
+      "collection": "Single-cell RNA-seq analysis reveals cell subsets and gene signatures associated with Rheumatoid Arthritis Disease Activity",
+      "title": "Single-cell RNA-seq analysis reveals cell subsets and gene signatures associated with Rheumatoid Arthritis Disease Activity"
+     },
+     "4dd00779-7f73-4f50-89bb-e2d3c6b71b18": {
+      "cells": 1,
+      "collection": "Intra- and Inter-cellular Rewiring of the Human Colon during Ulcerative Colitis",
+      "title": "Intra- and Inter-cellular Rewiring of the Human Colon during Ulcerative Colitis"
+     }
+    }
+   },
+   "CD8-positive, alpha-beta T cell": {
+    "cells": 5000,
+    "datasets": 16,
+    "donors": 677,
+    "distinct_donor_id_values": 677,
+    "cells_per_dataset": {
+     "218acb0f-9f2f-4f76-b90b-15a4b7c7f629": {
+      "cells": 1648,
+      "collection": "Single-cell RNA-seq reveals the cell-type-specific molecular and genetic associations to lupus",
+      "title": "multiplexed scRNA-seq of 1.2 million PBMCs from adult lupus samples"
+     },
+     "9dbab10c-118d-496b-966a-67f1763a6b7d": {
+      "cells": 1181,
+      "collection": "COVID-19 immune features revealed by a large-scale single-cell transcriptome atlas",
+      "title": "Large-scale single-cell analysis reveals critical immune characteristics of COVID-19 patients"
+     },
+     "c838aec3-03ef-4398-b882-0e3912abfff0": {
+      "cells": 1002,
+      "collection": "Asian Immune Diversity Atlas (AIDA)",
+      "title": "AIDA Phase 1 Data Freeze v2: Chinese, Indian, Japanese, Korean, Malay, and Thai donors in Japan, Singapore, South Korea, Thailand, and India"
+     },
+     "01ad3cd7-3929-4654-84c0-6db05bd5fd59": {
+      "cells": 423,
+      "collection": "Type I interferon autoantibodies are associated with systemic immune alterations in patients with COVID-19",
+      "title": "Type I interferon autoantibodies are associated with systemic immune alterations in patients with COVID-19"
+     },
+     "9f222629-9e39-47d0-b83f-e08d610c7479": {
+      "cells": 352,
+      "collection": "The integrated Human Lung Cell Atlas",
+      "title": "An integrated cell atlas of the human lung in health and disease (full)"
+     },
+     "19e46756-9100-4e01-8b0e-23b557558a4c": {
+      "cells": 86,
+      "collection": "Multiomic Profiling of Human Clonal Hematopoiesis Reveals Genotype and Cell-Specific Inflammatory Pathway Activation",
+      "title": "Single Cell Sequencing of Human PBMCs in Clonal Hematopoeisis of Indeterminant Potential"
+     },
+     "43560d7c-acd6-4ede-830d-c9ffc6cd0862": {
+      "cells": 73,
+      "collection": "Single-cell and spatial transcriptomics characterisation of the immunological landscape in the healthy and PSC human liver",
+      "title": "Natural killer T cells from human healthy donor liver samples"
+     },
+     "01209dce-3575-4bed-b1df-129f57fbc031": {
+      "cells": 62,
+      "collection": "Single-cell transcriptomics of human T cells reveals tissue and activation signatures in health and disease",
+      "title": "Single-cell transcriptomics of human T cells reveals tissue and activation signatures in health and disease"
+     },
+     "b61a921b-7fa3-4b42-b455-aaaf32447920": {
+      "cells": 53,
+      "collection": "A Unique Cellular Organization of Human Distal Airways and Its Disarray in Chronic Obstructive Pulmonary Disease",
+      "title": "A Unique Cellular Organization of Human Distal Airways and Its Disarray in Chronic Obstructive Pulmonary Disease"
+     },
+     "8fbed309-d3d4-441b-b3ff-e2dcbcec2d35": {
+      "cells": 43,
+      "collection": "Anomalous Epithelial Variations and Ectopic Inflammatory Response in Chronic Obstructive Pulmonary Disease",
+      "title": "Anomalous Epithelial Variations and Ectopic Inflammatory Response in Chronic Obstructive Pulmonary Disease"
+     },
+     "de2c780c-1747-40bd-9ccf-9588ec186cee": {
+      "cells": 35,
+      "collection": "Immunophenotyping of COVID-19 and influenza highlights the role of type I interferons in development of severe COVID-19",
+      "title": "Immunophenotyping of COVID-19 and influenza highlights the role of type I interferons in development of severe COVID-19"
+     },
+     "9ea768a2-87ab-46b6-a73d-c4e915f25af3": {
+      "cells": 17,
+      "collection": "Spatiotemporal immune zonation of the human kidney",
+      "title": "Mature kidney dataset: full"
+     },
+     "d8da613f-e681-4c69-b463-e94f5e66847f": {
+      "cells": 14,
+      "collection": "A molecular single-cell lung atlas of lethal COVID-19",
+      "title": "A molecular single-cell lung atlas of lethal COVID-19"
+     },
+     "3faad104-2ab8-4434-816d-474d8d2641db": {
+      "cells": 5,
+      "collection": "Single-cell eQTL mapping identifies cell type specific genetic control of autoimmune disease",
+      "title": "Single-cell eQTL mapping identifies cell type specific genetic control of autoimmune disease"
+     },
+     "16023185-de21-4c0d-a9c8-73abdd52d142": {
+      "cells": 4,
+      "collection": "Spatially organized multicellular immune hubs in human colorectal cancer",
+      "title": "All Cells"
+     },
+     "b0e547f0-462b-4f81-b31b-5b0a5d96f537": {
+      "cells": 2,
+      "collection": "Asian Immune Diversity Atlas (AIDA)",
+      "title": "AIDA Phase 1 Data Freeze v1: Chinese, Indian, Japanese, Korean, and Malay donors in Japan, Singapore, and South Korea"
+     }
+    }
+   },
+   "endothelial cell": {
+    "cells": 5000,
+    "datasets": 124,
+    "donors": 684,
+    "distinct_donor_id_values": 598,
+    "cells_per_dataset": {
+     "2adb1f8a-a6b1-4909-8ee8-484814e2d4bf": {
+      "cells": 562,
+      "collection": "Construction of a human cell landscape at single-cell level",
+      "title": "Construction of a human cell landscape at single-cell level"
+     },
+     "364bd0c7-f7fd-48ed-99c1-ae26872b1042": {
+      "cells": 537,
+      "collection": "Automatic cell-type harmonization and integration across Human Cell Atlas datasets",
+      "title": "Heart"
+     },
+     "8ef06ea4-8d0f-4303-a652-7d4604402b1f": {
+      "cells": 477,
+      "collection": "Single cell atlas of the human ocular surface",
+      "title": "scRNA-seq of human ocular surface: cornea, limbus, sclera \u2013 fetal data included"
+     },
+     "ca46ffe6-0a26-4d8d-82fa-81722daf1102": {
+      "cells": 369,
+      "collection": "A single-cell atlas of human and mouse white adipose tissue",
+      "title": "A Single-Cell Atlas of Human White Adipose Tissue"
+     },
+     "5c97eeeb-7e52-44b3-b010-b832b1f5424c": {
+      "cells": 238,
+      "collection": "Population-scale cross-disorder atlas of the human prefrontal cortex at single-cell resolution",
+      "title": "HBCC_Cohort"
+     },
+     "9d8e5dca-03a3-457d-b7fb-844c75735c83": {
+      "cells": 205,
+      "collection": "Single-Nucleus Analysis of Human White Adipose Tissue Reveals Adipocyte Subsets with Distinct Metabolic Profiles",
+      "title": "Human abdominal subcutaneous and intraabdominal white adipose tissue - 22 integrated samples"
+     },
+     "9f1a899f-05a0-44c5-8aa9-39df61ae4324": {
+      "cells": 164,
+      "collection": "Transcriptomic Analysis of the Ocular Posterior Segment Completes a Cell Atlas of the Human Eye",
+      "title": "Transcriptome of human posterior ocular segment"
+     },
+     "3c361813-5d5e-4868-bfe5-e7591e7b5381": {
+      "cells": 152,
+      "collection": "Molecular and cellular evolution of the primate dorsolateral prefrontal cortex",
+      "title": "Single-nucleus transcriptome data from the dlPFC: Human"
+     },
+     "90d4a63b-5c02-43eb-acde-c49345681601": {
+      "cells": 146,
+      "collection": "A molecular atlas of the human postmenopausal fallopian tube and ovary from single-cell RNA and ATAC sequencing",
+      "title": "Fallopian tube RNA"
+     },
+     "8c42cfd0-0b0a-46d5-910c-fc833d83c45e": {
+      "cells": 142,
+      "collection": "A molecular cell atlas of the human lung from single cell RNA sequencing",
+      "title": "Krasnow Lab Human Lung Cell Atlas, 10X"
+     },
+     "96baf2e0-60c5-48cf-b1d1-cba657851507": {
+      "cells": 130,
+      "collection": "Human subcutaneous and visceral adipocyte atlases uncover classical and non-classical adipocytes and depot-specific patterns",
+      "title": "snRNA-seq of human visceral adipose tissue - all cells"
+     },
+     "61af564d-e5ea-4d34-a0f3-2668a00db376": {
+      "cells": 120,
+      "collection": "Single-nucleus chromatin accessibility and transcriptomic map of breast tissues of women of diverse genetic ancestry",
+      "title": "snRNA-seq analyses of breast tissues of healthy women of diverse genetic ancestry"
+     },
+     "0b4a15a7-4e9e-4555-9733-2423e5c66469": {
+      "cells": 119,
+      "collection": "HCA kidney seed network: University of Michigan",
+      "title": "Single cell RNA-seq data from normal adult kidney tissue"
+     },
+     "37a17b78-4864-4a42-b67b-31c00962795a": {
+      "cells": 106,
+      "collection": "Population-scale cross-disorder atlas of the human prefrontal cortex at single-cell resolution",
+      "title": "MSSM_Cohort"
+     },
+     "a12ccb9b-4fbe-457d-8590-ac78053259ef": {
+      "cells": 105,
+      "collection": "An atlas of healthy and injured cell states and niches in the human kidney (Version 1.5)",
+      "title": "Single-nucleus RNA-seq of the Adult Human Kidney (Version 1.5)"
+     },
+     "2f132ec9-24b5-422f-9be0-ccef03b4fe28": {
+      "cells": 96,
+      "collection": "SARS-CoV-2 receptor ACE2 and TMPRSS2 are primarily expressed in bronchial transient secretory cells",
+      "title": "Lung"
+     },
+     "4b6af54a-4a21-46e0-bc8d-673c0561a836": {
+      "cells": 78,
+      "collection": "Emphysema Cell Atlas",
+      "title": "non-immune cells"
+     },
+     "821a8e3e-87ec-41ee-bd69-cd4377057d38": {
+      "cells": 75,
+      "collection": "Human subcutaneous and visceral adipocyte atlases uncover classical and non-classical adipocytes and depot-specific patterns",
+      "title": "snRNA-seq of human subcutaneous adipose tissue - all cells"
+     },
+     "dea717d4-7bc0-4e46-950f-fd7e1cc8df7d": {
+      "cells": 67,
+      "collection": "An atlas of healthy and injured cell states and niches in the human kidney (Version 1.5)",
+      "title": "Single-cell RNA-seq of the Adult Human Kidney (Version 1.5)"
+     },
+     "0436a180-cb44-47ba-8ffa-807b7a468469": {
+      "cells": 65,
+      "collection": "A cell atlas of the human fallopian tube throughout the menstrual cycle and menopause",
+      "title": "Fallopian tube samples from pre- and post-menopausal humans"
+     },
+     "74014ef8-d2d0-4cbc-8ba2-037f30753ffd": {
+      "cells": 62,
+      "collection": "Automatic cell-type harmonization and integration across Human Cell Atlas datasets",
+      "title": "Hippocampus"
+     },
+     "e84f2780-51e8-4cfa-8aa0-13bbfef677c7": {
+      "cells": 60,
+      "collection": "Spatial proteogenomics reveals distinct and evolutionarily conserved hepatic macrophage niches",
+      "title": "All cells from human liver dataset"
+     },
+     "d967b47c-a9e6-4337-b2f4-977f690cb67f": {
+      "cells": 56,
+      "collection": "Cell atlas of the human ocular anterior segment: Tissue-specific and shared cell types",
+      "title": "Trabecular Meshwork and Corneal Scleral wedge"
+     },
+     "d3cb449b-c2b1-4b50-a7f1-21203535fe61": {
+      "cells": 56,
+      "collection": "A multi-region single nucleus transcriptomic atlas of Parkinson\u2019s disease",
+      "title": "Parkinson's disease"
+     },
+     "2dd9d7a2-4bee-4c3f-a1f5-89bc3271c4f0": {
+      "cells": 54,
+      "collection": "Exploring the Utility of snRNA-seq in Profiling Human Bladder Tissue: A Comprehensive Comparison with scRNA-seq",
+      "title": "Adult bladder stromal subset"
+     },
+     "1f1c5c14-5949-4c81-b28e-b272e271b672": {
+      "cells": 52,
+      "collection": "Single-cell reconstruction of follicular remodeling in the human adult ovary",
+      "title": "Single-cell reconstruction of follicular remodeling in the human adult ovary"
+     },
+     "31f657dc-1875-4c4b-a5ca-ce63b3ef3a82": {
+      "cells": 51,
+      "collection": "Automatic cell-type harmonization and integration across Human Cell Atlas datasets",
+      "title": "Pancreas"
+     },
+     "df1edb87-e512-43ae-b5f4-cb179cfc2bb4": {
+      "cells": 47,
+      "collection": "Single cell and spatial transcriptomics in Sj\u00f6gren\u2019s Disease-affected Human Salivary Glands",
+      "title": "scRNA-seq for GZMK+CD8+ T cells Target A Specific Acinar Cell Type in Sj\u00f6gren\u2019s Disease"
+     },
+     "5e57cd50-8e42-42d6-940d-5c1660d06864": {
+      "cells": 40,
+      "collection": "Population-scale cross-disorder atlas of the human prefrontal cortex at single-cell resolution",
+      "title": "RADC_Cohort"
+     },
+     "a2c833f7-b7f1-4f4d-ad31-cae478b601b7": {
+      "cells": 35,
+      "collection": "HYPOMAP: A comprehensive spatio-cellularmap of the human hypothalamus",
+      "title": "Human HYPOMAP single-nucleus data"
+     },
+     "e51bae9a-c747-4b64-904a-4da7cda218ab": {
+      "cells": 33,
+      "collection": "A pancreatic islet scRNA-seq atlas from 48 non-diabetic, prediabetic and type 2 diabetic individuals of matched demographic and ethnic backgrounds",
+      "title": "Integrated transcriptomes of the 14 pancreatic islet cell types"
+     },
+     "3b8b5de4-3aa1-4ac6-8890-8d03c8219981": {
+      "cells": 28,
+      "collection": "Cortical brain samples from C9-ALS, C9-ALS/FTD, C9-FTD patients and age matched controls",
+      "title": "Frontal cortex samples from C9-FTD and age matched control brains"
+     },
+     "99e317c0-1fab-4f73-b511-859e752fd1c3": {
+      "cells": 24,
+      "collection": "Sex-Specific Control of Human Heart Maturation by the Progesterone Receptor",
+      "title": "Sex-Specific Control of Human Heart Maturation by the Progesterone Receptor."
+     },
+     "d8da613f-e681-4c69-b463-e94f5e66847f": {
+      "cells": 22,
+      "collection": "A molecular single-cell lung atlas of lethal COVID-19",
+      "title": "A molecular single-cell lung atlas of lethal COVID-19"
+     },
+     "e04daea4-4412-45b5-989e-76a9be070a89": {
+      "cells": 21,
+      "collection": "A molecular cell atlas of the human lung from single cell RNA sequencing",
+      "title": "Krasnow Lab Human Lung Cell Atlas, Smart-seq2"
+     },
+     "8039c63d-08b0-4fc9-af0f-5b57f08ca0da": {
+      "cells": 20,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Perirhinal cortex (area 35) (A35) - rostral subdivision of area 35 - A35r"
+     },
+     "37b21763-7f0f-41ae-9001-60bad6e2841d": {
+      "cells": 19,
+      "collection": "Multiomics single-cell analysis of human pancreatic islets reveals novel cellular states in health and type 1 diabetes",
+      "title": "Multiomics single-cell analysis of human pancreatic islets reveals novel cellular states in health and type 1 diabetes"
+     },
+     "867757c1-3b1a-49d9-a0cd-17767eb160cc": {
+      "cells": 17,
+      "collection": "snRNA-seq of human kidney with ureteral obstruction",
+      "title": "snRNA-seq of human kidney with ureteral obstruction"
+     },
+     "bc7260e0-54cf-4b0b-823d-93f5b850f757": {
+      "cells": 17,
+      "collection": "Cell Atlas of The Human Fovea and Peripheral Retina",
+      "title": "Non-neuronal cells of the human fovea and peripheral retina"
+     },
+     "4a90bbba-df97-4a28-83ae-7386fe7d9167": {
+      "cells": 17,
+      "collection": "High-Resolution Transcriptomic Landscape of the Human Submandibular Gland",
+      "title": "High-Resolution Transcriptomic Landscape of the Human Submandibular Gland"
+     },
+     "0a2d7e87-c3c0-4ed2-86df-ae18811fcc16": {
+      "cells": 14,
+      "collection": "Deciphering glial contributions to CSF1R-related disorder via single-nuclear transcriptomic profiling",
+      "title": "Full Dataset"
+     },
+     "8fbed309-d3d4-441b-b3ff-e2dcbcec2d35": {
+      "cells": 14,
+      "collection": "Anomalous Epithelial Variations and Ectopic Inflammatory Response in Chronic Obstructive Pulmonary Disease",
+      "title": "Anomalous Epithelial Variations and Ectopic Inflammatory Response in Chronic Obstructive Pulmonary Disease"
+     },
+     "3e524d45-2265-4440-b903-3c30d51a0b17": {
+      "cells": 14,
+      "collection": "Single-cell and spatial mapping Identify cell types and signaling Networks in the human ureter",
+      "title": "Human adult ureter"
+     },
+     "e7bd68ab-df49-44df-9b1e-8486114aeeb5": {
+      "cells": 13,
+      "collection": "LNCS: Atlas of healthy human lymph nodes with and without ex vivo adjuvant stimulation",
+      "title": "Human lymph node slices cultured with and without ex vivo stimulation by liposomal TLR4 and QS-21 adjuvant"
+     },
+     "8058d760-09e6-4bdd-86a1-36917ffca3ef": {
+      "cells": 11,
+      "collection": "Single cell atlas of the human ocular surface",
+      "title": "snRNA-seq of human ocular surface: cornea, limbus, sclera"
+     },
+     "56a4bc14-9407-45fd-8786-f7f6fc87c9dd": {
+      "cells": 11,
+      "collection": "Simultaneous profiling of transcription and chromatin accessibility at the single-cell level for postnatal human brain development",
+      "title": "Postnatal human brain development: RNA"
+     },
+     "e6361237-ac4e-4c5d-ad8f-f16aca0c0a8f": {
+      "cells": 11,
+      "collection": "Cortical brain samples from C9-ALS, C9-ALS/FTD, C9-FTD patients and age matched controls",
+      "title": "Occipital cortex samples from C9-FTD and age matched control brains"
+     },
+     "8560f809-5794-484e-9152-b63efa91d134": {
+      "cells": 10,
+      "collection": "Single cell atlas of the human trabecular meshwork and ciliary body",
+      "title": "scRNA-seq of human ocular anterior segment: trabecular meshwork and ciliary body"
+     },
+     "e067e5ca-e53e-485f-aa8e-efd5435229c8": {
+      "cells": 9,
+      "collection": "Multimodal single cell sequencing implicates chromatin accessibility and genetic background in diabetic kidney disease progression",
+      "title": "Human kidney cortex snRNA-seq data from donors with and without diabetic kidney disease"
+     },
+     "d9f3a82c-24bb-4277-b715-8ec92a33dd32": {
+      "cells": 8,
+      "collection": "Human circulating hematopoietic stem and progenitor cells in aging, cytopenia and MDS",
+      "title": "human cHSPCs - Illumina"
+     },
+     "edbfa04a-f1dd-496a-8237-df11d70621ca": {
+      "cells": 8,
+      "collection": "LNCS: Atlas of healthy human lymph nodes with and without ex vivo adjuvant stimulation",
+      "title": "Human lymph nodes with partial T and B cell depletion"
+     },
+     "3de0ad6d-4378-4f62-b37b-ec0b75a50d94": {
+      "cells": 8,
+      "collection": "LungMAP \u2014 Human data from a broad age healthy donor group",
+      "title": "Single-cell multiomic profiling of human lungs across age groups"
+     },
+     "978a566a-dc27-478d-b306-26daba116c1f": {
+      "cells": 8,
+      "collection": "Single cell atlas of the human trabecular meshwork and ciliary body",
+      "title": "snRNA-seq of human ocular anterior segment: trabecular meshwork and ciliary body"
+     },
+     "e3ed2ba4-edf5-40ac-8750-8a417ad1eefe": {
+      "cells": 8,
+      "collection": "Ex vivo modelling of human colorectal cancer liver metastasis by normothermic machine perfusion",
+      "title": "CRLM-NMP-ATLAS"
+     },
+     "6c600df6-ddca-4628-a8bb-1d6de1e3f9b4": {
+      "cells": 8,
+      "collection": "Molecular characterization of selectively vulnerable neurons in Alzheimer's Disease",
+      "title": "Molecular characterization of selectively vulnerable neurons in Alzheimer\u2019s Disease: Superior frontal gyrus"
+     },
+     "9f499d32-400d-4c42-ac9a-fb1481844fee": {
+      "cells": 8,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Tail of Hippocampus (HiT) - Caudal Hippocampus - CA4-DGC"
+     },
+     "de94c504-4b58-4f42-b68d-74a8e4892f0e": {
+      "cells": 7,
+      "collection": "Differential cell composition and split epidermal differentiation in human palm, sole, and hip skin",
+      "title": "UMAP visualization of all 12 datasets"
+     },
+     "d1207c81-7309-43a7-a5a0-f4283670b62b": {
+      "cells": 7,
+      "collection": "A molecular atlas of the human postmenopausal fallopian tube and ovary from single-cell RNA and ATAC sequencing",
+      "title": "Ovary RNA"
+     },
+     "ecd9230d-c571-4dab-abd3-8b54c74833f0": {
+      "cells": 7,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Thalamus (THM) - lateral nuclear complex of thalamus (LNC) - Pulvinar of thalamus - Pul"
+     },
+     "acae7679-d077-461c-b857-ee6ccfeb267f": {
+      "cells": 5,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Head of hippocampus (HiH) - Uncal CA1"
+     },
+     "c893ddc3-f25b-45e2-8c9e-155918b4261c": {
+      "cells": 5,
+      "collection": "Transcriptional responses of the human dorsal striatum in opioid use disorder implicates cell type-specifc programs",
+      "title": "Transcriptional responses of the human dorsal striatum in opioid use disorder implicates cell type-specifc programs"
+     },
+     "98f5d518-1e60-4307-b732-ab045cd3cbc2": {
+      "cells": 5,
+      "collection": "Cortical brain samples from C9-ALS, C9-ALS/FTD, C9-FTD patients and age matched controls",
+      "title": "Frontal cortex samples from C9-ALS, C9-ALS/FTD and age matched control brains"
+     },
+     "70e4f35b-c98c-45a1-9aa9-2053b07315dd": {
+      "cells": 5,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Basal forebrain (BF) - septal nuclei - SEP"
+     },
+     "4976b234-9028-4b4b-8a2f-8ac59d636219": {
+      "cells": 5,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Cerebellum (CB) - Cerebellar Vermis - CBV"
+     },
+     "0bc7235a-ae5a-479d-a487-510435377e55": {
+      "cells": 5,
+      "collection": "Cortical brain samples from C9-ALS, C9-ALS/FTD, C9-FTD patients and age matched controls",
+      "title": "Occipital cortex samples from C9-ALS, C9-ALS/FTD and age matched control brains"
+     },
+     "dc30c3ec-46d6-4cd8-8ec1-b544a3d0f503": {
+      "cells": 4,
+      "collection": "Single nuclei RNA- sequencing from the white matter of individuals with progressive MS and non-neurological controls",
+      "title": "Oligodendrocytes in MS"
+     },
+     "e1f595f6-ba2c-495e-9bee-7056f116b1e4": {
+      "cells": 4,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Cerebral cortex (Cx) - Middle Temporal Gyrus - MTG"
+     },
+     "d3d4baff-d142-4f13-acc6-96a4ef6a3e95": {
+      "cells": 4,
+      "collection": "Cellular atlas of the human ovary using morphologically guided spatial transcriptomics and single-cell sequencing",
+      "title": "Ovarian tissue from donor 5"
+     },
+     "d7f5d8d0-6150-48d7-b094-c34286ad11a1": {
+      "cells": 4,
+      "collection": "An integrated transcriptomic cell atlas of human neural organoids",
+      "title": "HNOCA Extended: The Human Neural Organoid Atlas"
+     },
+     "367b55f4-d543-49aa-90e8-4765fcb8c687": {
+      "cells": 4,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Thalamus (THM) - intralaminar nuclear complex (ILN) - posterior group of intralaminar nuclei (PILN) - centromedian and parafasicular nuclei - CM and Pf"
+     },
+     "1a018108-b4b6-457b-ba15-046d5e98c169": {
+      "cells": 4,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Myelencephalon (medulla oblongata) (Mo) - precerebellar nuclei (PrCbN) - inferior olive - IO"
+     },
+     "381aa407-317a-40ef-8048-7ce0eacc4266": {
+      "cells": 4,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Thalamus (THM) - lateral nuclear complex of thalamus (LNC) - lateral posterior nucleus of thalamus - LP"
+     },
+     "19b21f40-db42-4a71-a0d6-913e83b17784": {
+      "cells": 3,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Head of hippocampus (HiH) - Tail of Hippocampus (HiT) - Subicular cortex - Sub"
+     },
+     "bdd109f1-ca27-45dc-bb9f-473008449428": {
+      "cells": 3,
+      "collection": "Single-Cell Transcriptomic Profiling of Human Dental Pulp in Sound and Carious Teeth: A Pilot Study",
+      "title": "scRNA-seq data of human dental pulp"
+     },
+     "18500fcd-9960-49cb-8a8e-7d868dc14efe": {
+      "cells": 3,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Basal nuclei (BN) - Globus pallidus (GP) - External segment of globus pallidus - GPe"
+     },
+     "07b1d7c8-5c2e-42f7-9246-26f746cd6013": {
+      "cells": 3,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Myelencephalon (medulla oblongata) (Mo) - afferent nuclei of cranial nerves in medulla oblongata - MoAN"
+     },
+     "64f4ad90-a422-400a-944d-4ce0f39594a7": {
+      "cells": 3,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Pons (Pn) - Pontine Nucleus - PN"
+     },
+     "9ec34295-ab16-47e2-af33-b884143e520b": {
+      "cells": 3,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Midbrain (M) - Substantia Nigra, Red Nucleus, and nearby nuclei - SN-RN"
+     },
+     "f9034091-2e8f-4ac6-9874-e7b7eb566824": {
+      "cells": 2,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Myelencephalon (medulla oblongata) (Mo) - medullary reticular formation (MoRF) & efferent nuclei of cranial nerves in the medulla oblongata (MoEN) - MoRF-MoEN"
+     },
+     "7c1c3d47-3166-43e5-9a95-65ceb2d45f78": {
+      "cells": 2,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Pons (Pn) - Pontine reticular formation - PnRF"
+     },
+     "090da8ea-46e8-40df-bffc-1f78e1538d27": {
+      "cells": 2,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Spinal cord - SpC"
+     },
+     "421e5f54-5de7-425f-b399-34ead0651ce1": {
+      "cells": 2,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Cerebral cortex (Cx) - Frontal agranular insular cortex - FI"
+     },
+     "900fdf13-150d-4695-9f8c-4c09105ba2eb": {
+      "cells": 2,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Pons (Pn) - efferent nuclei of cranial nerves in pons - PnEN"
+     },
+     "4a5b00e0-1ba3-4fd4-af89-d3512eb20720": {
+      "cells": 2,
+      "collection": "Human circulating hematopoietic stem and progenitor cells in aging, cytopenia and MDS",
+      "title": "human cHSPCs - Ultima"
+     },
+     "5a73f63f-18a2-49b5-b431-2c469c41a41b": {
+      "cells": 2,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Thalamus (THM) - medial nuclear complex of thalamus (MNC) - mediodorsal nucleus of thalamus - MD"
+     },
+     "1185a7d3-a9c1-4280-9ba5-d61895b15cac": {
+      "cells": 2,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Amygdaloid complex (AMY) - corticomedial nuclear group - CMN"
+     },
+     "f32c2c13-bb1a-4ffd-a457-60b64ecfa4cb": {
+      "cells": 2,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Cerebral cortex (Cx) - Precentral gyrus (PrCG) - Primary motor cortex - M1C"
+     },
+     "52f18bc3-52d9-487b-bf8f-f0b7aa684b09": {
+      "cells": 2,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Midbrain (M) - Substantia Nigra - SN"
+     },
+     "a5d5c529-8a1f-40b5-bda3-35208970070d": {
+      "cells": 1,
+      "collection": "Transcriptomic cytoarchitecture reveals principles of human neocortex organization",
+      "title": "Human Multiple Cortical Areas SMART-seq"
+     },
+     "b617ee1b-f8c8-4de9-b82b-e803ab93550d": {
+      "cells": 1,
+      "collection": "Dissecting novel myeloid-derived cell states through single-cell RNA-Seq and its impact on clinical outcome across tumor types",
+      "title": "A multi-tissue single-cell tumor microenvironment atlas"
+     },
+     "19053a82-9c89-4fb8-bd19-d7b1800b0b7b": {
+      "cells": 1,
+      "collection": "Single-cell integration reveals metaplasia in inflammatory gut diseases",
+      "title": "Extended+ - 18485 genes"
+     },
+     "470565f2-5afc-456a-b617-18e4496c04fd": {
+      "cells": 1,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Midbrain (RN) - Red Nucleus - RN"
+     },
+     "7db0c178-b0a4-442f-ba54-e9e1633a84bb": {
+      "cells": 1,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Cerebral cortex (Cx) - Parietal operculum (PaO) - Gustatory cortex - A43"
+     },
+     "a19b218b-1c0a-4618-b41f-7c216c623ec6": {
+      "cells": 1,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Cerebral cortex (Cx) - Posterior parahippocampal gyrus (PPH) - TH-TL"
+     },
+     "b07e5164-baf6-43d2-bdba-5a249d0da879": {
+      "cells": 1,
+      "collection": "Muraro Pancreas",
+      "title": "A Single-Cell Transcriptome Atlas of the Human Pancreas"
+     },
+     "a5b5d1f3-dd8b-44f6-a685-15f0f741c062": {
+      "cells": 1,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Thalamus (THM) - Subthalamic nucleus and nearby - STH"
+     },
+     "2a65bd41-4a3f-42f4-98b2-c53962811152": {
+      "cells": 1,
+      "collection": "Cellular atlas of the human ovary using morphologically guided spatial transcriptomics and single-cell sequencing",
+      "title": "Ovarian tissue from donor 4"
+     },
+     "364348b4-bc34-4fe1-a851-60d99e36cafa": {
+      "cells": 1,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Thalamus (THM) - intralaminar nuclear complex (ILN) - posterior group of intralaminar nuclei (PILN) - centromedian nucleus of thalamus - CM"
+     },
+     "77044335-0ac5-4406-9b3f-8cdd3656d67b": {
+      "cells": 1,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Pons (Pn) - afferent nuclei of cranial nerves in pons - PnAN"
+     },
+     "ca20e2ac-5676-4158-b5d0-0c2b15898b19": {
+      "cells": 1,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Basal nuclei (BN) - Globus pallidus (GP) - Internal segment of globus pallidus - GPi"
+     },
+     "f3c49918-4707-4d92-bb6d-2b5b4eb9d1b4": {
+      "cells": 1,
+      "collection": "Single-nucleus transcriptome analysis reveals cell-type-specific molecular signatures across reward circuitry in the human brain",
+      "title": "AmyG region"
+     },
+     "a59ba9fa-1407-4f15-8c56-d3637421570d": {
+      "cells": 1,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Cerebellum (CB) - Lateral hemisphere of cerebellum - CBL"
+     },
+     "2a8ca8f3-5599-4cda-b973-3a2dfc3c1fe6": {
+      "cells": 1,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Amygdaloid complex (AMY) - Corticomedial nuclear group (CMN) - anterior cortical nucleus - CoA"
+     },
+     "40569510-2282-461b-84df-6218ef208e0e": {
+      "cells": 1,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Hypothalamus (HTH) - tuberal region of hypothalamus - HTHtub"
+     },
+     "b8681124-aabf-4904-b9c9-66d834bf5bba": {
+      "cells": 1,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Thalamus (THM) - medial nuclear complex of thalamus (MNC) - mediodorsal nucleus of thalamus + reuniens nucleus (medioventral nucleus) of thalamus - MD + Re"
+     },
+     "7cd3c321-e487-4b51-a8af-9bf671b59fe5": {
+      "cells": 1,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Pons (Pn) - other nuclei in pontine tegmentum (XPnTg) - dorsal tegmental nucleus - DTg"
+     },
+     "a7b4f565-691d-43ea-bf4a-d2d1d52bb4b4": {
+      "cells": 1,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Thalamus (THM) - Lateral nuclear complex of thalamus (LNC) - ventral group of lateral nucleus - VLN"
+     },
+     "12c3efd8-d515-42e6-b93c-4961e599d524": {
+      "cells": 1,
+      "collection": "Single-cell and spatial mapping Identify cell types and signaling Networks in the human ureter",
+      "title": "Adult ureter trio"
+     },
+     "4d43082e-59cd-43ac-b77d-54d55519c881": {
+      "cells": 1,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Cerebral cortex (Cx) - Rostral gyrus (RoG) - Dorsal division of MFC - A32"
+     },
+     "9372df2d-13d6-4fac-980b-919a5b7eb483": {
+      "cells": 1,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Midbrain (M) - Periaqueductal gray and nearby nuclei - PAG"
+     },
+     "095940cb-7422-4510-96e2-cbafd961eb88": {
+      "cells": 1,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Cerebellum (CB) - Cerebellar deep nuclei - CbDN"
+     },
+     "4724c395-0c46-46d2-81f7-60fd271fb488": {
+      "cells": 1,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Head of hippocampus (HiH) - Uncal DG-CA4"
+     },
+     "5e5ab909-f73f-4b57-98a0-6d2c5662f6a4": {
+      "cells": 1,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Midbrain (M) - Inferior colliculus and nearby nuclei - IC"
+     },
+     "fa554686-fc07-44dd-b2de-b726d82d26ec": {
+      "cells": 1,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Cerebral cortex (Cx) - Superior occipital gyrus (SOG) - Areas 19 and MT - A19"
+     },
+     "e5b1115b-a486-49bb-bda3-8261822836e0": {
+      "cells": 1,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Cerebral cortex (Cx) - Caudal cingulate gyrus (CgGC) - A23"
+     },
+     "5bc23cb2-8cfc-4960-bab1-c3027fbeefc4": {
+      "cells": 1,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Hypothalamus (HTH) - mammillary region of HTH (HTHma) - mammillary nucleus - MN"
+     },
+     "fe1a73ab-a203-45fd-84e9-0f7fd19efcbd": {
+      "cells": 1,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Amygdaloid complex (AMY) - basolateral nuclear group (BLN) - basolateral nucleus (basal nucleus) - BL"
+     },
+     "e8681d74-ac9e-4be5-be14-1cf1bbd54dd7": {
+      "cells": 1,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Thalamus (THM) - Anterior nuclear complex - ANC"
+     },
+     "d582f63a-3c88-4e38-8cd3-8682dbe40f64": {
+      "cells": 1,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Cerebral cortex (Cx) - Posterior intermediate orbital gyrus (POrG) - Caudal division of OFCi - A13"
+     },
+     "f5a04dff-d394-4023-8811-65494e8bb11d": {
+      "cells": 1,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Basal nuclei (BN) - Putamen - Pu"
+     },
+     "d02287f3-408b-438d-9131-999e460cbd0e": {
+      "cells": 1,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Paleocortex (PalCx) - Piriform cortex - Pir"
+     },
+     "d2514440-d747-4d8d-b2c7-b58ef8b71fbe": {
+      "cells": 1,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Thalamus (THM) - posterior nuclear complex of thalamus (PoN) - lateral geniculate nucleus (LG)"
+     },
+     "d2b5efc1-14c6-4b5f-bd98-40f9084872d7": {
+      "cells": 1,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Tail of Hippocampus (HiT) - Caudal Hippocampus - CA1-CA3"
+     },
+     "715327a6-7978-4896-ba91-69d6b04dbbfb": {
+      "cells": 1,
+      "collection": "Human Brain Cell Atlas v1.0",
+      "title": "Dissection: Body of hippocampus (HiB) - Rostral DG-CA4"
+     }
+    }
+   },
+   "hepatocyte": {
+    "cells": 15358,
+    "datasets": 5,
+    "donors": 61,
+    "distinct_donor_id_values": 39,
+    "cells_per_dataset": {
+     "e84f2780-51e8-4cfa-8aa0-13bbfef677c7": {
+      "cells": 10996,
+      "collection": "Spatial proteogenomics reveals distinct and evolutionarily conserved hepatic macrophage niches",
+      "title": "All cells from human liver dataset"
+     },
+     "76af615b-12fe-4ebb-b8c6-239ad29e26e3": {
+      "cells": 2220,
+      "collection": "Single-cell and spatial transcriptomics characterisation of the immunological landscape in the healthy and PSC human liver",
+      "title": "Hepatocyte-2 cells from human healthy donor liver samples"
+     },
+     "84cfa5aa-a0d1-415e-ac47-eb66c9cf8170": {
+      "cells": 1570,
+      "collection": "Single-Cell Atlas Of Human Pediatric Liver Reveals Age-Related Hepatic Gene Signatures",
+      "title": "Healthy and IFALD pediatric and adult human liver tissue"
+     },
+     "4ce8d8ec-b94c-4b79-afcb-b094336d8a78": {
+      "cells": 489,
+      "collection": "Single-cell and spatial transcriptomics characterisation of the immunological landscape in the healthy and PSC human liver",
+      "title": "Endothelial cells from human healthy donor liver samples"
+     },
+     "e3ed2ba4-edf5-40ac-8750-8a417ad1eefe": {
+      "cells": 83,
+      "collection": "Ex vivo modelling of human colorectal cancer liver metastasis by normothermic machine perfusion",
+      "title": "CRLM-NMP-ATLAS"
+     }
+    }
+   },
+   "macrophage": {
+    "cells": 5000,
+    "datasets": 57,
+    "donors": 565,
+    "distinct_donor_id_values": 477,
+    "cells_per_dataset": {
+     "1b350d0a-4535-4879-beb6-1142f3f94947": {
+      "cells": 1312,
+      "collection": "Multimodal profiling reveals tissue-directed signatures of human immune cells altered with age",
+      "title": "Immune aging project - all cells"
+     },
+     "978a566a-dc27-478d-b306-26daba116c1f": {
+      "cells": 526,
+      "collection": "Single cell atlas of the human trabecular meshwork and ciliary body",
+      "title": "snRNA-seq of human ocular anterior segment: trabecular meshwork and ciliary body"
+     },
+     "1a9f3b38-b86d-416d-bbdc-9058ad3ff42d": {
+      "cells": 392,
+      "collection": "Single cell atlas of the human retinal pigment epithelium and the choroid",
+      "title": "snRNA-seq of human of the human retinal pigment epithelium and the choroid - fetal data included"
+     },
+     "2adb1f8a-a6b1-4909-8ee8-484814e2d4bf": {
+      "cells": 311,
+      "collection": "Construction of a human cell landscape at single-cell level",
+      "title": "Construction of a human cell landscape at single-cell level"
+     },
+     "43245158-5ae1-4e71-a9a6-67eef49c26bc": {
+      "cells": 246,
+      "collection": "A Coding and Non-Coding Atlas of the Human Arterial Cell",
+      "title": "scRNA-seq of vascular tissue"
+     },
+     "ca46ffe6-0a26-4d8d-82fa-81722daf1102": {
+      "cells": 177,
+      "collection": "A single-cell atlas of human and mouse white adipose tissue",
+      "title": "A Single-Cell Atlas of Human White Adipose Tissue"
+     },
+     "f14bc322-1322-4184-8d16-409557525ea5": {
+      "cells": 175,
+      "collection": "Single-cell RNA-seq analysis of Interstitial Lung Disease (ILD) subtypes",
+      "title": "Single-cell RNA-seq analysis of Interstitial Lung Disease (ILD) subtypes"
+     },
+     "8560f809-5794-484e-9152-b63efa91d134": {
+      "cells": 173,
+      "collection": "Single cell atlas of the human trabecular meshwork and ciliary body",
+      "title": "scRNA-seq of human ocular anterior segment: trabecular meshwork and ciliary body"
+     },
+     "f0f0d7c4-3bec-428e-9539-c99d36548d96": {
+      "cells": 126,
+      "collection": "Developmental cell programs are co-opted in inflammatory skin disease",
+      "title": "Human healthy adult skin scRNA-seq data"
+     },
+     "3c364ffe-d599-44d5-a77f-6c5fd7038cf6": {
+      "cells": 112,
+      "collection": "Single cell atlas of the human optic nerve",
+      "title": "snRNA-seq of human optic nerve and optic nerve head - all cells"
+     },
+     "9f1a899f-05a0-44c5-8aa9-39df61ae4324": {
+      "cells": 110,
+      "collection": "Transcriptomic Analysis of the Ocular Posterior Segment Completes a Cell Atlas of the Human Eye",
+      "title": "Transcriptome of human posterior ocular segment"
+     },
+     "821a8e3e-87ec-41ee-bd69-cd4377057d38": {
+      "cells": 99,
+      "collection": "Human subcutaneous and visceral adipocyte atlases uncover classical and non-classical adipocytes and depot-specific patterns",
+      "title": "snRNA-seq of human subcutaneous adipose tissue - all cells"
+     },
+     "e7c5ba7e-4be0-4696-af50-a07d0dc7aac5": {
+      "cells": 93,
+      "collection": "Multi-scale spatial mapping of cell populations across anatomical sites in healthy human skin and basal cell carcinoma",
+      "title": "BCC and Normal - scRNA-seq data"
+     },
+     "0920bcb8-4b3a-4e9d-a353-56f529fd3b32": {
+      "cells": 87,
+      "collection": "Cellular and transcriptional diversity over the course of human lactation",
+      "title": "Cellular and transcriptional diversity over the course of human lactation"
+     },
+     "5ed90bc0-12f3-4354-b314-0ce0dbb96458": {
+      "cells": 86,
+      "collection": "Single cell atlas of the human retinal pigment epithelium and the choroid",
+      "title": "scRNA-seq of human of the human retinal pigment epithelium and the choroid"
+     },
+     "9d8e5dca-03a3-457d-b7fb-844c75735c83": {
+      "cells": 84,
+      "collection": "Single-Nucleus Analysis of Human White Adipose Tissue Reveals Adipocyte Subsets with Distinct Metabolic Profiles",
+      "title": "Human abdominal subcutaneous and intraabdominal white adipose tissue - 22 integrated samples"
+     },
+     "e84f2780-51e8-4cfa-8aa0-13bbfef677c7": {
+      "cells": 83,
+      "collection": "Spatial proteogenomics reveals distinct and evolutionarily conserved hepatic macrophage niches",
+      "title": "All cells from human liver dataset"
+     },
+     "96baf2e0-60c5-48cf-b1d1-cba657851507": {
+      "cells": 73,
+      "collection": "Human subcutaneous and visceral adipocyte atlases uncover classical and non-classical adipocytes and depot-specific patterns",
+      "title": "snRNA-seq of human visceral adipose tissue - all cells"
+     },
+     "0436a180-cb44-47ba-8ffa-807b7a468469": {
+      "cells": 66,
+      "collection": "A cell atlas of the human fallopian tube throughout the menstrual cycle and menopause",
+      "title": "Fallopian tube samples from pre- and post-menopausal humans"
+     },
+     "8ef06ea4-8d0f-4303-a652-7d4604402b1f": {
+      "cells": 58,
+      "collection": "Single cell atlas of the human ocular surface",
+      "title": "scRNA-seq of human ocular surface: cornea, limbus, sclera \u2013 fetal data included"
+     },
+     "b693123e-95e6-4331-8b50-f367489a767e": {
+      "cells": 52,
+      "collection": "Cellular heterogeneity of human fallopian tubes in normal and hydrosalpinx disease states identified by scRNA-seq",
+      "title": "scRNA-seq analysis of human fallopian tubes in healthy Vs. hydrosalphinx states"
+     },
+     "576f193c-75d0-4a11-bd25-8676587e6dc2": {
+      "cells": 38,
+      "collection": "HTAN MSK - Single cell profiling reveals novel tumor and myeloid subpopulations in small cell lung cancer",
+      "title": "Combined samples"
+     },
+     "b61a921b-7fa3-4b42-b455-aaaf32447920": {
+      "cells": 38,
+      "collection": "A Unique Cellular Organization of Human Distal Airways and Its Disarray in Chronic Obstructive Pulmonary Disease",
+      "title": "A Unique Cellular Organization of Human Distal Airways and Its Disarray in Chronic Obstructive Pulmonary Disease"
+     },
+     "55003f67-c494-46f1-83fb-902745646379": {
+      "cells": 32,
+      "collection": "Human breast cell atlas",
+      "title": "Integrated HBCA"
+     },
+     "90d4a63b-5c02-43eb-acde-c49345681601": {
+      "cells": 32,
+      "collection": "A molecular atlas of the human postmenopausal fallopian tube and ovary from single-cell RNA and ATAC sequencing",
+      "title": "Fallopian tube RNA"
+     },
+     "8fbed309-d3d4-441b-b3ff-e2dcbcec2d35": {
+      "cells": 31,
+      "collection": "Anomalous Epithelial Variations and Ectopic Inflammatory Response in Chronic Obstructive Pulmonary Disease",
+      "title": "Anomalous Epithelial Variations and Ectopic Inflammatory Response in Chronic Obstructive Pulmonary Disease"
+     },
+     "124744b8-4681-474a-9894-683896122708": {
+      "cells": 29,
+      "collection": "Single-cell transcriptomes of the human skin reveal age-related loss of fibroblast priming",
+      "title": "Single-cell transcriptomes of the human skin reveal age-related loss of fibroblast priming"
+     },
+     "1e5bd3b8-6a0e-4959-8d69-cafed30fe814": {
+      "cells": 27,
+      "collection": "Emphysema Cell Atlas",
+      "title": "immune cells"
+     },
+     "19053a82-9c89-4fb8-bd19-d7b1800b0b7b": {
+      "cells": 27,
+      "collection": "Single-cell integration reveals metaplasia in inflammatory gut diseases",
+      "title": "Extended+ - 18485 genes"
+     },
+     "d967b47c-a9e6-4337-b2f4-977f690cb67f": {
+      "cells": 27,
+      "collection": "Cell atlas of the human ocular anterior segment: Tissue-specific and shared cell types",
+      "title": "Trabecular Meshwork and Corneal Scleral wedge"
+     },
+     "8f3e7fcf-0b16-4a29-a5f1-a7a8b267d689": {
+      "cells": 26,
+      "collection": "Cellular heterogeneity and dynamics of the human uterus in healthy premenopausal women",
+      "title": "All cells type from five healthy donors"
+     },
+     "1196334f-a441-474a-95ee-400780941690": {
+      "cells": 22,
+      "collection": "Cell atlas of the human ocular anterior segment: Tissue-specific and shared cell types",
+      "title": "Ciliary Body"
+     },
+     "b550fd94-97e0-42e2-90f7-7434781ea2f8": {
+      "cells": 21,
+      "collection": "Single-cell and spatial transcriptomics characterisation of the immunological landscape in the healthy and PSC human liver",
+      "title": "Macrophage cells from human healthy donor liver samples"
+     },
+     "61af564d-e5ea-4d34-a0f3-2668a00db376": {
+      "cells": 19,
+      "collection": "Single-nucleus chromatin accessibility and transcriptomic map of breast tissues of women of diverse genetic ancestry",
+      "title": "snRNA-seq analyses of breast tissues of healthy women of diverse genetic ancestry"
+     },
+     "3c75a463-6a87-4132-83a8-c3002624394d": {
+      "cells": 19,
+      "collection": "Single-cell Atlas of common variable immunodeficiency shows germinal center-associated epigenetic dysregulation in B-cell responses",
+      "title": "Activated PBMCs - Expanded cohort CITE-seq"
+     },
+     "15d374d6-0dfd-4d8e-ade7-81f73dc921ee": {
+      "cells": 19,
+      "collection": "Automatic cell-type harmonization and integration across Human Cell Atlas datasets",
+      "title": "Skeletal_muscle"
+     },
+     "842c6f5d-4a94-4eef-8510-8c792d1124bc": {
+      "cells": 18,
+      "collection": "A spatially resolved single cell genomic atlas of the adult human breast",
+      "title": "scRNA-seq data - all cells"
+     },
+     "d8da613f-e681-4c69-b463-e94f5e66847f": {
+      "cells": 16,
+      "collection": "A molecular single-cell lung atlas of lethal COVID-19",
+      "title": "A molecular single-cell lung atlas of lethal COVID-19"
+     },
+     "9fcb0b73-c734-40a5-be9c-ace7eea401c9": {
+      "cells": 13,
+      "collection": "An Integrated Single Cell Atlas of Human Periodontitis",
+      "title": "An Integrated Single Cell Meta-atlas of Human Periodontitis"
+     },
+     "acd544d0-4d8b-46c7-98b3-fc48f7e6fdb7": {
+      "cells": 13,
+      "collection": "Exploring cellular changes in ruptured human quadriceps tendons at single-cell resolution",
+      "title": "snRNA-seq of the human quadriceps tendon"
+     },
+     "9a281de7-cee5-4e80-8584-1929f46f152f": {
+      "cells": 10,
+      "collection": "Cell atlas of the human ocular anterior segment: Tissue-specific and shared cell types",
+      "title": "Iris"
+     },
+     "16023185-de21-4c0d-a9c8-73abdd52d142": {
+      "cells": 10,
+      "collection": "Spatially organized multicellular immune hubs in human colorectal cancer",
+      "title": "All Cells"
+     },
+     "30f5e171-83d7-4fc0-bf75-384f122346b3": {
+      "cells": 10,
+      "collection": "Cell-type specific analysis of physiological action of estrogen inmouse oviducts",
+      "title": "scRNA-seq data of human fallopian tube"
+     },
+     "1d89d081-f43d-401a-be76-bd6ef9259f4e": {
+      "cells": 9,
+      "collection": "Automatic cell-type harmonization and integration across Human Cell Atlas datasets",
+      "title": "Liver"
+     },
+     "31f657dc-1875-4c4b-a5ca-ce63b3ef3a82": {
+      "cells": 8,
+      "collection": "Automatic cell-type harmonization and integration across Human Cell Atlas datasets",
+      "title": "Pancreas"
+     },
+     "3c361813-5d5e-4868-bfe5-e7591e7b5381": {
+      "cells": 8,
+      "collection": "Molecular and cellular evolution of the primate dorsolateral prefrontal cortex",
+      "title": "Single-nucleus transcriptome data from the dlPFC: Human"
+     },
+     "b3c9904b-2ffd-4038-8620-ee1c5b072e9c": {
+      "cells": 8,
+      "collection": "Human skeletal muscle ageing atlas",
+      "title": "Human muscle cells and nuclei"
+     },
+     "84cfa5aa-a0d1-415e-ac47-eb66c9cf8170": {
+      "cells": 6,
+      "collection": "Single-Cell Atlas Of Human Pediatric Liver Reveals Age-Related Hepatic Gene Signatures",
+      "title": "Healthy and IFALD pediatric and adult human liver tissue"
+     },
+     "601c7454-17ff-432c-8e0d-902bfddb8013": {
+      "cells": 5,
+      "collection": "Exploring the Utility of snRNA-seq in Profiling Human Bladder Tissue: A Comprehensive Comparison with scRNA-seq",
+      "title": "Adult bladder immune subset"
+     },
+     "7bb64315-9e5a-41b9-9235-59acf9642a3e": {
+      "cells": 5,
+      "collection": "Single-cell RNA sequencing unifies developmental programs of Esophageal and Gastric Intestinal Metaplasia",
+      "title": "UMAP of Cancer Data integration"
+     },
+     "bdd109f1-ca27-45dc-bb9f-473008449428": {
+      "cells": 3,
+      "collection": "Single-Cell Transcriptomic Profiling of Human Dental Pulp in Sound and Carious Teeth: A Pilot Study",
+      "title": "scRNA-seq data of human dental pulp"
+     },
+     "3de0ad6d-4378-4f62-b37b-ec0b75a50d94": {
+      "cells": 3,
+      "collection": "LungMAP \u2014 Human data from a broad age healthy donor group",
+      "title": "Single-cell multiomic profiling of human lungs across age groups"
+     },
+     "4a90bbba-df97-4a28-83ae-7386fe7d9167": {
+      "cells": 2,
+      "collection": "High-Resolution Transcriptomic Landscape of the Human Submandibular Gland",
+      "title": "High-Resolution Transcriptomic Landscape of the Human Submandibular Gland"
+     },
+     "74014ef8-d2d0-4cbc-8ba2-037f30753ffd": {
+      "cells": 2,
+      "collection": "Automatic cell-type harmonization and integration across Human Cell Atlas datasets",
+      "title": "Hippocampus"
+     },
+     "e22482ee-19e8-40bc-9f6e-541dc3c82c20": {
+      "cells": 1,
+      "collection": "Single cell dissection of plasma cell heterogeneity in symptomatic and asymptomatic myeloma",
+      "title": "All cells"
+     },
+     "8c42cfd0-0b0a-46d5-910c-fc833d83c45e": {
+      "cells": 1,
+      "collection": "A molecular cell atlas of the human lung from single cell RNA sequencing",
+      "title": "Krasnow Lab Human Lung Cell Atlas, 10X"
+     },
+     "f801b7a9-80a6-4d09-9161-71474deb58ae": {
+      "cells": 1,
+      "collection": "Single-cell analyses of renal cell cancers reveal insights into tumor microenvironment, cell of origin, and therapy response",
+      "title": "normal - Single-cell analyses of renal cell cancers reveal insights into tumor microenvironment, cell of origin, and therapy response"
+     }
+    }
+   }
+  },
+  "datasets_six_types": 203,
+  "donors_dataset_donor_pairs_six_types": 2186,
+  "cells_six_types": 40358,
+  "cells_per_collection_six_types_top10": {
+   "Spatial proteogenomics reveals distinct and evolutionarily conserved hepatic macrophage niches": 11172,
+   "Single-cell RNA-seq reveals the cell-type-specific molecular and genetic associations to lupus": 5480,
+   "Single-cell and spatial transcriptomics characterisation of the immunological landscape in the healthy and PSC human liver": 2846,
+   "Human circulating hematopoietic stem and progenitor cells in aging, cytopenia and MDS": 1994,
+   "Asian Immune Diversity Atlas (AIDA)": 1755,
+   "Single-Cell Atlas Of Human Pediatric Liver Reveals Age-Related Hepatic Gene Signatures": 1576,
+   "COVID-19 immune features revealed by a large-scale single-cell transcriptome atlas": 1499,
+   "Multimodal profiling reveals tissue-directed signatures of human immune cells altered with age": 1314,
+   "Construction of a human cell landscape at single-cell level": 960,
+   "Type I interferon autoantibodies are associated with systemic immune alterations in patients with COVID-19": 844
+  },
+  "rv9_stored_datasets_and_donors_per_type": {
+   "per_type": {
+    "B cell": {
+     "cells_fetched": 5000,
+     "fetched_cells_with_the_requested_cell_type": 5000,
+     "all_carry_the_requested_cell_type": true,
+     "cells_in_hca_download_stats": 5000,
+     "equal_to_hca_download_stats": true,
+     "datasets_among_fetched_cells": 81,
+     "datasets_in_hca_download_stats": 85,
+     "donors_among_fetched_cells": 593,
+     "tissue_general_top5": {
+      "blood": 4157,
+      "eye": 180,
+      "lymph node": 132,
+      "lung": 105,
+      "liver": 80
+     },
+     "assay_top5": {
+      "10x 3' v3": 2554,
+      "10x 3' v2": 1083,
+      "ScaleBio single cell RNA sequencing": 489,
+      "10x 5' v2": 487,
+      "10x 5' transcription profiling": 154
+     },
+     "is_primary_data_all_true": true,
+     "any_tabula_sapiens_dataset": false,
+     "sample_drawn": true,
+     "filters": {
+      "census_cells_matching_the_value_filter": 538478,
+      "after_adult_filter": 425618,
+      "tabula_sapiens_cells_removed": 114495,
+      "after_tabula_sapiens_exclusion": 311123,
+      "subsampled_to": 5000
+     },
+     "obs_query": {
+      "value_filter": "cell_type == 'B cell' and is_primary_data == True and disease == 'normal'",
+      "rows": 538478,
+      "default_index_is_0_to_n_minus_1": true,
+      "rows_where_row_position_equals_soma_joinid": 0,
+      "soma_joinid_min": 66911,
+      "soma_joinid_max": 156208905,
+      "soma_joinid_ascending": true
+     },
+     "fetch": {
+      "requested": 5000,
+      "returned": 5000,
+      "returned_ids_equal_requested_in_order": true,
+      "soma_joinid_min": 67314,
+      "soma_joinid_max": 150867269,
+      "X_name": "raw (the library default; the script passes none)",
+      "seconds": 1643.8
+     },
+     "counts_check": {
+      "stored_nonzero_values": 5231037,
+      "noninteger_nonzero_values": 0,
+      "share_integer_of_stored_nonzero": 1.0,
+      "maximum": 53875.0,
+      "is_counts_by_rule": true
+     }
+    },
+    "CD4-positive, alpha-beta T cell": {
+     "cells_fetched": 5000,
+     "fetched_cells_with_the_requested_cell_type": 5000,
+     "all_carry_the_requested_cell_type": true,
+     "cells_in_hca_download_stats": 5000,
+     "equal_to_hca_download_stats": true,
+     "datasets_among_fetched_cells": 36,
+     "datasets_in_hca_download_stats": 78,
+     "donors_among_fetched_cells": 592,
+     "tissue_general_top5": {
+      "blood": 4071,
+      "lung": 444,
+      "lymph node": 139,
+      "respiratory system": 97,
+      "breast": 81
+     },
+     "assay_top5": {
+      "10x 3' v2": 3205,
+      "10x 5' v2": 626,
+      "10x 3' v3": 609,
+      "10x 5' transcription profiling": 267,
+      "10x 5' v1": 123
+     },
+     "is_primary_data_all_true": true,
+     "any_tabula_sapiens_dataset": false,
+     "sample_drawn": true,
+     "filters": {
+      "census_cells_matching_the_value_filter": 633359,
+      "after_adult_filter": 422763,
+      "tabula_sapiens_cells_removed": 97130,
+      "after_tabula_sapiens_exclusion": 325633,
+      "subsampled_to": 5000
+     },
+     "obs_query": {
+      "value_filter": "cell_type == 'CD4-positive, alpha-beta T cell' and is_primary_data == True and disease == 'normal'",
+      "rows": 633359,
+      "default_index_is_0_to_n_minus_1": true,
+      "rows_where_row_position_equals_soma_joinid": 0,
+      "soma_joinid_min": 1838836,
+      "soma_joinid_max": 156208896,
+      "soma_joinid_ascending": true
+     },
+     "fetch": {
+      "requested": 5000,
+      "returned": 5000,
+      "returned_ids_equal_requested_in_order": true,
+      "soma_joinid_min": 1839325,
+      "soma_joinid_max": 143174206,
+      "X_name": "raw (the library default; the script passes none)",
+      "seconds": 1484.6
+     },
+     "counts_check": {
+      "stored_nonzero_values": 4994036,
+      "noninteger_nonzero_values": 0,
+      "share_integer_of_stored_nonzero": 1.0,
+      "maximum": 3368.0,
+      "is_counts_by_rule": true
+     }
+    },
+    "CD8-positive, alpha-beta T cell": {
+     "cells_fetched": 5000,
+     "fetched_cells_with_the_requested_cell_type": 5000,
+     "all_carry_the_requested_cell_type": true,
+     "cells_in_hca_download_stats": 5000,
+     "equal_to_hca_download_stats": true,
+     "datasets_among_fetched_cells": 16,
+     "datasets_in_hca_download_stats": 69,
+     "donors_among_fetched_cells": 677,
+     "tissue_general_top5": {
+      "blood": 4382,
+      "lung": 439,
+      "liver": 73,
+      "respiratory system": 47,
+      "kidney": 17
+     },
+     "assay_top5": {
+      "10x 5' v2": 2191,
+      "10x 3' v2": 1838,
+      "10x 5' transcription profiling": 423,
+      "10x 3' v3": 336,
+      "10x 5' v1": 125
+     },
+     "is_primary_data_all_true": true,
+     "any_tabula_sapiens_dataset": false,
+     "sample_drawn": true,
+     "filters": {
+      "census_cells_matching_the_value_filter": 488936,
+      "after_adult_filter": 344570,
+      "tabula_sapiens_cells_removed": 76277,
+      "after_tabula_sapiens_exclusion": 268293,
+      "subsampled_to": 5000
+     },
+     "obs_query": {
+      "value_filter": "cell_type == 'CD8-positive, alpha-beta T cell' and is_primary_data == True and disease == 'normal'",
+      "rows": 488936,
+      "default_index_is_0_to_n_minus_1": true,
+      "rows_where_row_position_equals_soma_joinid": 0,
+      "soma_joinid_min": 1838837,
+      "soma_joinid_max": 156208901,
+      "soma_joinid_ascending": true
+     },
+     "fetch": {
+      "requested": 5000,
+      "returned": 5000,
+      "returned_ids_equal_requested_in_order": true,
+      "soma_joinid_min": 1838845,
+      "soma_joinid_max": 143153997,
+      "X_name": "raw (the library default; the script passes none)",
+      "seconds": 1703.4
+     },
+     "counts_check": {
+      "stored_nonzero_values": 6067000,
+      "noninteger_nonzero_values": 0,
+      "share_integer_of_stored_nonzero": 1.0,
+      "maximum": 874.0,
+      "is_counts_by_rule": true
+     }
+    },
+    "T cell": {
+     "cells_fetched": 5000,
+     "fetched_cells_with_the_requested_cell_type": 5000,
+     "all_carry_the_requested_cell_type": true,
+     "cells_in_hca_download_stats": 5000,
+     "equal_to_hca_download_stats": true,
+     "datasets_among_fetched_cells": 66,
+     "datasets_in_hca_download_stats": 90,
+     "donors_among_fetched_cells": 720,
+     "tissue_general_top5": {
+      "liver": 1531,
+      "blood": 1182,
+      "eye": 591,
+      "breast": 490,
+      "lung": 292
+     },
+     "assay_top5": {
+      "10x 3' v3": 2415,
+      "10x 5' v2": 925,
+      "10x 3' v2": 721,
+      "inDrop": 333,
+      "BD Rhapsody Whole Transcriptome Analysis": 234
+     },
+     "is_primary_data_all_true": true,
+     "any_tabula_sapiens_dataset": false,
+     "sample_drawn": true,
+     "filters": {
+      "census_cells_matching_the_value_filter": 432537,
+      "after_adult_filter": 307676,
+      "tabula_sapiens_cells_removed": 6290,
+      "after_tabula_sapiens_exclusion": 301386,
+      "subsampled_to": 5000
+     },
+     "obs_query": {
+      "value_filter": "cell_type == 'T cell' and is_primary_data == True and disease == 'normal'",
+      "rows": 432537,
+      "default_index_is_0_to_n_minus_1": true,
+      "rows_where_row_position_equals_soma_joinid": 0,
+      "soma_joinid_min": 110216,
+      "soma_joinid_max": 156208593,
+      "soma_joinid_ascending": true
+     },
+     "fetch": {
+      "requested": 5000,
+      "returned": 5000,
+      "returned_ids_equal_requested_in_order": true,
+      "soma_joinid_min": 110349,
+      "soma_joinid_max": 151712271,
+      "X_name": "raw (the library default; the script passes none)",
+      "seconds": 1319.8
+     },
+     "counts_check": {
+      "stored_nonzero_values": 6525849,
+      "noninteger_nonzero_values": 0,
+      "share_integer_of_stored_nonzero": 1.0,
+      "maximum": 3195.0,
+      "is_counts_by_rule": true
+     }
+    },
+    "basal cell": {
+     "cells_fetched": 5000,
+     "fetched_cells_with_the_requested_cell_type": 5000,
+     "all_carry_the_requested_cell_type": true,
+     "cells_in_hca_download_stats": 5000,
+     "equal_to_hca_download_stats": true,
+     "datasets_among_fetched_cells": 17,
+     "datasets_in_hca_download_stats": 53,
+     "donors_among_fetched_cells": 175,
+     "tissue_general_top5": {
+      "breast": 3957,
+      "eye": 410,
+      "respiratory system": 327,
+      "esophagus": 135,
+      "lung": 132
+     },
+     "assay_top5": {
+      "10x 3' v3": 3807,
+      "10x 3' v2": 849,
+      "microwell-seq": 176,
+      "10x 5' transcription profiling": 150,
+      "10x 5' v2": 14
+     },
+     "is_primary_data_all_true": true,
+     "any_tabula_sapiens_dataset": false,
+     "sample_drawn": true,
+     "filters": {
+      "census_cells_matching_the_value_filter": 244270,
+      "after_adult_filter": 192891,
+      "tabula_sapiens_cells_removed": 33526,
+      "after_tabula_sapiens_exclusion": 159365,
+      "subsampled_to": 5000
+     },
+     "obs_query": {
+      "value_filter": "cell_type == 'basal cell' and is_primary_data == True and disease == 'normal'",
+      "rows": 244270,
+      "default_index_is_0_to_n_minus_1": true,
+      "rows_where_row_position_equals_soma_joinid": 0,
+      "soma_joinid_min": 1023196,
+      "soma_joinid_max": 156192738,
+      "soma_joinid_ascending": true
+     },
+     "fetch": {
+      "requested": 5000,
+      "returned": 5000,
+      "returned_ids_equal_requested_in_order": true,
+      "soma_joinid_min": 1025041,
+      "soma_joinid_max": 114284522,
+      "X_name": "raw (the library default; the script passes none)",
+      "seconds": 431.3
+     },
+     "counts_check": {
+      "stored_nonzero_values": 9069204,
+      "noninteger_nonzero_values": 0,
+      "share_integer_of_stored_nonzero": 1.0,
+      "maximum": 378758.0,
+      "is_counts_by_rule": true
+     }
+    },
+    "endothelial cell": {
+     "cells_fetched": 5000,
+     "fetched_cells_with_the_requested_cell_type": 5000,
+     "all_carry_the_requested_cell_type": true,
+     "cells_in_hca_download_stats": 5000,
+     "equal_to_hca_download_stats": true,
+     "datasets_among_fetched_cells": 124,
+     "datasets_in_hca_download_stats": 74,
+     "donors_among_fetched_cells": 598,
+     "tissue_general_top5": {
+      "brain": 919,
+      "adipose tissue": 779,
+      "eye": 741,
+      "heart": 566,
+      "lung": 509
+     },
+     "assay_top5": {
+      "10x 3' v3": 3278,
+      "10x 3' v2": 705,
+      "microwell-seq": 562,
+      "10x 5' v1": 249,
+      "10x multiome": 148
+     },
+     "is_primary_data_all_true": true,
+     "any_tabula_sapiens_dataset": false,
+     "sample_drawn": true,
+     "filters": {
+      "census_cells_matching_the_value_filter": 450001,
+      "after_adult_filter": 250240,
+      "tabula_sapiens_cells_removed": 33703,
+      "after_tabula_sapiens_exclusion": 216537,
+      "subsampled_to": 5000
+     },
+     "obs_query": {
+      "value_filter": "cell_type == 'endothelial cell' and is_primary_data == True and disease == 'normal'",
+      "rows": 450001,
+      "default_index_is_0_to_n_minus_1": true,
+      "rows_where_row_position_equals_soma_joinid": 0,
+      "soma_joinid_min": 305911,
+      "soma_joinid_max": 156208891,
+      "soma_joinid_ascending": true
+     },
+     "fetch": {
+      "requested": 5000,
+      "returned": 5000,
+      "returned_ids_equal_requested_in_order": true,
+      "soma_joinid_min": 305911,
+      "soma_joinid_max": 151860818,
+      "X_name": "raw (the library default; the script passes none)",
+      "seconds": 1843.6
+     },
+     "counts_check": {
+      "stored_nonzero_values": 7938162,
+      "noninteger_nonzero_values": 0,
+      "share_integer_of_stored_nonzero": 1.0,
+      "maximum": 116486.0,
+      "is_counts_by_rule": true
+     }
+    },
+    "enterocyte of epithelium of large intestine": {
+     "cells_fetched": 2016,
+     "fetched_cells_with_the_requested_cell_type": 2016,
+     "all_carry_the_requested_cell_type": true,
+     "cells_in_hca_download_stats": 2016,
+     "equal_to_hca_download_stats": true,
+     "datasets_among_fetched_cells": 1,
+     "datasets_in_hca_download_stats": 5,
+     "donors_among_fetched_cells": 3,
+     "tissue_general_top5": {
+      "colon": 2016
+     },
+     "assay_top5": {
+      "10x 3' v3": 2016
+     },
+     "is_primary_data_all_true": true,
+     "any_tabula_sapiens_dataset": false,
+     "sample_drawn": false,
+     "filters": {
+      "census_cells_matching_the_value_filter": 6583,
+      "after_adult_filter": 6583,
+      "tabula_sapiens_cells_removed": 4567,
+      "after_tabula_sapiens_exclusion": 2016,
+      "subsampled_to": null
+     },
+     "obs_query": {
+      "value_filter": "cell_type == 'enterocyte of epithelium of large intestine' and is_primary_data == True and disease == 'normal'",
+      "rows": 6583,
+      "default_index_is_0_to_n_minus_1": true,
+      "rows_where_row_position_equals_soma_joinid": 0,
+      "soma_joinid_min": 36222550,
+      "soma_joinid_max": 156185051,
+      "soma_joinid_ascending": true
+     },
+     "fetch": {
+      "requested": 2016,
+      "returned": 2016,
+      "returned_ids_equal_requested_in_order": true,
+      "soma_joinid_min": 36222550,
+      "soma_joinid_max": 36235132,
+      "X_name": "raw (the library default; the script passes none)",
+      "seconds": 30.3
+     },
+     "counts_check": {
+      "stored_nonzero_values": 5577969,
+      "noninteger_nonzero_values": 0,
+      "share_integer_of_stored_nonzero": 1.0,
+      "maximum": 5515.0,
+      "is_counts_by_rule": true
+     }
+    },
+    "epithelial cell": {
+     "cells_fetched": 5000,
+     "fetched_cells_with_the_requested_cell_type": 5000,
+     "all_carry_the_requested_cell_type": true,
+     "cells_in_hca_download_stats": 5000,
+     "equal_to_hca_download_stats": true,
+     "datasets_among_fetched_cells": 15,
+     "datasets_in_hca_download_stats": 96,
+     "donors_among_fetched_cells": 161,
+     "tissue_general_top5": {
+      "eye": 3321,
+      "milk": 471,
+      "uterus": 299,
+      "adrenal gland": 199,
+      "exocrine gland": 159
+     },
+     "assay_top5": {
+      "10x 3' v3": 3774,
+      "microwell-seq": 518,
+      "Seq-Well": 471,
+      "10x 3' v2": 220,
+      "10x 5' transcription profiling": 10
+     },
+     "is_primary_data_all_true": true,
+     "any_tabula_sapiens_dataset": false,
+     "sample_drawn": true,
+     "filters": {
+      "census_cells_matching_the_value_filter": 662260,
+      "after_adult_filter": 353303,
+      "tabula_sapiens_cells_removed": 1675,
+      "after_tabula_sapiens_exclusion": 351628,
+      "subsampled_to": 5000
+     },
+     "obs_query": {
+      "value_filter": "cell_type == 'epithelial cell' and is_primary_data == True and disease == 'normal'",
+      "rows": 662260,
+      "default_index_is_0_to_n_minus_1": true,
+      "rows_where_row_position_equals_soma_joinid": 0,
+      "soma_joinid_min": 3157855,
+      "soma_joinid_max": 156009695,
+      "soma_joinid_ascending": true
+     },
+     "fetch": {
+      "requested": 5000,
+      "returned": 5000,
+      "returned_ids_equal_requested_in_order": true,
+      "soma_joinid_min": 3157871,
+      "soma_joinid_max": 139622328,
+      "X_name": "raw (the library default; the script passes none)",
+      "seconds": 930.3
+     },
+     "counts_check": {
+      "stored_nonzero_values": 12873237,
+      "noninteger_nonzero_values": 0,
+      "share_integer_of_stored_nonzero": 1.0,
+      "maximum": 232349.0,
+      "is_counts_by_rule": true
+     }
+    },
+    "fibroblast": {
+     "cells_fetched": 5000,
+     "fetched_cells_with_the_requested_cell_type": 5000,
+     "all_carry_the_requested_cell_type": true,
+     "cells_in_hca_download_stats": 5000,
+     "equal_to_hca_download_stats": true,
+     "datasets_among_fetched_cells": 81,
+     "datasets_in_hca_download_stats": 176,
+     "donors_among_fetched_cells": 471,
+     "tissue_general_top5": {
+      "eye": 2221,
+      "breast": 1086,
+      "heart": 533,
+      "central nervous system": 357,
+      "vasculature": 122
+     },
+     "assay_top5": {
+      "10x 3' v3": 3982,
+      "10x 3' v2": 637,
+      "microwell-seq": 145,
+      "10x 5' v1": 142,
+      "10x multiome": 39
+     },
+     "is_primary_data_all_true": true,
+     "any_tabula_sapiens_dataset": false,
+     "sample_drawn": true,
+     "filters": {
+      "census_cells_matching_the_value_filter": 2103552,
+      "after_adult_filter": 1198947,
+      "tabula_sapiens_cells_removed": 83338,
+      "after_tabula_sapiens_exclusion": 1115609,
+      "subsampled_to": 5000
+     },
+     "obs_query": {
+      "value_filter": "cell_type == 'fibroblast' and is_primary_data == True and disease == 'normal'",
+      "rows": 2103552,
+      "default_index_is_0_to_n_minus_1": true,
+      "rows_where_row_position_equals_soma_joinid": 0,
+      "soma_joinid_min": 305884,
+      "soma_joinid_max": 156208904,
+      "soma_joinid_ascending": true
+     },
+     "fetch": {
+      "requested": 5000,
+      "returned": 5000,
+      "returned_ids_equal_requested_in_order": true,
+      "soma_joinid_min": 952514,
+      "soma_joinid_max": 114591039,
+      "X_name": "raw (the library default; the script passes none)",
+      "seconds": 1385.2
+     },
+     "counts_check": {
+      "stored_nonzero_values": 9284043,
+      "noninteger_nonzero_values": 0,
+      "share_integer_of_stored_nonzero": 1.0,
+      "maximum": 101293.0,
+      "is_counts_by_rule": true
+     }
+    },
+    "granulocyte": {
+     "cells_fetched": 539,
+     "fetched_cells_with_the_requested_cell_type": 539,
+     "all_carry_the_requested_cell_type": true,
+     "cells_in_hca_download_stats": 539,
+     "equal_to_hca_download_stats": true,
+     "datasets_among_fetched_cells": 8,
+     "datasets_in_hca_download_stats": 3,
+     "donors_among_fetched_cells": 29,
+     "tissue_general_top5": {
+      "blood": 251,
+      "lymph node": 170,
+      "musculature": 54,
+      "urinary bladder": 37,
+      "prostate gland": 23
+     },
+     "assay_top5": {
+      "10x 3' v3": 261,
+      "10x 5' v1": 141,
+      "Seq-Well": 110,
+      "10x 3' v2": 27
+     },
+     "is_primary_data_all_true": true,
+     "any_tabula_sapiens_dataset": false,
+     "sample_drawn": false,
+     "filters": {
+      "census_cells_matching_the_value_filter": 4269,
+      "after_adult_filter": 1308,
+      "tabula_sapiens_cells_removed": 769,
+      "after_tabula_sapiens_exclusion": 539,
+      "subsampled_to": null
+     },
+     "obs_query": {
+      "value_filter": "cell_type == 'granulocyte' and is_primary_data == True and disease == 'normal'",
+      "rows": 4269,
+      "default_index_is_0_to_n_minus_1": true,
+      "rows_where_row_position_equals_soma_joinid": 0,
+      "soma_joinid_min": 250813,
+      "soma_joinid_max": 156165095,
+      "soma_joinid_ascending": true
+     },
+     "fetch": {
+      "requested": 539,
+      "returned": 539,
+      "returned_ids_equal_requested_in_order": true,
+      "soma_joinid_min": 250813,
+      "soma_joinid_max": 61508466,
+      "X_name": "raw (the library default; the script passes none)",
+      "seconds": 103.5
+     },
+     "counts_check": {
+      "stored_nonzero_values": 724270,
+      "noninteger_nonzero_values": 0,
+      "share_integer_of_stored_nonzero": 1.0,
+      "maximum": 1774.0,
+      "is_counts_by_rule": true
+     }
+    },
+    "hematopoietic precursor cell": {
+     "cells_fetched": 5000,
+     "fetched_cells_with_the_requested_cell_type": 5000,
+     "all_carry_the_requested_cell_type": true,
+     "cells_in_hca_download_stats": 5000,
+     "equal_to_hca_download_stats": true,
+     "datasets_among_fetched_cells": 9,
+     "datasets_in_hca_download_stats": 73,
+     "donors_among_fetched_cells": 177,
+     "tissue_general_top5": {
+      "blood": 4997,
+      "uterus": 3
+     },
+     "assay_top5": {
+      "10x 3' v3": 4918,
+      "10x 3' v2": 43,
+      "10x 5' v2": 22,
+      "ScaleBio single cell RNA sequencing": 11,
+      "10x 5' v1": 6
+     },
+     "is_primary_data_all_true": true,
+     "any_tabula_sapiens_dataset": false,
+     "sample_drawn": true,
+     "filters": {
+      "census_cells_matching_the_value_filter": 250317,
+      "after_adult_filter": 248758,
+      "tabula_sapiens_cells_removed": 2140,
+      "after_tabula_sapiens_exclusion": 246618,
+      "subsampled_to": 5000
+     },
+     "obs_query": {
+      "value_filter": "cell_type == 'hematopoietic precursor cell' and is_primary_data == True and disease == 'normal'",
+      "rows": 250317,
+      "default_index_is_0_to_n_minus_1": true,
+      "rows_where_row_position_equals_soma_joinid": 0,
+      "soma_joinid_min": 2277059,
+      "soma_joinid_max": 156208862,
+      "soma_joinid_ascending": true
+     },
+     "fetch": {
+      "requested": 5000,
+      "returned": 5000,
+      "returned_ids_equal_requested_in_order": true,
+      "soma_joinid_min": 2288548,
+      "soma_joinid_max": 63119127,
+      "X_name": "raw (the library default; the script passes none)",
+      "seconds": 555.9
+     },
+     "counts_check": {
+      "stored_nonzero_values": 6732187,
+      "noninteger_nonzero_values": 0,
+      "share_integer_of_stored_nonzero": 1.0,
+      "maximum": 2017.0,
+      "is_counts_by_rule": true
+     }
+    },
+    "hepatocyte": {
+     "cells_fetched": 15358,
+     "fetched_cells_with_the_requested_cell_type": 15358,
+     "all_carry_the_requested_cell_type": true,
+     "cells_in_hca_download_stats": 15358,
+     "equal_to_hca_download_stats": true,
+     "datasets_among_fetched_cells": 5,
+     "datasets_in_hca_download_stats": 8,
+     "donors_among_fetched_cells": 39,
+     "tissue_general_top5": {
+      "liver": 15358
+     },
+     "assay_top5": {
+      "10x 3' v3": 12495,
+      "10x 3' v2": 1437,
+      "10x 5' v1": 1343,
+      "BD Rhapsody Whole Transcriptome Analysis": 83
+     },
+     "is_primary_data_all_true": true,
+     "any_tabula_sapiens_dataset": false,
+     "sample_drawn": false,
+     "filters": {
+      "census_cells_matching_the_value_filter": 44544,
+      "after_adult_filter": 22772,
+      "tabula_sapiens_cells_removed": 7414,
+      "after_tabula_sapiens_exclusion": 15358,
+      "subsampled_to": null
+     },
+     "obs_query": {
+      "value_filter": "cell_type == 'hepatocyte' and is_primary_data == True and disease == 'normal'",
+      "rows": 44544,
+      "default_index_is_0_to_n_minus_1": true,
+      "rows_where_row_position_equals_soma_joinid": 0,
+      "soma_joinid_min": 942200,
+      "soma_joinid_max": 156161021,
+      "soma_joinid_ascending": true
+     },
+     "fetch": {
+      "requested": 15358,
+      "returned": 15358,
+      "returned_ids_equal_requested_in_order": true,
+      "soma_joinid_min": 942200,
+      "soma_joinid_max": 34585584,
+      "X_name": "raw (the library default; the script passes none)",
+      "seconds": 110.6
+     },
+     "counts_check": {
+      "stored_nonzero_values": 37742329,
+      "noninteger_nonzero_values": 0,
+      "share_integer_of_stored_nonzero": 1.0,
+      "maximum": 9970.0,
+      "is_counts_by_rule": true
+     }
+    },
+    "luminal epithelial cell of mammary gland": {
+     "cells_fetched": 5000,
+     "fetched_cells_with_the_requested_cell_type": 5000,
+     "all_carry_the_requested_cell_type": true,
+     "cells_in_hca_download_stats": 5000,
+     "equal_to_hca_download_stats": true,
+     "datasets_among_fetched_cells": 3,
+     "datasets_in_hca_download_stats": 55,
+     "donors_among_fetched_cells": 171,
+     "tissue_general_top5": {
+      "breast": 5000
+     },
+     "assay_top5": {
+      "10x 3' v3": 4146,
+      "10x 3' v2": 854
+     },
+     "is_primary_data_all_true": true,
+     "any_tabula_sapiens_dataset": false,
+     "sample_drawn": true,
+     "filters": {
+      "census_cells_matching_the_value_filter": 172975,
+      "after_adult_filter": 167429,
+      "tabula_sapiens_cells_removed": 15432,
+      "after_tabula_sapiens_exclusion": 151997,
+      "subsampled_to": 5000
+     },
+     "obs_query": {
+      "value_filter": "cell_type == 'luminal epithelial cell of mammary gland' and is_primary_data == True and disease == 'normal'",
+      "rows": 172975,
+      "default_index_is_0_to_n_minus_1": true,
+      "rows_where_row_position_equals_soma_joinid": 0,
+      "soma_joinid_min": 16124696,
+      "soma_joinid_max": 155785225,
+      "soma_joinid_ascending": true
+     },
+     "fetch": {
+      "requested": 5000,
+      "returned": 5000,
+      "returned_ids_equal_requested_in_order": true,
+      "soma_joinid_min": 16127547,
+      "soma_joinid_max": 96832531,
+      "X_name": "raw (the library default; the script passes none)",
+      "seconds": 364.3
+     },
+     "counts_check": {
+      "stored_nonzero_values": 12076740,
+      "noninteger_nonzero_values": 0,
+      "share_integer_of_stored_nonzero": 1.0,
+      "maximum": 6080.0,
+      "is_counts_by_rule": true
+     }
+    },
+    "macrophage": {
+     "cells_fetched": 5000,
+     "fetched_cells_with_the_requested_cell_type": 5000,
+     "all_carry_the_requested_cell_type": true,
+     "cells_in_hca_download_stats": 5000,
+     "equal_to_hca_download_stats": true,
+     "datasets_among_fetched_cells": 57,
+     "datasets_in_hca_download_stats": 116,
+     "donors_among_fetched_cells": 477,
+     "tissue_general_top5": {
+      "lung": 1529,
+      "eye": 1429,
+      "adipose tissue": 452,
+      "skin of body": 248,
+      "vasculature": 227
+     },
+     "assay_top5": {
+      "10x 3' v3": 2795,
+      "10x 5' v2": 1351,
+      "10x 3' v2": 375,
+      "microwell-seq": 311,
+      "Seq-Well": 87
+     },
+     "is_primary_data_all_true": true,
+     "any_tabula_sapiens_dataset": false,
+     "sample_drawn": true,
+     "filters": {
+      "census_cells_matching_the_value_filter": 825160,
+      "after_adult_filter": 481748,
+      "tabula_sapiens_cells_removed": 69072,
+      "after_tabula_sapiens_exclusion": 412676,
+      "subsampled_to": 5000
+     },
+     "obs_query": {
+      "value_filter": "cell_type == 'macrophage' and is_primary_data == True and disease == 'normal'",
+      "rows": 825160,
+      "default_index_is_0_to_n_minus_1": true,
+      "rows_where_row_position_equals_soma_joinid": 0,
+      "soma_joinid_min": 249773,
+      "soma_joinid_max": 156208897,
+      "soma_joinid_ascending": true
+     },
+     "fetch": {
+      "requested": 5000,
+      "returned": 5000,
+      "returned_ids_equal_requested_in_order": true,
+      "soma_joinid_min": 250109,
+      "soma_joinid_max": 132801752,
+      "X_name": "raw (the library default; the script passes none)",
+      "seconds": 1087.1
+     },
+     "counts_check": {
+      "stored_nonzero_values": 10741880,
+      "noninteger_nonzero_values": 0,
+      "share_integer_of_stored_nonzero": 1.0,
+      "maximum": 12407.0,
+      "is_counts_by_rule": true
+     }
+    },
+    "mesenchymal stem cell": {
+     "cells_fetched": 5000,
+     "fetched_cells_with_the_requested_cell_type": 5000,
+     "all_carry_the_requested_cell_type": true,
+     "cells_in_hca_download_stats": 5000,
+     "equal_to_hca_download_stats": true,
+     "datasets_among_fetched_cells": 4,
+     "datasets_in_hca_download_stats": 11,
+     "donors_among_fetched_cells": 32,
+     "tissue_general_top5": {
+      "musculature": 4589,
+      "intestine": 396,
+      "lung": 12,
+      "colon": 1,
+      "omentum": 1
+     },
+     "assay_top5": {
+      "10x 5' v1": 4568,
+      "10x 3' v3": 413,
+      "microwell-seq": 15,
+      "10x 3' v2": 4
+     },
+     "is_primary_data_all_true": true,
+     "any_tabula_sapiens_dataset": false,
+     "sample_drawn": true,
+     "filters": {
+      "census_cells_matching_the_value_filter": 65326,
+      "after_adult_filter": 37903,
+      "tabula_sapiens_cells_removed": 23499,
+      "after_tabula_sapiens_exclusion": 14404,
+      "subsampled_to": 5000
+     },
+     "obs_query": {
+      "value_filter": "cell_type == 'mesenchymal stem cell' and is_primary_data == True and disease == 'normal'",
+      "rows": 65326,
+      "default_index_is_0_to_n_minus_1": true,
+      "rows_where_row_position_equals_soma_joinid": 0,
+      "soma_joinid_min": 5457375,
+      "soma_joinid_max": 155990575,
+      "soma_joinid_ascending": true
+     },
+     "fetch": {
+      "requested": 5000,
+      "returned": 5000,
+      "returned_ids_equal_requested_in_order": true,
+      "soma_joinid_min": 5457437,
+      "soma_joinid_max": 31104932,
+      "X_name": "raw (the library default; the script passes none)",
+      "seconds": 122.2
+     },
+     "counts_check": {
+      "stored_nonzero_values": 6246297,
+      "noninteger_nonzero_values": 0,
+      "share_integer_of_stored_nonzero": 1.0,
+      "maximum": 2895.0,
+      "is_counts_by_rule": true
+     }
+    },
+    "monocyte": {
+     "cells_fetched": 5000,
+     "fetched_cells_with_the_requested_cell_type": 5000,
+     "all_carry_the_requested_cell_type": true,
+     "cells_in_hca_download_stats": 5000,
+     "equal_to_hca_download_stats": true,
+     "datasets_among_fetched_cells": 37,
+     "datasets_in_hca_download_stats": 39,
+     "donors_among_fetched_cells": 439,
+     "tissue_general_top5": {
+      "liver": 1343,
+      "blood": 1225,
+      "lung": 1105,
+      "eye": 395,
+      "respiratory system": 283
+     },
+     "assay_top5": {
+      "10x 3' v3": 2369,
+      "10x 3' v2": 1539,
+      "microwell-seq": 541,
+      "10x 5' v2": 278,
+      "10x 5' transcription profiling": 151
+     },
+     "is_primary_data_all_true": true,
+     "any_tabula_sapiens_dataset": false,
+     "sample_drawn": true,
+     "filters": {
+      "census_cells_matching_the_value_filter": 224243,
+      "after_adult_filter": 142449,
+      "tabula_sapiens_cells_removed": 25753,
+      "after_tabula_sapiens_exclusion": 116696,
+      "subsampled_to": 5000
+     },
+     "obs_query": {
+      "value_filter": "cell_type == 'monocyte' and is_primary_data == True and disease == 'normal'",
+      "rows": 224243,
+      "default_index_is_0_to_n_minus_1": true,
+      "rows_where_row_position_equals_soma_joinid": 0,
+      "soma_joinid_min": 249799,
+      "soma_joinid_max": 156207825,
+      "soma_joinid_ascending": true
+     },
+     "fetch": {
+      "requested": 5000,
+      "returned": 5000,
+      "returned_ids_equal_requested_in_order": true,
+      "soma_joinid_min": 250126,
+      "soma_joinid_max": 124946959,
+      "X_name": "raw (the library default; the script passes none)",
+      "seconds": 892.9
+     },
+     "counts_check": {
+      "stored_nonzero_values": 7287487,
+      "noninteger_nonzero_values": 0,
+      "share_integer_of_stored_nonzero": 1.0,
+      "maximum": 5794.0,
+      "is_counts_by_rule": true
+     }
+    },
+    "myeloid dendritic cell": {
+     "cells_fetched": 1347,
+     "fetched_cells_with_the_requested_cell_type": 1347,
+     "all_carry_the_requested_cell_type": true,
+     "cells_in_hca_download_stats": 1347,
+     "equal_to_hca_download_stats": true,
+     "datasets_among_fetched_cells": 5,
+     "datasets_in_hca_download_stats": 5,
+     "donors_among_fetched_cells": 113,
+     "tissue_general_top5": {
+      "blood": 587,
+      "breast": 455,
+      "kidney": 305
+     },
+     "assay_top5": {
+      "10x 3' v3": 875,
+      "10x 5' v1": 226,
+      "10x 3' transcription profiling": 125,
+      "10x multiome": 79,
+      "10x 3' v2": 42
+     },
+     "is_primary_data_all_true": true,
+     "any_tabula_sapiens_dataset": false,
+     "sample_drawn": false,
+     "filters": {
+      "census_cells_matching_the_value_filter": 5527,
+      "after_adult_filter": 1918,
+      "tabula_sapiens_cells_removed": 571,
+      "after_tabula_sapiens_exclusion": 1347,
+      "subsampled_to": null
+     },
+     "obs_query": {
+      "value_filter": "cell_type == 'myeloid dendritic cell' and is_primary_data == True and disease == 'normal'",
+      "rows": 5527,
+      "default_index_is_0_to_n_minus_1": true,
+      "rows_where_row_position_equals_soma_joinid": 0,
+      "soma_joinid_min": 4987261,
+      "soma_joinid_max": 156185841,
+      "soma_joinid_ascending": true
+     },
+     "fetch": {
+      "requested": 1347,
+      "returned": 1347,
+      "returned_ids_equal_requested_in_order": true,
+      "soma_joinid_min": 4987261,
+      "soma_joinid_max": 90237185,
+      "X_name": "raw (the library default; the script passes none)",
+      "seconds": 145.6
+     },
+     "counts_check": {
+      "stored_nonzero_values": 1979127,
+      "noninteger_nonzero_values": 0,
+      "share_integer_of_stored_nonzero": 1.0,
+      "maximum": 3917.0,
+      "is_counts_by_rule": true
+     }
+    },
+    "natural killer cell": {
+     "cells_fetched": 5000,
+     "fetched_cells_with_the_requested_cell_type": 5000,
+     "all_carry_the_requested_cell_type": true,
+     "cells_in_hca_download_stats": 5000,
+     "equal_to_hca_download_stats": true,
+     "datasets_among_fetched_cells": 79,
+     "datasets_in_hca_download_stats": 133,
+     "donors_among_fetched_cells": 1335,
+     "tissue_general_top5": {
+      "blood": 3422,
+      "lymph node": 435,
+      "liver": 371,
+      "lung": 305,
+      "eye": 79
+     },
+     "assay_top5": {
+      "10x 3' v2": 2249,
+      "10x 3' v3": 1289,
+      "10x 5' v2": 470,
+      "ScaleBio single cell RNA sequencing": 449,
+      "10x 5' transcription profiling": 217
+     },
+     "is_primary_data_all_true": true,
+     "any_tabula_sapiens_dataset": false,
+     "sample_drawn": true,
+     "filters": {
+      "census_cells_matching_the_value_filter": 727436,
+      "after_adult_filter": 541903,
+      "tabula_sapiens_cells_removed": 14231,
+      "after_tabula_sapiens_exclusion": 527672,
+      "subsampled_to": 5000
+     },
+     "obs_query": {
+      "value_filter": "cell_type == 'natural killer cell' and is_primary_data == True and disease == 'normal'",
+      "rows": 727436,
+      "default_index_is_0_to_n_minus_1": true,
+      "rows_where_row_position_equals_soma_joinid": 0,
+      "soma_joinid_min": 13949,
+      "soma_joinid_max": 156208849,
+      "soma_joinid_ascending": true
+     },
+     "fetch": {
+      "requested": 5000,
+      "returned": 5000,
+      "returned_ids_equal_requested_in_order": true,
+      "soma_joinid_min": 300184,
+      "soma_joinid_max": 150339044,
+      "X_name": "raw (the library default; the script passes none)",
+      "seconds": 1713.2
+     },
+     "counts_check": {
+      "stored_nonzero_values": 6576951,
+      "noninteger_nonzero_values": 0,
+      "share_integer_of_stored_nonzero": 1.0,
+      "maximum": 92101.0,
+      "is_counts_by_rule": true
+     }
+    },
+    "neutrophil": {
+     "cells_fetched": 5000,
+     "fetched_cells_with_the_requested_cell_type": 5000,
+     "all_carry_the_requested_cell_type": true,
+     "cells_in_hca_download_stats": 5000,
+     "equal_to_hca_download_stats": true,
+     "datasets_among_fetched_cells": 20,
+     "datasets_in_hca_download_stats": 17,
+     "donors_among_fetched_cells": 142,
+     "tissue_general_top5": {
+      "liver": 2463,
+      "bone marrow": 624,
+      "respiratory system": 508,
+      "lung": 414,
+      "spleen": 227
+     },
+     "assay_top5": {
+      "10x 3' v3": 1546,
+      "BD Rhapsody Whole Transcriptome Analysis": 1524,
+      "microwell-seq": 1336,
+      "10x 3' v2": 444,
+      "Seq-Well": 102
+     },
+     "is_primary_data_all_true": true,
+     "any_tabula_sapiens_dataset": false,
+     "sample_drawn": true,
+     "filters": {
+      "census_cells_matching_the_value_filter": 122079,
+      "after_adult_filter": 105531,
+      "tabula_sapiens_cells_removed": 69539,
+      "after_tabula_sapiens_exclusion": 35992,
+      "subsampled_to": 5000
+     },
+     "obs_query": {
+      "value_filter": "cell_type == 'neutrophil' and is_primary_data == True and disease == 'normal'",
+      "rows": 122079,
+      "default_index_is_0_to_n_minus_1": true,
+      "rows_where_row_position_equals_soma_joinid": 0,
+      "soma_joinid_min": 2737688,
+      "soma_joinid_max": 156208859,
+      "soma_joinid_ascending": true
+     },
+     "fetch": {
+      "requested": 5000,
+      "returned": 5000,
+      "returned_ids_equal_requested_in_order": true,
+      "soma_joinid_min": 3157009,
+      "soma_joinid_max": 124946625,
+      "X_name": "raw (the library default; the script passes none)",
+      "seconds": 374.4
+     },
+     "counts_check": {
+      "stored_nonzero_values": 3340474,
+      "noninteger_nonzero_values": 0,
+      "share_integer_of_stored_nonzero": 1.0,
+      "maximum": 20557.0,
+      "is_counts_by_rule": true
+     }
+    },
+    "pancreatic acinar cell": {
+     "cells_fetched": 5000,
+     "fetched_cells_with_the_requested_cell_type": 5000,
+     "all_carry_the_requested_cell_type": true,
+     "cells_in_hca_download_stats": 5000,
+     "equal_to_hca_download_stats": true,
+     "datasets_among_fetched_cells": 4,
+     "datasets_in_hca_download_stats": 30,
+     "donors_among_fetched_cells": 35,
+     "tissue_general_top5": {
+      "pancreas": 5000
+     },
+     "assay_top5": {
+      "10x 3' v2": 4744,
+      "10x 3' v3": 236,
+      "CEL-seq2": 20
+     },
+     "is_primary_data_all_true": true,
+     "any_tabula_sapiens_dataset": false,
+     "sample_drawn": true,
+     "filters": {
+      "census_cells_matching_the_value_filter": 80164,
+      "after_adult_filter": 72688,
+      "tabula_sapiens_cells_removed": 5482,
+      "after_tabula_sapiens_exclusion": 67206,
+      "subsampled_to": 5000
+     },
+     "obs_query": {
+      "value_filter": "cell_type == 'pancreatic acinar cell' and is_primary_data == True and disease == 'normal'",
+      "rows": 80164,
+      "default_index_is_0_to_n_minus_1": true,
+      "rows_where_row_position_equals_soma_joinid": 0,
+      "soma_joinid_min": 467953,
+      "soma_joinid_max": 156158582,
+      "soma_joinid_ascending": true
+     },
+     "fetch": {
+      "requested": 5000,
+      "returned": 5000,
+      "returned_ids_equal_requested_in_order": true,
+      "soma_joinid_min": 467954,
+      "soma_joinid_max": 79774181,
+      "X_name": "raw (the library default; the script passes none)",
+      "seconds": 162.0
+     },
+     "counts_check": {
+      "stored_nonzero_values": 4177922,
+      "noninteger_nonzero_values": 0,
+      "share_integer_of_stored_nonzero": 1.0,
+      "maximum": 34195.0,
+      "is_counts_by_rule": true
+     }
+    },
+    "pancreatic ductal cell": {
+     "cells_fetched": 5000,
+     "fetched_cells_with_the_requested_cell_type": 5000,
+     "all_carry_the_requested_cell_type": true,
+     "cells_in_hca_download_stats": 5000,
+     "equal_to_hca_download_stats": true,
+     "datasets_among_fetched_cells": 5,
+     "datasets_in_hca_download_stats": 11,
+     "donors_among_fetched_cells": 42,
+     "tissue_general_top5": {
+      "pancreas": 5000
+     },
+     "assay_top5": {
+      "10x 3' v2": 4084,
+      "10x 3' v3": 813,
+      "Smart-seq2": 52,
+      "CEL-seq2": 51
+     },
+     "is_primary_data_all_true": true,
+     "any_tabula_sapiens_dataset": false,
+     "sample_drawn": true,
+     "filters": {
+      "census_cells_matching_the_value_filter": 44958,
+      "after_adult_filter": 28355,
+      "tabula_sapiens_cells_removed": 2721,
+      "after_tabula_sapiens_exclusion": 25634,
+      "subsampled_to": 5000
+     },
+     "obs_query": {
+      "value_filter": "cell_type == 'pancreatic ductal cell' and is_primary_data == True and disease == 'normal'",
+      "rows": 44958,
+      "default_index_is_0_to_n_minus_1": true,
+      "rows_where_row_position_equals_soma_joinid": 0,
+      "soma_joinid_min": 186561,
+      "soma_joinid_max": 156129063,
+      "soma_joinid_ascending": true
+     },
+     "fetch": {
+      "requested": 5000,
+      "returned": 5000,
+      "returned_ids_equal_requested_in_order": true,
+      "soma_joinid_min": 186642,
+      "soma_joinid_max": 79774481,
+      "X_name": "raw (the library default; the script passes none)",
+      "seconds": 394.2
+     },
+     "counts_check": {
+      "stored_nonzero_values": 8306023,
+      "noninteger_nonzero_values": 0,
+      "share_integer_of_stored_nonzero": 1.0,
+      "maximum": 33755.0,
+      "is_counts_by_rule": true
+     }
+    },
+    "smooth muscle cell": {
+     "cells_fetched": 5000,
+     "fetched_cells_with_the_requested_cell_type": 5000,
+     "all_carry_the_requested_cell_type": true,
+     "cells_in_hca_download_stats": 5000,
+     "equal_to_hca_download_stats": true,
+     "datasets_among_fetched_cells": 32,
+     "datasets_in_hca_download_stats": 33,
+     "donors_among_fetched_cells": 307,
+     "tissue_general_top5": {
+      "musculature": 777,
+      "heart": 757,
+      "fallopian tube": 740,
+      "uterus": 700,
+      "adipose tissue": 485
+     },
+     "assay_top5": {
+      "10x 3' v3": 2365,
+      "microwell-seq": 1605,
+      "10x 3' v2": 637,
+      "10x 5' v1": 249,
+      "10x multiome": 97
+     },
+     "is_primary_data_all_true": true,
+     "any_tabula_sapiens_dataset": false,
+     "sample_drawn": true,
+     "filters": {
+      "census_cells_matching_the_value_filter": 149741,
+      "after_adult_filter": 80348,
+      "tabula_sapiens_cells_removed": 18425,
+      "after_tabula_sapiens_exclusion": 61923,
+      "subsampled_to": 5000
+     },
+     "obs_query": {
+      "value_filter": "cell_type == 'smooth muscle cell' and is_primary_data == True and disease == 'normal'",
+      "rows": 149741,
+      "default_index_is_0_to_n_minus_1": true,
+      "rows_where_row_position_equals_soma_joinid": 0,
+      "soma_joinid_min": 1300478,
+      "soma_joinid_max": 156208906,
+      "soma_joinid_ascending": true
+     },
+     "fetch": {
+      "requested": 5000,
+      "returned": 5000,
+      "returned_ids_equal_requested_in_order": true,
+      "soma_joinid_min": 1300478,
+      "soma_joinid_max": 151886864,
+      "X_name": "raw (the library default; the script passes none)",
+      "seconds": 1093.9
+     },
+     "counts_check": {
+      "stored_nonzero_values": 6615002,
+      "noninteger_nonzero_values": 0,
+      "share_integer_of_stored_nonzero": 1.0,
+      "maximum": 4129.0,
+      "is_counts_by_rule": true
+     }
+    },
+    "stromal cell": {
+     "cells_fetched": 5000,
+     "fetched_cells_with_the_requested_cell_type": 5000,
+     "all_carry_the_requested_cell_type": true,
+     "cells_in_hca_download_stats": 5000,
+     "equal_to_hca_download_stats": true,
+     "datasets_among_fetched_cells": 9,
+     "datasets_in_hca_download_stats": 51,
+     "donors_among_fetched_cells": 68,
+     "tissue_general_top5": {
+      "fallopian tube": 2291,
+      "ovary": 2092,
+      "omentum": 182,
+      "stomach": 133,
+      "lung": 105
+     },
+     "assay_top5": {
+      "10x 3' v3": 4319,
+      "microwell-seq": 476,
+      "Drop-seq": 197,
+      "10x 3' v2": 7,
+      "10x 5' v1": 1
+     },
+     "is_primary_data_all_true": true,
+     "any_tabula_sapiens_dataset": false,
+     "sample_drawn": true,
+     "filters": {
+      "census_cells_matching_the_value_filter": 488551,
+      "after_adult_filter": 136733,
+      "tabula_sapiens_cells_removed": 3458,
+      "after_tabula_sapiens_exclusion": 133275,
+      "subsampled_to": 5000
+     },
+     "obs_query": {
+      "value_filter": "cell_type == 'stromal cell' and is_primary_data == True and disease == 'normal'",
+      "rows": 488551,
+      "default_index_is_0_to_n_minus_1": true,
+      "rows_where_row_position_equals_soma_joinid": 0,
+      "soma_joinid_min": 3209290,
+      "soma_joinid_max": 156086970,
+      "soma_joinid_ascending": true
+     },
+     "fetch": {
+      "requested": 5000,
+      "returned": 5000,
+      "returned_ids_equal_requested_in_order": true,
+      "soma_joinid_min": 4752482,
+      "soma_joinid_max": 142940051,
+      "X_name": "raw (the library default; the script passes none)",
+      "seconds": 472.7
+     },
+     "counts_check": {
+      "stored_nonzero_values": 7466324,
+      "noninteger_nonzero_values": 0,
+      "share_integer_of_stored_nonzero": 1.0,
+      "maximum": 2970.0,
+      "is_counts_by_rule": true
+     }
+    }
+   }
+  }
+ },
+ "overlap": {
+  "datasets_set1": 3,
+  "datasets_set2_six_types": 203,
+  "datasets_in_both": [
+   "01ad3cd7-3929-4654-84c0-6db05bd5fd59",
+   "61af564d-e5ea-4d34-a0f3-2668a00db376",
+   "76af615b-12fe-4ebb-b8c6-239ad29e26e3"
+  ],
+  "datasets_in_both_detail": {
+   "01ad3cd7-3929-4654-84c0-6db05bd5fd59": {
+    "collection": "Type I interferon autoantibodies are associated with systemic immune alterations in patients with COVID-19",
+    "title": "Type I interferon autoantibodies are associated with systemic immune alterations in patients with COVID-19",
+    "set1_cells": 6000,
+    "set2_cells": 844,
+    "set1_types": [
+     "B cell",
+     "CD4-positive, alpha-beta T cell",
+     "CD8-positive, alpha-beta T cell"
+    ],
+    "set2_types": [
+     "B cell",
+     "CD4-positive, alpha-beta T cell",
+     "CD8-positive, alpha-beta T cell"
+    ]
+   },
+   "61af564d-e5ea-4d34-a0f3-2668a00db376": {
+    "collection": "Single-nucleus chromatin accessibility and transcriptomic map of breast tissues of women of diverse genetic ancestry",
+    "title": "snRNA-seq analyses of breast tissues of healthy women of diverse genetic ancestry",
+    "set1_cells": 3640,
+    "set2_cells": 139,
+    "set1_types": [
+     "endothelial cell",
+     "macrophage"
+    ],
+    "set2_types": [
+     "endothelial cell",
+     "macrophage"
+    ]
+   },
+   "76af615b-12fe-4ebb-b8c6-239ad29e26e3": {
+    "collection": "Single-cell and spatial transcriptomics characterisation of the immunological landscape in the healthy and PSC human liver",
+    "title": "Hepatocyte-2 cells from human healthy donor liver samples",
+    "set1_cells": 2000,
+    "set2_cells": 2220,
+    "set1_types": [
+     "hepatocyte"
+    ],
+    "set2_types": [
+     "hepatocyte"
+    ]
+   }
+  },
+  "cells_set1": 11640,
+  "cells_set2_six_types": 40358,
+  "cells_in_both_soma_joinid": 2162,
+  "cells_in_both_per_type": {
+   "B cell": 34,
+   "CD4-positive, alpha-beta T cell": 26,
+   "CD8-positive, alpha-beta T cell": 36,
+   "endothelial cell": 47,
+   "hepatocyte": 2000,
+   "macrophage": 19
+  },
+  "cells_of_set2_among_all_cells_eligible_for_set1": 3203,
+  "cells_of_set2_among_all_cells_eligible_for_set1_per_type": {
+   "B cell": 154,
+   "CD4-positive, alpha-beta T cell": 267,
+   "CD8-positive, alpha-beta T cell": 423,
+   "endothelial cell": 120,
+   "hepatocyte": 2220,
+   "macrophage": 19
+  },
+  "set2_cells_all_23_types_also_in_set1": 2162,
+  "donor_pairs_in_both": 50,
+  "set1_cells_in_set2_datasets": 11640,
+  "set2_cells_in_set1_datasets": 3203
+ },
+ "andrews_collection_note": {
+  "collection_id": "0c8a364b-97b5-4cc8-a593-23c38c6f0ac5",
+  "set1_cells_from_it": 2000,
+  "set2_six_type_cells_from_it": 2846,
+  "set1_per_type": {
+   "B cell": 0,
+   "CD4-positive, alpha-beta T cell": 0,
+   "CD8-positive, alpha-beta T cell": 0,
+   "endothelial cell": 0,
+   "hepatocyte": 2000,
+   "macrophage": 0
+  },
+  "set2_per_type": {
+   "B cell": 9,
+   "CD4-positive, alpha-beta T cell": 34,
+   "CD8-positive, alpha-beta T cell": 73,
+   "endothelial cell": 0,
+   "hepatocyte": 2709,
+   "macrophage": 21
+  }
+ },
+ "inputs_sha256": {
+  "scripts/09_negative_control_v2.py": "d84a81b077a5fd515bb9fa97c70e93945d11f21ec04334417f570d52da34f285",
+  "output/phase2/negative_control_v2/source_datasets.json": "30621a11588f52cb49cd163ce9dbd52d4267942a30c08166a8758a0b07b3691d"
+ },
+ "runtime_seconds": 245.6
+}

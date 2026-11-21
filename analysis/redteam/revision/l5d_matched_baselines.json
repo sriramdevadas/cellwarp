@@ -1,0 +1,370 @@
+{
+ "lookup": "L5(d)",
+ "script": "analysis/redteam/revision/l5d_matched_baselines.py",
+ "date": "2026-11-20 22:26:33 EST",
+ "primary_centroids": {
+  "types": 35,
+  "genes": 16959
+ },
+ "all_six_type_sets_equal_the_deposited_ones": true,
+ "all_six_baselines_equal_the_stored_ones_to_1e-9": true,
+ "all_six_baselines_round_to_the_s1_text_values": true,
+ "largest_baseline_difference_from_stored": 0.0,
+ "differences_deposited": {
+  "Sun2023": 0.11759,
+  "PanSci": 0.107345,
+  "CellHint": 0.0172,
+  "pan-Census": 0.38246,
+  "Andrews": 0.473617,
+  "MCA x HCA": 0.460513
+ },
+ "differences_now": {
+  "Sun2023": 0.11759,
+  "PanSci": 0.107345,
+  "CellHint": 0.0172,
+  "pan-Census": 0.383046,
+  "Andrews": 0.332342,
+  "MCA x HCA": 0.190118
+ },
+ "single_source_range_now": [
+  0.0172,
+  0.11759
+ ],
+ "other_three_range_now": [
+  0.190118,
+  0.383046
+ ],
+ "other_three_range_deposited": [
+  0.38246,
+  0.473617
+ ],
+ "detail": {
+  "Sun2023": {
+   "types": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "T cell",
+    "endothelial cell",
+    "epithelial cell",
+    "fibroblast",
+    "granulocyte",
+    "hepatocyte",
+    "macrophage",
+    "monocyte",
+    "myeloid dendritic cell",
+    "natural killer cell",
+    "plasma cell",
+    "smooth muscle cell"
+   ],
+   "baseline": {
+    "n": 15,
+    "k": 17,
+    "obs": 27.916881972770046,
+    "null_median": 64.03880784659523,
+    "obs_null": 0.43593694060709015,
+    "p": 9.999000099990002e-05
+   },
+   "stored_baseline": {
+    "n": 15,
+    "k": 17,
+    "obs": 27.916881972770046,
+    "null_median": 64.03880784659523,
+    "obs_null": 0.43593694060709015,
+    "p": 9.999000099990002e-05,
+    "cumvar": 0.9553034572848996
+   },
+   "stored_deficit": 0.11758984569733072,
+   "replication_types_all": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "T cell",
+    "endothelial cell",
+    "epithelial cell",
+    "fibroblast",
+    "granulocyte",
+    "hepatocyte",
+    "macrophage",
+    "monocyte",
+    "myeloid dendritic cell",
+    "natural killer cell",
+    "plasma cell",
+    "smooth muscle cell"
+   ]
+  },
+  "PanSci": {
+   "types": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "T cell",
+    "endothelial cell",
+    "epithelial cell",
+    "fibroblast",
+    "granulocyte",
+    "hepatocyte",
+    "large intestine goblet cell",
+    "macrophage",
+    "monocyte",
+    "myeloid dendritic cell",
+    "myeloid leukocyte",
+    "plasma cell",
+    "smooth muscle cell"
+   ],
+   "baseline": {
+    "n": 16,
+    "k": 17,
+    "obs": 30.324452478388256,
+    "null_median": 68.21907552762778,
+    "obs_null": 0.4445157346951627,
+    "p": 9.999000099990002e-05
+   },
+   "stored_baseline": {
+    "n": 16,
+    "k": 17,
+    "obs": 30.324452478388256,
+    "null_median": 68.21907552762778,
+    "obs_null": 0.4445157346951627,
+    "p": 9.999000099990002e-05,
+    "cumvar": 0.9506896222051299
+   },
+   "stored_deficit": 0.1073446227117062,
+   "replication_types_all": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "T cell",
+    "endothelial cell",
+    "epithelial cell",
+    "fibroblast",
+    "granulocyte",
+    "hepatocyte",
+    "large intestine goblet cell",
+    "macrophage",
+    "monocyte",
+    "myeloid dendritic cell",
+    "myeloid leukocyte",
+    "plasma cell",
+    "smooth muscle cell"
+   ]
+  },
+  "CellHint": {
+   "types": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "T cell",
+    "endothelial cell",
+    "epithelial cell",
+    "fibroblast",
+    "hepatocyte",
+    "macrophage",
+    "monocyte",
+    "myeloid dendritic cell",
+    "natural killer cell",
+    "neutrophil",
+    "plasma cell",
+    "smooth muscle cell"
+   ],
+   "baseline": {
+    "n": 15,
+    "k": 17,
+    "obs": 28.757471677874324,
+    "null_median": 66.83093667162791,
+    "obs_null": 0.43030179001041724,
+    "p": 9.999000099990002e-05
+   },
+   "stored_baseline": {
+    "n": 15,
+    "k": 17,
+    "obs": 28.757471677874324,
+    "null_median": 66.83093667162791,
+    "obs_null": 0.43030179001041724,
+    "p": 9.999000099990002e-05,
+    "cumvar": 0.956690182385028
+   },
+   "stored_deficit": 0.017199843055910324,
+   "replication_types_all": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "T cell",
+    "endothelial cell",
+    "epithelial cell",
+    "fibroblast",
+    "hepatocyte",
+    "macrophage",
+    "monocyte",
+    "myeloid dendritic cell",
+    "natural killer cell",
+    "neutrophil",
+    "plasma cell",
+    "smooth muscle cell"
+   ]
+  },
+  "pan-Census": {
+   "types": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "T cell",
+    "basal cell",
+    "endothelial cell",
+    "epithelial cell",
+    "fibroblast",
+    "fibroblast of cardiac tissue",
+    "granulocyte",
+    "hepatocyte",
+    "macrophage",
+    "mature NK T cell",
+    "mesenchymal stem cell",
+    "monocyte",
+    "myeloid leukocyte",
+    "natural killer cell",
+    "neutrophil",
+    "pancreatic ductal cell",
+    "plasma cell",
+    "smooth muscle cell",
+    "stromal cell"
+   ],
+   "baseline": {
+    "n": 22,
+    "k": 23,
+    "obs": 38.14430122511927,
+    "null_median": 88.95425101993877,
+    "obs_null": 0.4288080759239867,
+    "p": 9.999000099990002e-05
+   },
+   "stored_baseline": {
+    "n": 22,
+    "k": 23,
+    "obs": 38.14430122511927,
+    "null_median": 88.95425101993877,
+    "obs_null": 0.4288080759239867,
+    "p": 9.999000099990002e-05,
+    "cumvar": 0.9555200880502693
+   },
+   "stored_deficit": 0.3824602427855221,
+   "replication_types_all": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "T cell",
+    "basal cell",
+    "endothelial cell",
+    "epithelial cell",
+    "fibroblast",
+    "fibroblast of cardiac tissue",
+    "granulocyte",
+    "hepatocyte",
+    "macrophage",
+    "mature NK T cell",
+    "mesenchymal stem cell",
+    "monocyte",
+    "myeloid leukocyte",
+    "natural killer cell",
+    "neutrophil",
+    "pancreatic ductal cell",
+    "plasma cell",
+    "smooth muscle cell",
+    "stromal cell"
+   ]
+  },
+  "Andrews": {
+   "types": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "endothelial cell",
+    "hepatocyte",
+    "macrophage"
+   ],
+   "baseline": {
+    "n": 6,
+    "k": 7,
+    "obs": 12.716276716222414,
+    "null_median": 39.328579101853414,
+    "obs_null": 0.3233342522568567,
+    "p": 0.0034996500349965005
+   },
+   "stored_baseline": {
+    "n": 6,
+    "k": 7,
+    "obs": 12.716276716222414,
+    "null_median": 39.328579101853414,
+    "obs_null": 0.3233342522568567,
+    "p": 0.0034996500349965005,
+    "cumvar": 0.9593981831712508
+   },
+   "stored_deficit": 0.4736168756654024,
+   "replication_types_all": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "endothelial cell",
+    "hepatocyte",
+    "macrophage"
+   ]
+  },
+  "MCA x HCA": {
+   "types": [
+    "B cell",
+    "CD8-positive, alpha-beta T cell",
+    "endothelial cell",
+    "enterocyte of epithelium of large intestine",
+    "epithelial cell",
+    "hematopoietic precursor cell",
+    "luminal epithelial cell of mammary gland",
+    "macrophage",
+    "mesenchymal stem cell",
+    "monocyte",
+    "myeloid dendritic cell",
+    "natural killer cell",
+    "neutrophil",
+    "pancreatic acinar cell",
+    "pancreatic ductal cell",
+    "smooth muscle cell",
+    "stromal cell"
+   ],
+   "baseline": {
+    "n": 17,
+    "k": 21,
+    "obs": 37.703151709242306,
+    "null_median": 69.49370645475398,
+    "obs_null": 0.5425405210440186,
+    "p": 9.999000099990002e-05
+   },
+   "stored_baseline": {
+    "n": 17,
+    "k": 21,
+    "obs": 37.703151709242306,
+    "null_median": 69.49370645475398,
+    "obs_null": 0.5425405210440186,
+    "p": 9.999000099990002e-05,
+    "cumvar": 0.9569315166721926
+   },
+   "stored_deficit": 0.4605128062255679,
+   "replication_types_all": [
+    "B cell",
+    "CD8-positive, alpha-beta T cell",
+    "endothelial cell",
+    "enterocyte of epithelium of large intestine",
+    "epithelial cell",
+    "hematopoietic precursor cell",
+    "luminal epithelial cell of mammary gland",
+    "macrophage",
+    "mesenchymal stem cell",
+    "monocyte",
+    "myeloid dendritic cell",
+    "natural killer cell",
+    "neutrophil",
+    "pancreatic acinar cell",
+    "pancreatic ductal cell",
+    "smooth muscle cell",
+    "stromal cell"
+   ]
+  }
+ },
+ "runtime_seconds": 3.0
+}

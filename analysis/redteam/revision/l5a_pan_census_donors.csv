@@ -1,0 +1,335 @@
+read_order,species,dataset_id,dataset_title,donor_id,disease,used_cells
+mouse 1,Mus musculus,7b6bab5a-f9c4-4a56-9ed4-3b9079b14867,Mouse -- all cells,mm_donors_A.B,normal,3578
+mouse 1,Mus musculus,7b6bab5a-f9c4-4a56-9ed4-3b9079b14867,Mouse -- all cells,mm_donors_BB.CC,normal,1222
+mouse 1,Mus musculus,7b6bab5a-f9c4-4a56-9ed4-3b9079b14867,Mouse -- all cells,mm_donors_E.F,normal,4777
+mouse 1,Mus musculus,7b6bab5a-f9c4-4a56-9ed4-3b9079b14867,Mouse -- all cells,mm_donors_EE.FF,normal,386
+mouse 1,Mus musculus,7b6bab5a-f9c4-4a56-9ed4-3b9079b14867,Mouse -- all cells,mm_donors_I.J,normal,4100
+mouse 1,Mus musculus,7b6bab5a-f9c4-4a56-9ed4-3b9079b14867,Mouse -- all cells,mm_donors_II.JJ,normal,324
+mouse 1,Mus musculus,7b6bab5a-f9c4-4a56-9ed4-3b9079b14867,Mouse -- all cells,mm_donors_L.M,normal,139
+mouse 1,Mus musculus,7b6bab5a-f9c4-4a56-9ed4-3b9079b14867,Mouse -- all cells,mm_donors_MM.NN,normal,120
+mouse 1,Mus musculus,7b6bab5a-f9c4-4a56-9ed4-3b9079b14867,Mouse -- all cells,mm_donors_P.Q,normal,85
+mouse 1,Mus musculus,7b6bab5a-f9c4-4a56-9ed4-3b9079b14867,Mouse -- all cells,mm_donors_T.U,normal,1817
+mouse 1,Mus musculus,7b6bab5a-f9c4-4a56-9ed4-3b9079b14867,Mouse -- all cells,mm_donors_Y.Z,normal,749
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,16 months WT Whole Brain,normal,134
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,"Brain, Young",normal,1
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,"Brain, old, CD13+",normal,11
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,"Brain, old, CD31+",normal,6
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,"Brain, young, CD13+",normal,10
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,"Control Whole Brain + dura, Ctrl_PBS_12h_K72",normal,407
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,E15.5,normal,667
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,E17.5,normal,676
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,Meninges Old 1,normal,616
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,Meninges Old 2,normal,605
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,Meninges Young 1,normal,78
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,Meninges Young 2,normal,204
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,"Meninges, Old",normal,24
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,"Meninges, Young",normal,22
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,"Meninges, old, CD13+",normal,118
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,"Meninges, old, CD31+",normal,3
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,"Meninges, young, CD13+",normal,273
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,"Meninges, young, CD31+",normal,6
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,"Myeloid cells, A647",normal,7
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,"Myeloid cells, DN",normal,20
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,"Myeloid cells, DP",normal,1
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,"Tcells, Old",normal,699
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,"Tcells, Young",normal,241
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,WT Whole Brain,normal,2
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,WT choroid plexus,normal,4
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,WT dura,normal,6
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,bm_old_1,normal,374
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,bm_old_2,normal,391
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,bm_old_3,normal,439
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,bm_young_1,normal,249
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,bm_young_2,normal,317
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,bm_young_3,normal,235
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,dura2,normal,203
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,dura_old_1,normal,152
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,dura_old_2,normal,135
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,dura_old_3,normal,269
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,dura_old_4,normal,205
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,dura_old_5,normal,247
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,dura_old_6,normal,248
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,dura_old_7,normal,358
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,dura_young_1,normal,133
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,dura_young_2,normal,103
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,dura_young_3,normal,127
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,dura_young_4,normal,58
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,dura_young_5,normal,89
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,dura_young_6,normal,170
+mouse 2,Mus musculus,58b01044-c5e5-4b0f-8a2d-6ebf951e01ff,A scRNA-seq atlas of immune cells at the CNS borders,dura_young_7,normal,157
+mouse 3,Mus musculus,4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670,mouse_limb_scRNAseq,10_e15_mid,normal,771
+mouse 3,Mus musculus,4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670,mouse_limb_scRNAseq,11_e15_dist,normal,308
+mouse 3,Mus musculus,4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670,mouse_limb_scRNAseq,12_e13,normal,81
+mouse 3,Mus musculus,4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670,mouse_limb_scRNAseq,13_e14,normal,153
+mouse 3,Mus musculus,4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670,mouse_limb_scRNAseq,1_e13_5,normal,68
+mouse 3,Mus musculus,4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670,mouse_limb_scRNAseq,3_e11,normal,80
+mouse 3,Mus musculus,4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670,mouse_limb_scRNAseq,4_e12,normal,26
+mouse 3,Mus musculus,4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670,mouse_limb_scRNAseq,5_e13,normal,59
+mouse 3,Mus musculus,4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670,mouse_limb_scRNAseq,6_e15,normal,436
+mouse 3,Mus musculus,4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670,mouse_limb_scRNAseq,7_e10_5,normal,4
+mouse 3,Mus musculus,4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670,mouse_limb_scRNAseq,8_e15_whole,normal,312
+mouse 3,Mus musculus,4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670,mouse_limb_scRNAseq,9_e15_prox,normal,629
+mouse 3,Mus musculus,4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670,mouse_limb_scRNAseq,GSM4227224,normal,94
+mouse 3,Mus musculus,4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670,mouse_limb_scRNAseq,GSM4227225,normal,102
+mouse 3,Mus musculus,4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670,mouse_limb_scRNAseq,GSM4227226,normal,66
+mouse 3,Mus musculus,4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670,mouse_limb_scRNAseq,GSM4227227,normal,168
+mouse 3,Mus musculus,4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670,mouse_limb_scRNAseq,GSM4498677,normal,273
+mouse 3,Mus musculus,4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670,mouse_limb_scRNAseq,GSM4498678,normal,294
+mouse 3,Mus musculus,4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670,mouse_limb_scRNAseq,WSSS_THYst9807808,normal,23
+mouse 3,Mus musculus,4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670,mouse_limb_scRNAseq,WSSS_THYst9807809,normal,14
+mouse 3,Mus musculus,4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670,mouse_limb_scRNAseq,WSSS_THYst9807810,normal,20
+mouse 3,Mus musculus,4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670,mouse_limb_scRNAseq,WSSS_THYst9807811,normal,25
+mouse 3,Mus musculus,4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670,mouse_limb_scRNAseq,WSSS_THYst9807812,normal,22
+mouse 3,Mus musculus,4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670,mouse_limb_scRNAseq,WSSS_THYst9807813,normal,24
+mouse 3,Mus musculus,4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670,mouse_limb_scRNAseq,WSSS_THYst9807814,normal,24
+mouse 3,Mus musculus,4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670,mouse_limb_scRNAseq,WSSS_THYst9807815,normal,56
+mouse 3,Mus musculus,4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670,mouse_limb_scRNAseq,WSSS_THYst9807816,normal,33
+mouse 3,Mus musculus,4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670,mouse_limb_scRNAseq,WSSS_THYst9807817,normal,36
+mouse 3,Mus musculus,4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670,mouse_limb_scRNAseq,WSSS_THYst9807818,normal,37
+mouse 3,Mus musculus,4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670,mouse_limb_scRNAseq,WSSS_THYst9807819,normal,23
+mouse 3,Mus musculus,4c4cfb38-c2af-4524-8ef8-bbcf1b6e2670,mouse_limb_scRNAseq,WSSS_THYst9807820,normal,99
+mouse 4,Mus musculus,a2da8d7b-54a8-47d1-a0d3-aafcd0535f00,A Single-Cell Atlas of Mouse White Adipose Tissue,HFD01,normal,133
+mouse 4,Mus musculus,a2da8d7b-54a8-47d1-a0d3-aafcd0535f00,A Single-Cell Atlas of Mouse White Adipose Tissue,HFD02,normal,118
+mouse 4,Mus musculus,a2da8d7b-54a8-47d1-a0d3-aafcd0535f00,A Single-Cell Atlas of Mouse White Adipose Tissue,HFD03,normal,117
+mouse 4,Mus musculus,a2da8d7b-54a8-47d1-a0d3-aafcd0535f00,A Single-Cell Atlas of Mouse White Adipose Tissue,HFD04,normal,150
+mouse 4,Mus musculus,a2da8d7b-54a8-47d1-a0d3-aafcd0535f00,A Single-Cell Atlas of Mouse White Adipose Tissue,HFD05,normal,33
+mouse 4,Mus musculus,a2da8d7b-54a8-47d1-a0d3-aafcd0535f00,A Single-Cell Atlas of Mouse White Adipose Tissue,HFD06.F,normal,70
+mouse 4,Mus musculus,a2da8d7b-54a8-47d1-a0d3-aafcd0535f00,A Single-Cell Atlas of Mouse White Adipose Tissue,HFD07.F,normal,106
+mouse 4,Mus musculus,a2da8d7b-54a8-47d1-a0d3-aafcd0535f00,A Single-Cell Atlas of Mouse White Adipose Tissue,NCD01.F,normal,24
+mouse 4,Mus musculus,a2da8d7b-54a8-47d1-a0d3-aafcd0535f00,A Single-Cell Atlas of Mouse White Adipose Tissue,NCD02.F,normal,51
+mouse 4,Mus musculus,a2da8d7b-54a8-47d1-a0d3-aafcd0535f00,A Single-Cell Atlas of Mouse White Adipose Tissue,NCD06,normal,207
+mouse 4,Mus musculus,a2da8d7b-54a8-47d1-a0d3-aafcd0535f00,A Single-Cell Atlas of Mouse White Adipose Tissue,NCD07,normal,25
+mouse 4,Mus musculus,a2da8d7b-54a8-47d1-a0d3-aafcd0535f00,A Single-Cell Atlas of Mouse White Adipose Tissue,NCD08,normal,16
+mouse 4,Mus musculus,a2da8d7b-54a8-47d1-a0d3-aafcd0535f00,A Single-Cell Atlas of Mouse White Adipose Tissue,NCD09,normal,147
+mouse 4,Mus musculus,a2da8d7b-54a8-47d1-a0d3-aafcd0535f00,A Single-Cell Atlas of Mouse White Adipose Tissue,NCD10,normal,349
+mouse 5,Mus musculus,731e0ae7-e600-470f-a6dc-8c35c28d6c3d,Mouse perinatal heart maturation scRNA-seq,HeartMat_E14.5_r1,normal,51
+mouse 5,Mus musculus,731e0ae7-e600-470f-a6dc-8c35c28d6c3d,Mouse perinatal heart maturation scRNA-seq,HeartMat_E14.5_r2,normal,59
+mouse 5,Mus musculus,731e0ae7-e600-470f-a6dc-8c35c28d6c3d,Mouse perinatal heart maturation scRNA-seq,HeartMat_E14.5_r3,normal,32
+mouse 5,Mus musculus,731e0ae7-e600-470f-a6dc-8c35c28d6c3d,Mouse perinatal heart maturation scRNA-seq,HeartMat_E14.5_r4,normal,3
+mouse 5,Mus musculus,731e0ae7-e600-470f-a6dc-8c35c28d6c3d,Mouse perinatal heart maturation scRNA-seq,HeartMat_E14.5_r5,normal,12
+mouse 5,Mus musculus,731e0ae7-e600-470f-a6dc-8c35c28d6c3d,Mouse perinatal heart maturation scRNA-seq,HeartMat_E14.5_r6,normal,12
+mouse 5,Mus musculus,731e0ae7-e600-470f-a6dc-8c35c28d6c3d,Mouse perinatal heart maturation scRNA-seq,HeartMat_E16.5_r1,normal,40
+mouse 5,Mus musculus,731e0ae7-e600-470f-a6dc-8c35c28d6c3d,Mouse perinatal heart maturation scRNA-seq,HeartMat_E16.5_r2,normal,22
+mouse 5,Mus musculus,731e0ae7-e600-470f-a6dc-8c35c28d6c3d,Mouse perinatal heart maturation scRNA-seq,HeartMat_E16.5_r3,normal,28
+mouse 5,Mus musculus,731e0ae7-e600-470f-a6dc-8c35c28d6c3d,Mouse perinatal heart maturation scRNA-seq,HeartMat_E16.5_r4,normal,56
+mouse 5,Mus musculus,731e0ae7-e600-470f-a6dc-8c35c28d6c3d,Mouse perinatal heart maturation scRNA-seq,HeartMat_E16.5_r5,normal,24
+mouse 5,Mus musculus,731e0ae7-e600-470f-a6dc-8c35c28d6c3d,Mouse perinatal heart maturation scRNA-seq,HeartMat_E16.5_r6,normal,39
+mouse 5,Mus musculus,731e0ae7-e600-470f-a6dc-8c35c28d6c3d,Mouse perinatal heart maturation scRNA-seq,HeartMat_E18.5_r1,normal,27
+mouse 5,Mus musculus,731e0ae7-e600-470f-a6dc-8c35c28d6c3d,Mouse perinatal heart maturation scRNA-seq,HeartMat_E18.5_r2,normal,45
+mouse 5,Mus musculus,731e0ae7-e600-470f-a6dc-8c35c28d6c3d,Mouse perinatal heart maturation scRNA-seq,HeartMat_E18.5_r3,normal,27
+mouse 5,Mus musculus,731e0ae7-e600-470f-a6dc-8c35c28d6c3d,Mouse perinatal heart maturation scRNA-seq,HeartMat_E18.5_r4,normal,30
+mouse 5,Mus musculus,731e0ae7-e600-470f-a6dc-8c35c28d6c3d,Mouse perinatal heart maturation scRNA-seq,HeartMat_E18.5_r5,normal,26
+mouse 5,Mus musculus,731e0ae7-e600-470f-a6dc-8c35c28d6c3d,Mouse perinatal heart maturation scRNA-seq,HeartMat_E18.5_r6,normal,41
+mouse 5,Mus musculus,731e0ae7-e600-470f-a6dc-8c35c28d6c3d,Mouse perinatal heart maturation scRNA-seq,HeartMat_P0_r1,normal,77
+mouse 5,Mus musculus,731e0ae7-e600-470f-a6dc-8c35c28d6c3d,Mouse perinatal heart maturation scRNA-seq,HeartMat_P0_r2,normal,52
+mouse 5,Mus musculus,731e0ae7-e600-470f-a6dc-8c35c28d6c3d,Mouse perinatal heart maturation scRNA-seq,HeartMat_P0_r3,normal,28
+mouse 5,Mus musculus,731e0ae7-e600-470f-a6dc-8c35c28d6c3d,Mouse perinatal heart maturation scRNA-seq,HeartMat_P0_r4,normal,35
+mouse 5,Mus musculus,731e0ae7-e600-470f-a6dc-8c35c28d6c3d,Mouse perinatal heart maturation scRNA-seq,HeartMat_P0_r5,normal,50
+mouse 5,Mus musculus,731e0ae7-e600-470f-a6dc-8c35c28d6c3d,Mouse perinatal heart maturation scRNA-seq,HeartMat_P0_r6,normal,51
+mouse 5,Mus musculus,731e0ae7-e600-470f-a6dc-8c35c28d6c3d,Mouse perinatal heart maturation scRNA-seq,HeartMat_P4_r1,normal,49
+mouse 5,Mus musculus,731e0ae7-e600-470f-a6dc-8c35c28d6c3d,Mouse perinatal heart maturation scRNA-seq,HeartMat_P4_r2,normal,111
+mouse 5,Mus musculus,731e0ae7-e600-470f-a6dc-8c35c28d6c3d,Mouse perinatal heart maturation scRNA-seq,HeartMat_P4_r3,normal,89
+mouse 5,Mus musculus,731e0ae7-e600-470f-a6dc-8c35c28d6c3d,Mouse perinatal heart maturation scRNA-seq,HeartMat_P4_r4,normal,77
+mouse 5,Mus musculus,731e0ae7-e600-470f-a6dc-8c35c28d6c3d,Mouse perinatal heart maturation scRNA-seq,HeartMat_P4_r5,normal,93
+mouse 5,Mus musculus,731e0ae7-e600-470f-a6dc-8c35c28d6c3d,Mouse perinatal heart maturation scRNA-seq,HeartMat_P4_r6,normal,115
+mouse 5,Mus musculus,731e0ae7-e600-470f-a6dc-8c35c28d6c3d,Mouse perinatal heart maturation scRNA-seq,HeartMat_P7_r1,normal,139
+mouse 5,Mus musculus,731e0ae7-e600-470f-a6dc-8c35c28d6c3d,Mouse perinatal heart maturation scRNA-seq,HeartMat_P7_r2,normal,89
+mouse 5,Mus musculus,731e0ae7-e600-470f-a6dc-8c35c28d6c3d,Mouse perinatal heart maturation scRNA-seq,HeartMat_P7_r3,normal,58
+mouse 5,Mus musculus,731e0ae7-e600-470f-a6dc-8c35c28d6c3d,Mouse perinatal heart maturation scRNA-seq,HeartMat_P7_r4,normal,114
+mouse 5,Mus musculus,731e0ae7-e600-470f-a6dc-8c35c28d6c3d,Mouse perinatal heart maturation scRNA-seq,HeartMat_P7_r5,normal,79
+mouse 5,Mus musculus,731e0ae7-e600-470f-a6dc-8c35c28d6c3d,Mouse perinatal heart maturation scRNA-seq,HeartMat_P7_r6,normal,120
+mouse 6,Mus musculus,047d57f2-4d14-45de-aa98-336c6f583750,Developmental single-cell atlas of the murine lung,pooled,normal,2000
+mouse 7,Mus musculus,6c6b4c47-096d-4084-97e7-714ee10c556c,Time-resolved single-cell analysis of Brca1 associated mammary tumourigenesis reveals aberrant differentiation of luminal progenitors,14.5dG_1,normal,86
+mouse 7,Mus musculus,6c6b4c47-096d-4084-97e7-714ee10c556c,Time-resolved single-cell analysis of Brca1 associated mammary tumourigenesis reveals aberrant differentiation of luminal progenitors,14.5dG_2,normal,67
+mouse 7,Mus musculus,6c6b4c47-096d-4084-97e7-714ee10c556c,Time-resolved single-cell analysis of Brca1 associated mammary tumourigenesis reveals aberrant differentiation of luminal progenitors,14.5dG_3,normal,85
+mouse 7,Mus musculus,6c6b4c47-096d-4084-97e7-714ee10c556c,Time-resolved single-cell analysis of Brca1 associated mammary tumourigenesis reveals aberrant differentiation of luminal progenitors,4.5dG_1,normal,10
+mouse 7,Mus musculus,6c6b4c47-096d-4084-97e7-714ee10c556c,Time-resolved single-cell analysis of Brca1 associated mammary tumourigenesis reveals aberrant differentiation of luminal progenitors,4.5dG_2,normal,30
+mouse 7,Mus musculus,6c6b4c47-096d-4084-97e7-714ee10c556c,Time-resolved single-cell analysis of Brca1 associated mammary tumourigenesis reveals aberrant differentiation of luminal progenitors,4.5dG_3,normal,36
+mouse 7,Mus musculus,6c6b4c47-096d-4084-97e7-714ee10c556c,Time-resolved single-cell analysis of Brca1 associated mammary tumourigenesis reveals aberrant differentiation of luminal progenitors,9.5dG_1,normal,91
+mouse 7,Mus musculus,6c6b4c47-096d-4084-97e7-714ee10c556c,Time-resolved single-cell analysis of Brca1 associated mammary tumourigenesis reveals aberrant differentiation of luminal progenitors,9.5dG_2,normal,88
+mouse 7,Mus musculus,6c6b4c47-096d-4084-97e7-714ee10c556c,Time-resolved single-cell analysis of Brca1 associated mammary tumourigenesis reveals aberrant differentiation of luminal progenitors,9.5dG_3,normal,85
+mouse 7,Mus musculus,6c6b4c47-096d-4084-97e7-714ee10c556c,Time-resolved single-cell analysis of Brca1 associated mammary tumourigenesis reveals aberrant differentiation of luminal progenitors,CBLA13,normal,63
+mouse 7,Mus musculus,6c6b4c47-096d-4084-97e7-714ee10c556c,Time-resolved single-cell analysis of Brca1 associated mammary tumourigenesis reveals aberrant differentiation of luminal progenitors,CBLT,normal,96
+mouse 7,Mus musculus,6c6b4c47-096d-4084-97e7-714ee10c556c,Time-resolved single-cell analysis of Brca1 associated mammary tumourigenesis reveals aberrant differentiation of luminal progenitors,CTRL_1,normal,49
+mouse 7,Mus musculus,6c6b4c47-096d-4084-97e7-714ee10c556c,Time-resolved single-cell analysis of Brca1 associated mammary tumourigenesis reveals aberrant differentiation of luminal progenitors,CTRL_2,normal,20
+mouse 7,Mus musculus,6c6b4c47-096d-4084-97e7-714ee10c556c,Time-resolved single-cell analysis of Brca1 associated mammary tumourigenesis reveals aberrant differentiation of luminal progenitors,CTRL_3,normal,15
+mouse 7,Mus musculus,6c6b4c47-096d-4084-97e7-714ee10c556c,Time-resolved single-cell analysis of Brca1 associated mammary tumourigenesis reveals aberrant differentiation of luminal progenitors,WKBR61.4dMG,normal,61
+mouse 7,Mus musculus,6c6b4c47-096d-4084-97e7-714ee10c556c,Time-resolved single-cell analysis of Brca1 associated mammary tumourigenesis reveals aberrant differentiation of luminal progenitors,WKBR65.2f,normal,102
+mouse 7,Mus musculus,6c6b4c47-096d-4084-97e7-714ee10c556c,Time-resolved single-cell analysis of Brca1 associated mammary tumourigenesis reveals aberrant differentiation of luminal progenitors,WKBR65.2g,normal,63
+mouse 7,Mus musculus,6c6b4c47-096d-4084-97e7-714ee10c556c,Time-resolved single-cell analysis of Brca1 associated mammary tumourigenesis reveals aberrant differentiation of luminal progenitors,WKBR65.3g,normal,29
+mouse 7,Mus musculus,6c6b4c47-096d-4084-97e7-714ee10c556c,Time-resolved single-cell analysis of Brca1 associated mammary tumourigenesis reveals aberrant differentiation of luminal progenitors,WKBR65.3h,normal,64
+mouse 7,Mus musculus,6c6b4c47-096d-4084-97e7-714ee10c556c,Time-resolved single-cell analysis of Brca1 associated mammary tumourigenesis reveals aberrant differentiation of luminal progenitors,WKBR65.3i,normal,145
+mouse 7,Mus musculus,6c6b4c47-096d-4084-97e7-714ee10c556c,Time-resolved single-cell analysis of Brca1 associated mammary tumourigenesis reveals aberrant differentiation of luminal progenitors,WKBR75.4bMG,normal,17
+mouse 7,Mus musculus,6c6b4c47-096d-4084-97e7-714ee10c556c,Time-resolved single-cell analysis of Brca1 associated mammary tumourigenesis reveals aberrant differentiation of luminal progenitors,WKBR76.4f,normal,61
+mouse 7,Mus musculus,6c6b4c47-096d-4084-97e7-714ee10c556c,Time-resolved single-cell analysis of Brca1 associated mammary tumourigenesis reveals aberrant differentiation of luminal progenitors,WKBR90.3g,normal,142
+mouse 7,Mus musculus,6c6b4c47-096d-4084-97e7-714ee10c556c,Time-resolved single-cell analysis of Brca1 associated mammary tumourigenesis reveals aberrant differentiation of luminal progenitors,WKBR90.3i,normal,76
+mouse 7,Mus musculus,6c6b4c47-096d-4084-97e7-714ee10c556c,Time-resolved single-cell analysis of Brca1 associated mammary tumourigenesis reveals aberrant differentiation of luminal progenitors,WKBR91.1e,normal,13
+mouse 7,Mus musculus,6c6b4c47-096d-4084-97e7-714ee10c556c,Time-resolved single-cell analysis of Brca1 associated mammary tumourigenesis reveals aberrant differentiation of luminal progenitors,WKBR91.1f,normal,12
+mouse 7,Mus musculus,6c6b4c47-096d-4084-97e7-714ee10c556c,Time-resolved single-cell analysis of Brca1 associated mammary tumourigenesis reveals aberrant differentiation of luminal progenitors,WKBR91.3j,normal,105
+mouse 8,Mus musculus,49e4ffcc-5444-406d-bdee-577127404ba8,"Mouse pancreatic islet scRNA-seq atlas across sexes, ages, and stress conditions including diabetes",mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974,normal,6
+mouse 8,Mus musculus,49e4ffcc-5444-406d-bdee-577127404ba8,"Mouse pancreatic islet scRNA-seq atlas across sexes, ages, and stress conditions including diabetes",mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975,normal,50
+mouse 8,Mus musculus,49e4ffcc-5444-406d-bdee-577127404ba8,"Mouse pancreatic islet scRNA-seq atlas across sexes, ages, and stress conditions including diabetes",mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976,normal,1
+mouse 8,Mus musculus,49e4ffcc-5444-406d-bdee-577127404ba8,"Mouse pancreatic islet scRNA-seq atlas across sexes, ages, and stress conditions including diabetes",mouse_pancreatic_islet_atlas_Hrovatin__Fltp_P16__145_mGFP,normal,3
+mouse 8,Mus musculus,49e4ffcc-5444-406d-bdee-577127404ba8,"Mouse pancreatic islet scRNA-seq atlas across sexes, ages, and stress conditions including diabetes",mouse_pancreatic_islet_atlas_Hrovatin__Fltp_P16__146_mRFP,normal,44
+mouse 8,Mus musculus,49e4ffcc-5444-406d-bdee-577127404ba8,"Mouse pancreatic islet scRNA-seq atlas across sexes, ages, and stress conditions including diabetes",mouse_pancreatic_islet_atlas_Hrovatin__Fltp_P16__147_mTmG,normal,17
+mouse 8,Mus musculus,49e4ffcc-5444-406d-bdee-577127404ba8,"Mouse pancreatic islet scRNA-seq atlas across sexes, ages, and stress conditions including diabetes",mouse_pancreatic_islet_atlas_Hrovatin__Fltp_adult__mouse1,normal,1
+mouse 8,Mus musculus,49e4ffcc-5444-406d-bdee-577127404ba8,"Mouse pancreatic islet scRNA-seq atlas across sexes, ages, and stress conditions including diabetes",mouse_pancreatic_islet_atlas_Hrovatin__Fltp_adult__mouse3,normal,5
+mouse 8,Mus musculus,49e4ffcc-5444-406d-bdee-577127404ba8,"Mouse pancreatic islet scRNA-seq atlas across sexes, ages, and stress conditions including diabetes",mouse_pancreatic_islet_atlas_Hrovatin__Fltp_adult__mouse4,normal,3
+mouse 8,Mus musculus,49e4ffcc-5444-406d-bdee-577127404ba8,"Mouse pancreatic islet scRNA-seq atlas across sexes, ages, and stress conditions including diabetes",mouse_pancreatic_islet_atlas_Hrovatin__NOD__SRR10985097,normal,26
+mouse 8,Mus musculus,49e4ffcc-5444-406d-bdee-577127404ba8,"Mouse pancreatic islet scRNA-seq atlas across sexes, ages, and stress conditions including diabetes",mouse_pancreatic_islet_atlas_Hrovatin__NOD__SRR10985098,normal,28
+mouse 8,Mus musculus,49e4ffcc-5444-406d-bdee-577127404ba8,"Mouse pancreatic islet scRNA-seq atlas across sexes, ages, and stress conditions including diabetes",mouse_pancreatic_islet_atlas_Hrovatin__NOD__SRR10985099,normal,9
+mouse 8,Mus musculus,49e4ffcc-5444-406d-bdee-577127404ba8,"Mouse pancreatic islet scRNA-seq atlas across sexes, ages, and stress conditions including diabetes",mouse_pancreatic_islet_atlas_Hrovatin__NOD_elimination__SRR7610295,normal,774
+mouse 8,Mus musculus,49e4ffcc-5444-406d-bdee-577127404ba8,"Mouse pancreatic islet scRNA-seq atlas across sexes, ages, and stress conditions including diabetes",mouse_pancreatic_islet_atlas_Hrovatin__NOD_elimination__SRR7610296,normal,568
+mouse 8,Mus musculus,49e4ffcc-5444-406d-bdee-577127404ba8,"Mouse pancreatic islet scRNA-seq atlas across sexes, ages, and stress conditions including diabetes",mouse_pancreatic_islet_atlas_Hrovatin__NOD_elimination__SRR7610297,normal,397
+mouse 8,Mus musculus,49e4ffcc-5444-406d-bdee-577127404ba8,"Mouse pancreatic islet scRNA-seq atlas across sexes, ages, and stress conditions including diabetes",mouse_pancreatic_islet_atlas_Hrovatin__STZ__G1,normal,6
+mouse 8,Mus musculus,49e4ffcc-5444-406d-bdee-577127404ba8,"Mouse pancreatic islet scRNA-seq atlas across sexes, ages, and stress conditions including diabetes",mouse_pancreatic_islet_atlas_Hrovatin__VSG__MUC13633,normal,30
+mouse 8,Mus musculus,49e4ffcc-5444-406d-bdee-577127404ba8,"Mouse pancreatic islet scRNA-seq atlas across sexes, ages, and stress conditions including diabetes",mouse_pancreatic_islet_atlas_Hrovatin__VSG__MUC13634,normal,19
+mouse 8,Mus musculus,49e4ffcc-5444-406d-bdee-577127404ba8,"Mouse pancreatic islet scRNA-seq atlas across sexes, ages, and stress conditions including diabetes",mouse_pancreatic_islet_atlas_Hrovatin__embryo__E14_5,normal,2
+mouse 8,Mus musculus,49e4ffcc-5444-406d-bdee-577127404ba8,"Mouse pancreatic islet scRNA-seq atlas across sexes, ages, and stress conditions including diabetes",mouse_pancreatic_islet_atlas_Hrovatin__embryo__E15_5,normal,1
+mouse 8,Mus musculus,49e4ffcc-5444-406d-bdee-577127404ba8,"Mouse pancreatic islet scRNA-seq atlas across sexes, ages, and stress conditions including diabetes",mouse_pancreatic_islet_atlas_Hrovatin__spikein_drug__SRR10751504,normal,3
+mouse 8,Mus musculus,49e4ffcc-5444-406d-bdee-577127404ba8,"Mouse pancreatic islet scRNA-seq atlas across sexes, ages, and stress conditions including diabetes",mouse_pancreatic_islet_atlas_Hrovatin__spikein_drug__SRR10751509,normal,2
+mouse 8,Mus musculus,49e4ffcc-5444-406d-bdee-577127404ba8,"Mouse pancreatic islet scRNA-seq atlas across sexes, ages, and stress conditions including diabetes",mouse_pancreatic_islet_atlas_Hrovatin__spikein_drug__SRR10751514,normal,5
+mouse 9,Mus musculus,25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5,Multi-omic and spatial analysis of mouse kidneys highlights sex-specific differences in gene regulation across the lifespan,20201201-NMK3M,normal,17
+mouse 9,Mus musculus,25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5,Multi-omic and spatial analysis of mouse kidneys highlights sex-specific differences in gene regulation across the lifespan,20201213-NMK52F,normal,112
+mouse 9,Mus musculus,25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5,Multi-omic and spatial analysis of mouse kidneys highlights sex-specific differences in gene regulation across the lifespan,20201213-NMK52M,normal,102
+mouse 9,Mus musculus,25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5,Multi-omic and spatial analysis of mouse kidneys highlights sex-specific differences in gene regulation across the lifespan,20210125-NMK0F,normal,1
+mouse 9,Mus musculus,25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5,Multi-omic and spatial analysis of mouse kidneys highlights sex-specific differences in gene regulation across the lifespan,20210125-NMK0M,normal,5
+mouse 9,Mus musculus,25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5,Multi-omic and spatial analysis of mouse kidneys highlights sex-specific differences in gene regulation across the lifespan,20210129-AKICT3F,normal,3
+mouse 9,Mus musculus,25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5,Multi-omic and spatial analysis of mouse kidneys highlights sex-specific differences in gene regulation across the lifespan,20210129-AKICT3M,normal,11
+mouse 9,Mus musculus,25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5,Multi-omic and spatial analysis of mouse kidneys highlights sex-specific differences in gene regulation across the lifespan,20210228-NMK3F,normal,24
+mouse 9,Mus musculus,25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5,Multi-omic and spatial analysis of mouse kidneys highlights sex-specific differences in gene regulation across the lifespan,20210319-NMKE16_5F,normal,1
+mouse 9,Mus musculus,25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5,Multi-omic and spatial analysis of mouse kidneys highlights sex-specific differences in gene regulation across the lifespan,20210419-NMK3F,normal,11
+mouse 9,Mus musculus,25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5,Multi-omic and spatial analysis of mouse kidneys highlights sex-specific differences in gene regulation across the lifespan,20210419-NMK3M,normal,13
+mouse 9,Mus musculus,25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5,Multi-omic and spatial analysis of mouse kidneys highlights sex-specific differences in gene regulation across the lifespan,20210422-NMK52F2,normal,38
+mouse 9,Mus musculus,25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5,Multi-omic and spatial analysis of mouse kidneys highlights sex-specific differences in gene regulation across the lifespan,20210422-NMK52M2,normal,54
+mouse 9,Mus musculus,25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5,Multi-omic and spatial analysis of mouse kidneys highlights sex-specific differences in gene regulation across the lifespan,20210423-NMK12M1,normal,5
+mouse 9,Mus musculus,25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5,Multi-omic and spatial analysis of mouse kidneys highlights sex-specific differences in gene regulation across the lifespan,20210907-NMK92M1,normal,26
+mouse 9,Mus musculus,25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5,Multi-omic and spatial analysis of mouse kidneys highlights sex-specific differences in gene regulation across the lifespan,20210907-NMK92M2,normal,149
+mouse 9,Mus musculus,25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5,Multi-omic and spatial analysis of mouse kidneys highlights sex-specific differences in gene regulation across the lifespan,20210908-NMK92F1,normal,105
+mouse 9,Mus musculus,25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5,Multi-omic and spatial analysis of mouse kidneys highlights sex-specific differences in gene regulation across the lifespan,20210908-NMK92F2,normal,7
+mouse 9,Mus musculus,25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5,Multi-omic and spatial analysis of mouse kidneys highlights sex-specific differences in gene regulation across the lifespan,20220129-NMK0F,normal,13
+mouse 9,Mus musculus,25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5,Multi-omic and spatial analysis of mouse kidneys highlights sex-specific differences in gene regulation across the lifespan,20220129-NMK0M,normal,6
+mouse 9,Mus musculus,25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5,Multi-omic and spatial analysis of mouse kidneys highlights sex-specific differences in gene regulation across the lifespan,20220130-E16_5F,normal,1
+mouse 9,Mus musculus,25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5,Multi-omic and spatial analysis of mouse kidneys highlights sex-specific differences in gene regulation across the lifespan,GPAD-20210419-NMK3F2,normal,5
+mouse 9,Mus musculus,25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5,Multi-omic and spatial analysis of mouse kidneys highlights sex-specific differences in gene regulation across the lifespan,GPAD-20210419-NMK3M2,normal,5
+mouse 9,Mus musculus,25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5,Multi-omic and spatial analysis of mouse kidneys highlights sex-specific differences in gene regulation across the lifespan,GPAD-20210422-NMK52F1,normal,7
+mouse 9,Mus musculus,25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5,Multi-omic and spatial analysis of mouse kidneys highlights sex-specific differences in gene regulation across the lifespan,GPAD-20210422-NMK52M1,normal,11
+mouse 9,Mus musculus,25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5,Multi-omic and spatial analysis of mouse kidneys highlights sex-specific differences in gene regulation across the lifespan,GPAD-20210423-NMK12F2,normal,3
+mouse 9,Mus musculus,25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5,Multi-omic and spatial analysis of mouse kidneys highlights sex-specific differences in gene regulation across the lifespan,GPAD-20210423-NMK12M2,normal,5
+mouse 9,Mus musculus,25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5,Multi-omic and spatial analysis of mouse kidneys highlights sex-specific differences in gene regulation across the lifespan,GPAD-20220124-NMK92F2,normal,31
+mouse 9,Mus musculus,25818bf7-e2a7-41ec-8ff2-bc369c0ff4f5,Multi-omic and spatial analysis of mouse kidneys highlights sex-specific differences in gene regulation across the lifespan,GPAD-20220124-NMK92M1,normal,41
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor1,normal,676
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor10,normal,634
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor11,normal,1352
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor12,normal,1062
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor13,normal,547
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor14,normal,22
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor15,normal,304
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor16,normal,158
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor17,normal,312
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor18,normal,151
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor19,normal,226
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor2,normal,751
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor20,normal,94
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor21,normal,295
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor22,normal,489
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor23,normal,2129
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor24,normal,1312
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor25,normal,312
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor26,normal,105
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor27,normal,182
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor28,normal,324
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor29,normal,148
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor3,normal,432
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor30,normal,1449
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor31,normal,1256
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor32,normal,883
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor33,normal,491
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor34,normal,663
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor35,normal,94
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor36,normal,133
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor37,normal,71
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor38,normal,335
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor39,normal,149
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor40,normal,212
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor41,normal,350
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor42,normal,147
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor43,normal,612
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor44,normal,19
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor45,normal,236
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor46,normal,178
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor47,normal,202
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor48,normal,679
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor49,normal,1412
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor5,normal,1096
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor50,normal,236
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor51,normal,33
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor52,normal,196
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor53,normal,38
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor54,normal,515
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor55,normal,437
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor56,normal,73
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor6,normal,72
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor7,normal,131
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor8,normal,481
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor9,normal,722
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,Donor_4,normal,381
+human 1,Homo sapiens,2adb1f8a-a6b1-4909-8ee8-484814e2d4bf,Construction of a human cell landscape at single-cell level,HESC_1,normal,1
+human 2,Homo sapiens,b61a921b-7fa3-4b42-b455-aaaf32447920,A Unique Cellular Organization of Human Distal Airways and Its Disarray in Chronic Obstructive Pulmonary Disease,N1,normal,9
+human 2,Homo sapiens,b61a921b-7fa3-4b42-b455-aaaf32447920,A Unique Cellular Organization of Human Distal Airways and Its Disarray in Chronic Obstructive Pulmonary Disease,N10,normal,1460
+human 2,Homo sapiens,b61a921b-7fa3-4b42-b455-aaaf32447920,A Unique Cellular Organization of Human Distal Airways and Its Disarray in Chronic Obstructive Pulmonary Disease,N11,normal,478
+human 2,Homo sapiens,b61a921b-7fa3-4b42-b455-aaaf32447920,A Unique Cellular Organization of Human Distal Airways and Its Disarray in Chronic Obstructive Pulmonary Disease,N12,normal,194
+human 2,Homo sapiens,b61a921b-7fa3-4b42-b455-aaaf32447920,A Unique Cellular Organization of Human Distal Airways and Its Disarray in Chronic Obstructive Pulmonary Disease,N2,normal,53
+human 2,Homo sapiens,b61a921b-7fa3-4b42-b455-aaaf32447920,A Unique Cellular Organization of Human Distal Airways and Its Disarray in Chronic Obstructive Pulmonary Disease,N3,normal,940
+human 2,Homo sapiens,b61a921b-7fa3-4b42-b455-aaaf32447920,A Unique Cellular Organization of Human Distal Airways and Its Disarray in Chronic Obstructive Pulmonary Disease,N4,normal,1426
+human 2,Homo sapiens,b61a921b-7fa3-4b42-b455-aaaf32447920,A Unique Cellular Organization of Human Distal Airways and Its Disarray in Chronic Obstructive Pulmonary Disease,N5,normal,386
+human 2,Homo sapiens,b61a921b-7fa3-4b42-b455-aaaf32447920,A Unique Cellular Organization of Human Distal Airways and Its Disarray in Chronic Obstructive Pulmonary Disease,N6,normal,1506
+human 2,Homo sapiens,b61a921b-7fa3-4b42-b455-aaaf32447920,A Unique Cellular Organization of Human Distal Airways and Its Disarray in Chronic Obstructive Pulmonary Disease,N7,normal,114
+human 2,Homo sapiens,b61a921b-7fa3-4b42-b455-aaaf32447920,A Unique Cellular Organization of Human Distal Airways and Its Disarray in Chronic Obstructive Pulmonary Disease,N8,normal,1103
+human 2,Homo sapiens,b61a921b-7fa3-4b42-b455-aaaf32447920,A Unique Cellular Organization of Human Distal Airways and Its Disarray in Chronic Obstructive Pulmonary Disease,N9,normal,331
+human 3,Homo sapiens,fd072bc3-2dfb-46f8-b4e3-467cb3223182,Full dataset of single-cell RNA-seq profiles from 9 developmental tissues across gestation (4-17 pcw),F19,normal,4
+human 3,Homo sapiens,fd072bc3-2dfb-46f8-b4e3-467cb3223182,Full dataset of single-cell RNA-seq profiles from 9 developmental tissues across gestation (4-17 pcw),F21,normal,119
+human 3,Homo sapiens,fd072bc3-2dfb-46f8-b4e3-467cb3223182,Full dataset of single-cell RNA-seq profiles from 9 developmental tissues across gestation (4-17 pcw),F22,normal,108
+human 3,Homo sapiens,fd072bc3-2dfb-46f8-b4e3-467cb3223182,Full dataset of single-cell RNA-seq profiles from 9 developmental tissues across gestation (4-17 pcw),F23,normal,121
+human 3,Homo sapiens,fd072bc3-2dfb-46f8-b4e3-467cb3223182,Full dataset of single-cell RNA-seq profiles from 9 developmental tissues across gestation (4-17 pcw),F29,normal,81
+human 3,Homo sapiens,fd072bc3-2dfb-46f8-b4e3-467cb3223182,Full dataset of single-cell RNA-seq profiles from 9 developmental tissues across gestation (4-17 pcw),F30,normal,92
+human 3,Homo sapiens,fd072bc3-2dfb-46f8-b4e3-467cb3223182,Full dataset of single-cell RNA-seq profiles from 9 developmental tissues across gestation (4-17 pcw),F32,normal,193
+human 3,Homo sapiens,fd072bc3-2dfb-46f8-b4e3-467cb3223182,Full dataset of single-cell RNA-seq profiles from 9 developmental tissues across gestation (4-17 pcw),F33,normal,154
+human 3,Homo sapiens,fd072bc3-2dfb-46f8-b4e3-467cb3223182,Full dataset of single-cell RNA-seq profiles from 9 developmental tissues across gestation (4-17 pcw),F34,normal,201
+human 3,Homo sapiens,fd072bc3-2dfb-46f8-b4e3-467cb3223182,Full dataset of single-cell RNA-seq profiles from 9 developmental tissues across gestation (4-17 pcw),F35,normal,80
+human 3,Homo sapiens,fd072bc3-2dfb-46f8-b4e3-467cb3223182,Full dataset of single-cell RNA-seq profiles from 9 developmental tissues across gestation (4-17 pcw),F37,normal,115
+human 3,Homo sapiens,fd072bc3-2dfb-46f8-b4e3-467cb3223182,Full dataset of single-cell RNA-seq profiles from 9 developmental tissues across gestation (4-17 pcw),F38,normal,181
+human 3,Homo sapiens,fd072bc3-2dfb-46f8-b4e3-467cb3223182,Full dataset of single-cell RNA-seq profiles from 9 developmental tissues across gestation (4-17 pcw),F41,normal,88
+human 3,Homo sapiens,fd072bc3-2dfb-46f8-b4e3-467cb3223182,Full dataset of single-cell RNA-seq profiles from 9 developmental tissues across gestation (4-17 pcw),F45,normal,221
+human 3,Homo sapiens,fd072bc3-2dfb-46f8-b4e3-467cb3223182,Full dataset of single-cell RNA-seq profiles from 9 developmental tissues across gestation (4-17 pcw),F50,normal,36
+human 3,Homo sapiens,fd072bc3-2dfb-46f8-b4e3-467cb3223182,Full dataset of single-cell RNA-seq profiles from 9 developmental tissues across gestation (4-17 pcw),F51,normal,237
+human 3,Homo sapiens,fd072bc3-2dfb-46f8-b4e3-467cb3223182,Full dataset of single-cell RNA-seq profiles from 9 developmental tissues across gestation (4-17 pcw),F61,normal,1577
+human 3,Homo sapiens,fd072bc3-2dfb-46f8-b4e3-467cb3223182,Full dataset of single-cell RNA-seq profiles from 9 developmental tissues across gestation (4-17 pcw),F69,normal,4
+human 3,Homo sapiens,fd072bc3-2dfb-46f8-b4e3-467cb3223182,Full dataset of single-cell RNA-seq profiles from 9 developmental tissues across gestation (4-17 pcw),F71,normal,23
+human 4,Homo sapiens,37b21763-7f0f-41ae-9001-60bad6e2841d,Multiomics single-cell analysis of human pancreatic islets reveals novel cellular states in health and type 1 diabetes,HPAP019,normal,8
+human 4,Homo sapiens,37b21763-7f0f-41ae-9001-60bad6e2841d,Multiomics single-cell analysis of human pancreatic islets reveals novel cellular states in health and type 1 diabetes,HPAP022,normal,28
+human 4,Homo sapiens,37b21763-7f0f-41ae-9001-60bad6e2841d,Multiomics single-cell analysis of human pancreatic islets reveals novel cellular states in health and type 1 diabetes,HPAP024,normal,113
+human 4,Homo sapiens,37b21763-7f0f-41ae-9001-60bad6e2841d,Multiomics single-cell analysis of human pancreatic islets reveals novel cellular states in health and type 1 diabetes,HPAP026,normal,12
+human 4,Homo sapiens,37b21763-7f0f-41ae-9001-60bad6e2841d,Multiomics single-cell analysis of human pancreatic islets reveals novel cellular states in health and type 1 diabetes,HPAP029,normal,17
+human 4,Homo sapiens,37b21763-7f0f-41ae-9001-60bad6e2841d,Multiomics single-cell analysis of human pancreatic islets reveals novel cellular states in health and type 1 diabetes,HPAP034,normal,30
+human 4,Homo sapiens,37b21763-7f0f-41ae-9001-60bad6e2841d,Multiomics single-cell analysis of human pancreatic islets reveals novel cellular states in health and type 1 diabetes,HPAP035,normal,60
+human 4,Homo sapiens,37b21763-7f0f-41ae-9001-60bad6e2841d,Multiomics single-cell analysis of human pancreatic islets reveals novel cellular states in health and type 1 diabetes,HPAP036,normal,52
+human 4,Homo sapiens,37b21763-7f0f-41ae-9001-60bad6e2841d,Multiomics single-cell analysis of human pancreatic islets reveals novel cellular states in health and type 1 diabetes,HPAP037,normal,142
+human 4,Homo sapiens,37b21763-7f0f-41ae-9001-60bad6e2841d,Multiomics single-cell analysis of human pancreatic islets reveals novel cellular states in health and type 1 diabetes,HPAP038,normal,33
+human 4,Homo sapiens,37b21763-7f0f-41ae-9001-60bad6e2841d,Multiomics single-cell analysis of human pancreatic islets reveals novel cellular states in health and type 1 diabetes,HPAP039,normal,489
+human 4,Homo sapiens,37b21763-7f0f-41ae-9001-60bad6e2841d,Multiomics single-cell analysis of human pancreatic islets reveals novel cellular states in health and type 1 diabetes,HPAP040,normal,52
+human 4,Homo sapiens,37b21763-7f0f-41ae-9001-60bad6e2841d,Multiomics single-cell analysis of human pancreatic islets reveals novel cellular states in health and type 1 diabetes,HPAP042,normal,335
+human 4,Homo sapiens,37b21763-7f0f-41ae-9001-60bad6e2841d,Multiomics single-cell analysis of human pancreatic islets reveals novel cellular states in health and type 1 diabetes,HPAP043,normal,67
+human 4,Homo sapiens,37b21763-7f0f-41ae-9001-60bad6e2841d,Multiomics single-cell analysis of human pancreatic islets reveals novel cellular states in health and type 1 diabetes,HPAP044,normal,288
+human 4,Homo sapiens,37b21763-7f0f-41ae-9001-60bad6e2841d,Multiomics single-cell analysis of human pancreatic islets reveals novel cellular states in health and type 1 diabetes,HPAP045,normal,34
+human 4,Homo sapiens,37b21763-7f0f-41ae-9001-60bad6e2841d,Multiomics single-cell analysis of human pancreatic islets reveals novel cellular states in health and type 1 diabetes,HPAP047,normal,182
+human 4,Homo sapiens,37b21763-7f0f-41ae-9001-60bad6e2841d,Multiomics single-cell analysis of human pancreatic islets reveals novel cellular states in health and type 1 diabetes,HPAP049,normal,14
+human 4,Homo sapiens,37b21763-7f0f-41ae-9001-60bad6e2841d,Multiomics single-cell analysis of human pancreatic islets reveals novel cellular states in health and type 1 diabetes,HPAP050,normal,44
+human 5,Homo sapiens,ee195b7d-184d-4dfa-9b1c-51a7e601ac11,Adult duodenum,HT-185,normal,117
+human 5,Homo sapiens,ee195b7d-184d-4dfa-9b1c-51a7e601ac11,Adult duodenum,HT-188,normal,105
+human 6,Homo sapiens,65badd7a-9262-4fd1-9ce2-eb5dc0ca8039,DCM/ACM heart cell atlas: All cells,H46,normal,282
+human 6,Homo sapiens,65badd7a-9262-4fd1-9ce2-eb5dc0ca8039,DCM/ACM heart cell atlas: All cells,H49,normal,389
+human 6,Homo sapiens,65badd7a-9262-4fd1-9ce2-eb5dc0ca8039,DCM/ACM heart cell atlas: All cells,H51,normal,473
+human 6,Homo sapiens,65badd7a-9262-4fd1-9ce2-eb5dc0ca8039,DCM/ACM heart cell atlas: All cells,H53,normal,299
+human 6,Homo sapiens,65badd7a-9262-4fd1-9ce2-eb5dc0ca8039,DCM/ACM heart cell atlas: All cells,H55,normal,314
+human 6,Homo sapiens,65badd7a-9262-4fd1-9ce2-eb5dc0ca8039,DCM/ACM heart cell atlas: All cells,H67,normal,243

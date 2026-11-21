@@ -1,0 +1,7 @@
+cell_type,set1_scripts09_cells,set1_datasets,set1_donors,set2_scripts13_cells,set2_datasets,set2_donors,datasets_in_both_for_this_type,cells_in_both_soma_joinid,set2_cells_among_all_cells_eligible_for_set1,set1_dataset_ids
+B cell,2000,1,11,5000,81,635,1,34,154,01ad3cd7-3929-4654-84c0-6db05bd5fd59
+"CD4-positive, alpha-beta T cell",2000,1,11,5000,36,611,1,26,267,01ad3cd7-3929-4654-84c0-6db05bd5fd59
+"CD8-positive, alpha-beta T cell",2000,1,11,5000,16,677,1,36,423,01ad3cd7-3929-4654-84c0-6db05bd5fd59
+endothelial cell,2000,1,16,5000,124,684,1,47,120,61af564d-e5ea-4d34-a0f3-2668a00db376
+hepatocyte,2000,1,23,15358,5,61,1,2000,2220,76af615b-12fe-4ebb-b8c6-239ad29e26e3
+macrophage,1640,1,16,5000,57,565,1,19,19,61af564d-e5ea-4d34-a0f3-2668a00db376

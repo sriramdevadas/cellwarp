@@ -1,0 +1,798 @@
+{
+ "lookup": "L5(c)",
+ "script": "analysis/redteam/revision/l5c_loading_length_definition.py",
+ "date": "2026-11-20 22:25:04 EST",
+ "producer_code_identical_in_mirror_and_deposit": {
+  "l2resid_analyze.py": true,
+  "layer2_analyze.py": true,
+  "bg_common.py": true,
+  "l2resid_assemble.py": true
+ },
+ "trees": {
+  "deposit_as_distributed": {
+   "Human-Macaque": {
+    "types": 55,
+    "genes": 16630,
+    "pca_components": 48,
+    "genes_with_transcript_length": 16630,
+    "genes_with_span": 16630,
+    "type_gene_pairs_in_the_pooled_correlation": {
+     "transcript": 914650,
+     "span": 914650
+    },
+    "baseline_rho_cpc1_transcript": 0.24323709162874863,
+    "baseline_rho_cpc1_span": 0.3018698544354169,
+    "by_transform": {
+     "logc": {
+      "transcript": {
+       "share_of_squared_norm_along_the_removed_direction_baseline_loading": 0.016511196106840303,
+       "share_of_squared_norm_along_the_removed_direction_loading_of_the_residualized_covariance": 0.011620971905736468,
+       "max_abs_inner_product_of_the_projected_loading_with_the_removed_direction": 1.196959198423997e-16,
+       "transcript": {
+        "resid_rho_as_tabulated": 0.062485070660462494,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.2198291870370371,
+        "baseline_rho": 0.24323709162874863,
+        "pearson_signed_loading_with_the_direction_baseline": 0.16883333871968584,
+        "pearson_signed_loading_with_the_direction_after_projection": -6.209666132471056e-16,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.11755159613401314,
+        "tabulated_in_l2resid_marker_rho_csv": 0.062,
+        "equals_the_table_to_3_decimals": true
+       }
+      },
+      "span": {
+       "share_of_squared_norm_along_the_removed_direction_baseline_loading": 0.023811275455187512,
+       "share_of_squared_norm_along_the_removed_direction_loading_of_the_residualized_covariance": 0.011681503687009223,
+       "max_abs_inner_product_of_the_projected_loading_with_the_removed_direction": 1.3530843112619095e-16,
+       "span": {
+        "resid_rho_as_tabulated": 0.10712626162821673,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.2550896112267259,
+        "baseline_rho": 0.3018698544354169,
+        "pearson_signed_loading_with_the_direction_baseline": 0.19806252628864468,
+        "pearson_signed_loading_with_the_direction_after_projection": -1.6949806970527202e-16,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.1378353782214906,
+        "tabulated_in_l2resid_marker_rho_csv": 0.107,
+        "equals_the_table_to_3_decimals": true
+       }
+      },
+      "joint": {
+       "share_of_squared_norm_along_the_removed_direction_baseline_loading": 0.02629069599221112,
+       "share_of_squared_norm_along_the_removed_direction_loading_of_the_residualized_covariance": 0.013130596557107509,
+       "max_abs_inner_product_of_the_projected_loading_with_the_removed_direction": 1.26581587017732e-15,
+       "transcript": {
+        "resid_rho_as_tabulated": 0.07120875994877143,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.20880435076730444,
+        "baseline_rho": 0.24323709162874863,
+        "pearson_signed_loading_with_the_direction_baseline": 0.16883333871968584,
+        "pearson_signed_loading_with_the_direction_after_projection": -6.451757948291045e-16,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.11755159613401314,
+        "tabulated_in_l2resid_marker_rho_csv": 0.071,
+        "equals_the_table_to_3_decimals": true
+       },
+       "span": {
+        "resid_rho_as_tabulated": 0.1077026203462835,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.25241700122986976,
+        "baseline_rho": 0.3018698544354169,
+        "pearson_signed_loading_with_the_direction_baseline": 0.19806252628864468,
+        "pearson_signed_loading_with_the_direction_after_projection": -1.3172898812791113e-16,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.1378353782214906,
+        "tabulated_in_l2resid_marker_rho_csv": 0.108,
+        "equals_the_table_to_3_decimals": true
+       }
+      }
+     },
+     "raw": {
+      "transcript": {
+       "share_of_squared_norm_along_the_removed_direction_baseline_loading": 0.4599104739597302,
+       "share_of_squared_norm_along_the_removed_direction_loading_of_the_residualized_covariance": 0.15573511847357407,
+       "max_abs_inner_product_of_the_projected_loading_with_the_removed_direction": 3.5041414214731503e-16,
+       "transcript": {
+        "resid_rho_as_tabulated": 0.12052898274483934,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.14946788626561042,
+        "baseline_rho": 0.24323709162874863,
+        "pearson_signed_loading_with_the_direction_baseline": 0.1196715483695251,
+        "pearson_signed_loading_with_the_direction_after_projection": -0.2370750724805215,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.6704857595661158,
+        "tabulated_in_l2resid_marker_rho_csv": 0.121,
+        "equals_the_table_to_3_decimals": true
+       }
+      },
+      "span": {
+       "share_of_squared_norm_along_the_removed_direction_baseline_loading": 0.14125308562605512,
+       "share_of_squared_norm_along_the_removed_direction_loading_of_the_residualized_covariance": 0.05020134794868638,
+       "max_abs_inner_product_of_the_projected_loading_with_the_removed_direction": 7.19910242530375e-17,
+       "span": {
+        "resid_rho_as_tabulated": 0.1701923206943769,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.20346511022662464,
+        "baseline_rho": 0.3018698544354169,
+        "pearson_signed_loading_with_the_direction_baseline": -0.006681113735957125,
+        "pearson_signed_loading_with_the_direction_after_projection": -0.4168454963206991,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.3662878797986814,
+        "tabulated_in_l2resid_marker_rho_csv": 0.17,
+        "equals_the_table_to_3_decimals": true
+       }
+      },
+      "joint": {
+       "share_of_squared_norm_along_the_removed_direction_baseline_loading": 0.4627588427302156,
+       "share_of_squared_norm_along_the_removed_direction_loading_of_the_residualized_covariance": 0.19922745198755437,
+       "max_abs_inner_product_of_the_projected_loading_with_the_removed_direction": 3.588491282508847e-15,
+       "transcript": {
+        "resid_rho_as_tabulated": 0.1026421855913738,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.14972885446313478,
+        "baseline_rho": 0.24323709162874863,
+        "pearson_signed_loading_with_the_direction_baseline": 0.1196715483695251,
+        "pearson_signed_loading_with_the_direction_after_projection": -0.24831832566306414,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.6704857595661158,
+        "tabulated_in_l2resid_marker_rho_csv": 0.103,
+        "equals_the_table_to_3_decimals": true
+       },
+       "span": {
+        "resid_rho_as_tabulated": 0.19565650330623327,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.17808848993767046,
+        "baseline_rho": 0.3018698544354169,
+        "pearson_signed_loading_with_the_direction_baseline": -0.006681113735957125,
+        "pearson_signed_loading_with_the_direction_after_projection": -0.10492014184456878,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.3662878797986814,
+        "tabulated_in_l2resid_marker_rho_csv": 0.196,
+        "equals_the_table_to_3_decimals": true
+       }
+      }
+     }
+    },
+    "baseline_equals_the_table_to_3_decimals": true
+   },
+   "Human-Marmoset": {
+    "types": 52,
+    "genes": 16630,
+    "pca_components": 49,
+    "genes_with_transcript_length": 16630,
+    "genes_with_span": 16630,
+    "type_gene_pairs_in_the_pooled_correlation": {
+     "transcript": 864760,
+     "span": 864760
+    },
+    "baseline_rho_cpc1_transcript": 0.23677443358701264,
+    "baseline_rho_cpc1_span": 0.28753917020876724,
+    "by_transform": {
+     "logc": {
+      "transcript": {
+       "share_of_squared_norm_along_the_removed_direction_baseline_loading": 0.013545547366751603,
+       "share_of_squared_norm_along_the_removed_direction_loading_of_the_residualized_covariance": 0.009439091631068784,
+       "max_abs_inner_product_of_the_projected_loading_with_the_removed_direction": 1.0581813203458523e-16,
+       "transcript": {
+        "resid_rho_as_tabulated": 0.061528570107286566,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.21258945973307045,
+        "baseline_rho": 0.23677443358701264,
+        "pearson_signed_loading_with_the_direction_baseline": 0.18683727037255055,
+        "pearson_signed_loading_with_the_direction_after_projection": -7.616806084668498e-16,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.11073223705826492,
+        "tabulated_in_l2resid_marker_rho_csv": 0.062,
+        "equals_the_table_to_3_decimals": true
+       }
+      },
+      "span": {
+       "share_of_squared_norm_along_the_removed_direction_baseline_loading": 0.01795697769089073,
+       "share_of_squared_norm_along_the_removed_direction_loading_of_the_residualized_covariance": 0.008930386537625916,
+       "max_abs_inner_product_of_the_projected_loading_with_the_removed_direction": 1.48318857196017e-16,
+       "span": {
+        "resid_rho_as_tabulated": 0.1077020806071292,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.24403106298577124,
+        "baseline_rho": 0.28753917020876724,
+        "pearson_signed_loading_with_the_direction_baseline": 0.21050871058599682,
+        "pearson_signed_loading_with_the_direction_after_projection": -2.124947530908278e-16,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.1247615125020738,
+        "tabulated_in_l2resid_marker_rho_csv": 0.108,
+        "equals_the_table_to_3_decimals": true
+       }
+      },
+      "joint": {
+       "share_of_squared_norm_along_the_removed_direction_baseline_loading": 0.020368958234219636,
+       "share_of_squared_norm_along_the_removed_direction_loading_of_the_residualized_covariance": 0.010352412402422255,
+       "max_abs_inner_product_of_the_projected_loading_with_the_removed_direction": 9.773967323628607e-16,
+       "transcript": {
+        "resid_rho_as_tabulated": 0.069595292934566,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.20220713574222215,
+        "baseline_rho": 0.23677443358701264,
+        "pearson_signed_loading_with_the_direction_baseline": 0.18683727037255055,
+        "pearson_signed_loading_with_the_direction_after_projection": -7.72221399746191e-16,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.11073223705826492,
+        "tabulated_in_l2resid_marker_rho_csv": 0.07,
+        "equals_the_table_to_3_decimals": true
+       },
+       "span": {
+        "resid_rho_as_tabulated": 0.10782437685786635,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.24109996172056067,
+        "baseline_rho": 0.28753917020876724,
+        "pearson_signed_loading_with_the_direction_baseline": 0.21050871058599682,
+        "pearson_signed_loading_with_the_direction_after_projection": -2.665307601573869e-16,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.1247615125020738,
+        "tabulated_in_l2resid_marker_rho_csv": 0.108,
+        "equals_the_table_to_3_decimals": true
+       }
+      }
+     },
+     "raw": {
+      "transcript": {
+       "share_of_squared_norm_along_the_removed_direction_baseline_loading": 0.46960198885413057,
+       "share_of_squared_norm_along_the_removed_direction_loading_of_the_residualized_covariance": 0.17475042369119664,
+       "max_abs_inner_product_of_the_projected_loading_with_the_removed_direction": 2.957703526540456e-16,
+       "transcript": {
+        "resid_rho_as_tabulated": 0.09622982626280258,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.14235963542762034,
+        "baseline_rho": 0.23677443358701264,
+        "pearson_signed_loading_with_the_direction_baseline": 0.1293564807685169,
+        "pearson_signed_loading_with_the_direction_after_projection": -0.31093460122608585,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.6842052524723284,
+        "tabulated_in_l2resid_marker_rho_csv": 0.096,
+        "equals_the_table_to_3_decimals": true
+       }
+      },
+      "span": {
+       "share_of_squared_norm_along_the_removed_direction_baseline_loading": 0.1369081291866577,
+       "share_of_squared_norm_along_the_removed_direction_loading_of_the_residualized_covariance": 0.05079622552303891,
+       "max_abs_inner_product_of_the_projected_loading_with_the_removed_direction": 8.543513119185775e-17,
+       "span": {
+        "resid_rho_as_tabulated": 0.16824379779198403,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.20615256064293405,
+        "baseline_rho": 0.28753917020876724,
+        "pearson_signed_loading_with_the_direction_baseline": -0.036223009193835316,
+        "pearson_signed_loading_with_the_direction_after_projection": -0.46742780845385445,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.36756873640748655,
+        "tabulated_in_l2resid_marker_rho_csv": 0.168,
+        "equals_the_table_to_3_decimals": true
+       }
+      },
+      "joint": {
+       "share_of_squared_norm_along_the_removed_direction_baseline_loading": 0.471647227827674,
+       "share_of_squared_norm_along_the_removed_direction_loading_of_the_residualized_covariance": 0.2177605667391078,
+       "max_abs_inner_product_of_the_projected_loading_with_the_removed_direction": 4.585868859221904e-15,
+       "transcript": {
+        "resid_rho_as_tabulated": 0.07588622292629225,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.14218353133746922,
+        "baseline_rho": 0.23677443358701264,
+        "pearson_signed_loading_with_the_direction_baseline": 0.1293564807685169,
+        "pearson_signed_loading_with_the_direction_after_projection": -0.33342225277101506,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.6842052524723284,
+        "tabulated_in_l2resid_marker_rho_csv": 0.076,
+        "equals_the_table_to_3_decimals": true
+       },
+       "span": {
+        "resid_rho_as_tabulated": 0.1809343825721584,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.16865553995759236,
+        "baseline_rho": 0.28753917020876724,
+        "pearson_signed_loading_with_the_direction_baseline": -0.036223009193835316,
+        "pearson_signed_loading_with_the_direction_after_projection": -0.1408784871654537,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.36756873640748655,
+        "tabulated_in_l2resid_marker_rho_csv": 0.181,
+        "equals_the_table_to_3_decimals": true
+       }
+      }
+     }
+    },
+    "baseline_equals_the_table_to_3_decimals": true
+   },
+   "Macaque-Marmoset": {
+    "types": 52,
+    "genes": 16630,
+    "pca_components": 47,
+    "genes_with_transcript_length": 16630,
+    "genes_with_span": 16630,
+    "type_gene_pairs_in_the_pooled_correlation": {
+     "transcript": 864760,
+     "span": 864760
+    },
+    "baseline_rho_cpc1_transcript": 0.26104772064884263,
+    "baseline_rho_cpc1_span": 0.3338319721424801,
+    "by_transform": {
+     "logc": {
+      "transcript": {
+       "share_of_squared_norm_along_the_removed_direction_baseline_loading": 0.018811840218742576,
+       "share_of_squared_norm_along_the_removed_direction_loading_of_the_residualized_covariance": 0.013512124801567353,
+       "max_abs_inner_product_of_the_projected_loading_with_the_removed_direction": 1.494030593685025e-16,
+       "transcript": {
+        "resid_rho_as_tabulated": 0.051021389715349814,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.2325586787798887,
+        "baseline_rho": 0.26104772064884263,
+        "pearson_signed_loading_with_the_direction_baseline": 0.15128997514197426,
+        "pearson_signed_loading_with_the_direction_after_projection": -5.609509195558207e-16,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.12826203672086284,
+        "tabulated_in_l2resid_marker_rho_csv": 0.051,
+        "equals_the_table_to_3_decimals": true
+       }
+      },
+      "span": {
+       "share_of_squared_norm_along_the_removed_direction_baseline_loading": 0.030443244605282763,
+       "share_of_squared_norm_along_the_removed_direction_loading_of_the_residualized_covariance": 0.01775534762152026,
+       "max_abs_inner_product_of_the_projected_loading_with_the_removed_direction": 1.5439038936193583e-16,
+       "span": {
+        "resid_rho_as_tabulated": 0.08008030078541187,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.2811742321537991,
+        "baseline_rho": 0.3338319721424801,
+        "pearson_signed_loading_with_the_direction_baseline": 0.190396251587722,
+        "pearson_signed_loading_with_the_direction_after_projection": -1.4090847923705984e-16,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.16294321870884637,
+        "tabulated_in_l2resid_marker_rho_csv": 0.08,
+        "equals_the_table_to_3_decimals": true
+       }
+      },
+      "joint": {
+       "share_of_squared_norm_along_the_removed_direction_baseline_loading": 0.03252119976732706,
+       "share_of_squared_norm_along_the_removed_direction_loading_of_the_residualized_covariance": 0.018415560716622374,
+       "max_abs_inner_product_of_the_projected_loading_with_the_removed_direction": 1.4562527312778585e-15,
+       "transcript": {
+        "resid_rho_as_tabulated": 0.05681894175150421,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.21732304288967402,
+        "baseline_rho": 0.26104772064884263,
+        "pearson_signed_loading_with_the_direction_baseline": 0.15128997514197426,
+        "pearson_signed_loading_with_the_direction_after_projection": -5.798559434812443e-16,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.12826203672086284,
+        "tabulated_in_l2resid_marker_rho_csv": 0.057,
+        "equals_the_table_to_3_decimals": true
+       },
+       "span": {
+        "resid_rho_as_tabulated": 0.0800698049891608,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.2774045731745312,
+        "baseline_rho": 0.3338319721424801,
+        "pearson_signed_loading_with_the_direction_baseline": 0.190396251587722,
+        "pearson_signed_loading_with_the_direction_after_projection": -8.153845125397376e-17,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.16294321870884637,
+        "tabulated_in_l2resid_marker_rho_csv": 0.08,
+        "equals_the_table_to_3_decimals": true
+       }
+      }
+     },
+     "raw": {
+      "transcript": {
+       "share_of_squared_norm_along_the_removed_direction_baseline_loading": 0.4847241822997924,
+       "share_of_squared_norm_along_the_removed_direction_loading_of_the_residualized_covariance": 0.18220912042496887,
+       "max_abs_inner_product_of_the_projected_loading_with_the_removed_direction": 3.3566899260151217e-16,
+       "transcript": {
+        "resid_rho_as_tabulated": 0.08882688694704167,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.13164271524726343,
+        "baseline_rho": 0.26104772064884263,
+        "pearson_signed_loading_with_the_direction_baseline": 0.11495773103934158,
+        "pearson_signed_loading_with_the_direction_after_projection": -0.2823365065827723,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.691255265088577,
+        "tabulated_in_l2resid_marker_rho_csv": 0.089,
+        "equals_the_table_to_3_decimals": true
+       }
+      },
+      "span": {
+       "share_of_squared_norm_along_the_removed_direction_baseline_loading": 0.17849898264511396,
+       "share_of_squared_norm_along_the_removed_direction_loading_of_the_residualized_covariance": 0.07884753299404604,
+       "max_abs_inner_product_of_the_projected_loading_with_the_removed_direction": 1.1622647289044608e-16,
+       "span": {
+        "resid_rho_as_tabulated": 0.15606811680946076,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.21534856744047326,
+        "baseline_rho": 0.3338319721424801,
+        "pearson_signed_loading_with_the_direction_baseline": 0.03916956004960503,
+        "pearson_signed_loading_with_the_direction_after_projection": -0.38221642052223864,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.4171787208060633,
+        "tabulated_in_l2resid_marker_rho_csv": 0.156,
+        "equals_the_table_to_3_decimals": true
+       }
+      },
+      "joint": {
+       "share_of_squared_norm_along_the_removed_direction_baseline_loading": 0.48729529548215605,
+       "share_of_squared_norm_along_the_removed_direction_loading_of_the_residualized_covariance": 0.21054721535219734,
+       "max_abs_inner_product_of_the_projected_loading_with_the_removed_direction": 3.354379220898372e-15,
+       "transcript": {
+        "resid_rho_as_tabulated": 0.0776124859083609,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.13320959114102718,
+        "baseline_rho": 0.26104772064884263,
+        "pearson_signed_loading_with_the_direction_baseline": 0.11495773103934158,
+        "pearson_signed_loading_with_the_direction_after_projection": -0.29030990396471346,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.691255265088577,
+        "tabulated_in_l2resid_marker_rho_csv": 0.078,
+        "equals_the_table_to_3_decimals": true
+       },
+       "span": {
+        "resid_rho_as_tabulated": 0.17951488885646572,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.17079321196372543,
+        "baseline_rho": 0.3338319721424801,
+        "pearson_signed_loading_with_the_direction_baseline": 0.03916956004960503,
+        "pearson_signed_loading_with_the_direction_after_projection": -0.1226625389871157,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.4171787208060633,
+        "tabulated_in_l2resid_marker_rho_csv": 0.18,
+        "equals_the_table_to_3_decimals": true
+       }
+      }
+     }
+    },
+    "baseline_equals_the_table_to_3_decimals": true
+   }
+  },
+  "recovered_counts_mirror": {
+   "Human-Macaque": {
+    "types": 55,
+    "genes": 16630,
+    "pca_components": 49,
+    "genes_with_transcript_length": 16630,
+    "genes_with_span": 16630,
+    "type_gene_pairs_in_the_pooled_correlation": {
+     "transcript": 914650,
+     "span": 914650
+    },
+    "baseline_rho_cpc1_transcript": 0.1894240484447219,
+    "baseline_rho_cpc1_span": 0.2546782778972407,
+    "by_transform": {
+     "logc": {
+      "transcript": {
+       "share_of_squared_norm_along_the_removed_direction_baseline_loading": 0.0033296398716327986,
+       "share_of_squared_norm_along_the_removed_direction_loading_of_the_residualized_covariance": 0.002011672679609889,
+       "max_abs_inner_product_of_the_projected_loading_with_the_removed_direction": 7.806255641895632e-17,
+       "transcript": {
+        "resid_rho_as_tabulated": 0.1664537594579081,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.19498731358844507,
+        "baseline_rho": 0.1894240484447219,
+        "pearson_signed_loading_with_the_direction_baseline": -0.0008901338801899824,
+        "pearson_signed_loading_with_the_direction_after_projection": 2.779706768503434e-17,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.04571405039073293,
+        "tabulated_in_l2resid_marker_rho_csv": 0.166,
+        "equals_the_table_to_3_decimals": true
+       }
+      },
+      "span": {
+       "share_of_squared_norm_along_the_removed_direction_baseline_loading": 0.006810687399527633,
+       "share_of_squared_norm_along_the_removed_direction_loading_of_the_residualized_covariance": 0.003180861037761687,
+       "max_abs_inner_product_of_the_projected_loading_with_the_removed_direction": 8.153200337090993e-17,
+       "span": {
+        "resid_rho_as_tabulated": 0.225244864263225,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.26748172989330793,
+        "baseline_rho": 0.2546782778972407,
+        "pearson_signed_loading_with_the_direction_baseline": -0.002674617196665746,
+        "pearson_signed_loading_with_the_direction_after_projection": -5.548285231133332e-19,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.0656380941795001,
+        "tabulated_in_l2resid_marker_rho_csv": 0.225,
+        "equals_the_table_to_3_decimals": true
+       }
+      },
+      "joint": {
+       "share_of_squared_norm_along_the_removed_direction_baseline_loading": 0.007172783673390738,
+       "share_of_squared_norm_along_the_removed_direction_loading_of_the_residualized_covariance": 0.0034697278891980122,
+       "max_abs_inner_product_of_the_projected_loading_with_the_removed_direction": 7.226931961236689e-16,
+       "transcript": {
+        "resid_rho_as_tabulated": 0.16289120458945394,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.20005572580809652,
+        "baseline_rho": 0.1894240484447219,
+        "pearson_signed_loading_with_the_direction_baseline": -0.0008901338801899824,
+        "pearson_signed_loading_with_the_direction_after_projection": -2.5203007280179834e-17,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.04571405039073293,
+        "tabulated_in_l2resid_marker_rho_csv": 0.163,
+        "equals_the_table_to_3_decimals": true
+       },
+       "span": {
+        "resid_rho_as_tabulated": 0.22514473291496115,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.26775863208160866,
+        "baseline_rho": 0.2546782778972407,
+        "pearson_signed_loading_with_the_direction_baseline": -0.002674617196665746,
+        "pearson_signed_loading_with_the_direction_after_projection": -3.6773106261563954e-18,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.0656380941795001,
+        "tabulated_in_l2resid_marker_rho_csv": 0.225,
+        "equals_the_table_to_3_decimals": true
+       }
+      }
+     },
+     "raw": {
+      "transcript": {
+       "share_of_squared_norm_along_the_removed_direction_baseline_loading": 0.1529163541997742,
+       "share_of_squared_norm_along_the_removed_direction_loading_of_the_residualized_covariance": 0.03168762489509607,
+       "max_abs_inner_product_of_the_projected_loading_with_the_removed_direction": 1.3791051634015616e-16,
+       "transcript": {
+        "resid_rho_as_tabulated": 0.18253274270040123,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.17584014946051438,
+        "baseline_rho": 0.1894240484447219,
+        "pearson_signed_loading_with_the_direction_baseline": 0.00027015848113020875,
+        "pearson_signed_loading_with_the_direction_after_projection": -0.0712847746117958,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.3580851430318536,
+        "tabulated_in_l2resid_marker_rho_csv": 0.183,
+        "equals_the_table_to_3_decimals": true
+       }
+      },
+      "span": {
+       "share_of_squared_norm_along_the_removed_direction_baseline_loading": 0.045610865932662774,
+       "share_of_squared_norm_along_the_removed_direction_loading_of_the_residualized_covariance": 0.021994349493473682,
+       "max_abs_inner_product_of_the_projected_loading_with_the_removed_direction": 6.678685382510707e-17,
+       "span": {
+        "resid_rho_as_tabulated": 0.21691179036284094,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.22999984996249276,
+        "baseline_rho": 0.2546782778972407,
+        "pearson_signed_loading_with_the_direction_baseline": -0.008826350741652217,
+        "pearson_signed_loading_with_the_direction_after_projection": -0.051141932301082,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.188898234806248,
+        "tabulated_in_l2resid_marker_rho_csv": 0.217,
+        "equals_the_table_to_3_decimals": true
+       }
+      },
+      "joint": {
+       "share_of_squared_norm_along_the_removed_direction_baseline_loading": 0.15713442771173855,
+       "share_of_squared_norm_along_the_removed_direction_loading_of_the_residualized_covariance": 0.04203523887905843,
+       "max_abs_inner_product_of_the_projected_loading_with_the_removed_direction": 2.7406528959225124e-15,
+       "transcript": {
+        "resid_rho_as_tabulated": 0.19241071194288895,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.18173629784317277,
+        "baseline_rho": 0.1894240484447219,
+        "pearson_signed_loading_with_the_direction_baseline": 0.00027015848113020875,
+        "pearson_signed_loading_with_the_direction_after_projection": -0.08194313055175002,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.3580851430318536,
+        "tabulated_in_l2resid_marker_rho_csv": 0.192,
+        "equals_the_table_to_3_decimals": true
+       },
+       "span": {
+        "resid_rho_as_tabulated": 0.28016528529213924,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.26352734814854756,
+        "baseline_rho": 0.2546782778972407,
+        "pearson_signed_loading_with_the_direction_baseline": -0.008826350741652217,
+        "pearson_signed_loading_with_the_direction_after_projection": -0.034622836867639506,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.188898234806248,
+        "tabulated_in_l2resid_marker_rho_csv": 0.28,
+        "equals_the_table_to_3_decimals": true
+       }
+      }
+     }
+    },
+    "baseline_equals_the_table_to_3_decimals": true
+   },
+   "Human-Marmoset": {
+    "types": 52,
+    "genes": 16630,
+    "pca_components": 51,
+    "genes_with_transcript_length": 16630,
+    "genes_with_span": 16630,
+    "type_gene_pairs_in_the_pooled_correlation": {
+     "transcript": 864760,
+     "span": 864760
+    },
+    "baseline_rho_cpc1_transcript": 0.1640549622326449,
+    "baseline_rho_cpc1_span": 0.22497761809578407,
+    "by_transform": {
+     "logc": {
+      "transcript": {
+       "share_of_squared_norm_along_the_removed_direction_baseline_loading": 0.007445039010252987,
+       "share_of_squared_norm_along_the_removed_direction_loading_of_the_residualized_covariance": 0.0031427865378942017,
+       "max_abs_inner_product_of_the_projected_loading_with_the_removed_direction": 1.0755285551056204e-16,
+       "transcript": {
+        "resid_rho_as_tabulated": 0.17286767597455951,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.17835076799035685,
+        "baseline_rho": 0.1640549622326449,
+        "pearson_signed_loading_with_the_direction_baseline": -0.029120340821075254,
+        "pearson_signed_loading_with_the_direction_after_projection": -1.9379688291577004e-16,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.07673262575212321,
+        "tabulated_in_l2resid_marker_rho_csv": 0.173,
+        "equals_the_table_to_3_decimals": true
+       }
+      },
+      "span": {
+       "share_of_squared_norm_along_the_removed_direction_baseline_loading": 0.01204178722439913,
+       "share_of_squared_norm_along_the_removed_direction_loading_of_the_residualized_covariance": 0.0034868264291011614,
+       "max_abs_inner_product_of_the_projected_loading_with_the_removed_direction": 1.0234868508263162e-16,
+       "span": {
+        "resid_rho_as_tabulated": 0.23560111552426577,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.24681508200372454,
+        "baseline_rho": 0.22497761809578407,
+        "pearson_signed_loading_with_the_direction_baseline": -0.03903913941847767,
+        "pearson_signed_loading_with_the_direction_after_projection": -6.573965110869625e-17,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.09667788910137746,
+        "tabulated_in_l2resid_marker_rho_csv": 0.236,
+        "equals_the_table_to_3_decimals": true
+       }
+      },
+      "joint": {
+       "share_of_squared_norm_along_the_removed_direction_baseline_loading": 0.013048233326965713,
+       "share_of_squared_norm_along_the_removed_direction_loading_of_the_residualized_covariance": 0.0036267240094628363,
+       "max_abs_inner_product_of_the_projected_loading_with_the_removed_direction": 7.314219195583489e-16,
+       "transcript": {
+        "resid_rho_as_tabulated": 0.17096316377197124,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.18572043903168567,
+        "baseline_rho": 0.1640549622326449,
+        "pearson_signed_loading_with_the_direction_baseline": -0.029120340821075254,
+        "pearson_signed_loading_with_the_direction_after_projection": -1.7194969869555895e-16,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.07673262575212321,
+        "tabulated_in_l2resid_marker_rho_csv": 0.171,
+        "equals_the_table_to_3_decimals": true
+       },
+       "span": {
+        "resid_rho_as_tabulated": 0.23543922487530297,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.2482997226841697,
+        "baseline_rho": 0.22497761809578407,
+        "pearson_signed_loading_with_the_direction_baseline": -0.03903913941847767,
+        "pearson_signed_loading_with_the_direction_after_projection": -8.753621235765008e-17,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.09667788910137746,
+        "tabulated_in_l2resid_marker_rho_csv": 0.235,
+        "equals_the_table_to_3_decimals": true
+       }
+      }
+     },
+     "raw": {
+      "transcript": {
+       "share_of_squared_norm_along_the_removed_direction_baseline_loading": 0.12262018229618066,
+       "share_of_squared_norm_along_the_removed_direction_loading_of_the_residualized_covariance": 0.022495436539459773,
+       "max_abs_inner_product_of_the_projected_loading_with_the_removed_direction": 1.43982048506075e-16,
+       "transcript": {
+        "resid_rho_as_tabulated": 0.14881293828789768,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.13858629112595813,
+        "baseline_rho": 0.1640549622326449,
+        "pearson_signed_loading_with_the_direction_baseline": -0.016755915842776196,
+        "pearson_signed_loading_with_the_direction_after_projection": -0.0602281935092379,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.3259473694136842,
+        "tabulated_in_l2resid_marker_rho_csv": 0.149,
+        "equals_the_table_to_3_decimals": true
+       }
+      },
+      "span": {
+       "share_of_squared_norm_along_the_removed_direction_baseline_loading": 0.028048078952364237,
+       "share_of_squared_norm_along_the_removed_direction_loading_of_the_residualized_covariance": 0.012884877582813493,
+       "max_abs_inner_product_of_the_projected_loading_with_the_removed_direction": 6.288372600415926e-17,
+       "span": {
+        "resid_rho_as_tabulated": 0.19897728202745285,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.20595353293439989,
+        "baseline_rho": 0.22497761809578407,
+        "pearson_signed_loading_with_the_direction_baseline": -0.04132089334836146,
+        "pearson_signed_loading_with_the_direction_after_projection": -0.08607379951983106,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.14189203025141248,
+        "tabulated_in_l2resid_marker_rho_csv": 0.199,
+        "equals_the_table_to_3_decimals": true
+       }
+      },
+      "joint": {
+       "share_of_squared_norm_along_the_removed_direction_baseline_loading": 0.12963930363798037,
+       "share_of_squared_norm_along_the_removed_direction_loading_of_the_residualized_covariance": 0.0333060077809861,
+       "max_abs_inner_product_of_the_projected_loading_with_the_removed_direction": 1.5356923345373142e-15,
+       "transcript": {
+        "resid_rho_as_tabulated": 0.16080331849755797,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.14514856234482412,
+        "baseline_rho": 0.1640549622326449,
+        "pearson_signed_loading_with_the_direction_baseline": -0.016755915842776196,
+        "pearson_signed_loading_with_the_direction_after_projection": -0.06578276796793014,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.3259473694136842,
+        "tabulated_in_l2resid_marker_rho_csv": 0.161,
+        "equals_the_table_to_3_decimals": true
+       },
+       "span": {
+        "resid_rho_as_tabulated": 0.24448082615680805,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.2260556312888061,
+        "baseline_rho": 0.22497761809578407,
+        "pearson_signed_loading_with_the_direction_baseline": -0.04132089334836146,
+        "pearson_signed_loading_with_the_direction_after_projection": -0.027794716027074916,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.14189203025141248,
+        "tabulated_in_l2resid_marker_rho_csv": 0.244,
+        "equals_the_table_to_3_decimals": true
+       }
+      }
+     }
+    },
+    "baseline_equals_the_table_to_3_decimals": true
+   },
+   "Macaque-Marmoset": {
+    "types": 52,
+    "genes": 16630,
+    "pca_components": 49,
+    "genes_with_transcript_length": 16630,
+    "genes_with_span": 16630,
+    "type_gene_pairs_in_the_pooled_correlation": {
+     "transcript": 864760,
+     "span": 864760
+    },
+    "baseline_rho_cpc1_transcript": 0.15260227576213065,
+    "baseline_rho_cpc1_span": 0.22808277233315208,
+    "by_transform": {
+     "logc": {
+      "transcript": {
+       "share_of_squared_norm_along_the_removed_direction_baseline_loading": 0.004413350906252106,
+       "share_of_squared_norm_along_the_removed_direction_loading_of_the_residualized_covariance": 0.0020632657637188636,
+       "max_abs_inner_product_of_the_projected_loading_with_the_removed_direction": 8.673617379884035e-17,
+       "transcript": {
+        "resid_rho_as_tabulated": 0.15194278660020435,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.16335230511322507,
+        "baseline_rho": 0.15260227576213065,
+        "pearson_signed_loading_with_the_direction_baseline": -0.009679772466771708,
+        "pearson_signed_loading_with_the_direction_after_projection": -7.239682043869878e-17,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.048875006754971737,
+        "tabulated_in_l2resid_marker_rho_csv": 0.152,
+        "equals_the_table_to_3_decimals": true
+       }
+      },
+      "span": {
+       "share_of_squared_norm_along_the_removed_direction_baseline_loading": 0.006283061645715979,
+       "share_of_squared_norm_along_the_removed_direction_loading_of_the_residualized_covariance": 0.003000257401813079,
+       "max_abs_inner_product_of_the_projected_loading_with_the_removed_direction": 1.3877787807814457e-16,
+       "span": {
+        "resid_rho_as_tabulated": 0.20995556652664576,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.2431161541389219,
+        "baseline_rho": 0.22808277233315208,
+        "pearson_signed_loading_with_the_direction_baseline": -0.005877874305175522,
+        "pearson_signed_loading_with_the_direction_after_projection": -1.8161027234231617e-17,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.06174505751051913,
+        "tabulated_in_l2resid_marker_rho_csv": 0.21,
+        "equals_the_table_to_3_decimals": true
+       }
+      },
+      "joint": {
+       "share_of_squared_norm_along_the_removed_direction_baseline_loading": 0.007254299367197783,
+       "share_of_squared_norm_along_the_removed_direction_loading_of_the_residualized_covariance": 0.003361411191404745,
+       "max_abs_inner_product_of_the_projected_loading_with_the_removed_direction": 7.816222720469654e-16,
+       "transcript": {
+        "resid_rho_as_tabulated": 0.1516437556254394,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.16745439582432034,
+        "baseline_rho": 0.15260227576213065,
+        "pearson_signed_loading_with_the_direction_baseline": -0.009679772466771708,
+        "pearson_signed_loading_with_the_direction_after_projection": -4.8888258024954543e-17,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.048875006754971737,
+        "tabulated_in_l2resid_marker_rho_csv": 0.152,
+        "equals_the_table_to_3_decimals": true
+       },
+       "span": {
+        "resid_rho_as_tabulated": 0.20934010237475972,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.24478560325810703,
+        "baseline_rho": 0.22808277233315208,
+        "pearson_signed_loading_with_the_direction_baseline": -0.005877874305175522,
+        "pearson_signed_loading_with_the_direction_after_projection": -8.253067144627934e-18,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.06174505751051913,
+        "tabulated_in_l2resid_marker_rho_csv": 0.209,
+        "equals_the_table_to_3_decimals": true
+       }
+      }
+     },
+     "raw": {
+      "transcript": {
+       "share_of_squared_norm_along_the_removed_direction_baseline_loading": 0.13986371420620008,
+       "share_of_squared_norm_along_the_removed_direction_loading_of_the_residualized_covariance": 0.02335592493169461,
+       "max_abs_inner_product_of_the_projected_loading_with_the_removed_direction": 1.6024508109335756e-16,
+       "transcript": {
+        "resid_rho_as_tabulated": 0.14413290342348745,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.1349475884047932,
+        "baseline_rho": 0.15260227576213065,
+        "pearson_signed_loading_with_the_direction_baseline": -0.0057020810909653415,
+        "pearson_signed_loading_with_the_direction_after_projection": -0.09164695905689431,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.3463352761041304,
+        "tabulated_in_l2resid_marker_rho_csv": 0.144,
+        "equals_the_table_to_3_decimals": true
+       }
+      },
+      "span": {
+       "share_of_squared_norm_along_the_removed_direction_baseline_loading": 0.04689348731188694,
+       "share_of_squared_norm_along_the_removed_direction_loading_of_the_residualized_covariance": 0.020897540729523073,
+       "max_abs_inner_product_of_the_projected_loading_with_the_removed_direction": 7.37257477290143e-17,
+       "span": {
+        "resid_rho_as_tabulated": 0.18905655491770842,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.20183158741015234,
+        "baseline_rho": 0.22808277233315208,
+        "pearson_signed_loading_with_the_direction_baseline": -0.01582678615200454,
+        "pearson_signed_loading_with_the_direction_after_projection": -0.05310170343180349,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.19227203429153997,
+        "tabulated_in_l2resid_marker_rho_csv": 0.189,
+        "equals_the_table_to_3_decimals": true
+       }
+      },
+      "joint": {
+       "share_of_squared_norm_along_the_removed_direction_baseline_loading": 0.14237082113868718,
+       "share_of_squared_norm_along_the_removed_direction_loading_of_the_residualized_covariance": 0.031958542895787465,
+       "max_abs_inner_product_of_the_projected_loading_with_the_removed_direction": 1.7954318163272188e-15,
+       "transcript": {
+        "resid_rho_as_tabulated": 0.1524531127766006,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.1391774951873987,
+        "baseline_rho": 0.15260227576213065,
+        "pearson_signed_loading_with_the_direction_baseline": -0.0057020810909653415,
+        "pearson_signed_loading_with_the_direction_after_projection": -0.09190640878004569,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.3463352761041304,
+        "tabulated_in_l2resid_marker_rho_csv": 0.152,
+        "equals_the_table_to_3_decimals": true
+       },
+       "span": {
+        "resid_rho_as_tabulated": 0.24104965688217642,
+        "rho_if_only_the_eigenvector_is_recomputed_no_projection_of_the_loading": 0.22202896439764563,
+        "baseline_rho": 0.22808277233315208,
+        "pearson_signed_loading_with_the_direction_baseline": -0.01582678615200454,
+        "pearson_signed_loading_with_the_direction_after_projection": -0.038832548584075685,
+        "mean_abs_cosine_of_a_type_loading_with_the_direction_baseline": 0.19227203429153997,
+        "tabulated_in_l2resid_marker_rho_csv": 0.241,
+        "equals_the_table_to_3_decimals": true
+       }
+      }
+     }
+    },
+    "baseline_equals_the_table_to_3_decimals": true
+   }
+  }
+ },
+ "runtime_seconds": 20.2
+}
