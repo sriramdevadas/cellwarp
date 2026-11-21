@@ -536,3 +536,46 @@ The pan-Census column, deposited and corrected:
 **RV17: gate passed (245 values of the stored 1f result and 34 of the stored V5 result reproduced with a largest difference of 0). The pan-Census column is the only one that changes; mouse lemur enters neither test. New values, which replace the old ones wherever the manuscript quotes them: intraclass correlation 0.000 with interval [0.000, 0.087] (old 0.000 [0.000, 0.112]); Kendall's W = 0.103, permutation p = 0.92 (old 0.124, p = 0.85), and over all 17 types W = 0.142, p = 0.79 (old 0.153, p = 0.73); top-set overlap p = 0.89 (old 0.51); the consensus is no better than the median single atlas in 4 of 5 atlases (old 4 of 5). Branch: first. The intraclass correlation rounds to 0.00, so the sentence "cell type accounts for none of the variance in rank" stays.**
 
 ---
+
+## Summary, closing checks and commits
+
+| Item | Gate | Result | Branch of the rule |
+|---|---|---|---|
+| RV19 (a), Andrews | passed | 16 of 720, **exact p = 0.0222** (stored 0.0242); obs/null 0.656 as the script defines it, 0.655 against the exact median | The exact p is reported; obs/null stays as the script defines it. Exact p below 0.05: "significant before correction only" stays |
+| RV19 (b), within-human control | **not met**: condition 1 fails by 3.3e-07 (single precision); condition 2 met | computed: 1 of 720, p = 0.0014 (stored 1.0e-04); obs/null 0.275 either way | **stopped; no branch named** |
+| RV19 (c), Tabula Sapiens against Tabula Muris Senis | passed for the computation `scripts/09` uses; not met for the `scripts/15` computation (2.4e-08; 3.5e-05 against the deposit) | 2 of 720 in both, **exact p = 0.0028** (paper 0.0035, record 0.0023); obs/null 0.317, 0.316 against the exact median | From the gated computation: the exact p is reported; obs/null stays. Exact p below 0.05: said to clear its null |
+| RV19 (d), S4 Fig control | passed | 6 of 720, **exact p = 0.0083** (stored 0.0088); obs/null 0.607 either way | The exact p is reported; obs/null stays. Exact p below 0.05: said to clear its null |
+| RV18, pan-Census after adjustment | passed (V3's 0.668, 0.038, 0.761 and their intervals returned) | unadjusted +0.631 [+0.260, +0.839]; adjusted **+0.327 [−0.178, +0.696]** (V3's covariates) or **+0.372 [−0.128, +0.721]** (smaller of the four cell counts) | **k = 2 of 4** under both readings. Which of the two values is given for pan-Census is for the adviser to say |
+| RV17, variance components | passed (245 and 34 stored values, largest difference 0) | ICC **0.000 [0.000, 0.087]** (old [0.000, 0.112]); W = 0.103, p = 0.92 (old 0.124, 0.85); top-set overlap p = 0.89 (old 0.51); consensus no better than the median single atlas in 4 of 5 (old 4 of 5) | First: the ICC rounds to 0.00, the sentence stays. The new values replace the old |
+| L5(a) (in `LOOKUPS_brief7.md`) | none | no dataset of the 15 in a Tabula collection; no donor identifier shared with the primary cells; all 83,083 used cells normal | "Share neither original atlas" stays; the disease clause does not apply |
+
+**Stopped: RV19 (b).** Its gate cannot be met by `scripts/15`'s own arithmetic: in RV9's run of that script the 12
+identity draws are 3.3e-07 above the observed distance, because the script computes in single precision. The
+numbers were computed and are in this file and in the JSON; no branch is named. A ruling would choose between the
+single-precision computation as the script makes it and the same computation in double precision; both give 1 of
+720.
+
+**Two questions that stop nothing.** RV19 (c): whether the branch may be named from the computation that passes
+the gate while the second computation PLAN.md asks for does not (both give 2 of 720). RV18: which of the two
+adjusted values is given for the pan-Census pair (the count is 2 of 4 under both).
+
+Nothing else was stopped. Step 0 passed. The longest run was RV17 (223 s). Memory use was not measured; no
+committed script of this brief reads an expression matrix.
+
+**Checks after the last change.** Run when every file but this section, the notes and the command log was final:
+`195 passed in 1.71s` (pytest) and `232/232 passed | 0 failed | 0 errors` (`reproduce/validate.py`), the same as
+before the first change (`195 passed in 2.31s`, `232/232`). `md5sum -c reproduce/MANUSCRIPT_MD5`: 3 of 3 OK.
+`git diff 86ddef5` outside `analysis/redteam/revision/`: no file changed; within it no existing file changed but
+`PLAN.md`, which has 66 insertions and no deletion. Every quoted line in this file (43) and in
+`LOOKUPS_brief7.md` (9) is a line of `PLAN.md`.
+
+**Commits on `plosone-revision`** (local; no push, no tag, no rebase):
+
+| Commit | Content |
+|---|---|
+| `06585c4` | `PLAN.md` with the brief 7 block, alone, before any script |
+| `f526059` | RV19: script, JSON, results section; test (b) recorded as stopped |
+| `6ff2bcc` | RV18: script, JSON, results section |
+| `4c57e15` | RV17: script, JSON, results section |
+| `49e02b7` | `LOOKUPS_brief7.md` with the four lookup scripts and their outputs, `l5a_pan_census_datasets.csv` among them |
+| the commit that adds this section | `IMPLEMENTATION_NOTES_brief7.md`, `COMMANDS_brief7.log`, this section |

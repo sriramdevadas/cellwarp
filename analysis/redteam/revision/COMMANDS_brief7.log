@@ -1,0 +1,722 @@
+# COMMANDS_brief7.log
+# Every shell command of the brief 7 session, in run order. Session date 2026-11-20 (EST).
+# Each entry is "[n hh:mm:ss] command"; a command that spans lines is logged as written.
+# Unless a command starts with its own cd, the working directory is /Users/raxraja/cellwarpnext/cellwarp.
+# Entries 1-3 were run before the logging helper existed, so they carry no clock time (about 21:40).
+# Entries 4-10 went through the helper into a scratch copy of this log; this file was created from that copy
+# straight after the PLAN commit (06585c4), so that the PLAN commit holds PLAN.md alone.
+# Lines starting "# READ" are files opened with the session's file-read tool (not shell commands).
+# Lines starting "# NOTE" are remarks. S = the session scratch folder,
+#   /private/tmp/claude-501/-Users-raxraja-cellwarpnext-cellwarp/d4de082a-7075-4d95-93c5-9d4fee8ab520/scratchpad
+# The helper is S/runlog: it reads the command text from stdin, appends it here with a running number and the
+# clock time, then evals it with bash from the clone root.
+
+[1] cd /Users/raxraja/cellwarpnext/cellwarp && git status --short | head -20; echo "--- branch"; git rev-parse --abbrev-ref HEAD; git rev-parse --short HEAD; echo "--- revision dir"; ls -la analysis/redteam/revision/ | head -100
+# READ ~/.claude/projects/-Users-raxraja-cellwarpnext-cellwarp/memory/revision-stop-point-questions.md and readonly-repos-git-no-optional-locks.md
+# READ ~/Downloads/revision_discovery_for_adviser/STATE.md (whole file, lines 1-1526)
+[2] cd /Users/raxraja/cellwarpnext/cellwarp && head -60 analysis/redteam/revision/COMMANDS_brief6.log; echo ...; tail -40 analysis/redteam/revision/COMMANDS_brief6.log
+[3] cd /Users/raxraja/cellwarpnext/cellwarp && git log --oneline -40 && echo --- && git status --porcelain=v1 | wc -l && git stash list | wc -l && git branch -a
+# NOTE [1]-[3]: plosone-revision at 86ddef5; 0 status lines; 0 stashes. These three entries and the helper below
+#   were run before the logging helper existed, so they carry no clock time (they ran at about the time of entry 4).
+[4 21:41:26] git status --porcelain=v1 --untracked-files=all | wc -l && git stash list | wc -l && git rev-parse --abbrev-ref HEAD && git rev-parse HEAD && date '+%Y-%m-%d %H:%M:%S %Z' && (.venv/bin/python -m pytest 2>&1 | tail -3) && (.venv/bin/python reproduce/validate.py 2>&1 | grep -E "passed \|"); git status --porcelain=v1 | wc -l; md5sum -c reproduce/MANUSCRIPT_MD5 2>&1 | grep -c OK
+[5 21:41:30] ls -la ~/.claude/paste-cache/ 2>&1 | tail -8; grep -l "Engineer brief 7" ~/.claude/paste-cache/* 2>/dev/null
+[6 21:41:35] f=~/.claude/paste-cache/456f9f5588bbdb8a.txt; ls -la "$f"; wc -lc "$f"; grep -n '^```' "$f"; grep -n '^## ' "$f"; head -3 "$f" | cut -c1-160; file "$f"; shasum -a 256 "$f"; wc -lc analysis/redteam/revision/PLAN.md; tail -c 200 analysis/redteam/revision/PLAN.md | xxd | tail -5; grep -n '^## \|^20[0-9][0-9]-' analysis/redteam/revision/PLAN.md
+[7 21:41:45] cd analysis/redteam && wc -lc gate1/RESULTS.md gate1/followup/RESULTS_followup.md revision/RESULTS_brief5.md revision/RESULTS_brief6.md revision/LOOKUPS_brief4.md revision/PLAN.md PLAN.md && grep -n '^#' gate1/RESULTS.md gate1/followup/RESULTS_followup.md revision/RESULTS_brief5.md revision/RESULTS_brief6.md revision/LOOKUPS_brief4.md
+# NOTE [4]: 0 status lines; 0 stashes; plosone-revision; 86ddef5343c2ac21749e4bd7917a557693b2717d;
+#   2026-11-20 21:41:26 EST; "195 passed in 2.31s"; "232/232 passed | 0 failed | 0 errors"; 0 status lines after;
+#   md5sum -c reproduce/MANUSCRIPT_MD5: 3 of 3 OK.
+# NOTE [5]-[6]: the brief as pasted into this session is cached by the session tool at
+#   ~/.claude/paste-cache/456f9f5588bbdb8a.txt (11,742 bytes, 131 lines, sha256 456f9f5588bbdb8a...6641b48e7).
+#   Its fenced "PLAN text" block is lines 31-93 (the fences are lines 30 and 94).
+# READ analysis/redteam/gate1/RESULTS.md (lines 1-280: header, deviations, tests 1a, 1b, 1c, 1f)
+# READ analysis/redteam/gate1/followup/RESULTS_followup.md (lines 1-340: header, V1 to V8)
+# READ analysis/redteam/revision/RESULTS_brief5.md (lines 1-470 and 546-874: header, RV8, RV9, RV11, RV10, RV13, closing section)
+# READ analysis/redteam/revision/RESULTS_brief6.md (lines 1-31 and 248-473: header, RV16)
+# READ analysis/redteam/revision/LOOKUPS_brief4.md (whole file)
+[8 21:42:37] sed -n '309,316p' analysis/redteam/revision/PLAN.md | cut -c1-130; echo ---; sed -n '391,405p' analysis/redteam/revision/PLAN.md | cut -c1-130; echo ---; f=~/.claude/paste-cache/456f9f5588bbdb8a.txt; sed -n '24,31p;92,95p' "$f" | cut -c1-140
+[9 21:42:44] f=~/.claude/paste-cache/456f9f5588bbdb8a.txt && S="<S>" && wc -lc analysis/redteam/revision/PLAN.md && cp analysis/redteam/revision/PLAN.md "$S/PLAN_before_brief7.md" && { printf '\n%s\n\n' '2026-11-20. Brief 7. Reading rules written by the adviser before any script below existed.'; sed -n '31,93p' "$f"; } >> analysis/redteam/revision/PLAN.md && wc -lc analysis/redteam/revision/PLAN.md && git diff --stat && git diff | grep -c '^-[^-]'; diff <(sed -n '31,93p' "$f") <(tail -n 63 analysis/redteam/revision/PLAN.md) && echo "BLOCK IDENTICAL TO BRIEF"; diff <(head -n 405 analysis/redteam/revision/PLAN.md) "$S/PLAN_before_brief7.md" && echo "EARLIER TEXT UNCHANGED"; sed -n '404,410p' analysis/redteam/revision/PLAN.md | cut -c1-120; tail -3 analysis/redteam/revision/PLAN.md | cut -c1-120
+[10 21:42:47] git add analysis/redteam/revision/PLAN.md && git status --porcelain=v1 && git commit -q -m "Revision plan: brief 7" && git log --oneline -3 && git show --stat --format='%H%n%an%n%ad%n%s' HEAD | head -10
+# NOTE [9]: PLAN.md went from 405 lines / 25,956 bytes to 471 lines / 30,533 bytes; 66 insertions, 0 deletions;
+#   "BLOCK IDENTICAL TO BRIEF"; "EARLIER TEXT UNCHANGED".
+# NOTE [10]: PLAN.md committed alone as 06585c4 at 21:42:47 -0500, before any analysis script was written.
+# NOTE: shell commands that did not go through the helper up to here: the here-documents that created S/runlog,
+#   the scratch copy of this log and this file, and one 'cat >>' that added the READ and NOTE lines after entry 6.
+[11 21:43:07] wc -l scripts/15_hca_centroid_comparison.py scripts/09_*.py scripts/31_andrews_replication.py scripts/14_t1a_replication.py scripts/13_t1a_hca_download.py src/cellwarp/procrustes.py; ls scripts | head -80; grep -n "^def \|^class \|^[A-Z_]* = " scripts/15_hca_centroid_comparison.py
+# READ src/cellwarp/procrustes.py (whole file), scripts/15_hca_centroid_comparison.py (whole file), scripts/09_negative_control_v2.py (whole file)
+[12 21:43:53] grep -n -o ".\{200\}0\.317.\{260\}" docs/submission/plosone/manuscript_combined.txt docs/submission/plosone/S1_Text.txt | cut -c1-700; echo ======; grep -n -o ".\{200\}0\.607.\{200\}" docs/submission/plosone/manuscript_combined.txt docs/submission/plosone/S1_Text.txt | cut -c1-600; echo ======; grep -n -o ".\{120\}0\.0035.\{120\}" docs/submission/plosone/manuscript_combined.txt docs/submission/plosone/S1_Text.txt docs/submission/plosone/S2_Text.txt | cut -c1-400; echo ======; grep -n -o ".\{120\}0\.0023.\{120\}" docs/submission/plosone/manuscript_combined.txt docs/submission/plosone/S1_Text.txt docs/submission/plosone/S2_Text.txt | cut -c1-400
+[13 21:43:58] cd docs/submission/plosone && for pat in '0\.317' '0\.607' '0\.0035' '0\.0023' '0\.728' '0\.797' '0\.116' 'Andrews' 'six landmarks' '720'; do echo "=== $pat"; grep -n -o ".\{0,160\}$pat.\{0,200\}" manuscript_combined.txt S1_Text.txt S2_Text.txt | cut -c1-520; done
+[14 21:44:11] ls -la output/phase2/ output/phase2/negative_control_v2/ output/validation/hca_centroid_comparison/ output/validation/andrews_replication/ output/phase2/negative_control 2>&1 | head -80; git ls-files output/phase2 | head -60; wc -l scripts/04_procrustes_analysis.py scripts/49_build_figS7_matched_scale.py; grep -n "procrustes_results.json\|negctrl_v2\|hca_centroid_comparison\|null_distribution" -r scripts/*.py reproduce/*.py reproduce/*.md CROSSWALK.md 2>/dev/null | cut -c1-220 | head -60
+# READ scripts/04_procrustes_analysis.py (lines 60-239)
+[15 21:44:23] .venv/bin/python -I -B - <<'PY'
+import json, numpy as np
+def show(path, keys=None):
+    d = json.load(open(path))
+    print("==", path, "| top keys:", list(d)[:14])
+    return d
+d = show("output/phase2/procrustes_results.json")
+print(" distance", repr(d["procrustes"]["distance"]), "scaling", d["procrustes"]["scaling"])
+print(" perm", {k: v for k, v in d["permutation_test"].items()})
+print(" pca", {k: (v if not isinstance(v, list) else len(v)) for k, v in d["pca"].items()}, "types", d["cell_types"], "seed", d.get("random_seed"))
+d = show("output/phase2/negative_control_v2/negctrl_v2_results.json")
+print(" distance", repr(d["procrustes"]["distance"]), "scaling", d["procrustes"]["scaling"])
+print(" perm", d["permutation_test"])
+print(" pca", {k: (v if not isinstance(v, list) else len(v)) for k, v in d["pca"].items()}, "types", d["cell_types"])
+d = show("output/validation/hca_centroid_comparison/hca_centroid_comparison.json")
+for c in ("comparison_a", "comparison_b"):
+    print(" ", c, {k: (repr(v) if isinstance(v, float) else v) for k, v in d[c].items() if k != "per_type_residuals"})
+d = show("output/validation/andrews_replication/andrews_replication_results.json")
+print(json.dumps(d, indent=1)[:1500])
+for f in ["output/phase2/null_distribution.npy", "output/phase2/negative_control_v2/null_distribution_negctrl_v2.npy",
+          "output/validation/hca_centroid_comparison/null_a_hca_vs_tabula.npy", "output/validation/hca_centroid_comparison/null_b_tabula_hvm.npy",
+          "output/validation/andrews_replication/null_distribution.npy"]:
+    a = np.load(f)
+    u = np.unique(np.round(a, 9))
+    print(f, a.shape, a.dtype, "min %.9f median %.9f max %.9f" % (a.min(), np.median(a), a.max()), "distinct(1e-9):", len(u))
+PY
+cat output/phase2/negative_control_v2/comparison_3way.csv; cat output/validation/hca_centroid_comparison/comparison_table.csv; cat output/phase2/negative_control_v2/source_datasets.json | head -40
+# READ scripts/31_andrews_replication.py (lines 60-169 and 300-545)
+[16 21:45:59] .venv/bin/python -I -B - <<'PY'
+import json
+def walk(d, pre="", depth=0, maxdepth=3):
+    if isinstance(d, dict):
+        for k, v in d.items():
+            if isinstance(v, dict) and depth < maxdepth:
+                print(pre + str(k) + "/")
+                walk(v, pre + "  ", depth + 1, maxdepth)
+            else:
+                s = repr(v)
+                print(pre + str(k) + ": " + (s if len(s) < 110 else s[:107] + "..."))
+d = json.load(open("analysis/redteam/revision/rv8_andrews_rebuild.json"))
+print("=== RV8 top keys:", list(d))
+for k in d:
+    if k in ("gate", "labels", "downloads", "marker_table", "markers"): continue
+    print("--", k); walk(d[k] if isinstance(d[k], dict) else {k: d[k]}, "  ", 0, 2)
+PY
+[17 21:46:07] .venv/bin/python -I -B - <<'PY'
+import json
+def walk(d, pre="", depth=0, maxdepth=3):
+    if isinstance(d, dict):
+        for k, v in d.items():
+            if isinstance(v, dict) and depth < maxdepth:
+                print(pre + str(k) + "/")
+                walk(v, pre + "  ", depth + 1, maxdepth)
+            else:
+                s = repr(v)
+                print(pre + str(k) + ": " + (s if len(s) < 130 else s[:127] + "..."))
+d = json.load(open("analysis/redteam/revision/rv9_hca_mca_rebuild.json"))
+print("=== RV9 top keys:", list(d))
+for k in d:
+    if k.startswith("step4") or "script" in k or "tabula" in k.lower() or "step3" in k or "centroid" in k:
+        print("--", k); walk(d[k] if isinstance(d[k], dict) else {k: d[k]}, "  ", 0, 4)
+PY
+ls -la data/revision/ data/revision/rv9 data/revision/rv9/* 2>&1 | head -80
+[18 21:46:50] ls -la data/revision/rv8 data/revision/rv9/out_script15 data/revision/rv9/out_script14 data/revision/rv9/replication data/revision/rv9/phase1 data/revision/rv9/phase1_qc data/revision/rv16 2>&1; grep -n "Permutation test\|Observed Procrustes\|Null distribution\|Null range\|Permuted distances\|p-value\|PCA on\|Components retained\|unique permutations" data/revision/rv9/script15_stdout.log | head -40
+[19 21:47:04] cd analysis/redteam/revision && grep -n "to_csv\|read_csv\|astype\|float32\|float64\|pca_reduce_centroids\|permutation_test\|procrustes_align\|_procrustes_distance\|np.save\|dtype" rv8_andrews_rebuild.py | cut -c1-200; echo ==== RV9; grep -n "to_csv\|read_csv\|astype\|float32\|float64\|pca_reduce_centroids\|permutation_test\|procrustes_align\|np.save\|dtype\|compute_centroids\|out_script15\|runpy\|main()" rv9_hca_mca_rebuild.py | cut -c1-200
+# READ analysis/redteam/revision/rv8_andrews_rebuild.py (lines 60-169 and 270-329)
+[20 21:49:10] .venv/bin/python -I -B - <<'PY'
+import io, contextlib, itertools, json
+import numpy as np, pandas as pd
+from cellwarp.procrustes import pca_reduce_centroids, procrustes_align, permutation_test, _procrustes_distance
+import threadpoolctl
+print(threadpoolctl.threadpool_info())
+REV = "analysis/redteam/revision/"
+def rd(path, f32):
+    cols = pd.read_csv(path, index_col=0, nrows=0).columns
+    if f32:
+        return pd.read_csv(path, index_col=0, dtype={g: np.float32 for g in cols})
+    return pd.read_csv(path, index_col=0)
+def quiet(f, *a, **k):
+    with contextlib.redirect_stdout(io.StringIO()):
+        return f(*a, **k)
+# the script's sequence of relabelings
+rng = np.random.RandomState(42)
+draws = [tuple(rng.permutation(6)) for _ in range(10000)]
+ident = tuple(range(6))
+print("identity draws among the 10,000:", sum(d == ident for d in draws), "| distinct relabelings drawn:", len(set(draws)))
+perms = list(itertools.permutations(range(6)))
+def run(name, H, M, stored, saved_null=None):
+    X, Y, pca, types = quiet(pca_reduce_centroids, H, M, 0.95)
+    res = quiet(procrustes_align, X, Y)
+    p, null = quiet(permutation_test, X, Y, 10000, 42)
+    obs = _procrustes_distance(X, Y)
+    ex = {pm: _procrustes_distance(X, Y[np.array(pm)]) for pm in perms}
+    dvals = np.array([ex[pm] for pm in perms])
+    did = ex[ident]
+    print(f"\n== {name}: dtype X {X.dtype}, k {X.shape[1]}, types {len(types)}")
+    print("   result.distance %.15f | observed(_pd) %.15f | identity relabeling %.15f | stored %s" % (res.distance, obs, did, stored))
+    print("   identity - observed: %.3e ; result.distance - stored: %s" % (did - obs, [float(res.distance - s) for s in stored]))
+    print("   script p here %.10f -> n_leq %d ; median(10k) %.12f ; obs/null %.10f" % (p, round(p * 10001) - 1, np.median(null), res.distance / np.median(null)))
+    exact_of_draw = np.array([ex[d] for d in draws])
+    print("   max |draw - exact of the same relabeling| %.3e" % np.max(np.abs(null - exact_of_draw)))
+    le_tol = int(np.sum(dvals <= obs + 1e-9)); lt = int(np.sum(dvals < obs - 1e-9)); le_raw = int(np.sum(dvals <= obs))
+    srt = np.sort(dvals)
+    print("   relabelings <= obs (tol 1e-9): %d ; strictly below: %d ; raw float <=: %d ; exact p %.6f" % (le_tol, lt, le_raw, le_tol / 720))
+    print("   five smallest:", [round(float(v), 9) for v in srt[:5]], "| nearest non-identity to obs: %.3e" % np.min(np.abs(np.delete(dvals, perms.index(ident)) - obs)))
+    print("   exact median %.12f ; obs/null exact %.10f ; distinct values (1e-9): %d" % (np.median(dvals), res.distance / np.median(dvals), len(np.unique(np.round(dvals, 9)))))
+    nb = sum(1 for d in draws if ex[d] < obs - 1e-9); ni = sum(1 for d in draws if d == ident)
+    print("   draws strictly below: %d ; identity draws: %d ; identity draws counted here as <= obs: %d" % (nb, ni, int(np.sum(null[[i for i, d in enumerate(draws) if d == ident]] <= obs))))
+    if saved_null is not None:
+        sn = np.load(saved_null)
+        idx = [i for i, d in enumerate(draws) if d == ident]
+        print("   saved null %s: max |saved - exact of the same relabeling| %.3e ; identity draws minus stored[0]: %s" % (saved_null, np.max(np.abs(sn - exact_of_draw)), sorted(set(float(v - stored[0]) for v in sn[idx]))))
+tsH64 = rd("output/phase2/centroids_human.csv", False); tsM64 = rd("output/phase2/centroids_mouse.csv", False)
+tsH32 = rd("output/phase2/centroids_human.csv", True); tsM32 = rd("output/phase2/centroids_mouse.csv", True)
+print("TS/TMS 6-type tables:", tsH64.shape, tsM64.shape, list(tsH64.index) == list(tsM64.index), list(tsH64.columns) == list(tsM64.columns))
+# (c2) scripts/04 float64 from CSV
+run("(c) scripts/04 route (read by scripts/09), float64 tables", tsH64, tsM64, [12.427310325548715], "output/phase2/null_distribution.npy")
+# (c1) scripts/15 comparison B float32
+run("(c) scripts/15 comparison B, float32", tsH32, tsM32, [12.42737147942534, 12.427336431363965], "data/revision/rv9/out_script15/null_b_tabula_hvm.npy")
+# (b) scripts/15 comparison A corrected
+hca = rd(REV + "rv9_hca_centroids_corrected.csv", True)
+sh = sorted(set(hca.index) & set(tsH32.index) & set(tsM32.index))
+run("(b) scripts/15 comparison A corrected, float32", hca.loc[sh], tsH32.loc[sh], [10.477477135956683], "data/revision/rv9/out_script15/null_a_hca_vs_tabula.npy")
+# (a) Andrews corrected
+an = rd(REV + "rv8_andrews_centroids_corrected.csv", True)
+m35 = rd("output/phase2/scaled_35types/centroids_mouse_35.csv", False)
+st = sorted(set(an.index) & set(m35.index)); sg = sorted(set(an.columns) & set(m35.columns))
+run("(a) Andrews corrected (scripts/31)", an.loc[st][sg], m35.loc[st][sg], [15.502069094630375])
+# (d) scripts/09 negative control v2
+h2 = rd("output/phase2/negative_control_v2/centroids_human2_v2.csv", True)
+print("human2 table:", h2.shape, list(h2.columns) == list(tsH64.columns), list(h2.index))
+run("(d) scripts/09 control (TS vs second human atlas)", tsH64, h2, [24.008688408425147], "output/phase2/negative_control_v2/null_distribution_negctrl_v2.npy")
+PY
+# NOTE [20]: first probe of the four tests, with the float32 tables read straight from CSV. 12 identity draws among the 10,000.
+#   It missed RV9's stored distances by 3e-07 and 3e-06, which led to entries 21 and 22.
+[21 21:50:52] cat > "<S>/probe_f32.py" <<'PY'
+import io, contextlib, sys, hashlib
+import numpy as np, pandas as pd
+from cellwarp.procrustes import pca_reduce_centroids, procrustes_align, _procrustes_distance
+def rd32(path):
+    cols = pd.read_csv(path, index_col=0, nrows=0).columns
+    return pd.read_csv(path, index_col=0, dtype={g: np.float32 for g in cols})
+H = rd32("output/phase2/centroids_human.csv"); M = rd32("output/phase2/centroids_mouse.csv")
+out = []
+for rep in range(int(sys.argv[1]) if len(sys.argv) > 1 else 3):
+    with contextlib.redirect_stdout(io.StringIO()):
+        X, Y, pca, types = pca_reduce_centroids(H, M, 0.95)
+        res = procrustes_align(X, Y)
+    out.append((hashlib.sha256(np.ascontiguousarray(X).tobytes() + np.ascontiguousarray(Y).tobytes()).hexdigest()[:12],
+                repr(float(res.distance)), X.flags["C_CONTIGUOUS"], X.flags["F_CONTIGUOUS"], Y.flags["C_CONTIGUOUS"], Y.flags["F_CONTIGUOUS"],
+                repr(float(_procrustes_distance(X, Y))), repr(float(_procrustes_distance(X, Y[np.arange(6)]))),
+                repr(float(_procrustes_distance(np.ascontiguousarray(X), np.ascontiguousarray(Y))))))
+for o in out: print(o)
+PY
+S="<S>"; for i in 1 2 3; do .venv/bin/python -I -B "$S/probe_f32.py" 2; done; echo "--- one thread"; VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python -I -B "$S/probe_f32.py" 2; .venv/bin/python -I -B -c "import numpy as np, scipy, sklearn; np.show_config(); print(sklearn.__version__, scipy.__version__)" 2>&1 | grep -i -A6 "blas\|lapack" | head -50
+[22 21:51:30] .venv/bin/python -I -B - <<'PY'
+import io, contextlib, hashlib
+import numpy as np, pandas as pd, anndata as ad
+from cellwarp.procrustes import compute_centroids, pca_reduce_centroids, procrustes_align, _procrustes_distance
+def rd32(path):
+    cols = pd.read_csv(path, index_col=0, nrows=0).columns
+    return pd.read_csv(path, index_col=0, dtype={g: np.float32 for g in cols})
+def quiet(f, *a, **k):
+    with contextlib.redirect_stdout(io.StringIO()):
+        return f(*a, **k)
+P = "data/revision/rv9/"
+th = ad.read_h5ad(P + "phase1/human_qc.h5ad"); tm = ad.read_h5ad(P + "phase1/mouse_qc.h5ad")
+print("human_qc", th.shape, th.X.dtype, type(th.X).__name__, "| mouse_qc", tm.shape, tm.X.dtype, type(tm.X).__name__)
+ch = quiet(compute_centroids, th, "cell_type"); cm = quiet(compute_centroids, tm, "cell_type")
+print("centroid dtypes", ch.values.dtype, cm.values.dtype, ch.shape, cm.shape)
+TH = rd32("output/phase2/centroids_human.csv"); TM = rd32("output/phase2/centroids_mouse.csv")
+for nm, c, t in (("human", ch, TH), ("mouse", cm, TM)):
+    same_axes = list(c.index) == list(t.index) and list(c.columns) == list(t.columns)
+    print(nm, "same axes", same_axes, "| bitwise equal float32:", bool(np.array_equal(c.values, t.values)), "| max abs diff", float(np.max(np.abs(c.values.astype(np.float64) - t.values.astype(np.float64)))),
+          "| values layout C/F:", c.values.flags["C_CONTIGUOUS"], c.values.flags["F_CONTIGUOUS"], "| table layout C/F:", t.values.flags["C_CONTIGUOUS"], t.values.flags["F_CONTIGUOUS"])
+for label, (h, m) in {"from cells (as scripts/15)": (ch, cm), "from tables read as float32": (TH, TM)}.items():
+    X, Y, pca, types = quiet(pca_reduce_centroids, h, m, 0.95)
+    res = quiet(procrustes_align, X, Y)
+    print(label, "| k", X.shape[1], X.dtype, "| distance", repr(float(res.distance)), "| observed(_pd)", repr(float(_procrustes_distance(X, Y))),
+          "| sha(X,Y)", hashlib.sha256(np.ascontiguousarray(X).tobytes() + np.ascontiguousarray(Y).tobytes()).hexdigest()[:12],
+          "| cumvar", repr(float(np.sum(pca.explained_variance_ratio_))))
+print("RV9 stored: 12.42737147942534 ; deposited scripts/15: 12.427336431363965 (pca_variance 0.9590449929237366)")
+# what the stacked matrix looks like in each case
+for label, (h, m) in {"cells": (ch, cm), "tables": (TH, TM)}.items():
+    types = sorted(h.index.tolist()); a = h.loc[types].values; b = m.loc[types].values; comb = np.vstack([a, b])
+    print(label, "stack dtype", comb.dtype, "sha", hashlib.sha256(comb.tobytes()).hexdigest()[:12], "parts layout", a.flags["C_CONTIGUOUS"], a.flags["F_CONTIGUOUS"])
+PY
+# NOTE [22]: the one read of expression values of the session: RV9's rebuilt six-type Tabula caches, to compute their
+#   centroids. They equal the tracked tables bit for bit; built as compute_centroids builds them the frame gives RV9's
+#   stored distance exactly. See IMPLEMENTATION_NOTES_brief7.md, rule 5 and RV19.
+# NOTE: rv19_exact_p_six_landmarks.py was written next with the session's file-write tool, and edited with its edit tool
+#   (one syntax fix after entry 23; the memory-layout block after entry 26).
+[23 21:56:24] .venv/bin/python -B analysis/redteam/revision/rv19_exact_p_six_landmarks.py 2>&1 | tail -60; git status --porcelain=v1
+[24 21:56:30] .venv/bin/python -B analysis/redteam/revision/rv19_exact_p_six_landmarks.py 2>&1 | tail -60; git status --porcelain=v1
+# NOTE [24]: RV19. Gates: (a) passed; (b) NOT met (condition 1, 3.3e-07); (c) scripts/04 route passed, scripts/15 route
+#   not met; (d) passed. Counts of 720: 16, 1, 2, 2, 6.
+[25 21:56:50] .venv/bin/python -I -B - <<'PY'
+import json
+d = json.load(open("analysis/redteam/revision/rv19_exact_p_six_landmarks.json"))
+print(json.dumps(d["the_scripts_draws"], indent=1))
+for k, t in d["tests"].items():
+    print("=====", k)
+    print(json.dumps({x: t[x] for x in ("frames", "pca", "observed")}, indent=1))
+    g = dict(t["gate"]); 
+    print(json.dumps(g, indent=1))
+    e = dict(t["exact"]); 
+    print(json.dumps(e, indent=1))
+    print(json.dumps(t["as_the_script_defines_it"], indent=1))
+    print(json.dumps(t["how_the_stored_p_counted_the_identity_draws"], indent=1))
+    print(json.dumps(t["reading_rule_obs_null"], indent=1))
+print(json.dumps(d["addition_no_rule_reads_it"], indent=1))
+PY
+# READ the session tool's saved copy of the output of entry 25 (too long for the terminal)
+[26 21:57:04] .venv/bin/python -I -B - <<'PY'
+import json
+d = json.load(open("analysis/redteam/revision/rv19_exact_p_six_landmarks.json"))
+for k in ("c_scripts09", "c_scripts15", "d_s4_control"):
+    t = d["tests"][k]
+    print("=====", k, "| k", t["pca"]["n_components"], t["pca"]["coordinates"]["dtype"], "| frames", t["frames"]["reference_X"]["dtype"], t["frames"]["target_Y_the_arm_permuted"]["dtype"])
+    print(" observed:", {a: b for a, b in t["observed"].items()})
+    g = t["gate"]
+    print(" gate: stored", g["stored_observed_distance"], "| cond1 diff", g["condition_1_abs_difference"], g["condition_1_passed"], "| cond2", g["condition_2_passed"], "| passed", g["passed"])
+    print("  regenerated:", g["condition_2_draws_regenerated_here"])
+    for a in g["condition_2_stored_arrays_of_draws"]:
+        print("  array:", {x: a[x] for x in a if x not in ("sha256",)})
+    for x in ("other_stored_distances", "supporting_check_stored_null_median", "supporting_check_stored_null_mean"):
+        if x in g: print(" ", x, g[x])
+    e = t["exact"]
+    print(" exact:", {x: e[x] for x in e if x != "the_relabelings_at_or_below_the_observed"})
+    print("  at or below:", [(r["relabeling_of_Y_rows"], round(r["distance"], 9), r["times_drawn_in_the_script's_10,000"]) for r in e["the_relabelings_at_or_below_the_observed"]])
+    print(" script def:", t["as_the_script_defines_it"])
+    print(" ties:", t["how_the_stored_p_counted_the_identity_draws"])
+    print(" rule obs/null:", t["reading_rule_obs_null"])
+    if "deposited_run" in t: print(" deposited_run:", t["deposited_run"])
+print(json.dumps(d["addition_no_rule_reads_it"], indent=1))
+print(d["tests"]["a_andrews"]["types"])
+PY
+[27 21:58:03] cp analysis/redteam/revision/rv19_exact_p_six_landmarks.json "<S>/rv19_first_run.json" && .venv/bin/python -B analysis/redteam/revision/rv19_exact_p_six_landmarks.py 2>&1 | grep -E "^(a_|b_|c_|d_)|gate:|exact:|addition|wrote" ; .venv/bin/python -I -B - <<'PY'
+import json
+S = "<S>/"
+a = json.load(open(S + "rv19_first_run.json")); b = json.load(open("analysis/redteam/revision/rv19_exact_p_six_landmarks.json"))
+for k in ("date", "runtime_seconds", "addition_memory_layout_no_rule_reads_it"):
+    a.pop(k, None); b.pop(k, None)
+print("second run equals the first in every other field:", a == b)
+PY
+[28 21:58:21] sed -n '58,82p' analysis/redteam/revision/PLAN.md >/dev/null; grep -n "^## RV19" analysis/redteam/revision/PLAN.md; awk '/^## RV19/,/^## L5\(a\)/' analysis/redteam/revision/PLAN.md | sed '$d' | cat -A | cut -c1-120 | head -40; .venv/bin/python -I -B - <<'PY'
+import json
+d = json.load(open("analysis/redteam/revision/rv19_exact_p_six_landmarks.json"))
+print(json.dumps(d["addition_memory_layout_no_rule_reads_it"]["tests"], indent=1))
+print(json.dumps(d["verdicts"], indent=1))
+print(d["environment"], d["runtime_seconds"])
+for k, t in d["tests"].items():
+    e = t["exact"]
+    print(k, "min", e["null_minimum"], "max", e["null_maximum"], "| var", t["pca"]["variance_explained"], "| scaling", t["observed"]["scaling"])
+PY
+[29 21:59:11] .venv/bin/python -I -B - <<'PY'
+import numpy as np, pandas as pd
+def rd32(path):
+    cols = pd.read_csv(path, index_col=0, nrows=0).columns
+    return pd.read_csv(path, index_col=0, dtype={g: np.float32 for g in cols})
+H = rd32("output/phase2/centroids_human.csv"); M = rd32("output/phase2/centroids_mouse.csv")
+a, b = H.values, M.values
+print("table frames .values: F-contiguous", a.flags["F_CONTIGUOUS"], b.flags["F_CONTIGUOUS"], "C-contiguous", a.flags["C_CONTIGUOUS"])
+sF = np.vstack([a, b]); sC = np.vstack([np.ascontiguousarray(a), np.ascontiguousarray(b)])
+print("vstack of two F-ordered inputs: C", sF.flags["C_CONTIGUOUS"], "F", sF.flags["F_CONTIGUOUS"], "| of two C-ordered inputs: C", sC.flags["C_CONTIGUOUS"], "F", sC.flags["F_CONTIGUOUS"])
+print("same values:", bool(np.array_equal(sF, sC)))
+mF, mC = sF.mean(axis=0), sC.mean(axis=0)
+print("column means, float32: bitwise equal", bool(np.array_equal(mF, mC)), "| columns that differ", int(np.sum(mF != mC)), "of", mF.size, "| max abs diff", float(np.max(np.abs(mF.astype(np.float64) - mC.astype(np.float64)))))
+m64F, m64C = sF.astype(np.float64, order="F").mean(axis=0), sC.astype(np.float64, order="C").mean(axis=0)
+print("column means, float64: bitwise equal", bool(np.array_equal(m64F, m64C)), "| columns that differ", int(np.sum(m64F != m64C)), "| max abs diff", float(np.max(np.abs(m64F - m64C))))
+from sklearn.decomposition import PCA
+for nm, s in (("F", sF), ("C", sC)):
+    p = PCA(n_components=0.95, svd_solver="full", random_state=42); t = p.fit_transform(s)
+    print(nm, "PCA out dtype", t.dtype, "C", t.flags["C_CONTIGUOUS"], "F", t.flags["F_CONTIGUOUS"], "mean_ equal to numpy mean:", bool(np.array_equal(p.mean_, s.mean(axis=0))), "first coord", repr(float(t[0, 0])))
+PY
+# NOTE [29]: numpy.vstack keeps Fortran order when both inputs have it; 3,890 of 16,959 float32 column means then differ.
+# NOTE: RESULTS_brief7.md was created next with the file-write tool (header and the RV19 section), and S/fill_rule.py by
+#   a here-document that did not go through the helper. The RV18, RV17 and closing sections were appended to
+#   RESULTS_brief7.md by 'cat >>' here-documents outside the helper (before entries 39 and 55, and after entry 85).
+[30 22:01:12] .venv/bin/python -I -B "<S>/fill_rule.py" analysis/redteam/revision/RESULTS_brief7.md RV19 && sed -n '24,54p' analysis/redteam/revision/RESULTS_brief7.md && grep -c '@@' analysis/redteam/revision/RESULTS_brief7.md; grep '^> ' analysis/redteam/revision/RESULTS_brief7.md | sed 's/^> //' | while IFS= read -r l; do grep -qxF -- "$l" analysis/redteam/revision/PLAN.md || echo "NOT IN PLAN: $l"; done; echo "quote check done"
+# NOTE: one wording edit of RESULTS_brief7.md (facts, item 1 of RV19) with the edit tool.
+[31 22:01:20] .venv/bin/python -m pyflakes analysis/redteam/revision/rv19_exact_p_six_landmarks.py 2>&1 | head; .venv/bin/python -I -B -c "import json; d=json.load(open('analysis/redteam/revision/rv19_exact_p_six_landmarks.json')); print(len(json.dumps(d)), list(d))"; ls -la analysis/redteam/revision/rv19_* && git add analysis/redteam/revision/rv19_exact_p_six_landmarks.py analysis/redteam/revision/rv19_exact_p_six_landmarks.json analysis/redteam/revision/RESULTS_brief7.md && git status --porcelain=v1 && git commit -q -m "Revision RV19: exact permutation p on six landmarks; (a), (c), (d) gated, (b) stopped at its gate (single precision)" && git log --oneline -3
+[32 22:01:30] ls analysis/redteam/gate1/followup/ analysis/redteam/gate1/; wc -l analysis/redteam/gate1/followup/v3_divergence_vs_distinctiveness.py analysis/redteam/gate1/gate1_genespace_concordance.py analysis/redteam/gate1/followup/v5_1f_statistics.py analysis/redteam/gate1/test1f_atlas_variance.py analysis/redteam/gate1/followup/v8_matched_n_reruns.py analysis/redteam/gate1/followup/v6_within_atlas_floor.py
+# READ analysis/redteam/gate1/followup/v3_divergence_vs_distinctiveness.py (whole file)
+[33 22:02:15] awk '/^## V3/,/^## V4/' analysis/redteam/PLAN.md | sed '$d'; echo "=== notes"; grep -n -i "V3\|specificity norm\|cells_min\|cell count" analysis/redteam/gate1/followup/IMPLEMENTATION_NOTES_followup.md | cut -c1-400
+# READ analysis/redteam/gate1/followup/IMPLEMENTATION_NOTES_followup.md (lines 88-123), analysis/redteam/gate1/gate1_genespace_concordance.py (whole file)
+[34 22:02:46] cd analysis/redteam/revision && grep -n "def \|divergences\|rho_ci\|load_primary\|alternative\|step4\|fisher\|boot" rv10_pan_census_rebuild.py | cut -c1-190 | sed -n '1,80p'; .venv/bin/python -c 1 2>/dev/null; cd ../../.. && .venv/bin/python -I -B - <<'PY'
+import json, pandas as pd
+d = json.load(open("analysis/redteam/revision/rv10_pan_census_rebuild.json"))
+print(list(d))
+def keys(x, pre="", depth=0, maxd=2):
+    if isinstance(x, dict):
+        for k, v in x.items():
+            print(pre + str(k), "(dict %d)" % len(v) if isinstance(v, dict) else "(list %d)" % len(v) if isinstance(v, list) else repr(v)[:90])
+            if depth < maxd: keys(v, pre + "   ", depth + 1, maxd)
+for k in d:
+    if k.startswith("step3") or k.startswith("step4"):
+        print("==", k); keys(d[k], "  ", 0, 1)
+h = pd.read_csv("analysis/redteam/revision/rv10_pan_census_centroids_human_corrected.csv", index_col=0)
+m = pd.read_csv("analysis/redteam/revision/rv10_pan_census_centroids_mouse_corrected.csv", index_col=0)
+print(h.shape, m.shape, list(h.columns[:3]), list(m.columns[:3]), list(h.index) == list(m.index), list(h.columns) == list(m.columns))
+print(list(h.index))
+PY
+# READ analysis/redteam/revision/rv10_pan_census_rebuild.py (lines 556-579)
+# NOTE: rv18_pan_census_adjusted_genestd.py was written next with the file-write tool; three wording edits followed entry 36.
+[35 22:04:26] .venv/bin/python -B analysis/redteam/revision/rv18_pan_census_adjusted_genestd.py 2>&1 | tail -50; git status --porcelain=v1
+# NOTE [35]: RV18. Gate passed (0.668, 0.038, 0.761 returned). pan-Census adjusted 0.327 (reading A) and 0.372 (reading B);
+#   both intervals include zero; k = 2 of 4 under both.
+[36 22:05:14] .venv/bin/python -I -B - <<'PY'
+import json, numpy as np
+from scipy.stats import rankdata, spearmanr, pearsonr
+d = json.load(open("analysis/redteam/revision/rv18_pan_census_adjusted_genestd.json"))
+p = d["pan_census"]; tt = p["types"]
+pv = np.array([p["per_type_pearson_dist_genestd"]["primary_pair_on_the_22_types_and_12816_genes"][t] for t in tt])
+rv = np.array([p["per_type_pearson_dist_genestd"]["pan_census_pair"][t] for t in tt])
+cov = p["covariates_for_the_22_types"]
+def resid_qr(y, cols):
+    ry = rankdata(y); A = np.column_stack([np.ones(len(ry))] + [rankdata([cov[c][t] for t in tt]) for c in cols])
+    Q, _ = np.linalg.qr(A); return ry - Q @ (Q.T @ ry)
+for lab, cols in (("A", ["specnorm_h", "specnorm_m", "cells_min_reading_A"]), ("B", ["specnorm_h", "specnorm_m", "cells_min_reading_B"])):
+    a = spearmanr(resid_qr(pv, cols), resid_qr(rv, cols)).correlation
+    pr = pearsonr(resid_qr(pv, cols), resid_qr(rv, cols))[0]
+    se = 1.06 / np.sqrt(len(tt) - 6); z = np.arctanh(a)
+    print("independent check, reading", lab, ": Spearman of the residuals %.6f" % a, "| CI [%.4f, %.4f]" % (np.tanh(z - 1.959963984540054 * se), np.tanh(z + 1.959963984540054 * se)), "| Pearson of the residuals (partial rank correlation) %.4f" % pr,
+          "| script:", round(p["reading_A_v3_covariates_as_they_are" if lab == "A" else "reading_B_smaller_of_the_four_cell_counts"]["adjusted"], 6))
+print("raw:", p["unadjusted"])
+print("differs A/B:", p["types_whose_cell_count_covariate_differs_between_A_and_B"], "| rank differs:", p["types_whose_rank_on_the_cell_count_covariate_differs_between_A_and_B"])
+print("spearman with covariates:"); 
+for k, v in p["spearman_of_each_vector_with_each_covariate"].items(): print("  ", k, {a: round(b, 3) for a, b in v.items()})
+print("context:", json.dumps({k: ({"adjusted": round(v["adjusted"], 4), "ci": [round(x, 3) for x in v["adjusted_ci95"]], "excl": v["interval_excludes_zero"]} if isinstance(v, dict) else v) for k, v in p["context_no_rule_reads_it"].items()}, indent=1))
+print("four pairs:", json.dumps(d["four_pairs"], indent=1)[:2600])
+print("threshold |a| for exclusion at n=22: %.4f ; at n=15: %.4f ; at n=16: %.4f" % (np.tanh(1.959963984540054*1.06/np.sqrt(16)), np.tanh(1.959963984540054*1.06/np.sqrt(9)), np.tanh(1.959963984540054*1.06/np.sqrt(10))))
+print("per type:"); 
+for t in tt: print("  %-34s primary %.4f  pan-Census %.4f" % (t, pv[tt.index(t)], rv[tt.index(t)]))
+print(d["specnorm_genes_used"], p["specnorm_genes_used_context"])
+PY
+[37 22:05:38] .venv/bin/python -B analysis/redteam/revision/rv18_pan_census_adjusted_genestd.py 2>&1 | sed -n '1,13p'; .venv/bin/python -I -B -c "
+import json
+d = json.load(open('analysis/redteam/revision/rv18_pan_census_adjusted_genestd.json'))
+p = d['pan_census']
+print(p['fisher_threshold_abs_rho_for_an_interval_that_excludes_zero'], p['types_whose_cell_count_covariate_differs_between_A_and_B'], d['reading_rule'], d['runtime_seconds'])
+print({k: round(v, 1) for k, v in p['rank_of_each_type_on_the_cell_count_covariate']['cells_min_reading_A'].items()})
+print({k: round(v, 1) for k, v in p['rank_of_each_type_on_the_cell_count_covariate']['cells_min_reading_B'].items()})
+for nm, r in d['gate']['pairs'].items(): print(nm, r['genes'], r['arm_replaced'], r['se'])
+print(p['reading_A_v3_covariates_as_they_are']['se'])
+"
+# NOTE: S/rv18_tables.py was created by a here-document outside the helper.
+[38 22:06:18] .venv/bin/python -I -B "<S>/rv18_tables.py"
+[39 22:06:41] S="<S>"; .venv/bin/python -I -B "$S/fill_rule.py" analysis/redteam/revision/RESULTS_brief7.md RV18 && .venv/bin/python -I -B "$S/rv18_tables.py" analysis/redteam/revision/RESULTS_brief7.md && grep -c '@@' analysis/redteam/revision/RESULTS_brief7.md; grep '^> ' analysis/redteam/revision/RESULTS_brief7.md | sed 's/^> //' | while IFS= read -r l; do grep -qxF -- "$l" analysis/redteam/revision/PLAN.md || echo "NOT IN PLAN: $l"; done; echo "quote check done"; awk '/^## RV18/,/^### How it was computed/' analysis/redteam/revision/RESULTS_brief7.md | sed -n '12,26p'
+[40 22:06:47] git add analysis/redteam/revision/rv18_pan_census_adjusted_genestd.py analysis/redteam/revision/rv18_pan_census_adjusted_genestd.json analysis/redteam/revision/RESULTS_brief7.md && git status --porcelain=v1 && git commit -q -m "Revision RV18: pan-Census gene-standardized agreement after V3's adjustment; gate passes, k = 2 of 4 under both readings of the cell-count covariate" && git log --oneline -3
+# READ analysis/redteam/gate1/test1f_atlas_variance.py (whole file), analysis/redteam/gate1/followup/v5_1f_statistics.py (whole file)
+# NOTE: rv17_variance_components_corrected.py was written next with the file-write tool. Entry 41 ran in the background
+#   (223 s); its console output is data/revision/rv17/rv17_run.log.
+[41 22:09:02] mkdir -p data/revision/rv17 && (.venv/bin/python -B analysis/redteam/revision/rv17_variance_components_corrected.py > data/revision/rv17/rv17_run.log 2>&1; echo "exit=$?" >> data/revision/rv17/rv17_run.log)
+[42 22:09:23] .venv/bin/python -I -B - <<'PY'
+import pandas as pd
+m = pd.read_csv("data/replication/pan_census_manifest.csv")
+print(m.columns.tolist(), len(m))
+pd.set_option("display.width", 250); pd.set_option("display.max_colwidth", 70)
+print(m[["dataset_id", "species", "collection_id", "collection_name", "dataset_title", "dataset_total_cell_count", "collection_doi", "census_version"]].to_string())
+print(m["citation"].str.slice(0, 200).to_string())
+PY
+ls -la data/revision/rv10 data/revision/rv10/* 2>&1 | head -70; du -sh data/revision/rv10 data/revision/l4 2>/dev/null
+[43 22:09:29] ls data/revision/rv10/selection | head -70; ls data/revision/rv10/rows | head -12; ls data/revision/rv10/rows | wc -l; wc -l analysis/census_replication/*.py; ls analysis/census_replication/
+# READ analysis/census_replication/02_run_replication.py (lines 1-300)
+[44 22:10:02] sed -n '197,292p' analysis/redteam/revision/rv10_pan_census_rebuild.py; .venv/bin/python -I -B - <<'PY'
+import json, numpy as np
+d = json.load(open("data/revision/rv10/selection/selection.json"))
+print(list(d)[:20])
+def show(x, pre="", depth=0):
+    if isinstance(x, dict):
+        for k, v in list(x.items())[:12]:
+            print(pre + str(k), "(dict %d)" % len(v) if isinstance(v, dict) else "(list %d)" % len(v) if isinstance(v, list) else repr(v)[:100])
+            if depth < 2: show(v, pre + "   ", depth + 1)
+show(d)
+r = np.load("data/revision/rv10/selection/all_15__ee195b7d-184d-4dfa-9b1c-51a7e601ac11__rows.npy"); t = np.load("data/revision/rv10/selection/all_15__ee195b7d-184d-4dfa-9b1c-51a7e601ac11__types.npy", allow_pickle=True)
+print(r.shape, r.dtype, r[:10], t.shape, t.dtype, t[:5])
+PY
+[45 22:10:21] .venv/bin/python -I -B - <<'PY'
+import anndata as ad, json
+for f in ("ee195b7d-184d-4dfa-9b1c-51a7e601ac11", "7b6bab5a-f9c4-4a56-9ed4-3b9079b14867"):
+    a = ad.read_h5ad(f"data/revision/rv10/h5ad/{f}.h5ad", backed="r")
+    print(f, a.shape, list(a.obs.columns))
+    print({k: (str(v)[:80]) for k, v in a.uns.items() if k in ("title", "schema_version", "citation", "organism", "default_embedding")})
+    print(a.obs[["donor_id", "disease", "development_stage", "tissue", "assay", "sex"]].astype(str).agg(lambda s: s.nunique()).to_dict())
+    a.file.close()
+d = json.load(open("analysis/redteam/revision/rv10_pan_census_rebuild.json"))
+print(json.dumps(d["step3_corrected"]["cells_per_file_after_the_shared_type_filter_by_file_prefix"], indent=0))
+print(d["step3_corrected"]["types_dropped_below_200"], d["step1_files_by_content"] if isinstance(d["step1_files_by_content"], str) else list(d["step1_files_by_content"])[:3])
+x = d["step1_detail_per_file"]; k0 = list(x)[0]; print(k0, list(x[k0])[:30])
+PY
+ls data/revision/l4 | head -30; tail -5 data/revision/rv17/rv17_run.log 2>/dev/null
+[46 22:10:27] ls data/revision/l4/curation | head -8; ls data/revision/l4/curation | wc -l; grep -n "api.cellxgene\|curation/v1" analysis/redteam/revision/COMMANDS_brief4.log | cut -c1-330 | head -8; grep -rn "api.cellxgene\|curation/v1" analysis/redteam/revision/*.py | cut -c1-220 | head -8
+[47 22:10:33] .venv/bin/python -I -B - <<'PY'
+import pandas as pd
+d = pd.read_csv("analysis/census_replication/census_datasets_full.csv")
+print(d.columns.tolist(), len(d))
+t = d[d["collection_name"].str.contains("Tabula", case=False, na=False)]
+print(t.groupby(["collection_id", "collection_name", "collection_doi"]).size())
+PY
+[48 22:10:38] mkdir -p data/revision/l5/curation && cd data/revision/l5/curation && for col in $(awk -F, 'NR>1{print $3}' ../../../replication/pan_census_manifest.csv | sort -u) e5f58829-1a66-40b5-a624-9046778e74f5 0b9d8a04-bb9d-44da-aa27-705bb65b54eb; do curl -sS -m 90 -A 'curl-metadata-read' -o "collection_${col}.json" -w "collection ${col} http %{http_code} bytes %{size_download}\n" "https://api.cellxgene.cziscience.com/curation/v1/collections/${col}"; done; ls | wc -l; date '+%Y-%m-%d %H:%M:%S %Z'
+# NOTE [48]: 17 Discover collection records, HTTP 200 each, saved under data/revision/l5/curation/.
+# NOTE: l5a_pan_census_datasets.py was written next with the file-write tool; entry 52 edits it in place (tissue type,
+#   today's DOI) and reruns it.
+[49 22:12:18] head -3 analysis/redteam/revision/l3a_primary_cells_by_type_donor.csv; tail -3 data/revision/rv17/rv17_run.log 2>/dev/null; .venv/bin/python -B analysis/redteam/revision/l5a_pan_census_datasets.py > data/revision/l5/l5a_run.log 2>&1; echo "exit=$?"; tail -150 data/revision/l5/l5a_run.log
+[50 22:13:14] cat data/revision/rv17/rv17_run.log | cut -c1-1800
+# NOTE [50]: RV17. Gate passed (245 and 34 stored values, largest difference 0). ICC 0.000 [0.000, 0.087]; first branch.
+[51 22:13:30] head -20 data/revision/l5/l5a_run.log; .venv/bin/python -I -B - <<'PY'
+import json, pandas as pd
+d = json.load(open("analysis/redteam/revision/l5a_pan_census_datasets.json"))
+for k in ("used_cells", "datasets", "census_datasets_table_check", "donor_overlap", "disease_of_used_cells", "reading_rule", "h5ad_titles_equal_manifest_titles"):
+    print("==", k); print(json.dumps(d[k], indent=1)[:2500])
+dc = d["discover_collection_records_check"]
+print("discover:", dc["datasets_of_the_15_listed_in_a_tabula_collection_today"], dc["tabula_sapiens"], dc["tabula_muris_senis"], dc["datasets_per_collection_today"])
+print("donors used:", {sp: (v["distinct_donor_id_values"], v["dataset_donor_pairs"]) for sp, v in d["donors_among_used_cells"].items()})
+print("tabula donors:", {k: (v["datasets"], v["cells_in_census"], len(v["donor_ids"])) for k, v in d["donors_of_the_tabula_collections_in_census"].items()})
+print("TS donors:", d["donors_of_the_tabula_collections_in_census"]["Tabula Sapiens"]["donor_ids"])
+print("TMS donors:", d["donors_of_the_tabula_collections_in_census"]["Tabula Muris Senis"]["donor_ids"])
+print("primary human:", d["donors_of_the_primary_cells"]["human"]); print("primary mouse:", d["donors_of_the_primary_cells"]["mouse"])
+print("used human donors:", d["donors_among_used_cells"]["human"]["donor_ids"][:200])
+print("used mouse donors:", d["donors_among_used_cells"]["mouse"]["donor_ids"][:230])
+s = d["development_stage_of_used_cells_no_rule_reads_it"]
+print({sp: (v["used_cells"], v["prenatal_by_the_stage_label"], round(v["share"], 4)) for sp, v in s.items()}); print("human prenatal labels:", s["human"]["labels_counted_as_prenatal"])
+t = pd.read_csv("analysis/redteam/revision/l5a_pan_census_datasets.csv")
+pd.set_option("display.width", 260); pd.set_option("display.max_colwidth", 60)
+print(t[["read_order", "dataset_id", "cells_in_file", "cells_in_manifest", "cells_passing_the_script_filters", "cells_selected", "cells_used_in_corrected_run", "types_used", "donors_among_used_cells", "used_cells_not_normal", "in_tabula_sapiens_or_tabula_muris_senis_collection", "donor_ids_shared_with_the_primary_cells"]].to_string())
+print(t[["read_order", "disease_values_of_used_cells", "disease_values_in_the_whole_file", "cells_of_the_file_not_primary_data"]].to_string())
+import json as j
+rec = j.load(open("data/revision/l5/curation/collection_613f5480-4957-4f80-b804-0e2b85ac454c.json")); print(rec.get("doi"), rec.get("name"), list(rec)[:25])
+PY
+[52 22:13:58] .venv/bin/python -I -B - <<'PY'
+from pathlib import Path
+p = Path("analysis/redteam/revision/l5a_pan_census_datasets.py"); s = p.read_text()
+def rep(a, b, n=1):
+    global s
+    assert s.count(a) == n, (a, s.count(a)); s = s.replace(a, b)
+rep('CONTEXT_COLS = ["development_stage", "tissue", "assay", "sex"]', 'CONTEXT_COLS = ["development_stage", "tissue", "tissue_type", "assay", "sex"]')
+rep('''            u = obs.iloc[rows][["cell_type", "is_primary_data", "disease", "donor_id"] + CONTEXT_COLS].copy()
+''', '''            have = [c for c in CONTEXT_COLS if c in obs.columns]
+            u = obs.iloc[rows][["cell_type", "is_primary_data", "disease", "donor_id"] + have].copy()
+            for c in CONTEXT_COLS:
+                if c not in u.columns:
+                    u[c] = "not recorded in the file"
+''')
+rep('''                "tissue_of_used_cells": counts_str(u["tissue"]),
+''', '''                "tissue_of_used_cells": counts_str(u["tissue"]),
+                "tissue_type_of_used_cells": counts_str(u["tissue_type"]),
+''')
+rep('''    table["filters_applied_by_the_deposited_script"] = filters
+''', '''    table["filters_applied_by_the_deposited_script"] = filters
+    table["collection_doi_in_discover_today"] = [str(discover[cid]["doi"]) for cid in table["collection_id"]]
+''')
+rep('''            "collection_name", "collection_doi", "cells_in_file", "cells_in_manifest",''', '''            "collection_name", "collection_doi", "collection_doi_in_discover_today", "cells_in_file", "cells_in_manifest",''')
+rep('''            "tissue_of_used_cells", "assay_of_used_cells", "sex_of_used_cells", "disease_values_in_the_whole_file",''', '''            "tissue_of_used_cells", "tissue_type_of_used_cells", "assay_of_used_cells", "sex_of_used_cells",
+            "disease_values_in_the_whole_file",''')
+rep('''        "tabula_muris_senis": {k: discover[TMS_COLLECTION][k] for k in ("name", "doi", "consortia", "revised_at")},
+    }''', '''        "tabula_muris_senis": {k: discover[TMS_COLLECTION][k] for k in ("name", "doi", "consortia", "revised_at")},
+        "doi_today_where_it_differs_from_the_manifest": {
+            cid: {"manifest": str(doi), "discover_today": str(discover[cid]["doi"])}
+            for cid, doi in zip(manifest["collection_id"], manifest["collection_doi"]) if str(discover[cid]["doi"]) != str(doi)},
+    }''')
+p.write_text(s)
+PY
+.venv/bin/python -B analysis/redteam/revision/l5a_pan_census_datasets.py > data/revision/l5/l5a_run.log 2>&1; echo "exit=$?"; .venv/bin/python -I -B - <<'PY'
+import json, pandas as pd
+d = json.load(open("analysis/redteam/revision/l5a_pan_census_datasets.json"))
+print(d["reading_rule"], d["discover_collection_records_check"]["doi_today_where_it_differs_from_the_manifest"])
+c = d["context_of_used_cells_no_rule_reads_it"]
+for sp in ("human", "mouse"):
+    print(sp, "tissue_type:", c[sp]["tissue_type"], "| assay:", c[sp]["assay"], "| sex:", c[sp]["sex"])
+    print("   tissues:", len(c[sp]["tissue"]), list(c[sp]["tissue"].items())[:12])
+t = pd.read_csv("analysis/redteam/revision/l5a_pan_census_datasets.csv")
+print(t.shape, list(t.columns))
+print(t[["read_order", "tissue_type_of_used_cells", "development_stage_of_used_cells"]].to_string(max_colwidth=150))
+dn = pd.read_csv("analysis/redteam/revision/l5a_pan_census_donors.csv"); print(dn.shape, dn.head(3).to_string()); print(dn.groupby("species")["used_cells"].sum())
+x = dn[dn["donor_id"].isin(["HESC_1", "pooled", "unknown", "na", "nan"])]; print(x.to_string())
+PY
+[53 22:15:08] .venv/bin/python -I -B - <<'PY'
+import json
+d = json.load(open("analysis/redteam/revision/rv17_variance_components_corrected.json"))
+print(list(d)); print(d["constants_of_1f"], d["runtime_seconds"]); print(json.dumps(d["columns_that_enter_1f"], indent=0))
+pc = d["pan_census_column"]; print({k: v for k, v in pc.items() if k != "per_type"})
+for t, r in pc["per_type"].items(): print("  %-34s %s  res %.3f -> %.3f  rank %2d -> %2d  z %+.3f -> %+.3f" % (t, "in " if r["in_analysis_set"] else "out", r["residual_deposited"], r["residual_corrected"], r["rank_deposited_1_is_largest"], r["rank_corrected_1_is_largest"], r["z_deposited"], r["z_corrected"]))
+o, n = d["old_deposited_columns"], d["new_corrected_pan_census_column"]
+for k in o:
+    if k in ("leave_one_atlas_out", "top_set_overlap", "kendall_w_complete_block", "master_table_rank_check"): continue
+    print(k, "| OLD", o[k], "| NEW", n[k])
+for lab, h in (("OLD", o), ("NEW", n)):
+    print(lab, "W12", {k: v for k, v in h["kendall_w_complete_block"].items() if k != "types"}, len(h["kendall_w_complete_block"]["types"]))
+    print(lab, "top", {k: v for k, v in h["top_set_overlap"].items() if k != "top_sets"}); print("    top sets", h["top_set_overlap"]["top_sets"])
+    lo = h["leave_one_atlas_out"]; print(lab, "LOAO", lo["n_consensus_le_median"], lo["n_consensus_beats_best"], lo["n_atlases"])
+    for a, r in lo["per_atlas"].items(): print("    %-12s n %2d cons %+.3f best %+.3f (%s) median %+.3f beats %s le_median %s | singles %s" % (a, r["n_types"], r["rho_consensus"], r["best_single"], r["best_single_atlas"], r["median_single"], r["consensus_beats_best"], r["consensus_le_median"], {i: round(v["rho"], 3) for i, v in r["single_atlas"].items()}))
+    print(lab, "master", h["master_table_rank_check"])
+print(d["reading_rule"])
+print(o["kendall_w_complete_block"]["types"] == n["kendall_w_complete_block"]["types"], o["kendall_w_complete_block"]["types"])
+PY
+# NOTE: S/rv17_tables.py was created by a here-document outside the helper.
+[54 22:15:45] .venv/bin/python -I -B "<S>/rv17_tables.py" | sed -n '1,32p;56,70p'
+[55 22:16:11] S="<S>"; .venv/bin/python -I -B "$S/fill_rule.py" analysis/redteam/revision/RESULTS_brief7.md RV17 && .venv/bin/python -I -B "$S/rv17_tables.py" analysis/redteam/revision/RESULTS_brief7.md && grep -c '@@' analysis/redteam/revision/RESULTS_brief7.md; grep '^> ' analysis/redteam/revision/RESULTS_brief7.md | sed 's/^> //' | while IFS= read -r l; do grep -qxF -- "$l" analysis/redteam/revision/PLAN.md || echo "NOT IN PLAN: $l"; done; echo "quote check done"; git add analysis/redteam/revision/rv17_variance_components_corrected.py analysis/redteam/revision/rv17_variance_components_corrected.json analysis/redteam/revision/RESULTS_brief7.md && git status --porcelain=v1 && git commit -q -m "Revision RV17: 1f and V5 with the corrected pan-Census column; gate reproduces every stored value; ICC still 0.000 (first branch)" && git log --oneline -4
+[56 22:16:19] git check-ignore -v analysis/redteam/revision/COMMANDS_brief7.log; git ls-files analysis/redteam/revision | grep -c COMMANDS; grep -n "git add" analysis/redteam/revision/COMMANDS_brief6.log | grep -i "COMMANDS\| -f" | cut -c1-260 | head -5; wc -l analysis/redteam/revision/COMMANDS_brief7.log
+# READ scripts/13_t1a_hca_download.py (lines 40-289)
+# NOTE: l5b_pooled_human_sets.py was written next with the file-write tool.
+[57 22:18:35] .venv/bin/python -B analysis/redteam/revision/l5b_pooled_human_sets.py > data/revision/l5/l5b_run.log 2>&1; echo "exit=$?"; tail -150 data/revision/l5/l5b_run.log | cut -c1-600
+[58 22:22:52] head -42 data/revision/l5/l5b_run.log | cut -c1-300; .venv/bin/python -I -B - <<'PY'
+import json
+d = json.load(open("analysis/redteam/revision/l5b_pooled_human_sets.json"))
+s1, s2 = d["set1_scripts09"], d["set2_scripts13_as_rebuilt_by_rv9"]
+print("set1: datasets", s1["datasets"], "donor pairs", s1["donors_dataset_donor_pairs"], "cells", s1["cells"], "| assay", s1["assay"], "| tissue", s1["tissue"])
+for ct, v in s1["per_type"].items(): print("  set1", ct, v["cells"], v["datasets"], v["donors"], v["distinct_donor_id_values"], [(k[:8], x["cells"]) for k, x in v["cells_per_dataset"].items()])
+print("set2: datasets", s2["datasets_six_types"], "donor pairs", s2["donors_dataset_donor_pairs_six_types"], "cells", s2["cells_six_types"])
+for ct, v in s2["per_type"].items(): print("  set2", ct, v["cells"], v["datasets"], v["donors"], v["distinct_donor_id_values"], [(k[:8], x["cells"]) for k, x in list(v["cells_per_dataset"].items())[:4]])
+print(str(s2["rv9_stored_datasets_and_donors_per_type"])[:600])
+PY
+[59 22:23:03] BG=~/cellwarp_plans/cellwarp-basal-ganglia; find "$BG" -maxdepth 4 -iname "*LENGTH*" -not -path "*/.git/*" 2>/dev/null | head -20; grep -rl "baseline_rho_cpc1_transcript\|resid_rho_transcript" "$BG/analysis" --include=*.py --include=*.md --include=*.csv --include=*.json 2>/dev/null | head -20; grep -n "item 13\|13\. \|length" analysis/redteam/revision/RESULTS_brief4.md | cut -c1-220 | head -40
+# READ ~/cellwarp_plans/cellwarp-basal-ganglia/analysis/bg/results/L2_LENGTH_RESIDUALIZATION.md (whole file), ~/cellwarp_plans/cellwarp-basal-ganglia/analysis/bg/l2resid_assemble.py (whole file)
+[60 22:23:17] BG=~/cellwarp_plans/cellwarp-basal-ganglia/analysis/bg; wc -l "$BG"/l2resid_*.py "$BG"/layer2_length_regression.py; grep -n "rho_cpc1_thruW\|rho_removed\|def \|spearman\|pearsonr\|np.abs\|abs(\|pooled\|ravel\|flatten\|length\b" "$BG/l2resid_analyze.py" | cut -c1-210
+# READ ~/cellwarp_plans/cellwarp-basal-ganglia/analysis/bg/l2resid_analyze.py (whole file)
+[61 22:23:32] sed -n '324p;407p;436,452p' analysis/redteam/revision/RESULTS_brief4.md | cut -c1-1500; BG=~/cellwarp_plans/cellwarp-basal-ganglia/analysis/bg; grep -n "rho_cpc1_thruW\|rho_removed\|pooled_rho\|def \|spearmanr\|np.abs\|loads_r\|resid_loads" "$BG/l2resid_humanmouse.py" | cut -c1-200; sed -n '1,83p' "$BG/layer2_length_regression.py" | grep -n "spearman\|abs\|pooled\|tile\|ravel\|length\|def \|loads" | cut -c1-200
+[62 22:24:10] BG=~/cellwarp_plans/cellwarp-basal-ganglia; M=data/revision/bg_mirror_counts_log1p; ls -la "$BG/analysis/bg/results/" | grep -i "l2resid\|length" | cut -c1-150; ls -la "$BG/analysis/hmba_data/" | grep "layer2_stats" | cut -c1-150; echo "--- mirror"; ls -la "$M/analysis/bg/results/" 2>/dev/null | grep -i "l2resid\|length" | cut -c1-150; ls -la "$M/analysis/hmba_data/" 2>/dev/null | grep "layer2_stats\|moments" | cut -c1-150; ls "$M/analysis/bg/" | head -40; grep -n "l2resid\|length" analysis/redteam/revision/rv6_bg_quoted_numbers.py | cut -c1-200 | head -30
+# NOTE: l5c_loading_length_definition.py was written next with the file-write tool. No git command was run in the
+#   basal-ganglia repository in this session. Entries 59 to 64 read files there (ls, find, grep, sed, wc, stat) and
+#   entry 63 checks that its modification times did not change; the script imports the producer code from RV6's mirror.
+[63 22:25:03] BG=~/cellwarp_plans/cellwarp-basal-ganglia; before=$(stat -f '%m' "$BG/.git" "$BG/analysis/bg" "$BG/analysis/bg/results" | tr '\n' ' '); .venv/bin/python -B analysis/redteam/revision/l5c_loading_length_definition.py 2>&1 | tail -12; after=$(stat -f '%m' "$BG/.git" "$BG/analysis/bg" "$BG/analysis/bg/results" | tr '\n' ' '); [ "$before" = "$after" ] && echo "BASAL-GANGLIA TREE MODIFICATION TIMES UNCHANGED"; ls "$BG/analysis/bg/__pycache__" 2>/dev/null | head -3; ls data/revision/bg_mirror_counts_log1p/analysis/bg/__pycache__ 2>/dev/null | head -3
+[64 22:25:37] BG=~/cellwarp_plans/cellwarp-basal-ganglia; echo "deposit pycache:"; ls -la "$BG/analysis/bg/__pycache__" 2>&1 | head -5; echo "mirror pycache:"; ls -la data/revision/bg_mirror_counts_log1p/analysis/bg/__pycache__ 2>&1 | head -6; find "$BG" -newer analysis/redteam/revision/PLAN.md -not -path "*/.git/*" 2>/dev/null | head -5; echo "files in the basal-ganglia tree newer than the PLAN commit file: listed above (none if empty)"
+[65 22:25:43] wc -l analysis/ranking_replication/block2_matched_n.py; cat analysis/ranking_replication/block2_matched_n.py | cut -c1-200; .venv/bin/python -I -B -c "
+import json
+d = json.load(open('analysis/ranking_replication/block2_matched_n_results.json'))
+print(list(d))
+print(json.dumps(d, indent=1)[:3500])
+"
+# NOTE: l5d_matched_baselines.py was written next with the file-write tool.
+[66 22:26:29] .venv/bin/python -B analysis/redteam/revision/l5d_matched_baselines.py 2>&1 | tail -30
+[67 22:26:46] cd docs/submission/plosone && grep -n -o ".\{0,400\}no release.\{0,500\}" manuscript_combined.txt S1_Text.txt S2_Text.txt | cut -c1-1200; echo ====; grep -n -o ".\{0,300\}release was.\{0,300\}" manuscript_combined.txt S1_Text.txt S2_Text.txt | cut -c1-800; echo ====; grep -n -i -o ".\{0,200\}ChEMBL.\{0,300\}" manuscript_combined.txt S1_Text.txt S2_Text.txt | cut -c1-700 | head -8
+[68 22:26:51] .venv/bin/python -I -B - <<'PY'
+import re
+for f in ("manuscript_combined.txt", "S1_Text.txt", "S2_Text.txt"):
+    for i, line in enumerate(open("docs/submission/plosone/" + f), 1):
+        for pat in (r"no release", r"release was", r"not recorded", r"ChEMBL", r"DrugBank", r"release[s]? (is|are|were) not", r"version was not"):
+            for m in re.finditer(pat, line, flags=re.I):
+                a, b = max(0, m.start() - 450), min(len(line), m.end() + 500)
+                print(f"== {f}:{i} [{pat}] ...{line[a:b].strip()}...")
+PY
+[69 22:27:02] grep -n -i "dorothea\|msigdb\|string\b\|STRING v\|phastcons\|refgene\|encode\|chembl\|drugbank\|rolling\|no recorded\|not recorded\|release" DATA_SOURCES.md | cut -c1-420 | head -60; echo "=== declarations"; grep -n -i "dorothea\|msigdb\|STRING\|phastcons\|refgene\|encode\|chembl\|drugbank\|rolling\|not recorded\|no recorded" docs/declarations.txt | cut -c1-500 | head -30
+[70 22:27:06] sed -n '40,58p;105,132p;133,186p' DATA_SOURCES.md | cut -c1-1300; echo "=== declarations 76-100"; sed -n '76,100p' docs/declarations.txt
+[71 22:27:25] grep -n -i "msigdb\|gseapy\|get_library\|dbver\|hallmark\|\.gmt\|enrichr\|HSIAO\|housekeeping" scripts/12_niche_hypothesis.py scripts/12_housekeeping_ratio.py scripts/06_go_enrichment.py 2>/dev/null | cut -c1-230 | head -40; echo "=== phastCons log"; ls -la output/validation/t3e_chromatin/ 2>/dev/null | head -20; cat output/validation/t3e_chromatin/download_log.txt 2>/dev/null | head -30; echo "=== S1 text mechanistic list"; .venv/bin/python -I -B -c "
+import re
+for i, line in enumerate(open('docs/submission/plosone/S1_Text.txt'), 1):
+    if 'Mechanistic' in line or 'mechanistic' in line:
+        print(i, line[:1800])
+"
+[72 22:27:46] sed -n '55,100p' scripts/12_niche_hypothesis.py | cut -c1-170; grep -n "version\|release\|dbver\|accessed\|date" scripts/12_niche_hypothesis.py scripts/12_housekeeping_ratio.py scripts/13_tf_complexity.py scripts/19_ppi_centrality.py | cut -c1-200 | head -20; ls output/phase2/mechanistic/ output/phase2/mechanistic/* 2>/dev/null | head -30; grep -n -i "enrichr\|gseapy\|MSigDB_Hallmark\|Reactome_20\|library" DATA_SOURCES.md docs/declarations.txt CROSSWALK.md | cut -c1-260 | head -12
+[73 22:28:00] .venv/bin/python -I -B - <<'PY'
+import json, pandas as pd
+d = pd.read_csv("data/revision/l5/census_2025-11-08_datasets_table.csv")
+r = d[d["dataset_id"] == "53d208b0-2cfd-4366-9866-c3c6114081bc"].iloc[0]
+for k in d.columns: print(f"{k}: {r[k]}")
+t = d[d["collection_id"] == "e5f58829-1a66-40b5-a624-9046778e74f5"]
+print("TS collection in Census 2025-11-08:", len(t), "datasets; distinct citation DOIs:", sorted(set(t["citation"].str.extract(r"Publication: (\S+)")[0])), "| collection_doi_label:", sorted(set(t["collection_doi_label"].astype(str))))
+m = d[d["collection_id"] == "0b9d8a04-bb9d-44da-aa27-705bb65b54eb"]
+print("TMS:", len(m), sorted(set(m["collection_doi"].astype(str))), sorted(set(m["collection_doi_label"].astype(str))))
+rec = json.load(open("data/revision/l5/curation/collection_e5f58829-1a66-40b5-a624-9046778e74f5.json"))
+print({k: rec[k] for k in ("name", "doi", "collection_url", "consortia", "contact_name", "published_at", "revised_at", "visibility")})
+print("publisher_metadata:", json.dumps(rec.get("publisher_metadata"), indent=0)[:900])
+print("links:", rec.get("links"))
+print("description:", (rec.get("description") or "")[:700])
+ds = [x for x in rec["datasets"] if x.get("dataset_id") == "53d208b0-2cfd-4366-9866-c3c6114081bc"]
+print(len(ds), list(ds[0])[:40] if ds else None)
+if ds:
+    x = ds[0]; print({k: x.get(k) for k in ("title", "dataset_version_id", "cell_count", "citation", "schema_version", "published_at", "revised_at") if k in x})
+PY
+grep -n -i "tabula sapiens" docs/submission/plosone/manuscript_combined.txt | cut -c1-420 | head -12
+[74 22:28:14] .venv/bin/python -I -B -c "
+for i, line in enumerate(open('docs/submission/plosone/S1_Text.txt'), 1):
+    if 64 <= i <= 70: print(i, line[:2600])
+"; grep -rn "0\.375\|0.3746\|0.3752" CROSSWALK.md reproduce/validate.py 2>/dev/null | cut -c1-300 | head -8; wc -l scripts/41_donor_split_analysis.py scripts/42_donor_split_shared_pca.py; grep -n "^[A-Z_]* = \|MIN_CELLS\|MAX_CELLS\|N_SPLITS\|n_splits\|variance_threshold\|n_components\|PCA(\|>= \|def \|seed\|RandomState\|default_rng" scripts/42_donor_split_shared_pca.py | cut -c1-190 | head -90
+[75 22:28:23] sed -n '733p' CROSSWALK.md | cut -c1-900; ls analysis/donor_split/; .venv/bin/python -I -B - <<'PY'
+import json
+for f in ("analysis/donor_split/donor_split_shared_pca_results.json", "analysis/donor_split/donor_split_comparison.json", "analysis/donor_split/donor_split_results.json"):
+    try:
+        d = json.load(open(f))
+    except Exception as e:
+        print(f, "->", e); continue
+    def flat(x, pre=""):
+        if isinstance(x, dict):
+            for k, v in x.items():
+                if isinstance(v, dict): flat(v, pre + k + ".")
+                elif isinstance(v, list) and len(v) > 8: print("  ", pre + k, f"(list {len(v)})")
+                else: print("  ", pre + k, "=", str(v)[:110])
+    print("==", f); flat(d)
+PY
+sed -n '60,90p;153,262p' scripts/42_donor_split_shared_pca.py | cut -c1-170
+[76 22:28:34] sed -n '300,362p' scripts/42_donor_split_shared_pca.py | cut -c1-170; echo "=== 1d"; grep -n "^[A-Z_]* = \|^[A-Z_, ]* = \|def \|MIN_\|12\b\|n_perm\|permutation_test\|pca_reduce\|PCA(\|0.95\|median(null\|draw_splits\|min_cells\|>= " analysis/redteam/gate1/test1d_plant_recover.py | cut -c1-190 | head -70
+[77 22:28:51] sed -n '264,300p' scripts/42_donor_split_shared_pca.py | cut -c1-170; .venv/bin/python -I -B - <<'PY'
+import pandas as pd, json
+d = pd.read_csv("analysis/donor_split/donor_split_shared_pca_distributions.csv")
+print(d.columns.tolist(), len(d))
+for c in d.columns:
+    if "n_types" in c or "pca" in c or "donor" in c:
+        print(c, d[c].min(), d[c].median(), d[c].max(), sorted(d[c].unique())[:12] if d[c].nunique() < 13 else "")
+v6 = json.load(open("analysis/redteam/gate1/followup/v6_within_atlas_floor.json"))
+dp = v6["donor_partitions_1d"]; print({k: (v if not isinstance(v, (list, dict)) else type(v).__name__) for k, v in dp.items()})
+d1 = json.load(open("analysis/redteam/gate1/test1d_plant_recover.json"))
+print(d1["config"]); print({k: (v if not isinstance(v, (list, dict)) else (type(v).__name__, len(v))) for k, v in d1["split"].items()})
+print(d1["data"].keys() if isinstance(d1["data"], dict) else None, {k: v for k, v in d1["data"].items() if not isinstance(v, (list, dict))})
+PY
+sed -n '86,103p;140,160p' analysis/redteam/gate1/test1d_plant_recover.py | cut -c1-170; grep -n "pipeline\|centroid\|k_pca\|n_components\|LEVELS\|2000\|all cells" analysis/redteam/gate1/followup/v6_within_atlas_floor.py | cut -c1-180 | head -24
+[78 22:29:06] .venv/bin/python -I -B - <<'PY'
+import anndata as ad, pandas as pd, json
+a = ad.read_h5ad("data/revision/rv9/replication/hca_t1a.h5ad", backed="r"); o = a.obs[["our_cell_type_label", "dataset_id"]].astype(str).copy(); a.file.close()
+m = pd.read_csv("data/replication/pan_census_manifest.csv")
+hum = m[m["species"] == "Homo sapiens"]
+six = ["B cell", "CD4-positive, alpha-beta T cell", "CD8-positive, alpha-beta T cell", "endothelial cell", "hepatocyte", "macrophage"]
+x = o[o["dataset_id"].isin(set(hum["dataset_id"]))]
+print("scripts/13 cells (23 types, 114,260) from one of the six human pan-Census datasets:", len(x), "| in the six shared types:", int(x["our_cell_type_label"].isin(six).sum()))
+print(x.groupby("dataset_id").size().to_dict())
+print(x.groupby("our_cell_type_label").size().sort_values(ascending=False).head(8).to_dict())
+d = json.load(open("analysis/redteam/revision/l5b_pooled_human_sets.json"))
+print("set1 datasets among pan-Census human datasets:", sorted(set(hum["dataset_id"]) & set(d["set1_scripts09"]["replay_check"]["datasets_selected_by_the_set_cover"])))
+PY
+# NOTE: S/l5_tables.py was created by a here-document outside the helper; LOOKUPS_brief7.md was written with the
+#   file-write tool before entry 80.
+[79 22:29:39] .venv/bin/python -I -B "<S>/l5_tables.py" | cut -c1-420 | sed -n '1,22p;24,36p;38,60p'
+[80 22:31:26] .venv/bin/python -I -B - <<'PY'
+import json
+c = json.load(open("analysis/redteam/revision/l5c_loading_length_definition.json"))
+n_ok = n = 0
+for tn, tree in c["trees"].items():
+    for pr, rec in tree.items():
+        n += 2; n_ok += 2 * int(rec["baseline_equals_the_table_to_3_decimals"])
+        for tr, block in rec["by_transform"].items():
+            for vn, v in block.items():
+                for metric in ("transcript", "span"):
+                    if metric in v:
+                        n += 1; n_ok += int(v[metric]["equals_the_table_to_3_decimals"])
+print("L5(c) values compared with the two tables:", n, "equal:", n_ok)
+a = json.load(open("analysis/redteam/revision/l5a_pan_census_datasets.json"))
+s = a["development_stage_of_used_cells_no_rule_reads_it"]
+print("human not prenatal labels:", s["human"]["labels_not_counted_as_prenatal"])
+print("mouse not prenatal labels:", s["mouse"]["labels_not_counted_as_prenatal"])
+PY
+[81 22:31:37] S="<S>"; .venv/bin/python -I -B - <<'PY'
+from pathlib import Path
+p = Path("analysis/redteam/revision/LOOKUPS_brief7.md"); s = p.read_text()
+def rep(a, b):
+    global s
+    assert s.count(a) == 1, (a, s.count(a)); s = s.replace(a, b)
+rep("recomputes the four columns through the producer's own functions for the deposit and for RV6's mirror; all 36\nrecomputed values equal the two tables to three decimals.",
+    "recomputes the four columns through the producer's own functions for the deposit and for RV6's mirror; all 60\nrecomputed values (30 in each tree) equal the two tables to three decimals.")
+rep("Its assays are 10x 5' (6,000 cells),\n   10x multiome (3,640), 10x 3' v2 (1,037) and 10x 5' v1 (963).",
+    "Its assays are 10x 5' transcription\n   profiling (6,000 cells), 10x multiome (3,640), 10x 3' v2 (1,037) and 10x 5' v1 (963).")
+p.write_text(s)
+PY
+.venv/bin/python -I -B "$S/fill_rule.py" analysis/redteam/revision/LOOKUPS_brief7.md "L5(a)" && .venv/bin/python -I -B "$S/l5_tables.py" analysis/redteam/revision/LOOKUPS_brief7.md && grep -c '@@' analysis/redteam/revision/LOOKUPS_brief7.md; for f in LOOKUPS_brief7.md RESULTS_brief7.md; do grep '^> ' analysis/redteam/revision/$f | sed 's/^> //' | while IFS= read -r l; do grep -qxF -- "$l" analysis/redteam/revision/PLAN.md || echo "NOT IN PLAN ($f): $l"; done; done; echo "quote check done"; sed -n '/^### Rule (quoted from PLAN.md)/,/^### How it was done/p' analysis/redteam/revision/LOOKUPS_brief7.md | head -20; wc -l analysis/redteam/revision/LOOKUPS_brief7.md analysis/redteam/revision/RESULTS_brief7.md
+[82 22:31:46] git add analysis/redteam/revision/LOOKUPS_brief7.md analysis/redteam/revision/l5a_pan_census_datasets.py analysis/redteam/revision/l5a_pan_census_datasets.csv analysis/redteam/revision/l5a_pan_census_datasets.json analysis/redteam/revision/l5a_pan_census_donors.csv analysis/redteam/revision/l5b_pooled_human_sets.py analysis/redteam/revision/l5b_pooled_human_sets.json analysis/redteam/revision/l5b_pooled_human_sets.csv analysis/redteam/revision/l5c_loading_length_definition.py analysis/redteam/revision/l5c_loading_length_definition.json analysis/redteam/revision/l5d_matched_baselines.py analysis/redteam/revision/l5d_matched_baselines.csv analysis/redteam/revision/l5d_matched_baselines.json && git status --porcelain=v1 && git commit -q -m "Revision brief 7: lookups L5(a) to L5(f); L5(a) first branch (no shared collection or donor, all used cells normal)" && git log --oneline -6 && git status --porcelain=v1 --ignored analysis/redteam/revision | head
+[83 22:31:52] grep -n '^#\|^\*\*' analysis/redteam/revision/IMPLEMENTATION_NOTES_brief6.md | cut -c1-150 | head -60; sed -n '1,14p' analysis/redteam/revision/IMPLEMENTATION_NOTES_brief6.md | cut -c1-220; sed -n '/^## Summary, closing checks and commits/,$p' analysis/redteam/revision/RESULTS_brief6.md | cut -c1-260 | head -40
+[84 22:32:28] grep -n '^\[[0-9]* [0-9:]*\]' analysis/redteam/revision/COMMANDS_brief7.log | cut -c1-150
+# NOTE: IMPLEMENTATION_NOTES_brief7.md was written with the file-write tool.
+[85 22:33:48] date '+%Y-%m-%d %H:%M:%S %Z'; .venv/bin/python -m pytest 2>&1 | tail -1; .venv/bin/python reproduce/validate.py 2>&1 | grep -E "passed \|"; md5sum -c reproduce/MANUSCRIPT_MD5 2>&1 | grep -c OK; echo "files changed outside analysis/redteam/revision since 86ddef5 (committed):"; git diff --name-only 86ddef5 HEAD -- . ':!analysis/redteam/revision' | wc -l; echo "working-tree changes outside it:"; git status --porcelain=v1 --untracked-files=all -- . ':!analysis/redteam/revision' | wc -l; echo "PLAN.md deletions since 86ddef5:"; git diff 86ddef5 HEAD -- analysis/redteam/revision/PLAN.md | grep -c '^-[^-]'; git diff --stat 86ddef5 HEAD -- analysis/redteam/revision/PLAN.md | tail -1; echo "existing tracked files modified since 86ddef5 (other than PLAN.md):"; git diff --name-status 86ddef5 HEAD | grep -v '^A' ; git status --porcelain=v1 --ignored analysis/redteam/revision; git branch --format='%(refname:short) %(objectname:short)'; grep -c '^> ' analysis/redteam/revision/RESULTS_brief7.md analysis/redteam/revision/LOOKUPS_brief7.md
+# NOTE [85]: closing checks. '195 passed in 1.71s'; '232/232 passed | 0 failed | 0 errors'; 3 of 3 OK; 0 files changed
+#   outside analysis/redteam/revision since 86ddef5; PLAN.md 66 insertions, 0 deletions. The closing section of
+#   RESULTS_brief7.md was written after this entry ('cat >>' outside the helper, then one sentence with the edit tool).
+[86 22:34:12] tail -c 600 analysis/redteam/revision/RESULTS_brief7.md; wc -l analysis/redteam/revision/RESULTS_brief7.md; grep -c '@@' analysis/redteam/revision/RESULTS_brief7.md analysis/redteam/revision/LOOKUPS_brief7.md analysis/redteam/revision/IMPLEMENTATION_NOTES_brief7.md
+# NOTE: shell commands that did not go through the helper, besides those named above: the here-document that created
+#   S/runlog and this file; the here-documents that wrote S/cmdA.sh, S/cmdB.sh and S/cmdC.sh; the python here-document
+#   that inserted these READ and NOTE lines and the three entries below; one 'ls' of ~/Downloads for an existing zip and
+#   one 'cat' of the helper's counter; and, after entry 89, the write of the send-back text to S and 'open -R' on it.
+# NOTE: no git command was run in ~/cellwarp. No push, no tag, no rebase.
+# NOTE: entries 87 to 89 are the last commands of the session. They were written here before they were run (the time is
+#   the time of writing), so that the log that is committed and zipped already contains them. They were run with
+#   'bash S/cmdA.sh', 'bash S/cmdB.sh' and 'bash S/cmdC.sh', which hold exactly the text below.
+[87 22:35:36] cd /Users/raxraja/cellwarpnext/cellwarp && git add analysis/redteam/revision/RESULTS_brief7.md analysis/redteam/revision/IMPLEMENTATION_NOTES_brief7.md && git add -f analysis/redteam/revision/COMMANDS_brief7.log && git status --porcelain=v1 && git commit -q -m "Revision brief 7: closing section, notes and command log" && git log --oneline -7
+[88 22:35:36] cd /Users/raxraja/cellwarpnext/cellwarp && S="<S>" && ls ~/Downloads/revision_brief7_for_adviser.zip 2>/dev/null; (cd analysis/redteam && zip -r -X -q "$S/revision_brief7_for_adviser.zip" revision -x '*.DS_Store') && diff <(git ls-files analysis/redteam/revision | sed 's|analysis/redteam/||' | sort) <(unzip -Z1 "$S/revision_brief7_for_adviser.zip" | grep -v '/$' | sort) && echo "ZIP HOLDS EXACTLY THE TRACKED FILES OF THE FOLDER" && [ ! -e ~/Downloads/revision_brief7_for_adviser.zip ] && mv "$S/revision_brief7_for_adviser.zip" ~/Downloads/revision_brief7_for_adviser.zip && unzip -l ~/Downloads/revision_brief7_for_adviser.zip | tail -1 && shasum -a 256 ~/Downloads/revision_brief7_for_adviser.zip
+[89 22:35:36] cd /Users/raxraja/cellwarpnext/cellwarp && git status --porcelain=v1 --ignored analysis/redteam/revision; git status --porcelain=v1 | wc -l; git status -sb | head -1; git log --oneline -7; git branch --format='%(refname:short) %(objectname:short)'; git ls-files analysis/redteam/revision | wc -l; unzip -Z1 ~/Downloads/revision_brief7_for_adviser.zip | grep -v '/$' | wc -l; for f in PLAN.md RESULTS_brief7.md LOOKUPS_brief7.md IMPLEMENTATION_NOTES_brief7.md COMMANDS_brief7.log l5a_pan_census_datasets.csv; do unzip -p ~/Downloads/revision_brief7_for_adviser.zip revision/$f | diff -q - analysis/redteam/revision/$f >/dev/null && git diff --quiet HEAD -- analysis/redteam/revision/$f && echo "zipped $f equals the committed one"; done; .venv/bin/python -m pytest 2>&1 | tail -1; .venv/bin/python reproduce/validate.py 2>&1 | grep -E "passed \|"; md5sum -c reproduce/MANUSCRIPT_MD5 2>&1 | grep -c OK; git diff --name-only 86ddef5 HEAD -- . ':!analysis/redteam/revision' | wc -l; git diff 86ddef5 HEAD -- analysis/redteam/revision/PLAN.md | grep -c '^-[^-]'
