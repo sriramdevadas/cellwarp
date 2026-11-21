@@ -1,11 +1,15 @@
 # IMPLEMENTATION_NOTES_brief7.md
 
 What was done differently from a literal reading of brief 7 or of PLAN.md, what was added, and what was stopped.
-Session of 2026-11-20 in `~/cellwarpnext/cellwarp`, branch `plosone-revision`.
+Session of 2026-11-20 in `~/cellwarpnext/cellwarp`, branch `plosone-revision`. The adviser's ruling on the
+results reopened it the same night (pasted at 23:51; the work after it ran into the first minutes of 2026-11-21).
+Item 4 below says what was done after the ruling; items 1 to 3 are kept as written at the first close, each with
+the ruling's answer added.
 
 ## Stopped items, and questions for the adviser
 
-1. **RV19 (b), the within-human control, stopped at its gate (stop point 2). No branch is named for it.**
+1. **RV19 (b), the within-human control, stopped at its gate as registered (stop point 2). At the stop no branch
+   was named for it. It has since been ruled: under amendment 1 its gate is passed (item 4).**
    - The gate's first condition asks that the identity relabeling return the stored observed distance to 1e-9. It
      returns 10.477477470 against RV9's stored 10.477477136: 3.3e-07 apart. The second condition is met.
    - The cause is in `scripts/15`, not in the enumeration. The script holds its centroids in single precision.
@@ -15,7 +19,7 @@ Session of 2026-11-20 in `~/cellwarpnext/cellwarp`, branch `plosone-revision`.
      identity draws are 3.3e-07 above its own observed distance, which is also why its stored p was the floor.
    - The enumeration itself reproduces RV9's run bit for bit (alignment distance equal to the stored one exactly;
      all 10,000 stored draws equal the enumerated distances of the same relabelings exactly).
-   - What a ruling would decide, with the numbers under each option (both are in the JSON):
+   - What the ruling had to decide, with the numbers under each option (both are in the JSON):
      - the single-precision computation as the script makes it: 1 of 720, p = 0.0014; obs/null 0.27480 (script's
        definition), 0.27459 (exact median);
      - the same computation with the centroid values held in double precision (an addition, below): identity
@@ -27,14 +31,77 @@ Session of 2026-11-20 in `~/cellwarpnext/cellwarp`, branch `plosone-revision`.
    deposited one, and the deposited run's draws are up to 5.1e-05 from the 720. Both computations give 2 of 720. I
    named the branch for (c) from the computation that passes and gave the other's numbers without a rule. If (c)
    should be held until both pass, the verdict line for (c) is to be read as computed, not as gated.
+   **Answered by amendment 1:** the branch stays the one named from the `scripts/04` computation, and the
+   `scripts/15` computation of (c) stays in the results as computed. Nothing was evaluated or changed for (c).
 3. **RV18: the rule gives one count and two values.** PLAN.md says "V3's adjustment, unchanged" and lists "cells
    per type from RV10 and from the primary" as data. V3 took its cell-count covariate from the primary arms only.
    Both readings were computed: V3's covariates as they are (0.327 [−0.178, +0.696]) and the smaller of the four
    cell counts (0.372 [−0.128, +0.721]). Both intervals include zero, so k = 2 of 4 under both and the branch is
    named. Which of the two values the manuscript gives for the pan-Census row is for the adviser to say.
+   **Answered by amendment 2:** reading A, V3's covariate table as it is. Reading B and the three variants stay
+   in the results and are not reported as the adjusted value.
+4. **The ruling, and what was done after it.** It came as two amendments to `PLAN.md`, written by the adviser
+   after the results were seen, with the instruction that no test is rerun.
+   - **The amendments were appended first and committed alone.** They were taken from the ruling as pasted (cached
+     at `~/.claude/paste-cache/f596fad8d2915707.txt`, lines 6 to 26: amendment 1, one blank line, amendment 2) and
+     appended with `sed` after one blank line. A `diff` against the ruling is empty and the text above is unchanged
+     (22 insertions, no deletion). The commit is `f937032`, at 23:58:07, with the message the ruling gives.
+     Nothing else had changed by then: the three log entries of that step were held in a scratch copy of the log
+     and added to it after the commit.
+   - **No test was rerun and no test script was changed.** Their docstrings describe the rules as they stood when
+     the scripts ran.
+   - **RV19 (b), the gate as amended, from the values already in the JSON.**
+     - 1a, "the stored observed distance": RV9's stored distance against the distance `procrustes_align` returns in
+       the run that made the enumeration. That is the value `scripts/15` stores, and the two are equal in every
+       digit (10.477477135956683). The enumerated identity relabeling is the value that is 3.3e-07 away, which is
+       the reason for the amendment, so 1a cannot refer to it.
+     - 1a, "every stored draw": RV9's stored array of the 10,000 draws of its run, each against the enumerated
+       distance of the relabeling drawn at that position. Largest difference 0.
+     - 1b, "within 1e-9 of its observed distance": the double-precision repeat's identity relabeling minus the
+       observed distance of that same computation as `permutation_test` forms it (line 459): −1.8e-15.
+     - 1b, "the same count": both counts are the registered one, with the identity included. They are 1 and 1. A
+       count that left the identity out in single precision, because it is computed 3.3e-07 above the observed
+       distance, would be 0; the amendment's "the exact p is that count over 720" could not then hold, and PLAN.md
+       registers the count with the identity included. I saw one reading.
+     - 1b reads the double-precision repeat, which the script made as an addition that no rule read. Its key in
+       the JSON still says so (`addition_no_rule_reads_it`); the block added after the ruling says that
+       amendment 1 reads two of its values.
+     - Condition 2 is unchanged and was met.
+     - All three hold. The exact p is 1/720 = 0.0014. The rules as written: the second decimal of obs/null does not
+       change (0.27480 and 0.27459), so obs/null stays as the deposited script defines it; the exact p is below
+       0.05, so the control is said to clear its null. Commit `b92f65d`.
+   - **RV18.** Reading A is recorded as the value reported for the pan-Census pair, in the verdict line and in
+     the JSON. Commit `1ed3d7b`.
+   - **How the two JSON files were added to: one new script, `brief7_amendments_record.py`.** It reads values the
+     test scripts had written, compares them, and adds keys (`amendment_1` and
+     `verdicts.b_within_human_control.under_amendment_1` in the RV19 file; `amendment_2` in the RV18 file). It
+     computes no distance and no correlation and reads no table, array or cell. It checks that each file, reloaded
+     and rewritten, is byte for byte the file on disk, and that the new content without the added keys is the old
+     file. In `git diff` the RV19 file has 97 insertions and 2 deletions, and the RV18 file 64 and 1. The deleted
+     lines are the ones before each added key; they come back unchanged but for a comma.
+     - **Ground rule 3 says one script and one JSON per test.** Each test still has its one script and one JSON.
+       The recording script belongs to neither test. It was added because the ruling asks for additions to the two
+       JSON files without a rerun. A test script rerun alone writes its JSON as it stood at the first close; the
+       recording script then adds the same keys again.
+     - In the RV19 file the verdict of (b) keeps its three fields as written at the stop (`gate_passed` false,
+       `stopped`, `computed_exact_p`) and gains `under_amendment_1`, with a note. A program that reads only
+       `verdicts.b_within_human_control.gate_passed` gets the gate as registered.
+   - **The results file.** The RV19 and RV18 sections and the closing section were completed. Text written at the
+     stop was kept where it records what happened then and reworded where it said that something was still open.
+     The two verdict lines are the ones the recording script wrote to the JSON files, with Markdown marks added.
+   - **No zip was rebuilt.** The ruling asks for none unless a value changes, and no computed value changed.
+     `~/Downloads/revision_brief7_for_adviser.zip` is the zip of the first close (sha256 `c1362dbe…2ee284`). It
+     holds `PLAN.md`, `RESULTS_brief7.md`, the two JSON files, these notes and the log as they stood then, and it
+     does not hold the recording script.
+   - **One file was removed, a by-product of this session.** A compile check of the new script at 00:03 wrote
+     `analysis/redteam/revision/__pycache__/brief7_amendments_record.cpython-312.pyc`. The folder did not exist
+     before, held nothing else and is git-ignored. Both were removed a minute later (log entries 97 and 98). The
+     brief says to delete nothing; it is named here for that reason.
+   - **Checks after the ruling's changes:** `195 passed in 2.87s`; `232/232 passed | 0 failed | 0 errors`;
+     `md5sum -c reproduce/MANUSCRIPT_MD5` 3 of 3 OK; no file changed outside `analysis/redteam/revision/`.
 
 Nothing else was stopped. Step 0 passed. The gates of RV17 and RV18, and of RV19 (a), (c) as `scripts/09` has it,
-and (d), passed.
+and (d), passed as registered; the gate of RV19 (b) passed as amended.
 
 ## Step 0
 
@@ -52,16 +119,21 @@ and (d), passed.
 ## Rules of conduct, as applied
 
 - **Rule 1.** All work in `~/cellwarpnext/cellwarp` on `plosone-revision`. No push, no tag, no rebase, no other
-  branch touched. **No git command was run in `~/cellwarp`, and none in the basal-ganglia repository.** For L5(c)
+  branch touched. **No git command was run in `~/cellwarp`, and none in the basal-ganglia repository,** before or
+  after the ruling; after it neither was read at all. For L5(c)
   files of that repository were read (two Markdown and Python files with the file tool; npz, csv and Python files
   by the lookup script, which reads and hashes them). Nothing was imported from it or written to it: the
   modification times of its `.git`, `analysis/bg` and `analysis/bg/results` are unchanged, and the one bytecode
   file in it dates from 18 September.
 - **Rule 2.** New tracked files only under `analysis/redteam/revision/`. New data only under `data/revision/`
   (`l5/` and `rv17/`). No existing file was edited, moved or deleted; `PLAN.md` was appended to, as Step 0 asks.
+  After the ruling `PLAN.md` was appended to once more, as the ruling asks, and four files this session had
+  written for brief 7 were added to or completed (the two JSON files, the results file, these notes) along with
+  the command log. No other file changed, and no new data was written.
 - **Rule 3.** Seeds, permutation schemes and statistics are those of the scripts each item names; where a deposited
   function could be imported it was, and each mirrored line carries its line number. `.venv/bin/python` throughout.
-  One script and one JSON per test. The four lookups that needed computation have a script each as well.
+  One script and one JSON per test. The four lookups that needed computation have a script each as well. After the
+  ruling one further script records the two amendments in the JSON files (item 4 above).
 - **Rule 5.** Network: the Census `datasets` table and obs tables at 2025-11-08 (L5(a), L5(b)), and 17 Discover
   collection records fetched with curl under a neutral user agent. No expression matrix was downloaded.
   **One read of expression values happened, in an exploratory probe and not in any committed script:** log entry
@@ -99,7 +171,8 @@ and (d), passed.
   digit). The two agree in every test, so no question arises.
 - **Two additions outside PLAN.md,** marked as such in the JSON and read by no rule: the two single-precision
   computations repeated in double precision, and each computation repeated with the other memory layout of the
-  input frame. The second shows the script's own count flipping (241 and 253; 22 and 34; 87 and 75).
+  input frame. The second shows the script's own count flipping (241 and 253; 22 and 34; 87 and 75). Since the
+  ruling, condition 1b of amendment 1 reads two values of the first addition for test (b).
 - `_procrustes_distance` is a private helper of the deposited module; it is imported because `permutation_test`
   calls it for every distance.
 - The script ran three times: the first stopped on a syntax error before computing; the third added the
@@ -172,11 +245,22 @@ and (d), passed.
   file is ignored by `.gitignore` (`*.log`) and was added with `git add -f`, as the earlier logs were. Files opened
   or written with the session's file tools, and the few shell lines that did not pass through the helper, are
   listed in the log as READ and NOTE lines.
+  - **The log has two closes.** Entries 87 to 89 closed the session with RV19 (b) stopped. The ruling reopened it.
+    Fourteen read-only looks came first, outside the helper, and are listed in the log's continuation header.
+    Entries 90 to 92 (the amendments and their commit) went through the helper into a scratch copy, so that
+    `PLAN.md` was the only changed file at that commit, and were added to the log straight after it. The entries
+    after them go through the helper as before, and the last three were again written in before they ran.
 - **Quoted rules** were inserted into the two Markdown files from `PLAN.md` by a helper and then checked line by
   line: every quoted line is a line of `PLAN.md`.
 - **Tables** in `RESULTS_brief7.md` and `LOOKUPS_brief7.md` were generated from the JSON and CSV outputs by helper
   scripts in the scratch folder (not tracked). Figures in running text were checked against the same outputs.
-- **Zip.** `~/Downloads/revision_brief7_for_adviser.zip` holds the tracked files of `analysis/redteam/revision/`.
+- **Zip.** `~/Downloads/revision_brief7_for_adviser.zip` holds the tracked files of `analysis/redteam/revision/`
+  as they stood at the first close. It was not rebuilt after the ruling (item 4 above).
 - **Scratch:** `/private/tmp/claude-501/-Users-raxraja-cellwarpnext-cellwarp/d4de082a-7075-4d95-93c5-9d4fee8ab520/scratchpad`
-  (the logging helper, the table and quote helpers, two probe scripts, a copy of `PLAN.md` before the append, the
-  send-back text). It is under `/private/tmp`, which macOS clears on restart.
+  (the logging helper, the table and quote helpers, two probe scripts, a copy of `PLAN.md` before each of the two
+  appends, copies of the log and of the results file at the first close, the folder of copies on which the
+  recording script was tried before it ran on the files of record, and the two send-back texts). It is under
+  `/private/tmp`, which macOS clears on restart.
+- **Memory folder of the session tool.** After the ruling the note on how rulings are raised was given one
+  addition, on what the adviser asks for once a ruling comes back (the amendment committed alone first, nothing
+  rerun, no zip unless a value changes). It is outside the repository.

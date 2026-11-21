@@ -720,3 +720,558 @@ PY
 [87 22:35:36] cd /Users/raxraja/cellwarpnext/cellwarp && git add analysis/redteam/revision/RESULTS_brief7.md analysis/redteam/revision/IMPLEMENTATION_NOTES_brief7.md && git add -f analysis/redteam/revision/COMMANDS_brief7.log && git status --porcelain=v1 && git commit -q -m "Revision brief 7: closing section, notes and command log" && git log --oneline -7
 [88 22:35:36] cd /Users/raxraja/cellwarpnext/cellwarp && S="<S>" && ls ~/Downloads/revision_brief7_for_adviser.zip 2>/dev/null; (cd analysis/redteam && zip -r -X -q "$S/revision_brief7_for_adviser.zip" revision -x '*.DS_Store') && diff <(git ls-files analysis/redteam/revision | sed 's|analysis/redteam/||' | sort) <(unzip -Z1 "$S/revision_brief7_for_adviser.zip" | grep -v '/$' | sort) && echo "ZIP HOLDS EXACTLY THE TRACKED FILES OF THE FOLDER" && [ ! -e ~/Downloads/revision_brief7_for_adviser.zip ] && mv "$S/revision_brief7_for_adviser.zip" ~/Downloads/revision_brief7_for_adviser.zip && unzip -l ~/Downloads/revision_brief7_for_adviser.zip | tail -1 && shasum -a 256 ~/Downloads/revision_brief7_for_adviser.zip
 [89 22:35:36] cd /Users/raxraja/cellwarpnext/cellwarp && git status --porcelain=v1 --ignored analysis/redteam/revision; git status --porcelain=v1 | wc -l; git status -sb | head -1; git log --oneline -7; git branch --format='%(refname:short) %(objectname:short)'; git ls-files analysis/redteam/revision | wc -l; unzip -Z1 ~/Downloads/revision_brief7_for_adviser.zip | grep -v '/$' | wc -l; for f in PLAN.md RESULTS_brief7.md LOOKUPS_brief7.md IMPLEMENTATION_NOTES_brief7.md COMMANDS_brief7.log l5a_pan_census_datasets.csv; do unzip -p ~/Downloads/revision_brief7_for_adviser.zip revision/$f | diff -q - analysis/redteam/revision/$f >/dev/null && git diff --quiet HEAD -- analysis/redteam/revision/$f && echo "zipped $f equals the committed one"; done; .venv/bin/python -m pytest 2>&1 | tail -1; .venv/bin/python reproduce/validate.py 2>&1 | grep -E "passed \|"; md5sum -c reproduce/MANUSCRIPT_MD5 2>&1 | grep -c OK; git diff --name-only 86ddef5 HEAD -- . ':!analysis/redteam/revision' | wc -l; git diff 86ddef5 HEAD -- analysis/redteam/revision/PLAN.md | grep -c '^-[^-]'
+
+# ---- Continuation, 2026-11-20, after the adviser's ruling on brief 7 (pasted into the session at 23:51) ----
+# Entries 87 to 89 above closed the session as it stood; the ruling reopened it. No test is rerun.
+# The ruling as pasted is cached at ~/.claude/paste-cache/f596fad8d2915707.txt (2,495 bytes, 35 lines with no
+#   newline after the last, sha256 f596fad8d2915707...0e34080f43). Amendment 1 is its lines 6 to 19 and
+#   amendment 2 its lines 21 to 26; line 20 between them is blank.
+# Before entry 90, fourteen read-only commands were run outside the helper, between 23:51 and 23:57, so that
+#   nothing was added to this log before PLAN.md was committed. In the order they ran; none changed a file:
+#    1. 'git status --short', 'git rev-parse' (branch and tip), 'ls -la' of S, 'cat' of the helper, its counter
+#       and its target, 'ls -lat' of ~/.claude/paste-cache.
+#    2. 'cat -n', 'wc', 'grep' (non-ASCII bytes, trailing spaces, carriage returns) and 'tail | xxd' of the
+#       cached ruling.
+#    3. 'wc -l', 'grep -n' (dated lines and amendments) and 'tail -c | xxd' of PLAN.md.
+#    4. 'sed -n' and 'tail' of this log, 'cut | head' of the scratch copy of its entries 1 to 10.
+#    5. 'git log -22', and 'git show --stat' of the commits whose message has the word amendment.
+#    6. 'git show 7bb53d6' (how the RV16 verdict was added after the brief 6 ruling).
+#    7. 'git show 86ddef5' (the stat, and the diffs of RESULTS_brief6.md and IMPLEMENTATION_NOTES_brief6.md).
+#    8. 'grep -n' of COMMANDS_brief6.log, twice, and 'date'.
+#    9. 'sed -n' of COMMANDS_brief6.log (the header and the closing notes of its continuation).
+#   10. python here-document: json.load of rv19_exact_p_six_landmarks.json; prints the top-level keys and values.
+#   11. python here-document: the same file; prints every field of test (b), of its double-precision repeat and
+#       of the verdicts.
+#   12. python here-document: json.load of rv18_pan_census_adjusted_genestd.json; prints its keys and values.
+#   13. 'grep -n' of the two test scripts (how they write JSON; where the identity and observed distances are
+#       defined), 'tail -c | xxd' and 'wc' of the two JSON files and the two scripts.
+#   14. 'sed -n' of rv19_exact_p_six_landmarks.py (lines 205-275, 296-336, 536-600, 655-668) and of
+#       rv18_pan_census_adjusted_genestd.py (lines 286-292).
+# READ analysis/redteam/revision/PLAN.md (lines 330-471)
+# READ analysis/redteam/revision/RESULTS_brief7.md (whole file, lines 1-582)
+# Entries 90 to 92 went through the helper into a scratch copy of this log (S/COMMANDS_brief7.pre2.log) and
+#   were added here straight after the commit of the amendments (f937032), so that PLAN.md was the only
+#   changed file at that commit.
+[90 23:57:58] git status --porcelain=v1 | wc -l && git rev-parse --short HEAD && date '+%Y-%m-%d %H:%M:%S %Z' && f=~/.claude/paste-cache/f596fad8d2915707.txt && ls -la "$f" && wc -lc "$f" && shasum -a 256 "$f" && grep -n '^2026-11-20\. Brief 7, amendment' "$f" | cut -c1-80 && wc -lc analysis/redteam/revision/PLAN.md && tail -c 60 analysis/redteam/revision/PLAN.md | xxd | tail -2
+# NOTE [90]: 0 status lines; aafebf1; 2026-11-20 23:57:58 EST; the two amendments start at lines 6 and 21 of the
+#   cached ruling; PLAN.md 471 lines / 30,533 bytes, ending in one newline.
+[91 23:58:03] f=~/.claude/paste-cache/f596fad8d2915707.txt && S="<S>" && wc -lc analysis/redteam/revision/PLAN.md && cp analysis/redteam/revision/PLAN.md "$S/PLAN_before_brief7_amendments.md" && { printf '\n'; sed -n '6,26p' "$f"; } >> analysis/redteam/revision/PLAN.md && wc -lc analysis/redteam/revision/PLAN.md && git diff --stat && git diff | grep -c '^-[^-]'; diff <(sed -n '6,26p' "$f") <(tail -n 21 analysis/redteam/revision/PLAN.md) && echo "BLOCK IDENTICAL TO THE RULING"; diff "$S/PLAN_before_brief7_amendments.md" <(head -n 471 analysis/redteam/revision/PLAN.md) && echo "EARLIER TEXT UNCHANGED"; git status --porcelain=v1; tail -n 24 analysis/redteam/revision/PLAN.md | cat -n | cut -c1-112
+# NOTE [91]: PLAN.md went from 471 lines / 30,533 bytes to 493 lines / 32,222 bytes; 22 insertions (one blank
+#   line and the 21 lines of the two amendments), 0 deletions; "BLOCK IDENTICAL TO THE RULING";
+#   "EARLIER TEXT UNCHANGED"; PLAN.md the only changed file.
+[92 23:58:07] git add analysis/redteam/revision/PLAN.md && git status --porcelain=v1 && git commit -q -m "Revision plan: brief 7, amendments 1 and 2" && git log --oneline -3 && git show --stat --format='%H%n%an%n%ad%n%s' HEAD | head -10
+# NOTE [92]: PLAN.md committed alone as f937032 at 23:58:07 -0500 ("Revision plan: brief 7, amendments 1 and 2").
+[93 23:58:47] .venv/bin/python -I -B - <<'PY'
+# Does json.load followed by json.dump(indent=1) + "\n" (as the two test scripts write) give the same bytes?
+import io, json, hashlib
+for name in ("rv19_exact_p_six_landmarks.json", "rv18_pan_census_adjusted_genestd.json"):
+    p = "analysis/redteam/revision/" + name
+    raw = open(p, "rb").read()
+    obj = json.loads(raw.decode("utf-8"))
+    buf = io.StringIO(); json.dump(obj, buf, indent=1); buf.write("\n")
+    again = buf.getvalue().encode("utf-8")
+    print(name, len(raw), "bytes; round trip identical:", again == raw, hashlib.sha256(raw).hexdigest()[:16],
+          "non-ASCII bytes:", sum(b > 127 for b in raw))
+PY
+[94 23:58:55] .venv/bin/python -I -B - <<'PY'
+import json
+j = json.load(open("analysis/redteam/revision/rv19_exact_p_six_landmarks.json"))
+b = j["tests"]["b_within_human_control"]
+print(json.dumps(b["gate"]["condition_2_stored_arrays_of_draws"], indent=1))
+print("stored == alignment distance:", b["gate"]["stored_observed_distance"] == b["observed"]["procrustes_align_distance"],
+      repr(b["gate"]["stored_observed_distance"]), repr(b["observed"]["procrustes_align_distance"]))
+print("line 459 observed:", repr(b["observed"]["permutation_test_observed_line_459"]),
+      "minus alignment distance:", b["observed"]["permutation_test_observed_line_459"] - b["observed"]["procrustes_align_distance"])
+print("d720[0]:", repr(b["distances_of_the_720_relabelings_in_itertools_order"][0]),
+      "min of the other 719:", min(b["distances_of_the_720_relabelings_in_itertools_order"][1:]))
+c = j["tests"]["c_scripts15"]["gate"]
+print("c_scripts15 gate keys:", list(c.keys()))
+print(json.dumps({k: v for k, v in c.items() if k != "condition_2_stored_arrays_of_draws"}, indent=1)[:1500])
+PY
+[95 23:59:50] sed -n '596,650p' analysis/redteam/revision/rv19_exact_p_six_landmarks.py; echo "-------- two_decimals / top of script"; grep -n 'def two_decimals' -A 12 analysis/redteam/revision/rv19_exact_p_six_landmarks.py | head -30; sed -n '1,60p' analysis/redteam/revision/rv19_exact_p_six_landmarks.py | cut -c1-200; date '+%Y-%m-%d %H:%M:%S %Z'
+[96 00:02:07] grep -n '^ALPHA\|^TOL\|^N_PERMUTATIONS\|def branch_obs_null\|return "obs/null is kept\|v\["rule_exact_p_and_obs_null"\]\|below = t\["exact"\]\|v\["rule_clears_its_null"\]\|"exact p is given")$' analysis/redteam/revision/rv19_exact_p_six_landmarks.py | cut -c1-150; ls analysis/redteam/revision | grep -i 'brief7\|rv1[789]\|l5' ; git status --porcelain=v1 --ignored analysis/redteam/revision | head
+[97 00:03:45] ls -la analysis/redteam/revision/__pycache__/ 2>&1 | head -20; git status --porcelain=v1 --ignored analysis/redteam/revision | head; git check-ignore -v analysis/redteam/revision/__pycache__/brief7_amendments_record.cpython-312.pyc
+[98 00:04:08] rm analysis/redteam/revision/__pycache__/brief7_amendments_record.cpython-312.pyc && rmdir analysis/redteam/revision/__pycache__ && git status --porcelain=v1 --ignored analysis/redteam/revision
+# NOTE [93]-[98]: read-only looks at the two JSON files and at the RV19 script before the recording script was
+#   written. [93]: reloading and rewriting each JSON with json.dump(indent=1) and a newline gives the same bytes
+#   (129,430 and 26,077 bytes; no non-ASCII byte). [94]: the stored distance of (b) equals this run's alignment
+#   distance exactly; RV9's stored array of 10,000 draws is 0 away from the enumerated distance of the same
+#   relabeling. [95]: 2026-11-20 23:59:50 EST; the entries from [96] on are of 2026-11-21.
+# NOTE: brief7_amendments_record.py was written with the file-write tool. Between [96] and [97] one python
+#   here-document outside the helper made three small replacements in it (joined() for an empty list; a number
+#   in words; PLAN.md read as UTF-8), followed by 'grep -n', 'awk' (long lines) and
+#   '.venv/bin/python -I -B -m py_compile' of the script. The compile check wrote
+#   analysis/redteam/revision/__pycache__/brief7_amendments_record.cpython-312.pyc (git-ignored). [97] shows it
+#   and [98] removes it and the folder, which held nothing else and did not exist before 00:03.
+[99 00:04:20] S="<S>"; R=analysis/redteam/revision; mkdir -p "$S/rec_test" && cp $R/brief7_amendments_record.py $R/PLAN.md $R/rv19_exact_p_six_landmarks.json $R/rv18_pan_census_adjusted_genestd.json "$S/rec_test/" && .venv/bin/python -I -B "$S/rec_test/brief7_amendments_record.py" rv19 && .venv/bin/python -I -B "$S/rec_test/brief7_amendments_record.py" rv18; echo "--- second call, same mode:"; .venv/bin/python -I -B "$S/rec_test/brief7_amendments_record.py" rv19; echo "exit $?"; echo "--- diff of the scratch copies against the files of record (lines removed / added):"; for f in rv19_exact_p_six_landmarks.json rv18_pan_census_adjusted_genestd.json; do diff $R/$f "$S/rec_test/$f" | grep -c '^<'; diff $R/$f "$S/rec_test/$f" | grep -c '^>'; diff $R/$f "$S/rec_test/$f" | grep '^<'; done; ls "$S/rec_test"; git status --porcelain=v1 --ignored $R
+[100 00:04:27] S="<S>"; .venv/bin/python -I -B - "$S/rec_test" <<'PY'
+import json, sys
+d = sys.argv[1]
+j = json.load(open(d + "/rv19_exact_p_six_landmarks.json"))
+print(json.dumps(j["verdicts"]["b_within_human_control"], indent=1))
+print(json.dumps(j["amendment_1"], indent=1))
+k = json.load(open(d + "/rv18_pan_census_adjusted_genestd.json"))
+print(json.dumps(k["amendment_2"], indent=1))
+PY
+[101 00:04:42] S="<S>"; R=analysis/redteam/revision; LC_ALL=C grep -c '[^ -~]' $R/brief7_amendments_record.py; awk 'length > 120 {n++} END {print n+0, "lines over 120 characters"}' $R/brief7_amendments_record.py; cp $R/brief7_amendments_record.py $R/rv18_pan_census_adjusted_genestd.json "$S/rec_test/" && .venv/bin/python -I -B "$S/rec_test/brief7_amendments_record.py" rv18 | sed -n '4p'; .venv/bin/python -I -B "$S/rec_test/brief7_amendments_record.py"; echo "exit $?" ; .venv/bin/python -I -B "$S/rec_test/brief7_amendments_record.py" nothing | head -3; ls $R/__pycache__ 2>&1 | head -2
+[102 00:04:54] S="<S>"; R=analysis/redteam/revision; awk 'length > 120 {n++} END {print n+0, "lines over 120 characters"}' $R/brief7_amendments_record.py; cp $R/brief7_amendments_record.py $R/rv19_exact_p_six_landmarks.json "$S/rec_test/" && .venv/bin/python -I -B "$S/rec_test/brief7_amendments_record.py" rv19 | sed -n '1,9p;11p' | cut -c1-160; shasum -a 256 $R/rv19_exact_p_six_landmarks.json $R/rv18_pan_census_adjusted_genestd.json $R/brief7_amendments_record.py | cut -c1-110; git status --porcelain=v1 --ignored $R; date '+%Y-%m-%d %H:%M:%S %Z'
+# NOTE [99]-[103]: dry runs of the recording script on copies in S/rec_test (the script, PLAN.md and the two JSON
+#   files); the files of record were not touched (sha256 0cedb2a9...baf9e330 and 7eaa3952...235e46bb, as at the first
+#   close). Between them the script was edited with the file-edit tool (wording of the RV18 verdict line; three long
+#   lines wrapped) and one 'awk' outside the helper printed its one line over 120 characters. This note was added
+#   before [103], the last dry run, which is logged after it.
+[103 00:05:07] S="<S>"; R=analysis/redteam/revision; awk 'length > 120 {n++} END {print n+0, "lines over 120 characters"}' $R/brief7_amendments_record.py; LC_ALL=C grep -c '[^ -~]' $R/brief7_amendments_record.py; cp $R/brief7_amendments_record.py $R/rv19_exact_p_six_landmarks.json $R/rv18_pan_census_adjusted_genestd.json "$S/rec_test/" && .venv/bin/python -I -B "$S/rec_test/brief7_amendments_record.py" rv19 | sed -n '9p;11p' | cut -c1-140 && .venv/bin/python -I -B "$S/rec_test/brief7_amendments_record.py" rv18 | sed -n '3,5p' | cut -c1-700
+[104 00:05:16] date '+%Y-%m-%d %H:%M:%S %Z'; .venv/bin/python -B analysis/redteam/revision/brief7_amendments_record.py rv19 && git diff --stat -- analysis/redteam/revision/rv19_exact_p_six_landmarks.json && git diff -- analysis/redteam/revision/rv19_exact_p_six_landmarks.json | grep '^-[^-]'; git status --porcelain=v1 --ignored analysis/redteam/revision
+[105 00:06:45] .venv/bin/python -I -B - <<'PY'
+# RV19 section of RESULTS_brief7.md completed after the ruling: amendment 1 quoted, the order of events, the gate
+# of (b) as amended, the rules applied to (b), and the verdict line of (b) taken from the JSON.
+import json
+from pathlib import Path
+R = Path("analysis/redteam/revision")
+p = R / "RESULTS_brief7.md"; s = p.read_text(encoding="utf-8")
+plan = (R / "PLAN.md").read_text(encoding="utf-8").split("\n")
+j = json.load(open(R / "rv19_exact_p_six_landmarks.json"))
+def rep(a, b):
+    global s
+    assert s.count(a) == 1, (a[:70], s.count(a)); s = s.replace(a, b)
+def quote(head):
+    i = [n for n, line in enumerate(plan) if line.startswith(head)]; assert len(i) == 1
+    out = []
+    for line in plan[i[0]:]:
+        if line == "": break
+        out.append("> " + line)
+    return "\n".join(out)
+
+# 1. header
+rep("""script here existed. Each section below quotes its rule from `PLAN.md`, gives the gate result and the numbers, and
+ends with one verdict line that names the branch of each rule.
+""", """script here existed. Amendment 1 (RV19) and amendment 2 (RV18) were committed alone as `f937032`, after the results
+of both tests were seen; no test was rerun after them. Each section below quotes its rule from `PLAN.md`, gives
+the gate result and the numbers, and ends with one verdict line that names the branch of each rule.
+""")
+
+# 2. opening of the RV19 section
+rep("""stored results of the runs on record; no cell is read and there is no network. Run time 4 s.
+
+**Test (b), the within-human control, stopped at its gate (stop point 2 of the brief): the first condition of the
+gate is not met, by 3.3e-07 against a tolerance of 1e-9. Its numbers are below; no branch is named for it. Tests
+(a), (c) and (d) pass. Test (c) was computed twice, as PLAN.md asks; the computation the paper prints passes, the
+other does not, and both give the same count.**
+""", """stored results of the runs on record; no cell is read and there is no network. Run time 4 s. After the ruling,
+`brief7_amendments_record.py rv19` added the gate of (b) as amended, and its verdict, to the JSON. It computes
+nothing: it compares values the JSON already held.
+
+**Test (b), the within-human control, stopped at its gate as registered (stop point 2 of the brief): the first
+condition is not met, by 3.3e-07 against a tolerance of 1e-9, because `scripts/15` computes in single precision.
+The adviser then replaced that condition, for a computation the deposited script makes in single precision, by
+amendment 1 to `PLAN.md`. Under it the gate of (b) is passed and the verdict names its branch. Nothing was rerun:
+every number below was computed before the amendment. Tests (a), (c) and (d) pass as registered. Test (c) was
+computed twice, as PLAN.md asks; the computation the paper prints passes, the other does not, and both give the
+same count. Amendment 1 keeps the branch of (c) as named from the first.**
+""")
+
+# 3. the rule: as registered, then amendment 1, then the order of events
+rep("""### Rule (quoted from PLAN.md)
+
+> Six landmarks have 720 relabelings.""", """### Rule (quoted from PLAN.md)
+
+As registered (`06585c4`):
+
+> Six landmarks have 720 relabelings.""")
+rep(""">   given. Nothing in this test compares a within-species value with a cross-species one.
+""", """>   given. Nothing in this test compares a within-species value with a cross-species one.
+
+Amendment 1 (`f937032`), written by the adviser after the results of this section were seen:
+
+""" + quote("2026-11-20. Brief 7, amendment 1 (RV19).") + """
+
+### What ran, in order
+
+1. RV19 ran once, under the gate as registered. Test (b) did not meet condition 1 and stopped there. It was
+   committed in that state (`f526059`), with its numbers and no branch named. The same run made the
+   double-precision repeat of (b), as an addition that no rule read at the time.
+2. The adviser replaced condition 1, for a computation the deposited script makes in single precision, by
+   amendment 1 (`f937032`), after these results were seen.
+3. Nothing was computed after the amendment. `brief7_amendments_record.py rv19` read the values of step 1 from the
+   JSON, compared them as conditions 1a, 1b and 2 ask, and added the result to the JSON under two new keys
+   (`amendment_1`, and `under_amendment_1` in the verdict of (b)). No value the test script wrote was changed.
+   This section was then completed with the gate of (b) as amended and its verdict.
+""")
+
+# 4. the gate as registered
+rep("""### Gate
+
+Tolerance 1e-9. Condition 1:""", """### Gate as registered
+
+Tolerance 1e-9. Condition 1:""")
+rep("""| regenerated draws 0; RV9's stored array 0 | **not met** (condition 1) |""",
+    """| regenerated draws 0; RV9's stored array 0 | **not met** (condition 1); passed under amendment 1, next subsection |""")
+rep("""  same arrangement agree to eight significant digits, not to 1e-9. The gate as registered cannot be met by this
+  script's arithmetic.
+""", """  same arrangement agree to eight significant digits, not to 1e-9. The gate as registered cannot be met by this
+  script's arithmetic. Amendment 1 replaces condition 1 for this computation (next subsection).
+""")
+rep("""  from the nearest of the 720: that run was made in single precision elsewhere, and RV9 had already recorded its
+  obs/null as 9.7e-07 away.
+""", """  from the nearest of the 720: that run was made in single precision elsewhere, and RV9 had already recorded its
+  obs/null as 9.7e-07 away. Amendment 1 leaves this computation as computed.
+
+### Gate of (b) under amendment 1: passed
+
+Evaluated from the values already computed; nothing was rerun. Each value is in the JSON block `amendment_1`, with
+the place it was copied from.
+
+| Condition | What it asks | Value | Holds |
+|---|---|---|---|
+| 1a | the stored observed distance is reproduced exactly | stored by RV9: 10.477477135956683; this run: 10.477477135956683; difference 0 | **yes** |
+| 1a | every stored draw equals the enumerated distance of the same relabeling | RV9's stored array, 10,000 draws: largest difference 0 | **yes** |
+| 1b | in double precision the identity relabeling is within 1e-9 of its observed distance | identity minus observed: −1.8e-15 | **yes** |
+| 1b | in double precision the count of relabelings at or below the observed one is the same | 1 in single precision, 1 in double precision | **yes** |
+| 2 | unchanged: every one of the script's 10,000 draws occurs among the 720 to 1e-9 | regenerated draws 0; RV9's stored array 0 | **yes** |
+
+- **1a, the observed distance.** `scripts/15` stores the distance that `procrustes_align` returns. In the run that
+  made the enumeration, that distance is RV9's stored one in every digit.
+- **1a, the draws.** RV9 stored the 10,000 draws of its run of `scripts/15`
+  (`data/revision/rv9/out_script15/null_a_hca_vs_tabula.npy`). Each equals the enumerated distance of the
+  relabeling drawn at its position. Also equal, though the condition does not ask for it: the draws regenerated
+  here, the null median (38.12773606430393) and the script's p (a count of 0 in both).
+- **1b reads the double-precision repeat,** the first addition below, which no rule read when the script ran. The
+  amendment reads two of its values: the identity relabeling minus the observed distance, and the count.
+- **1b, the count.** Both counts are the one PLAN.md registers for the exact p: the identity, which is the observed
+  arrangement, and every other relabeling at or below the observed distance. No other relabeling is within 0.6985
+  of the observed distance in either precision. In single precision the identity computed as a permuted distance
+  lies 3.3e-07 above the observed one, which is why condition 1 as registered failed; it is counted all the same,
+  as the registered method says ("the identity included").
+- **Exact p** is that count over 720: 1/720 = 0.0014. The reading rules then apply as written (below).
+""")
+
+# 5. exact values
+rep(""""Computed" marks a computation whose gate is not met; its values are given and no rule is applied to them.
+""", """"Computed" marks a computation whose gate is not met; its values are given and no rule is applied to them. Test
+(b) carried that mark until amendment 1; its gate is now passed.
+""")
+rep("""| (b) within-human control (computed) | 1 | 1/720 = 0.0014 | 0.6985 |""",
+    """| (b) within-human control (gate passed under amendment 1) | **1** | **1/720 = 0.0014** | 0.6985 |""")
+
+# 6. the rules applied
+rep("""changes it in the second decimal.** For the three gated tests:
+""", """changes it in the second decimal.** For the gated tests, (b) under amendment 1:
+""")
+rep("""| (a) Andrews | 0.65568 | 0.65532 | 0.66 and 0.66 | 0.65 and 0.65 | no |
+""", """| (a) Andrews | 0.65568 | 0.65532 | 0.66 and 0.66 | 0.65 and 0.65 | no |
+| (b) | 0.27480 | 0.27459 | 0.27 and 0.27 | 0.27 and 0.27 | no |
+""")
+rep("""digit). They agree in every test: no change. So obs/null stays as the deposited scripts define it. For (b) the
+computed pair is 0.27480 and 0.27459 (0.27 and 0.27).
+""", """digit). They agree in every test: no change. So obs/null stays as the deposited scripts define it.
+""")
+rep("""**(c) and (d).** Exact p 0.0028 and 0.0083, both below 0.05: each is said to clear its null, and the exact p is
+given. **(b)** is stopped; its computed p is 0.0014.
+""", """**(b), (c) and (d).** Exact p 0.0014, 0.0028 and 0.0083, all below 0.05: each is said to clear its null, and the
+exact p is given. For (b) this rests on the gate as amended.
+""")
+
+# 7. the subsection written at the stop
+rep("""### The stopped test (b): what a ruling would decide
+
+The gate's first condition fails by 3.3e-07 for a reason that lies in `scripts/15`, not in the enumeration. Two
+ways to settle it, with the numbers each gives:
+""", """### Test (b) at the stop: what the ruling had to decide
+
+This subsection is as it stood at the stop, with the ruling added at its end. The gate's first condition as
+registered fails by 3.3e-07 for a reason that lies in `scripts/15`, not in the enumeration. Two ways to settle it,
+with the numbers each gives:
+""")
+rep("""Nothing was decided here; the branch for (b) waits for the adviser.
+""", """Nothing was decided here. The adviser ruled by amendment 1: condition 1 is replaced by 1a, which the computation
+of the first row meets, and 1b, which that of the second row meets; the exact p is the count the two share, over
+720.
+""")
+
+# 8. additions and facts
+rep("""### Additions (no rule reads them)
+
+""", """### Additions (no rule as registered reads them)
+
+Amendment 1 now reads two values of the first addition, for (b): the identity relabeling minus the observed
+distance, and the count (condition 1b, above).
+
+""")
+rep("""   T cells. (b), computed: the smallest.""", """   T cells. (b): the smallest.""")
+rep("""(b) 1.0e-04 against a computed 0.0014;""", """(b) 1.0e-04 against 0.0014;""")
+
+# 9. verdict lines: (b) from the JSON, (c) with one sentence added
+line = j["verdicts"]["b_within_human_control"]["under_amendment_1"]["verdict_line"]
+md = line
+for a, b in (("(PLAN.md, commit f937032)", "(`PLAN.md`, commit `f937032`)"), ("scripts/15", "`scripts/15`")):
+    assert md.count(a) == 1, a; md = md.replace(a, b)
+old_b = [l for l in s.split("\n") if l.startswith("**RV19 (b), within-human control: gate not met.")]
+assert len(old_b) == 1
+rep(old_b[0], "**" + md + "**")
+old_c = [l for l in s.split("\n") if l.startswith("**RV19 (c), Tabula Sapiens against Tabula Muris Senis:")]
+assert len(old_c) == 1 and old_c[0].endswith("and the exact p is given.**")
+rep(old_c[0], old_c[0][:-2] + " Amendment 1 (`f937032`) keeps this branch; the `scripts/15` computation stays as computed.**")
+p.write_text(s, encoding="utf-8")
+
+# checks: every quoted line is a line of PLAN.md; the verdict line of (b) is the JSON's
+quoted = [l[2:] for l in s.split("\n") if l.startswith("> ")]
+print("quoted lines:", len(quoted), "of which lines of PLAN.md:", sum(q in plan for q in quoted))
+got = [l for l in s.split("\n") if l.startswith("**RV19 (b),")]
+print("verdict line of (b) equals the JSON's once ** and ` are removed:",
+      len(got) == 1 and got[0].replace("**", "").replace("`", "") == line)
+print("lines:", len(s.split("\n")) - 1, "; '@@' left:", s.count("@@"))
+PY
+git diff --stat -- analysis/redteam/revision/RESULTS_brief7.md
+[106 00:06:50] git diff -U0 -- analysis/redteam/revision/RESULTS_brief7.md | grep -v '^@@\|^diff\|^index\|^---\|^+++' | cut -c1-330
+[107 00:06:59] git add analysis/redteam/revision/brief7_amendments_record.py analysis/redteam/revision/rv19_exact_p_six_landmarks.json analysis/redteam/revision/RESULTS_brief7.md && git status --porcelain=v1 && git commit -q -m "Revision RV19 (b): gate passed under amendment 1 (1a, 1b and 2 evaluated from the stored values); exact p 1/720 = 0.0014, clears its null; nothing rerun" && git log --oneline -3 && git show --stat --format='%h %ad' HEAD | head -8
+# NOTE [104]-[107]: amendment 1 recorded in the RV19 JSON at 00:05:16 (97 insertions; the two lines removed are the
+#   ones that gain a comma), the RV19 section completed (57 quoted lines, all lines of PLAN.md; the verdict line of
+#   (b) is the JSON's), and both committed with the recording script as b92f65d.
+[108 00:07:22] date '+%Y-%m-%d %H:%M:%S %Z'; .venv/bin/python -B analysis/redteam/revision/brief7_amendments_record.py rv18 && git diff --stat -- analysis/redteam/revision/rv18_pan_census_adjusted_genestd.json && git diff -- analysis/redteam/revision/rv18_pan_census_adjusted_genestd.json | grep '^-[^-]'; git status --porcelain=v1 --ignored analysis/redteam/revision
+[109 00:07:41] .venv/bin/python -I -B - <<'PY'
+# RV18 section of RESULTS_brief7.md after the ruling: amendment 2 quoted, reading A marked as the reported value,
+# and the verdict line taken from the JSON.
+import json
+from pathlib import Path
+R = Path("analysis/redteam/revision")
+p = R / "RESULTS_brief7.md"; s = p.read_text(encoding="utf-8")
+plan = (R / "PLAN.md").read_text(encoding="utf-8").split("\n")
+j = json.load(open(R / "rv18_pan_census_adjusted_genestd.json"))
+def rep(a, b):
+    global s
+    assert s.count(a) == 1, (a[:70], s.count(a)); s = s.replace(a, b)
+def quote(head):
+    i = [n for n, line in enumerate(plan) if line.startswith(head)]; assert len(i) == 1
+    out = []
+    for line in plan[i[0]:]:
+        if line == "": break
+        out.append("> " + line)
+    return "\n".join(out)
+
+# 1. opening
+rep("""pan-Census centroids of RV10, the two primary centroid tables, V3's stored result and the cell counts on record;
+no network. Run time 1 s.
+""", """pan-Census centroids of RV10, the two primary centroid tables, V3's stored result and the cell counts on record;
+no network. Run time 1 s. After the ruling, `brief7_amendments_record.py rv18` added the reported reading to the
+JSON (key `amendment_2`). It computes nothing.
+""")
+rep("""readings (0.327 and 0.372, both with an interval that includes zero); which one the manuscript gives is a question
+for the adviser.**
+""", """readings (0.327 and 0.372, both with an interval that includes zero). Which one the manuscript gives was a
+question for the adviser. Amendment 2 to `PLAN.md` answers it: reading A, V3's covariate table as it is, so the
+value reported for the pan-Census pair is +0.327 [−0.178, +0.696]. Nothing was rerun.**
+""")
+
+# 2. the rule: as registered, then amendment 2
+rep("""### Rule (quoted from PLAN.md)
+
+> Data. The corrected pan-Census centroids of RV10 and the primary pair on the same 22 types and""",
+    """### Rule (quoted from PLAN.md)
+
+As registered (`06585c4`):
+
+> Data. The corrected pan-Census centroids of RV10 and the primary pair on the same 22 types and""")
+rep("""> counts if its adjusted interval excludes zero. No other wording follows from this test.
+""", """> counts if its adjusted interval excludes zero. No other wording follows from this test.
+
+Amendment 2 (`f937032`), written by the adviser after both adjusted values were seen:
+
+""" + quote("2026-11-20. Brief 7, amendment 2 (RV18).") + """
+""")
+
+# 3. the two readings
+rep("""two cannot both be taken literally for the cell-count covariate, so both readings were computed; they were fixed
+in the script before any value was seen.
+""", """two cannot both be taken literally for the cell-count covariate, so both readings were computed; they were fixed
+in the script before any value was seen. Amendment 2 settles it: the method line governs, which is reading A.
+""")
+rep("""- **Reading A:** V3's covariate table as it is. RV10's cell counts are not used.
+- **Reading B:** the same two specificity norms,""", """- **Reading A (the reading amendment 2 fixes):** V3's covariate table as it is. RV10's cell counts are not used.
+- **Reading B (kept here; not reported as the adjusted value):** the same two specificity norms,""")
+
+# 4. values
+rep("""| pan-Census, reading A: V3's covariates as they are | 22 |""",
+    """| pan-Census, reading A: V3's covariates as they are. **Reported (amendment 2)** | 22 |""")
+rep("""| pan-Census, reading B: the smaller of the four cell counts | 22 |""",
+    """| pan-Census, reading B: the smaller of the four cell counts. Not reported as the adjusted value | 22 |""")
+rep("""Sun2023 and CellHint count, PanSci and pan-Census do not, so **k = 2** under either reading.
+""", """Sun2023 and CellHint count, PanSci and pan-Census do not, so **k = 2** under either reading. With amendment 2 the
+adjusted values of the four pairs are +0.668 [+0.114, +0.905], +0.038 [−0.550, +0.601], +0.761 [+0.296, +0.934]
+and, for pan-Census, +0.327 [−0.178, +0.696].
+""")
+
+# 5. the variants
+rep("""   not V3's adjustment, and no rule reads it. It is listed because the count would be 3 of 4 under it.
+""", """   not V3's adjustment, and no rule reads it. It is listed because the count would be 3 of 4 under it. Amendment 2
+   keeps the three variants in this file and reports none of them as the adjusted value.
+""")
+
+# 6. verdict line, from the JSON
+line = j["amendment_2"]["verdict_line"]
+md = line
+for a, b in (("(PLAN.md, commit f937032)", "(`PLAN.md`, commit `f937032`)"), ("[-0.178,", "[−0.178,"), ("[-0.128,", "[−0.128,")):
+    assert md.count(a) == 1, a; md = md.replace(a, b)
+assert "-0." not in md
+old = [l for l in s.split("\n") if l.startswith("**RV18: gate passed (the same function returns")]
+assert len(old) == 1
+rep(old[0], "**" + md + "**")
+p.write_text(s, encoding="utf-8")
+
+# checks
+quoted = [l[2:] for l in s.split("\n") if l.startswith("> ")]
+print("quoted lines:", len(quoted), "of which lines of PLAN.md:", sum(q in plan for q in quoted))
+got = [l for l in s.split("\n") if l.startswith("**RV18:")]
+print("verdict line of RV18 equals the JSON's once **, ` are removed and the minus sign is ASCII:",
+      len(got) == 1 and got[0].replace("**", "").replace("`", "").replace("−", "-") == line)
+a = j["amendment_2"]["reported_for_the_pan_census_pair"]
+print("reported:", a["adjusted_rounded"], a["adjusted_ci95_rounded"], "n", a["n"], "| k", j["amendment_2"]["k"])
+print("lines:", len(s.split("\n")) - 1)
+PY
+git diff -U0 -- analysis/redteam/revision/RESULTS_brief7.md | grep -v '^@@\|^diff\|^index\|^---\|^+++' | cut -c1-420
+# NOTE [108]-[109]: amendment 2 recorded in the RV18 JSON (64 insertions; the one line removed is the last line
+#   of the old file, which gains a comma) and the RV18 section updated. After [109] one bullet of that section
+#   (reading B) was rewrapped with the file-edit tool; no word changed.
+[110 00:07:52] awk 'length > 118 && !/^\|/ && !/^\*\*RV1/ {print FILENAME": "FNR": "length}' analysis/redteam/revision/RESULTS_brief7.md; git add analysis/redteam/revision/rv18_pan_census_adjusted_genestd.json analysis/redteam/revision/RESULTS_brief7.md && git status --porcelain=v1 && git commit -q -m "Revision RV18: reading A recorded as the value reported for the pan-Census pair under amendment 2 (+0.327 [-0.178, +0.696]); k = 2 of 4 unchanged; nothing rerun" && git log --oneline -4 && git show --stat --format='%h %ad' HEAD | head -7
+[111 00:08:15] date '+%Y-%m-%d %H:%M:%S %Z'; .venv/bin/python -m pytest 2>&1 | tail -1; .venv/bin/python reproduce/validate.py 2>&1 | grep -E "passed \|"; md5sum -c reproduce/MANUSCRIPT_MD5 2>&1 | grep -c OK; echo "files changed outside analysis/redteam/revision since 86ddef5 (committed):"; git diff --name-only 86ddef5 HEAD -- . ':!analysis/redteam/revision' | wc -l; echo "working-tree changes outside it:"; git status --porcelain=v1 --untracked-files=all -- . ':!analysis/redteam/revision' | wc -l; echo "PLAN.md deletions since 86ddef5:"; git diff 86ddef5 HEAD -- analysis/redteam/revision/PLAN.md | grep -c '^-[^-]'; git diff --stat 86ddef5 HEAD -- analysis/redteam/revision/PLAN.md | tail -1; echo "existing tracked files modified since 86ddef5 (other than PLAN.md):"; git diff --name-status 86ddef5 HEAD | grep -v '^A' ; echo "files changed since the first close (aafebf1):"; git diff --stat aafebf1 HEAD | cat; git status --porcelain=v1 --ignored analysis/redteam/revision; git branch --format='%(refname:short) %(objectname:short)'; grep -c '^> ' analysis/redteam/revision/RESULTS_brief7.md analysis/redteam/revision/LOOKUPS_brief7.md
+# NOTE [110]: the RV18 JSON and section committed as 1ed3d7b.
+# NOTE [111]: checks after the ruling's changes. 2026-11-21 00:08:15 EST; '195 passed in 2.87s';
+#   '232/232 passed | 0 failed | 0 errors'; 3 of 3 OK; 0 files changed outside analysis/redteam/revision since
+#   86ddef5; PLAN.md 88 insertions, 0 deletions; since the first close (aafebf1) five files changed, all in
+#   analysis/redteam/revision; 63 and 9 quoted lines.
+[112 00:09:16] .venv/bin/python -I -B - <<'PY'
+# Closing section of RESULTS_brief7.md brought up to date after the ruling.
+from pathlib import Path
+p = Path("analysis/redteam/revision/RESULTS_brief7.md"); s = p.read_text(encoding="utf-8")
+def rep(a, b):
+    global s
+    assert s.count(a) == 1, (a[:70], s.count(a)); s = s.replace(a, b)
+
+rep("""| **not met**: condition 1 fails by 3.3e-07 (single precision); condition 2 met | computed: 1 of 720, p = 0.0014 (stored 1.0e-04); obs/null 0.275 either way | **stopped; no branch named** |""",
+    """| as registered **not met** (condition 1, by 3.3e-07; single precision); **passed under amendment 1** (1a, 1b and 2 hold) | 1 of 720, **exact p = 0.0014** (stored 1.0e-04); obs/null 0.275 either way | The exact p is reported; obs/null stays as the script defines it. Exact p below 0.05: said to clear its null |""")
+rep("""| From the gated computation: the exact p is reported; obs/null stays. Exact p below 0.05: said to clear its null |""",
+    """| From the gated computation: the exact p is reported; obs/null stays. Exact p below 0.05: said to clear its null. Amendment 1 keeps this branch |""")
+rep("""adjusted **+0.327 [−0.178, +0.696]** (V3's covariates) or **+0.372 [−0.128, +0.721]** (smaller of the four cell counts) | **k = 2 of 4** under both readings. Which of the two values is given for pan-Census is for the adviser to say |""",
+    """adjusted **+0.327 [−0.178, +0.696]** (reading A, V3's covariates as they are: the value reported, by amendment 2); reading B, +0.372 [−0.128, +0.721] (smaller of the four cell counts), is kept and not reported as the adjusted value | **k = 2 of 4**, under either reading |""")
+
+rep("""**Stopped: RV19 (b).** Its gate cannot be met by `scripts/15`'s own arithmetic: in RV9's run of that script the 12
+identity draws are 3.3e-07 above the observed distance, because the script computes in single precision. The
+numbers were computed and are in this file and in the JSON; no branch is named. A ruling would choose between the
+single-precision computation as the script makes it and the same computation in double precision; both give 1 of
+720.
+""", """**RV19 (b) stopped and has been ruled.** As registered its gate cannot be met by `scripts/15`'s own arithmetic: in
+RV9's run of that script the 12 identity draws are 3.3e-07 above the observed distance, because the script
+computes in single precision. The test was first committed with its numbers and no branch named (`f526059`). The
+adviser's amendment 1 to `PLAN.md` (`f937032`, committed alone with amendment 2) replaces condition 1 for such a
+computation by 1a and 1b. Both hold on the values already computed, and so does condition 2: the gate is passed,
+the exact p is 1/720 = 0.0014, and the control is said to clear its null. Nothing was rerun. The RV19 section and
+its JSON were completed with the gate as amended and the verdict (`b92f65d`).
+""")
+rep("""**Two questions that stop nothing.** RV19 (c): whether the branch may be named from the computation that passes
+the gate while the second computation PLAN.md asks for does not (both give 2 of 720). RV18: which of the two
+adjusted values is given for the pan-Census pair (the count is 2 of 4 under both).
+""", """**Two questions that stopped nothing, both answered by the amendments.** RV19 (c): whether the branch may be named
+from the computation that passes the gate while the second computation PLAN.md asks for does not (both give 2 of
+720). Amendment 1: the branch stays the one named from the `scripts/04` computation, and the `scripts/15`
+computation stays as computed. RV18: which of the two adjusted values is given for the pan-Census pair (the count
+is 2 of 4 under both). Amendment 2: reading A, +0.327 [−0.178, +0.696]; recorded in the RV18 section and its JSON
+(`1ed3d7b`).
+
+No computed value changed after the ruling. No zip was rebuilt, as the ruling asks for none unless a value
+changes; the zip in `~/Downloads` is that of the first close and does not hold the changes listed here.
+""")
+rep("""**Checks after the last change.** Run when every file but this section, the notes and the command log was final:
+`195 passed in 1.71s` (pytest) and `232/232 passed | 0 failed | 0 errors` (`reproduce/validate.py`), the same as
+before the first change (`195 passed in 2.31s`, `232/232`). `md5sum -c reproduce/MANUSCRIPT_MD5`: 3 of 3 OK.
+`git diff 86ddef5` outside `analysis/redteam/revision/`: no file changed; within it no existing file changed but
+`PLAN.md`, which has 66 insertions and no deletion. Every quoted line in this file (43) and in
+`LOOKUPS_brief7.md` (9) is a line of `PLAN.md`.
+""", """**Checks after the last change.** Run after the ruling, when every file but this section, the notes and the command
+log was final: `195 passed in 2.87s` (pytest) and `232/232 passed | 0 failed | 0 errors`
+(`reproduce/validate.py`). They are the same as before the first change (`195 passed in 2.31s`, `232/232`) and as
+at the first close of the session, before the ruling (`195 passed in 1.71s`, `232/232`).
+`md5sum -c reproduce/MANUSCRIPT_MD5`: 3 of 3 OK. `git diff 86ddef5` outside `analysis/redteam/revision/`: no file
+changed; within it no existing file changed but `PLAN.md`, which has 88 insertions (the brief 7 block, 66; the two
+amendments, 22) and no deletion. After the ruling no test script changed and no test was rerun; the two JSON files
+gained the keys named in their sections and lost nothing (`brief7_amendments_record.py`). Every quoted line in
+this file (63) and in `LOOKUPS_brief7.md` (9) is a line of `PLAN.md`, and the verdict lines of RV19 (b) and RV18
+are those of the two JSON files.
+""")
+rep("""| the commit that adds this section | `IMPLEMENTATION_NOTES_brief7.md`, `COMMANDS_brief7.log`, this section |
+""", """| `aafebf1` | `IMPLEMENTATION_NOTES_brief7.md`, `COMMANDS_brief7.log`, this section as it stood with RV19 (b) stopped |
+| `f937032` | `PLAN.md` with amendments 1 (RV19) and 2 (RV18), alone |
+| `b92f65d` | RV19 (b): `brief7_amendments_record.py`; the gate as amended and the verdict, in the JSON and in the results section. No test script changed |
+| `1ed3d7b` | RV18: reading A recorded as the reported value, in the JSON and in the results section |
+| the commit that adds these lines | this section, `IMPLEMENTATION_NOTES_brief7.md` and `COMMANDS_brief7.log`, after the ruling |
+""")
+p.write_text(s, encoding="utf-8")
+print("lines:", len(s.split("\n")) - 1)
+PY
+sed -n '/^## Summary, closing checks and commits/,$p' analysis/redteam/revision/RESULTS_brief7.md | cut -c1-260
+[113 00:11:22] R=analysis/redteam/revision; echo "--- phrases that would still call (b) or RV18 open:"; grep -n -i 'no branch is named\|waits for the adviser\|for the adviser to say\|is stopped\|stopped; no branch\|a ruling would\|question for the adviser\|needs a ruling' $R/RESULTS_brief7.md $R/IMPLEMENTATION_NOTES_brief7.md $R/LOOKUPS_brief7.md | cut -c1-230; echo "--- checks of the results file against its sources:"; .venv/bin/python -I -B - <<'PY'
+import json, re
+from pathlib import Path
+R = Path("analysis/redteam/revision")
+s = (R / "RESULTS_brief7.md").read_text(encoding="utf-8")
+notes = (R / "IMPLEMENTATION_NOTES_brief7.md").read_text(encoding="utf-8")
+plan = (R / "PLAN.md").read_text(encoding="utf-8").split("\n")
+j19 = json.load(open(R / "rv19_exact_p_six_landmarks.json")); j18 = json.load(open(R / "rv18_pan_census_adjusted_genestd.json"))
+quoted = [l[2:] for l in s.split("\n") if l.startswith("> ")]
+print("quoted lines in RESULTS:", len(quoted), "; lines of PLAN.md:", sum(q in plan for q in quoted))
+norm = lambda l: l.replace("**", "").replace("`", "").replace("−", "-")
+vb = [l for l in s.split("\n") if l.startswith("**RV19 (b),")]; v18 = [l for l in s.split("\n") if l.startswith("**RV18:")]
+print("verdict line RV19 (b) = JSON:", len(vb) == 1 and norm(vb[0]) == j19["verdicts"]["b_within_human_control"]["under_amendment_1"]["verdict_line"])
+print("verdict line RV18 = JSON:", len(v18) == 1 and norm(v18[0]) == j18["amendment_2"]["verdict_line"])
+a1 = j19["amendment_1"]; t = j19["tests"]["b_within_human_control"]
+print("amendment text in the two JSON files = PLAN.md:", all(l in plan for l in a1["amendment_as_in_PLAN_md"] + j18["amendment_2"]["amendment_as_in_PLAN_md"]),
+      len(a1["amendment_as_in_PLAN_md"]), len(j18["amendment_2"]["amendment_as_in_PLAN_md"]))
+facts = {
+ "stored distance": repr(a1["condition_1a"]["stored_observed_distance"]),
+ "null median": repr(t["gate"]["supporting_check_stored_null_median"]["stored"]),
+ "identity minus observed, double": f"{a1['condition_1b']['identity_relabeling_minus_observed_in_double_precision']:.1e}".replace("-1.8", "−1.8"),
+ "gap single": f"{a1['condition_1b']['gap_to_the_nearest_other_relabeling']['single_precision']:.4f}",
+ "gap double": f"{a1['condition_1b']['gap_to_the_nearest_other_relabeling']['double_precision']:.4f}",
+ "obs/null stored 5dp": f"{t['reading_rule_obs_null']['stored']['value']:.5f}",
+ "obs/null exact 5dp": f"{t['reading_rule_obs_null']['against_the_exact_median']['value']:.5f}",
+ "condition 1 difference": f"{t['gate']['condition_1_abs_difference']:.1e}",
+ "exact p": f"{a1['exact_p']:.4f}",
+}
+for k, v in facts.items():
+    print(f"  {k}: {v} | in RESULTS: {s.count(v)} | in notes: {notes.count(v)}")
+print("gate flags:", a1["condition_1a"]["passed"], a1["condition_1b"]["passed"], a1["condition_2_unchanged"]["passed"], a1["gate_passed"])
+print("commit ids named in RESULTS:", sorted(set(re.findall(r"`([0-9a-f]{7})`", s))))
+print("commit ids named in notes:", sorted(set(re.findall(r"`([0-9a-f]{7})`", notes))))
+print("'@@' left:", s.count("@@"), notes.count("@@"))
+PY
+git log --format=%h -12 | tr '\n' ' '; echo; git status --porcelain=v1 --ignored analysis/redteam/revision
+# NOTE [112]: the closing section of RESULTS_brief7.md brought up to date (three rows of the summary table, the
+#   paragraphs on the stop and on the two questions, one sentence on the zip, the checks, five rows of the commit
+#   table).
+# NOTE [113]: no phrase left that calls RV19 (b) or RV18 open, other than two that carry their answer; 63 quoted
+#   lines, all lines of PLAN.md; both verdict lines equal the JSON's; the amendment text in the two JSON files is
+#   PLAN.md's; every commit id named in the results file and in the notes is in 'git log'.
+# NOTE: after the ruling, files written or changed with the session's file tools (not shell commands):
+#   brief7_amendments_record.py (written; three later edits, all before it ran on the files of record); two NOTE
+#   lines of this log corrected; one bullet of RESULTS_brief7.md rewrapped; IMPLEMENTATION_NOTES_brief7.md (the
+#   opening, items 1 to 3 with their answers, the new item 4, rules 1 to 3, one RV19 bullet, the log, the zip, the
+#   scratch folder and the memory folder); and, in the session tool's memory folder, the note
+#   revision-stop-point-questions.md with its line in MEMORY.md.
+# READ analysis/redteam/revision/IMPLEMENTATION_NOTES_brief7.md (whole file, then lines 1-112 after the edits)
+# READ ~/.claude/projects/-Users-raxraja-cellwarpnext-cellwarp/memory/revision-stop-point-questions.md
+# NOTE: shell commands after the ruling that did not go through the helper, besides the fourteen looks listed in
+#   the continuation header and those named in the NOTE lines above: 'echo ... > S/runlog.target' twice (to the
+#   scratch copy before entry 90, back to this file after entry 92) with ': > S/COMMANDS_brief7.pre2.log'; 'wc',
+#   'cut', 'cat' and 'tail' looks at the scratch copy, the helper's counter and this log; 'cp' of this log and of
+#   RESULTS_brief7.md to S as they stood at the first close; the 'cat >>' here-documents that wrote the
+#   continuation header, the NOTE lines and these closing lines; 'grep -n' and 'sed -n' looks at this log and at
+#   the closing section of RESULTS_brief7.md; one 'cat' of the memory index; the here-documents that wrote
+#   S/cmdD.sh and S/cmdE.sh and an 'echo 115 > S/runlog.count'; one python here-document that moved the note on
+#   entries 104 to 107 up to its place after entry 107 and added this clause; and, after entry 115, the write of
+#   the send-back text to S and 'open -R' on it.
+# NOTE: no git command was run in ~/cellwarp or in the basal-ganglia repository after the ruling, and neither was
+#   read. No push, no tag, no rebase. No test was rerun; no zip was built.
+# NOTE: entries 114 and 115 are the last commands of the continuation. They were written here before they were
+#   run (the time is the time of writing), so that the committed log already contains them. They were run with
+#   'bash S/cmdD.sh' and 'bash S/cmdE.sh', which hold exactly the text below. The output of entry 115 (the two
+#   checks after the last commit) is given in the chat send-back: this file is committed by entry 114.
+[114 00:12:21] cd /Users/raxraja/cellwarpnext/cellwarp && git add analysis/redteam/revision/RESULTS_brief7.md analysis/redteam/revision/IMPLEMENTATION_NOTES_brief7.md analysis/redteam/revision/COMMANDS_brief7.log && git status --porcelain=v1 && git commit -q -m "Revision brief 7: closing section, notes and command log after the ruling" && git log --oneline -6
+[115 00:12:21] cd /Users/raxraja/cellwarpnext/cellwarp && date '+%Y-%m-%d %H:%M:%S %Z'; .venv/bin/python -m pytest 2>&1 | tail -1; .venv/bin/python reproduce/validate.py 2>&1 | grep -E "passed \|"; md5sum -c reproduce/MANUSCRIPT_MD5 2>&1 | grep -c OK; git status --porcelain=v1 --ignored analysis/redteam/revision; git status --porcelain=v1 | wc -l; git status -sb | head -1; git log --oneline -6; git branch --format='%(refname:short) %(objectname:short)'; git ls-files analysis/redteam/revision | wc -l; git diff --name-only 86ddef5 HEAD -- . ':!analysis/redteam/revision' | wc -l; git diff --stat aafebf1 HEAD | tail -1; shasum -a 256 ~/Downloads/revision_brief7_for_adviser.zip

@@ -630,32 +630,44 @@ The pan-Census column, deposited and corrected:
 | Item | Gate | Result | Branch of the rule |
 |---|---|---|---|
 | RV19 (a), Andrews | passed | 16 of 720, **exact p = 0.0222** (stored 0.0242); obs/null 0.656 as the script defines it, 0.655 against the exact median | The exact p is reported; obs/null stays as the script defines it. Exact p below 0.05: "significant before correction only" stays |
-| RV19 (b), within-human control | **not met**: condition 1 fails by 3.3e-07 (single precision); condition 2 met | computed: 1 of 720, p = 0.0014 (stored 1.0e-04); obs/null 0.275 either way | **stopped; no branch named** |
-| RV19 (c), Tabula Sapiens against Tabula Muris Senis | passed for the computation `scripts/09` uses; not met for the `scripts/15` computation (2.4e-08; 3.5e-05 against the deposit) | 2 of 720 in both, **exact p = 0.0028** (paper 0.0035, record 0.0023); obs/null 0.317, 0.316 against the exact median | From the gated computation: the exact p is reported; obs/null stays. Exact p below 0.05: said to clear its null |
+| RV19 (b), within-human control | as registered **not met** (condition 1, by 3.3e-07; single precision); **passed under amendment 1** (1a, 1b and 2 hold) | 1 of 720, **exact p = 0.0014** (stored 1.0e-04); obs/null 0.275 either way | The exact p is reported; obs/null stays as the script defines it. Exact p below 0.05: said to clear its null |
+| RV19 (c), Tabula Sapiens against Tabula Muris Senis | passed for the computation `scripts/09` uses; not met for the `scripts/15` computation (2.4e-08; 3.5e-05 against the deposit) | 2 of 720 in both, **exact p = 0.0028** (paper 0.0035, record 0.0023); obs/null 0.317, 0.316 against the exact median | From the gated computation: the exact p is reported; obs/null stays. Exact p below 0.05: said to clear its null. Amendment 1 keeps this branch |
 | RV19 (d), S4 Fig control | passed | 6 of 720, **exact p = 0.0083** (stored 0.0088); obs/null 0.607 either way | The exact p is reported; obs/null stays. Exact p below 0.05: said to clear its null |
-| RV18, pan-Census after adjustment | passed (V3's 0.668, 0.038, 0.761 and their intervals returned) | unadjusted +0.631 [+0.260, +0.839]; adjusted **+0.327 [−0.178, +0.696]** (V3's covariates) or **+0.372 [−0.128, +0.721]** (smaller of the four cell counts) | **k = 2 of 4** under both readings. Which of the two values is given for pan-Census is for the adviser to say |
+| RV18, pan-Census after adjustment | passed (V3's 0.668, 0.038, 0.761 and their intervals returned) | unadjusted +0.631 [+0.260, +0.839]; adjusted **+0.327 [−0.178, +0.696]** (reading A, V3's covariates as they are: the value reported, by amendment 2); reading B, +0.372 [−0.128, +0.721] (smaller of the four cell counts), is kept and not reported as the adjusted value | **k = 2 of 4**, under either reading |
 | RV17, variance components | passed (245 and 34 stored values, largest difference 0) | ICC **0.000 [0.000, 0.087]** (old [0.000, 0.112]); W = 0.103, p = 0.92 (old 0.124, 0.85); top-set overlap p = 0.89 (old 0.51); consensus no better than the median single atlas in 4 of 5 (old 4 of 5) | First: the ICC rounds to 0.00, the sentence stays. The new values replace the old |
 | L5(a) (in `LOOKUPS_brief7.md`) | none | no dataset of the 15 in a Tabula collection; no donor identifier shared with the primary cells; all 83,083 used cells normal | "Share neither original atlas" stays; the disease clause does not apply |
 
-**Stopped: RV19 (b).** Its gate cannot be met by `scripts/15`'s own arithmetic: in RV9's run of that script the 12
-identity draws are 3.3e-07 above the observed distance, because the script computes in single precision. The
-numbers were computed and are in this file and in the JSON; no branch is named. A ruling would choose between the
-single-precision computation as the script makes it and the same computation in double precision; both give 1 of
-720.
+**RV19 (b) stopped and has been ruled.** As registered its gate cannot be met by `scripts/15`'s own arithmetic: in
+RV9's run of that script the 12 identity draws are 3.3e-07 above the observed distance, because the script
+computes in single precision. The test was first committed with its numbers and no branch named (`f526059`). The
+adviser's amendment 1 to `PLAN.md` (`f937032`, committed alone with amendment 2) replaces condition 1 for such a
+computation by 1a and 1b. Both hold on the values already computed, and so does condition 2: the gate is passed,
+the exact p is 1/720 = 0.0014, and the control is said to clear its null. Nothing was rerun. The RV19 section and
+its JSON were completed with the gate as amended and the verdict (`b92f65d`).
 
-**Two questions that stop nothing.** RV19 (c): whether the branch may be named from the computation that passes
-the gate while the second computation PLAN.md asks for does not (both give 2 of 720). RV18: which of the two
-adjusted values is given for the pan-Census pair (the count is 2 of 4 under both).
+**Two questions that stopped nothing, both answered by the amendments.** RV19 (c): whether the branch may be named
+from the computation that passes the gate while the second computation PLAN.md asks for does not (both give 2 of
+720). Amendment 1: the branch stays the one named from the `scripts/04` computation, and the `scripts/15`
+computation stays as computed. RV18: which of the two adjusted values is given for the pan-Census pair (the count
+is 2 of 4 under both). Amendment 2: reading A, +0.327 [−0.178, +0.696]; recorded in the RV18 section and its JSON
+(`1ed3d7b`).
+
+No computed value changed after the ruling. No zip was rebuilt, as the ruling asks for none unless a value
+changes; the zip in `~/Downloads` is that of the first close and does not hold the changes listed here.
 
 Nothing else was stopped. Step 0 passed. The longest run was RV17 (223 s). Memory use was not measured; no
 committed script of this brief reads an expression matrix.
 
-**Checks after the last change.** Run when every file but this section, the notes and the command log was final:
-`195 passed in 1.71s` (pytest) and `232/232 passed | 0 failed | 0 errors` (`reproduce/validate.py`), the same as
-before the first change (`195 passed in 2.31s`, `232/232`). `md5sum -c reproduce/MANUSCRIPT_MD5`: 3 of 3 OK.
-`git diff 86ddef5` outside `analysis/redteam/revision/`: no file changed; within it no existing file changed but
-`PLAN.md`, which has 66 insertions and no deletion. Every quoted line in this file (43) and in
-`LOOKUPS_brief7.md` (9) is a line of `PLAN.md`.
+**Checks after the last change.** Run after the ruling, when every file but this section, the notes and the command
+log was final: `195 passed in 2.87s` (pytest) and `232/232 passed | 0 failed | 0 errors`
+(`reproduce/validate.py`). They are the same as before the first change (`195 passed in 2.31s`, `232/232`) and as
+at the first close of the session, before the ruling (`195 passed in 1.71s`, `232/232`).
+`md5sum -c reproduce/MANUSCRIPT_MD5`: 3 of 3 OK. `git diff 86ddef5` outside `analysis/redteam/revision/`: no file
+changed; within it no existing file changed but `PLAN.md`, which has 88 insertions (the brief 7 block, 66; the two
+amendments, 22) and no deletion. After the ruling no test script changed and no test was rerun; the two JSON files
+gained the keys named in their sections and lost nothing (`brief7_amendments_record.py`). Every quoted line in
+this file (63) and in `LOOKUPS_brief7.md` (9) is a line of `PLAN.md`, and the verdict lines of RV19 (b) and RV18
+are those of the two JSON files.
 
 **Commits on `plosone-revision`** (local; no push, no tag, no rebase):
 
@@ -666,4 +678,8 @@ before the first change (`195 passed in 2.31s`, `232/232`). `md5sum -c reproduce
 | `6ff2bcc` | RV18: script, JSON, results section |
 | `4c57e15` | RV17: script, JSON, results section |
 | `49e02b7` | `LOOKUPS_brief7.md` with the four lookup scripts and their outputs, `l5a_pan_census_datasets.csv` among them |
-| the commit that adds this section | `IMPLEMENTATION_NOTES_brief7.md`, `COMMANDS_brief7.log`, this section |
+| `aafebf1` | `IMPLEMENTATION_NOTES_brief7.md`, `COMMANDS_brief7.log`, this section as it stood with RV19 (b) stopped |
+| `f937032` | `PLAN.md` with amendments 1 (RV19) and 2 (RV18), alone |
+| `b92f65d` | RV19 (b): `brief7_amendments_record.py`; the gate as amended and the verdict, in the JSON and in the results section. No test script changed |
+| `1ed3d7b` | RV18: reading A recorded as the reported value, in the JSON and in the results section |
+| the commit that adds these lines | this section, `IMPLEMENTATION_NOTES_brief7.md` and `COMMANDS_brief7.log`, after the ruling |
