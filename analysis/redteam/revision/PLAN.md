@@ -719,3 +719,72 @@ reading: the final family plus every stored or printed p-value that R0, P1 or P3
 the nine items of brief 8 and the items of this census. It names every row whose status differs
 between the final family and that reading.
 Guard. If the family exceeds 400, stop and report before anything else.
+
+2026-11-21. Brief 8, amendment 4. Written by the adviser after the census, the final table and the six borderline items of RESULTS_brief8_census.md had been seen.
+
+## Brief 8, amendment 4 (2026-11-21): the six borderline items, and the results that are not stored
+
+Written by the adviser on 2026-11-21, after the census (544 lines), the final table (215 entries,
+family 174) and the six borderline items of RESULTS_brief8_census.md had been seen. The adviser
+knew when writing it that T95 stays below 0.05 up to a family of 178, that reading all six items
+the larger way gives 182, and that the rulings below give 175. The rules of amendment 3 stand.
+
+Rulings on the borderline items.
+B1. The conserved-quartile configuration against the expression-matched random gene sets: JOINS
+    (P4). The paper states this contrast as a distance from the distribution of the random sets
+    ("more than 11 SD below"), which is a comparison with a null and is the comparison its claim
+    about the conserved genes rests on. Its p is the bound (0 + 1)/(20 + 1) from the 20 stored
+    ratios. The sentences "restricting the configuration to the top conservation quartile
+    preserves the signal" belong to this row: the paper reports the restricted configuration as a
+    contrast and not as an absolute effect (manuscript line 188), so no row is added for the
+    restricted configuration against its own permutation null.
+B2. The out-of-sample selected set against the 100 expression-matched random sets, in two
+    directions: one pass-rate row (P2: repeats of one comparison over splits and directions),
+    with the counts of RV23.
+B3, B4. The label-shuffle cross-check, and the full gene space against the derangement null:
+    the remaining cells of the derangement control, whose pre-specified cell is T218. One
+    pass-rate row for the two (F3, P2), with T218 noted as the control's family member, as T67 is
+    for the Ward sweep.
+B5. The master-regulator enrichment within each protocol: one pass-rate row (P2: the same test on
+    two subsets of the cells), two cells, from the two stored p-values.
+B6. The hepatocyte-rigidity / drug-induced-liver-injury landmark test: OUTSIDE, no row. S1 Text
+    places it in SCOPE.md as preregistered and unreported; it tests no claim of this paper (the
+    ground of T62); and decision D6 holds tests of other questions in reserve, as F6 does for
+    tests run after submission. The census line keeps this ground.
+Expected family: 174 + 1 = 175.
+
+T218 keeps its bound, p <= 1/1,001 from the stored count. The revised text says that the
+derangement control has 1,000 draws and gives its corrected bound; it attaches no claim to it,
+as S1 Text line 74 already does not.
+
+RV22 (T216, T217, T220). The script analysis/conserved_contribution/block2_w3_tfcensus.py computes
+the three comparisons and writes a result file that is not on disk. RV22 runs it as tracked (its
+own draws and seed), reading the census file from the copy whose sha256 the gate 3 record holds.
+Gate. The run reproduces the two values the texts print for the census: 1,217 genes in the
+ortholog space with a defined C, and a median conservation percentile of 0.53 to two decimals.
+If not, stop RV22 and report; the three rows stay without a p.
+Rule (fixed). Each row takes the p the script computes for its comparison, one-sided for
+enrichment as T93 to T95 take theirs; if the script computes another p, the row says which. The
+sentences "shows no enrichment against the expression-matched background" (T216) and "sit at the
+jointly matched null" (T217) stay if that p is 0.05 or more. If it is below 0.05, the revised
+text states the enrichment with its raw and corrected p in place of the sentence, and the
+sentence that the enrichment is "not of transcription factors as a class" is reworded to what
+the numbers show. "Below the jointly matched one" (T220) stays if the census median is below the
+median of the joint null; the row carries the script's p either way.
+
+RV23 (the out-of-sample selection control). The scripts block1_form_a.py, block3_form_b.py and
+item1_retention.py write three result files that are not on disk. They hold the numbers of S1 Text
+line 76 and manuscript line 105: the forty comparisons with the full gene space and their margins
+(median 0.121, minimum 0.092); the one hundred random sets and the two z values (-8.9, -12.4);
+the retained share (median 90%, interquartile range 79% to 99%); and the three mean C values
+(0.663, 0.730, 0.318). RV23 runs the three scripts as tracked, with their own seeds and inputs.
+There is no stored run to reproduce, so there is no gate; the printed numbers are the comparison.
+Rule (fixed). The values of this run are the values of record. Where a value equals the printed
+one at the printed precision, the text stands. Where it differs, the revised text takes the value
+of this run. "In every one of forty" and "below all one hundred" stay only if the counts are 40 of
+40 and 100 of 100; otherwise the text gives the counts found. The pass-rate row of B2 takes its
+counts from this run.
+
+Reading rules (unchanged). The text attaches no status word to T95. The sensitivity statement of
+amendment 3 stands, with the closed family in place of 174 and the widest reading recomputed.
+Guard. If the family exceeds 400, stop and report before anything else.
