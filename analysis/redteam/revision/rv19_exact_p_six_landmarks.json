@@ -4966,7 +4966,16 @@
   "b_within_human_control": {
    "gate_passed": false,
    "stopped": "gate not met; PLAN.md: 'If not, stop that test.' The numbers are kept; no branch of a reading rule is named for this computation.",
-   "computed_exact_p": "1/720"
+   "computed_exact_p": "1/720",
+   "under_amendment_1": {
+    "note": "The three fields above record the gate as registered, at which this test stopped. Amendment 1 to PLAN.md replaces condition 1 for this computation; its evaluation is the block amendment_1 at the end of this file.",
+    "gate_passed": true,
+    "exact_p": 0.001388888888888889,
+    "exact_p_as_fraction": "1/720",
+    "rule_exact_p_and_obs_null": "the manuscript reports the exact p; obs/null is kept as the deposited scripts define it (the exact null median does not change its second decimal)",
+    "rule_clears_its_null": "exact p below 0.05: said to clear its null, and the exact p is given",
+    "verdict_line": "RV19 (b), within-human control: gate passed under amendment 1 (PLAN.md, commit f937032): 1a, RV9's stored run of scripts/15 is reproduced exactly (the stored observed distance, and every one of its 10,000 draws equal to the enumerated distance of the same relabeling); 1b, in double precision the identity relabeling is within 1.8e-15 of the observed distance and the count is the same, 1; condition 2 is met. Exact p = 1/720 = 0.0014. First rule: the exact p is reported and obs/null stays as the deposited script defines it (0.275; second decimal unchanged). Third rule: exact p below 0.05, so the control is said to clear its null, and the exact p is given. As registered the gate was not met (condition 1, by 3.3e-07) and the test had stopped; nothing was rerun."
+   }
   },
   "c_scripts09": {
    "gate_passed": true,
@@ -4988,5 +4997,91 @@
    "rule_clears_its_null": "exact p below 0.05: said to clear its null, and the exact p is given"
   }
  },
- "runtime_seconds": 3.9
+ "runtime_seconds": 3.9,
+ "amendment_1": {
+  "what": "The gate of test (b), the within-human control, under amendment 1 to PLAN.md, evaluated from values already in this file, with the branch of each reading rule for (b). Added after the adviser's ruling on the brief 7 results. No test was rerun and nothing was recomputed: every number in this block is copied from this file, and no value outside the added keys was changed.",
+  "recorded_by": "analysis/redteam/revision/brief7_amendments_record.py rv19",
+  "recorded": "2026-11-21 00:05:16 EST",
+  "plan": "analysis/redteam/revision/PLAN.md, 'Brief 7, amendment 1 (RV19)', commit f937032",
+  "amendment_as_in_PLAN_md": [
+   "2026-11-20. Brief 7, amendment 1 (RV19). Written by the adviser after the RV19 results were",
+   "seen. Condition 1 of the RV19 gate assumed double precision. scripts/15 computes in single",
+   "precision, where two computations of the same arrangement agree to about 1e-7 of the",
+   "distance, so that script cannot meet the condition as written. For a computation that the",
+   "deposited script makes in single precision, condition 1 is replaced by two conditions:",
+   "(1a) the enumeration reproduces the stored run exactly: the stored observed distance, and",
+   "     every stored draw equal to the enumerated distance of the same relabeling;",
+   "(1b) the same computation repeated in double precision returns the identity relabeling",
+   "     within 1e-9 of its observed distance and gives the same count of relabelings at or",
+   "     below the observed one.",
+   "Condition 2 is unchanged. Where 1a, 1b and 2 hold, the gate is passed, the exact p is that",
+   "count over 720, and the reading rules apply as written. This applies to test (b). For test",
+   "(c) the branch stays the one already named from the scripts/04 computation, which passes",
+   "the gate as registered; the scripts/15 computation of (c) stays in the results as computed."
+  ],
+  "applies_to": "tests.b_within_human_control",
+  "gate_as_registered": {
+   "condition_1_abs_difference": 3.341403491674555e-07,
+   "condition_1_passed": false,
+   "condition_2_passed": true,
+   "passed": false,
+   "copied_from": "tests.b_within_human_control.gate"
+  },
+  "condition_1a": {
+   "stored_observed_distance": 10.477477135956683,
+   "stored_in": "rv9_hca_mca_rebuild.json, step4.within_human_control_hca_vs_tabula_sapiens.corrected.distance",
+   "observed_distance_of_this_run": 10.477477135956683,
+   "copied_from": "tests.b_within_human_control.gate.stored_observed_distance and tests.b_within_human_control.observed.procrustes_align_distance (scripts/15 stores the distance procrustes_align returns)",
+   "the_stored_observed_distance_is_reproduced_exactly": true,
+   "stored_draws": [
+    {
+     "run": "RV9 run of scripts/15",
+     "path": "data/revision/rv9/out_script15/null_a_hca_vs_tabula.npy",
+     "sha256": "cb9afd2b8e47dbb7392ec9a8b9f824a4971fde201c19f0238200213e0116f0f2",
+     "n": 10000,
+     "max_abs_difference_to_the_distance_of_the_same_relabeling": 0.0,
+     "every_stored_draw_equals_the_enumerated_distance_of_the_same_relabeling": true
+    }
+   ],
+   "copied_beside_it_not_part_of_the_condition": {
+    "regenerated_draws_max_abs_difference_to_the_distance_of_the_same_relabeling": 0.0,
+    "stored_null_median_minus_regenerated_abs": 0.0,
+    "stored_p": 9.999000099990002e-05,
+    "regenerated_p": 9.999000099990002e-05,
+    "stored_count_at_or_below_observed": 0,
+    "regenerated_count_at_or_below_observed": 0
+   },
+   "passed": true
+  },
+  "condition_1b": {
+   "identity_relabeling_minus_observed_in_double_precision": -1.7763568394002505e-15,
+   "copied_from": "addition_no_rule_reads_it.tests.b_within_human_control (computed by the test script as an addition that no rule read at the time; amendment 1 reads these two values of it)",
+   "tolerance": 1e-09,
+   "identity_within_tolerance_of_the_observed": true,
+   "relabelings_at_or_below_the_observed_identity_included": {
+    "single_precision": 1,
+    "double_precision": 1
+   },
+   "how_counted": "as PLAN.md registers the exact p: the identity, which is the observed arrangement, and every other relabeling at or below the observed distance",
+   "gap_to_the_nearest_other_relabeling": {
+    "single_precision": 0.6985277469306954,
+    "double_precision": 0.698527272838902
+   },
+   "same_count": true,
+   "passed": true
+  },
+  "condition_2_unchanged": {
+   "regenerated_draws_max_abs_difference_to_the_nearest_of_the_720": 0.0,
+   "stored_draws_max_abs_difference_to_the_nearest_of_the_720": {
+    "RV9 run of scripts/15": 0.0
+   },
+   "copied_from": "tests.b_within_human_control.gate",
+   "passed": true
+  },
+  "gate_passed": true,
+  "exact_p": 0.001388888888888889,
+  "exact_p_as_fraction": "1/720",
+  "verdict": "verdicts.b_within_human_control.under_amendment_1",
+  "test_c": "Amendment 1 applies to test (b). For test (c) the branch stays the one named from the scripts/04 computation (verdicts.c_scripts09), which passes the gate as registered; the scripts/15 computation (verdicts.c_scripts15) stays as computed. Nothing was evaluated or changed for (c)."
+ }
 }

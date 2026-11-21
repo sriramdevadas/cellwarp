@@ -2,8 +2,9 @@
 
 Paper PONE-D-26-42571, revision. Branch `plosone-revision`.
 The reading rules are in `PLAN.md` (the block dated 2026-11-20, "Brief 7"), committed alone as `06585c4` before any
-script here existed. Each section below quotes its rule from `PLAN.md`, gives the gate result and the numbers, and
-ends with one verdict line that names the branch of each rule.
+script here existed. Amendment 1 (RV19) and amendment 2 (RV18) were committed alone as `f937032`, after the results
+of both tests were seen; no test was rerun after them. Each section below quotes its rule from `PLAN.md`, gives
+the gate result and the numbers, and ends with one verdict line that names the branch of each rule.
 Every number is in the JSON named in the section; nothing here is manuscript text.
 
 Before the first change: `195 passed in 2.31s` (pytest) and `232/232 passed | 0 failed | 0 errors`
@@ -17,14 +18,21 @@ The sections are in the order the tests ran: RV19, RV18, RV17. The lookups L5(a)
 ## RV19: exact permutation p for the tests on six landmarks
 
 Script `rv19_exact_p_six_landmarks.py`, output `rv19_exact_p_six_landmarks.json`. Tracked centroid tables and the
-stored results of the runs on record; no cell is read and there is no network. Run time 4 s.
+stored results of the runs on record; no cell is read and there is no network. Run time 4 s. After the ruling,
+`brief7_amendments_record.py rv19` added the gate of (b) as amended, and its verdict, to the JSON. It computes
+nothing: it compares values the JSON already held.
 
-**Test (b), the within-human control, stopped at its gate (stop point 2 of the brief): the first condition of the
-gate is not met, by 3.3e-07 against a tolerance of 1e-9. Its numbers are below; no branch is named for it. Tests
-(a), (c) and (d) pass. Test (c) was computed twice, as PLAN.md asks; the computation the paper prints passes, the
-other does not, and both give the same count.**
+**Test (b), the within-human control, stopped at its gate as registered (stop point 2 of the brief): the first
+condition is not met, by 3.3e-07 against a tolerance of 1e-9, because `scripts/15` computes in single precision.
+The adviser then replaced that condition, for a computation the deposited script makes in single precision, by
+amendment 1 to `PLAN.md`. Under it the gate of (b) is passed and the verdict names its branch. Nothing was rerun:
+every number below was computed before the amendment. Tests (a), (c) and (d) pass as registered. Test (c) was
+computed twice, as PLAN.md asks; the computation the paper prints passes, the other does not, and both give the
+same count. Amendment 1 keeps the branch of (c) as named from the first.**
 
 ### Rule (quoted from PLAN.md)
+
+As registered (`06585c4`):
 
 > Six landmarks have 720 relabelings. A p below 1/720 cannot be reached, and 10,000 random draws
 > revisit each relabeling about fourteen times.
@@ -48,6 +56,35 @@ other does not, and both give the same count.**
 >   Andrews is described as not significant, in Results 3, in Fig 3 and in its legend.
 > - (b), (c), (d): each is said to clear its null if its exact p is below 0.05, and the exact p is
 >   given. Nothing in this test compares a within-species value with a cross-species one.
+
+Amendment 1 (`f937032`), written by the adviser after the results of this section were seen:
+
+> 2026-11-20. Brief 7, amendment 1 (RV19). Written by the adviser after the RV19 results were
+> seen. Condition 1 of the RV19 gate assumed double precision. scripts/15 computes in single
+> precision, where two computations of the same arrangement agree to about 1e-7 of the
+> distance, so that script cannot meet the condition as written. For a computation that the
+> deposited script makes in single precision, condition 1 is replaced by two conditions:
+> (1a) the enumeration reproduces the stored run exactly: the stored observed distance, and
+>      every stored draw equal to the enumerated distance of the same relabeling;
+> (1b) the same computation repeated in double precision returns the identity relabeling
+>      within 1e-9 of its observed distance and gives the same count of relabelings at or
+>      below the observed one.
+> Condition 2 is unchanged. Where 1a, 1b and 2 hold, the gate is passed, the exact p is that
+> count over 720, and the reading rules apply as written. This applies to test (b). For test
+> (c) the branch stays the one already named from the scripts/04 computation, which passes
+> the gate as registered; the scripts/15 computation of (c) stays in the results as computed.
+
+### What ran, in order
+
+1. RV19 ran once, under the gate as registered. Test (b) did not meet condition 1 and stopped there. It was
+   committed in that state (`f526059`), with its numbers and no branch named. The same run made the
+   double-precision repeat of (b), as an addition that no rule read at the time.
+2. The adviser replaced condition 1, for a computation the deposited script makes in single precision, by
+   amendment 1 (`f937032`), after these results were seen.
+3. Nothing was computed after the amendment. `brief7_amendments_record.py rv19` read the values of step 1 from the
+   JSON, compared them as conditions 1a, 1b and 2 ask, and added the result to the JSON under two new keys
+   (`amendment_1`, and `under_amendment_1` in the verdict of (b)). No value the test script wrote was changed.
+   This section was then completed with the gate of (b) as amended and its verdict.
 
 ### How it was computed
 
@@ -111,7 +148,7 @@ A stored p of one of these tests therefore carries 12/10,001 = 0.0012 that depen
 second addition below shows the count flipping between 241 and 253, 22 and 34, and 87 and 75 when nothing but the
 memory layout of the input changes.
 
-### Gate
+### Gate as registered
 
 Tolerance 1e-9. Condition 1: the identity relabeling against the stored observed distance. Condition 2: every one
 of the script's 10,000 draws occurs among the 720. Condition 2 is evaluated on the draws regenerated here by the
@@ -120,7 +157,7 @@ deposited function and on every stored array of draws of the run on record.
 | Computation | Stored observed distance | Identity relabeling | Condition 1: difference | Condition 2: largest distance from a draw to the nearest of the 720 | Gate |
 |---|---:|---:|---:|---|---|
 | (a) Andrews, corrected | 15.502069094630375 (RV8) | 15.502069094630377 | 1.8e-15 | regenerated draws 0 (RV8 stored no array; the regenerated median and mean equal RV8's stored ones exactly) | **passed** |
-| (b) within-human control | 10.477477135956683 (RV9) | 10.477477470097032 | **3.3e-07** | regenerated draws 0; RV9's stored array 0 | **not met** (condition 1) |
+| (b) within-human control | 10.477477135956683 (RV9) | 10.477477470097032 | **3.3e-07** | regenerated draws 0; RV9's stored array 0 | **not met** (condition 1); passed under amendment 1, next subsection |
 | (c) `scripts/04`, read by `scripts/09` | 12.427310325548715 (deposit) | 12.427310325548735 | 2.0e-14 | regenerated draws 0; deposited array 7.1e-14 | **passed** |
 | (c) `scripts/15` | 12.42737147942534 (RV9) | 12.427371503302563 | **2.4e-08** | regenerated draws 0; RV9's stored array 0; **deposited array 5.1e-05** | **not met** (both conditions) |
 | (d) S4 Fig control | 24.008688408425147 (deposit) | 24.008688408425147 | 0 | regenerated draws 0; deposited array 3.6e-14 | **passed** |
@@ -131,20 +168,49 @@ deposited function and on every stored array of draws of the run on record.
   distance (10.477477470) is not the observed distance (10.477477136): RV9's own 12 identity draws are 3.3e-07
   above its own observed distance. The script computes in single precision, where the two ways of computing the
   same arrangement agree to eight significant digits, not to 1e-9. The gate as registered cannot be met by this
-  script's arithmetic.
+  script's arithmetic. Amendment 1 replaces condition 1 for this computation (next subsection).
 - **(c) as `scripts/15` computes it.** The same, at 2.4e-08 against RV9's run. Against the deposited run of
   `scripts/15` the difference is 3.5e-05 (stored distance 12.427336431) and its stored draws are up to 5.1e-05
   from the nearest of the 720: that run was made in single precision elsewhere, and RV9 had already recorded its
-  obs/null as 9.7e-07 away.
+  obs/null as 9.7e-07 away. Amendment 1 leaves this computation as computed.
+
+### Gate of (b) under amendment 1: passed
+
+Evaluated from the values already computed; nothing was rerun. Each value is in the JSON block `amendment_1`, with
+the place it was copied from.
+
+| Condition | What it asks | Value | Holds |
+|---|---|---|---|
+| 1a | the stored observed distance is reproduced exactly | stored by RV9: 10.477477135956683; this run: 10.477477135956683; difference 0 | **yes** |
+| 1a | every stored draw equals the enumerated distance of the same relabeling | RV9's stored array, 10,000 draws: largest difference 0 | **yes** |
+| 1b | in double precision the identity relabeling is within 1e-9 of its observed distance | identity minus observed: −1.8e-15 | **yes** |
+| 1b | in double precision the count of relabelings at or below the observed one is the same | 1 in single precision, 1 in double precision | **yes** |
+| 2 | unchanged: every one of the script's 10,000 draws occurs among the 720 to 1e-9 | regenerated draws 0; RV9's stored array 0 | **yes** |
+
+- **1a, the observed distance.** `scripts/15` stores the distance that `procrustes_align` returns. In the run that
+  made the enumeration, that distance is RV9's stored one in every digit.
+- **1a, the draws.** RV9 stored the 10,000 draws of its run of `scripts/15`
+  (`data/revision/rv9/out_script15/null_a_hca_vs_tabula.npy`). Each equals the enumerated distance of the
+  relabeling drawn at its position. Also equal, though the condition does not ask for it: the draws regenerated
+  here, the null median (38.12773606430393) and the script's p (a count of 0 in both).
+- **1b reads the double-precision repeat,** the first addition below, which no rule read when the script ran. The
+  amendment reads two of its values: the identity relabeling minus the observed distance, and the count.
+- **1b, the count.** Both counts are the one PLAN.md registers for the exact p: the identity, which is the observed
+  arrangement, and every other relabeling at or below the observed distance. No other relabeling is within 0.6985
+  of the observed distance in either precision. In single precision the identity computed as a permuted distance
+  lies 3.3e-07 above the observed one, which is why condition 1 as registered failed; it is counted all the same,
+  as the registered method says ("the identity included").
+- **Exact p** is that count over 720: 1/720 = 0.0014. The reading rules then apply as written (below).
 
 ### Exact values
 
-"Computed" marks a computation whose gate is not met; its values are given and no rule is applied to them.
+"Computed" marks a computation whose gate is not met; its values are given and no rule is applied to them. Test
+(b) carried that mark until amendment 1; its gate is now passed.
 
 | Computation | Relabelings at or below the observed, identity included | Exact p | Gap to the nearest other relabeling | Null median: all 720 | Null median: the script's 10,000 draws | obs/null against the exact median | obs/null as the script defines it (stored) |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | (a) Andrews, corrected | **16** | **16/720 = 0.0222** | 0.0126 | 23.6559 | 23.6429 | 0.6553 | 0.6557 |
-| (b) within-human control (computed) | 1 | 1/720 = 0.0014 | 0.6985 | 38.1573 | 38.1277 | 0.2746 | 0.2748 |
+| (b) within-human control (gate passed under amendment 1) | **1** | **1/720 = 0.0014** | 0.6985 | 38.1573 | 38.1277 | 0.2746 | 0.2748 |
 | (c) `scripts/04`, read by `scripts/09` | **2** | **2/720 = 0.0028** | 0.2192 | 39.2649 | 39.2576 | 0.3165 | 0.3166 |
 | (c) `scripts/15` (computed) | 2 | 2/720 = 0.0028 | 0.2192 | 39.2649 | 39.2576 | 0.3165 | 0.3166 |
 | (d) S4 Fig control | **6** | **6/720 = 0.0083** | 0.0633 | 39.5780 | 39.5763 | 0.6066 | 0.6066 |
@@ -155,22 +221,22 @@ in the JSON with the number of times each was drawn.
 ### The rules applied
 
 **First rule: the exact p is reported; obs/null is kept as the scripts define it unless the exact null median
-changes it in the second decimal.** For the three gated tests:
+changes it in the second decimal.** For the gated tests, (b) under amendment 1:
 
 | Test | obs/null as the script defines it | Against the exact median | Rounded to two decimals | First two decimals | Second decimal changes |
 |---|---:|---:|---|---|---|
 | (a) Andrews | 0.65568 | 0.65532 | 0.66 and 0.66 | 0.65 and 0.65 | no |
+| (b) | 0.27480 | 0.27459 | 0.27 and 0.27 | 0.27 and 0.27 | no |
 | (c) | 0.31656 | 0.31650 | 0.32 and 0.32 | 0.31 and 0.31 | no |
 | (d) | 0.60664 | 0.60662 | 0.61 and 0.61 | 0.60 and 0.60 | no |
 
 "Changes in the second decimal" was checked both ways (the value rounded to two decimals; its second decimal
-digit). They agree in every test: no change. So obs/null stays as the deposited scripts define it. For (b) the
-computed pair is 0.27480 and 0.27459 (0.27 and 0.27).
+digit). They agree in every test: no change. So obs/null stays as the deposited scripts define it.
 
 **Andrews.** The exact p is 0.0222, below 0.05: "significant before correction only" stays.
 
-**(c) and (d).** Exact p 0.0028 and 0.0083, both below 0.05: each is said to clear its null, and the exact p is
-given. **(b)** is stopped; its computed p is 0.0014.
+**(b), (c) and (d).** Exact p 0.0014, 0.0028 and 0.0083, all below 0.05: each is said to clear its null, and the
+exact p is given. For (b) this rests on the gate as amended.
 
 ### (c): do `scripts/15` and `scripts/09` give the same statistic?
 
@@ -188,10 +254,11 @@ Yes, the same statistic, computed in two precisions; the two stored p differ onl
   22, p = 23/10,001 = 0.0023.
 - Exact: 2 of 720 = 0.0028 in both.
 
-### The stopped test (b): what a ruling would decide
+### Test (b) at the stop: what the ruling had to decide
 
-The gate's first condition fails by 3.3e-07 for a reason that lies in `scripts/15`, not in the enumeration. Two
-ways to settle it, with the numbers each gives:
+This subsection is as it stood at the stop, with the ruling added at its end. The gate's first condition as
+registered fails by 3.3e-07 for a reason that lies in `scripts/15`, not in the enumeration. Two ways to settle it,
+with the numbers each gives:
 
 | | Count of 720 | p | obs/null, script's definition | obs/null, exact median | Identity relabeling minus observed |
 |---|---:|---:|---:|---:|---:|
@@ -199,9 +266,14 @@ ways to settle it, with the numbers each gives:
 | The same computation in double precision (first addition below) | 1 | 1/720 = 0.0014 | 0.27480 | 0.27459 | −1.8e-15 |
 
 Under either, the count is 1 of 720: no relabeling but the identity is within 0.70 of the observed distance.
-Nothing was decided here; the branch for (b) waits for the adviser.
+Nothing was decided here. The adviser ruled by amendment 1: condition 1 is replaced by 1a, which the computation
+of the first row meets, and 1b, which that of the second row meets; the exact p is the count the two share, over
+720.
 
-### Additions (no rule reads them)
+### Additions (no rule as registered reads them)
+
+Amendment 1 now reads two values of the first addition, for (b): the identity relabeling minus the observed
+distance, and the count (condition 1b, above).
 
 1. **Double precision.** The two computations `scripts/15` makes in single precision, repeated with the same
    centroid values held as double precision and the same functions.
@@ -230,8 +302,8 @@ Nothing was decided here; the branch for (b) waits for the adviser.
    endothelial cell, hepatocyte and macrophage; the smallest distance is 12.347 against the observed 15.502.
    (c): 2nd smallest; the one relabeling below it exchanges the CD4 and CD8 T cells. (d): 6th smallest; the five
    below it permute endothelial cell, hepatocyte and macrophage, with or without an exchange among B cell and the
-   T cells. (b), computed: the smallest.
-2. **Stored p against exact p.** Andrews 0.0242 against 0.0222; (b) 1.0e-04 against a computed 0.0014; (c) 0.0035
+   T cells. (b): the smallest.
+2. **Stored p against exact p.** Andrews 0.0242 against 0.0222; (b) 1.0e-04 against 0.0014; (c) 0.0035
    (paper) and 0.0023 (record) against 0.0028; (d) 0.0088 against 0.0083.
 3. **Third decimal.** The exact null median changes obs/null in the third printed decimal for Andrews (0.656 to
    0.655) and for (c) as `scripts/09` has it (0.317 to 0.316); the rule reads the second decimal only.
@@ -243,9 +315,9 @@ Nothing was decided here; the branch for (b) waits for the adviser.
 
 **RV19 (a), Andrews: gate passed (identity relabeling within 1.8e-15 of RV8's stored distance; every regenerated draw among the 720). Exact p = 16/720 = 0.0222. First rule: the manuscript reports the exact p, and obs/null stays as the deposited script defines it (0.656; against the exact null median 0.655, the second decimal does not change). Andrews rule: exact p below 0.05, so "significant before correction only" stays.**
 
-**RV19 (b), within-human control: gate not met. Condition 1 fails by 3.3e-07 (tolerance 1e-9) because `scripts/15` computes in single precision; condition 2 is met. The test is stopped and no branch is named. Computed: 1 of 720, p = 0.0014; the double-precision repeat gives the same count.**
+**RV19 (b), within-human control: gate passed under amendment 1 (`PLAN.md`, commit `f937032`): 1a, RV9's stored run of `scripts/15` is reproduced exactly (the stored observed distance, and every one of its 10,000 draws equal to the enumerated distance of the same relabeling); 1b, in double precision the identity relabeling is within 1.8e-15 of the observed distance and the count is the same, 1; condition 2 is met. Exact p = 1/720 = 0.0014. First rule: the exact p is reported and obs/null stays as the deposited script defines it (0.275; second decimal unchanged). Third rule: exact p below 0.05, so the control is said to clear its null, and the exact p is given. As registered the gate was not met (condition 1, by 3.3e-07) and the test had stopped; nothing was rerun.**
 
-**RV19 (c), Tabula Sapiens against Tabula Muris Senis: gate passed for the computation `scripts/09` uses (`scripts/04`, the paper's value), not met for the `scripts/15` computation (2.4e-08 against RV9's run, 3.5e-05 against the deposit's). Both give 2 of 720. From the gated computation: exact p = 2/720 = 0.0028. First rule: the exact p is reported and obs/null stays as the deposited script defines it (0.317; second decimal unchanged). Third rule: exact p below 0.05, so the pair is said to clear its null, and the exact p is given.**
+**RV19 (c), Tabula Sapiens against Tabula Muris Senis: gate passed for the computation `scripts/09` uses (`scripts/04`, the paper's value), not met for the `scripts/15` computation (2.4e-08 against RV9's run, 3.5e-05 against the deposit's). Both give 2 of 720. From the gated computation: exact p = 2/720 = 0.0028. First rule: the exact p is reported and obs/null stays as the deposited script defines it (0.317; second decimal unchanged). Third rule: exact p below 0.05, so the pair is said to clear its null, and the exact p is given. Amendment 1 (`f937032`) keeps this branch; the `scripts/15` computation stays as computed.**
 
 **RV19 (d), S4 Fig control: gate passed (identity relabeling equal to the deposited distance; every draw, regenerated and deposited, among the 720). Exact p = 6/720 = 0.0083. First rule: the exact p is reported and obs/null stays as the deposited script defines it (0.607; second decimal unchanged). Third rule: exact p below 0.05, so the pair is said to clear its null, and the exact p is given.**
 
