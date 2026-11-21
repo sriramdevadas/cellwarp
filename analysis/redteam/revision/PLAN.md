@@ -640,3 +640,82 @@ the inputs are not on disk, stop RV20 and report; the two rows keep the printed 
 Rule (fixed). Each row takes the stored p. If a stored p is above 1.0e-4, the revised texts
 replace "p < 10^-4" for that test by the stored value. The rows stay in the family either way,
 and no other result depends on RV20.
+
+2026-11-21. Brief 8, amendment 3. Written by the adviser after the ruled table and item 8 of RESULTS_brief8_ruling.md had been seen.
+
+## Brief 8, amendment 3 (2026-11-21): rulings on item 8 of the ruling pass, and the census
+
+Written by the adviser on 2026-11-21, after the ruled table (190 entries, family 158) and item 8 of
+RESULTS_brief8_ruling.md had been seen. The adviser knew when writing it that the eleven predictor
+correlations of S1 Table take the family past 166, the headroom of T189, and that T95 has a
+headroom of 178. Rules F1 to F6 and R0 stand; this amendment says what "prints" covers and how a
+printed p with no row is classified.
+
+Scope (clarifies F2 a and R0). "Reports" and "prints" cover a p-value printed anywhere in the paper:
+the manuscript and its captions, S1 Text, S2 Text, a supporting table, or a figure panel. They also
+cover a statement, made without a number, that a named comparison is significant, clears or beats
+its null, or fails to. A p-value that only a result file stores stays outside under R0.
+
+Census rules (fixed before the census is run). A printed p, or such a statement, that has no row is
+classified by the first rule that fits.
+P1. Counted once. It gets no row, and is noted in the row it belongs to, when it is (i) the same
+    test as an inventoried row at a different number of permutations or draws; (ii) the same
+    computation printed in a second place or under a second label; (iii) a computation that the
+    paper presents as superseded by an inventoried row (the submitted footnote's ground for the
+    unharmonized CellHint value); (iv) a sub-test of a row that the submitted footnote names as
+    reporting a range or a bound over its sub-tests (T44, T47, T48).
+P2. Sweeps and grids (F3). A cell of a sweep or grid over a parameter of one test (number of
+    groups, subspace dimension, number of retained components, weighting, pair by dimension,
+    per-type or per-split repeats) belongs to a pass-rate row, wherever it is printed. A sweep or
+    grid that has no row gets one, outside the family.
+P3. Magnitudes (R0, the ground of T62). A p attached to a correlation between two versions of the
+    same per-type quantity, such as one ranking under two pipeline variants, where the paper's
+    claim is the size of the correlation, gets a descriptive row outside the family.
+P4. Everything else is a test of the paper and joins the family as its own row: one p for one
+    hypothesis. A statement of significance without a number joins with its stored p. If no p is
+    stored, the row is listed with that fact and reported.
+P5. An item that fits no rule, or fits two that give different answers, is listed as borderline
+    with both answers and the family under each. It is not applied.
+
+Rulings on item 8. Each follows from the rules above.
+A. The filtered transcription-factor pool against the expression-matched null (S1 Text line 100;
+   p at the floor of 100,000 draws): JOINS (P4).
+B. The unfiltered pool against the expression-matched null and against the joint null at 100,000
+   draws: no row; noted in T93 and T94 (P1 i).
+C. CellHint harmonization Level 3: no row; noted in T98 (P1 ii). The "original" CellHint
+   correlation of S3 and S4 Tables (rho = -0.386, p = 0.156): no row; noted in T27 (P1 iii).
+D. The cells of the Ward sweep that S10 Table prints at K = 5, 8 and 10 stay in T108 (P2). Its
+   K = 1 anchor is T01 at 100,000 permutations (P1 i).
+E. The eleven predictor correlations of S1 Table that have no row: JOIN, one row each (P4).
+F. V2, G1, C1, G5, A4 and G4 are cited by the corrections file for a verdict, so each is part of
+   this study (F6) and gets one row outside the family: F4 where no p is stored; F3 where its
+   stored p-values are the cells of a grid; R0 otherwise.
+G. Kendall's W: the supporting text gives W on the complete block with its p (T139) and prints
+   neither the 17-type variant nor a range over both. Ruling 4 of amendment 1 stands.
+Expected family before the census adds anything: 158 + 1 + 11 = 170.
+
+Adjusted correlations (clarifies F1). An adjusted agreement is a correlation of rank residuals
+after three covariates, so its p is the two-sided t p with n - 5 degrees of freedom, not the n - 2
+of spearmanr. T131 to T134 and the adjusted rows of RV7 take that p, and the spearmanr p moves to
+the note. Brief 8 reported that no row changes side of 0.05 either way, before or after correction;
+the adviser knew this when ruling.
+
+RV21 (T80, T81). The script behind Layer 1 with nested labels dropped divides the observed distance
+by the mean of its null. The paper defines obs/null as the observed distance over the null median.
+RV21 stores, for each of the two runs, the observed distance, the null mean, the null median, both
+ratios and the p: from the stored null if it is stored, otherwise by repeating the run through the
+code path of the submitted run with seed 42.
+Gate. The ratio to the null mean equals the printed 0.521 and 0.544 to three decimals and, where
+the run is repeated, the p equals the stored one. If not, stop RV21 and report.
+Rule (fixed). The two rows and the revised texts take the ratio to the null median. The p stands.
+
+Reading rules (unchanged; restated for the two rows near the line). The revised text gives T95 and
+T189 with raw and corrected p and rests no claim on either. At a family of 167 or more T189 is
+significant before correction only, and the text then says that none of the k = 1 cells before
+rotation is significant after correction. T95 stays below 0.05 up to a family of 178; its status is
+whatever the final family gives, and the text attaches no status word to it.
+Sensitivity statement (replaces the number in amendment 1). The S13 footnote gives the widest
+reading: the final family plus every stored or printed p-value that R0, P1 or P3 keeps out, among
+the nine items of brief 8 and the items of this census. It names every row whose status differs
+between the final family and that reading.
+Guard. If the family exceeds 400, stop and report before anything else.
