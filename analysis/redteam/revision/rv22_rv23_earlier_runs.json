@@ -1,0 +1,280 @@
+{
+ "what": "A record for RV22 and RV23: the result files and scripts of 2 August 2026 found outside the repository, compared with the files of this pass. Nothing is computed.",
+ "script": "analysis/redteam/revision/rv22_rv23_earlier_runs.py",
+ "date": "2026-11-21 16:58:57 EST",
+ "where_the_earlier_files_are": [
+  "~/scratchpad/w2",
+  "~/scratchpad/w3"
+ ],
+ "note": "Neither folder is in a repository. Nothing was written there and nothing copied from there.",
+ "result_files": {
+  "block2_w3_results.json": {
+   "test": "RV22",
+   "earlier_file": "~/scratchpad/w3/block2_w3_results.json",
+   "earlier_file_exists": true,
+   "file_of_this_pass": "analysis/conserved_contribution/block2_w3_results.json",
+   "earlier_bytes": 5031,
+   "earlier_modified": "2026-08-02 19:26",
+   "earlier_sha256": "f0a87578a99a4cda1642603d9a2bf625a03a2e8531bd5e76610bd068a2d55d38",
+   "this_pass_bytes": 5031,
+   "this_pass_sha256": "f0a87578a99a4cda1642603d9a2bf625a03a2e8531bd5e76610bd068a2d55d38",
+   "identical_byte_for_byte": true,
+   "fields_that_differ_run_times_apart": [],
+   "identical_in_every_field_but_run_times": true,
+   "run_time_fields": 0,
+   "run_time_fields_that_differ": 0,
+   "held_in_full_in": "analysis/redteam/revision/rv22_tf_census_nulls.json (key block2_w3_results)",
+   "that_copy_equals_the_earlier_file": true
+  },
+  "block1_form_a_results.json": {
+   "test": "RV23",
+   "earlier_file": "~/scratchpad/w2/block1_form_a_results.json",
+   "earlier_file_exists": true,
+   "file_of_this_pass": "analysis/conserved_contribution/block1_form_a_results.json",
+   "earlier_bytes": 1869,
+   "earlier_modified": "2026-08-02 08:14",
+   "earlier_sha256": "7f86a5f6e739b01d1017638a31ac06ef2943b4eb16b929d44f7a3fc4e61c6d57",
+   "this_pass_bytes": 1869,
+   "this_pass_sha256": "7f86a5f6e739b01d1017638a31ac06ef2943b4eb16b929d44f7a3fc4e61c6d57",
+   "identical_byte_for_byte": true,
+   "fields_that_differ_run_times_apart": [],
+   "identical_in_every_field_but_run_times": true,
+   "run_time_fields": 0,
+   "run_time_fields_that_differ": 0,
+   "copy_in_this_folder": "analysis/redteam/revision/rv23_block1_form_a_results.json",
+   "copy_is_the_file_of_this_pass": true
+  },
+  "block3_form_b_results.json": {
+   "test": "RV23",
+   "earlier_file": "~/scratchpad/w2/block3_form_b_results.json",
+   "earlier_file_exists": true,
+   "file_of_this_pass": "analysis/conserved_contribution/block3_form_b_results.json",
+   "earlier_bytes": 42338,
+   "earlier_modified": "2026-08-02 13:08",
+   "earlier_sha256": "db14c4ddde4b27878c4f2a6919278c78a818ecdbfd33d97a39c195a718b77fdd",
+   "this_pass_bytes": 42335,
+   "this_pass_sha256": "fee092de8bc5a1da8b953ce5743b93715de5c77f872c6e1d16929b5fddffef21",
+   "identical_byte_for_byte": false,
+   "fields_that_differ_run_times_apart": [],
+   "identical_in_every_field_but_run_times": true,
+   "run_time_fields": 125,
+   "run_time_fields_that_differ": 96,
+   "copy_in_this_folder": "analysis/redteam/revision/rv23_block3_form_b_results.json",
+   "copy_is_the_file_of_this_pass": true
+  },
+  "item1_retention_results.json": {
+   "test": "RV23",
+   "earlier_file": "~/scratchpad/w2/item1_retention_results.json",
+   "earlier_file_exists": true,
+   "file_of_this_pass": "analysis/conserved_contribution/item1_retention_results.json",
+   "earlier_bytes": 11333,
+   "earlier_modified": "2026-08-02 15:13",
+   "earlier_sha256": "d71500f8e3ea6ab0e1249b82d1532d51fefb260d8b6dd7d18a3e951c44bca3fb",
+   "this_pass_bytes": 11333,
+   "this_pass_sha256": "d71500f8e3ea6ab0e1249b82d1532d51fefb260d8b6dd7d18a3e951c44bca3fb",
+   "identical_byte_for_byte": true,
+   "fields_that_differ_run_times_apart": [],
+   "identical_in_every_field_but_run_times": true,
+   "run_time_fields": 0,
+   "run_time_fields_that_differ": 0,
+   "copy_in_this_folder": "analysis/redteam/revision/rv23_item1_retention_results.json",
+   "copy_is_the_file_of_this_pass": true
+  }
+ },
+ "scripts": {
+  "block2_w3_tfcensus.py": {
+   "earlier_copy": "~/scratchpad/w3/block2_w3_tfcensus.py",
+   "earlier_copy_exists": true,
+   "tracked": "analysis/conserved_contribution/block2_w3_tfcensus.py",
+   "earlier_modified": "2026-08-02 19:25",
+   "earlier_sha256": "4083ceda1e0aab7d16708e3bc44afea9a38a29e72b8eb2e0279aa1498bf08bdc",
+   "tracked_sha256": "d81df3ac50d7a65886bd9dea12b551fa9af0dde6ca23a878b069f5202aa1fe9d",
+   "top_level_statements": [
+    88,
+    89
+   ],
+   "groups_of_statements_that_differ": 2,
+   "statements_that_differ": [
+    {
+     "earlier": [
+      "REPO = Path(\"~/cellwarp\")"
+     ],
+     "tracked": [
+      "HERE = Path(__file__).resolve().parent",
+      "REPO = HERE.parents[1]"
+     ]
+    },
+    {
+     "earlier": [
+      "W3 = Path(\"~/scratchpad/w3\")"
+     ],
+     "tracked": [
+      "W3 = HERE"
+     ]
+    }
+   ]
+  },
+  "block1_form_a.py": {
+   "earlier_copy": "~/scratchpad/w2/block1_form_a.py",
+   "earlier_copy_exists": true,
+   "tracked": "analysis/conserved_contribution/block1_form_a.py",
+   "earlier_modified": "2026-08-02 08:14",
+   "earlier_sha256": "d292ebff06397bca73e424bf8d24062e0b649d7f86419b8b27318ed8983d9a7d",
+   "tracked_sha256": "75ea47904b6920dcb085277a99b4e089e081eaedd8321eef1239f7ed2bce112d",
+   "top_level_statements": [
+    77,
+    78
+   ],
+   "groups_of_statements_that_differ": 2,
+   "statements_that_differ": [
+    {
+     "earlier": [
+      "REPO = Path(\"~/cellwarp\")"
+     ],
+     "tracked": [
+      "HERE = Path(__file__).resolve().parent",
+      "REPO = HERE.parents[1]"
+     ]
+    },
+    {
+     "earlier": [
+      "OUT = Path(\"~/scratchpad/w2\")"
+     ],
+     "tracked": [
+      "OUT = HERE"
+     ]
+    }
+   ]
+  },
+  "block3_form_b.py": {
+   "earlier_copy": "~/scratchpad/w2/block3_form_b.py",
+   "earlier_copy_exists": true,
+   "tracked": "analysis/conserved_contribution/block3_form_b.py",
+   "earlier_modified": "2026-08-02 08:21",
+   "earlier_sha256": "1f85e85812b2f966399d9b808bc519ae9f38c88499b1d6cf898ca5b3bc032306",
+   "tracked_sha256": "7619b65471f6b036a4506e9f6d84fd209e5bf62586c574b72a59bde2a7ae61b8",
+   "top_level_statements": [
+    60,
+    61
+   ],
+   "groups_of_statements_that_differ": 3,
+   "statements_that_differ": [
+    {
+     "earlier": [
+      "REPO = Path(\"~/cellwarp\")"
+     ],
+     "tracked": [
+      "HERE = Path(__file__).resolve().parent",
+      "REPO = HERE.parents[1]"
+     ]
+    },
+    {
+     "earlier": [
+      "OUT = Path(\"~/scratchpad/w2\")"
+     ],
+     "tracked": [
+      "OUT = HERE"
+     ]
+    },
+    {
+     "earlier": [
+      "def extract(pyfile: Path, names: set[str], ns: dict) -> dict:\n    src = pyfile.read_text()\n    tree = ast.parse(src)\n    got = {}\n    for node in tree.body:\n        if isinstance(node, (ast.FunctionDef, ast.ClassDef)) and node.name in names:\n            seg = ast.get_source_segment(src, node)\n            got[node.name] = seg\n            exec(compile(ast.Module(body=[node], type_ignores=[]), str(py"
+     ],
+     "tracked": [
+      "def extract(pyfile: Path, names: set[str], ns: dict) -> dict:\n    src = pyfile.read_text()\n    tree = ast.parse(src)\n    got = {}\n    for node in tree.body:\n        if isinstance(node, (ast.FunctionDef, ast.ClassDef)) and node.name in names:\n            seg = ast.get_source_segment(src, node)\n            got[node.name] = seg\n            exec(compile(ast.Module(body=[node], type_ignores=[]), str(py"
+     ]
+    }
+   ]
+  },
+  "item1_retention.py": {
+   "earlier_copy": "~/scratchpad/w2/item1_retention.py",
+   "earlier_copy_exists": true,
+   "tracked": "analysis/conserved_contribution/item1_retention.py",
+   "earlier_modified": "2026-08-02 15:13",
+   "earlier_sha256": "783191e2b898d4b92a4ef8a7296d32ea088955c048bff8dd19b07187092ee4e8",
+   "tracked_sha256": "e17244c23c90e56c7f924a72b8afc489b7948d613dd5e55955303d422b1fac50",
+   "top_level_statements": [
+    67,
+    68
+   ],
+   "groups_of_statements_that_differ": 2,
+   "statements_that_differ": [
+    {
+     "earlier": [
+      "OUT = Path(\"~/scratchpad/w2\")"
+     ],
+     "tracked": [
+      "HERE = Path(__file__).resolve().parent",
+      "OUT = HERE"
+     ]
+    },
+    {
+     "earlier": [
+      "print(f\"  (Dispatch 32 reported I < T in 30/40, so 10/40 exceeding 1 is the same fact)\")"
+     ],
+     "tracked": [
+      "print(f\"  (an earlier run reported I < T in 30/40, so 10/40 exceeding 1 is the same fact)\")"
+     ]
+    }
+   ]
+  }
+ },
+ "scripts_note": "Each tracked script says in its header that only its path constants differ from the version that produced the printed values. The comparison above is of statements, so docstrings and comments are left out; what it lists is every statement that differs.",
+ "census_file": {
+  "earlier_copy": "~/scratchpad/w3/DatabaseExtract_v_1.01.csv",
+  "earlier_copy_exists": true,
+  "earlier_modified": "2026-08-02 19:21",
+  "earlier_sha256": "5438940ddef71b6fb8017af609e7599338159f47e2e03ca0439dc0711a8d4cc9",
+  "copy_read_by_RV22": "data/redteam_gate3/step0/tf/DatabaseExtract_v_1.01.csv",
+  "sha256_of_that_copy": "5438940ddef71b6fb8017af609e7599338159f47e2e03ca0439dc0711a8d4cc9",
+  "sha256_in_the_gate_3_record": "5438940ddef71b6fb8017af609e7599338159f47e2e03ca0439dc0711a8d4cc9"
+ },
+ "checks": [
+  {
+   "check": "block2_w3_results.json: its content in rv22_tf_census_nulls.json equals the earlier file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "block2_w3_results.json: the file of this pass equals the earlier file in every field but run times",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "block1_form_a_results.json: the copy in this folder is the file of this pass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "block1_form_a_results.json: the file of this pass equals the earlier file in every field but run times",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "block3_form_b_results.json: the copy in this folder is the file of this pass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "block3_form_b_results.json: the file of this pass equals the earlier file in every field but run times",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "item1_retention_results.json: the copy in this folder is the file of this pass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "item1_retention_results.json: the file of this pass equals the earlier file in every field but run times",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "the census file beside the earlier run is the file RV22 read and the gate 3 record names",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "checks_failed": 0
+}
