@@ -836,5 +836,68 @@
   "the_two_readings_give_the_same_k": true,
   "the_two_readings_give_the_same_value_and_interval": false
  },
- "runtime_seconds": 0.9
+ "runtime_seconds": 0.9,
+ "amendment_2": {
+  "what": "Amendment 2 to PLAN.md fixes which of the two adjusted values is reported for the pan-Census pair: reading A, V3's covariate table as it is. Added after the adviser's ruling on the brief 7 results. No test was rerun and nothing was recomputed: every number in this block is copied from this file, and no value outside the added keys was changed.",
+  "recorded_by": "analysis/redteam/revision/brief7_amendments_record.py rv18",
+  "recorded": "2026-11-21 00:07:22 EST",
+  "plan": "analysis/redteam/revision/PLAN.md, 'Brief 7, amendment 2 (RV18)', commit f937032",
+  "amendment_as_in_PLAN_md": [
+   "2026-11-20. Brief 7, amendment 2 (RV18). Written by the adviser after both adjusted values",
+   "were seen. The method line governs: V3's covariate table as it is (reading A), because the",
+   "gate's three values and the manuscript's three other pairs are computed with it. The",
+   "manuscript reports reading A for the pan-Census pair. Reading B and the three variants stay",
+   "in the results file and are not reported as the adjusted value. The count k is 2 under",
+   "either reading, so this choice does not change the branch."
+  ],
+  "reported_reading": "A: V3's covariate table as it is",
+  "reported_for_the_pan_census_pair": {
+   "pair": "pan-Census",
+   "n": 22,
+   "unadjusted": 0.6307171089779786,
+   "unadjusted_ci95_fisher": [
+    0.2598727589838043,
+    0.8394299070354281
+   ],
+   "adjusted": 0.3269339356295879,
+   "adjusted_ci95": [
+    -0.17807997356181468,
+    0.6956295111875149
+   ],
+   "adjusted_rounded": 0.327,
+   "adjusted_ci95_rounded": [
+    -0.178,
+    0.696
+   ],
+   "interval_excludes_zero": false,
+   "copied_from": "four_pairs.pan_census_reading_A"
+  },
+  "not_reported_as_the_adjusted_value": {
+   "reading_B_the_smaller_of_the_four_cell_counts": {
+    "adjusted_rounded": 0.372,
+    "adjusted_ci95_rounded": [
+     -0.128,
+     0.721
+    ],
+    "where": "four_pairs.pan_census_reading_B; pan_census.reading_B_smaller_of_the_four_cell_counts"
+   },
+   "the_variants": {
+    "adjusted_rounded": {
+     "cell_count_from_the_pan_census_arms_only": 0.221,
+     "specificity_norms_of_the_primary_arms_recomputed_on_the_22_types_and_12816_genes_cell_count_A": 0.408,
+     "specificity_norms_of_the_pan_census_arms_cell_count_B": 0.574
+    },
+    "where": "pan_census.context_no_rule_reads_it"
+   }
+  },
+  "k": 2,
+  "pairs_whose_adjusted_interval_excludes_zero": [
+   "Sun2023",
+   "CellHint"
+  ],
+  "k_under_reading_B": 2,
+  "the_choice_of_reading_changes_the_branch": false,
+  "branch": "the agreement holds after adjustment on 2 of the four pairs",
+  "verdict_line": "RV18: gate passed (the same function returns V3's 0.668, 0.038 and 0.761 with their intervals; the covariate table equals V3's). The value reported for the pan-Census pair is reading A, V3's covariate table as it is, fixed by amendment 2 (PLAN.md, commit f937032): adjusted +0.327 [-0.178, +0.696], n = 22 (unadjusted +0.631 [+0.260, +0.839]). The interval includes zero. Branch: the agreement holds after adjustment on 2 of the four pairs (Sun2023 and CellHint). Reading B (+0.372 [-0.128, +0.721]) and the three variants stay in the results and are not reported as the adjusted value; k is 2 under either reading. No other wording follows from this test."
+ }
 }

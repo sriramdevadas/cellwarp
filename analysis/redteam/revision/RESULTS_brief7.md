@@ -327,14 +327,18 @@ distance, and the count (condition 1b, above).
 
 Script `rv18_pan_census_adjusted_genestd.py`, output `rv18_pan_census_adjusted_genestd.json`. The corrected
 pan-Census centroids of RV10, the two primary centroid tables, V3's stored result and the cell counts on record;
-no network. Run time 1 s.
+no network. Run time 1 s. After the ruling, `brief7_amendments_record.py rv18` added the reported reading to the
+JSON (key `amendment_2`). It computes nothing.
 
 **The gate passes. The count is the same under both readings of the cell-count covariate: the agreement holds
 after adjustment on 2 of the four pairs. The adjusted value of the pan-Census pair differs between the two
-readings (0.327 and 0.372, both with an interval that includes zero); which one the manuscript gives is a question
-for the adviser.**
+readings (0.327 and 0.372, both with an interval that includes zero). Which one the manuscript gives was a
+question for the adviser. Amendment 2 to `PLAN.md` answers it: reading A, V3's covariate table as it is, so the
+value reported for the pan-Census pair is +0.327 [−0.178, +0.696]. Nothing was rerun.**
 
 ### Rule (quoted from PLAN.md)
+
+As registered (`06585c4`):
 
 > Data. The corrected pan-Census centroids of RV10 and the primary pair on the same 22 types and
 > 12,816 genes; cells per type from RV10 and from the primary.
@@ -346,6 +350,15 @@ for the adviser.**
 > Reading rule (fixed). The manuscript gives the adjusted value and interval for each of the four
 > pairs and says that the agreement holds after adjustment "on k of the four pairs", where a pair
 > counts if its adjusted interval excludes zero. No other wording follows from this test.
+
+Amendment 2 (`f937032`), written by the adviser after both adjusted values were seen:
+
+> 2026-11-20. Brief 7, amendment 2 (RV18). Written by the adviser after both adjusted values
+> were seen. The method line governs: V3's covariate table as it is (reading A), because the
+> gate's three values and the manuscript's three other pairs are computed with it. The
+> manuscript reports reading A for the pan-Census pair. Reading B and the three variants stay
+> in the results file and are not reported as the adjusted value. The count k is 2 under
+> either reading, so this choice does not change the branch.
 
 ### How it was computed
 
@@ -383,11 +396,11 @@ replication arm.
 
 PLAN.md says "V3's adjustment, unchanged" and lists as data "cells per type from RV10 and from the primary". The
 two cannot both be taken literally for the cell-count covariate, so both readings were computed; they were fixed
-in the script before any value was seen.
+in the script before any value was seen. Amendment 2 settles it: the method line governs, which is reading A.
 
-- **Reading A:** V3's covariate table as it is. RV10's cell counts are not used.
-- **Reading B:** the same two specificity norms, and the smaller of the four cell counts of the type (pan-Census
-  human, pan-Census mouse, primary human, primary mouse).
+- **Reading A (the reading amendment 2 fixes):** V3's covariate table as it is. RV10's cell counts are not used.
+- **Reading B (kept here; not reported as the adjusted value):** the same two specificity norms, and the smaller
+  of the four cell counts of the type (pan-Census human, pan-Census mouse, primary human, primary mouse).
 
 The covariate differs in three types (bold): mature NK T cell, myeloid leukocyte and smooth muscle cell.
 
@@ -423,13 +436,15 @@ The covariate differs in three types (bold): mature NK T cell, myeloid leukocyte
 | Sun2023 | 15 | +0.657 [+0.186, +0.883] | **+0.668** | [+0.114, +0.905] | **yes** |
 | PanSci | 16 | +0.753 [+0.383, +0.915] | **+0.038** | [−0.550, +0.601] | no |
 | CellHint | 15 | +0.932 [+0.791, +0.979] | **+0.761** | [+0.296, +0.934] | **yes** |
-| pan-Census, reading A: V3's covariates as they are | 22 | +0.631 [+0.260, +0.839] | **+0.327** | [−0.178, +0.696] | no |
-| pan-Census, reading B: the smaller of the four cell counts | 22 | +0.631 [+0.260, +0.839] | **+0.372** | [−0.128, +0.721] | no |
+| pan-Census, reading A: V3's covariates as they are. **Reported (amendment 2)** | 22 | +0.631 [+0.260, +0.839] | **+0.327** | [−0.178, +0.696] | no |
+| pan-Census, reading B: the smaller of the four cell counts. Not reported as the adjusted value | 22 | +0.631 [+0.260, +0.839] | **+0.372** | [−0.128, +0.721] | no |
 
 With n = 22 and three covariates the interval excludes zero when |ρ| is above 0.477.
 
 Under both readings the pan-Census interval includes zero. A pair counts if its adjusted interval excludes zero:
-Sun2023 and CellHint count, PanSci and pan-Census do not, so **k = 2** under either reading.
+Sun2023 and CellHint count, PanSci and pan-Census do not, so **k = 2** under either reading. With amendment 2 the
+adjusted values of the four pairs are +0.668 [+0.114, +0.905], +0.038 [−0.550, +0.601], +0.761 [+0.296, +0.934]
+and, for pan-Census, +0.327 [−0.178, +0.696].
 
 ### Facts for the adviser (no rule reads them)
 
@@ -452,13 +467,14 @@ Sun2023 and CellHint count, PanSci and pan-Census do not, so **k = 2** under eit
 | Specificity norms of the pan-Census arms (22 types, 12,816 genes); cell count as reading B | +0.574 | [+0.134, +0.825] | **yes** |
 
    The third takes the specificity norms from the pan-Census arms themselves; its interval excludes zero. It is
-   not V3's adjustment, and no rule reads it. It is listed because the count would be 3 of 4 under it.
+   not V3's adjustment, and no rule reads it. It is listed because the count would be 3 of 4 under it. Amendment 2
+   keeps the three variants in this file and reports none of them as the adjusted value.
 3. **Unadjusted against adjusted.** Sun2023 does not fall (0.657 to 0.668); CellHint falls from 0.932 to 0.761;
    PanSci from 0.753 to 0.038; pan-Census from 0.631 to 0.327 (A) or 0.372 (B).
 
 ### Verdict
 
-**RV18: gate passed (the same function returns V3's 0.668, 0.038 and 0.761 with their intervals; the covariate table equals V3's). Pan-Census, n = 22: unadjusted +0.631 [+0.260, +0.839]; adjusted +0.327 [−0.178, +0.696] with V3's covariates as they are (reading A) and +0.372 [−0.128, +0.721] with the smaller of the four cell counts (reading B). Both intervals include zero. Branch: the agreement holds after adjustment on 2 of the four pairs (Sun2023 and CellHint), under both readings. The rule gives one count and two values for the pan-Census row; which of the two the manuscript gives is for the adviser to say. No other wording follows from this test.**
+**RV18: gate passed (the same function returns V3's 0.668, 0.038 and 0.761 with their intervals; the covariate table equals V3's). The value reported for the pan-Census pair is reading A, V3's covariate table as it is, fixed by amendment 2 (`PLAN.md`, commit `f937032`): adjusted +0.327 [−0.178, +0.696], n = 22 (unadjusted +0.631 [+0.260, +0.839]). The interval includes zero. Branch: the agreement holds after adjustment on 2 of the four pairs (Sun2023 and CellHint). Reading B (+0.372 [−0.128, +0.721]) and the three variants stay in the results and are not reported as the adjusted value; k is 2 under either reading. No other wording follows from this test.**
 
 ---
 
