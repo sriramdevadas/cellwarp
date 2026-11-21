@@ -403,3 +403,69 @@ Under it both intervals include zero, which is the second branch. Because the ot
 an interval that excludes zero in the human baseline, the second branch is tightened: the
 manuscript reports both readings with their intervals, says that the result depends on the
 standardization set, and makes no statement that a shared ordering is absent.
+
+2026-11-20. Brief 7. Reading rules written by the adviser before any script below existed.
+
+## RV17: variance components of the Procrustes-residual ranking, with the corrected columns
+
+Data. The inputs of tests 1f and V5, with the pan-Census column replaced by the corrected
+matched-n ranks of RV10 and the mouse lemur column, if it enters either test, by those of RV11.
+Nothing else changes: the same types, statistics and code, imported or mirrored.
+Gate. With the deposited columns the same code returns the stored 1f and V5 values. If not, stop.
+Reading rule (fixed). The recomputed values replace the old ones wherever the manuscript quotes
+them: the intraclass correlation with its interval, Kendall's W with its p, the top-set overlap
+p, and the count of atlases in which the consensus is no better than the median single atlas.
+The sentence "cell type accounts for none of the variance in rank" stays if the intraclass
+correlation rounds to 0.00. If it is positive and the upper end of its interval is below 0.25,
+the text says "little of the variance" and gives the value and interval. Otherwise the text
+gives the value and interval with no such phrase.
+
+## RV18: gene-standardized agreement on the pan-Census pair after adjustment
+
+Data. The corrected pan-Census centroids of RV10 and the primary pair on the same 22 types and
+12,816 genes; cells per type from RV10 and from the primary.
+Method. V3's adjustment, unchanged: both per-type vectors rank-residualized on the specificity
+norm in each species and on the smaller cell count; Fisher interval with standard error
+1.06/sqrt(n - 6).
+Gate. The same function returns V3's three stored adjusted values (0.668, 0.038, 0.761). If not,
+stop.
+Reading rule (fixed). The manuscript gives the adjusted value and interval for each of the four
+pairs and says that the agreement holds after adjustment "on k of the four pairs", where a pair
+counts if its adjusted interval excludes zero. No other wording follows from this test.
+
+## RV19: exact permutation p for the tests on six landmarks
+
+Six landmarks have 720 relabelings. A p below 1/720 cannot be reached, and 10,000 random draws
+revisit each relabeling about fourteen times.
+Tests. (a) Andrews against Tabula Muris Senis, corrected (RV8). (b) The within-human control:
+the pooled human arm against Tabula Sapiens, corrected (RV9; scripts/15, comparison A).
+(c) Tabula Sapiens against Tabula Muris Senis on the same six types (the 0.317 value), as
+scripts/15 computes it and as scripts/09 computes it. (d) The S4 Fig control of scripts/09
+(the 0.607 value).
+Method. For each test, the distance for every one of the 720 relabelings of the arm the script
+permutes, computed exactly as that script computes one permuted distance. Exact p = (number of
+relabelings with a distance at or below the observed one, the identity included) / 720. Also the
+exact null median and obs/null against it.
+Gate. For each test the identity relabeling returns the stored observed distance to 1e-9, and
+every distance among the script's 10,000 draws occurs among the 720 to 1e-9. If not, stop that
+test.
+Reading rules (fixed).
+- The manuscript reports the exact p for these tests. It keeps obs/null as the deposited scripts
+  define it unless the exact null median changes obs/null in the second decimal; then it gives
+  the exact value and says so.
+- Andrews: "significant before correction only" stays if the exact p is below 0.05. Otherwise
+  Andrews is described as not significant, in Results 3, in Fig 3 and in its legend.
+- (b), (c), (d): each is said to clear its null if its exact p is below 0.05, and the exact p is
+  given. Nothing in this test compares a within-species value with a cross-species one.
+
+## L5(a): do the fifteen pan-Census datasets share anything with the two primary atlases?
+
+For each of the fifteen files of data/replication/pan_census_manifest.csv: dataset title and id;
+collection name, id and DOI; species; cells in the file; cells used in the corrected RV10 run;
+the donor identifiers and the disease values of the used cells; and the filters the deposited
+script applies when it chooses cells.
+Reading rule (fixed). "Share neither original atlas" stays if none of the fifteen datasets
+belongs to the Tabula Sapiens or Tabula Muris Senis collection and no donor identifier of the
+used cells occurs among the donors of the primary cells. Otherwise the text names the overlap.
+If the used cells include a disease value other than normal, the text says that the pooled set
+is not restricted to normal tissue and gives the share of such cells per species.
