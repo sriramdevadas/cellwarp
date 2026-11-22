@@ -876,3 +876,35 @@ and the p must equal the stored ones exactly.
 
 What the adviser knew when ruling: the counts of lookup L9(a) (765 entries after the split, 612 in the gene
 space, 73 of them census genes and 539 not), and nothing about the conservation scores of the added genes.
+
+2026-11-22. Brief 10A. Written by the adviser after RESULTS_brief9_pass2.md, its notes and s13_inventory_closed_v2.csv had been read in full, and before any file of the review copy existed.
+
+## Brief 10A (2026-11-22): review copy of the revised paper, built by copy
+
+No analysis is run and no result changes. The revised manuscript, supporting text, tables and
+submission-system fields are assembled by copy under docs/submission/plosone/revision/ from two
+input files written by the adviser (MAIN_TEXT_PROPOSED.md, SUPPORTING_TEXT_PROPOSED.md) and from
+stored result files. The submitted files, their pins and their builders are not changed. A later
+brief makes the revised files the canonical ones, after the author's review.
+
+Rules fixed before the build.
+1. Text is applied mechanically. A string to be replaced must occur exactly once where the input
+   file says it is. If one does not, nothing is applied to that file and every such string is
+   reported.
+2. Every value in a table built here is read from a stored result file by a script. A value with
+   no stored result is left empty and listed.
+3. Each point of the "to confirm" lists is answered as holds, does not hold or cannot tell, with
+   the file that shows it. A point that does not hold is reported. The text is not changed to fit.
+4. S13 Table is the closed table s13_inventory_closed_v2 with every value unchanged. Its wording
+   for readers carries no identifier of a plan block, an amendment, a ruling or a lookup.
+5. References are numbered in order of first citation in the revised text.
+
+Proposed by the adviser on 22 November for the author's review; the review copy is built with
+them.
+a. The drug-target test (T51, T52) stays counted and is no longer reported. The note on its two
+   rows says that its inputs cannot be reconstructed from the deposit, and both availability
+   statements drop its entry.
+b. The Data Availability statement held in the submission system is revised with the Methods
+   section: the marker list is the first CellMarker release, the transcription-factor census gets
+   an entry, the Andrews data are read through the Census, and pan-Census gets an entry of its own.
+c. The citation of the standardization summary in Methods becomes S8 Table.
