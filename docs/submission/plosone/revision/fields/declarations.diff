@@ -1,0 +1,83 @@
+--- docs/declarations.txt (submitted)
++++ fields/declarations_revised.txt
+@@ -27,4 +27,7 @@
+   the CellWarp method pinned as a versioned dependency: Zenodo,
+   https://doi.org/10.5281/zenodo.22073208.
++The plans, scripts and result files of the analyses added after submission
++are in the code deposit. The per-donor aggregate files and the result files
++of the conserved-contribution analyses are in the outputs deposit.
+ 
+ CELLxGENE Census version pinning:
+@@ -59,9 +62,13 @@
+ - Qu et al. (2022), Macaca fascicularis: GEO GSE196792; author-provided
+   cell-type assignments from Zenodo doi:10.5281/zenodo.5881495.
+-- Andrews et al. (2024): GEO GSE240429.
++- Andrews et al. (2024): CZ CELLxGENE Census (version 2025-11-08); original
++  deposit GEO GSE240429.
+ - Mouse Cell Atlas (Han et al., 2018): GEO GSE108097.
+-- Pooled human comparison set: CZ CELLxGENE Census query (version 2025-11-08;
+-  adult, normal, primary Homo sapiens, excluding Tabula Sapiens). The
+-  15-dataset UUID manifest is archived with the code as
++- Pooled human comparison set: CZ CELLxGENE Census query (version
++  2025-11-08; adult, normal, primary Homo sapiens, excluding Tabula
++  Sapiens).
++- Pan-Census replication: fifteen CZ CELLxGENE Census datasets (version
++  2025-11-08), six human and nine mouse, listed in S17 Table with their
++  identifiers and file checksums. The manifest is archived with the code as
+   data/replication/pan_census_manifest.csv.
+ 
+@@ -73,10 +80,16 @@
+   deposit and are canonical for reproduction, since BioMart returns can shift
+   across releases.
+-- CellMarker 2.0 (http://bio-bigdata.hrbmu.edu.cn/CellMarker/, downloaded
+-  2026-03-16). The raw database is not redistributed; the derived subset of
+-  experimentally-validated human marker entries used here is archived in the
+-  code deposit as data/validation/cellmarker/cellmarker_human_filtered.csv,
+-  and the filtering criteria are in Materials and Methods. It is an input to
+-  the conserved-contribution gate reported in Results section 5 (Fig 5).
++- CellMarker, first release (Zhang et al., 2019;
++  http://xteam.xbio.top/CellMarker/, file Human_cell_markers.txt, downloaded
++  2026-03-16). The raw database is not redistributed. The subset used here,
++  the human entries whose marker source is experimental and which name a
++  gene (2,218 entries), is archived in the code deposit as
++  data/validation/cellmarker/cellmarker_human_filtered.csv, and the criteria
++  are in Materials and Methods. It supplies the marker genes of the
++  comparison in Results section 5 and of two tests listed in S13 Table.
++- Human transcription-factor census: Human TFs v1.01 (Lambert et al., 2018;
++  http://humantfs.ccbr.utoronto.ca/download/v_1.01/, file
++  DatabaseExtract_v_1.01.csv). The code deposit records its checksum. It
++  supplies the census of the comparison in Results section 5.
+ - MSigDB, supplying the niche-adaptation gene sets and the housekeeping gene
+   set: https://www.gsea-msigdb.org/gsea/msigdb/
+@@ -94,9 +107,4 @@
+   (2014) mouse bigWig: https://www.encodeproject.org/ and GEO
+   GSM1441277-GSM1441283.
+-- ChEMBL and DrugBank, drug-target conservation (S1 Text, mechanistic null 10,
+-  an exploratory and non-significant test). The database releases were not
+-  recorded and the derived tables are not retained, so this input is not
+-  reconstructible from the deposit; the reported statistic is available as
+-  output/t3g/primary_correlation_results.json. See DATA_SOURCES.md.
+ 
+ Analyses this paper does not report:
+@@ -211,2 +219,21 @@
+ the Human and Mammalian Brain Atlas basal-ganglia atlas, CellHint, Andrews
+ et al., and the pooled pan-Census human comparison set.)
++
++================================================================
++SECTION 8 — TITLE, SHORT TITLE AND ABSTRACT (as the revised manuscript has them)
++================================================================
++
++(Read by script from docs/submission/plosone/revision/text/manuscript_combined.txt. The submitted
++declarations file has no such section. Each field is on one unwrapped line.)
++
++Full title
++
++Conserved geometry of cell-type identity across mammals, and a limit on ranking cell types by Procrustes residual
++
++Short title
++
++Conserved cell-type geometry across mammals and the limits of Procrustes residual rankings
++
++Abstract (300 words)
++
++The relative positions of cell types in transcriptomic space (the geometry of cell-type identity) are widely assumed conserved across species, and comparative studies rank cell types by how far each has diverged. These are different claims, and they fare differently. We treat each type as a landmark (its mean expression across orthologous genes) and use Procrustes superimposition to separate the configuration of types from the orientation of each type's internal spread. In human and mouse, the configuration is conserved far beyond chance: cross-species disparity is 0.52 times the null median (1 = chance; p < 10⁻⁶). Much of that margin reflects coarse marker structure, though a smaller residual persists when labels are permuted only within marker-similarity groups. The conservation is carried disproportionately by the genes whose own expression is most conserved, themselves enriched for identity transcription factors. Within-type covariance orientation is also shared: matched types agree more closely than mismatched ones, before and after the centroid-optimal rotation and after adjusting for library size, detection rate and donor. After rotation it is absent at one dimension, and its leading axis is ribosomal in most types. The rotation compresses statistic and null together, so the agreement does not show that the two layers carry independent information. The decomposition replicates across three primate pairs from a harmonized basal-ganglia atlas (p < 10⁻⁴). Rankings of cell types by Procrustes residual behave differently: stable when cells are resampled, less so across donors, and not demonstrably correlated across four atlas pairs. The limit belongs to the measure. In a calibrated simulation of the pipeline, rank recovery peaks at ρ ≈ 0.45 and does not rise with more cells. Rankings by gene-standardized correlation, however, agree more closely (ρ = 0.63–0.93). A Procrustes-residual ranking from a single atlas pair is an atlas-specific observation, not a resolved biological ordering.
