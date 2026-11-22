@@ -1,4 +1,5 @@
-"""build_declarations.py: the fields of the submission system for the review copy (brief 10A, Part 4).
+"""build_declarations.py: the fields of the submission system for the review copy (brief 10A, Part 4; second
+pass, Part 3).
 
 Writes, in fields/:
   declarations_submitted.txt   a byte copy of docs/declarations.txt (checked);
@@ -20,6 +21,13 @@ The Census version of the Andrews entry. The brief asks that the entry give the 
 analysis/redteam/revision/rv8_andrews_rebuild.py opened. That script records it in
 analysis/redteam/revision/rv8_andrews_rebuild.json (environment.census_version). If the version in the entry of
 the table differs, the recorded version is written in its place and the report says so.
+
+Second pass of brief 10A. Three more rows are applied, after the seven of the first brief: they are read from
+fields/src/da_entries_from_brief_pass2.md, which holds the table of Part 3 of the second-pass brief, cut from the
+pasted brief by a logged command. The first of them rewrites the entry that the first brief said to leave. Two forms
+of row are new and are read here: a new entry "after the entry that begins" quoted words, and a change of quoted
+words inside a named entry "as revised", where the words must occur exactly once in that entry. The report names the
+table of each row.
 
 How an entry is found. In the declarations file an entry is a line that starts with "- " and the lines after it
 that start with two blanks. Its text is those lines joined by single blanks. The table names an entry either in
@@ -44,7 +52,8 @@ FIELDS = HERE.parent
 REVISION = FIELDS.parent
 REPO = REVISION.parents[3]
 SUBMITTED = REPO / "docs/declarations.txt"
-TABLE = HERE / "da_entries_from_brief.md"
+TABLES = [("the first brief", HERE / "da_entries_from_brief.md"),
+          ("the second pass", HERE / "da_entries_from_brief_pass2.md")]
 MANUSCRIPT = REVISION / "text/manuscript_combined.txt"
 RV8 = REPO / "analysis/redteam/revision/rv8_andrews_rebuild.json"
 WIDTH = 76
@@ -52,10 +61,10 @@ WIDTH = 76
 TICK = re.compile(r"`([^`]*)`")
 
 
-def read_table():
-    """The rows of the brief's table as (what the first cell says, what the second cell says)."""
+def read_table(path):
+    """The rows of a table of the brief as (what the first cell says, what the second cell says)."""
     rows = []
-    for line in TABLE.read_text(encoding="utf-8").splitlines():
+    for line in path.read_text(encoding="utf-8").splitlines():
         if not line.startswith("|") or set(line) <= set("|- "):
             continue
         cells = [c.strip() for c in line.strip().strip("|").split(" | ")]
@@ -109,9 +118,10 @@ def main():
     lines = text.split("\n")
     report = []
 
-    rows = read_table()
+    rows = [(which, n, first, second) for which, path in TABLES
+            for n, (first, second) in enumerate(read_table(path), 1)]
     opened = json.loads(RV8.read_text(encoding="utf-8"))["environment"]["census_version"]
-    for n, (first, second) in enumerate(rows, 1):
+    for which, n, first, second in rows:
         new = TICK.findall(second)
         if "Andrews" in first and len(new) == 1:
             stated = re.findall(r"version (\d{4}-\d{2}-\d{2})", new[0])
@@ -125,7 +135,38 @@ def main():
                               "opened %s, which is written in its place" % (stated[0], opened))
             else:
                 report.append("NOT CHECKED  the Andrews entry of the table does not name one Census version")
-        label = "row %d of the table (%s)" % (n, first if len(first) < 90 else first[:87] + "...")
+        label = "row %d of the table of %s (%s)" % (n, which, first if len(first) < 90 else first[:87] + "...")
+        after_words = re.match(r"\(new entry, after the entry that begins `([^`]*)`\)$", first)
+        if after_words:
+            # second pass: the entry, as the file stands now, that begins with the quoted words
+            named = [e for e in entries_of(lines) if e[2].startswith(after_words.group(1))]
+            if len(named) != 1 or len(new) != 1 or second != "`%s`" % new[0]:
+                report.append("NOT APPLIED  %s: %d entries begin %r; the entry is not inserted"
+                              % (label, len(named), after_words.group(1)))
+                continue
+            block = wrap(new[0])
+            lines[named[0][1]:named[0][1]] = block
+            report.append("applied      %s: one entry of %d lines inserted after the entry that begins %r"
+                          % (label, len(block), after_words.group(1)))
+            continue
+        inside = re.match(r"In the (\S+) entry as revised, the words `([^`]*)`$", first)
+        if inside:
+            # second pass: quoted words inside the entry, as the file stands now, that begins with the named word
+            named = [e for e in entries_of(lines) if e[2].startswith("- " + inside.group(1))]
+            if len(named) != 1 or len(new) != 1 or second != "`%s`" % new[0]:
+                report.append("NOT APPLIED  %s: %d entries begin '- %s'; the entry is left as it stands"
+                              % (label, len(named), inside.group(1)))
+                continue
+            a, b, old = named[0]
+            if old.count(inside.group(2)) != 1:
+                report.append("NOT APPLIED  %s: the words occur %d times in the entry, not once; the entry is left "
+                              "as it stands" % (label, old.count(inside.group(2))))
+                continue
+            block = wrap(old.replace(inside.group(2), new[0]))
+            lines[a:b] = block
+            report.append("applied      %s: the words found once in the entry that begins '- %s'; %d lines became %d"
+                          % (label, inside.group(1), b - a, len(block)))
+            continue
         after = re.match(r"\(new entry, after the (\S+) entry\)$", first)
         if after:
             # the entry, as the file stands now, that begins with the word the cell names
@@ -197,8 +238,9 @@ def main():
                                                                                len(fields["short_title"]), words))
     (FIELDS / "declarations_report.txt").write_text("\n".join(report) + "\n", encoding="utf-8")
     print("\n".join(report))
-    print("rows of the table: %d; applied %d; left as the brief says %d; NOT APPLIED %d"
-          % (len(rows), sum(r.startswith("applied") for r in report), sum(r.startswith("left") for r in report),
+    print("rows of the two tables: %d (%s); applied %d; left as the first brief says %d; NOT APPLIED %d"
+          % (len(rows), ", ".join("%s %d" % (which, sum(1 for r in rows if r[0] == which)) for which, _ in TABLES),
+             sum(r.startswith("applied") for r in report), sum(r.startswith("left") for r in report),
              sum(r.startswith("NOT APPLIED") for r in report)))
 
 

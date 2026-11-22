@@ -1,9 +1,12 @@
 checked      the Census version of the Andrews entry (2025-11-08) is the version that rv8_andrews_rebuild.py opened, as its result file records it
-applied      row 1 of the table (`- Andrews et al. (2024): GEO GSE240429.`): named in full, found once; 1 lines became 2 (1 entry)
-applied      row 2 of the table (The entry that begins `- Pooled human comparison set:` and ends `data/replication/pan_c...): named by its first and last words, found once; 4 lines became 7 (2 entries)
-applied      row 3 of the table (The entry that begins `- CellMarker 2.0` and ends `(Fig 5).`): named by its first and last words, found once; 6 lines became 8 (1 entry)
-applied      row 4 of the table ((new entry, after the CellMarker entry)): one entry of 4 lines inserted after the entry that begins '- CellMarker'
-left         row 5 of the table (The entry that begins `- MSigDB, supplying the niche-adaptation gene sets`): found once (lines 91 to 92 of the submitted file); the brief says not to rewrite it
-applied      row 6 of the table (The entry that begins `- ChEMBL and DrugBank` and ends `See DATA_SOURCES.md.`): named by its first and last words, found once; 5 lines became 0 (removed)
-applied      row 7 of the table ((new sentence, at the end of the Deposits block)): 3 lines added after the last entry of the Deposits block
+applied      row 1 of the table of the first brief (`- Andrews et al. (2024): GEO GSE240429.`): named in full, found once; 1 lines became 2 (1 entry)
+applied      row 2 of the table of the first brief (The entry that begins `- Pooled human comparison set:` and ends `data/replication/pan_c...): named by its first and last words, found once; 4 lines became 7 (2 entries)
+applied      row 3 of the table of the first brief (The entry that begins `- CellMarker 2.0` and ends `(Fig 5).`): named by its first and last words, found once; 6 lines became 8 (1 entry)
+applied      row 4 of the table of the first brief ((new entry, after the CellMarker entry)): one entry of 4 lines inserted after the entry that begins '- CellMarker'
+left         row 5 of the table of the first brief (The entry that begins `- MSigDB, supplying the niche-adaptation gene sets`): found once (lines 91 to 92 of the submitted file); the brief says not to rewrite it
+applied      row 6 of the table of the first brief (The entry that begins `- ChEMBL and DrugBank` and ends `See DATA_SOURCES.md.`): named by its first and last words, found once; 5 lines became 0 (removed)
+applied      row 7 of the table of the first brief ((new sentence, at the end of the Deposits block)): 3 lines added after the last entry of the Deposits block
+applied      row 1 of the table of the second pass (The entry that begins `- MSigDB, supplying the niche-adaptation gene sets` and ends `ht...): named by its first and last words, found once; 2 lines became 8 (1 entry)
+applied      row 2 of the table of the second pass ((new entry, after the entry that begins `- Pan-Census replication:`)): one entry of 6 lines inserted after the entry that begins '- Pan-Census replication:'
+applied      row 3 of the table of the second pass (In the CellMarker entry as revised, the words `are in Materials and Methods.`): the words found once in the entry that begins '- CellMarker'; 8 lines became 8
 added        section 8 at the end: full title (113 characters), short title (90 characters) and abstract (300 words), read from the revised manuscript

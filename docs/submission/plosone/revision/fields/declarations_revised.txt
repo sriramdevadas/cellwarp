@@ -71,6 +71,12 @@ Replication and comparison datasets:
   2025-11-08), six human and nine mouse, listed in S17 Table with their
   identifiers and file checksums. The manifest is archived with the code as
   data/replication/pan_census_manifest.csv.
+- Primate cortex series (middle temporal gyrus; human, chimpanzee, gorilla,
+  rhesus macaque and marmoset; Jorstad et al., 2023): the authors' release
+  at the Neuroscience Multi-omic Archive,
+  https://data.nemoarchive.org/publication_release/Great_Ape_MTG_Analysis/
+  (raw reads: NeMO dat-net1412). The checksums of the files read are
+  recorded with the code.
 
 Reference tables and databases supporting the reported analyses:
 - Ensembl BioMart. Human-mouse 1:1 orthologs, release 115, accessed
@@ -85,14 +91,20 @@ Reference tables and databases supporting the reported analyses:
   the human entries whose marker source is experimental and which name a
   gene (2,218 entries), is archived in the code deposit as
   data/validation/cellmarker/cellmarker_human_filtered.csv, and the criteria
-  are in Materials and Methods. It supplies the marker genes of the
+  are in Materials and methods. It supplies the marker genes of the
   comparison in Results section 5 and of two tests listed in S13 Table.
 - Human transcription-factor census: Human TFs v1.01 (Lambert et al., 2018;
   http://humantfs.ccbr.utoronto.ca/download/v_1.01/, file
   DatabaseExtract_v_1.01.csv). The code deposit records its checksum. It
   supplies the census of the comparison in Results section 5.
-- MSigDB, supplying the niche-adaptation gene sets and the housekeeping gene
-  set: https://www.gsea-msigdb.org/gsea/msigdb/
+- Gene-set libraries. The niche-adaptation gene sets and their control sets
+  were taken from two Enrichr libraries, MSigDB_Hallmark_2020 and
+  Reactome_Pathways_2024 (https://maayanlab.cloud/Enrichr/), fetched by name
+  with gseapy; no release date of either library was recorded. The
+  housekeeping gene set is HOUNKPE_HOUSEKEEPING_GENES of MSigDB (collection
+  C2:CGP; https://www.gsea-msigdb.org/gsea/msigdb/); it is written into the
+  analysis code as a list of gene symbols, and no MSigDB release was
+  recorded.
 - STRING v12.0, protein-protein interaction network centrality:
   https://string-db.org/
 - DoRothEA (confidence levels A-C), transcription-factor network complexity:
