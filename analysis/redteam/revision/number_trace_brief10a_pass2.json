@@ -1,0 +1,38 @@
+{
+ "what": "summary of number_trace_brief10a_pass2.csv",
+ "first_build": "a2f344a",
+ "script": "analysis/redteam/revision/brief10a_pass2_number_trace.py",
+ "stored_values_searched": 516211,
+ "files_read_besides_the_inventory_and_table_values": 123,
+ "entries_read": 104,
+ "entries_whose_text_differs_from_the_first_build": [
+  "M24",
+  "M25",
+  "M38",
+  "M39",
+  "M42",
+  "M43",
+  "M44",
+  "M50",
+  "C01",
+  "C09",
+  "C11",
+  "C14",
+  "C15",
+  "A12",
+  "A16",
+  "A22",
+  "N16",
+  "N18",
+  "N19",
+  "N20"
+ ],
+ "numbers_new_in_the_second_build": 101,
+ "numbers_of_the_first_build_no_longer_in_those_entries": 48,
+ "whole_numbers_below_100_in_those_lines_left_out": 151,
+ "by_status": {
+  "found, weak": 15,
+  "found, strong": 85,
+  "not found": 1
+ }
+}
