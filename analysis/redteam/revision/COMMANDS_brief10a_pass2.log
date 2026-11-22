@@ -1,0 +1,625 @@
+[1 17:14:06] date '+%Y-%m-%d %H:%M:%S'; git status --porcelain=v1; echo "--- branch and tip"; git rev-parse --abbrev-ref HEAD; git rev-parse --short HEAD; git log --oneline -3 | cut -c1-80; echo "--- nothing pushed beyond the remote branch?"; git rev-parse --short origin/plosone-revision 2>/dev/null || echo "(no remote branch of that name)"
+[2 17:14:12] S2=<S2>; .venv/bin/python -m pytest > $S2/p2_pytest_before.txt 2>&1; echo "pytest exit $?"; tail -1 $S2/p2_pytest_before.txt; .venv/bin/python reproduce/validate.py > $S2/p2_validate_before.txt 2>&1; echo "validate exit $?"; grep -E '[0-9]+/[0-9]+ passed' $S2/p2_validate_before.txt | tail -1; git status --porcelain=v1 | grep -v conserved_contribution; echo "(end of status)"
+[3 17:14:22] P=analysis/redteam/revision/PLAN.md; wc -l $P; grep -n -E '^(## |2026-|\*\*2026|---$|Appended|[0-9]{4}-[0-9]{2}-[0-9]{2})' $P | tail -24 | cut -c1-150; echo "--- the lines just before each of the last three '## Brief' headings"; for n in $(grep -n -E '^## Brief' $P | tail -3 | cut -d: -f1); do sed -n "$((n-4)),$((n))p" $P | cat -A | cut -c1-140; echo "   ..."; done; echo "--- the last 6 lines of the file"; tail -6 $P | cat -A | cut -c1-140; echo "--- the first-pass brief said how to append:"; grep -n -i -E 'append.*PLAN|PLAN text|under a line' ~/.claude/paste-cache/af7842119170f6bb.txt | cut -c1-260 | head -6
+[4 17:14:32] P=analysis/redteam/revision/PLAN.md; echo "--- lines 834 to 838"; sed -n '834,838p' $P | cat -e | cut -c1-400; echo "--- lines 878 to 884"; sed -n '878,884p' $P | cat -e | cut -c1-400; echo "--- the last 5 lines"; tail -5 $P | cat -e | cut -c1-200; echo "--- does the file end with a newline: $(tail -c 1 $P | od -An -c | tr -d ' ')"; echo "--- the pasted brief of this pass: lines of its PLAN block"; grep -n -E '^## PLAN text|^```|^## Part 1' ~/.claude/paste-cache/5ba1be1d3d75ceb1.txt | head -8; wc -l -c ~/.claude/paste-cache/5ba1be1d3d75ceb1.txt
+[5 17:14:46] .venv/bin/python -I -B - <<'PY'
+# step 0.2: the PLAN text of the pasted brief, appended verbatim under a date line in the form of the earlier ones
+from pathlib import Path
+paste = (Path.home() / '.claude/paste-cache/5ba1be1d3d75ceb1.txt').read_text(encoding='utf-8').split('\n')
+start = paste.index('## PLAN text (append verbatim to `analysis/redteam/revision/PLAN.md`)')
+fences = [k for k in range(start, len(paste)) if paste[k] == '```'][:2]
+block = paste[fences[0] + 1:fences[1]]
+assert block[0].startswith('## Brief 10A, amendment 1 (2026-11-22)') and block[-1].startswith('   niche-adaptation'), (block[0], block[-1])
+plan = Path('analysis/redteam/revision/PLAN.md')
+old = plan.read_text(encoding='utf-8')
+assert old.endswith('\n') and not old.endswith('\n\n') and 'Brief 10A, amendment 1' not in old
+date_line = ('2026-11-22. Brief 10A, amendment 1. Written by the adviser after RESULTS_brief10a.md, TO_CONFIRM_brief10a.md and '
+             'IMPLEMENTATION_NOTES_brief10a.md had been read in full, the three revised text files compared with his own '
+             'assembled copy and every row of tables/src/s13_public_text.csv read.')
+new = old + '\n' + date_line + '\n\n' + '\n'.join(block) + '\n'
+plan.write_text(new, encoding='utf-8')
+back = plan.read_text(encoding='utf-8')
+tail = back[len(old):].split('\n')
+print('lines of the block in the pasted brief:', len(block), '(paste lines %d to %d)' % (fences[0] + 2, fences[1]))
+print('appended lines:', len(tail) - 1, '| the block as appended equals the block of the brief:', tail[3:-1] == block)
+print('the file before the append is unchanged:', back.startswith(old))
+PY
+git diff --stat | cat; git diff | grep -c '^+[^+]'; git diff | grep -c '^-[^-]'; git status --porcelain=v1 | grep -v conserved_contribution
+[6 17:14:52] git add analysis/redteam/revision/PLAN.md && git commit -q -m "Revision plan: brief 10A, amendment 1" && git log --oneline -1 && git show --stat --format='%h %s' HEAD | tail -3; git status --porcelain=v1 | grep -v conserved_contribution; echo "(end of status)"
+
+NOTE (17:19) BRIEF 10A, SECOND PASS. Entries 1 to 6 above were made while this log was in the scratch folder
+(<S2>/COMMANDS_brief10a_pass2.pre.log), so that PLAN.md could be committed alone (entry 6, e6b7f9b) before any other file was
+written in the repository. The log was then copied to its place by a command outside the helper, and the helper writes here from
+entry 7 on. Same session as the first pass of brief 10A (it closed with a2f344a); the helper is a copy of that pass's helper with
+its own counter. Before entry 1, outside the helper: the clock, a look at the helper of the first pass, at the file of the pasted
+brief (~/.claude/paste-cache/5ba1be1d3d75ceb1.txt) and at the names and sizes of the three input files in ~/Downloads; the making
+of this helper and of a scratch notes file. Between entries 6 and 7, after a pause of the session: the clock, the helper's counter,
+a listing of the scratch folder, git rev-parse and git status, and the same listing of ~/Downloads. As in the first pass, scripts
+are written and corrected with the editor's file tools and by short patches that replace an exact text; those and the reads with
+the editor are counted from the transcript in the closing block.
+
+[7 17:19:28] grep -n -c '^\[6 .*git commit -q -m "Revision plan: brief 10A, amendment 1"' analysis/redteam/revision/COMMANDS_brief10a_pass2.log; I=docs/submission/plosone/revision/inputs; echo "--- the first issue, as committed"; ls -la $I | awk '{print $5, $9}'; shasum -a 256 $I/*.md | cut -c1-64,65-; echo "--- the three files of the second issue in ~/Downloads"; wc -c ~/Downloads/MAIN_TEXT_PROPOSED.md ~/Downloads/SUPPORTING_TEXT_PROPOSED.md ~/Downloads/S13_PUBLIC_CHANGES.csv; shasum -a 256 ~/Downloads/MAIN_TEXT_PROPOSED.md ~/Downloads/SUPPORTING_TEXT_PROPOSED.md ~/Downloads/S13_PUBLIC_CHANGES.csv; echo "--- against the table of the brief"; for pair in "MAIN_TEXT_PROPOSED.md 4e7efec2e66c3926e3e06c0f45a392b69a5cb722e6aa2f5bfaefd73a5464f0cc 92426" "SUPPORTING_TEXT_PROPOSED.md cbbb9f55828254b5c0cab8966d786acfc2b0fad4e2c11b0104fa4dd2b29699bc 69092" "S13_PUBLIC_CHANGES.csv 6983015c986482f4f2fd6dbd77561e963022a1b670fd3d1bf2367e4ea65efbc3 9799"; do set -- $pair; got=$(shasum -a 256 ~/Downloads/$1 | cut -d' ' -f1); size=$(wc -c < ~/Downloads/$1 | tr -d ' '); [ "$got" = "$2" ] && [ "$size" = "$3" ] && echo "OK   $1: $size bytes, sha256 as the brief gives it" || echo "DIFFERENT $1: $size bytes, $got"; done; grep -n -F -e '4e7efec2e66c3926e3e06c0f45a392b69a5cb722e6aa2f5bfaefd73a5464f0cc' -e 'cbbb9f55828254b5c0cab8966d786acfc2b0fad4e2c11b0104fa4dd2b29699bc' -e '6983015c986482f4f2fd6dbd77561e963022a1b670fd3d1bf2367e4ea65efbc3' ~/.claude/paste-cache/5ba1be1d3d75ceb1.txt | cut -c1-60
+[8 17:19:37] I=docs/submission/plosone/revision/inputs; cp ~/Downloads/MAIN_TEXT_PROPOSED.md $I/MAIN_TEXT_PROPOSED.md && cp ~/Downloads/SUPPORTING_TEXT_PROPOSED.md $I/SUPPORTING_TEXT_PROPOSED.md && cp ~/Downloads/S13_PUBLIC_CHANGES.csv $I/S13_PUBLIC_CHANGES.csv && for f in MAIN_TEXT_PROPOSED.md SUPPORTING_TEXT_PROPOSED.md S13_PUBLIC_CHANGES.csv; do cmp ~/Downloads/$f $I/$f && echo "byte copy: $f"; done; shasum -a 256 $I/*; git status --porcelain=v1 | grep -v conserved_contribution; git diff --stat | cat; git add $I/MAIN_TEXT_PROPOSED.md $I/SUPPORTING_TEXT_PROPOSED.md $I/S13_PUBLIC_CHANGES.csv && git commit -q -m "Revision brief 10A, second pass, step 0: the second issue of the two input files and the changes of S13 public wording, as received (MAIN_TEXT_PROPOSED.md, 92,426 bytes; SUPPORTING_TEXT_PROPOSED.md, 69,092 bytes; S13_PUBLIC_CHANGES.csv, 9,799 bytes; each with the sha256 the brief gives; byte copies of the files the author put in ~/Downloads; the first issue of the two text files is at fec8154)" && git log --oneline -1 | cut -c1-90 && git show --stat --format='%h' HEAD | tail -4; git status --porcelain=v1 | grep -v conserved_contribution; echo "(end of status)"
+[9 17:19:53] I=docs/submission/plosone/revision/inputs; wc -l $I/*; echo "=== MAIN: headings (## level)"; grep -n -E '^## ' $I/MAIN_TEXT_PROPOSED.md | cut -c1-120; echo "=== SUPPORTING: top-level parts and their to-confirm lists"; grep -n -E '^# |^## To confirm|^### Footnote|^## New supporting|^## S1 Fig|^## S13 Table|^## S16|^## 2[0-3]\.|^## 1[5-9]\.' $I/SUPPORTING_TEXT_PROPOSED.md | cut -c1-120; echo "=== S13_PUBLIC_CHANGES.csv: head"; head -4 $I/S13_PUBLIC_CHANGES.csv | cut -c1-200
+[10 17:20:03] F=docs/submission/plosone/revision/inputs/SUPPORTING_TEXT_PROPOSED.md; for r in '95,100' '165,171' '172,175' '224,234'; do echo "=== lines $r"; sed -n "${r}p" $F; done; echo "=== lines 309 to 353"; sed -n '309,353p' $F
+[11 17:20:22] T=docs/submission/plosone/revision/text; md5 -r $T/manuscript_combined.txt $T/S1_Text.txt $T/S2_Text.txt $T/reference_map.csv; S2=<S2>; mkdir -p $S2/first_build && for f in manuscript_combined.txt S1_Text.txt S2_Text.txt reference_map.csv apply_main_text.entries.json apply_supporting_text.entries.json manuscript_structure.json; do git show a2f344a:$T/$f > $S2/first_build/$f; done; ls $S2/first_build | tr '\n' ' '; echo; echo "=== the parser on the second issue"; .venv/bin/python -I -B - <<'PY'
+import sys
+sys.path.insert(0, 'docs/submission/plosone/revision/text/src')
+import proposed_inputs as pi
+I = 'docs/submission/plosone/revision/inputs/'
+m = pi.parse_main(I + 'MAIN_TEXT_PROPOSED.md'); s = pi.parse_supporting(I + 'SUPPORTING_TEXT_PROPOSED.md')
+import collections
+print('main entries:', len(m['entries']), dict(collections.Counter(e['kind'] for e in m['entries'])))
+frag = [e for e in m['entries'] if e['kind'] == 'fragments']
+print('  keys of a fragments entry:', list(frag[0].keys()))
+print('  to_confirm:', len(m['to_confirm']), '| added_while_assembling:', len(m['added_while_assembling']), '| other keys:', [k for k in m if k not in ('entries',)])
+print('supporting: s1_entries', len(s['s1_entries']), '| new_sections', len(s['new_sections']), '| s2_entries', len(s['s2_entries']), '| caption_entries', len(s['caption_entries']), '| footnote items', len(s['s13_footnote']), '| to_confirm', len(s['to_confirm']), dict(collections.Counter(p['list'] for p in s['to_confirm'])))
+print('  caption headings:', [c.get('heading', '')[:34] for c in s['caption_entries']][:4])
+PY
+[12 17:20:29] T=docs/submission/plosone/revision/text; .venv/bin/python -I -B $T/src/apply_main_text.py > <S2>/p2_apply_main.out 2>&1; echo "apply_main_text.py exit $?"; tail -25 <S2>/p2_apply_main.out | cut -c1-220; git status --porcelain=v1 | grep -v conserved_contribution
+[13 17:20:41] S2=<S2>; T=docs/submission/plosone/revision/text; wc -l $S2/p2_apply_main.out; head -30 $S2/p2_apply_main.out | cut -c1-200; echo ...; grep -n -E '^(ENTRIES|REFERENCES|CHECKS|SQUARE|LINES OF|SUBMITTED BANNER|READINGS|THE RULE|WHERE EACH|[A-Z][A-Z ]{10,})' $T/apply_main_text.log | cut -c1-200; echo "--- OLD strings and entries"; .venv/bin/python -I -B - <<'PY'
+import json, collections
+d = json.load(open('docs/submission/plosone/revision/text/apply_main_text.entries.json', encoding='utf-8'))
+E = d['entries']
+M = [e for e in E if e['key'].startswith('M')]; C = [e for e in E if e['key'].startswith('C')]
+print('main entries', len(M), 'pass', sum(e['result'] == 'pass' for e in M), '| OLD strings in fragments entries:', sum(e.get('strings', 0) for e in M), '| by kind', dict(collections.Counter(e['kind'] for e in M)))
+print('caption entries', len(C), 'pass', sum(e['result'] == 'pass' for e in C), '| strings', sum(e.get('strings', 0) for e in C), '| by kind', dict(collections.Counter(e['kind'] for e in C)))
+print('fragments per entry:', {e['key']: e['strings'] for e in M if e['kind'] == 'fragments'})
+print('revised md5', d['revised_md5'])
+PY
+md5 -r $T/manuscript_combined.txt $T/reference_map.csv; cmp $T/reference_map.csv $S2/first_build/reference_map.csv && echo "reference_map.csv is byte-identical to that of the first build"; wc -l $T/manuscript_combined.txt
+[14 17:20:47] sed -n '344,400p' docs/submission/plosone/revision/text/apply_main_text.log | cut -c1-230
+[15 17:20:54] T=docs/submission/plosone/revision/text; S2=<S2>; .venv/bin/python -I -B $T/src/apply_supporting_text.py > $S2/p2_apply_supp.out 2>&1; echo "apply_supporting_text.py exit $?"; tail -12 $S2/p2_apply_supp.out | cut -c1-220; .venv/bin/python -I -B $T/src/check_revised_texts.py > $S2/p2_check_texts.out 2>&1; echo "check_revised_texts.py exit $?"; tail -6 $S2/p2_check_texts.out | cut -c1-220; md5 -r $T/S1_Text.txt $T/S2_Text.txt; wc -l $T/S1_Text.txt $T/S2_Text.txt; git status --porcelain=v1 | grep -v conserved_contribution
+[16 17:21:16] F=docs/submission/plosone/revision/text/src/check_revised_texts.py; grep -n -E '^def |^class |^[A-Z_]+ = |record\(|def check|checks\.append|\.log' $F | cut -c1-170 | head -70; echo "--- the last 45 lines"; tail -45 $F | cut -c1-170; echo "--- em dashes and brackets in the three revised files now"; .venv/bin/python -I -B - <<'PY'
+import re
+T = 'docs/submission/plosone/revision/text/'; P = 'docs/submission/plosone/'
+for name in ('manuscript_combined.txt', 'S1_Text.txt', 'S2_Text.txt'):
+    rev = open(T + name, encoding='utf-8').read(); sub = open(P + name, encoding='utf-8').read()
+    br = re.findall(r'\[[^\]\n]*\]', rev)
+    noncite = [b for b in br if not re.fullmatch(r'\[\d+(?:[,–-]\d+)*\]', b)]
+    new = [b for b in noncite if b not in sub]
+    print(name, '| em dashes: revised', rev.count(chr(0x2014)), 'submitted', sub.count(chr(0x2014)), '| brackets', len(br), '| not citations', len(noncite), sorted(set(noncite))[:8], '| not in the submitted file:', new)
+PY
+[17 17:21:42] T=docs/submission/plosone/revision/text; .venv/bin/python -I -B $T/src/check_revised_texts.py | tail -9 | cut -c1-330; echo "exit ${PIPESTATUS[0]:-$?}"; head -16 $T/src/check_revised_texts.py | cut -c1-160
+[18 17:21:55] .venv/bin/python -I -B - <<'PY'
+# what the second build changes against the first build, word by word (a view; nothing is written)
+import difflib
+S2 = '<S2>/first_build/'
+T = 'docs/submission/plosone/revision/text/'
+for name in ('manuscript_combined.txt', 'S1_Text.txt', 'S2_Text.txt'):
+    a = open(S2 + name, encoding='utf-8').read().split('\n'); b = open(T + name, encoding='utf-8').read().split('\n')
+    print('=====', name, '| lines', len(a) - 1, '->', len(b) - 1, '| lines that differ:', sum(x != y for x, y in zip(a, b)) if len(a) == len(b) else 'line count differs')
+    sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == 'equal':
+            continue
+        for k in range(max(i2 - i1, j2 - j1)):
+            old = a[i1 + k] if i1 + k < i2 else ''; new = b[j1 + k] if j1 + k < j2 else ''
+            ow, nw = old.split(' '), new.split(' ')
+            wm = difflib.SequenceMatcher(None, ow, nw, autojunk=False)
+            parts = []
+            for t, x1, x2, y1, y2 in wm.get_opcodes():
+                if t == 'equal':
+                    seg = ow[x1:x2]
+                    parts.append(' '.join(seg) if len(seg) <= 8 else ' '.join(seg[:4]) + ' ... ' + ' '.join(seg[-4:]))
+                else:
+                    if x2 > x1: parts.append('[-' + ' '.join(ow[x1:x2]) + '-]')
+                    if y2 > y1: parts.append('{+' + ' '.join(nw[y1:y2]) + '+}')
+            print('--- line', j1 + k + 1, ':', ' '.join(parts)[:2600])
+PY
+[19 17:22:06] T=docs/submission/plosone/revision/text; git status --porcelain=v1 | grep -v conserved_contribution; md5 -r $T/manuscript_combined.txt $T/S1_Text.txt $T/S2_Text.txt $T/reference_map.csv; git diff --stat -- $T/src | cat; git add $T && git commit -q -m "Revision brief 10A, second pass, Part 1: the three texts rebuilt from the second issue of the input files (main text 51 entries and 36 OLD strings, captions 15, S1 Text 36, S2 Text 2, every string found exactly once and none failed; the apply scripts unchanged; 16 lines of the manuscript and 7 of S1 Text differ from the first build, S2 Text is the same file; the reference map is byte-identical to that of the first build; check_revised_texts.py gains one check for each file, of em dashes and of square brackets that an entry brought in, 23 checks and none failed: no placeholder is left in any of the three files)" && git log --oneline -1 | cut -c1-80; git status --porcelain=v1 | grep -v conserved_contribution; echo "(end of status)"
+[20 17:22:26] S2=<S2>; R=docs/submission/plosone/revision/tables; (cd $R && md5 -r *.csv *.xlsx *.json src/*) > $S2/p2_tables_md5_before.txt; wc -l $S2/p2_tables_md5_before.txt; git diff --quiet a2f344a -- $R && echo "tables/ is as the first build committed it (a2f344a)"; wc -l $R/src/*.py $R/src/*.csv | sort -n | tail -20
+[21 17:23:26] R=docs/submission/plosone/revision/tables; .venv/bin/python -I -B $R/src/build_S10.py | cut -c1-210; echo "exit ${PIPESTATUS[0]:-$?}"
+[22 17:23:34] R=docs/submission/plosone/revision/tables; .venv/bin/python -I -B $R/src/build_S10.py | cut -c1-230; echo "exit ${PIPESTATUS[0]:-$?}"
+[23 17:23:45] R=docs/submission/plosone/revision/tables/src; echo "=== build_S15.py"; grep -n -E 'NA\b|add_empty|MEASURES|measure|DASH|"-"|bootstrap' $R/build_S15.py | cut -c1-190 | head -60; echo "=== build_S16.py"; grep -n -E 'NA\b|MEASURES|measure|"-"|import|from ' $R/build_S16.py | cut -c1-190 | head -50; echo "=== build_S17.py"; grep -n -E 'prenatal|COLUMNS|add_empty|development_stage|"-"' $R/build_S17.py | cut -c1-200 | head -30
+[24 17:23:51] R=docs/submission/plosone/revision/tables/src; echo "=== build_S15.py 1-36"; sed -n '1,36p' $R/build_S15.py | cut -c1-150; echo "=== build_S15.py 64-128"; sed -n '64,128p' $R/build_S15.py | cut -c1-170; echo "=== build_S15.py 180-200"; sed -n '180,200p' $R/build_S15.py | cut -c1-170
+[25 17:24:08] R=docs/submission/plosone/revision/tables/src; echo "=== build_S16.py 1-48"; sed -n '1,48p' $R/build_S16.py | cut -c1-150; echo "=== build_S16.py 56-124"; sed -n '56,124p' $R/build_S16.py | cut -c1-170; echo "=== build_S16.py 168-176 and 226-244"; sed -n '168,176p;226,244p' $R/build_S16.py | cut -c1-170
+[26 17:24:21] R=docs/submission/plosone/revision/tables/src; echo "=== build_S17.py 1-34"; sed -n '1,34p' $R/build_S17.py | cut -c1-150; echo "=== build_S17.py 44-100"; sed -n '44,100p' $R/build_S17.py | cut -c1-170; echo "=== build_S17.py 112-139"; sed -n '112,139p' $R/build_S17.py | cut -c1-170
+[27 17:25:10] R=docs/submission/plosone/revision/tables; for t in S15 S16 S17; do echo "=== build_$t.py"; .venv/bin/python -I -B $R/src/build_$t.py > <S2>/p2_build_$t.out 2>&1; echo "exit $?"; grep -E '^(rows|values recorded|rows with no stored|checks|wrote|build_)|STOPPED|Error|Traceback' <S2>/p2_build_$t.out | cut -c1-330; done
+[28 17:25:58] .venv/bin/python -I -B - <<'PY'
+import csv, collections, re
+rows = list(csv.DictReader(open('docs/submission/plosone/revision/inputs/S13_PUBLIC_CHANGES.csv', encoding='utf-8', newline='')))
+print('rows:', len(rows), '| columns of the file:', list(rows[0].keys()))
+def kind(r):
+    if r['old'] == '': return 'old empty'
+    if r['old'] == '(whole cell)': return 'whole cell'
+    if re.search(r' \[every occurrence: \d+\]$', r['old']): return 'every occurrence'
+    return 'once'
+print('by column and kind:', sorted(collections.Counter((r['column'], kind(r)) for r in rows).items()))
+print('cells named more than once:', [k for k, v in collections.Counter((r['number'], r['column']) for r in rows).items() if v > 1])
+print('new values of Status:', dict(collections.Counter(repr(r['new']) for r in rows if r['column'] == 'Status')))
+print('new values of Figure/Table (counts):', sorted(collections.Counter(r['new'] for r in rows if r['column'] == 'Figure/Table').items(), key=lambda x: -x[1]))
+print('code points of the dashes used:', sorted({hex(ord(c)) for r in rows for c in r['new'] if c in '-–—−'}))
+for r in rows:
+    if r['column'] not in ('Status', 'Figure/Table') or kind(r) != 'old empty':
+        print('%s | %s | %s\n     OLD: %s\n     NEW: %s' % (r['number'], r['column'], kind(r), r['old'][:300], r['new'][:520]))
+PY
+[29 17:26:18] .venv/bin/python -I -B - <<'PY'
+import csv, collections
+RV = 'analysis/redteam/revision/'; R = 'docs/submission/plosone/revision/'
+closed = {r['number']: r for r in csv.DictReader(open(RV + 's13_inventory_closed_v2.csv', encoding='utf-8', newline=''))}
+changes = list(csv.DictReader(open(R + 'inputs/S13_PUBLIC_CHANGES.csv', encoding='utf-8', newline='')))
+public = {r['number']: r for r in csv.DictReader(open(R + 'tables/src/s13_public_text.csv', encoding='utf-8', newline=''))}
+status = {r['number']: r['new'] for r in changes if r['column'] == 'Status'}
+print('rows that get a Status:', len(status), '| all are rows added in revision (closed status):', dict(collections.Counter(closed[n]['status'] for n in status)))
+print('closed label x new Status:')
+for (label, new), n in sorted(collections.Counter((closed[n]['label'], status[n]) for n in status).items()):
+    print('   %-46r -> %-20r %d' % (label, new, n))
+print('labels of the whole closed table:', dict(collections.Counter(r['label'] for r in closed.values())))
+for t in ('T208', 'T209', 'T210', 'T211', 'T212', 'T213'):
+    r = closed[t]
+    print('\n%s | class %s | status %s | label %r | block %r | category %s' % (t, r['class'], r['status'], r['label'], r['block'], r['category']))
+    print('   closed description:', r['description'][:400])
+    print('   public description:', public[t]['description'][:400])
+    print('   statistic:', r['statistic'][:200], '| value:', r['value'][:330])
+    print('   source:', r['source_file'], '::', r['source_field'][:160])
+    print('   closed note:', r['note'][:500])
+    print('   public note (first build):', repr(public[t]['note'][:300]))
+PY
+[30 17:26:39] .venv/bin/python -I -B - <<'PY'
+import json, re
+G = 'analysis/redteam/gate2/'
+def leaves(v, path=''):
+    if isinstance(v, dict):
+        for k, x in v.items():
+            yield from leaves(x, path + '.' + str(k) if path else str(k))
+    elif isinstance(v, list):
+        for i, x in enumerate(v[:6]):
+            yield from leaves(x, '%s[%d]' % (path, i))
+    else:
+        yield path, v
+for name, row in (('g1_benchmark_transfer.json', 'T209'), ('c1_displacement_confirmation.json', 'T210'), ('g5_type_count_comparability.json', 'T211'), ('prep1_hmba.json', 'T212'), ('g4_phylogenetic_validity.json', 'T213')):
+    d = json.load(open(G + name))
+    print('=== %s (%s) top keys: %s' % (name, row, list(d.keys())[:14]))
+    hits = [(p, x) for p, x in leaves(d) if isinstance(x, str) and re.search(r'convert|native|distributed|log2|expm1|pseudobulk|h5ad|npz|transform|counts', x, re.I) and len(x) < 400]
+    hits += [(p, x) for p, x in leaves(d) if re.search(r'transform|input|source|file|matrix|accum|acc_|space', p, re.I) and isinstance(x, (str, int, float, bool)) and (p, x) not in hits and 'per_' not in p]
+    seen = set()
+    for p, x in hits:
+        key = re.sub(r'\[\d+\]', '[]', p)
+        if key in seen: continue
+        seen.add(key)
+        print('   %s = %s' % (p[-95:], str(x)[:170]))
+        if len(seen) >= 12: break
+PY
+echo "=== dates: first commit of each gate 2 result file and of the counts recovery"; for f in analysis/redteam/gate2/g1_benchmark_transfer.json analysis/redteam/gate2/c1_displacement_confirmation.json analysis/redteam/gate2/g5_type_count_comparability.json analysis/redteam/gate2/prep1_hmba.json analysis/redteam/gate2/g4_phylogenetic_validity.json analysis/redteam/revision/rv5_bg_counts_recovery.json analysis/redteam/revision/rv7_bg_harmonized_concordance.json; do echo "$(git log --diff-filter=A --format='%h %ad' --date=short -- $f | tail -1)  last change $(git log -1 --format='%h %ad' --date=short -- $f)  $f"; done
+[31 17:26:55] A=analysis/redteam; echo "=== RESULTS_brief4.md: what RV7 recomputed and what it left"; grep -n -i -E 'RV7|harmonized concordance|not recomputed|only|G1|C1|G5|G4|A4|benchmark|type-count|phylogen|faithful' $A/revision/RESULTS_brief4.md | grep -i -E 'recomput|not |only|left|still|as distributed|converted' | cut -c1-330 | head -16; echo "=== gate 2 scripts: the basal-ganglia input each one loads"; ls $A/gate2/*.py | sed 's|.*/||' | tr '\n' ' '; echo; for s in g1_benchmark_transfer c1_displacement_confirmation g5_type_count_comparability prep1_hmba g4_phylogenetic_validity; do f=$(ls $A/gate2/${s}*.py 2>/dev/null | head -1); echo "--- $f"; [ -n "$f" ] && grep -n -E 'pseudobulk|\.npz|\.h5ad|acc_converted|acc_native|converted|native|aligned_log2|expm1|log2' $f | cut -c1-200 | head -8; done; echo "=== prep1_hmba.json: i_data and the two spaces"; .venv/bin/python -I -B - <<'PY'
+import json
+d = json.load(open('analysis/redteam/gate2/prep1_hmba.json'))
+print('i_data:', json.dumps(d['i_data'])[:900])
+print('ii_native_T1 keys:', list(d['ii_native_T1'].keys()), '| iii_converted_T1 keys:', list(d['iii_converted_T1'].keys()))
+for k in ('ii_native_T1', 'iii_converted_T1'):
+    print(k, {a: (b if not isinstance(b, (dict, list)) else '...') for a, b in d[k].items()})
+PY
+[32 17:28:06] R=docs/submission/plosone/revision/tables; .venv/bin/python -I -B $R/src/apply_s13_public_changes.py | cut -c1-260; echo "exit ${PIPESTATUS[0]:-$?}"; git status --porcelain=v1 -- $R | cat; git diff --stat -- $R/src/s13_public_text.csv $R/src/s13_public_text_other_cells.csv | cat
+[33 17:28:34] R=docs/submission/plosone/revision/tables; .venv/bin/python -I -B $R/src/build_S13.py | cut -c1-260; echo "build exit ${PIPESTATUS[0]:-$?}"; .venv/bin/python -I -B $R/src/s13_compare_numeric.py | tail -4 | cut -c1-260; echo "numeric check exit ${PIPESTATUS[0]:-$?}"; .venv/bin/python -I -B $R/src/s13_public_check.py | tail -4 | cut -c1-260; echo "wording check exit ${PIPESTATUS[0]:-$?}"
+[34 17:29:07] R=docs/submission/plosone/revision/tables; md5 -r $R/S10_Table.csv; .venv/bin/python -I -B $R/src/build_S10.py | grep -E '^(rows|checks|rule 1|values|wrote)' | cut -c1-420; echo "exit ${PIPESTATUS[0]:-$?}"; md5 -r $R/S10_Table.csv; head -3 $R/S10_Table_rule1_check.csv | cut -c1-330; .venv/bin/python -I -B - <<'PY'
+import csv, json, collections
+R = 'docs/submission/plosone/revision/tables/'
+rows = list(csv.DictReader(open(R + 'S10_Table_rule1_check.csv', encoding='utf-8', newline='')))
+print('lines of the check:', len(rows), '| partitions:', len({r['partition'] for r in rows}), '| numbers_equal:', dict(collections.Counter(r['numbers_equal'] for r in rows)), '| logs_equal:', dict(collections.Counter(r['logs_equal'] for r in rows)), '| largest difference:', max(float(r['absolute_difference']) for r in rows if r['absolute_difference']))
+tv = json.load(open(R + 'table_values.json', encoding='utf-8'))
+print('table_values.json: values', tv['counts'], '| total', sum(tv['counts'].values()), '| empty', tv['empty_counts'], len(tv['empty']))
+PY
+[35 17:29:30] R=docs/submission/plosone/revision/tables; md5 -r $R/S10_Table.csv; .venv/bin/python -I -B $R/src/build_S10.py | grep -E '^(rows|checks|rule 1|values|wrote)' | cut -c1-420; echo "exit ${PIPESTATUS[0]:-$?}"; md5 -r $R/S10_Table.csv; head -3 $R/S10_Table_rule1_check.csv | cut -c1-330; .venv/bin/python -I -B - <<'PY'
+import csv, json, collections
+R = 'docs/submission/plosone/revision/tables/'
+rows = list(csv.DictReader(open(R + 'S10_Table_rule1_check.csv', encoding='utf-8', newline='')))
+print('lines of the check:', len(rows), '| partitions:', len({r['partition'] for r in rows}), '| numbers_equal:', dict(collections.Counter(r['numbers_equal'] for r in rows)), '| logs_equal:', dict(collections.Counter(r['logs_equal'] for r in rows)), '| largest difference:', max(float(r['absolute_difference']) for r in rows if r['absolute_difference']))
+tv = json.load(open(R + 'table_values.json', encoding='utf-8'))
+print('table_values.json: values', tv['counts'], '| total', sum(tv['counts'].values()), '| empty', tv['empty_counts'], len(tv['empty']))
+PY
+[36 17:30:11] R=docs/submission/plosone/revision/tables; .venv/bin/python -I -B $R/src/compare_with_first_build.py | cut -c1-520; echo "exit ${PIPESTATUS[0]:-$?}"
+[37 17:30:36] R=docs/submission/plosone/revision/tables; md5 -r $R/S13_Table.xlsx; .venv/bin/python -I -B $R/src/build_S13.py > /dev/null && md5 -r $R/S13_Table.xlsx; git status --porcelain=v1 | grep -v conserved_contribution; git add $R && git commit -q -m "Revision brief 10A, second pass, Part 2: five tables changed as ruled (S10: the number of within-group relabelings written for all 42 rows that show group sizes as the product of the factorials of the sizes, equal to the stored number in 22 of 22 rows and its logarithm to the stored one in 42 of 42 comparisons; S13: the 335 rows of S13_PUBLIC_CHANGES.csv applied to the two wording files, each checked before any was applied, 332 cells of the table changed and no other, no cell of Status or Figure/Table empty, nine footnote items, numeric check 756 cells and 0 differences, wording check 0 hits; S15: the eight cells with no stored bootstrap interval hold the dash; S16: the measures named as in S15 Table; S17: the empty column dropped; table_values.json 5,861 values and no cell listed as empty; the other 15 files of tables/ byte-identical to the first build, first_build_comparison.csv)" && git log --oneline -1 | cut -c1-80; git status --porcelain=v1 | grep -v conserved_contribution; echo "(end of status)"
+[38 17:30:44] F=docs/submission/plosone/revision/fields; ls -la $F $F/src | awk '{print $5, $9}'; wc -l $F/src/build_declarations.py; echo "=== da_entries_from_brief.md"; cut -c1-260 $F/src/da_entries_from_brief.md; echo "=== the table of Part 3 in the pasted brief of this pass"; grep -n -E '^\| ' ~/.claude/paste-cache/5ba1be1d3d75ceb1.txt | sed -n '1,40p' | cut -c1-200
+[39 17:31:10] F=docs/submission/plosone/revision/fields; P=~/.claude/paste-cache/5ba1be1d3d75ceb1.txt; sed -n '132,139p' $P | cut -c1-120; { printf '%s\n\n' "The table of Part 3 of engineer brief 10A, second pass (three more entries of the Data Availability statement), lines 134 to 138 of the brief as the author pasted it on 2026-11-22. Copied by a logged command from the pasted text; not edited. build_declarations.py reads the old and the new text of each entry from here, after the table of the first brief (da_entries_from_brief.md)."; sed -n '134,138p' $P; } > $F/src/da_entries_from_brief_pass2.md; wc -l -c $F/src/da_entries_from_brief_pass2.md; sed -n '134,138p' $P | cmp - <(tail -n 5 $F/src/da_entries_from_brief_pass2.md) && echo "the five lines of the table are those of the pasted brief"; md5 -r $F/declarations_revised.txt $F/ABSTRACT.txt
+[40 17:31:31] F=docs/submission/plosone/revision/fields; .venv/bin/python -I -B $F/src/build_declarations.py | cut -c1-330; echo "exit ${PIPESTATUS[0]:-$?}"; git diff --stat -- $F | cat; cmp $F/declarations_submitted.txt docs/declarations.txt && echo "declarations_submitted.txt is a byte copy of docs/declarations.txt"; git diff -U0 a2f344a -- $F/declarations_revised.txt | grep -E '^[-+]' | cut -c1-200; awk '{ if (length($0) > m) m = length($0) } END { print "longest line of the revised file outside section 8:", m }' <(sed '/^SECTION 8/,$d' $F/declarations_revised.txt); md5 -r $F/ABSTRACT.txt
+[41 17:31:43] F=docs/submission/plosone/revision/fields; .venv/bin/python -I -B - <<'PY'
+# title, short title and abstract of the fields file against those of the first build (read from the repository)
+import subprocess
+F = 'docs/submission/plosone/revision/fields/'
+old = subprocess.run(['git', 'show', 'a2f344a:' + F + 'declarations_revised.txt'], capture_output=True).stdout.decode('utf-8')
+new = open(F + 'declarations_revised.txt', encoding='utf-8').read()
+cut = lambda t: t[t.index('SECTION 8'):]
+print('section 8 (full title, short title, abstract) equal to that of the first build:', cut(old) == cut(new))
+a = open(F + 'ABSTRACT.txt', encoding='utf-8').read().strip().split('\n')[-1]
+print('abstract words:', len(a.split()))
+PY
+git add $F && git commit -q -m "Revision brief 10A, second pass, Part 3: the Data Availability statement completed (the three rows of the second-pass brief applied after the seven of the first, each entry found exactly once: the MSigDB entry becomes the entry on the gene-set libraries, an entry for the primate cortex series is added after the pan-Census entry, and Materials and methods takes its small m in the CellMarker entry; the rows are in fields/src/da_entries_from_brief_pass2.md, cut from the pasted brief; title, short title and abstract are those of the first build, the abstract 300 words)" && git log --oneline -1 | cut -c1-80; git status --porcelain=v1 | grep -v conserved_contribution; echo "(end of status)"
+[42 17:32:12] R=docs/submission/plosone/revision/review; S2=<S2>; .venv/bin/python -I -B $R/src/build_manuscript_docx_review.py > $S2/p2_build_review_try.txt 2>&1; echo "builder copy, unchanged, on the new text: exit $?"; grep -E '^(ERROR|OK)|md5 of the source|paragraphs, all|joined characters|joined words|character-identical|tables, rows' $S2/p2_build_review_try.txt | cut -c1-200; ls -la "/System/Library/Fonts/Supplemental/Times New Roman.ttf" "/System/Library/Fonts/Supplemental/Times New Roman Bold.ttf" 2>&1 | awk '{print $5, $9, $10, $11, $12}'; .venv/bin/python -I -B - <<'PY'
+# Table 1 as built: the cell margins and widths the file carries now, and the width of each piece that cannot break
+import zipfile, re
+import fitz
+from docx import Document
+R = 'docs/submission/plosone/revision/review/'
+doc = Document(R + 'CellWarp_PLOSONE_manuscript_revised.docx')
+t = doc.tables[0]
+xml = zipfile.ZipFile(R + 'CellWarp_PLOSONE_manuscript_revised.docx').read('word/document.xml').decode('utf-8')
+tbl = xml[xml.index('<w:tbl>'):xml.index('</w:tbl>')]
+print('tblPr:', re.findall(r'<w:tblPr>.*?</w:tblPr>', tbl, re.S)[0][:300])
+print('tblGrid:', re.findall(r'<w:tblGrid>.*?</w:tblGrid>', tbl, re.S)[0][:300])
+print('first cell tcPr:', re.findall(r'<w:tcPr>.*?</w:tcPr>', tbl, re.S)[0][:200])
+styles = zipfile.ZipFile(R + 'CellWarp_PLOSONE_manuscript_revised.docx').read('word/styles.xml').decode('utf-8')
+print('cell margins in styles.xml:', re.findall(r'<w:tblCellMar>.*?</w:tblCellMar>', styles, re.S)[:2])
+sec = doc.sections[0]
+print('page width %.2f in, margins %.2f / %.2f in, text width %.2f in' % (sec.page_width.inches, sec.left_margin.inches, sec.right_margin.inches, (sec.page_width - sec.left_margin - sec.right_margin).inches))
+reg = fitz.Font(fontfile='/System/Library/Fonts/Supplemental/Times New Roman.ttf'); bold = fitz.Font(fontfile='/System/Library/Fonts/Supplemental/Times New Roman Bold.ttf')
+def pieces(text):
+    out = []
+    for word in text.split(' '):
+        parts = re.split(r'(?<=-)', word)
+        out += [p for p in parts if p]
+    return out
+for r, row in enumerate(t.rows):
+    font = bold if r == 0 else reg
+    print('row %d:' % r, ' | '.join('%s [widest piece %.1f pt; whole %.1f pt]' % (c.text[:26], max(font.text_length(p, fontsize=12) for p in pieces(c.text)), font.text_length(c.text, fontsize=12)) for c in row.cells))
+PY
+[43 17:32:24] S2=<S2>; cat $S2/p2_build_review_try.txt | cut -c1-300; git status --porcelain=v1 | grep -v conserved_contribution; echo "(end of status)"; .venv/bin/python -I -B - <<'PY'
+import re
+rev = [None] + open('docs/submission/plosone/revision/text/manuscript_combined.txt', encoding='utf-8').read().split('\n')
+for n in (108, 194, 210, 234, 333, 375, 393):
+    for m in re.finditer(r'\b(Three further|Jorstad et|Neuroscience Multi|The comparison|Cortex \(the|Each correlation|A p|At signal|Global detection)\b', rev[n]):
+        print('line %d: ...%s...' % (n, rev[n][max(0, m.start() - 30):m.end() + 30]))
+PY
+[44 17:32:51] .venv/bin/python -I -B - <<'PY'
+# the pieces of Table 1 that cannot break, measured in Times New Roman 12 pt (bold for the header row)
+import re
+import fitz
+rev = [None] + open('docs/submission/plosone/revision/text/manuscript_combined.txt', encoding='utf-8').read().split('\n')
+rows = [rev[n].split('\t') for n in range(102, 107)]
+reg = fitz.Font(fontfile='/System/Library/Fonts/Supplemental/Times New Roman.ttf'); bold = fitz.Font(fontfile='/System/Library/Fonts/Supplemental/Times New Roman Bold.ttf')
+def pieces(text):
+    return [p for word in text.split(' ') for p in re.split(r'(?<=-)', word) if p]
+need = [0.0] * 6; whole = [0.0] * 6
+for r, row in enumerate(rows):
+    font = bold if r == 0 else reg
+    for c, cell in enumerate(row):
+        cell = cell.replace(chr(0x2212), chr(0x2212))
+        w = max(font.text_length(p, fontsize=12) for p in pieces(cell)); need[c] = max(need[c], w)
+        whole[c] = max(whole[c], font.text_length(cell, fontsize=12))
+        if r == 0: print('header %d %-32r pieces: %s' % (c, cell, ', '.join('%s %.1f' % (p, font.text_length(p, fontsize=12)) for p in pieces(cell))))
+print('widest piece per column (pt):', [round(x, 1) for x in need])
+print('widest whole cell per column (pt):', [round(x, 1) for x in whole])
+margins = 2 * 108 / 20.0
+print('cell margins left + right: %.1f pt' % margins)
+for name, widths in (('first build (1.00 each)', [1.0] * 6), ('proposed', [0.95, 0.85, 0.65, 1.35, 1.35, 1.35])):
+    avail = [w * 72 - margins for w in widths]
+    print('%-24s sum %.2f in | available pt %s | widest piece / available: %s' % (name, sum(widths), [round(a, 1) for a in avail], ['%.2f' % (n / a) for n, a in zip(need, avail)]))
+import docx
+print('python-docx', docx.__version__ if hasattr(docx, '__version__') else '?')
+PY
+grep -n -E 'PAGE_WIDTH|PAGE_HEIGHT|MARGIN|Inches\(|page_width|left_margin' docs/submission/plosone/revision/review/src/build_manuscript_docx_review.py | cut -c1-140 | head -14
+[45 17:33:11] R=docs/submission/plosone/revision/review; grep -n -E 'def configure_section|pgSz|pgMar|page_width|page_height|_margin|Mm\(|Cm\(|Pt\(|Emu\(|PAGE|MARGIN' $R/src/build_manuscript_docx_review.py | cut -c1-150 | head -24; .venv/bin/python -I -B - <<'PY'
+import zipfile, re
+x = zipfile.ZipFile('docs/submission/plosone/revision/review/CellWarp_PLOSONE_manuscript_revised.docx').read('word/document.xml').decode('utf-8')
+sect = re.findall(r'<w:sectPr.*?</w:sectPr>', x, re.S)[-1]
+print(re.findall(r'<w:pgSz[^>]*>', sect), re.findall(r'<w:pgMar[^>]*>', sect), re.findall(r'<w:lnNumType[^>]*>', sect))
+PY
+grep -n -E '"Raw", "Scored"|"Mouse", "Nine"|Arm replaced|^  9\. Words added|guard itself is unchanged|^Unchanged from the source' $R/src/build_manuscript_docx_review.py | cut -c1-160
+[46 17:33:45] F=docs/submission/plosone/revision/review/src/build_manuscript_docx_review.py; grep -n -E '^from docx|^import docx|^    from docx|shared import|REFERENCE_HANGING_INDENT = |if kind == "table":|table = document.add_table|table.style = "Table Grid"|"table_shape":|tables, rows x columns|table_cells \+= 1|def configure_section' $F | cut -c1-170; sed -n '735,760p' $F | cut -c1-150
+[47 17:33:53] F=docs/submission/plosone/revision/review/src/build_manuscript_docx_review.py; sed -n '288,300p;780,796p;936,964p;1186,1190p' $F | cut -c1-150
+[48 17:34:21] R=docs/submission/plosone/revision/review; S2=<S2>; .venv/bin/python -I -B $R/src/build_manuscript_docx_review.py > $S2/p2_build_review_report.txt 2>&1; echo "builder copy exit $?"; grep -E '^(ERROR|OK)|md5 of the source|content lines  |paragraphs, all|tables, rows|table column widths|joined characters|joined words|character-identical|heading styles|species names|Heading 1 /' $S2/p2_build_review_report.txt | cut -c1-230
+[49 17:34:53] R=docs/submission/plosone/revision/review; S2=<S2>; .venv/bin/python -I -B $R/src/check_table_widths.py; echo "exit $?"; cp $S2/p2_build_review_report.txt $R/build_manuscript_docx_review.report.txt; diff -u docs/submission/plosone/build_manuscript_docx.py $R/src/build_manuscript_docx_review.py > $R/src/build_manuscript_docx_review.diff; echo "diff of the canonical builder against the copy: $(grep -c '^[-+][^-+]' $R/src/build_manuscript_docx_review.diff) changed lines, $(grep -c '^@@' $R/src/build_manuscript_docx_review.diff) hunks"; git diff --stat -- docs/submission/plosone/build_manuscript_docx.py | cat; echo "(no line above: the canonical builder is unchanged)"
+[50 17:35:09] R=docs/submission/plosone/revision/review; .venv/bin/python -I -B $R/src/build_markup_docx.py; echo "markup exit $?"; .venv/bin/python -I -B $R/src/build_line_map.py; echo "line map exit $?"; .venv/bin/python -I -B - <<'PY'
+# a second reading of the revised DOCX, apart from the checks of the builder copy (as in the first pass)
+import json, re, zipfile
+from docx import Document
+from docx.oxml.ns import qn
+R = 'docs/submission/plosone/revision/'
+path = R + 'review/CellWarp_PLOSONE_manuscript_revised.docx'
+d = Document(path)
+st = json.load(open(R + 'text/manuscript_structure.json', encoding='utf-8'))
+src = [None] + open(R + 'text/manuscript_combined.txt', encoding='utf-8').read().split('\n')
+body = [c for c in d.element.body if c.tag in (qn('w:p'), qn('w:tbl'))]
+kinds = ['tbl' if c.tag == qn('w:tbl') else 'p' for c in body]
+i = kinds.index('tbl')
+text_of = lambda el: ''.join(t.text or '' for t in el.iter(qn('w:t')))
+t = st['tables'][0]
+plain = lambda s: s.replace(chr(0x207B), chr(0x2212)).translate({0x2074: '4', 0x2075: '5', 0x2076: '6', 0xB9: '1', 0xB2: '2', 0x2078: '8', 0x2079: '9', 0x1D40: 'T'})
+print('body order around the table:', kinds[i - 1], kinds[i], kinds[i + 1], '| tables:', kinds.count('tbl'), '| title above equals the text line:', text_of(body[i - 1]) == src[t['title_line']], '| legend below equals the text line:', text_of(body[i + 1]) == plain(src[t['legend_line']]))
+h1 = [p for p in d.paragraphs if p.style.name == 'Heading 1']; h2 = [p for p in d.paragraphs if p.style.name == 'Heading 2']
+print('level 1 headings in sentence case:', all(p.text == p.text.capitalize() for p in h1), [p.text for p in h1])
+caps = [p for p in d.paragraphs if re.match(r'^(Fig \d+|S\d+ (Fig|Table|Text)|Table \d+)\. ', p.text)]
+ok = sum(1 for p in caps if ''.join(r.text for r in p.runs if r.bold).endswith('.') and p.text.startswith(''.join(r.text for r in p.runs if r.bold)))
+print('captions: %d; title bold and the rest regular: %d' % (len(caps), ok))
+x = zipfile.ZipFile(path).read('word/document.xml').decode('utf-8')
+tbl = x[x.index('<w:tbl>'):x.index('</w:tbl>')]
+print('table XML:', re.findall(r'<w:tblW[^>]*>', tbl), re.findall(r'<w:tblLayout[^>]*>', tbl), re.findall(r'<w:gridCol[^>]*>', tbl))
+print('cell widths of the header row:', re.findall(r'<w:tcW[^>]*>', tbl)[:6])
+sect = d.sections[0]._sectPr; ln = sect.find(qn('w:lnNumType'))
+print('line numbers: countBy %s, restart %s; spacing of every paragraph and cell: %s' % (ln.get(qn('w:countBy')), ln.get(qn('w:restart')), {p.paragraph_format.line_spacing for p in d.paragraphs} | {c.paragraphs[0].paragraph_format.line_spacing for row in d.tables[0].rows for c in row.cells}))
+PY
+md5 -r $R/*.docx $R/line_map.csv; git status --porcelain=v1 | grep -v conserved_contribution
+[51 17:35:29] R=docs/submission/plosone/revision/review; git add $R && git commit -q -m "Revision brief 10A, second pass, Part 4: the review copies rebuilt from the new text (CellWarp_PLOSONE_manuscript_revised.docx by the builder copy, the text read back character-identical to the source, 133,767 characters and 20,249 words; one change to the copy, named in its header as change 10: the columns of Table 1 are 0.85, 0.90, 0.70, 1.10, 1.30 and 1.15 in wide, together the 6.00 in of the text block, with a fixed layout, and check_table_widths.py finds that no cell has to break inside a word in Times New Roman, the tightest piece taking 0.82 of its room; one word added to the list of words that are not a genus, for the pair Reactome pathways; the markup DOCX and line_map.csv rebuilt by their scripts unchanged)" && git log --oneline -1 | cut -c1-80; git status --porcelain=v1 | grep -v conserved_contribution; echo "(end of status)"
+[52 17:36:47] .venv/bin/python -I -B - <<'PY'
+import json, re, csv
+def short(x, n=420):
+    s = json.dumps(x, ensure_ascii=False) if not isinstance(x, str) else x
+    return s if len(s) <= n else s[:n] + '...'
+d = json.load(open('analysis/simulation_study/simulation_results.json'))
+pc = d['power_curve']
+print('power_curve:', type(pc).__name__, len(pc), '| first:', short(pc[0] if isinstance(pc, list) else list(pc.items())[0]))
+if isinstance(pc, list):
+    print('  signals:', sorted({r.get('signal_strength') for r in pc}), '| n_types:', sorted({r.get('n_types') for r in pc}), '| keys:', list(pc[0].keys()))
+    for r in pc:
+        if r.get('signal_strength') in (3.0, 5.0):
+            print('  ', {k: v for k, v in r.items() if not isinstance(v, (list, dict))})
+print('parameters:', short(d['parameters'], 700))
+print('calibration:', short(d['calibration'], 500))
+g = 'analysis/redteam/gate2/'
+p2 = json.load(open(g + 'prep2_jorstad_nemo.json'))
+print('prep2_jorstad_nemo.json keys:', list(p2.keys()))
+print('  source:', short(p2.get('source'), 900))
+for k, v in p2.items():
+    if k != 'source':
+        print('  ', k, '=', short(v, 300))
+PY
+[53 17:37:03] .venv/bin/python -I -B - <<'PY'
+import json, re, csv
+def short(x, n=420):
+    s = json.dumps(x, ensure_ascii=False) if not isinstance(x, str) else x
+    return s if len(s) <= n else s[:n] + '...'
+g = 'analysis/redteam/gate2/'
+p2 = json.load(open(g + 'prep2_jorstad_nemo.json'))
+sp = p2['species']
+print('species keys of human:', list(sp['human'].keys()))
+tot = {}
+for name, v in sp.items():
+    flat = {k: x for k, x in v.items() if not isinstance(x, (dict, list))}
+    print('  ', name, short(flat, 600))
+    for k, x in v.items():
+        if isinstance(x, dict) and k != 'matrix':
+            print('      ', k, short(x, 300))
+inv = {r['number']: r for r in csv.DictReader(open('analysis/redteam/revision/s13_inventory_closed_v2.csv', encoding='utf-8', newline=''))}
+r = inv['T177']
+print('T177:', r['description'][:160], '| statistic', r['statistic'][:120], '| value', r['value'][:300], '|', r['source_file'], '::', r['source_field'][:200])
+v7 = json.load(open('analysis/redteam/gate1/followup/v7_within_atlas_precision.json'))
+print('v7 donor_split.summary:', short({k: {a: round(b, 4) for a, b in x.items() if isinstance(b, float)} for k, x in v7['donor_split']['summary'].items()}, 900))
+print('v7 donor_split keys:', [k for k in v7['donor_split'] if k != 'summary'][:12], '| n partitions:', len(v7['donor_split'].get('per_split', v7['donor_split'].get('partitions', []))))
+v3 = json.load(open('analysis/redteam/gate1/followup/v3_divergence_vs_distinctiveness.json'))
+print('v3 keys:', list(v3.keys()))
+for k, x in v3.items():
+    print('  ', k, '=', short(x, 520))
+PY
+[54 17:37:15] G=analysis/redteam/gate2; ls $G/*.md | sed 's|.*/||' | tr '\n' ' '; echo; echo "=== FEASIBILITY.md: section headings, and section B lines on the doi, taxonomy, nuclei, genes"; grep -n -E '^#+ ' $G/FEASIBILITY.md | cut -c1-110 | head -20; grep -n -i -E 'ade9516|doi|57 |cross-species|taxonomy|551,443|551443|11,292|11292|10x|count matri|five species|species' $G/FEASIBILITY.md | cut -c1-260 | head -24; echo "=== IMPLEMENTATION_NOTES.md (gate 2): G2 lines"; grep -n -i -E '^#+ .*G2|100 nuclei|at least 100|min.*100|42 |43 |39 |no shared|rhesus trio|marmoset trio|log1p|CP10K' $G/IMPLEMENTATION_NOTES.md | cut -c1-260 | head -24
+[55 17:37:31] echo "=== the rule for the retained count in the library"; grep -n -E 'def .*pca|variance_threshold|cumsum|searchsorted|n_components|0\.95' src/cellwarp/procrustes.py | cut -c1-170 | head -24; echo "=== the scripts of the eight arms: the threshold each passes"; for f in scripts/08_scaled_procrustes.py scripts/17_sun2023_expanded.py scripts/pansci_replication.py scripts/33_cellhint_replication.py analysis/census_replication/02_run_pipeline.py scripts/31_andrews_replication.py scripts/14_t1a_replication.py analysis/mouse_lemur/01_run_pipeline.py analysis/redteam/revision/rv8_andrews_rebuild.py analysis/redteam/revision/rv9_hca_mca_rebuild.py analysis/redteam/revision/rv10_pan_census_rebuild.py analysis/redteam/revision/rv11_mouse_lemur_rebuild.py; do if [ -f $f ]; then echo "--- $f: $(grep -n -E 'variance_threshold|0\.95|fit_joint_pca|joint_pca\(|n_components *=|searchsorted|cumsum' $f | cut -c1-120 | head -4 | tr '\n' ';')"; else echo "--- $f: (no such file)"; fi; done; echo "=== the power curve: replicates"; grep -n -E 'def run_power_curve|n_replicates|detection_rate|N_REPLICATES|for rep in' analysis/simulation_study/simulation_study.py | cut -c1-150 | head -16; .venv/bin/python -I -B - <<'PY'
+import json
+v3 = json.load(open('analysis/redteam/gate1/followup/v3_divergence_vs_distinctiveness.json'))
+m = v3['spearman_matrix_metric_x_covariate']
+print('v3 measures:', list(m.keys()), '| covariates:', list(m['procrustes_residual'].keys()))
+print('procrustes_residual row:', m['procrustes_residual'], '| largest |rho|:', max(abs(x) for x in m['procrustes_residual'].values()))
+print('genestd row:', m['pearson_dist_genestd'])
+v7 = json.load(open('analysis/redteam/gate1/followup/v7_within_atlas_precision.json'))
+print('v7 donor_split replicates:', len(v7['donor_split']['replicates']), '| family:', str(v7['donor_split']['family'])[:160])
+sub = open('docs/submission/plosone/manuscript_combined.txt', encoding='utf-8').read().split('\n')
+print([l[:230] for l in sub if l.startswith('2. ')])
+PY
+[56 17:37:47] ls analysis/census_replication/*.py | sed 's|.*/||' | tr '\n' ' '; echo; grep -n -E 'pca_reduce_centroids\(|variance_threshold|PCA\(n_components' scripts/08_scaled_procrustes.py analysis/census_replication/*.py analysis/mouse_lemur/01_run_pipeline.py analysis/redteam/revision/rv9_hca_mca_rebuild.py analysis/redteam/revision/rv10_pan_census_rebuild.py analysis/redteam/revision/rv11_mouse_lemur_rebuild.py scripts/14_t1a_replication.py 2>/dev/null | cut -c1-190 | head -24; echo "--- step2_procrustes of the mouse lemur script and of the pan-Census script"; grep -n -A6 -E 'def step2_procrustes|def run_procrustes' analysis/mouse_lemur/01_run_pipeline.py analysis/census_replication/*.py 2>/dev/null | grep -E 'def |pca|threshold|0\.95' | cut -c1-190 | head -12
+[57 17:39:23] A=analysis/redteam/revision; .venv/bin/python -I -B $A/brief10a_pass2_stale_checklist.py | grep -v -E '^closest sentence' | cut -c1-330; echo "stale checklist exit ${PIPESTATUS[0]:-$?}"; md5 -r $A/stale_checklist_brief10a.csv; git status --porcelain=v1 -- $A/stale_checklist_brief10a.csv | cat; echo "=== the number trace over the entries that differ from the first build"; .venv/bin/python -I -B $A/brief10a_pass2_number_trace.py | cut -c1-260; echo "number trace exit ${PIPESTATUS[0]:-$?}"
+[58 17:44:07] .venv/bin/python -I -B analysis/redteam/revision/brief10a_pass2_to_confirm.py 2>&1 | cut -c1-330; echo "exit ${PIPESTATUS[0]:-$?}"
+[59 17:45:41] A=analysis/redteam/revision; .venv/bin/python -I -B $A/brief10a_pass2_to_confirm.py 2>&1 | grep -E '^rows|DID NOT|^    |^wrote|^cannot|^does not|item 1 ' | cut -c1-260; echo "exit ${PIPESTATUS[0]:-$?}"; grep -n -E '^\| (the 19|item|all rows)' $A/TO_CONFIRM_brief10a_pass2.md; grep -n -E '^- Point 4\. The fences|^The points about a deposit|Minimum nuclei|^\| 3 \| Data Availability' $A/TO_CONFIRM_brief10a_pass2.md | cut -c1-900; grep -c '\[[0-9]*\]' $A/TO_CONFIRM_brief10a_pass2.md
+[60 17:46:13] A=analysis/redteam/revision; .venv/bin/python -I -B $A/brief10a_pass2_number_trace.py | head -7 | cut -c1-200; grep -n -E '^M' $A/number_trace_brief10a_pass2.csv | cut -c80-330; .venv/bin/python -I -B $A/brief10a_pass2_to_confirm.py 2>&1 | grep -E '^rows|DID NOT|^    |^wrote|^cannot|^does not' | cut -c1-200; echo "exit ${PIPESTATUS[0]:-$?}"; grep -n -E '^\| (the 19|item|all rows)' $A/TO_CONFIRM_brief10a_pass2.md; sed -n '36,38p' $A/TO_CONFIRM_brief10a_pass2.md | cut -c1-1200
+[61 17:46:55] A=analysis/redteam/revision; .venv/bin/python -I -B $A/brief10a_pass2_number_trace.py | sed -n '1,7p' | cut -c1-200; grep -n -E '^M' $A/number_trace_brief10a_pass2.csv | cut -c80-330; .venv/bin/python -I -B $A/brief10a_pass2_to_confirm.py 2>&1 | grep -E '^rows|DID NOT|^    |^wrote' | cut -c1-200; echo "exit ${PIPESTATUS[0]:-$?}"; grep -n -E '^\| (the 19|item|all rows)' $A/TO_CONFIRM_brief10a_pass2.md | cut -c1-120
+[62 17:47:31] A=analysis/redteam/revision; git status --porcelain=v1 | grep -v conserved_contribution; git add $A/brief10a_pass2_stale_checklist.py $A/brief10a_pass2_number_trace.py $A/brief10a_pass2_to_confirm.py $A/TO_CONFIRM_brief10a_pass2.md $A/stale_checklist_brief10a_pass2.csv $A/number_trace_brief10a_pass2.csv $A/number_trace_brief10a_pass2.json && git commit -q -m "Revision brief 10A, second pass, Part 5: the points to confirm (TO_CONFIRM_brief10a_pass2.md, written by brief10a_pass2_to_confirm.py from stored results: the 5 points of the main file and the 14 of the supporting file all hold; of the 11 rows for the points of the first pass that did not hold or could not be told, 7 now hold and 4 cannot be told, three of them about a deposit not made yet; the eight items of section 12 of the first results are gone or kept as ruled; the notes of T209 to T213 hold; four places reported and not fixed; 43 rows with a verdict, 39 hold, none does not hold, 4 cannot be told; the checklist of stale values run again, 75 gone, 1 still present, 14 not in this build, as in the first pass; the number trace over the 20 entries that differ from the first build, 101 new numbers, each main-text one checked against its own field)" && git log --oneline -1 | cut -c1-80; git status --porcelain=v1 | grep -v conserved_contribution; echo "(end of status)"
+[63 17:49:22] S2=<S2>; .venv/bin/python -I -B analysis/redteam/revision/brief10a_pass2_results.py --pytest-before $S2/p2_pytest_before.txt --validate-before $S2/p2_validate_before.txt 2>&1 | cut -c1-240; echo "exit ${PIPESTATUS[0]:-$?}"
+[64 17:49:49] S2=<S2>; .venv/bin/python -I -B analysis/redteam/revision/brief10a_pass2_results.py --pytest-before $S2/p2_pytest_before.txt --validate-before $S2/p2_validate_before.txt | head -1; echo "exit ${PIPESTATUS[0]:-$?}"; R=analysis/redteam/revision/RESULTS_brief10a_pass2.md; sed -n '30p' $R | cut -c400-900; grep -n -E '^\*\*The widths|^- `41ce752`' $R | cut -c1-200
+[65 17:51:01] S2=<S2>; date '+%H:%M:%S'; echo "--- files of analysis/redteam/revision that differ from the first build (a2f344a)"; git diff --stat a2f344a -- analysis/redteam/revision | cat; git status --porcelain=v1 | grep -v conserved_contribution; echo "--- files outside the two folders that differ from a2f344a (expect none)"; git diff --name-only a2f344a | grep -v -E '^(analysis/redteam/revision|docs/submission/plosone/revision)/' ; echo "(end)"; echo "--- the two checks, after the last change to a file they can read"; .venv/bin/python -m pytest > $S2/p2_pytest_after.txt 2>&1; echo "pytest exit $?"; tail -1 $S2/p2_pytest_after.txt; .venv/bin/python reproduce/validate.py > $S2/p2_validate_after.txt 2>&1; echo "validate exit $?"; grep -E '[0-9]+/[0-9]+ passed' $S2/p2_validate_after.txt | tail -1
+[66 17:51:34] S2=<S2>; .venv/bin/python -I -B analysis/redteam/revision/brief10a_pass2_results.py --pytest-before $S2/p2_pytest_before.txt --validate-before $S2/p2_validate_before.txt --pytest-after $S2/p2_pytest_after.txt --validate-after $S2/p2_validate_after.txt | cut -c1-200; echo "exit ${PIPESTATUS[0]:-$?}"; R=analysis/redteam/revision/RESULTS_brief10a_pass2.md; grep -n -A3 '^| | before | after |' $R | cut -c1-200; sed -n '206,214p' $R | cut -c1-170
+[67 17:54:47] R=docs/submission/plosone/revision; A=analysis/redteam/revision; echo "--- files under src/ that differ from the first build (a2f344a), with the tip"; git diff --stat=200 a2f344a HEAD -- $R/text/src $R/tables/src $R/fields/src $R/review/src | cat; echo "--- all files of the two folders that differ from the first build, by folder"; git diff --name-status a2f344a HEAD | awk '{print $1, $2}' | sed -E 's|(docs/submission/plosone/revision/[a-z]+/)|\1 |; s|(analysis/redteam/revision/)|\1 |' | awk '{c[$1" "$2]++} END {for (k in c) print c[k], k}' | sort -k3; echo "--- the last line of the first build's check log, and of this build's"; git show a2f344a:$R/text/check_revised_texts.log | tail -1; tail -1 $R/text/check_revised_texts.log; echo "--- columns of first_build_comparison.csv"; head -1 $R/tables/first_build_comparison.csv; echo "--- the 14 lines of the stale checklist not in a file of this build: where"; .venv/bin/python -I -B -c "
+import csv, collections
+rows = list(csv.DictReader(open('$A/stale_checklist_brief10a_pass2.csv', encoding='utf-8')))
+print(list(rows[0].keys()))
+for r in rows:
+    if r['verdict'] != 'gone':
+        print({k: (v[:110] if isinstance(v, str) else v) for k, v in r.items()})
+"
+[68 17:55:23] R=docs/submission/plosone/revision; A=analysis/redteam/revision; L=$A/COMMANDS_brief10a_pass2.log; echo "--- the log, lines 1 to 46"; sed -n '1,46p' $L | cut -c1-420; echo "--- which build scripts ran in this pass (entries that name them)"; grep -o -E '(build_S[0-9]+|build_table_values|build_byte_copies|apply_s13_public_changes|compare_with_first_build|s13_compare_numeric|s13_public_check|build_declarations|build_manuscript_docx_review|build_markup_docx|build_line_map|check_table_widths|apply_main_text|apply_supporting_text|check_revised_texts|make_diffs|[a-z_0-9]+\.py)' $L | sort | uniq -c | sort -k2; echo "--- scripts of tables/src"; ls $R/tables/src; echo "--- history of the two input text files"; git log --format='%h %ad %s' --date=format:'%Y-%m-%d %H:%M' -- $R/inputs/MAIN_TEXT_PROPOSED.md $R/inputs/SUPPORTING_TEXT_PROPOSED.md $R/inputs/S13_PUBLIC_CHANGES.csv | cut -c1-150
+[69 17:56:31] S2=<S2>; .venv/bin/python -I -B $S2/p2_review.py 2>&1 | cut -c1-900
+[70 17:57:19] R=docs/submission/plosone/revision; A=analysis/redteam/revision; echo "--- sheet 2 of S13 Table, every row, now and in the first build"; .venv/bin/python -I -B - <<'PY'
+import io, subprocess, openpyxl
+now = open('docs/submission/plosone/revision/tables/S13_Table.xlsx', 'rb').read()
+first = subprocess.run(['git', 'show', 'a2f344a:docs/submission/plosone/revision/tables/S13_Table.xlsx'], capture_output=True).stdout
+for label, blob in (('now', now), ('first build', first)):
+    ws = openpyxl.load_workbook(io.BytesIO(blob), read_only=True).worksheets[1]
+    rows = [r for r in ws.iter_rows(values_only=True)]
+    print(label, 'rows', len(rows), '| dimensions', ws.calculate_dimension())
+    for k, r in enumerate(rows, 1):
+        print('   %2d  %s' % (k, [str(c)[:60] if c is not None else None for c in r]))
+PY
+echo "--- rule 1 record: the lines of the K = 1 anchor and of the lineage row, and the count of rows with a stored number"; .venv/bin/python -I -B - <<'PY'
+import csv
+rows = list(csv.DictReader(open('docs/submission/plosone/revision/tables/S10_Table_rule1_check.csv', encoding='utf-8')))
+for r in rows:
+    if 'anchor' in r['partition'] or r['logs_equal'] == '' or 'ineage' in r['partition']:
+        print({k: v[:44] for k, v in r.items()})
+print('lines with a stored number:', sum(r['stored_number'] != '' for r in rows), '| distinct partitions among them:', len({r['partition'] for r in rows if r['stored_number'] != ''}))
+print('lines with a stored log:', sum(r['stored_log10'] != '' for r in rows), '| distinct partitions among them:', len({r['partition'] for r in rows if r['stored_log10'] != ''}))
+t = list(csv.DictReader(open('docs/submission/plosone/revision/tables/S10_Table.csv', encoding='utf-8')))
+print('S10 rows:', len(t), '| with group sizes:', sum(r['group_sizes'] not in ('', '-') for r in t), '| with a number:', sum(r['n_within_group_relabelings'] not in ('', '-') for r in t), '| rows without group sizes:', [(r['partition'], r['group_sizes'], r['n_within_group_relabelings']) for r in t if r['group_sizes'] in ('', '-')])
+PY
+echo "--- check_revised_texts.py: the new function"; grep -n -A46 '^def dashes_and_brackets' $R/text/src/check_revised_texts.py | cut -c1-190; echo "--- builder copy, lines 788 to 806"; sed -n '788,806p' $R/review/src/build_manuscript_docx_review.py | cut -c1-170; echo "--- to-confirm script: 'added in revision' and 'no longer print'"; grep -n -E 'added in revision|no longer print|membership_ground|"label"\]|\["status"\]' $A/brief10a_pass2_to_confirm.py | cut -c1-230; echo "--- compare_with_first_build.py: sheet 2"; grep -n -E 'sheet 2|second sheet|worksheets\[1\]|lines \(first build' $R/tables/src/compare_with_first_build.py | cut -c1-200
+[71 17:57:49] .venv/bin/python -I -B - <<'PY'
+# a view: for the main-text and caption entries that differ from the first build, the numbers that left and that came
+import collections, csv, json, subprocess, sys
+from pathlib import Path
+sys.dont_write_bytecode = True
+A = Path('analysis/redteam/revision'); T = Path('docs/submission/plosone/revision/text')
+sys.path.insert(0, str(A))
+import brief10a_number_trace as first
+def at(path):
+    return subprocess.run(['git', 'show', 'a2f344a:%s' % path], capture_output=True).stdout.decode('utf-8')
+old_lines = [None] + at(T / 'manuscript_combined.txt').split('\n')
+new_lines = [None] + (T / 'manuscript_combined.txt').read_text(encoding='utf-8').split('\n')
+old_log = {e['key']: e for e in json.loads(at(T / 'apply_main_text.entries.json'))['entries']}
+new_log = json.loads((T / 'apply_main_text.entries.json').read_text(encoding='utf-8'))['entries']
+for e in new_log:
+    o = ' '.join(old_lines[n] for n in old_log[e['key']].get('revised_lines', []))
+    w = ' '.join(new_lines[n] for n in e.get('revised_lines', []))
+    if o == w:
+        continue
+    ot = collections.Counter(t[0].lstrip('+') for t in first.tokens(o.replace('\t', ' ; '))[0])
+    nt = collections.Counter(t[0].lstrip('+') for t in first.tokens(w.replace('\t', ' ; '))[0])
+    print('%-4s %-58s lines %s | left: %s | came: %s' % (e['key'], e['heading'][:58], e.get('revised_lines'), dict(ot - nt), dict(nt - ot)))
+inv = list(csv.DictReader(open(A / 's13_inventory_closed_v2.csv', encoding='utf-8')))
+print('inventory rows', len(inv), '| status:', dict(collections.Counter(r['status'] for r in inv)), '| label of the rows with status new:', dict(collections.Counter(r['label'] for r in inv if r['status'] == 'new')))
+PY
+[72 18:00:02] R=docs/submission/plosone/revision; A=analysis/redteam/revision; L=$A/COMMANDS_brief10a_pass2.log; echo "--- first_build_comparison.csv: file, byte_identical"; cut -d, -f1,4 $R/tables/first_build_comparison.csv | tr '\n' ' '; echo; echo "--- status words of build_declarations.py"; grep -n -o -E '"(applied|left|NOT APPLIED|not applied|NOT FOUND|checked|added)[ a-zA-Z]*"|%-12s' $R/fields/src/build_declarations.py | sort -t: -k3 -u | head -20; grep -n -E 'report\.append|def report|status' $R/fields/src/build_declarations.py | head -30 | cut -c1-170; echo "--- the entry that cut the three rows from the pasted brief"; grep -n 'da_entries_from_brief_pass2' $L | cut -c1-260 | head -5; echo "--- where the new function of check_revised_texts.py is called"; grep -n -E 'dashes_and_brackets\(\)|^def main|three readings|^    check\(|readings' $R/text/src/check_revised_texts.py | tail -12 | cut -c1-160; echo "--- build_S15.py in the first build: where the measure names were read"; git show a2f344a:$R/tables/src/build_S15.py | grep -n -E '^def |section 16|sentence|labels' | cut -c1-170 | head -30; echo "--- build_S15.py now"; grep -n -E '^def |measure_labels' $R/tables/src/build_S15.py | cut -c1-170; echo "--- footnote items of sheet 2 found word for word in the supporting input file"; .venv/bin/python -I -B - <<'PY'
+import openpyxl, re, sys
+from pathlib import Path
+sys.dont_write_bytecode = True
+R = Path('docs/submission/plosone/revision')
+src = (R / 'inputs/SUPPORTING_TEXT_PROPOSED.md').read_text(encoding='utf-8')
+ws = openpyxl.load_workbook(str(R / 'tables/S13_Table.xlsx'), read_only=True).worksheets[1]
+lines = [r[0] for r in ws.iter_rows(values_only=True) if r and r[0]]
+for x in lines:
+    print('   %-5s %s' % (x in src, x[:70]))
+sys.path.insert(0, str(R / 'text/src'))
+import proposed_inputs as P
+supp = P.parse_supporting(R / 'inputs/SUPPORTING_TEXT_PROPOSED.md')
+print('keys of the parsed supporting file:', sorted(supp.keys()) if isinstance(supp, dict) else type(supp))
+f = supp.get('s13_footnote') if isinstance(supp, dict) else None
+print('s13_footnote:', type(f), len(f) if f is not None else None, '| items equal to the sheet lines 3..:', [a == b for a, b in zip(f, lines[2:])] if f else None)
+PY
+[73 18:03:23] S2=<S2>; .venv/bin/python -I -B analysis/redteam/revision/brief10a_pass2_results.py --pytest-before $S2/p2_pytest_before.txt --validate-before $S2/p2_validate_before.txt --pytest-after $S2/p2_pytest_after.txt --validate-after $S2/p2_validate_after.txt | head -1; echo "exit ${PIPESTATUS[0]:-$?}"; R=analysis/redteam/revision/RESULTS_brief10a_pass2.md; grep -n -E '^Nothing became|^- The second reading|^- So no|^\*\*The map|^- S10, rule 1|^\| file byte|^\| `S11|^- The changes file|^- Rule 2|^- Where the wording|^- Empty cells|^`fields/declarations_revised|^\*\*The widths|^The checklist of stale|^.After. was run|check_revised_texts.py` \||^\| the other' $R | cut -c1-1500; echo "--- the three input files against the table of the pasted brief (size and sha256)"; .venv/bin/python -I -B - <<'PY'
+import hashlib, re
+from pathlib import Path
+paste = (Path.home() / '.claude/paste-cache/5ba1be1d3d75ceb1.txt').read_text(encoding='utf-8').split('\n')
+I = Path('docs/submission/plosone/revision/inputs')
+for line in paste:
+    found = re.match(r"\| `([A-Za-z0-9_.]+)`(?: \(second issue\))? \| ([\d,]+) \| `([0-9a-f]{64})` \|", line)
+    if found:
+        data = (I / found.group(1)).read_bytes()
+        print(found.group(1), 'size equal:', len(data) == int(found.group(2).replace(',', '')), '| sha256 equal:', hashlib.sha256(data).hexdigest() == found.group(3))
+PY
+[74 18:03:34] L=analysis/redteam/revision/COMMANDS_brief10a_pass2.log; echo "--- the entries that ran build_S13.py or the apply script of S13"; grep -n -E 'build_S13\.py|apply_s13_public_changes\.py' $L | cut -c1-330 | head -8
+[75 18:03:57] R=docs/submission/plosone/revision; echo "--- byte_copies.csv"; cat $R/tables/byte_copies.csv | cut -c1-150; echo "--- scripts of the four src folders"; ls $R/text/src $R/fields/src $R/review/src
+[76 18:06:32] S2=<S2>; date '+%H:%M:%S'; echo "--- the two checks, after the last change to every file of the pass but the results file and this log"; .venv/bin/python -m pytest > $S2/p2_pytest_after.txt 2>&1; echo "pytest exit $?"; tail -1 $S2/p2_pytest_after.txt; .venv/bin/python reproduce/validate.py > $S2/p2_validate_after.txt 2>&1; echo "validate exit $?"; grep -E '[0-9]+/[0-9]+ passed' $S2/p2_validate_after.txt | tail -1; echo "--- the results file, assembled with both runs"; .venv/bin/python -I -B analysis/redteam/revision/brief10a_pass2_results.py --pytest-before $S2/p2_pytest_before.txt --validate-before $S2/p2_validate_before.txt --pytest-after $S2/p2_pytest_after.txt --validate-after $S2/p2_validate_after.txt | cut -c1-200; echo "exit ${PIPESTATUS[0]:-$?}"; git status --porcelain=v1 | grep -v conserved_contribution; echo "--- files outside the two folders that differ from a2f344a (expect none)"; git diff --name-only a2f344a | grep -v -E '^(analysis/redteam/revision|docs/submission/plosone/revision)/'; git status --porcelain=v1 | grep -v -E '^\?\? analysis/(conserved_contribution|redteam/revision)/'; echo "(end)"
+[77 18:06:51] T=docs/submission/plosone/revision/text; n=$(grep -n '^CHECKS OF THE RESULT' $T/apply_main_text.log | cut -d: -f1); echo "heading at line $n of $(wc -l < $T/apply_main_text.log)"; sed -n "$((n)),$((n+22))p" $T/apply_main_text.log | cat -n | cut -c1-210
+[78 18:07:40] S2=<S2>; date '+%H:%M:%S'; echo "--- the two checks again, after a last change to the script that assembles the results"; .venv/bin/python -m pytest > $S2/p2_pytest_after.txt 2>&1; echo "pytest exit $?"; tail -1 $S2/p2_pytest_after.txt; .venv/bin/python reproduce/validate.py > $S2/p2_validate_after.txt 2>&1; echo "validate exit $?"; grep -E '[0-9]+/[0-9]+ passed' $S2/p2_validate_after.txt | tail -1; .venv/bin/python -I -B analysis/redteam/revision/brief10a_pass2_results.py --pytest-before $S2/p2_pytest_before.txt --validate-before $S2/p2_validate_before.txt --pytest-after $S2/p2_pytest_after.txt --validate-after $S2/p2_validate_after.txt | head -1; echo "exit ${PIPESTATUS[0]:-$?}"; R=analysis/redteam/revision/RESULTS_brief10a_pass2.md; sed -n '5,7p' $R | cut -c1-900; grep -n -E '^- The checks of the main-text script|^\| `.venv' $R | cut -c1-900; git status --porcelain=v1 | grep -v conserved_contribution
+[79 18:08:05] S2=<S2>; date '+%H:%M:%S'; echo "--- the two checks, after the last change to every file of the pass but the results file and this log"; .venv/bin/python -m pytest > $S2/p2_pytest_after.txt 2>&1; echo "pytest exit $?"; tail -1 $S2/p2_pytest_after.txt; .venv/bin/python reproduce/validate.py > $S2/p2_validate_after.txt 2>&1; echo "validate exit $?"; grep -E '[0-9]+/[0-9]+ passed' $S2/p2_validate_after.txt | tail -1; .venv/bin/python -I -B analysis/redteam/revision/brief10a_pass2_results.py --pytest-before $S2/p2_pytest_before.txt --validate-before $S2/p2_validate_before.txt --pytest-after $S2/p2_pytest_after.txt --validate-after $S2/p2_validate_after.txt | head -1; echo "exit ${PIPESTATUS[0]:-$?}"; R=analysis/redteam/revision/RESULTS_brief10a_pass2.md; sed -n '5p' $R | cut -c1-700; grep -n -E '^\| `.venv' $R | cut -c1-200; md5 -r $R analysis/redteam/revision/IMPLEMENTATION_NOTES_brief10a_pass2.md analysis/redteam/revision/brief10a_pass2_results.py; git status --porcelain=v1 | grep -v conserved_contribution; echo "--- the entry that compared the input files with the table of the brief"; grep -n -E '^\[[0-9]+ [0-9:]+\].*the three input files against the table of the pasted brief' analysis/redteam/revision/COMMANDS_brief10a_pass2.log | cut -c1-60
+
+NOTE (18:11) CLOSING BLOCK OF BRIEF 10A, SECOND PASS. Entries 1 to 79 are this pass's. One entry follows this block, the
+closing commit, and nothing is appended after it. The transcript of the session was compared with this log by a scratch
+script before the block was written (<S2>/p2_audit_transcript.py, run at 18:08): since the brief of this pass arrived
+(17:12), 79 commands were sent to the helper, and each is the entry of its number here, word for word; the entry numbers
+run from 1 to 79 without a gap. The commits and their entries: 6 (the plan amendment, alone), 8 (the three input files,
+alone), 19 (Part 1), 37 (Part 2), 41 (Part 3), 51 (Part 4), 62 (Part 5).
+
+NOTE (18:11) THE SESSION. The pass was done by the session of the first pass. The harness summarised the context of the
+session once during this pass (the transcript has the summary at 17:49), when Parts 1 to 5 were committed and the
+results file was being assembled. From then on the engineer worked from that summary, from the scratch notes and from the
+files, and read again in full the brief as pasted, TO_CONFIRM_brief10a_pass2.md and RESULTS_brief10a_pass2.md as their
+scripts wrote them, and the engineer's own notes on how this log is kept.
+
+READ (18:11) with the editor's file reader in this pass, 17 calls by the count of the transcript: the two input files of
+the second issue (inputs/MAIN_TEXT_PROPOSED.md, inputs/SUPPORTING_TEXT_PROPOSED.md); four scripts of the first build
+before the changes of this pass (tables/src/build_S10.py, build_S13.py and common.py, fields/src/build_declarations.py);
+TO_CONFIRM_brief10a_pass2.md three times and RESULTS_brief10a_pass2.md twice (after entries 63 and 76), as their scripts
+wrote them, for review; parts of brief10a_pass2_to_confirm.py twice and of brief10a_pass2_results.py once; the brief as
+pasted (~/.claude/paste-cache/5ba1be1d3d75ceb1.txt); and two of the engineer's own notes, on how this log is kept and on
+the repositories that are read-only. After the summary the harness also showed two files again without a call of the
+reader: IMPLEMENTATION_NOTES_brief10a_pass2.md and brief10a_pass2_number_trace.py. The lines of the results file that
+the last two corrections of its script changed were printed in entries 78 and 79.
+
+NOTE (18:11) OUTSIDE THE HELPER, counted from the transcript by the same script at 18:08, before this block was written. Of
+92 shell commands since the brief arrived, 56 went wholly through the helper, 23 more had a part that ran outside the
+helper call and is not in the entries, and 13 ran wholly outside it (56 + 23 = 79 helper calls). Those 36 parts and
+commands are of these kinds. Apart from this log itself, none of them wrote a file of the build other than a script or
+the notes that were being corrected:
+  1. set-up (2): at 17:14 the making of this helper and of a scratch notes file, in the command that also made entry 1;
+     at 17:19 the copy of this log from the scratch folder to its place, with the note of 17:19;
+  2. corrections by exact text (21): short python snippets that replace a text found exactly once in a script of the
+     build, in one of the brief10a_pass2_*.py scripts of this folder or in IMPLEMENTATION_NOTES_brief10a_pass2.md, and
+     that parse a script before they write it. One of the 21 ran a patch kept as a scratch file
+     (<S2>/p2_patch_results.py), one was preceded in the same command by a grep and a sed -n, and one corrected the
+     scratch script of the audit and ran it twice;
+  3. scratch files (6): five appends to the scratch notes of the session; and at 17:52 the writing of the message to
+     send back and of the script for after the commit, with a check that every number of the message stands in
+     RESULTS_brief10a_pass2.md or in TO_CONFIRM_brief10a_pass2.md;
+  4. looks that change nothing (5): the clock, the helper's counter and target, this log (wc, grep, tail, sed -n),
+     listings of the scratch folder and of ~/Downloads, the pasted brief, the helper, the audit script and the closing
+     block of the first pass as models, and one grep of TO_CONFIRM_brief10a_pass2.md and of the number trace;
+  5. the transcript (2): a look at its records to find where this pass begins, and a first run of the audit.
+Not in these counts, because they came after the count: the run of the audit that made it, which also printed from this
+log the entry numbers cited in this block, the clock and the helper's counter; the assembling of this block in the
+scratch folder and its reading with the editor's reader; the command that appended this block; and the script that runs
+after the closing commit (below).
+With the editor's file writer, 11 calls up to the count: three scripts of the build
+(tables/src/apply_s13_public_changes.py, tables/src/compare_with_first_build.py, review/src/check_table_widths.py), four
+scripts of this folder (brief10a_pass2_stale_checklist.py, brief10a_pass2_number_trace.py, brief10a_pass2_to_confirm.py,
+brief10a_pass2_results.py), IMPLEMENTATION_NOTES_brief10a_pass2.md, and three scratch scripts (p2_review.py,
+p2_patch_results.py, p2_audit_transcript.py). With the editor's edit tool, one call, on the scratch patch script. The
+text of this block was written with the file writer too, after the count.
+
+NOTE (18:11) PLACES NOT TO BE TOUCHED. The same script searched every shell command and every path given to the editor's
+tools in this pass, up to the count: none names the other clone (~/cellwarp) or the basal-ganglia repository, none calls
+a network tool (curl, wget, pip, git fetch, pull, push or clone, and the like), and none runs git push, tag, rebase,
+checkout, switch, reset, stash or merge. Outside the repository this pass read: the three input files in ~/Downloads;
+the brief as pasted; the two font files of Times New Roman under /System/Library/Fonts/Supplemental; the transcript of
+the session; the engineer's scratch folder and notes.
+
+NOTE (18:11) SCRATCH FILES of this pass, outside the repository and not deliverables, all under <S2>: runlog2 (the helper)
+with runlog2.count and runlog2.target; COMMANDS_brief10a_pass2.pre.log (this log up to entry 6); NOTES_10a_pass2.md,
+whose times are not from the clock unless marked and are cited nowhere; first_build/ (seven files of text/ of the first
+build, written by git show in entry 11); p2_pytest_before.txt, p2_validate_before.txt, p2_pytest_after.txt and
+p2_validate_after.txt (the output of the two checks); p2_tables_md5_before.txt; the saved output of build runs
+(p2_apply_main.out, p2_apply_supp.out, p2_check_texts.out, p2_build_S15.out, p2_build_S16.out, p2_build_S17.out,
+p2_build_review_try.txt, p2_build_review_report.txt); p2_review.py, p2_patch_results.py, p2_audit_transcript.py and
+p2_audit_out.txt; p2_closing_block_template.txt and p2_closing_block.txt; p2_sendback_template.txt; p2_post_commit.sh.
+
+NOTE (18:11) THE TWO CHECKS. Before the first change, entry 2: 195 passed; 232/232 passed. After the last change to every
+file of the pass but the results file and this log, entry 79: 195 passed; 232/232 passed. They were also run in entries
+65, 76 and 78, each time before a further correction of the script that assembles the results.
+RESULTS_brief10a_pass2.md was written by brief10a_pass2_results.py in entries 63, 64, 66, 73, 76, 78 and 79; the file of
+entry 79 is the one that is committed (md5 ca02ff2b77d070da34389a01f425bdf0; the notes 6cdd7c89fd5246cf30bdf5d264dad9bc; the script 36babee8d17f23fd4c09cdea4761d5a5; the three
+were printed in entry 79 and read again when this block was assembled). The review before closing: entry 69 ran the
+scratch script that printed the facts behind the hand-written sentences (<S2>/p2_review.py); entries 67, 68, 70, 71, 72,
+74, 75 and 77 are looks that the review needed; entry 73 also compared the three input files with the table of the
+pasted brief.
+
+NOTE (18:11) AFTER THE CLOSING COMMIT this script is run once, outside the helper, so that the commit is the last entry of
+this log. It changes nothing in the repository: it shows the state, runs the two checks again on the tip, makes the zip
+from the tip with git archive, writes the message beside the zip and shows the zip in the file manager. Its text:
+
+    #!/bin/sh
+    # Brief 10A, second pass: the commands after the closing commit. They do not go through the log helper, so that the
+    # closing commit is the last entry of COMMANDS_brief10a_pass2.log; the text of this script stands in the closing
+    # block of that log.
+    cd /Users/raxraja/cellwarpnext/cellwarp || exit 1
+    S2=<S2>
+    R=docs/submission/plosone/revision
+    A=analysis/redteam/revision
+    Z=$HOME/Downloads/revision_brief10a_pass2_for_adviser.zip
+    TIP=$(git rev-parse --short HEAD)
+    echo "tip $TIP on $(git rev-parse --abbrev-ref HEAD)"; git log --oneline -9 | cut -c1-100
+    echo "--- status (the four untracked result files of analysis/conserved_contribution are expected, nothing else)"
+    git status --porcelain=v1
+    echo "--- the two checks on the tip"
+    .venv/bin/python -m pytest > $S2/p2_pytest_post.txt 2>&1; echo "pytest exit $?"
+    .venv/bin/python reproduce/validate.py > $S2/p2_validate_post.txt 2>&1; echo "validate exit $?"
+    POST="pytest $(grep -o -E '[0-9]+ passed' $S2/p2_pytest_post.txt | tail -1), validate $(grep -o -E '[0-9]+/[0-9]+ passed' $S2/p2_validate_post.txt | tail -1)"
+    echo "$POST"; git status --porcelain=v1 | grep -v conserved_contribution
+    echo "--- the zip, taken from the tip with git archive"
+    if [ -e "$Z" ]; then echo "STOP: $Z exists already"; exit 1; fi
+    git archive --format=zip --output="$Z" HEAD -- $R/text $R/fields $R/tables/src $R/tables/table_values.json \
+      $R/tables/S10_Table.csv $R/tables/S13_Table.xlsx $R/tables/S15_Table.csv $R/tables/S16_Table.csv \
+      $R/tables/S17_Table.csv $R/tables/S10_Table_rule1_check.csv $R/tables/first_build_comparison.csv \
+      $R/review/CellWarp_PLOSONE_manuscript_revised.docx $R/review/CellWarp_PLOSONE_manuscript_markup.docx \
+      $R/review/line_map.csv $R/review/build_manuscript_docx_review.report.txt $R/review/table1_widths_check.txt \
+      $R/review/src \
+      $A/RESULTS_brief10a_pass2.md $A/TO_CONFIRM_brief10a_pass2.md $A/IMPLEMENTATION_NOTES_brief10a_pass2.md \
+      $A/COMMANDS_brief10a_pass2.log $A/brief10a_pass2_stale_checklist.py $A/brief10a_pass2_number_trace.py \
+      $A/brief10a_pass2_to_confirm.py $A/brief10a_pass2_results.py $A/stale_checklist_brief10a_pass2.csv \
+      $A/number_trace_brief10a_pass2.csv $A/number_trace_brief10a_pass2.json
+    echo "git archive exit $?"; unzip -l "$Z" | tail -1; unzip -t "$Z" | tail -1
+    unzip -l "$Z" | grep -E '_Table\.|s13_public_text|declarations_revised|COMMANDS_brief10a_pass2|\.docx' | awk '{print $1, $4}'
+    echo "--- the message, beside the zip"
+    TIP="$TIP" POST="$POST" .venv/bin/python -I -B -c "
+    import os, pathlib
+    t = pathlib.Path('$S2/p2_sendback_template.txt').read_text(encoding='utf-8')
+    t = t.replace('@TIP@', os.environ['TIP']).replace('@POST@', os.environ['POST'])
+    out = pathlib.Path.home() / 'Downloads/revision_brief10a_pass2_for_adviser.txt'
+    out.write_text(t, encoding='utf-8'); print(out, len(t.rstrip().split(chr(10))), 'lines')
+    "
+    open -R "$Z"
+
+[80 18:11:41] git add -f analysis/redteam/revision/COMMANDS_brief10a_pass2.log && git add analysis/redteam/revision/RESULTS_brief10a_pass2.md analysis/redteam/revision/IMPLEMENTATION_NOTES_brief10a_pass2.md analysis/redteam/revision/brief10a_pass2_results.py && git commit -q -m "Revision brief 10A, second pass: results, notes and command log (RESULTS_brief10a_pass2.md, assembled by brief10a_pass2_results.py from the records of the build: the entries applied in each text file and none failed; the reference map byte-identical to that of the first build; one line for each of the five changed tables and the md5 of the 15 files of tables/ that did not change; the S13 checks, 335 of 335 rows applied, 756 cells and 0 differences, 0 hits, no empty cell; the declarations, three rows applied; the review copies and the widths of Table 1; the word counts beside those of the first build and of the submitted files, abstract 300, main text 15,191, S1 Text 9,057, S2 Text 990; the points to confirm, 39 hold, none does not hold, 4 cannot be told; the checklist of stale values, 75 gone, 1 still present, 14 not in this build; the two checks before and after, 195 passed and 232 of 232 both times; IMPLEMENTATION_NOTES_brief10a_pass2.md; COMMANDS_brief10a_pass2.log, 80 entries with its closing block; no stop point reached)" && git log --oneline -1 | cut -c1-90; git status --porcelain=v1 | grep -v conserved_contribution; echo "(end of status)"
