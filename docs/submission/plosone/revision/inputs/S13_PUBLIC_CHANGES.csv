@@ -1,0 +1,336 @@
+number,column,old,new
+T70,Figure/Table,,S10 Table
+T71,Figure/Table,,Fig 2B
+T72,Figure/Table,,Fig 2B
+T73,Figure/Table,,Fig 2B
+T74,Figure/Table,,Fig 2B
+T75,Figure/Table,,Fig 2B
+T76,Figure/Table,,—
+T77,Figure/Table,,—
+T78,Figure/Table,,S1 Text
+T79,Figure/Table,,S1 Text
+T80,Figure/Table,,S1 Text
+T81,Figure/Table,,S1 Text
+T82,Figure/Table,,S7 Table
+T83,Figure/Table,,S7 Table
+T84,Figure/Table,,S1 Text
+T85,Figure/Table,,S1 Text
+T86,Figure/Table,,S1 Text
+T87,Figure/Table,,S1 Text
+T88,Figure/Table,,S8 Table
+T89,Figure/Table,,S8 Table
+T90,Figure/Table,,S2 Fig F
+T91,Figure/Table,,S1 Text
+T92,Figure/Table,,Fig 5A
+T93,Figure/Table,,Fig 5C
+T94,Figure/Table,,Fig 5C
+T95,Figure/Table,,S1 Text
+T96,Figure/Table,,S2 Fig D
+T97,Figure/Table,,S4 Table
+T98,Figure/Table,,S4 Table
+T99,Figure/Table,,Fig 2C
+T100,Figure/Table,,Fig 2C
+T101,Figure/Table,,Fig 2C
+T102,Figure/Table,,S14 Table
+T103,Figure/Table,,S1 Text
+T104,Figure/Table,,S1 Text
+T105,Figure/Table,,—
+T106,Figure/Table,,—
+T107,Figure/Table,,S2 Text
+T108,Figure/Table,,S10 Table
+T109,Figure/Table,,S10 Table
+T110,Figure/Table,,S1 Text
+T111,Figure/Table,,Table 1
+T112,Figure/Table,,Table 1
+T113,Figure/Table,,Table 1
+T114,Figure/Table,,Table 1
+T115,Figure/Table,,Table 1
+T116,Figure/Table,,Table 1
+T117,Figure/Table,,Table 1
+T118,Figure/Table,,Table 1
+T119,Figure/Table,,S15 Table
+T120,Figure/Table,,S15 Table
+T121,Figure/Table,,S15 Table
+T122,Figure/Table,,S15 Table
+T123,Figure/Table,,S15 Table
+T124,Figure/Table,,S15 Table
+T125,Figure/Table,,S15 Table
+T126,Figure/Table,,S15 Table
+T127,Figure/Table,,S15 Table
+T128,Figure/Table,,S15 Table
+T129,Figure/Table,,S15 Table
+T130,Figure/Table,,S15 Table
+T131,Figure/Table,,S15 Table
+T132,Figure/Table,,S15 Table
+T133,Figure/Table,,S15 Table
+T134,Figure/Table,,S15 Table
+T135,Figure/Table,,S1 Text
+T136,Figure/Table,,S1 Text
+T137,Figure/Table,,S1 Text
+T138,Figure/Table,,S1 Text
+T139,Figure/Table,,S1 Text
+T140,Figure/Table,,S1 Text
+T141,Figure/Table,,S18 Table
+T142,Figure/Table,,S18 Table
+T143,Figure/Table,,S18 Table
+T144,Figure/Table,,S18 Table
+T145,Figure/Table,,S18 Table
+T146,Figure/Table,,S18 Table
+T147,Figure/Table,,S18 Table
+T148,Figure/Table,,S18 Table
+T149,Figure/Table,,S18 Table
+T150,Figure/Table,,S18 Table
+T151,Figure/Table,,S18 Table
+T152,Figure/Table,,S18 Table
+T153,Figure/Table,,S18 Table
+T154,Figure/Table,,S18 Table
+T155,Figure/Table,,S18 Table
+T156,Figure/Table,,S16 Table
+T157,Figure/Table,,S16 Table
+T158,Figure/Table,,S16 Table
+T159,Figure/Table,,S16 Table
+T160,Figure/Table,,S16 Table
+T161,Figure/Table,,S16 Table
+T162,Figure/Table,,S16 Table
+T163,Figure/Table,,S16 Table
+T164,Figure/Table,,S16 Table
+T165,Figure/Table,,S16 Table
+T166,Figure/Table,,S16 Table
+T167,Figure/Table,,S16 Table
+T168,Figure/Table,,S16 Table
+T169,Figure/Table,,S16 Table
+T170,Figure/Table,,S16 Table
+T171,Figure/Table,,S16 Table
+T172,Figure/Table,,S16 Table
+T173,Figure/Table,,S16 Table
+T174,Figure/Table,,S18 Table
+T175,Figure/Table,,S18 Table
+T176,Figure/Table,,S1 Text
+T177,Figure/Table,,S1 Text
+T178,Figure/Table,,Fig 4C
+T179,Figure/Table,,S1 Text
+T180,Figure/Table,,S1 Text
+T181,Figure/Table,,S1 Text
+T182,Figure/Table,,S1 Text
+T183,Figure/Table,,—
+T184,Figure/Table,,S1 Text
+T185,Figure/Table,,S1 Text
+T186,Figure/Table,,S16 Table
+T187,Figure/Table,,S16 Table
+T188,Figure/Table,,—
+T189,Figure/Table,,S18 Table
+T190,Figure/Table,,S18 Table
+T191,Figure/Table,,S18 Table
+T192,Figure/Table,,S18 Table
+T193,Figure/Table,,S18 Table
+T194,Figure/Table,,S18 Table
+T195,Figure/Table,,S10 Table
+T196,Figure/Table,,S1 Text
+T197,Figure/Table,,S1 Table
+T198,Figure/Table,,S1 Table
+T199,Figure/Table,,S1 Table
+T200,Figure/Table,,S1 Table
+T201,Figure/Table,,S1 Table
+T202,Figure/Table,,S1 Table
+T203,Figure/Table,,S1 Table
+T204,Figure/Table,,S1 Table
+T205,Figure/Table,,S1 Table
+T206,Figure/Table,,S1 Table
+T207,Figure/Table,,S1 Table
+T208,Figure/Table,,—
+T209,Figure/Table,,—
+T210,Figure/Table,,—
+T211,Figure/Table,,—
+T212,Figure/Table,,—
+T213,Figure/Table,,—
+T214,Figure/Table,,S1 Fig C
+T215,Figure/Table,,Fig 5D
+T216,Figure/Table,,S1 Text
+T217,Figure/Table,,S1 Text
+T218,Figure/Table,,S1 Text
+T219,Figure/Table,,S2 Fig B
+T220,Figure/Table,,S1 Text
+T221,Figure/Table,,S1 Text
+T222,Figure/Table,,S1 Text
+T223,Figure/Table,,S1 Text
+T224,Figure/Table,,S1 Text
+T70,Status,,—
+T71,Status,,—
+T72,Status,,—
+T73,Status,,—
+T74,Status,,—
+T75,Status,,—
+T76,Status,,—
+T77,Status,,—
+T78,Status,,—
+T79,Status,,—
+T80,Status,,—
+T81,Status,,—
+T82,Status,,—
+T83,Status,,—
+T84,Status,,—
+T85,Status,,—
+T86,Status,,—
+T87,Status,,—
+T88,Status,,—
+T89,Status,,—
+T90,Status,,—
+T91,Status,,—
+T92,Status,,—
+T93,Status,,—
+T94,Status,,—
+T95,Status,,—
+T96,Status,,—
+T97,Status,,—
+T98,Status,,—
+T99,Status,,—
+T100,Status,,—
+T101,Status,,—
+T102,Status,,—
+T103,Status,,—
+T104,Status,,—
+T105,Status,,—
+T106,Status,,—
+T107,Status,,—
+T108,Status,,Post hoc in part
+T109,Status,,Post hoc in part
+T110,Status,,Post hoc
+T111,Status,,Post hoc
+T112,Status,,Post hoc
+T113,Status,,Post hoc
+T114,Status,,Post hoc
+T115,Status,,Post hoc
+T116,Status,,Post hoc
+T117,Status,,Post hoc
+T118,Status,,Post hoc
+T119,Status,,Post hoc
+T120,Status,,Post hoc
+T121,Status,,Post hoc
+T122,Status,,Post hoc
+T123,Status,,Post hoc
+T124,Status,,Post hoc
+T125,Status,,Post hoc
+T126,Status,,Post hoc
+T127,Status,,Post hoc
+T128,Status,,Post hoc
+T129,Status,,Post hoc
+T130,Status,,Post hoc
+T131,Status,,Post hoc
+T132,Status,,Post hoc
+T133,Status,,Post hoc
+T134,Status,,Post hoc
+T135,Status,,Post hoc
+T136,Status,,Post hoc
+T137,Status,,Post hoc
+T138,Status,,Post hoc
+T139,Status,,Post hoc
+T140,Status,,Post hoc
+T141,Status,,Post hoc
+T142,Status,,Post hoc
+T143,Status,,Post hoc
+T144,Status,,Post hoc
+T145,Status,,Post hoc
+T146,Status,,Post hoc
+T147,Status,,Post hoc
+T148,Status,,Post hoc
+T149,Status,,Post hoc
+T150,Status,,Post hoc
+T151,Status,,Post hoc
+T152,Status,,Post hoc
+T153,Status,,Post hoc
+T154,Status,,Post hoc
+T155,Status,,Post hoc
+T156,Status,,Post hoc
+T157,Status,,Post hoc
+T158,Status,,Post hoc
+T159,Status,,Post hoc
+T160,Status,,Post hoc
+T161,Status,,Post hoc
+T162,Status,,Post hoc
+T163,Status,,Post hoc
+T164,Status,,Post hoc
+T165,Status,,Post hoc
+T166,Status,,Post hoc
+T167,Status,,Post hoc
+T168,Status,,Post hoc
+T169,Status,,Post hoc
+T170,Status,,Post hoc
+T171,Status,,Post hoc
+T172,Status,,Post hoc
+T173,Status,,Post hoc
+T174,Status,,Post hoc
+T175,Status,,Post hoc
+T176,Status,,Post hoc
+T177,Status,,Post hoc
+T178,Status,,Post hoc
+T179,Status,,Post hoc
+T180,Status,,Post hoc
+T181,Status,,Post hoc
+T182,Status,,Post hoc
+T183,Status,,Post hoc
+T184,Status,,Post hoc
+T185,Status,,Post hoc
+T186,Status,,Post hoc
+T187,Status,,Post hoc
+T188,Status,,Post hoc
+T189,Status,,Post hoc
+T190,Status,,Post hoc
+T191,Status,,Post hoc
+T192,Status,,Post hoc
+T193,Status,,Post hoc
+T194,Status,,Post hoc
+T195,Status,,Post hoc
+T196,Status,,—
+T197,Status,,—
+T198,Status,,—
+T199,Status,,—
+T200,Status,,—
+T201,Status,,—
+T202,Status,,—
+T203,Status,,—
+T204,Status,,—
+T205,Status,,—
+T206,Status,,—
+T207,Status,,—
+T208,Status,,Post hoc
+T209,Status,,Post hoc
+T210,Status,,Post hoc
+T211,Status,,Post hoc
+T212,Status,,Post hoc
+T213,Status,,Post hoc
+T214,Status,,—
+T215,Status,,—
+T216,Status,,—
+T217,Status,,—
+T218,Status,,—
+T219,Status,,—
+T220,Status,,—
+T221,Status,,—
+T222,Status,,—
+T223,Status,,—
+T224,Status,,—
+T51,Figure/Table,(whole cell),—
+T105,Description,", log-length regression",", under the centered-log length parameterization"
+T108,Description,", as deposited:",:
+T127,Description,specificity-centred correlation distance,specificity distance
+T128,Description,specificity-centred correlation distance,specificity distance
+T129,Description,specificity-centred correlation distance,specificity distance
+T130,Description,specificity-centred correlation distance,specificity distance
+T187,Description,specificity-centred correlation distance,specificity distance
+T213,Description,10 Jorstad pairs,10 cortex pairs
+T179,Statistic,"the planted m,","the planted magnitude,"
+T208,Statistic,genestd [every occurrence: 2],gene-standardized
+T208,Value,genestd [every occurrence: 1],gene-standardized
+T209,Value,HMBA [every occurrence: 1],basal ganglia
+T209,Value,Jorstad [every occurrence: 1],cortex
+T210,Value,HMBA [every occurrence: 3],basal ganglia
+T210,Value,Jorstad [every occurrence: 3],cortex
+T210,Value,TS (reported only),Tabula Sapiens (reported only)
+T44,Note,(whole cell),"Six sub-tests, one per gene set, each a Fisher exact test on genes and not on the 35 types (p = 0.045 to 1.0); the smallest p is shown. None is significant after false-discovery correction, which is taken over the nine gene sets of that analysis."
+T188,Note,,"Not presented elsewhere in this paper; the plan, the script and the result file are in the code deposit."
+T208,Note,,"Not presented elsewhere in this paper; the plan, the script and the result file are in the code deposit."
+T209,Note,,"Not presented elsewhere in this paper. Its basal-ganglia values were computed on the matrix as distributed, before the counts were recovered."
+T210,Note,,"Not presented elsewhere in this paper. Its basal-ganglia values were computed on the matrix as distributed, before the counts were recovered."
+T211,Note,,"Not presented elsewhere in this paper. Its basal-ganglia values were computed on the matrix as distributed, before the counts were recovered."
+T212,Note,,"Not presented elsewhere in this paper. It checks the analysis code against the deposit on the matrix as distributed, before the counts were recovered."
+T213,Note,(whole cell),"Counts the configuration test of each pair fit, 13 pairs × 4 series; none is a family row. Not presented elsewhere in this paper; its basal-ganglia fits were computed on the matrix as distributed, before the counts were recovered."

@@ -2,11 +2,30 @@
 
 Drafted by the adviser on 2026-11-22 for the revision. Four parts: S1 Text sections 1 to 7; S1 Text sections 8 to 13; the new S1 Text sections 15 to 23 with the S2 Text changes; and the supporting captions with the S13 caption and footnote. Each part ends with the points to confirm against the record when the review copy is built.
 
+**Second issue.** This file replaces the first issue, which brief 10A applied (sha256 `bb3bc985...fc95e`). It is applied to the submitted files in the same way. The entries that differ from the first issue are listed here; every other entry is word for word that of the first issue. No value stands in square brackets any more.
+
+Changed since the first issue:
+
+1. S1 Text line 52: the last sentence gives the three stored percentages, and the bracket is gone.
+2. S1 Text line 62: the parenthesis in the first sentence names the one test that is not a correlation.
+3. S1 Text line 88: the agreement of the two correlation distances on the donor halves, which Results 4 cites from S1 Text.
+4. Section 16: every correlation at three decimals, as S15 Table has them; the sentence on the bootstrap interval; the Euclidean distance on Sun2023 named among the results significant after correction; and the correlations with distinctiveness, which Results 4 cites from S1 Text.
+5. Section 18: the number of types in the complete block.
+6. Section 19: what the median retained share is taken over.
+7. Section 20: three decimals, as S16 Table has them, and the cortex series written out in place of the bracket.
+8. S1 Fig, panel C: the signal at which the power curve stores the detection rate.
+9. S6 Table: "Materials and Methods" becomes "Materials and methods" in two places.
+10. S10 Table: one sentence on the permutation floor.
+11. S13 Table, footnote: item 4 rewritten; items 8 and 9 added.
+12. S15, S16 and S17 Table: captions brought into line with the files.
+13. S1 Text caption: "ten" becomes "nine".
+14. The four lists of points to confirm are those of the second build.
+
 ---
 
 # S1 Text, proposed in full: sections 1 to 7
 
-Paper PONE-D-26-42571, revision. Drafted by the adviser on 2026-11-22. Line numbers are those of the submitted `docs/submission/plosone/S1_Text.txt` (commit `4b2d14b`). Each entry gives the whole paragraph as it should read. Paragraphs not listed are unchanged: lines 1 to 11, 31 to 33 and the section headings. A value in square brackets is still to be confirmed from the record.
+Paper PONE-D-26-42571, revision. Drafted by the adviser on 2026-11-22. Line numbers are those of the submitted `docs/submission/plosone/S1_Text.txt` (commit `4b2d14b`). Each entry gives the whole paragraph as it should read. Paragraphs not listed are unchanged: lines 1 to 11, 31 to 33 and the section headings.
 
 ## Section 2, line 13 (marker-similarity-stratified null): rewritten from the full sweep
 
@@ -63,7 +82,7 @@ Matched-n baselines for the replication panel. Because the null median varies wi
 
 ## Section 6, line 52 (retained dimension per arm)
 
-Retained dimension per arm. Every arm reduces through the same joint PCA: human and target centroids are stacked into a single 2n-point matrix and the smallest number of components reaching 95% cumulative variance is retained. The counts are therefore not comparable to the matched-type count and do not indicate a saturated fit — the rank available is 2n − 1, not n − 1. Retained components against matched types: primary 33 of 35 types; Sun2023 17 of 15; PanSci 17 of 16; CellHint 15 of 15; pan-Census 23 of 22; Andrews 7 of 6; MCA × HCA 21 of 17; mouse lemur 16 of 15. Six arms retain more components than they have matched types, which the stacked fit permits and which means their Procrustes alignment carries more free parameters per landmark than the primary's. Cumulative variance at the retained count is 95.2% in the primary and in pan-Census, and between [95.1% and 96.9%] in the other arms.
+Retained dimension per arm. Every arm reduces through the same joint PCA: human and target centroids are stacked into a single 2n-point matrix and the smallest number of components reaching 95% cumulative variance is retained. The counts are therefore not comparable to the matched-type count and do not indicate a saturated fit — the rank available is 2n − 1, not n − 1. Retained components against matched types: primary 33 of 35 types; Sun2023 17 of 15; PanSci 17 of 16; CellHint 15 of 15; pan-Census 23 of 22; Andrews 7 of 6; MCA × HCA 21 of 17; mouse lemur 16 of 15. Six arms retain more components than they have matched types, which the stacked fit permits and which means their Procrustes alignment carries more free parameters per landmark than the primary's. Cumulative variance at the retained count is 95.2% in the primary, 96.0% in the Andrews arm and 95.8% in the mouse lemur arm. For the other arms it is not stored; by the rule above it is at least 95% in each.
 
 ## Section 7, line 56 (macaque extension, setup): last sentence
 
@@ -75,12 +94,7 @@ Result. Procrustes coherence was detected (obs/null = 0.810, raw p = 0.0043, n =
 
 ## To confirm with the engineer when the review copy is built
 
-1. Line 13: obs/null 0.81 at Ward K = 8 and 0.93 at K = 14, read from the sweep's result file.
-2. Line 19: whether Scheme A standardizes each gene across 35 or across 70 centroids.
-3. Line 48: the fully harmonized CellHint value to three decimals, and the mean of the four correlations with that value in place of −0.14 (0.00 by my arithmetic from −0.04).
-4. Line 50: that the matched type sets of the corrected arms are the submitted ones, so that "five of six cases" and the 0.464 median stand.
-5. Line 52: the cumulative variance at the retained count for every arm after correction, for the bracketed range.
-6. Line 29: that the restricted-run tables on the recovered counts are among the files to be deposited.
+1. Line 52: the three percentages against their stored values (95.2%, 96.0% and 95.8%, as `TO_CONFIRM_brief10a.md` gives them), and that the retained count of every arm is the smallest that reaches 95%, so that "at least 95% in each" follows from the rule.
 
 ---
 
@@ -94,7 +108,7 @@ Paper PONE-D-26-42571, revision. Drafted by the adviser on 2026-11-22. Line numb
 
 ## Section 8, line 62 (mechanistic tests): rewritten
 
-Nine mechanistic hypotheses for the per-type Procrustes residual were tested against the 35-type residual; none reached significance (all Spearman ρ against the residual). Power to detect a moderate effect (ρ ≈ 0.30) is ~37% at n = 35, so the tests rule out strong but not moderate associations. (1) Housekeeping-gene ratio, ρ = 0.167, NS. (2) TF network complexity (DoRothEA), ρ = −0.229, NS. (3) Niche-adaptation gene sets (two MSigDB hallmark sets and four Reactome pathways, taken from Enrichr libraries), 0/6 significant after false-discovery correction over the nine gene sets of that analysis: the six, one negative-control set and two differentiation-output sets. (4) Within-type expression variance, ρ = −0.038, NS. (5) Inter-donor variance, ρ = −0.127, NS. (6) Expression-level confounds, all |ρ| < 0.21, NS (11 sub-tests). (7) PPI network centrality (STRING v12), best ρ = 0.291, 0/27 metrics significant after FDR. (8) Promoter phastCons conservation (UCSC 20-way), ρ = +0.058, NS. (9) H3K27ac enhancer conservation (ENCODE), ρ = +0.429, n = 6, NS. Design status: nulls 1–6 pre-specified as confound diagnostics; 7–9 designed sequentially with ρ < 0.35 closure thresholds locked before invocation.
+Nine mechanistic hypotheses for the per-type Procrustes residual were tested against the 35-type residual; none reached significance (Spearman ρ against the residual, except item 3, which is a Fisher exact test of gene-set enrichment). Power to detect a moderate effect (ρ ≈ 0.30) is ~37% at n = 35, so the tests rule out strong but not moderate associations. (1) Housekeeping-gene ratio, ρ = 0.167, NS. (2) TF network complexity (DoRothEA), ρ = −0.229, NS. (3) Niche-adaptation gene sets (two MSigDB hallmark sets and four Reactome pathways, taken from Enrichr libraries), 0/6 significant after false-discovery correction over the nine gene sets of that analysis: the six, one negative-control set and two differentiation-output sets. (4) Within-type expression variance, ρ = −0.038, NS. (5) Inter-donor variance, ρ = −0.127, NS. (6) Expression-level confounds, all |ρ| < 0.21, NS (11 sub-tests). (7) PPI network centrality (STRING v12), best ρ = 0.291, 0/27 metrics significant after FDR. (8) Promoter phastCons conservation (UCSC 20-way), ρ = +0.058, NS. (9) H3K27ac enhancer conservation (ENCODE), ρ = +0.429, n = 6, NS. Design status: nulls 1–6 pre-specified as confound diagnostics; 7–9 designed sequentially with ρ < 0.35 closure thresholds locked before invocation.
 
 ## Section 8, line 64: one word
 
@@ -122,7 +136,7 @@ Replace with: "A full human transcription-factor census shows no enrichment agai
 
 ## Section 11, line 88 (bootstrap ranking stability): rewritten
 
-Bootstrap ranking stability. 1,000 iterations resampling cells with replacement within type, refitting PCA and Procrustes per iteration. All 35 types classified stable (95% CI width ≤ 10; median width 3, maximum 7). These intervals resample cells within a type and leave donor-level variation out. When the 24 human donors are split into two halves of 12, with the mouse arm held fixed, the rankings by residual from the two halves agree at a median Spearman ρ of 0.73 over 20 partitions (interquartile range 0.70 to 0.76). Within-atlas precision against cross-atlas movement: bootstrap CI width and mean cross-atlas rank shift correlate at Spearman ρ = −0.40 (95% CI −0.73 to +0.08, p = 0.080, n = 20), so the types ranked most precisely within an atlas tend to shift most across atlases, though at this n the trend is only suggestive (Fig 4B; S3 Fig).
+Bootstrap ranking stability. 1,000 iterations resampling cells with replacement within type, refitting PCA and Procrustes per iteration. All 35 types classified stable (95% CI width ≤ 10; median width 3, maximum 7). These intervals resample cells within a type and leave donor-level variation out. When the 24 human donors are split into two halves of 12, with the mouse arm held fixed, the rankings by residual from the two halves agree at a median Spearman ρ of 0.73 over 20 partitions (interquartile range 0.70 to 0.76); on the same halves the rankings by raw and by gene-standardized correlation distance agree at 0.88 and 0.94. Within-atlas precision against cross-atlas movement: bootstrap CI width and mean cross-atlas rank shift correlate at Spearman ρ = −0.40 (95% CI −0.73 to +0.08, p = 0.080, n = 20), so the types ranked most precisely within an atlas tend to shift most across atlases, though at this n the trend is only suggestive (Fig 4B; S3 Fig).
 
 ## Section 12, line 96 (enrichment against matched nulls): one sentence
 
@@ -150,16 +164,14 @@ The restriction does move the statistic, without a consistent direction. It rais
 
 ## To confirm with the engineer when the review copy is built
 
-1. Line 62: that items 1 to 7 are stored against the residual itself, as items 8 and 9 now are.
-2. Line 68: the section number of the composition analysis once the new sections are numbered.
-3. Line 108: that "raises S in 9 of 12 at k = 1" is the complement of the stored "lowers S in 3 of 12" (no ties), and likewise for the strata.
-4. Lines 80 and 96: reference numbers for the transcription-factor census and for CellMarker.
+1. Line 62: that item 3 is a Fisher exact test of each gene set, as `TO_CONFIRM_brief10a.md` reports from `scripts/12_niche_hypothesis.py`.
+2. Line 88: 0.88 and 0.94 against the stored medians over the 20 donor partitions for the raw and the gene-standardized correlation distance (0.878 and 0.939 in row T177 of the inventory).
 
 ---
 
 # S1 Text, proposed in full: new sections 15 to 23, and the S2 Text changes
 
-Paper PONE-D-26-42571, revision. Drafted by the adviser on 2026-11-22. The new sections follow section 14 of the submitted S1 Text. Each opens with the same label, "Added after submission; post hoc.", as Methods does for these analyses. A value in square brackets is still to be read from the result file named in the list at the end.
+Paper PONE-D-26-42571, revision. Drafted by the adviser on 2026-11-22. The new sections follow section 14 of the submitted S1 Text. Each opens with the same label, "Added after submission; post hoc.", as Methods does for these analyses. Sections 22 and 23 open with "Added after submission." alone: they correct inputs and recompute tests of the submitted paper, and add no test.
 
 ## 15. Within-atlas floors and the composition-matched comparison
 
@@ -167,7 +179,7 @@ Added after submission; post hoc. The observed-to-null ratio has no absolute sca
 
 ## 16. Alternative per-type measures on the four atlas pairs
 
-Added after submission; post hoc. Five alignment-free distances between the two species' centroids of a type were computed in gene space, as defined in Methods, and their per-type rankings were compared between the primary pair and each of four further atlas pairs at the types and genes the two pairs share (S15 Table). The Spearman correlations, in the order Sun2023, PanSci, CellHint and pan-Census, are: Procrustes residual +0.19, +0.14, −0.14, −0.30; gene-standardized correlation distance +0.66, +0.75, +0.93, +0.63; raw correlation distance +0.93, −0.86, +0.12, +0.40; rank-correlation distance +0.78, −0.07, +0.35, +0.63; Euclidean distance +0.87, −0.55, −0.01, +0.14; specificity distance +0.50, +0.50, +0.39, +0.39. By the Fisher interval the correlation excludes zero on none of the four pairs for the Procrustes residual and the specificity distance, on all four for the gene-standardized distance, and on two for each of the other three; for the raw correlation and Euclidean distances one of those two is a reversal (PanSci). The bootstrap interval agrees except for the Euclidean distance on PanSci. After correction over the family of S13 Table, the gene-standardized agreement is significant on one pair (CellHint), and the raw correlation on Sun2023 and, as a reversal, on PanSci. The gene-standardized agreement is partly carried by how distinctive a type is. After both rankings are rank-residualized on distinctiveness in each species and on cell count, it is +0.67, +0.04, +0.76 and +0.33; the interval excludes zero on the first and third pairs, and none of the four is significant after correction. For pan-Census the adjusted value depends on how the covariates are defined, moving between +0.22 and +0.57 across three definitions; the value reported uses the definition of the other three pairs.
+Added after submission; post hoc. Five alignment-free distances between the two species' centroids of a type were computed in gene space, as defined in Methods, and their per-type rankings were compared between the primary pair and each of four further atlas pairs at the types and genes the two pairs share (S15 Table). The Spearman correlations, in the order Sun2023, PanSci, CellHint and pan-Census, are: Procrustes residual +0.189, +0.141, −0.139, −0.304; gene-standardized correlation distance +0.657, +0.753, +0.932, +0.631; raw correlation distance +0.925, −0.859, +0.118, +0.404; rank-correlation distance +0.775, −0.065, +0.346, +0.631; Euclidean distance +0.868, −0.550, −0.011, +0.144; specificity distance +0.496, +0.497, +0.386, +0.394. By the Fisher interval the correlation excludes zero on none of the four pairs for the Procrustes residual and the specificity distance, on all four for the gene-standardized distance, and on two for each of the other three; for the raw correlation and Euclidean distances one of those two is a reversal (PanSci). The bootstrap interval, computed for the five alignment-free measures, agrees except for the Euclidean distance on PanSci. After correction over the family of S13 Table, the gene-standardized agreement is significant on one pair (CellHint), the raw correlation on Sun2023 and, as a reversal, on PanSci, and the Euclidean distance on Sun2023. The gene-standardized agreement is partly carried by how distinctive a type is. In the primary pair the gene-standardized distance falls as distinctiveness rises: Spearman ρ is −0.695 in human and −0.771 in mouse with the norm of the species-centred centroid, and −0.678 and −0.779 with the distance to the nearest other type, where the Procrustes residual has |ρ| of 0.169 at most with any type property examined. After both rankings are rank-residualized on distinctiveness in each species and on cell count, it is +0.668, +0.038, +0.761 and +0.327; the interval excludes zero on the first and third pairs, and none of the four is significant after correction. For pan-Census the adjusted value depends on how the covariates are defined, moving between +0.221 and +0.574 across three other definitions; the value reported uses the definition of the other three pairs.
 
 ## 17. Same-species baseline for the gene-standardized distance
 
@@ -175,15 +187,15 @@ Added after submission; post hoc. If agreement across atlases reflected divergen
 
 ## 18. Variance components of the ranking by Procrustes residual
 
-Added after submission; post hoc. Across five rankings by Procrustes residual (the primary, Sun2023, PanSci, CellHint and pan-Census, each at its own type set), the share of rank variance attributable to cell type is zero: the intraclass correlation is 0.000 (95% CI 0.000 to 0.087). On the types present in all five, Kendall's W is 0.10 (permutation p = 0.92). The overlap between the sets of types ranked highest is no greater than chance (p = 0.89), and a consensus ranking predicts a held-out atlas no better than the median single atlas in four of five cases.
+Added after submission; post hoc. Across five rankings by Procrustes residual (the primary, Sun2023, PanSci, CellHint and pan-Census, each at its own type set), the share of rank variance attributable to cell type is zero: the intraclass correlation is 0.000 (95% CI 0.000 to 0.087). On the 12 types present in all five, Kendall's W is 0.10 (permutation p = 0.92). The overlap between the sets of types ranked highest is no greater than chance (p = 0.89), and a consensus ranking predicts a held-out atlas no better than the median single atlas in four of five cases.
 
 ## 19. Planted orderings in real cells
 
-Added after submission; post hoc. To ask whether each measure can recover a known ordering at the observed effect size, a per-type displacement of known magnitude, log-normal across types, was added to the cells of one half of the Tabula Sapiens donors, and each measure was scored by the Spearman correlation between the planted magnitudes and its per-type values (20 replicates; overall magnitude set so that the ratio between the two halves is 0.52). Three designs were used: a random direction in gene space, the type's own identity axis, and a change in the direction of that axis at fixed length. With all cells, recovery under the three designs is +0.24, −0.39 and +0.29 for the Procrustes residual; +0.91, +0.78 and +0.59 for the rank-correlation distance; +0.83, −0.65 and +0.38 for the gene-standardized distance; +0.61, +0.68 and +0.38 for the raw correlation distance; and +0.63, +0.83 and +0.37 for the Euclidean distance. With no displacement planted, the median recovery by the Procrustes residual is +0.09. Part of the residual's failure is geometric: the joint PCA retains a median 14% of a random-direction displacement (interquartile range 7% to 35%), against 97% of a displacement along the identity axis and 84% of a change in its direction. Recovery by the residual is nonetheless poor under all three designs, so the loss in projection does not by itself account for it. No measure both recovers all three planted designs and agrees across the four atlas pairs: the rank-correlation distance recovers the planted orderings but agrees with the primary on two of the four pairs (section 16), and the gene-standardized distance agrees on all four but reverses a displacement along the identity axis. None is therefore offered as a validated ranking of divergence.
+Added after submission; post hoc. To ask whether each measure can recover a known ordering at the observed effect size, a per-type displacement of known magnitude, log-normal across types, was added to the cells of one half of the Tabula Sapiens donors, and each measure was scored by the Spearman correlation between the planted magnitudes and its per-type values (20 replicates; overall magnitude set so that the ratio between the two halves is 0.52). Three designs were used: a random direction in gene space, the type's own identity axis, and a change in the direction of that axis at fixed length. With all cells, recovery under the three designs is +0.24, −0.39 and +0.29 for the Procrustes residual; +0.91, +0.78 and +0.59 for the rank-correlation distance; +0.83, −0.65 and +0.38 for the gene-standardized distance; +0.61, +0.68 and +0.38 for the raw correlation distance; and +0.63, +0.83 and +0.37 for the Euclidean distance. With no displacement planted, the median recovery by the Procrustes residual is +0.09. Part of the residual's failure is geometric: the joint PCA retains a median 14% of a random-direction displacement (the median over types and replicates; interquartile range 7% to 35%), against 97% of a displacement along the identity axis and 84% of a change in its direction. Recovery by the residual is nonetheless poor under all three designs, so the loss in projection does not by itself account for it. No measure both recovers all three planted designs and agrees across the four atlas pairs: the rank-correlation distance recovers the planted orderings but agrees with the primary on two of the four pairs (section 16), and the gene-standardized distance agrees on all four but reverses a displacement along the identity axis. None is therefore offered as a validated ranking of divergence.
 
 ## 20. Harmonized, within-protocol designs
 
-Added after submission; post hoc. In the basal-ganglia atlas all three species were profiled by one protocol and annotated in one taxonomy, so the ranking from one species pair can be compared with the ranking from another on their 50 common types. Concordance is the Spearman correlation between two pairs that share one species, summarized as the median over the three such pairings (S16 Table). Computed from the recovered counts it is 0.37 for the Procrustes residual, 0.90 for the raw correlation distance, 0.86 for the rank-correlation distance, 0.89 for the Euclidean distance, 0.96 for the gene-standardized distance and 0.88 for the specificity distance. After adjustment for distinctiveness and cell count the values are 0.34, 0.68, 0.60, 0.67, 0.79 and 0.65. After correction over the family of S13 Table the raw and gene-standardized correlation distances are significant in all three pairings and the Procrustes residual in one. Every pairing in this atlas shares a species arm. The cortex series [values and the comparison without a shared arm, from the result file] is given in S16 Table.
+Added after submission; post hoc. In the basal-ganglia atlas all three species were profiled by one protocol and annotated in one taxonomy, so the ranking from one species pair can be compared with the ranking from another on their 50 common types. Concordance is the Spearman correlation between two pairs that share one species, summarized as the median over the three such pairings (S16 Table). Computed from the recovered counts it is 0.368 for the Procrustes residual, 0.903 for the raw correlation distance, 0.861 for the rank-correlation distance, 0.889 for the Euclidean distance, 0.961 for the gene-standardized distance and 0.876 for the specificity distance. After adjustment for distinctiveness and cell count the values are 0.338, 0.683, 0.597, 0.673, 0.787 and 0.647. After correction over the family of S13 Table the raw and gene-standardized correlation distances are significant in all three pairings and the Procrustes residual in one. Every pairing in this atlas shares a species arm. A second harmonized atlas adds a comparison in which none is shared. In the middle-temporal-gyrus series of Jorstad et al. (2023), nuclei of five primates (human, chimpanzee, gorilla, rhesus macaque and marmoset) carry one cross-species taxonomy of 57 types. The 551,443 nuclei profiled by 10x were taken from the authors' count matrices and normalized to log1p CP10K over the 11,292 orthologous genes common to the five species; a type entered a pair with at least 100 nuclei in both species. In the same order of measures, the median concordance among the three pairs that share the rhesus arm (42 common types) is 0.604, 0.911, 0.848, 0.860, 0.957 and 0.928 (0.457, 0.923, 0.754, 0.753, 0.714 and 0.870 after adjustment), and among the three that share the marmoset arm (43 types) 0.603, 0.952, 0.948, 0.905, 0.976 and 0.936 (0.571, 0.909, 0.862, 0.816, 0.778 and 0.827). Between human–rhesus and chimpanzee–marmoset, which share no species (39 types), the correlations are −0.063, 0.858, 0.444, 0.795, 0.908 and 0.825 (−0.092, 0.754, 0.418, 0.582, 0.435 and 0.615 after adjustment): the interval excludes zero for each of the five alignment-free measures, adjusted or not, and includes it for the Procrustes residual. Where no arm is shared the alignment-free measures therefore still agree and the Procrustes residual does not, so the agreement of the Procrustes residual within a trio is not separable from the species the two pairs share. The cortex correlations are tabulated with their intervals in S16 Table; they carry no p-value and are not part of the correction family.
 
 ## 21. Sensitivity of the covariance layer to library complexity and to donors
 
@@ -211,14 +223,12 @@ Submitted, last two sentences: "Attenuation is not removal. What addresses the l
 
 # To confirm with the engineer when the review copy is built
 
-1. Section 15: the three floor values to three decimals, and that 0.47 is the mean over the 24 tissue pairs of S2 Fig.
-2. Section 16: every correlation to two decimals from the S15 result files; the counts by Fisher and bootstrap interval for each measure; which definitions give +0.22 and +0.57 for pan-Census.
-3. Section 18: the number of types in the complete block for Kendall's W.
-4. Section 19: that the no-plant control and the retained shares are medians over the 20 replicates.
-5. Section 20: the cortex values, including the comparison with no shared arm, from the result file of that series; the median concordances to two decimals.
-6. Section 21: that "each at the permutation floor" holds for all eight k = 5 cells of the primary pair, and the list of primate values against the result file.
-7. Section 22: the number of datasets audited and the wording "every stored value reproduced" against the recovery report.
-8. S2 Text line 13: how the pooled correlation of loading size with length given here (0.41, 0.58, 0.19) differs in definition from the range given in Methods for the length projection (0.15 to 0.26), so that one clause can say so.
+1. Section 16: the 24 correlations and the four adjusted values at three decimals against `tables/S15_Table.csv`; +0.221 and +0.574 against the fields that `TO_CONFIRM_brief10a.md` names; and that the four correlations with a corrected p below 0.05 are the four the section names.
+2. Section 20, basal ganglia: the twelve values at three decimals against the median rows of `tables/S16_Table.csv`.
+3. Section 20, cortex: the 36 values against `tables/S16_Table.csv`, and the intervals of the comparison with no shared arm, for the sentence on which exclude zero.
+4. Section 20, cortex, the description, against `analysis/redteam/gate2/FEASIBILITY.md` (section B), `prep2_jorstad_nemo.json` and `IMPLEMENTATION_NOTES.md` (G2): five species; one cross-species taxonomy of 57 types; 551,443 nuclei profiled by 10x, from the authors' count matrices; log1p CP10K over 11,292 genes; types with at least 100 such nuclei in both species of a pair; 42, 43 and 39 types.
+5. Section 18: 12 types in the complete block, as `TO_CONFIRM_brief10a.md` gives it.
+6. Section 16, the correlations with distinctiveness: −0.695, −0.771, −0.678 and −0.779, and the largest |ρ| of the Procrustes residual (0.169), against `analysis/redteam/gate1/followup/v3_divergence_vs_distinctiveness.json`; and which type properties that file examines.
 
 ---
 
@@ -226,9 +236,11 @@ Submitted, last two sentences: "Attenuation is not removal. What addresses the l
 
 Paper PONE-D-26-42571, revision. Drafted by the adviser on 2026-11-22. Line numbers are those of the submitted `docs/submission/plosone/manuscript_combined.txt` (commit `4b2d14b`). Where a caption is rewritten the entry gives it whole. Where only a phrase changes the entry quotes the submitted words and gives their replacement. One rule applies to every supporting caption: "per-type divergence ranking" becomes "ranking by Procrustes residual", with the plural and the word order adjusted to the sentence.
 
-## S1 Fig (line 295), panel E
+## S1 Fig (line 295), panels C and E
 
-Submitted: "(E) Simulation study: test-retest ranking stability. Within-atlas test-retest ρ = 0.994 at 200 cells/type, demonstrating that cross-atlas instability reflects atlas composition, not centroid noise."
+Panel C, submitted: "At the calibrated signal strength, the global coherence test achieves 100% detection power across type counts 15–35" Replace with: "At signal 3.0, below the calibrated signal strength, the global coherence test already achieves 100% detection power at 15, 25 and 35 types"
+
+Panel E, submitted: "(E) Simulation study: test-retest ranking stability. Within-atlas test-retest ρ = 0.994 at 200 cells/type, demonstrating that cross-atlas instability reflects atlas composition, not centroid noise."
 
 Replace with: "(E) Simulation study: test-retest ranking stability. Within-atlas test-retest ρ = 0.994 at 200 cells/type. The shaded band spans the four cross-atlas correlations of the ranking by Procrustes residual at matched types (−0.30 to +0.19; S1 Text)."
 
@@ -276,6 +288,10 @@ Submitted: "the leading common principal component (CPC1, Krzanowski method)". R
 
 Submitted: "CPC1 computed via Krzanowski common principal component analysis on within-type covariance matrices". Replace with: "CPC1 is the leading principal component of the pooled within-type covariance; the Krzanowski statistic is the subspace similarity computed from such components".
 
+Submitted: "ribosomal-exclusion sensitivity per Materials and Methods, The two-layer decomposition". Replace with: "ribosomal-exclusion sensitivity per Materials and methods, The two-layer decomposition".
+
+Submitted: "(see Materials and Methods, The two-layer decomposition)". Replace with: "(see Materials and methods, The two-layer decomposition)".
+
 ## S8 Table and S9 Table (lines 330 and 331): the former S9 caption, split in two
 
 S8 Table. Layer-1 coherence and ranking by Procrustes residual under per-gene standardization.
@@ -288,7 +304,7 @@ Under Scheme B (S8 Table) the conserved within-type axis resolves to canonical c
 
 ## S10 Table (line 334): rewritten
 
-A null stricter than the lineage-stratified null (Fig 1C): type labels are permuted only within marker-similarity groups of the species-averaged gene-space centroids, at every number of groups K from 1 to 20 and under two hierarchical clusterings, Ward linkage (the primary partition) and average linkage on correlation distance, reusing the shipped stratified-permutation machinery. For each K and clustering the table gives obs/null, the permutation p (100,000 permutations), the group sizes, the number of singleton groups and the number of distinct within-group relabelings. Continuity anchors: K = 1 recovers the unrestricted null (obs/null 0.522, bit-identical); the lineage partition recovers 0.668. Under Ward linkage the observed configuration clears the null (p < 0.05 before correction) at every K from 1 through 14 (K = 5 → 0.721, K = 8 → 0.807, K = 10 → 0.903) and at no K from 15 on (K = 15 → 0.963, p = 0.086). Under correlation linkage it clears the null through K = 19 and not at K = 20 (0.967, p = 0.074). Correlation linkage splits off single types first, so at a given K it leaves the null more freedom: its K = 15 partition (obs/null 0.902, p = 5.6 × 10⁻⁴; 0.098 after correction over the family of S13 Table) permits about as many relabelings as the Ward partitions at K = 12 and 13, where obs/null is 0.922 and 0.932. Per-type residual is independent of marker-distinctness (Spearman ρ = −0.136, p = 0.44, n = 35). Seed 42.
+A null stricter than the lineage-stratified null (Fig 1C): type labels are permuted only within marker-similarity groups of the species-averaged gene-space centroids, at every number of groups K from 1 to 20 and under two hierarchical clusterings, Ward linkage (the primary partition) and average linkage on correlation distance, reusing the shipped stratified-permutation machinery. For each K and clustering the table gives obs/null, the permutation p (100,000 permutations), the group sizes, the number of singleton groups and the number of distinct within-group relabelings. A p of 1.0 × 10⁻⁵ is the floor of 100,000 permutations. Continuity anchors: K = 1 recovers the unrestricted null (obs/null 0.522, bit-identical); the lineage partition recovers 0.668. Under Ward linkage the observed configuration clears the null (p < 0.05 before correction) at every K from 1 through 14 (K = 5 → 0.721, K = 8 → 0.807, K = 10 → 0.903) and at no K from 15 on (K = 15 → 0.963, p = 0.086). Under correlation linkage it clears the null through K = 19 and not at K = 20 (0.967, p = 0.074). Correlation linkage splits off single types first, so at a given K it leaves the null more freedom: its K = 15 partition (obs/null 0.902, p = 5.6 × 10⁻⁴; 0.098 after correction over the family of S13 Table) permits about as many relabelings as the Ward partitions at K = 12 and 13, where obs/null is 0.922 and 0.932. Per-type residual is independent of marker-distinctness (Spearman ρ = −0.136, p = 0.44, n = 35). Seed 42.
 
 ## S13 Table (line 343): rewritten
 
@@ -299,10 +315,12 @@ Every test performed in this study, numbered, with its category, description, te
 1. Wider readings of the rule. The family has 175 members. Counting in addition every stored or printed p-value that the rule keeps out would give 330. Those 155 are p-values that a result file stores and no text prints, repeats of an inventoried test at another number of permutations or in a second place, sub-tests of a row that shows a range, and one p attached to a correlation that the paper uses for its size. One result changes status under that reading: the filtered joint transcription-factor test (T95), from 0.049 to 0.092. A result at the floor of 10,000 permutations stays below 0.05 (0.033).
 2. Rows in the family that are not one p for one hypothesis. T11 has no p-value. T44, T47 and T48 each stand for a set of sub-tests and show their range or their best; for T44 the false-discovery correction is taken over nine gene sets.
 3. Bounds. Where no permuted value reached the observed one, the raw p is the bound 1/(N + 1) and the corrected p is a bound. Two rows have a raw bound below 0.05 that cannot be shown below 0.05 after correction: T218 (1,000 draws) and T221 (20 random sets).
-4. p-values computed for this table. For 23 family rows no p-value was stored, and it is computed from the stored correlation and n (two-sided). An adjusted correlation takes n − 5 degrees of freedom. T07 and T08 take their stored permutation p in place of the printed "< 0.001".
+4. p-values computed for this table. For 47 family rows no result file stores a p-value. For 32 of them it is computed from the stored correlation and n (two-sided); 16 of those correlations are stored at three decimals, and the 13 adjusted correlations take n − 5 degrees of freedom. For the other 15 it is computed from the stored per-type values. T07 and T08 take their stored permutation p in place of the printed "< 0.001".
 5. Signs. A correlation with the per-type Procrustes residual is signed against the residual itself. For T49, T50, T60 and T61 the submitted table showed the opposite sign, from a correlation with minus the residual or with rank position. No p-value changes.
 6. Pass-rate rows. A pass-rate row counts the cells of its sweep or grid, and its note names any cell that is also a family row (T67 for the Ward sweep; T70 and T195 for the correlation-linkage sweep; T218 for the derangement control).
 7. Corrected rows. A row whose computation was corrected keeps its number, and its note gives the submitted value. T34, T35 and T217 were recomputed after a fault in how the marker list was read was corrected. T51 and T52 are no longer reported in the paper, because the inputs of that test cannot be reconstructed from the deposit, and they remain counted.
+8. Columns carried from the submitted table. Status is the design status given in the submitted inventory; an entry added in revision shows "Post hoc" where the test was added after submission, and a dash where it belonged to the submitted analyses and had not been inventoried. Figure/Table names the figure, table or supporting text that shows the result; a dash means that none does, the result being in the main text or, for an entry whose note says so, in the deposit alone.
+9. Names of the measures. A name in parentheses or in a value cell is the name in the code: procrustes_residual, Procrustes residual; pearson_dist, raw correlation distance; spearman_dist, rank-correlation distance; pearson_dist_genestd, gene-standardized correlation distance; pearson_dist_specificity, specificity distance; euclidean, Euclidean distance.
 
 ## S14 Table (line 346): two sentences
 
@@ -312,23 +330,24 @@ Submitted: "k = 1 carries the smallest margin in all twelve pair, weighting and 
 
 ## New supporting tables
 
-S15 Table. Agreement of per-type rankings between the primary pair and four further atlas pairs, for the Procrustes residual and five alignment-free measures. For each measure and pair: the arm of the primary comparison that is replaced, the number of shared types, Spearman ρ with its Fisher and bootstrap 95% intervals, the raw and Bonferroni-corrected p-value, and, for the gene-standardized distance, the value after adjustment for distinctiveness and cell count. Added after submission.
+S15 Table. Agreement of per-type rankings between the primary pair and four further atlas pairs, for the Procrustes residual and five alignment-free measures. For each measure and pair: the arm of the primary comparison that is replaced, the number of shared types, Spearman ρ with its Fisher 95% interval and, for the five alignment-free measures, a bootstrap 95% interval, the raw and Bonferroni-corrected p-value, and, for the gene-standardized distance, the value after adjustment for distinctiveness and cell count. Added after submission.
 
-S16 Table. Concordance of per-type rankings between species pairs in two harmonized, within-protocol atlases. Basal ganglia: the three pairings of species pairs on 50 common types, for the Procrustes residual and five alignment-free measures, unadjusted and adjusted for distinctiveness and cell count, with raw and corrected p-values for the three measures that enter the family. Cortex: [the comparisons the result file holds, including the one without a shared species arm]. Added after submission.
+S16 Table. Concordance of per-type rankings between species pairs in two harmonized, within-protocol atlases. Basal ganglia: the three pairings of species pairs on 50 common types, for the Procrustes residual and five alignment-free measures, unadjusted and adjusted for distinctiveness and cell count, with raw and corrected p-values for the three measures that enter the family. Cortex (the middle-temporal-gyrus series of Jorstad et al.[2]; five primates): the three pairings among the species pairs that share the rhesus arm (42 common types), the three among those that share the marmoset arm (43 types), and one comparison of two pairs with no species in common (human–rhesus against chimpanzee–marmoset; 39 types), for the same six measures, unadjusted and adjusted; these correlations carry no p-value. Each correlation is given with its Fisher and bootstrap 95% intervals, and the median over each set of three pairings has a row of its own. Added after submission.
 
-S17 Table. The fifteen datasets of the pan-Census replication. For each: species, CZ CELLxGENE dataset identifier and collection, title, assay, the number of cells used, the share of them that is prenatal, and the checksum of the file read.
+S17 Table. The fifteen datasets of the pan-Census replication. For each: species, CZ CELLxGENE dataset identifier and collection, title, assay, the number of cells used, their developmental stages with the number of cells at each, and the checksum of the file read.
 
 S18 Table. Layer 2 under three adjustments. Subspace similarity S before and after the centroid-optimal rotation at k = 1, 3 and 5, with its permutation-null mean and p, unadjusted and under adjustments A (detection rate and library size), B (donor) and C (both), for the primary pair and the three primate pairs. Added after submission.
 
 ## S1 Text (line 349)
 
+Submitted: "the ten mechanistic null tests for the per-type ranking". Replace with: "the nine mechanistic null tests for the per-type residual".
+
 Append one sentence to the caption: "Sections 15 to 23 report the analyses added after submission."
 
 ## To confirm with the engineer when the review copy is built
 
-1. S2 Fig: what the colours of panels C and D stand for, as the key now names them, and the full text of panels A, B, D and E for the wording rule.
-2. S6 Table: that CPC1 is computed as the caption now says.
-3. S13 footnote: the breakdown of the 155 kept-out p-values, the count of 23 rows, and the notes on T39 and T41 that the inventory carries, to be added if a reader needs them.
-4. S14 Table: the pair, weighting and arm of the largest margin.
-5. S16 Table: the cortex comparisons, for the bracketed part of the caption.
-6. S17 Table: that every column named in the caption is in the file.
+1. S1 Fig, panel C: as point 1 of the list in `MAIN_TEXT_PROPOSED.md` (the stored power curve).
+2. S13 footnote, item 4: 47 = 32 + 15, with 16 correlations stored at three decimals and 13 adjusted, by the column `raw_p_how` of `s13_inventory_closed_v2.csv`.
+3. S13 footnote, item 8: that every entry added in revision has a Status and a Figure/Table cell after the build, by the rule of the brief.
+4. S16 Table: that the file has the rows the caption names, with the measures named as in S15 Table.
+5. S17 Table: that every column named in the caption is in the file and filled, and that the empty column is gone.

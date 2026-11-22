@@ -1,6 +1,8 @@
 # PONE-D-26-42571: proposed main text, keyed to the submitted file
 
-Built by script on 2026-11-22 from the changes document at revision 130. Target: `docs/submission/plosone/manuscript_combined.txt` at commit `4b2d14b` (352 lines). Companion file for the supporting text and captions: `SUPPORTING_TEXT_PROPOSED.md`.
+Built by script on 2026-11-22 from the changes document at revision 153. Target: `docs/submission/plosone/manuscript_combined.txt` at commit `4b2d14b` (352 lines). Companion file for the supporting text and captions: `SUPPORTING_TEXT_PROPOSED.md`.
+
+**Second issue.** This file replaces the first issue, which brief 10A applied (sha256 `3dc5896c...b23a31`). It is applied to the submitted file in the same way, entry by entry. The entries that differ from the first issue are listed under "Changed since the first issue"; every other entry is word for word that of the first issue.
 
 ## How to read this file
 
@@ -253,14 +255,14 @@ Table 1. Agreement of per-type rankings between the primary pair and four furthe
 | pan-Census | both | 22 | −0.304 (−0.659, 0.161) | +0.631 (0.260, 0.839) | +0.404 (−0.049, 0.719) |
 
 ~~~text
-Spearman ρ across the cell types each pair shares with the primary, with both rankings recomputed on those types. Intervals are Fisher 95% intervals (standard error 1.06/√(n − 3)). Bootstrap intervals and three further measures are in S15 Table. An asterisk marks a correlation that is significant after Bonferroni correction over the family of S13 Table.
+Spearman ρ across the cell types each pair shares with the primary, with both rankings recomputed on those types. Intervals are Fisher 95% intervals (standard error 1.06/√(n − 3)). Three further measures, and bootstrap intervals for the five alignment-free measures, are in S15 Table. An asterisk marks a correlation that is significant after Bonferroni correction over the family of S13 Table.
 ~~~
 
 ### After M94: insert two new paragraphs after Table 1 (Results 4, paragraphs 2 and 3)
 Source: changes document, blocks .6823 and .8095.
 
 ~~~text
-The failure is specific to the measure, and three observations show it. First, on the same four atlas pairs a ranking by gene-standardized correlation distance between centroids agrees with the primary on every pair: ρ = +0.66, +0.75, +0.93 and +0.63, every interval excluding zero (Table 1). It is the only one of five alternative measures for which that holds. Under the correction this paper applies to every test, one of the four (CellHint) is significant, and the other three are significant before correction only (S13 Table). Raw correlation distance agrees on the same-protocol pair (+0.93), reverses on the single-nucleus pair (−0.86) and is unresolved on the other two (S15 Table). Second, rankings from different measures do not agree with one another on identical data: the Procrustes ranking correlates at 0.16 with the raw-correlation ranking and at 0.16 with the gene-standardized one, and those two correlate at 0.08. A divergence ranking is therefore not one quantity, and each ranking has to be named by its measure. Third, in a harmonized single-protocol atlas the correlation-based measures agree across species arms far better than the Procrustes residual does: in the basal-ganglia atlas the cross-arm concordance is 0.96 for gene-standardized correlation and 0.90 for raw correlation, against 0.37 for the Procrustes residual (0.79, 0.68 and 0.34 after adjustment for cell-type distinctiveness and cell number; S16 Table). Both correlation-based measures are significant after correction in all three pairings of that atlas, adjusted or not; the Procrustes residual is in one of the three.
+The failure is specific to the measure, and three observations show it. First, on the same four atlas pairs a ranking by gene-standardized correlation distance between centroids agrees with the primary on every pair: ρ = +0.66, +0.75, +0.93 and +0.63, every interval excluding zero (Table 1). It is the only one of five alternative measures for which that holds. Under the correction this paper applies to every test, one of the four (CellHint) is significant, and the other three are significant before correction only (S13 Table). Raw correlation distance agrees on the same-protocol pair, reverses on the single-nucleus pair and is unresolved on the other two (Table 1). Second, rankings from different measures do not agree with one another on identical data: the Procrustes ranking correlates at 0.16 with the raw-correlation ranking and at 0.16 with the gene-standardized one, and those two correlate at 0.08. A divergence ranking is therefore not one quantity, and each ranking has to be named by its measure. Third, in a harmonized single-protocol atlas the correlation-based measures agree across species arms far better than the Procrustes residual does: in the basal-ganglia atlas the cross-arm concordance is 0.96 for gene-standardized correlation and 0.90 for raw correlation, against 0.37 for the Procrustes residual (0.79, 0.68 and 0.34 after adjustment for cell-type distinctiveness and cell number; S16 Table). Both correlation-based measures are significant after correction in all three pairings of that atlas, adjusted or not; the Procrustes residual is in one of the three.
 ~~~
 
 ~~~text
@@ -425,17 +427,17 @@ reached at least 500 cells per species
 M146 is unchanged.
 
 ### M150 (review PDF lines 558-577): replace one fragment
-Source: changes document, the file-naming entry of the supporting section (block .79068). Paragraph begins: "Cell-type centroids were computed as the mean of log1p-transformed, li…"
+Source: changes document, the file-naming entry of the supporting section (block .79068) and block .137605. Paragraph begins: "Cell-type centroids were computed as the mean of log1p-transformed, li…"
 
-Fragment 1: the standardization summary is now S8 Table
+Fragment 1: the section name as the heading now reads, and the standardization summary is now S8 Table
 OLD (occurs once in this paragraph):
 ~~~text
-S9 Table, S1 Text)
+the two standardizations defined in Materials and Methods; S9 Table, S1 Text)
 ~~~
 
 NEW:
 ~~~text
-S8 Table, S1 Text)
+the two standardizations defined in Materials and methods; S8 Table, S1 Text)
 ~~~
 
 M152 is unchanged.
@@ -473,7 +475,7 @@ Ten mechanistic hypotheses for the per-type residual were tested using DoRothEA[
 
 NEW:
 ~~~text
-Nine mechanistic hypotheses for the per-type residual were tested using DoRothEA[25], MSigDB[26], STRING v12[27] and the UCSC phastCons 20-way alignment[28]; the citations are to the resources rather than to the releases used: no release was recorded for the DoRothEA regulon, and the MSigDB-derived sets came from named Enrichr libraries, not from a numbered MSigDB release (see Data and code availability).
+Nine mechanistic hypotheses for the per-type residual were tested using DoRothEA[25], MSigDB[26], STRING v12[27] and the UCSC phastCons 20-way alignment[28]; the citations are to the resources rather than to the releases used: no release was recorded for the DoRothEA regulon or for the MSigDB housekeeping gene set, and the niche-adaptation gene sets were taken from two named Enrichr libraries (the MSigDB hallmark collection and Reactome pathways) and not from a numbered release (see Data and code availability).
 ~~~
 
 ### M158 (review PDF lines 620-644): replace one fragment
@@ -540,13 +542,13 @@ Across all three primate pairs and the primary human–mouse pair, and all three
 
 NEW:
 ~~~text
-Across all three primate pairs and the primary human–mouse pair, and all three length variants, the post-rotation compression is essentially unchanged: under the centered-log parameterization post-rotation S shifts by at most 0.07 (by 0.02 or less in 25 of 36 comparisons) and continues to clear its null wherever the un-residualized statistic did. Under the raw-base-pair parameterization the largest shift is 0.10. The projection sets to zero the signed component of the axis loading along the length direction. On the recovered counts that component is already negligible in the primate pairs before the projection (correlation of loading with transcript length −0.03 to 0.00; at most 1.2% of the loading's squared norm along either length direction), so the conserved axis is nearly orthogonal to the length direction. The deposited table of this analysis (L2_LENGTH_RESIDUALIZATION.md, with the basal-ganglia analysis) also reports a pooled Spearman correlation between the absolute loading and gene length, over all types and genes. The projection does not act on that quantity: it is 0.15 to 0.26 before and 0.15 to 0.24 after in the primate pairs, and falls from 0.06 and 0.14 to 0.01 and 0.04 in the human–mouse pair. Longer genes therefore carry somewhat larger loadings of either sign, an association this analysis does not remove.
+Across all three primate pairs and the primary human–mouse pair, and all three length variants, the post-rotation compression is essentially unchanged: under the centered-log parameterization post-rotation S shifts by at most 0.07 (by 0.02 or less in 25 of 36 comparisons) and continues to clear its null wherever the un-residualized statistic did. Under the raw-base-pair parameterization the largest shift is 0.10, and post-rotation S again clears its null in every comparison. The projection sets to zero the signed component of the axis loading along the length direction. On the recovered counts that component is already negligible in the primate pairs before the projection (correlation of loading with transcript length −0.03 to 0.00; at most 1.2% of the loading's squared norm along either length direction), so the conserved axis is nearly orthogonal to the length direction. The deposited table of this analysis (L2_LENGTH_RESIDUALIZATION.md, with the basal-ganglia analysis) also reports a pooled Spearman correlation between the absolute loading and gene length, over all types and genes. The projection does not act on that quantity: it is 0.15 to 0.26 before and 0.15 to 0.24 after in the primate pairs, and falls from 0.06 and 0.14 to 0.01 and 0.04 in the human–mouse pair. Longer genes therefore carry somewhat larger loadings of either sign, an association this analysis does not remove.
 ~~~
 
 M168 is unchanged.
 
-### M172 (review PDF lines 719-748): replace three fragments
-Source: changes document, blocks .54977, .133827 and .55359. Paragraph begins: "Pipeline statistical properties were characterized by a plant-and-reco…"
+### M172 (review PDF lines 719-748): replace five fragments
+Source: changes document, blocks .54977, .133827, .136001, .55359 and .136393. Paragraph begins: "Pipeline statistical properties were characterized by a plant-and-reco…"
 
 Fragment 1: one sentence added: the five assumptions
 OLD (occurs once in this paragraph):
@@ -570,7 +572,18 @@ NEW:
 the in-silico analog of the within-atlas stability seen in the real data when cells are resampled
 ~~~
 
-Fragment 3: the parenthesis on spread becomes three sentences
+Fragment 3: the sentence on detection power is made exact
+OLD (occurs once in this paragraph):
+~~~text
+Global detection power was 100% at the calibrated signal across n = 15, 25, 35
+~~~
+
+NEW:
+~~~text
+Global detection power was already 100% at signal 3.0, below the calibrated signal, at each of n = 15, 25 and 35 (100 replicates each)
+~~~
+
+Fragment 4: the parenthesis on spread becomes three sentences
 OLD (occurs once in this paragraph):
 ~~~text
 did not rise with cells sampled per type (50–2,000; the small decline across that range is within the spread across replicates at the calibrated signal); recovery is not monotone in the signal parameter
@@ -578,7 +591,18 @@ did not rise with cells sampled per type (50–2,000; the small decline across t
 
 NEW:
 ~~~text
-did not rise with cells sampled per type (50–2,000). Across the 100 replicates the median recovery at the calibrated signal is 0.44 to 0.46 for 50 to 2,000 cells per type, with interquartile ranges of 0.19 to 0.25. The largest decline with cell number is 0.025 at the calibrated signal and 0.03 and 0.05 at the two bracketing signals, in every case smaller than the replicate interquartile range, so the plateau is flat within replicate noise. All replicate values are retained in the deposit and drawn in Fig 4C. Recovery is not monotone in the signal parameter
+did not rise with cells sampled per type (50–2,000). Across the 100 replicates the median recovery at the calibrated signal is 0.44 to 0.46 for 50 to 2,000 cells per type, with interquartile ranges of 0.19 to 0.25. The largest decline with cell number is 0.025 at the calibrated signal and 0.032 and 0.045 at the two bracketing signals, in every case smaller than the replicate interquartile range, so the plateau is flat within replicate noise. All replicate values are retained in the deposit and drawn in Fig 4C. Recovery is not monotone in the signal parameter
+~~~
+
+Fragment 5: the last sentence is made exact
+OLD (occurs once in this paragraph):
+~~~text
+per-condition summaries in S2 Table.
+~~~
+
+NEW:
+~~~text
+the simulation parameters and summary values are in S2 Table.
 ~~~
 
 ### After M172: insert a new subsection, before M174 (Statistical analysis)
@@ -597,7 +621,7 @@ Composition and within-atlas floors. The 62,708 Tabula Sapiens cells were split 
 ~~~
 
 ~~~text
-Alternative per-type measures. Five alignment-free distances between the two species' centroids of a type were computed in gene space: one minus the Pearson correlation across genes (raw correlation distance); one minus the Spearman correlation (rank-correlation distance); Euclidean distance; the Pearson distance after each gene is standardized across the stacked centroids of both species (gene-standardized correlation distance); and the Pearson distance after each species' mean centroid is subtracted (specificity distance). For each replication, the primary pair and the replication pair were both recomputed on the types and genes they share, the Procrustes residual by rerunning the primary pipeline on those types. Agreement is the Spearman correlation between the two per-type vectors, with a Fisher 95% interval (standard error 1.06/√(n − 3)) and a percentile bootstrap interval over types (2,000 resamples). Table 1 reports the Fisher interval and S15 Table both. Each of these correlations enters the correction family with its two-sided p-value (S13 Table).
+Alternative per-type measures. Five alignment-free distances between the two species' centroids of a type were computed in gene space: one minus the Pearson correlation across genes (raw correlation distance); one minus the Spearman correlation (rank-correlation distance); Euclidean distance; the Pearson distance after each gene is standardized across the stacked centroids of both species (gene-standardized correlation distance); and the Pearson distance after each species' mean centroid is subtracted (specificity distance). For each replication, the primary pair and the replication pair were both recomputed on the types and genes they share, the Procrustes residual by rerunning the primary pipeline on those types. Agreement is the Spearman correlation between the two per-type vectors, with a Fisher 95% interval (standard error 1.06/√(n − 3)) and, for the five alignment-free measures, a percentile bootstrap interval over types (2,000 resamples). Table 1 reports the Fisher interval; S15 Table adds the bootstrap interval. Each of these correlations enters the correction family with its two-sided p-value (S13 Table).
 ~~~
 
 ~~~text
@@ -613,7 +637,7 @@ Planted orderings in real cells. In each of 20 replicates the Tabula Sapiens don
 ~~~
 
 ~~~text
-Harmonized designs. In the basal-ganglia atlas, per-type values were computed for the three species pairs on their 50 common types, and concordance is the Spearman correlation between two pairs that share one species, summarized as the median over the three such pairings (S16 Table). For the Procrustes residual, raw correlation and gene-standardized correlation, the correlation of each pairing enters the correction family, unadjusted and adjusted.
+Harmonized designs. In the basal-ganglia atlas, per-type values were computed for the three species pairs on their 50 common types, and concordance is the Spearman correlation between two pairs that share one species, summarized as the median over the three such pairings (S16 Table). For the Procrustes residual, raw correlation and gene-standardized correlation, the correlation of each pairing enters the correction family, unadjusted and adjusted. The comparison was repeated in a second harmonized atlas, the primate cortex series of Jorstad et al.[2], which also allows one pairing with no shared species (S1 Text); its correlations are tabulated in S16 Table and do not enter the correction family.
 ~~~
 
 M174 (heading) and M176 are unchanged.
@@ -684,8 +708,8 @@ NEW:
 92.9% are 10x and 7.1% are Smart-seq2 or Smart-seq3
 ~~~
 
-### M196 (review PDF lines 836-865): replace seven fragments (Data and code availability)
-Source: changes document, list .60677 (items .60678, .60816, .60885, .60994, .61148, .109035, .113103). Paragraph begins: "All analysis code, the archived Ensembl/BioMart ortholog tables, and t…"
+### M196 (review PDF lines 836-865): replace eight fragments (Data and code availability)
+Source: changes document, list .60677 (items .60678, .60816, .60885, .137186, .60994, .61148, .109035, .113103). Paragraph begins: "All analysis code, the archived Ensembl/BioMart ortholog tables, and t…"
 The three DOIs in this paragraph (code, outputs, basal-ganglia deposit) become those of the new versions when the deposits exist. Until then they stay as submitted.
 
 Fragment 1: the count of classes
@@ -751,7 +775,18 @@ NEW:
 Andrews et al.[34] (GEO GSE240429; read through the Census)
 ~~~
 
-Fragment 7: the last sentence is replaced and three sentences are added
+Fragment 7: one sentence added: where the cortex series came from
+OLD (occurs once in this paragraph):
+~~~text
+(https://brain-map.org/consortia/hmba).
+~~~
+
+NEW:
+~~~text
+(https://brain-map.org/consortia/hmba). The primate cortex series[2] was obtained from the authors' release at the Neuroscience Multi-omic Archive (https://data.nemoarchive.org/publication_release/Great_Ape_MTG_Analysis/).
+~~~
+
+Fragment 8: the last sentence is replaced and three sentences are added
 OLD (occurs once in this paragraph):
 ~~~text
 The 15-dataset pan-Census UUID manifest is archived with the code.
@@ -785,6 +820,20 @@ Zhang X, Lan Y, Xu J, Quan F, Zhao E, Deng C, et al. CellMarker: a manually cura
 
 Every caption that changes is in `SUPPORTING_TEXT_PROPOSED.md`, with the new captions for S15 to S18 Table.
 
+## Changed since the first issue
+
+Each change answers a point of `TO_CONFIRM_brief10a.md` or of section 12 of `RESULTS_brief10a.md`, or a fact the engineer reported from the code.
+
+1. After M94, legend of Table 1: the sentence on bootstrap intervals. No bootstrap interval is stored for the Procrustes residual.
+2. After M94, first new paragraph: the sentence on the raw correlation distance cites Table 1 and prints no value. The stored 0.925 does not fix a second decimal.
+3. M150: the fragment also turns "Materials and Methods" into "Materials and methods", as the heading now reads.
+4. M154: the sentence on the mechanistic tests says what the code shows: the housekeeping set is from MSigDB with no release recorded, and the six niche-adaptation sets are from two Enrichr libraries.
+5. M166: one clause added. Under the raw-base-pair parameterization the statistic clears its null in every comparison, as the first build confirmed (36 of 36 rows).
+6. M172: five fragments, where the first issue had three. The declines at the two bracketing signals are 0.032 and 0.045, the stored values at three decimals. The sentence on detection power names the signal at which the power curve stores it. The last sentence says what S2 Table holds.
+7. After M172, "Alternative per-type measures": the bootstrap interval is that of the five alignment-free measures.
+8. After M172, "Harmonized designs": one sentence added on the cortex series.
+9. M196: eight fragments, where the first issue had seven. One sentence added: where the cortex series came from.
+
 ## Added while assembling this file
 
 These points are not in the changes document as separate entries, or were made exact while this file was built. Each is small. They are listed so that nothing enters the text unseen.
@@ -803,17 +852,12 @@ These points are not in the changes document as separate entries, or were made e
 
 Each point is checked against the submitted text or a result file. A point that does not hold is reported, not fixed silently.
 
-1. Every number in a fence against its result file, with `census_stale_values.csv` as the checklist of values that must no longer appear.
-2. Table 1: each cell at three decimals against the stored result, and the three asterisks against corrected p below 0.05 in `s13_inventory_closed_v2`.
-3. M150: that the values 0.606 and 0.487 are in the file that becomes S8 Table.
-4. M142: that "a minimum realized count of 546 cells" and "13,796 retained after filtering" still hold for the mouse lemur comparison rebuilt from raw counts.
-5. M166: that the deposited table named there is rebuilt on the recovered counts in the new basal-ganglia deposit. Also whether the submitted last sentence ("Both parameterizations reach the same verdict ...") would still hold; it is not in the proposed text.
-6. M172: whether "the deposited recovery grid does not itself evaluate at the calibrated signal" still describes the revised deposit, and that "per-condition summaries in S2 Table" is still right. The declines are given as 0.025, 0.03 and 0.05 here and as 0.025 to 0.045 in Results 4 and the Fig 4C legend: give the stored values to three decimals so that one form can be used.
-7. M180: that the added sentence stands after the sentence ending "not a verifiable timestamp."
-8. M196: that the outputs deposit will hold the four aggregate files and the four result files, and that S17 Table has identifiers and checksums for all fifteen datasets.
-9. References: the old-to-new number map, and how S1 Text and S2 Text cite sources, so that `[ref A]` and `[ref B]` there take the right form.
-10. Abstract: 300 words by the journal's count.
+1. M172: the detection rate that the stored power curve holds at signal 3.0 and at its next signal above the calibrated one, for 15, 25 and 35 types; the number of replicates behind each rate; and that the curve has no point at the calibrated signal (3.68).
+2. M154: that the sentence on the mechanistic tests agrees with what section 5 of `RESULTS_brief10a.md` reports from the code, for the housekeeping set and for the six niche-adaptation sets.
+3. After M172 ("Harmonized designs") and M196: that the cortex series of S16 Table is the one whose source `analysis/redteam/gate2/prep2_jorstad_nemo.json` records (field `source.url`), and that reference 2 of the submitted list is its paper (doi 10.1126/science.ade9516, as `analysis/redteam/gate2/FEASIBILITY.md`, section B, gives it).
+4. Every fence that differs from the first issue: each number in it against its stored value, as in point 1 of the first list.
+5. Abstract: still 300 words; title and short title unchanged.
 
 ## Open with the author (no action in the build)
 
-Enrichr is named at M154 and M196 without a citation. If the author wants one, it is Kuleshov et al. 2016 (Nucleic Acids Res 44: W90-W97; doi:10.1093/nar/gkw377), as a third new reference. Until he says so, none is added.
+Enrichr and Reactome are named at M154 without a citation, and Enrichr at M196. If the author wants citations, they are Kuleshov et al. 2016 for Enrichr (Nucleic Acids Res 44: W90-W97; doi:10.1093/nar/gkw377) and Milacic et al. 2024 for Reactome (Nucleic Acids Res 52: D672-D678; doi:10.1093/nar/gkad1025), as a third and a fourth new reference. Until he says so, none is added.
