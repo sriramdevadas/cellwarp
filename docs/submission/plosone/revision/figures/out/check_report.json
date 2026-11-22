@@ -1,0 +1,850 @@
+{
+ "what": "Checks of engineer brief 9 on the revised figures",
+ "script": "docs/submission/plosone/revision/figures/src/check_figures.py",
+ "1_tiff": {
+  "Fig1": {
+   "file": "docs/submission/plosone/revision/figures/out/Fig1.tif",
+   "pixels": [
+    4459,
+    2677
+   ],
+   "dpi": [
+    600.0,
+    600.0
+   ],
+   "mode": "RGB",
+   "bits_per_sample": [
+    8,
+    8,
+    8
+   ],
+   "samples_per_pixel": 3,
+   "compression": "tiff_lzw",
+   "extra_samples_tag": null,
+   "pages": 1,
+   "bytes": 1012308,
+   "megabytes": 1.012,
+   "width_in": 7.4317,
+   "height_in": 4.4617,
+   "white_margin_pt": {
+    "left": 2.04,
+    "right": 2.16,
+    "top": 2.04,
+    "bottom": 2.16
+   },
+   "sha256": "9c71dbbc585a1be5878a6efcbb6fc68f61c0b7a70f7da814180d5cec2d422999",
+   "requirements": {
+    "TIFF, one page": true,
+    "RGB, 8 bits per channel": true,
+    "LZW compression": true,
+    "no alpha channel": true,
+    "under 10 MB": true,
+    "300 to 600 dpi": true,
+    "width 2.63 to 7.5 in": true,
+    "height at most 8.75 in": true,
+    "white margin of about 2 points": true
+   },
+   "pass": true
+  },
+  "Fig2": {
+   "file": "docs/submission/plosone/revision/figures/out/Fig2.tif",
+   "pixels": [
+    4422,
+    4885
+   ],
+   "dpi": [
+    600.0,
+    600.0
+   ],
+   "mode": "RGB",
+   "bits_per_sample": [
+    8,
+    8,
+    8
+   ],
+   "samples_per_pixel": 3,
+   "compression": "tiff_lzw",
+   "extra_samples_tag": null,
+   "pages": 1,
+   "bytes": 1768048,
+   "megabytes": 1.768,
+   "width_in": 7.37,
+   "height_in": 8.1417,
+   "white_margin_pt": {
+    "left": 1.92,
+    "right": 2.16,
+    "top": 2.04,
+    "bottom": 1.92
+   },
+   "sha256": "15225dffc7e4e7a3c65052392806844f18aebfd3fc0af8c8f0824b742643788f",
+   "requirements": {
+    "TIFF, one page": true,
+    "RGB, 8 bits per channel": true,
+    "LZW compression": true,
+    "no alpha channel": true,
+    "under 10 MB": true,
+    "300 to 600 dpi": true,
+    "width 2.63 to 7.5 in": true,
+    "height at most 8.75 in": true,
+    "white margin of about 2 points": true
+   },
+   "pass": true
+  },
+  "Fig3": {
+   "file": "docs/submission/plosone/revision/figures/out/Fig3.tif",
+   "pixels": [
+    4326,
+    1980
+   ],
+   "dpi": [
+    600.0,
+    600.0
+   ],
+   "mode": "RGB",
+   "bits_per_sample": [
+    8,
+    8,
+    8
+   ],
+   "samples_per_pixel": 3,
+   "compression": "tiff_lzw",
+   "extra_samples_tag": null,
+   "pages": 1,
+   "bytes": 598868,
+   "megabytes": 0.599,
+   "width_in": 7.21,
+   "height_in": 3.3,
+   "white_margin_pt": {
+    "left": 1.8,
+    "right": 2.16,
+    "top": 2.16,
+    "bottom": 1.92
+   },
+   "sha256": "212798e1eddbf0f740b4deecfc14b2a27895af5b52f4584287d3ba3b64028be7",
+   "requirements": {
+    "TIFF, one page": true,
+    "RGB, 8 bits per channel": true,
+    "LZW compression": true,
+    "no alpha channel": true,
+    "under 10 MB": true,
+    "300 to 600 dpi": true,
+    "width 2.63 to 7.5 in": true,
+    "height at most 8.75 in": true,
+    "white margin of about 2 points": true
+   },
+   "pass": true
+  },
+  "Fig4": {
+   "file": "docs/submission/plosone/revision/figures/out/Fig4.tif",
+   "pixels": [
+    4465,
+    1772
+   ],
+   "dpi": [
+    600.0,
+    600.0
+   ],
+   "mode": "RGB",
+   "bits_per_sample": [
+    8,
+    8,
+    8
+   ],
+   "samples_per_pixel": 3,
+   "compression": "tiff_lzw",
+   "extra_samples_tag": null,
+   "pages": 1,
+   "bytes": 588894,
+   "megabytes": 0.589,
+   "width_in": 7.4417,
+   "height_in": 2.9533,
+   "white_margin_pt": {
+    "left": 2.04,
+    "right": 2.16,
+    "top": 2.16,
+    "bottom": 1.8
+   },
+   "sha256": "a3a136aadfb7685d19a55b35ba09c969c3995538a32de48aa4deb4b7b10e190f",
+   "requirements": {
+    "TIFF, one page": true,
+    "RGB, 8 bits per channel": true,
+    "LZW compression": true,
+    "no alpha channel": true,
+    "under 10 MB": true,
+    "300 to 600 dpi": true,
+    "width 2.63 to 7.5 in": true,
+    "height at most 8.75 in": true,
+    "white margin of about 2 points": true
+   },
+   "pass": true
+  },
+  "Fig5": {
+   "file": "docs/submission/plosone/revision/figures/out/Fig5.tif",
+   "pixels": [
+    4461,
+    3945
+   ],
+   "dpi": [
+    600.0,
+    600.0
+   ],
+   "mode": "RGB",
+   "bits_per_sample": [
+    8,
+    8,
+    8
+   ],
+   "samples_per_pixel": 3,
+   "compression": "tiff_lzw",
+   "extra_samples_tag": null,
+   "pages": 1,
+   "bytes": 2021798,
+   "megabytes": 2.022,
+   "width_in": 7.435,
+   "height_in": 6.575,
+   "white_margin_pt": {
+    "left": 2.04,
+    "right": 2.28,
+    "top": 2.04,
+    "bottom": 2.04
+   },
+   "sha256": "a8d1894d966192d13c76e3d5b75d8f6cc27e66c5a534de50a5f7d41cac151436",
+   "requirements": {
+    "TIFF, one page": true,
+    "RGB, 8 bits per channel": true,
+    "LZW compression": true,
+    "no alpha channel": true,
+    "under 10 MB": true,
+    "300 to 600 dpi": true,
+    "width 2.63 to 7.5 in": true,
+    "height at most 8.75 in": true,
+    "white margin of about 2 points": true
+   },
+   "pass": true
+  }
+ },
+ "2_text": {
+  "Fig1": {
+   "text_objects": 85,
+   "smallest_pt_text_objects": 8.0,
+   "largest_pt_text_objects": 12.0,
+   "font_files_text_objects": [
+    "Arial Bold.ttf",
+    "Arial.ttf"
+   ],
+   "pdf": {
+    "pages": 1,
+    "page_in": [
+     7.4322,
+     4.4618
+    ],
+    "text_spans": 90,
+    "smallest_pt": 8.0,
+    "largest_pt": 12.0,
+    "fonts_of_the_text": [
+     "Arial-BoldMT",
+     "ArialMT"
+    ],
+    "fonts_embedded": [
+     {
+      "name": "Arial-BoldMT",
+      "type": "Type0",
+      "embedded_as": "ttf"
+     },
+     {
+      "name": "ArialMT",
+      "type": "Type0",
+      "embedded_as": "ttf"
+     }
+    ],
+    "images_on_the_page": 0
+   },
+   "requirements": {
+    "every text object in Arial": true,
+    "only Arial embedded in the PDF, as TrueType": true,
+    "no mathtext": true,
+    "smallest text at least 8 points (text objects and PDF)": true,
+    "largest text at most 12 points (text objects and PDF)": true,
+    "panel letters bold 12 point": true,
+    "no pasted panel image": true
+   },
+   "pass": true
+  },
+  "Fig2": {
+   "text_objects": 112,
+   "smallest_pt_text_objects": 8.0,
+   "largest_pt_text_objects": 12.0,
+   "font_files_text_objects": [
+    "Arial Bold.ttf",
+    "Arial.ttf"
+   ],
+   "pdf": {
+    "pages": 1,
+    "page_in": [
+     7.3708,
+     8.1422
+    ],
+    "text_spans": 116,
+    "smallest_pt": 8.0,
+    "largest_pt": 12.0,
+    "fonts_of_the_text": [
+     "Arial-BoldMT",
+     "ArialMT"
+    ],
+    "fonts_embedded": [
+     {
+      "name": "Arial-BoldMT",
+      "type": "Type0",
+      "embedded_as": "ttf"
+     },
+     {
+      "name": "ArialMT",
+      "type": "Type0",
+      "embedded_as": "ttf"
+     }
+    ],
+    "images_on_the_page": 2
+   },
+   "requirements": {
+    "every text object in Arial": true,
+    "only Arial embedded in the PDF, as TrueType": true,
+    "no mathtext": true,
+    "smallest text at least 8 points (text objects and PDF)": true,
+    "largest text at most 12 points (text objects and PDF)": true,
+    "panel letters bold 12 point": true,
+    "no pasted panel image": true
+   },
+   "pass": true
+  },
+  "Fig3": {
+   "text_objects": 42,
+   "smallest_pt_text_objects": 8.0,
+   "largest_pt_text_objects": 11.0,
+   "font_files_text_objects": [
+    "Arial Bold.ttf",
+    "Arial.ttf"
+   ],
+   "pdf": {
+    "pages": 1,
+    "page_in": [
+     7.2104,
+     3.3011
+    ],
+    "text_spans": 48,
+    "smallest_pt": 8.0,
+    "largest_pt": 11.0,
+    "fonts_of_the_text": [
+     "Arial-BoldMT",
+     "ArialMT"
+    ],
+    "fonts_embedded": [
+     {
+      "name": "Arial-BoldMT",
+      "type": "Type0",
+      "embedded_as": "ttf"
+     },
+     {
+      "name": "ArialMT",
+      "type": "Type0",
+      "embedded_as": "ttf"
+     }
+    ],
+    "images_on_the_page": 0
+   },
+   "requirements": {
+    "every text object in Arial": true,
+    "only Arial embedded in the PDF, as TrueType": true,
+    "no mathtext": true,
+    "smallest text at least 8 points (text objects and PDF)": true,
+    "largest text at most 12 points (text objects and PDF)": true,
+    "panel letters bold 12 point": true,
+    "no pasted panel image": true
+   },
+   "pass": true
+  },
+  "Fig4": {
+   "text_objects": 52,
+   "smallest_pt_text_objects": 8.0,
+   "largest_pt_text_objects": 12.0,
+   "font_files_text_objects": [
+    "Arial Bold.ttf",
+    "Arial.ttf"
+   ],
+   "pdf": {
+    "pages": 1,
+    "page_in": [
+     7.4433,
+     2.9546
+    ],
+    "text_spans": 49,
+    "smallest_pt": 8.0,
+    "largest_pt": 12.0,
+    "fonts_of_the_text": [
+     "Arial-BoldMT",
+     "ArialMT"
+    ],
+    "fonts_embedded": [
+     {
+      "name": "Arial-BoldMT",
+      "type": "Type0",
+      "embedded_as": "ttf"
+     },
+     {
+      "name": "ArialMT",
+      "type": "Type0",
+      "embedded_as": "ttf"
+     }
+    ],
+    "images_on_the_page": 0
+   },
+   "requirements": {
+    "every text object in Arial": true,
+    "only Arial embedded in the PDF, as TrueType": true,
+    "no mathtext": true,
+    "smallest text at least 8 points (text objects and PDF)": true,
+    "largest text at most 12 points (text objects and PDF)": true,
+    "panel letters bold 12 point": true,
+    "no pasted panel image": true
+   },
+   "pass": true
+  },
+  "Fig5": {
+   "text_objects": 103,
+   "smallest_pt_text_objects": 8.0,
+   "largest_pt_text_objects": 12.0,
+   "font_files_text_objects": [
+    "Arial Bold.ttf",
+    "Arial Italic.ttf",
+    "Arial.ttf"
+   ],
+   "pdf": {
+    "pages": 1,
+    "page_in": [
+     7.4352,
+     6.5757
+    ],
+    "text_spans": 97,
+    "smallest_pt": 8.0,
+    "largest_pt": 12.0,
+    "fonts_of_the_text": [
+     "Arial-BoldMT",
+     "Arial-ItalicMT",
+     "ArialMT"
+    ],
+    "fonts_embedded": [
+     {
+      "name": "Arial-ItalicMT",
+      "type": "Type0",
+      "embedded_as": "ttf"
+     },
+     {
+      "name": "Arial-BoldMT",
+      "type": "Type0",
+      "embedded_as": "ttf"
+     },
+     {
+      "name": "ArialMT",
+      "type": "Type0",
+      "embedded_as": "ttf"
+     }
+    ],
+    "images_on_the_page": 0
+   },
+   "requirements": {
+    "every text object in Arial": true,
+    "only Arial embedded in the PDF, as TrueType": true,
+    "no mathtext": true,
+    "smallest text at least 8 points (text objects and PDF)": true,
+    "largest text at most 12 points (text objects and PDF)": true,
+    "panel letters bold 12 point": true,
+    "no pasted panel image": true
+   },
+   "pass": true
+  },
+  "S1_Fig": {
+   "text_objects": 148,
+   "smallest_pt_text_objects": 8.0,
+   "largest_pt_text_objects": 12.0,
+   "font_files_text_objects": [
+    "Arial Bold.ttf",
+    "Arial.ttf"
+   ],
+   "pdf": {
+    "pages": 1,
+    "page_in": [
+     7.3256,
+     8.7325
+    ],
+    "text_spans": 133,
+    "smallest_pt": 8.0,
+    "largest_pt": 12.0,
+    "fonts_of_the_text": [
+     "Arial-BoldMT",
+     "ArialMT"
+    ],
+    "fonts_embedded": [
+     {
+      "name": "Arial-BoldMT",
+      "type": "Type0",
+      "embedded_as": "ttf"
+     },
+     {
+      "name": "ArialMT",
+      "type": "Type0",
+      "embedded_as": "ttf"
+     }
+    ],
+    "images_on_the_page": 0
+   },
+   "requirements": {
+    "every text object in Arial": true,
+    "only Arial embedded in the PDF, as TrueType": true,
+    "no mathtext": true,
+    "smallest text at least 8 points (text objects and PDF)": true
+   },
+   "pass": true
+  },
+  "S2_Fig": {
+   "text_objects": 247,
+   "smallest_pt_text_objects": 8.0,
+   "largest_pt_text_objects": 12.0,
+   "font_files_text_objects": [
+    "Arial Bold.ttf",
+    "Arial Italic.ttf",
+    "Arial.ttf"
+   ],
+   "pdf": {
+    "pages": 1,
+    "page_in": [
+     7.4055,
+     16.3352
+    ],
+    "text_spans": 220,
+    "smallest_pt": 8.0,
+    "largest_pt": 12.0,
+    "fonts_of_the_text": [
+     "Arial-BoldMT",
+     "Arial-ItalicMT",
+     "ArialMT"
+    ],
+    "fonts_embedded": [
+     {
+      "name": "Arial-ItalicMT",
+      "type": "Type0",
+      "embedded_as": "ttf"
+     },
+     {
+      "name": "Arial-BoldMT",
+      "type": "Type0",
+      "embedded_as": "ttf"
+     },
+     {
+      "name": "ArialMT",
+      "type": "Type0",
+      "embedded_as": "ttf"
+     }
+    ],
+    "images_on_the_page": 0
+   },
+   "requirements": {
+    "every text object in Arial": true,
+    "only Arial embedded in the PDF, as TrueType": true,
+    "no mathtext": true,
+    "smallest text at least 8 points (text objects and PDF)": true
+   },
+   "pass": true
+  },
+  "S3_Fig": {
+   "text_objects": 94,
+   "smallest_pt_text_objects": 8.0,
+   "largest_pt_text_objects": 12.0,
+   "font_files_text_objects": [
+    "Arial Bold.ttf",
+    "Arial.ttf"
+   ],
+   "pdf": {
+    "pages": 1,
+    "page_in": [
+     7.3877,
+     7.0624
+    ],
+    "text_spans": 95,
+    "smallest_pt": 8.0,
+    "largest_pt": 12.0,
+    "fonts_of_the_text": [
+     "Arial-BoldMT",
+     "ArialMT"
+    ],
+    "fonts_embedded": [
+     {
+      "name": "Arial-BoldMT",
+      "type": "Type0",
+      "embedded_as": "ttf"
+     },
+     {
+      "name": "ArialMT",
+      "type": "Type0",
+      "embedded_as": "ttf"
+     }
+    ],
+    "images_on_the_page": 0
+   },
+   "requirements": {
+    "every text object in Arial": true,
+    "only Arial embedded in the PDF, as TrueType": true,
+    "no mathtext": true,
+    "smallest text at least 8 points (text objects and PDF)": true
+   },
+   "pass": true
+  },
+  "S4_Fig": {
+   "text_objects": 15,
+   "smallest_pt_text_objects": 8.0,
+   "largest_pt_text_objects": 9.0,
+   "font_files_text_objects": [
+    "Arial Bold.ttf",
+    "Arial Italic.ttf",
+    "Arial.ttf"
+   ],
+   "pdf": {
+    "pages": 1,
+    "page_in": [
+     4.916,
+     3.9245
+    ],
+    "text_spans": 20,
+    "smallest_pt": 8.0,
+    "largest_pt": 9.0,
+    "fonts_of_the_text": [
+     "Arial-BoldMT",
+     "Arial-ItalicMT",
+     "ArialMT"
+    ],
+    "fonts_embedded": [
+     {
+      "name": "Arial-ItalicMT",
+      "type": "Type0",
+      "embedded_as": "ttf"
+     },
+     {
+      "name": "Arial-BoldMT",
+      "type": "Type0",
+      "embedded_as": "ttf"
+     },
+     {
+      "name": "ArialMT",
+      "type": "Type0",
+      "embedded_as": "ttf"
+     }
+    ],
+    "images_on_the_page": 0
+   },
+   "requirements": {
+    "every text object in Arial": true,
+    "only Arial embedded in the PDF, as TrueType": true,
+    "no mathtext": true,
+    "smallest text at least 8 points (text objects and PDF)": true
+   },
+   "pass": true
+  },
+  "S5_Fig": {
+   "text_objects": 55,
+   "smallest_pt_text_objects": 8.0,
+   "largest_pt_text_objects": 12.0,
+   "font_files_text_objects": [
+    "Arial Bold.ttf",
+    "Arial.ttf"
+   ],
+   "pdf": {
+    "pages": 1,
+    "page_in": [
+     7.3477,
+     3.7708
+    ],
+    "text_spans": 52,
+    "smallest_pt": 8.0,
+    "largest_pt": 12.0,
+    "fonts_of_the_text": [
+     "Arial-BoldMT",
+     "ArialMT"
+    ],
+    "fonts_embedded": [
+     {
+      "name": "Arial-BoldMT",
+      "type": "Type0",
+      "embedded_as": "ttf"
+     },
+     {
+      "name": "ArialMT",
+      "type": "Type0",
+      "embedded_as": "ttf"
+     }
+    ],
+    "images_on_the_page": 0
+   },
+   "requirements": {
+    "every text object in Arial": true,
+    "only Arial embedded in the PDF, as TrueType": true,
+    "no mathtext": true,
+    "smallest text at least 8 points (text objects and PDF)": true
+   },
+   "pass": true
+  }
+ },
+ "3_values": {
+  "entries": 322,
+  "read_again_from_a_file": 319,
+  "equal": 319,
+  "with_a_format": 135,
+  "as_drawn_formed_again": 135,
+  "regenerated_when_drawn_no_file_holds_them": [
+   {
+    "figure": "Fig 5",
+    "panel": "C",
+    "what": "the 1,000 expression-matched null medians (histogram)",
+    "note": "regenerated when the figure is drawn by gate_lib.matched_draws with numpy default_rng(42), as analysis/conserved_contribution/make_figure7.py does; their median equals the printed one at the two decimals printed"
+   },
+   {
+    "figure": "Fig 5",
+    "panel": "C",
+    "what": "the 1,000 expression- and specificity-matched null medians (histogram)",
+    "note": "regenerated when the figure is drawn by gate_lib.matched_draws with numpy default_rng(123), as analysis/conserved_contribution/make_figure7.py does; their median equals the printed one at the two decimals printed"
+   },
+   {
+    "figure": "Fig 5",
+    "panel": "D",
+    "what": "the 100 donor-split cross-half correlations (histogram)",
+    "note": "recomputed when the figure is drawn from the per-donor aggregates (git-ignored; found in the other clone (~/cellwarp), read in place) with numpy default_rng(100 + split), as analysis/conserved_contribution/make_figure7.py does; their median differs from the stored value by 3.7e-08"
+   }
+  ],
+  "scalar_entries_with_a_row_read_from_a_file_the_row_does_not_name": [],
+  "per_figure": {
+   "Fig 1": {
+    "entries": 26,
+    "found_and_equal": 26,
+    "regenerated_when_drawn": 0
+   },
+   "Fig 2": {
+    "entries": 46,
+    "found_and_equal": 46,
+    "regenerated_when_drawn": 0
+   },
+   "Fig 3": {
+    "entries": 34,
+    "found_and_equal": 34,
+    "regenerated_when_drawn": 0
+   },
+   "Fig 4": {
+    "entries": 54,
+    "found_and_equal": 54,
+    "regenerated_when_drawn": 0
+   },
+   "Fig 5": {
+    "entries": 27,
+    "found_and_equal": 24,
+    "regenerated_when_drawn": 3
+   },
+   "S1 Fig": {
+    "entries": 29,
+    "found_and_equal": 29,
+    "regenerated_when_drawn": 0
+   },
+   "S2 Fig": {
+    "entries": 72,
+    "found_and_equal": 72,
+    "regenerated_when_drawn": 0
+   },
+   "S3 Fig": {
+    "entries": 11,
+    "found_and_equal": 11,
+    "regenerated_when_drawn": 0
+   },
+   "S4 Fig": {
+    "entries": 11,
+    "found_and_equal": 11,
+    "regenerated_when_drawn": 0
+   },
+   "S5 Fig": {
+    "entries": 12,
+    "found_and_equal": 12,
+    "regenerated_when_drawn": 0
+   }
+  },
+  "problems": [],
+  "pass": true
+ },
+ "4_images": [
+  {
+   "file": "docs/submission/plosone/revision/figures/out/compare_Fig1.png",
+   "pixels": [
+    2285,
+    719
+   ],
+   "scale": "150 pixels per printed inch, both"
+  },
+  {
+   "file": "docs/submission/plosone/revision/figures/out/compare_Fig2.png",
+   "pixels": [
+    2276,
+    1271
+   ],
+   "scale": "150 pixels per printed inch, both"
+  },
+  {
+   "file": "docs/submission/plosone/revision/figures/out/compare_Fig3.png",
+   "pixels": [
+    2252,
+    545
+   ],
+   "scale": "150 pixels per printed inch, both"
+  },
+  {
+   "file": "docs/submission/plosone/revision/figures/out/compare_Fig4.png",
+   "pixels": [
+    2286,
+    530
+   ],
+   "scale": "150 pixels per printed inch, both"
+  },
+  {
+   "file": "docs/submission/plosone/revision/figures/out/compare_Fig5.png",
+   "pixels": [
+    2127,
+    1036
+   ],
+   "scale": "150 pixels per printed inch, both"
+  },
+  {
+   "file": "docs/submission/plosone/revision/figures/out/contact_sheet.png",
+   "pixels": [
+    1186,
+    1364
+   ],
+   "scale": "75 pixels per printed inch"
+  }
+ ],
+ "supporting_pdfs": {
+  "S1_Fig": {
+   "bytes": 61682,
+   "sha256": "a551ed5e3ed5b3b70db8ff832c9002b138db5efd31afb53a0d4408c05c75a8d3"
+  },
+  "S2_Fig": {
+   "bytes": 85076,
+   "sha256": "12b120eaa1ec5e3155dd9bb35e9129ef15788079d9069415bee5248abad507b8"
+  },
+  "S3_Fig": {
+   "bytes": 55562,
+   "sha256": "6eebf527810dc4f07ab5f1c8c3fe6f655e0177aaa225cd0e9c7dd953e05936d3"
+  },
+  "S4_Fig": {
+   "bytes": 50742,
+   "sha256": "3fba0c476da5ebb5a2266c3873bb003fa45397f11e739a7dc612bb462adff61e"
+  },
+  "S5_Fig": {
+   "bytes": 39133,
+   "sha256": "5a96e47573eae7ac8d2b6b093584fc97f9425f42ccd193d288f234f853d65122"
+  }
+ },
+ "failures": [],
+ "all_pass": true
+}

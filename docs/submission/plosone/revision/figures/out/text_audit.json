@@ -1,0 +1,7879 @@
+{
+ "Fig1": {
+  "figure": "Fig1",
+  "width_in": 7.4322,
+  "height_in": 4.4618,
+  "tiff": {
+   "dpi": 600,
+   "pixels": [
+    4459,
+    2677
+   ],
+   "bytes": 1012308
+  },
+  "text": {
+   "text_objects": 85,
+   "smallest_pt": 8.0,
+   "largest_pt": 12.0,
+   "font_files": [
+    "Arial Bold.ttf",
+    "Arial.ttf"
+   ],
+   "not_arial": [],
+   "outside_8_to_12": [],
+   "mathtext": [],
+   "all_arial": true,
+   "all_8_to_12": true
+  },
+  "text_objects": [
+   {
+    "text": "Single-cell\natlases\n(Human, Mouse)",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Cell-type\ncentroids\n(35 types × 2 spp)",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Joint PCA\n(33 components,\n95.2% variance)",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Procrustes\nsuperimposition\n(rotation + scaling)",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Per-type\nresiduals\n→ ranking by residual",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1. Data",
+    "size": 9.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "2. Aggregate",
+    "size": 9.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "3. Embed",
+    "size": 9.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "4. Align",
+    "size": 9.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "5. Quantify",
+    "size": 9.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Permutation test: shuffle cell type labels → null distribution → ",
+    "size": 10.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "p < 10",
+    "size": 10.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−6",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": " (1M permutations)",
+    "size": 10.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "A",
+    "size": 12.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Observed\n(61.15)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "obs/null = 0.522",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "p < 10",
+    "size": 11.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−6",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "n = 1,000,000 perms",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "B",
+    "size": 12.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Procrustes distance",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "40",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "60",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "80",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "100",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "120",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "140",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Density",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.00",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.05",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.10",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.15",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.20",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.25",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Observed\n(61.15)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Within-lineage:",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "obs/null = 0.668",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "p < 10",
+    "size": 11.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Global:",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "obs/null = 0.522",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "C",
+    "size": 12.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Procrustes distance",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "40",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "60",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "80",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "100",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "120",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "140",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Density",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.00",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.05",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.10",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.15",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.20",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.25",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.30",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.35",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.40",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Within-lineage null",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Global null",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "observed\n21.3",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "null median\n62.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "obs/null 0.34",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "p < 10",
+    "size": 11.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "n = 15",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "D",
+    "size": 12.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Procrustes distance",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "20",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "40",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "60",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "80",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "permutations",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "200",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "400",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "600",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "800",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1000",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1200",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1400",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Human–mouse lemur (~75 Mya)",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   }
+  ]
+ },
+ "Fig2": {
+  "figure": "Fig2",
+  "width_in": 7.3708,
+  "height_in": 8.1422,
+  "tiff": {
+   "dpi": 600,
+   "pixels": [
+    4422,
+    4885
+   ],
+   "bytes": 1768048
+  },
+  "text": {
+   "text_objects": 112,
+   "smallest_pt": 8.0,
+   "largest_pt": 12.0,
+   "font_files": [
+    "Arial Bold.ttf",
+    "Arial.ttf"
+   ],
+   "not_arial": [],
+   "outside_8_to_12": [],
+   "mathtext": [],
+   "all_arial": true,
+   "all_8_to_12": true
+  },
+  "text_objects": [
+   {
+    "text": "A",
+    "size": 12.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Principal components",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "k=1",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "k=3",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "k=5",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Enterocyte (large intestine)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Smooth muscle",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Hematopoietic stem cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Adventitial cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Ductal cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Fibroblast (cardiac)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "B cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Fibroblast",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "NK cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "CD4+ T cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Mesenchymal stem cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Endothelial cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Urothelial cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Acinar cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Goblet cell (large intestine)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Hepatocyte",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Luminal epithelial cell (mammary)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Plasma cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Myeloid dendritic cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "CD8+ T cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "T cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Basal cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "NK T cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Mesenchymal stem cell (adipose)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Hematopoietic precursor cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Stromal cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Neutrophil",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Epithelial cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Macrophage",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Non-classical monocyte",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Monocyte",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Classical monocyte",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Granulocyte",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Myeloid leukocyte",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Intermediate monocyte",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Krzanowski subspace similarity (S)",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.6",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.8",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.129",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "p = 0.221",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.385",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "p < 10",
+    "size": 11.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.483",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "p < 10",
+    "size": 11.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.026",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "p = 0.765",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.167",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "p < 10",
+    "size": 11.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.230",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "p < 10",
+    "size": 11.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "B",
+    "size": 12.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "k=1",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "k=3",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "k=5",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Krzanowski subspace similarity (S)",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.1",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.3",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.5",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.6",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Pre-rotation",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Post-rotation",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Label-shuffle null (mean)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.67",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.50",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.65",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.38",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.59",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.43",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "C",
+    "size": 12.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Human–\nMacaque",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Human–\nMarmoset",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Macaque–\nMarmoset",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Krzanowski subspace similarity  S (k = 5)",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.6",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.8",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Unscaled",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.73",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.50",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.71",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.41",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.69",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.48",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "all ",
+    "size": 11.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "p < 10",
+    "size": 11.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Human–\nMacaque",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Human–\nMarmoset",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Macaque–\nMarmoset",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Per-gene standardized",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Pre-rotation S",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Post-rotation S (centroid-optimal)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Permutation null (mean)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   }
+  ]
+ },
+ "Fig3": {
+  "figure": "Fig3",
+  "width_in": 7.2104,
+  "height_in": 3.3011,
+  "tiff": {
+   "dpi": 600,
+   "pixels": [
+    4326,
+    1980
+   ],
+   "bytes": 598868
+  },
+  "text": {
+   "text_objects": 42,
+   "smallest_pt": 8.0,
+   "largest_pt": 11.0,
+   "font_files": [
+    "Arial Bold.ttf",
+    "Arial.ttf"
+   ],
+   "not_arial": [],
+   "outside_8_to_12": [],
+   "mathtext": [],
+   "all_arial": true,
+   "all_8_to_12": true
+  },
+  "text_objects": [
+   {
+    "text": "n = 35",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "p < 10",
+    "size": 11.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−6",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "n = 15",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "p < 10",
+    "size": 11.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "n = 16",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "p < 10",
+    "size": 11.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "n = 15",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "p < 10",
+    "size": 11.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "n = 6",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "p = 0.022",
+    "size": 11.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "n = 22",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "p < 10",
+    "size": 11.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "n = 17",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "p < 10",
+    "size": 11.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "chance (obs/null = 1)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "primary",
+    "size": 8.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "mouse arm replaced",
+    "size": 8.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "human arm replaced",
+    "size": 8.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "both arms replaced",
+    "size": 8.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Primary\n(TS×TMS)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Sun2023\n(10x v3)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "PanSci\n(EasySci)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "CellHint\n(Human)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Andrews\n(liver)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "pan-Census\n(pooled)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "MCA × HCA\n(microwell)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Obs/null ratio",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.6",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.8",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Matched-n primary baseline",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "significant before correction only",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   }
+  ]
+ },
+ "Fig4": {
+  "figure": "Fig4",
+  "width_in": 7.4433,
+  "height_in": 2.9546,
+  "tiff": {
+   "dpi": 600,
+   "pixels": [
+    4465,
+    1772
+   ],
+   "bytes": 588894
+  },
+  "text": {
+   "text_objects": 52,
+   "smallest_pt": 8.0,
+   "largest_pt": 12.0,
+   "font_files": [
+    "Arial Bold.ttf",
+    "Arial.ttf"
+   ],
+   "not_arial": [],
+   "outside_8_to_12": [],
+   "mathtext": [],
+   "all_arial": true,
+   "all_8_to_12": true
+  },
+  "text_objects": [
+   {
+    "text": "median 95% CI width\n= 3 ranks\nall 35 types stable",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "A",
+    "size": 12.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Rank by Procrustes residual",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−10",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "10",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "20",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "30",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "40",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "cell type (ranked)",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Within-atlas precision",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Spearman ρ = −0.40\n95% CI [−0.73, +0.08]\np = 0.080, n = 20",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "B",
+    "size": 12.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "within-atlas 95% CI width",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "6",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "8",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "cross-atlas mean rank shift",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "6",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "8",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "10",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "12",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "14",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Precision vs reproducibility",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "C",
+    "size": 12.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "cells sampled per type",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "50",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "200",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "500",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "2000",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "recovery ρ (true vs estimated)",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.1",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.3",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.5",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.6",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.7",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.8",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Recovery does not rise with sampling",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "median and IQR of 100 replicates",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "ceiling ρ ≈ 0.45",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "signal 3.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "signal 5.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "calibrated signal 3.68",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   }
+  ]
+ },
+ "Fig5": {
+  "figure": "Fig5",
+  "width_in": 7.4352,
+  "height_in": 6.5757,
+  "tiff": {
+   "dpi": 600,
+   "pixels": [
+    4461,
+    3945
+   ],
+   "bytes": 2021798
+  },
+  "text": {
+   "text_objects": 103,
+   "smallest_pt": 8.0,
+   "largest_pt": 12.0,
+   "font_files": [
+    "Arial Bold.ttf",
+    "Arial Italic.ttf",
+    "Arial.ttf"
+   ],
+   "not_arial": [],
+   "outside_8_to_12": [],
+   "mathtext": [],
+   "all_arial": true,
+   "all_8_to_12": true
+  },
+  "text_objects": [
+   {
+    "text": "conserved\n(Q75=0.59)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "divergent\n(Q25=0.10)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "A",
+    "size": 12.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Conservation score C",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−1.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−0.5",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.5",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1.5",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Orthologs",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "200",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "400",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "600",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "800",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "n = 15,940 valid orthologs\nbroad continuum (dip D = 0.007)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "B",
+    "size": 12.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Mean expression (log1p)",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−1",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "3",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Conservation score C",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−0.75",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−0.50",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−0.25",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.00",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.25",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.50",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.75",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1.00",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1.25",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "vs expression\nSpearman ρ = 0.22",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "decile mean",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Specificity (Tau)",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.6",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.8",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−0.75",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−0.50",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−0.25",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.00",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.25",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.50",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.75",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1.00",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1.25",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "vs specificity\nSpearman ρ = 0.06",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "decile mean",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.94",
+    "size": 8.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "73 master TFs vs matched backgrounds",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "p < 10",
+    "size": 10.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−6",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": " vs both",
+    "size": 10.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "C",
+    "size": 12.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "C percentile rank",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.6",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.8",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Density (matched-null medians)",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "6",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "8",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "10",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "12",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "expr-matched null (med 0.54)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "expr+Tau-matched null (med 0.76)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "master TFs (median 0.94)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.80",
+    "size": 8.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "D",
+    "size": 12.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Cross-half agreement of C\n(Spearman ρ between donor halves A and B)",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.6",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.8",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Donor splits",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "5",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "10",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "15",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "20",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "25",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "donor-split median = 0.80 · master TFs recovered in\n200/200 halves",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "donor-split (n=100)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "donor-split median = 0.80",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "cell-sampling ceiling = 0.94",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "shuffle null (95th = 0.015)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "C = per-gene Pearson correlation of the expression profile across the 35 matched cell-type centroids,\nhuman vs mouse (computed independently of the Procrustes axes).",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "italic",
+    "font_file": "Arial Italic.ttf",
+    "mathtext": false
+   }
+  ]
+ },
+ "S1_Fig": {
+  "figure": "S1_Fig",
+  "width_in": 7.3256,
+  "height_in": 8.7325,
+  "text": {
+   "text_objects": 148,
+   "smallest_pt": 8.0,
+   "largest_pt": 12.0,
+   "font_files": [
+    "Arial Bold.ttf",
+    "Arial.ttf"
+   ],
+   "not_arial": [],
+   "outside_8_to_12": [],
+   "mathtext": [],
+   "all_arial": true,
+   "all_8_to_12": true
+  },
+  "text_objects": [
+   {
+    "text": "Observed\n(52.7)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Independent PCA",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "obs/null = 0.473",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "p < 10",
+    "size": 11.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−6",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "n = 1,000,000 iterations",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "A",
+    "size": 12.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Procrustes distance",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "40",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "50",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "60",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "70",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "80",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "90",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "100",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "110",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "120",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "130",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Density",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.000",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.025",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.050",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.075",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.100",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.125",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.150",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.175",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.200",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Hematopoietic\nstem cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Hematopoietic\nprecursor cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Stromal cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Epithelial cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Monocyte",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Basal cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Non-classical\nmonocyte",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Endothelial cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "CD8+ T cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "ρ = 0.915",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "p = 1.4 × 10",
+    "size": 11.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−14",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "B",
+    "size": 12.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Joint-PCA rank",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "10",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "20",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "30",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "40",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Independent-PCA rank",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "5",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "10",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "15",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "20",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "25",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "30",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "35",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "40",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "real data signal\nobs/null = 0.522",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "C",
+    "size": 12.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Signal strength",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "6",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "8",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "10",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "12",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Detection rate (p < 0.05)",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−0.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.6",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.8",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Detection power",
+    "size": 9.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "n = 15 types",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "n = 25 types",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "n = 35 types",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "α = 0.05",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "D",
+    "size": 12.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Signal strength",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "6",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "8",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "10",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "12",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Spearman ρ (planted vs recovered)",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−0.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.6",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.8",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Ranking recovery",
+    "size": 9.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "50 cells/type",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "200 cells/type",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "500 cells/type",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "2000 cells/type",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "real sample size\n(~200 cells/type)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "real replication\nρ ≈ 0.15",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "E",
+    "size": 12.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Cells per type",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "10",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "100",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1,000",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "10,000",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "100,000",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Test-retest Spearman ρ",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−0.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.6",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.8",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Ranking stability",
+    "size": 9.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "α = 0.05 rejection: 4.8%\n(expected: 5.0%)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "F",
+    "size": 12.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Expected quantile (uniform)",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−0.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.6",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.8",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Observed p-value",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−0.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.6",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.8",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Null calibration",
+    "size": 9.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Ideal (uniform)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   }
+  ]
+ },
+ "S2_Fig": {
+  "figure": "S2_Fig",
+  "width_in": 7.4055,
+  "height_in": 16.3352,
+  "text": {
+   "text_objects": 247,
+   "smallest_pt": 8.0,
+   "largest_pt": 12.0,
+   "font_files": [
+    "Arial Bold.ttf",
+    "Arial Italic.ttf",
+    "Arial.ttf"
+   ],
+   "not_arial": [],
+   "outside_8_to_12": [],
+   "mathtext": [],
+   "all_arial": true,
+   "all_8_to_12": true
+  },
+  "text_objects": [
+   {
+    "text": "k=33 baseline",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "A",
+    "size": 12.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "PCA components (k)",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "10",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "20",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "30",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "40",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "50",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "60",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "ρ vs k=33 ranking",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.7",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.8",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.9",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1.1",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "B",
+    "size": 12.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "PCA components (k)",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "10",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "20",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "30",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "40",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "50",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "60",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Obs/null ratio",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.6",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.8",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Stromal\ncell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "HSC",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "T cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Neutrophil",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "MSC (adipose)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Plasma cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "CD4+ T cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "B cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Luminal epi. (mammary)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Goblet cell (LI)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Enterocyte (LI)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Monocyte",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "NKT cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Adventitial cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Granulocyte",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Fibroblast",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Hepatocyte",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "NC monocyte",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "ρ = 0.754",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "p = 1.75 × 10",
+    "size": 11.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−7",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Colors as in Fig. 3A",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "italic",
+    "font_file": "Arial Italic.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "C",
+    "size": 12.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Full ranking",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−5",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "5",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "10",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "15",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "20",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "25",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "30",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "35",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "40",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "10x-only ranking",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−5",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "5",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "10",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "15",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "20",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "25",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "30",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "35",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "40",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "45",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "ρ = 0.137\np = 0.433",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Colors as in Fig. 3A",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "italic",
+    "font_file": "Arial Italic.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "D",
+    "size": 12.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Smart-seq2 fraction (%)",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−20",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "20",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "40",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "60",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "80",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "100",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "120",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "|Rank change|",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−5",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "5",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "10",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "15",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "20",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "25",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "30",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "35",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "random",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Within-species: 17/24 pairs (71%)\nmore coherent than cross-species\n(see Methods,\n Expanded negative controls)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "E",
+    "size": 12.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Permutation\nnull\nn=500",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Within-species\ntissue pairs\nn=24",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Cross-species\n(primary)\nn=1",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Self-comparison\n(random split)\nn=50",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Procrustes distance / null median\n(lower = more coherent)",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−0.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.6",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.8",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Within-species negative control: coherence hierarchy",
+    "size": 9.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "obs/null = 0.554",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "p < 10",
+    "size": 10.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": " ***",
+    "size": 10.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "F",
+    "size": 12.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Procrustes distance",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "30",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "40",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "50",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "60",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "70",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "80",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Density",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.1",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.3",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Sun et al. 2023 (n = 15)",
+    "size": 8.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "obs/null = 0.552",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "p < 10",
+    "size": 10.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": " ***",
+    "size": 10.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Procrustes distance",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "30",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "40",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "50",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "60",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "70",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "80",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Density",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.1",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.3",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "PanSci (n = 16)",
+    "size": 8.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "obs/null = 0.448",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "p < 10",
+    "size": 10.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": " ***",
+    "size": 10.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Procrustes distance",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "20",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "30",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "40",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "50",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "60",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "70",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "80",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Density",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.1",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.3",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "CellHint (n = 15)",
+    "size": 8.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "null median\n71.8",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "null draws of the\ncorrected run not stored",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "italic",
+    "font_file": "Arial Italic.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "obs/null = 0.812",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "p < 10",
+    "size": 10.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": " ***",
+    "size": 10.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Procrustes distance",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "55",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "60",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "65",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "70",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "75",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "80",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "pan-Census (n = 22)",
+    "size": 8.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "obs/null = 0.656",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "p = 0.022 *",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Procrustes distance",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "10",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "15",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "20",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "25",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "30",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Density",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.1",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.3",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Andrews et al. (n = 6)",
+    "size": 8.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "obs/null = 0.733",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "p < 10",
+    "size": 10.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": " ***",
+    "size": 10.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Procrustes distance",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "40",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "45",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "50",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "55",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "60",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "65",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Density",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.1",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.3",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "MCA × HCA (n = 17)",
+    "size": 8.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "obs/null = 0.275",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "p = 0.0014 **",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Procrustes distance",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "10",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "20",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "30",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "40",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "50",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Density",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.1",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.3",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "HCA × Tabula Sapiens\n(within-human diagnostic) (n = 6)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "significant before correction only",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Within-human diagnostic (dashed frame)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.6",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.8",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "paired",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "italic",
+    "font_file": "Arial Italic.ttf",
+    "mathtext": false
+   }
+  ]
+ },
+ "S3_Fig": {
+  "figure": "S3_Fig",
+  "width_in": 7.3877,
+  "height_in": 7.0624,
+  "text": {
+   "text_objects": 94,
+   "smallest_pt": 8.0,
+   "largest_pt": 12.0,
+   "font_files": [
+    "Arial Bold.ttf",
+    "Arial.ttf"
+   ],
+   "not_arial": [],
+   "outside_8_to_12": [],
+   "mathtext": [],
+   "all_arial": true,
+   "all_8_to_12": true
+  },
+  "text_objects": [
+   {
+    "text": "divergent\n(high residual)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "conserved\n(low residual)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "A",
+    "size": 12.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Residual magnitude rank\n(1 = most diverged, 35 = most conserved)",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "10",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "20",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "30",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "40",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Stromal cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Epithelial cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Hematopoietic precursor cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Hematopoietic stem cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Acinar cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Basal cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "T cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Fibroblast (cardiac)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Myeloid leukocyte",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Neutrophil",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Mesenchymal stem cell (adipose)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Plasma cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Mesenchymal stem cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "CD4+ T cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Macrophage",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "B cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Classical monocyte",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Luminal epithelial cell (mammary)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Goblet cell (large intestine)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Enterocyte (large intestine)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Myeloid dendritic cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "NK cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Monocyte",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Intermediate monocyte",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "NK T cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Adventitial cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Granulocyte",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Fibroblast",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Urothelial cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Ductal cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Smooth muscle",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Hepatocyte",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Endothelial cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Non-classical monocyte",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "CD8+ T cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Bootstrap 95% CI on per-type\ndivergence rankings\n(n = 1000, full pipeline)",
+    "size": 9.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Stability category",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Stable divergent",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Stable conserved",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Stable intermediate",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "B cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "CD4+ T cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "CD8+ T cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "T cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Endothelial cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Epithelial cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Fibroblast",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Granulocyte",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Hepatocyte",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Macrophage",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "NKT cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "MSC",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Monocyte",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Myeloid DC",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Myeloid leukocyte",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "NK cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Neutrophil",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Plasma cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Smooth muscle",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Stromal cell",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "ρ = −0.401, p = 0.080\nn = 20",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "B",
+    "size": 12.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Bootstrap CI width (within-atlas stability)",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "6",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "8",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "10",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Mean cross-atlas rank shift",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "6",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "8",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "10",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "12",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "14",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Bootstrap stability vs cross-atlas consistency",
+    "size": 9.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Stability category",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Stable divergent",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Stable intermediate",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Stable conserved",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   }
+  ]
+ },
+ "S4_Fig": {
+  "figure": "S4_Fig",
+  "width_in": 4.916,
+  "height_in": 3.9245,
+  "text": {
+   "text_objects": 15,
+   "smallest_pt": 8.0,
+   "largest_pt": 9.0,
+   "font_files": [
+    "Arial Bold.ttf",
+    "Arial Italic.ttf",
+    "Arial.ttf"
+   ],
+   "not_arial": [],
+   "outside_8_to_12": [],
+   "mathtext": [],
+   "all_arial": true,
+   "all_8_to_12": true
+  },
+  "text_objects": [
+   {
+    "text": "permutation null\n(obs/null = 1.0)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "obs/null = 0.317\np = 0.0028",
+    "size": 8.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "obs/null = 0.607\np = 0.0083",
+    "size": 8.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1.92-fold",
+    "size": 8.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Protocol-confounded (different atlases);\nsee S1 Text for the protocol-controlled donor-split result",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "italic",
+    "font_file": "Arial Italic.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Human × Mouse\n(6-type matched scale)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Human × Human\n(6-type within-species)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "obs/null ratio",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.6",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.8",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   }
+  ]
+ },
+ "S5_Fig": {
+  "figure": "S5_Fig",
+  "width_in": 7.3477,
+  "height_in": 3.7708,
+  "text": {
+   "text_objects": 55,
+   "smallest_pt": 8.0,
+   "largest_pt": 12.0,
+   "font_files": [
+    "Arial Bold.ttf",
+    "Arial.ttf"
+   ],
+   "not_arial": [],
+   "outside_8_to_12": [],
+   "mathtext": [],
+   "all_arial": true,
+   "all_8_to_12": true
+  },
+  "text_objects": [
+   {
+    "text": "A",
+    "size": 12.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "cluster granularity K (marker-similarity groups)",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "3",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "5",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "6",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "7",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "8",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "9",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "10",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "11",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "12",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "13",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "14",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "15",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "16",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "17",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "18",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "19",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "20",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "obs/null (lower = stronger)",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.5",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.6",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.7",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.8",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.9",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1.1",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Coherence vs marker-similarity-null granularity",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Ward linkage",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Correlation linkage",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "filled: p < 0.05",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "open: p ≥ 0.05",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "K = 1: unrestricted (0.522)",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "B",
+    "size": 12.0,
+    "weight": "bold",
+    "style": "normal",
+    "font_file": "Arial Bold.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "marker-distinctness\n(mean dist. to other types)",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "20",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "25",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "30",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "35",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "40",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "45",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Procrustes residual (per type)",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "6",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "8",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "10",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "12",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "14",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "16",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "18",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Per-type residual vs\nmarker-distinctness\nSpearman ρ = −0.136, p = 0.44, n = 35",
+    "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   }
+  ]
+ }
+}

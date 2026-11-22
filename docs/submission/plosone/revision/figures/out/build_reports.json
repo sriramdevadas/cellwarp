@@ -1,0 +1,27 @@
+{
+ "S2 Fig F, panels without a histogram": {
+  "pan-Census": "the null draws of the corrected run were not stored and are not on disk; no histogram"
+ },
+ "S5 Fig A, K = 15 against T67 and T70": {
+  "T67": {
+   "linkage": "ward",
+   "rv2_obs_null": 0.9630918055960714,
+   "rv2_p": 0.08586914130858692,
+   "row_file_obs_null": 0.9630918055960713,
+   "row_file_p": 0.08586914130858692,
+   "obs_null_equal_at_3_decimals": true,
+   "p_equal_at_2_significant_digits": true,
+   "equal_exactly": false
+  },
+  "T70": {
+   "linkage": "correlation",
+   "rv2_obs_null": 0.9017224887218975,
+   "rv2_p": 0.0005599944000559995,
+   "row_file_obs_null": 0.9017224887218975,
+   "row_file_p": 0.0005599944000559995,
+   "obs_null_equal_at_3_decimals": true,
+   "p_equal_at_2_significant_digits": true,
+   "equal_exactly": true
+  }
+ }
+}

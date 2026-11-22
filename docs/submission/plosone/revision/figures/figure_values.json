@@ -1,0 +1,6051 @@
+{
+ "what": "Every value that a revised figure draws or prints, with the file and the field it was read from when the figure was built (engineer brief 9).",
+ "how_to_read": {
+  "as_drawn": "the text printed in the figure; '(drawn, not printed)' for a height, a position or a series; an exponent is written 10^-4 here and is raised in the figure",
+  "file, field": "the result file and the field; 'path' is the same field in a form a script can follow (a key, a list index, a dict that picks the one matching element, or '*' for all)",
+  "value_read": "the value in the file; for a series or an array, its number, extremes, median and the sha256 of its values as float64",
+  "format": "how as_drawn follows from value_read (see FORMATS in src/revfig_common.py)",
+  "inventory_row": "the row of s13_inventory_closed.csv, with the file and field that row names"
+ },
+ "checked_by": "docs/submission/plosone/revision/figures/src/check_figures.py",
+ "n_entries": 322,
+ "entries": [
+  {
+   "figure": "Fig 1",
+   "panel": "A",
+   "what": "number of cell types (box 2)",
+   "as_drawn": "35",
+   "file": "analysis/permutation_1M/results_1M.json",
+   "field": "n_cell_types",
+   "value_read": 35,
+   "kind": "json",
+   "path": [
+    "n_cell_types"
+   ],
+   "format": "int"
+  },
+  {
+   "figure": "Fig 1",
+   "panel": "A",
+   "what": "number of species (box 2)",
+   "as_drawn": "2",
+   "file": "output/phase2/scaled_35types",
+   "field": "number of files centroids_*_35.csv",
+   "value_read": 2,
+   "kind": "file_count",
+   "format": "int",
+   "pattern": "centroids_*_35.csv",
+   "files": [
+    "centroids_human_35.csv",
+    "centroids_mouse_35.csv"
+   ]
+  },
+  {
+   "figure": "Fig 1",
+   "panel": "A",
+   "what": "number of joint-PCA components (box 3)",
+   "as_drawn": "33",
+   "file": "analysis/permutation_1M/results_1M.json",
+   "field": "n_pca_components",
+   "value_read": 33,
+   "kind": "json",
+   "path": [
+    "n_pca_components"
+   ],
+   "format": "int"
+  },
+  {
+   "figure": "Fig 1",
+   "panel": "A",
+   "what": "variance retained by the joint PCA (box 3)",
+   "as_drawn": "95.2%",
+   "file": "output/phase2/scaled_35types/procrustes_results_35.json",
+   "field": "pca.cumulative_variance_explained",
+   "value_read": 0.9518457117527079,
+   "kind": "json",
+   "path": [
+    "pca",
+    "cumulative_variance_explained"
+   ],
+   "format": "pct1"
+  },
+  {
+   "figure": "Fig 1",
+   "panel": "A",
+   "what": "p of the primary permutation test (line under the boxes)",
+   "as_drawn": "p < 10^-6",
+   "file": "analysis/permutation_1M/results_1M.json",
+   "field": "p_value",
+   "value_read": 9.99999000001e-07,
+   "kind": "json",
+   "path": [
+    "p_value"
+   ],
+   "format": "p_floor",
+   "inventory_row": "T01",
+   "inventory_source_file": "analysis/permutation_1M/results_1M.json",
+   "inventory_source_field": "p_value"
+  },
+  {
+   "figure": "Fig 1",
+   "panel": "A",
+   "what": "number of permutations (line under the boxes)",
+   "as_drawn": "1M",
+   "file": "analysis/permutation_1M/results_1M.json",
+   "field": "n_permutations",
+   "value_read": 1000000,
+   "kind": "json",
+   "path": [
+    "n_permutations"
+   ],
+   "format": "millions"
+  },
+  {
+   "figure": "Fig 1",
+   "panel": "B",
+   "what": "null distribution of the primary permutation test (histogram, 120 bins)",
+   "as_drawn": "(drawn as a histogram)",
+   "file": "analysis/permutation_1M/null_distribution_1M.npy",
+   "field": "(the whole array)",
+   "value_read": {
+    "n": 1000000,
+    "sha256_of_float64_bytes": "57e6f6fd5f811c7dad03414a90da1b87b10579333b22b7be4b1a12304a3ecc1d",
+    "minimum": 98.88352329331659,
+    "maximum": 124.59131814124632,
+    "median": 117.09113458085918
+   },
+   "kind": "npy",
+   "inventory_row": "T01",
+   "inventory_source_file": "analysis/permutation_1M/results_1M.json",
+   "inventory_source_field": "p_value"
+  },
+  {
+   "figure": "Fig 1",
+   "panel": "B",
+   "what": "observed Procrustes distance (vertical line and its label)",
+   "as_drawn": "61.15",
+   "file": "analysis/permutation_1M/results_1M.json",
+   "field": "observed_procrustes_distance",
+   "value_read": 61.15299531597359,
+   "kind": "json",
+   "path": [
+    "observed_procrustes_distance"
+   ],
+   "format": "f2",
+   "inventory_row": "T01",
+   "inventory_source_file": "analysis/permutation_1M/results_1M.json",
+   "inventory_source_field": "p_value"
+  },
+  {
+   "figure": "Fig 1",
+   "panel": "B",
+   "what": "obs/null of the primary test",
+   "as_drawn": "0.522",
+   "file": "analysis/permutation_1M/results_1M.json",
+   "field": "obs_null_ratio",
+   "value_read": 0.5222683641667457,
+   "kind": "json",
+   "path": [
+    "obs_null_ratio"
+   ],
+   "format": "trunc3",
+   "inventory_row": "T01",
+   "inventory_source_file": "analysis/permutation_1M/results_1M.json",
+   "inventory_source_field": "p_value"
+  },
+  {
+   "figure": "Fig 1",
+   "panel": "B",
+   "what": "p of the primary permutation test",
+   "as_drawn": "p < 10^-6",
+   "file": "analysis/permutation_1M/results_1M.json",
+   "field": "p_value",
+   "value_read": 9.99999000001e-07,
+   "kind": "json",
+   "path": [
+    "p_value"
+   ],
+   "format": "p_floor",
+   "inventory_row": "T01",
+   "inventory_source_file": "analysis/permutation_1M/results_1M.json",
+   "inventory_source_field": "p_value"
+  },
+  {
+   "figure": "Fig 1",
+   "panel": "B",
+   "what": "number of permutations",
+   "as_drawn": "1,000,000",
+   "file": "analysis/permutation_1M/results_1M.json",
+   "field": "n_permutations",
+   "value_read": 1000000,
+   "kind": "json",
+   "path": [
+    "n_permutations"
+   ],
+   "format": "comma",
+   "inventory_row": "T01",
+   "inventory_source_file": "analysis/permutation_1M/results_1M.json",
+   "inventory_source_field": "p_value"
+  },
+  {
+   "figure": "Fig 1",
+   "panel": "C",
+   "what": "global null of the 10,000-permutation run (grey histogram, 80 bins)",
+   "as_drawn": "(drawn as a histogram)",
+   "file": "output/phase2/scaled_35types/null_distribution_35.npy",
+   "field": "(the whole array)",
+   "value_read": {
+    "n": 10000,
+    "sha256_of_float64_bytes": "023c7331979cb89e9168a6f720921615eebb8e7fd1ee525139e462972a928025",
+    "minimum": 105.76825924509055,
+    "maximum": 123.0221260671448,
+    "median": 117.10549426602002
+   },
+   "kind": "npy"
+  },
+  {
+   "figure": "Fig 1",
+   "panel": "C",
+   "what": "within-lineage null (orange histogram, 80 bins)",
+   "as_drawn": "(drawn as a histogram)",
+   "file": "output/validation/lineage_stratified/null_distribution_stratified.npy",
+   "field": "(the whole array)",
+   "value_read": {
+    "n": 10000,
+    "sha256_of_float64_bytes": "1f1e301034cca1cfecdb098619d2e28d9b00b91bbf811dd1e44bb17b6bbc5fe7",
+    "minimum": 79.87757352517133,
+    "maximum": 99.87817587438015,
+    "median": 91.50913574720377
+   },
+   "kind": "npy",
+   "inventory_row": "T02",
+   "inventory_source_file": "output/validation/lineage_stratified/lineage_stratified_results.json",
+   "inventory_source_field": "stratified_null.p_value"
+  },
+  {
+   "figure": "Fig 1",
+   "panel": "C",
+   "what": "observed Procrustes distance (vertical line and its label)",
+   "as_drawn": "61.15",
+   "file": "output/validation/lineage_stratified/lineage_stratified_results.json",
+   "field": "observed_procrustes_distance",
+   "value_read": 61.15299531597359,
+   "kind": "json",
+   "path": [
+    "observed_procrustes_distance"
+   ],
+   "format": "f2",
+   "inventory_row": "T02",
+   "inventory_source_file": "output/validation/lineage_stratified/lineage_stratified_results.json",
+   "inventory_source_field": "stratified_null.p_value"
+  },
+  {
+   "figure": "Fig 1",
+   "panel": "C",
+   "what": "obs/null against the within-lineage null",
+   "as_drawn": "0.668",
+   "file": "output/validation/lineage_stratified/lineage_stratified_results.json",
+   "field": "stratified_null.obs_null_ratio",
+   "value_read": 0.6682720235158841,
+   "kind": "json",
+   "path": [
+    "stratified_null",
+    "obs_null_ratio"
+   ],
+   "format": "f3",
+   "inventory_row": "T02",
+   "inventory_source_file": "output/validation/lineage_stratified/lineage_stratified_results.json",
+   "inventory_source_field": "stratified_null.p_value"
+  },
+  {
+   "figure": "Fig 1",
+   "panel": "C",
+   "what": "p against the within-lineage null",
+   "as_drawn": "p < 10^-4",
+   "file": "output/validation/lineage_stratified/lineage_stratified_results.json",
+   "field": "stratified_null.p_value",
+   "value_read": 9.999000099990002e-05,
+   "kind": "json",
+   "path": [
+    "stratified_null",
+    "p_value"
+   ],
+   "format": "p_floor",
+   "inventory_row": "T02",
+   "inventory_source_file": "output/validation/lineage_stratified/lineage_stratified_results.json",
+   "inventory_source_field": "stratified_null.p_value"
+  },
+  {
+   "figure": "Fig 1",
+   "panel": "C",
+   "what": "number of permutations of the within-lineage test (decides whether the p is printed as a bound)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/validation/lineage_stratified/lineage_stratified_results.json",
+   "field": "n_permutations",
+   "value_read": 10000,
+   "kind": "json",
+   "path": [
+    "n_permutations"
+   ],
+   "inventory_row": "T02",
+   "inventory_source_file": "output/validation/lineage_stratified/lineage_stratified_results.json",
+   "inventory_source_field": "stratified_null.p_value"
+  },
+  {
+   "figure": "Fig 1",
+   "panel": "C",
+   "what": "obs/null against the global null of the same run",
+   "as_drawn": "0.522",
+   "file": "output/validation/lineage_stratified/lineage_stratified_results.json",
+   "field": "global_null.obs_null_ratio",
+   "value_read": 0.5222043226858066,
+   "kind": "json",
+   "path": [
+    "global_null",
+    "obs_null_ratio"
+   ],
+   "format": "trunc3"
+  },
+  {
+   "figure": "Fig 1",
+   "panel": "D",
+   "what": "null draws of the corrected run (histogram, 40 bins)",
+   "as_drawn": "(drawn as a histogram)",
+   "file": "analysis/redteam/revision/rv11_mouse_lemur_null_draws.npy",
+   "field": "(the whole array)",
+   "value_read": {
+    "n": 10000,
+    "sha256_of_float64_bytes": "00cbddbabf5cb19f61ce38152efa716b6bbc4f42eee45369417937a625f1b188",
+    "minimum": 47.31733447584752,
+    "maximum": 69.36665706354796,
+    "median": 61.97638620589332
+   },
+   "kind": "npy",
+   "inventory_row": "T13",
+   "inventory_source_file": "analysis/redteam/revision/rv11_mouse_lemur_rebuild.json",
+   "inventory_source_field": "corrected.p_value",
+   "note": "stored by rv11_mouse_lemur_null_draws.py (brief 9, repeat 1)"
+  },
+  {
+   "figure": "Fig 1",
+   "panel": "D",
+   "what": "observed Procrustes distance (red line and its label)",
+   "as_drawn": "21.3",
+   "file": "analysis/redteam/revision/rv11_mouse_lemur_rebuild.json",
+   "field": "corrected.distance",
+   "value_read": 21.34944411312249,
+   "kind": "json",
+   "path": [
+    "corrected",
+    "distance"
+   ],
+   "format": "f1",
+   "inventory_row": "T13",
+   "inventory_source_file": "analysis/redteam/revision/rv11_mouse_lemur_rebuild.json",
+   "inventory_source_field": "corrected.p_value"
+  },
+  {
+   "figure": "Fig 1",
+   "panel": "D",
+   "what": "obs/null",
+   "as_drawn": "0.34",
+   "file": "analysis/redteam/revision/rv11_mouse_lemur_rebuild.json",
+   "field": "corrected.obs_null_ratio",
+   "value_read": 0.344477072964483,
+   "kind": "json",
+   "path": [
+    "corrected",
+    "obs_null_ratio"
+   ],
+   "format": "f2",
+   "inventory_row": "T13",
+   "inventory_source_file": "analysis/redteam/revision/rv11_mouse_lemur_rebuild.json",
+   "inventory_source_field": "corrected.p_value"
+  },
+  {
+   "figure": "Fig 1",
+   "panel": "D",
+   "what": "p of the permutation test",
+   "as_drawn": "p < 10^-4",
+   "file": "analysis/redteam/revision/rv11_mouse_lemur_rebuild.json",
+   "field": "corrected.p_value",
+   "value_read": 9.999000099990002e-05,
+   "kind": "json",
+   "path": [
+    "corrected",
+    "p_value"
+   ],
+   "format": "p_floor",
+   "inventory_row": "T13",
+   "inventory_source_file": "analysis/redteam/revision/rv11_mouse_lemur_rebuild.json",
+   "inventory_source_field": "corrected.p_value"
+  },
+  {
+   "figure": "Fig 1",
+   "panel": "D",
+   "what": "number of permutations (decides whether the p is printed as a bound)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/rv11_mouse_lemur_rebuild.json",
+   "field": "corrected.n_permutations",
+   "value_read": 10000,
+   "kind": "json",
+   "path": [
+    "corrected",
+    "n_permutations"
+   ],
+   "inventory_row": "T13",
+   "inventory_source_file": "analysis/redteam/revision/rv11_mouse_lemur_rebuild.json",
+   "inventory_source_field": "corrected.p_value"
+  },
+  {
+   "figure": "Fig 1",
+   "panel": "D",
+   "what": "number of matched cell types",
+   "as_drawn": "15",
+   "file": "analysis/redteam/revision/rv11_mouse_lemur_rebuild.json",
+   "field": "corrected.n_types",
+   "value_read": 15,
+   "kind": "json",
+   "path": [
+    "corrected",
+    "n_types"
+   ],
+   "format": "int",
+   "inventory_row": "T13",
+   "inventory_source_file": "analysis/redteam/revision/rv11_mouse_lemur_rebuild.json",
+   "inventory_source_field": "corrected.p_value"
+  },
+  {
+   "figure": "Fig 1",
+   "panel": "D",
+   "what": "median of the null (dashed line and its label)",
+   "as_drawn": "62.0",
+   "file": "analysis/redteam/revision/rv11_mouse_lemur_rebuild.json",
+   "field": "corrected.null_median",
+   "value_read": 61.97638620589332,
+   "kind": "json",
+   "path": [
+    "corrected",
+    "null_median"
+   ],
+   "format": "f1",
+   "inventory_row": "T13",
+   "inventory_source_file": "analysis/redteam/revision/rv11_mouse_lemur_rebuild.json",
+   "inventory_source_field": "corrected.p_value"
+  },
+  {
+   "figure": "Fig 1",
+   "panel": "D",
+   "what": "divergence time in the title, in million years",
+   "as_drawn": "75",
+   "file": "analysis/mouse_lemur/procrustes_results.json",
+   "field": "divergence_mya",
+   "value_read": 75,
+   "kind": "json",
+   "path": [
+    "divergence_mya"
+   ],
+   "format": "int",
+   "note": "the deposited file; the corrected result file does not hold the divergence time"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "A",
+   "what": "S before rotation, 35 types at k = 1, 3, 5 (the cells of the heat map)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/mechanistic/ellipsoid_alignment/35type_alignment_scores.csv",
+   "field": "S_pre (the column)",
+   "value_read": {
+    "n": 105,
+    "sha256_of_float64_bytes": "03f92b356543a2e028b75f66b65a3456126e9d8f342abb4540fc10ffc4431d47",
+    "minimum": 0.0004108613718548,
+    "maximum": 0.6459452252812852,
+    "median": 0.3368424308970235
+   },
+   "kind": "csv_column",
+   "column": "S_pre",
+   "where": null
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "A",
+   "what": "the values of k (column labels)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/mechanistic/ellipsoid_alignment/35type_alignment_scores.csv",
+   "field": "k (the column)",
+   "value_read": {
+    "n": 105,
+    "sha256_of_float64_bytes": "e7d76f7bea1d3ad2610a55c6a05f6c61a8c700ce1e46ed2c533592001a12aa16",
+    "minimum": 1.0,
+    "maximum": 5.0,
+    "median": 3.0
+   },
+   "kind": "csv_column",
+   "column": "k",
+   "where": null
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "B",
+   "what": "mean S before rotation, k=1 (bar and its label)",
+   "as_drawn": "0.129",
+   "file": "output/mechanistic/ellipsoid_alignment/permutation_results.json",
+   "field": "35type.label_shuffle_pre.k=1.observed",
+   "value_read": 0.12907738313787795,
+   "kind": "json",
+   "path": [
+    "35type",
+    "label_shuffle_pre",
+    "k=1",
+    "observed"
+   ],
+   "format": "f3",
+   "inventory_row": "T71",
+   "inventory_source_file": "output/mechanistic/ellipsoid_alignment/permutation_results.json",
+   "inventory_source_field": "35type.label_shuffle_pre.k=1.p_value"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "B",
+   "what": "mean of the label-shuffle null before rotation, k=1 (segment)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/mechanistic/ellipsoid_alignment/permutation_results.json",
+   "field": "35type.label_shuffle_pre.k=1.null_mean",
+   "value_read": 0.11924602735241005,
+   "kind": "json",
+   "path": [
+    "35type",
+    "label_shuffle_pre",
+    "k=1",
+    "null_mean"
+   ],
+   "inventory_row": "T71",
+   "inventory_source_file": "output/mechanistic/ellipsoid_alignment/permutation_results.json",
+   "inventory_source_field": "35type.label_shuffle_pre.k=1.p_value"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "B",
+   "what": "p before rotation, k=1",
+   "as_drawn": "p = 0.221",
+   "file": "output/mechanistic/ellipsoid_alignment/permutation_results.json",
+   "field": "35type.label_shuffle_pre.k=1.p_value",
+   "value_read": 0.2211778822117788,
+   "kind": "json",
+   "path": [
+    "35type",
+    "label_shuffle_pre",
+    "k=1",
+    "p_value"
+   ],
+   "format": "p3f",
+   "inventory_row": "T71",
+   "inventory_source_file": "output/mechanistic/ellipsoid_alignment/permutation_results.json",
+   "inventory_source_field": "35type.label_shuffle_pre.k=1.p_value"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "B",
+   "what": "mean S before rotation, k=3 (bar and its label)",
+   "as_drawn": "0.385",
+   "file": "output/mechanistic/ellipsoid_alignment/permutation_results.json",
+   "field": "35type.label_shuffle_pre.k=3.observed",
+   "value_read": 0.3850242409282529,
+   "kind": "json",
+   "path": [
+    "35type",
+    "label_shuffle_pre",
+    "k=3",
+    "observed"
+   ],
+   "format": "f3",
+   "inventory_row": "T72",
+   "inventory_source_file": "output/mechanistic/ellipsoid_alignment/permutation_results.json",
+   "inventory_source_field": "35type.label_shuffle_pre.k=3.p_value"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "B",
+   "what": "mean of the label-shuffle null before rotation, k=3 (segment)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/mechanistic/ellipsoid_alignment/permutation_results.json",
+   "field": "35type.label_shuffle_pre.k=3.null_mean",
+   "value_read": 0.30121762081348996,
+   "kind": "json",
+   "path": [
+    "35type",
+    "label_shuffle_pre",
+    "k=3",
+    "null_mean"
+   ],
+   "inventory_row": "T72",
+   "inventory_source_file": "output/mechanistic/ellipsoid_alignment/permutation_results.json",
+   "inventory_source_field": "35type.label_shuffle_pre.k=3.p_value"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "B",
+   "what": "p before rotation, k=3",
+   "as_drawn": "p < 10^-4",
+   "file": "output/mechanistic/ellipsoid_alignment/permutation_results.json",
+   "field": "35type.label_shuffle_pre.k=3.p_value",
+   "value_read": 9.999000099990002e-05,
+   "kind": "json",
+   "path": [
+    "35type",
+    "label_shuffle_pre",
+    "k=3",
+    "p_value"
+   ],
+   "format": "p_floor",
+   "inventory_row": "T72",
+   "inventory_source_file": "output/mechanistic/ellipsoid_alignment/permutation_results.json",
+   "inventory_source_field": "35type.label_shuffle_pre.k=3.p_value",
+   "note": "printed as the bound it is: the inventory row gives it as a permutation floor"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "B",
+   "what": "mean S before rotation, k=5 (bar and its label)",
+   "as_drawn": "0.483",
+   "file": "output/mechanistic/ellipsoid_alignment/permutation_results.json",
+   "field": "35type.label_shuffle_pre.k=5.observed",
+   "value_read": 0.4825871668313523,
+   "kind": "json",
+   "path": [
+    "35type",
+    "label_shuffle_pre",
+    "k=5",
+    "observed"
+   ],
+   "format": "f3",
+   "inventory_row": "T73",
+   "inventory_source_file": "output/mechanistic/ellipsoid_alignment/permutation_results.json",
+   "inventory_source_field": "35type.label_shuffle_pre.k=5.p_value"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "B",
+   "what": "mean of the label-shuffle null before rotation, k=5 (segment)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/mechanistic/ellipsoid_alignment/permutation_results.json",
+   "field": "35type.label_shuffle_pre.k=5.null_mean",
+   "value_read": 0.3748789316092112,
+   "kind": "json",
+   "path": [
+    "35type",
+    "label_shuffle_pre",
+    "k=5",
+    "null_mean"
+   ],
+   "inventory_row": "T73",
+   "inventory_source_file": "output/mechanistic/ellipsoid_alignment/permutation_results.json",
+   "inventory_source_field": "35type.label_shuffle_pre.k=5.p_value"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "B",
+   "what": "p before rotation, k=5",
+   "as_drawn": "p < 10^-4",
+   "file": "output/mechanistic/ellipsoid_alignment/permutation_results.json",
+   "field": "35type.label_shuffle_pre.k=5.p_value",
+   "value_read": 9.999000099990002e-05,
+   "kind": "json",
+   "path": [
+    "35type",
+    "label_shuffle_pre",
+    "k=5",
+    "p_value"
+   ],
+   "format": "p_floor",
+   "inventory_row": "T73",
+   "inventory_source_file": "output/mechanistic/ellipsoid_alignment/permutation_results.json",
+   "inventory_source_field": "35type.label_shuffle_pre.k=5.p_value",
+   "note": "printed as the bound it is: the inventory row gives it as a permutation floor"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "B",
+   "what": "mean S after rotation, k=1 (bar and its label)",
+   "as_drawn": "0.026",
+   "file": "output/mechanistic/ellipsoid_alignment/permutation_results.json",
+   "field": "35type.label_shuffle_post.k=1.observed",
+   "value_read": 0.025610562861251913,
+   "kind": "json",
+   "path": [
+    "35type",
+    "label_shuffle_post",
+    "k=1",
+    "observed"
+   ],
+   "format": "f3",
+   "inventory_row": "T74",
+   "inventory_source_file": "output/mechanistic/ellipsoid_alignment/permutation_results.json",
+   "inventory_source_field": "35type.label_shuffle_post.k=1.p_value"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "B",
+   "what": "mean of the label-shuffle null after rotation, k=1 (segment)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/mechanistic/ellipsoid_alignment/permutation_results.json",
+   "field": "35type.label_shuffle_post.k=1.null_mean",
+   "value_read": 0.029634032242305135,
+   "kind": "json",
+   "path": [
+    "35type",
+    "label_shuffle_post",
+    "k=1",
+    "null_mean"
+   ],
+   "inventory_row": "T74",
+   "inventory_source_file": "output/mechanistic/ellipsoid_alignment/permutation_results.json",
+   "inventory_source_field": "35type.label_shuffle_post.k=1.p_value"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "B",
+   "what": "p after rotation, k=1",
+   "as_drawn": "p = 0.765",
+   "file": "output/mechanistic/ellipsoid_alignment/permutation_results.json",
+   "field": "35type.label_shuffle_post.k=1.p_value",
+   "value_read": 0.7651234876512348,
+   "kind": "json",
+   "path": [
+    "35type",
+    "label_shuffle_post",
+    "k=1",
+    "p_value"
+   ],
+   "format": "p3f",
+   "inventory_row": "T74",
+   "inventory_source_file": "output/mechanistic/ellipsoid_alignment/permutation_results.json",
+   "inventory_source_field": "35type.label_shuffle_post.k=1.p_value"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "B",
+   "what": "mean S after rotation, k=3 (bar and its label)",
+   "as_drawn": "0.167",
+   "file": "output/mechanistic/ellipsoid_alignment/permutation_results.json",
+   "field": "35type.label_shuffle_post.k=3.observed",
+   "value_read": 0.1671407320000625,
+   "kind": "json",
+   "path": [
+    "35type",
+    "label_shuffle_post",
+    "k=3",
+    "observed"
+   ],
+   "format": "f3",
+   "inventory_row": "T75",
+   "inventory_source_file": "output/mechanistic/ellipsoid_alignment/permutation_results.json",
+   "inventory_source_field": "35type.label_shuffle_post.k=3.p_value"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "B",
+   "what": "mean of the label-shuffle null after rotation, k=3 (segment)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/mechanistic/ellipsoid_alignment/permutation_results.json",
+   "field": "35type.label_shuffle_post.k=3.null_mean",
+   "value_read": 0.14184674710190026,
+   "kind": "json",
+   "path": [
+    "35type",
+    "label_shuffle_post",
+    "k=3",
+    "null_mean"
+   ],
+   "inventory_row": "T75",
+   "inventory_source_file": "output/mechanistic/ellipsoid_alignment/permutation_results.json",
+   "inventory_source_field": "35type.label_shuffle_post.k=3.p_value"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "B",
+   "what": "p after rotation, k=3",
+   "as_drawn": "p < 10^-4",
+   "file": "output/mechanistic/ellipsoid_alignment/permutation_results.json",
+   "field": "35type.label_shuffle_post.k=3.p_value",
+   "value_read": 9.999000099990002e-05,
+   "kind": "json",
+   "path": [
+    "35type",
+    "label_shuffle_post",
+    "k=3",
+    "p_value"
+   ],
+   "format": "p_floor",
+   "inventory_row": "T75",
+   "inventory_source_file": "output/mechanistic/ellipsoid_alignment/permutation_results.json",
+   "inventory_source_field": "35type.label_shuffle_post.k=3.p_value",
+   "note": "printed as the bound it is: the inventory row gives it as a permutation floor"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "B",
+   "what": "mean S after rotation, k=5 (bar and its label)",
+   "as_drawn": "0.230",
+   "file": "output/mechanistic/ellipsoid_alignment/permutation_results.json",
+   "field": "35type.label_shuffle_post.k=5.observed",
+   "value_read": 0.22954810044309823,
+   "kind": "json",
+   "path": [
+    "35type",
+    "label_shuffle_post",
+    "k=5",
+    "observed"
+   ],
+   "format": "f3",
+   "inventory_row": "T30",
+   "inventory_source_file": "output/mechanistic/ellipsoid_alignment/permutation_results.json",
+   "inventory_source_field": "35type.label_shuffle_post.k=5.p_value"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "B",
+   "what": "mean of the label-shuffle null after rotation, k=5 (segment)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/mechanistic/ellipsoid_alignment/permutation_results.json",
+   "field": "35type.label_shuffle_post.k=5.null_mean",
+   "value_read": 0.1800962998913367,
+   "kind": "json",
+   "path": [
+    "35type",
+    "label_shuffle_post",
+    "k=5",
+    "null_mean"
+   ],
+   "inventory_row": "T30",
+   "inventory_source_file": "output/mechanistic/ellipsoid_alignment/permutation_results.json",
+   "inventory_source_field": "35type.label_shuffle_post.k=5.p_value"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "B",
+   "what": "p after rotation, k=5",
+   "as_drawn": "p < 10^-4",
+   "file": "output/mechanistic/ellipsoid_alignment/permutation_results.json",
+   "field": "35type.label_shuffle_post.k=5.p_value",
+   "value_read": 9.999000099990002e-05,
+   "kind": "json",
+   "path": [
+    "35type",
+    "label_shuffle_post",
+    "k=5",
+    "p_value"
+   ],
+   "format": "p_floor",
+   "inventory_row": "T30",
+   "inventory_source_file": "output/mechanistic/ellipsoid_alignment/permutation_results.json",
+   "inventory_source_field": "35type.label_shuffle_post.k=5.p_value",
+   "note": "printed as the bound it is: the inventory row gives it as a permutation floor"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "C",
+   "what": "Human–Macaque, Unscaled: S before rotation at k = 5 (bar and its label)",
+   "as_drawn": "0.67",
+   "file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "field": "s14_rows.recovered_counts[pair=Human_Macaque, scheme=W0_unscaled, k=5, arm=pre].S",
+   "value_read": 0.6725761188818776,
+   "kind": "json",
+   "path": [
+    "s14_rows",
+    "recovered_counts",
+    {
+     "pair": "Human_Macaque",
+     "scheme": "W0_unscaled",
+     "k": 5,
+     "arm": "pre"
+    },
+    "S"
+   ],
+   "format": "f2",
+   "inventory_row": "T102",
+   "inventory_source_file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "inventory_source_field": "s14_rows.recovered_counts[*].p"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "C",
+   "what": "Human–Macaque, Unscaled: null mean before rotation at k = 5 (diamond)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "field": "s14_rows.recovered_counts[pair=Human_Macaque, scheme=W0_unscaled, k=5, arm=pre].null_mean",
+   "value_read": 0.38077682706899196,
+   "kind": "json",
+   "path": [
+    "s14_rows",
+    "recovered_counts",
+    {
+     "pair": "Human_Macaque",
+     "scheme": "W0_unscaled",
+     "k": 5,
+     "arm": "pre"
+    },
+    "null_mean"
+   ],
+   "inventory_row": "T102",
+   "inventory_source_file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "inventory_source_field": "s14_rows.recovered_counts[*].p"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "C",
+   "what": "Human–Macaque, Unscaled: S after rotation at k = 5 (bar and its label)",
+   "as_drawn": "0.50",
+   "file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "field": "s14_rows.recovered_counts[pair=Human_Macaque, scheme=W0_unscaled, k=5, arm=post].S",
+   "value_read": 0.49569910859716965,
+   "kind": "json",
+   "path": [
+    "s14_rows",
+    "recovered_counts",
+    {
+     "pair": "Human_Macaque",
+     "scheme": "W0_unscaled",
+     "k": 5,
+     "arm": "post"
+    },
+    "S"
+   ],
+   "format": "f2",
+   "inventory_row": "T99",
+   "inventory_source_file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "inventory_source_field": "s14_rows.recovered_counts[pair=Human_Macaque, scheme=W0_unscaled, k=5, arm=post].p"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "C",
+   "what": "Human–Macaque, Unscaled: null mean after rotation at k = 5 (diamond)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "field": "s14_rows.recovered_counts[pair=Human_Macaque, scheme=W0_unscaled, k=5, arm=post].null_mean",
+   "value_read": 0.2784588408006352,
+   "kind": "json",
+   "path": [
+    "s14_rows",
+    "recovered_counts",
+    {
+     "pair": "Human_Macaque",
+     "scheme": "W0_unscaled",
+     "k": 5,
+     "arm": "post"
+    },
+    "null_mean"
+   ],
+   "inventory_row": "T99",
+   "inventory_source_file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "inventory_source_field": "s14_rows.recovered_counts[pair=Human_Macaque, scheme=W0_unscaled, k=5, arm=post].p"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "C",
+   "what": "Human–Marmoset, Unscaled: S before rotation at k = 5 (bar and its label)",
+   "as_drawn": "0.65",
+   "file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "field": "s14_rows.recovered_counts[pair=Human_Marmoset, scheme=W0_unscaled, k=5, arm=pre].S",
+   "value_read": 0.64611888501359,
+   "kind": "json",
+   "path": [
+    "s14_rows",
+    "recovered_counts",
+    {
+     "pair": "Human_Marmoset",
+     "scheme": "W0_unscaled",
+     "k": 5,
+     "arm": "pre"
+    },
+    "S"
+   ],
+   "format": "f2",
+   "inventory_row": "T102",
+   "inventory_source_file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "inventory_source_field": "s14_rows.recovered_counts[*].p"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "C",
+   "what": "Human–Marmoset, Unscaled: null mean before rotation at k = 5 (diamond)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "field": "s14_rows.recovered_counts[pair=Human_Marmoset, scheme=W0_unscaled, k=5, arm=pre].null_mean",
+   "value_read": 0.43276111646865045,
+   "kind": "json",
+   "path": [
+    "s14_rows",
+    "recovered_counts",
+    {
+     "pair": "Human_Marmoset",
+     "scheme": "W0_unscaled",
+     "k": 5,
+     "arm": "pre"
+    },
+    "null_mean"
+   ],
+   "inventory_row": "T102",
+   "inventory_source_file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "inventory_source_field": "s14_rows.recovered_counts[*].p"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "C",
+   "what": "Human–Marmoset, Unscaled: S after rotation at k = 5 (bar and its label)",
+   "as_drawn": "0.38",
+   "file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "field": "s14_rows.recovered_counts[pair=Human_Marmoset, scheme=W0_unscaled, k=5, arm=post].S",
+   "value_read": 0.38429440757676325,
+   "kind": "json",
+   "path": [
+    "s14_rows",
+    "recovered_counts",
+    {
+     "pair": "Human_Marmoset",
+     "scheme": "W0_unscaled",
+     "k": 5,
+     "arm": "post"
+    },
+    "S"
+   ],
+   "format": "f2",
+   "inventory_row": "T100",
+   "inventory_source_file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "inventory_source_field": "s14_rows.recovered_counts[pair=Human_Marmoset, scheme=W0_unscaled, k=5, arm=post].p"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "C",
+   "what": "Human–Marmoset, Unscaled: null mean after rotation at k = 5 (diamond)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "field": "s14_rows.recovered_counts[pair=Human_Marmoset, scheme=W0_unscaled, k=5, arm=post].null_mean",
+   "value_read": 0.2671466176028525,
+   "kind": "json",
+   "path": [
+    "s14_rows",
+    "recovered_counts",
+    {
+     "pair": "Human_Marmoset",
+     "scheme": "W0_unscaled",
+     "k": 5,
+     "arm": "post"
+    },
+    "null_mean"
+   ],
+   "inventory_row": "T100",
+   "inventory_source_file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "inventory_source_field": "s14_rows.recovered_counts[pair=Human_Marmoset, scheme=W0_unscaled, k=5, arm=post].p"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "C",
+   "what": "Macaque–Marmoset, Unscaled: S before rotation at k = 5 (bar and its label)",
+   "as_drawn": "0.59",
+   "file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "field": "s14_rows.recovered_counts[pair=Macaque_Marmoset, scheme=W0_unscaled, k=5, arm=pre].S",
+   "value_read": 0.5929770679075064,
+   "kind": "json",
+   "path": [
+    "s14_rows",
+    "recovered_counts",
+    {
+     "pair": "Macaque_Marmoset",
+     "scheme": "W0_unscaled",
+     "k": 5,
+     "arm": "pre"
+    },
+    "S"
+   ],
+   "format": "f2",
+   "inventory_row": "T102",
+   "inventory_source_file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "inventory_source_field": "s14_rows.recovered_counts[*].p"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "C",
+   "what": "Macaque–Marmoset, Unscaled: null mean before rotation at k = 5 (diamond)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "field": "s14_rows.recovered_counts[pair=Macaque_Marmoset, scheme=W0_unscaled, k=5, arm=pre].null_mean",
+   "value_read": 0.3690671210915644,
+   "kind": "json",
+   "path": [
+    "s14_rows",
+    "recovered_counts",
+    {
+     "pair": "Macaque_Marmoset",
+     "scheme": "W0_unscaled",
+     "k": 5,
+     "arm": "pre"
+    },
+    "null_mean"
+   ],
+   "inventory_row": "T102",
+   "inventory_source_file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "inventory_source_field": "s14_rows.recovered_counts[*].p"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "C",
+   "what": "Macaque–Marmoset, Unscaled: S after rotation at k = 5 (bar and its label)",
+   "as_drawn": "0.43",
+   "file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "field": "s14_rows.recovered_counts[pair=Macaque_Marmoset, scheme=W0_unscaled, k=5, arm=post].S",
+   "value_read": 0.4273888866862745,
+   "kind": "json",
+   "path": [
+    "s14_rows",
+    "recovered_counts",
+    {
+     "pair": "Macaque_Marmoset",
+     "scheme": "W0_unscaled",
+     "k": 5,
+     "arm": "post"
+    },
+    "S"
+   ],
+   "format": "f2",
+   "inventory_row": "T101",
+   "inventory_source_file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "inventory_source_field": "s14_rows.recovered_counts[pair=Macaque_Marmoset, scheme=W0_unscaled, k=5, arm=post].p"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "C",
+   "what": "Macaque–Marmoset, Unscaled: null mean after rotation at k = 5 (diamond)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "field": "s14_rows.recovered_counts[pair=Macaque_Marmoset, scheme=W0_unscaled, k=5, arm=post].null_mean",
+   "value_read": 0.28266761693923603,
+   "kind": "json",
+   "path": [
+    "s14_rows",
+    "recovered_counts",
+    {
+     "pair": "Macaque_Marmoset",
+     "scheme": "W0_unscaled",
+     "k": 5,
+     "arm": "post"
+    },
+    "null_mean"
+   ],
+   "inventory_row": "T101",
+   "inventory_source_file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "inventory_source_field": "s14_rows.recovered_counts[pair=Macaque_Marmoset, scheme=W0_unscaled, k=5, arm=post].p"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "C",
+   "what": "Human–Macaque, Per-gene standardized: S before rotation at k = 5 (bar and its label)",
+   "as_drawn": "0.73",
+   "file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "field": "s14_rows.recovered_counts[pair=Human_Macaque, scheme=W2_schemeB, k=5, arm=pre].S",
+   "value_read": 0.7261660388073867,
+   "kind": "json",
+   "path": [
+    "s14_rows",
+    "recovered_counts",
+    {
+     "pair": "Human_Macaque",
+     "scheme": "W2_schemeB",
+     "k": 5,
+     "arm": "pre"
+    },
+    "S"
+   ],
+   "format": "f2",
+   "inventory_row": "T102",
+   "inventory_source_file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "inventory_source_field": "s14_rows.recovered_counts[*].p"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "C",
+   "what": "Human–Macaque, Per-gene standardized: null mean before rotation at k = 5 (diamond)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "field": "s14_rows.recovered_counts[pair=Human_Macaque, scheme=W2_schemeB, k=5, arm=pre].null_mean",
+   "value_read": 0.3671281981607913,
+   "kind": "json",
+   "path": [
+    "s14_rows",
+    "recovered_counts",
+    {
+     "pair": "Human_Macaque",
+     "scheme": "W2_schemeB",
+     "k": 5,
+     "arm": "pre"
+    },
+    "null_mean"
+   ],
+   "inventory_row": "T102",
+   "inventory_source_file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "inventory_source_field": "s14_rows.recovered_counts[*].p"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "C",
+   "what": "Human–Macaque, Per-gene standardized: S after rotation at k = 5 (bar and its label)",
+   "as_drawn": "0.50",
+   "file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "field": "s14_rows.recovered_counts[pair=Human_Macaque, scheme=W2_schemeB, k=5, arm=post].S",
+   "value_read": 0.49546897888688163,
+   "kind": "json",
+   "path": [
+    "s14_rows",
+    "recovered_counts",
+    {
+     "pair": "Human_Macaque",
+     "scheme": "W2_schemeB",
+     "k": 5,
+     "arm": "post"
+    },
+    "S"
+   ],
+   "format": "f2",
+   "inventory_row": "T102",
+   "inventory_source_file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "inventory_source_field": "s14_rows.recovered_counts[*].p"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "C",
+   "what": "Human–Macaque, Per-gene standardized: null mean after rotation at k = 5 (diamond)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "field": "s14_rows.recovered_counts[pair=Human_Macaque, scheme=W2_schemeB, k=5, arm=post].null_mean",
+   "value_read": 0.25574595969337816,
+   "kind": "json",
+   "path": [
+    "s14_rows",
+    "recovered_counts",
+    {
+     "pair": "Human_Macaque",
+     "scheme": "W2_schemeB",
+     "k": 5,
+     "arm": "post"
+    },
+    "null_mean"
+   ],
+   "inventory_row": "T102",
+   "inventory_source_file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "inventory_source_field": "s14_rows.recovered_counts[*].p"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "C",
+   "what": "Human–Marmoset, Per-gene standardized: S before rotation at k = 5 (bar and its label)",
+   "as_drawn": "0.71",
+   "file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "field": "s14_rows.recovered_counts[pair=Human_Marmoset, scheme=W2_schemeB, k=5, arm=pre].S",
+   "value_read": 0.7118625718586552,
+   "kind": "json",
+   "path": [
+    "s14_rows",
+    "recovered_counts",
+    {
+     "pair": "Human_Marmoset",
+     "scheme": "W2_schemeB",
+     "k": 5,
+     "arm": "pre"
+    },
+    "S"
+   ],
+   "format": "f2",
+   "inventory_row": "T102",
+   "inventory_source_file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "inventory_source_field": "s14_rows.recovered_counts[*].p"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "C",
+   "what": "Human–Marmoset, Per-gene standardized: null mean before rotation at k = 5 (diamond)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "field": "s14_rows.recovered_counts[pair=Human_Marmoset, scheme=W2_schemeB, k=5, arm=pre].null_mean",
+   "value_read": 0.4445878547661736,
+   "kind": "json",
+   "path": [
+    "s14_rows",
+    "recovered_counts",
+    {
+     "pair": "Human_Marmoset",
+     "scheme": "W2_schemeB",
+     "k": 5,
+     "arm": "pre"
+    },
+    "null_mean"
+   ],
+   "inventory_row": "T102",
+   "inventory_source_file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "inventory_source_field": "s14_rows.recovered_counts[*].p"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "C",
+   "what": "Human–Marmoset, Per-gene standardized: S after rotation at k = 5 (bar and its label)",
+   "as_drawn": "0.41",
+   "file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "field": "s14_rows.recovered_counts[pair=Human_Marmoset, scheme=W2_schemeB, k=5, arm=post].S",
+   "value_read": 0.4109988931779908,
+   "kind": "json",
+   "path": [
+    "s14_rows",
+    "recovered_counts",
+    {
+     "pair": "Human_Marmoset",
+     "scheme": "W2_schemeB",
+     "k": 5,
+     "arm": "post"
+    },
+    "S"
+   ],
+   "format": "f2",
+   "inventory_row": "T102",
+   "inventory_source_file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "inventory_source_field": "s14_rows.recovered_counts[*].p"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "C",
+   "what": "Human–Marmoset, Per-gene standardized: null mean after rotation at k = 5 (diamond)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "field": "s14_rows.recovered_counts[pair=Human_Marmoset, scheme=W2_schemeB, k=5, arm=post].null_mean",
+   "value_read": 0.2680114969510862,
+   "kind": "json",
+   "path": [
+    "s14_rows",
+    "recovered_counts",
+    {
+     "pair": "Human_Marmoset",
+     "scheme": "W2_schemeB",
+     "k": 5,
+     "arm": "post"
+    },
+    "null_mean"
+   ],
+   "inventory_row": "T102",
+   "inventory_source_file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "inventory_source_field": "s14_rows.recovered_counts[*].p"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "C",
+   "what": "Macaque–Marmoset, Per-gene standardized: S before rotation at k = 5 (bar and its label)",
+   "as_drawn": "0.69",
+   "file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "field": "s14_rows.recovered_counts[pair=Macaque_Marmoset, scheme=W2_schemeB, k=5, arm=pre].S",
+   "value_read": 0.6925257899857992,
+   "kind": "json",
+   "path": [
+    "s14_rows",
+    "recovered_counts",
+    {
+     "pair": "Macaque_Marmoset",
+     "scheme": "W2_schemeB",
+     "k": 5,
+     "arm": "pre"
+    },
+    "S"
+   ],
+   "format": "f2",
+   "inventory_row": "T102",
+   "inventory_source_file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "inventory_source_field": "s14_rows.recovered_counts[*].p"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "C",
+   "what": "Macaque–Marmoset, Per-gene standardized: null mean before rotation at k = 5 (diamond)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "field": "s14_rows.recovered_counts[pair=Macaque_Marmoset, scheme=W2_schemeB, k=5, arm=pre].null_mean",
+   "value_read": 0.40692502377135054,
+   "kind": "json",
+   "path": [
+    "s14_rows",
+    "recovered_counts",
+    {
+     "pair": "Macaque_Marmoset",
+     "scheme": "W2_schemeB",
+     "k": 5,
+     "arm": "pre"
+    },
+    "null_mean"
+   ],
+   "inventory_row": "T102",
+   "inventory_source_file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "inventory_source_field": "s14_rows.recovered_counts[*].p"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "C",
+   "what": "Macaque–Marmoset, Per-gene standardized: S after rotation at k = 5 (bar and its label)",
+   "as_drawn": "0.48",
+   "file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "field": "s14_rows.recovered_counts[pair=Macaque_Marmoset, scheme=W2_schemeB, k=5, arm=post].S",
+   "value_read": 0.47778958316944825,
+   "kind": "json",
+   "path": [
+    "s14_rows",
+    "recovered_counts",
+    {
+     "pair": "Macaque_Marmoset",
+     "scheme": "W2_schemeB",
+     "k": 5,
+     "arm": "post"
+    },
+    "S"
+   ],
+   "format": "f2",
+   "inventory_row": "T102",
+   "inventory_source_file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "inventory_source_field": "s14_rows.recovered_counts[*].p"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "C",
+   "what": "Macaque–Marmoset, Per-gene standardized: null mean after rotation at k = 5 (diamond)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "field": "s14_rows.recovered_counts[pair=Macaque_Marmoset, scheme=W2_schemeB, k=5, arm=post].null_mean",
+   "value_read": 0.301662104079006,
+   "kind": "json",
+   "path": [
+    "s14_rows",
+    "recovered_counts",
+    {
+     "pair": "Macaque_Marmoset",
+     "scheme": "W2_schemeB",
+     "k": 5,
+     "arm": "post"
+    },
+    "null_mean"
+   ],
+   "inventory_row": "T102",
+   "inventory_source_file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "inventory_source_field": "s14_rows.recovered_counts[*].p"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "C",
+   "what": "p of every cell of the grid (3 pairs x 2 weightings x k = 1, 3, 5 x before and after rotation)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "field": "s14_rows.recovered_counts[*].p",
+   "value_read": {
+    "n": 36,
+    "sha256_of_float64_bytes": "41ceb2a6e52fc1e6e9cc42f296a14a0082e6abd6fe0b8d24ed76b90da2dff204",
+    "minimum": 9.999000099990002e-05,
+    "maximum": 9.999000099990002e-05,
+    "median": 9.999000099990002e-05
+   },
+   "kind": "json_series",
+   "path": [
+    "s14_rows",
+    "recovered_counts",
+    "*",
+    "p"
+   ],
+   "inventory_row": "T102",
+   "inventory_source_file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "inventory_source_field": "s14_rows.recovered_counts[*].p"
+  },
+  {
+   "figure": "Fig 2",
+   "panel": "C",
+   "what": "label over all 36 cells of the grid",
+   "as_drawn": "all p < 10^-4",
+   "file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "field": "s14_rows.recovered_counts[*].p",
+   "value_read": {
+    "statement": "every one of the 36 p-values is below 10^-4 (largest 9.999e-05)",
+    "true": true
+   },
+   "kind": "derived",
+   "inventory_row": "T102",
+   "inventory_source_file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+   "inventory_source_field": "s14_rows.recovered_counts[*].p",
+   "inputs": [
+    {
+     "file": "analysis/redteam/revision/rv6_bg_quoted_numbers.json",
+     "field": "s14_rows.recovered_counts[*].p",
+     "path": [
+      "s14_rows",
+      "recovered_counts",
+      "*",
+      "p"
+     ]
+    }
+   ]
+  },
+  {
+   "figure": "Fig 3",
+   "panel": "(single panel)",
+   "what": "Primary (TS×TMS): obs/null (bar height)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/permutation_1M/results_1M.json",
+   "field": "obs_null_ratio",
+   "value_read": 0.5222683641667457,
+   "kind": "json",
+   "path": [
+    "obs_null_ratio"
+   ],
+   "inventory_row": "T01",
+   "inventory_source_file": "analysis/permutation_1M/results_1M.json",
+   "inventory_source_field": "p_value"
+  },
+  {
+   "figure": "Fig 3",
+   "panel": "(single panel)",
+   "what": "Primary (TS×TMS): number of matched cell types",
+   "as_drawn": "35",
+   "file": "analysis/permutation_1M/results_1M.json",
+   "field": "n_cell_types",
+   "value_read": 35,
+   "kind": "json",
+   "path": [
+    "n_cell_types"
+   ],
+   "format": "int",
+   "inventory_row": "T01",
+   "inventory_source_file": "analysis/permutation_1M/results_1M.json",
+   "inventory_source_field": "p_value"
+  },
+  {
+   "figure": "Fig 3",
+   "panel": "(single panel)",
+   "what": "Primary (TS×TMS): p",
+   "as_drawn": "p < 10^-6",
+   "file": "analysis/permutation_1M/results_1M.json",
+   "field": "p_value",
+   "value_read": 9.99999000001e-07,
+   "kind": "json",
+   "path": [
+    "p_value"
+   ],
+   "format": "p_floor",
+   "inventory_row": "T01",
+   "inventory_source_file": "analysis/permutation_1M/results_1M.json",
+   "inventory_source_field": "p_value",
+   "note": "printed as the bound it is: the inventory row gives it as a permutation floor (stored permutation p (1,000,000 permutations), at the floor 1/1,000,001 (no permuted value reaches the observed one): a bound)"
+  },
+  {
+   "figure": "Fig 3",
+   "panel": "(single panel)",
+   "what": "Primary (TS×TMS): status that decides the hatching (hatched: False)",
+   "as_drawn": "(no hatching)",
+   "file": "analysis/redteam/revision/s13_inventory_closed.csv",
+   "field": "significance_status[number=T01]",
+   "value_read": "significant after correction (a bound)",
+   "kind": "csv_value",
+   "inventory_row": "T01",
+   "inventory_source_file": "analysis/permutation_1M/results_1M.json",
+   "inventory_source_field": "p_value",
+   "column": "significance_status",
+   "where": {
+    "number": "T01"
+   }
+  },
+  {
+   "figure": "Fig 3",
+   "panel": "(single panel)",
+   "what": "Sun2023 (10x v3): obs/null (bar height)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/validation/sun2023_replication_expanded/sun2023_expanded.json",
+   "field": "procrustes.obs_null_ratio",
+   "value_read": 0.5535267863044209,
+   "kind": "json",
+   "path": [
+    "procrustes",
+    "obs_null_ratio"
+   ],
+   "inventory_row": "T19",
+   "inventory_source_file": "output/validation/sun2023_replication_expanded/sun2023_expanded.json",
+   "inventory_source_field": "procrustes.p_value"
+  },
+  {
+   "figure": "Fig 3",
+   "panel": "(single panel)",
+   "what": "Sun2023 (10x v3): number of matched cell types",
+   "as_drawn": "15",
+   "file": "output/validation/sun2023_replication_expanded/sun2023_expanded.json",
+   "field": "procrustes.n_types",
+   "value_read": 15,
+   "kind": "json",
+   "path": [
+    "procrustes",
+    "n_types"
+   ],
+   "format": "int",
+   "inventory_row": "T19",
+   "inventory_source_file": "output/validation/sun2023_replication_expanded/sun2023_expanded.json",
+   "inventory_source_field": "procrustes.p_value"
+  },
+  {
+   "figure": "Fig 3",
+   "panel": "(single panel)",
+   "what": "Sun2023 (10x v3): p",
+   "as_drawn": "p < 10^-4",
+   "file": "output/validation/sun2023_replication_expanded/sun2023_expanded.json",
+   "field": "procrustes.p_value",
+   "value_read": 9.999000099990002e-05,
+   "kind": "json",
+   "path": [
+    "procrustes",
+    "p_value"
+   ],
+   "format": "p_floor",
+   "inventory_row": "T19",
+   "inventory_source_file": "output/validation/sun2023_replication_expanded/sun2023_expanded.json",
+   "inventory_source_field": "procrustes.p_value",
+   "note": "printed as the bound it is: the inventory row gives it as a permutation floor (stored permutation p (10,000 permutations), at the floor 1/10,001 (no permuted value reaches the observed one): a bound)"
+  },
+  {
+   "figure": "Fig 3",
+   "panel": "(single panel)",
+   "what": "Sun2023 (10x v3): status that decides the hatching (hatched: False)",
+   "as_drawn": "(no hatching)",
+   "file": "analysis/redteam/revision/s13_inventory_closed.csv",
+   "field": "significance_status[number=T19]",
+   "value_read": "significant after correction (a bound)",
+   "kind": "csv_value",
+   "inventory_row": "T19",
+   "inventory_source_file": "output/validation/sun2023_replication_expanded/sun2023_expanded.json",
+   "inventory_source_field": "procrustes.p_value",
+   "column": "significance_status",
+   "where": {
+    "number": "T19"
+   }
+  },
+  {
+   "figure": "Fig 3",
+   "panel": "(single panel)",
+   "what": "Sun2023 (10x v3): matched-n primary baseline (segment across the bar)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/l5d_matched_baselines.json",
+   "field": "detail.Sun2023.baseline.obs_null",
+   "value_read": 0.43593694060709015,
+   "kind": "json",
+   "path": [
+    "detail",
+    "Sun2023",
+    "baseline",
+    "obs_null"
+   ]
+  },
+  {
+   "figure": "Fig 3",
+   "panel": "(single panel)",
+   "what": "PanSci (EasySci): obs/null (bar height)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/validation/pansci_replication/pansci_replication.json",
+   "field": "procrustes.obs_null_ratio",
+   "value_read": 0.5518603574068689,
+   "kind": "json",
+   "path": [
+    "procrustes",
+    "obs_null_ratio"
+   ],
+   "inventory_row": "T20",
+   "inventory_source_file": "output/validation/pansci_replication/pansci_replication.json",
+   "inventory_source_field": "procrustes.p_value"
+  },
+  {
+   "figure": "Fig 3",
+   "panel": "(single panel)",
+   "what": "PanSci (EasySci): number of matched cell types",
+   "as_drawn": "16",
+   "file": "output/validation/pansci_replication/pansci_replication.json",
+   "field": "procrustes.n_types",
+   "value_read": 16,
+   "kind": "json",
+   "path": [
+    "procrustes",
+    "n_types"
+   ],
+   "format": "int",
+   "inventory_row": "T20",
+   "inventory_source_file": "output/validation/pansci_replication/pansci_replication.json",
+   "inventory_source_field": "procrustes.p_value"
+  },
+  {
+   "figure": "Fig 3",
+   "panel": "(single panel)",
+   "what": "PanSci (EasySci): p",
+   "as_drawn": "p < 10^-4",
+   "file": "output/validation/pansci_replication/pansci_replication.json",
+   "field": "procrustes.p_value",
+   "value_read": 9.999000099990002e-05,
+   "kind": "json",
+   "path": [
+    "procrustes",
+    "p_value"
+   ],
+   "format": "p_floor",
+   "inventory_row": "T20",
+   "inventory_source_file": "output/validation/pansci_replication/pansci_replication.json",
+   "inventory_source_field": "procrustes.p_value",
+   "note": "printed as the bound it is: the inventory row gives it as a permutation floor (stored permutation p (10,000 permutations), at the floor 1/10,001 (no permuted value reaches the observed one): a bound)"
+  },
+  {
+   "figure": "Fig 3",
+   "panel": "(single panel)",
+   "what": "PanSci (EasySci): status that decides the hatching (hatched: False)",
+   "as_drawn": "(no hatching)",
+   "file": "analysis/redteam/revision/s13_inventory_closed.csv",
+   "field": "significance_status[number=T20]",
+   "value_read": "significant after correction (a bound)",
+   "kind": "csv_value",
+   "inventory_row": "T20",
+   "inventory_source_file": "output/validation/pansci_replication/pansci_replication.json",
+   "inventory_source_field": "procrustes.p_value",
+   "column": "significance_status",
+   "where": {
+    "number": "T20"
+   }
+  },
+  {
+   "figure": "Fig 3",
+   "panel": "(single panel)",
+   "what": "PanSci (EasySci): matched-n primary baseline (segment across the bar)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/l5d_matched_baselines.json",
+   "field": "detail.PanSci.baseline.obs_null",
+   "value_read": 0.4445157346951627,
+   "kind": "json",
+   "path": [
+    "detail",
+    "PanSci",
+    "baseline",
+    "obs_null"
+   ]
+  },
+  {
+   "figure": "Fig 3",
+   "panel": "(single panel)",
+   "what": "CellHint (Human): obs/null (bar height)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/validation/cellhint_replication/cellhint_replication.json",
+   "field": "procrustes.obs_null_ratio",
+   "value_read": 0.44750163306632756,
+   "kind": "json",
+   "path": [
+    "procrustes",
+    "obs_null_ratio"
+   ],
+   "inventory_row": "T21",
+   "inventory_source_file": "output/validation/cellhint_replication/cellhint_replication.json",
+   "inventory_source_field": "procrustes.p_value"
+  },
+  {
+   "figure": "Fig 3",
+   "panel": "(single panel)",
+   "what": "CellHint (Human): number of matched cell types",
+   "as_drawn": "15",
+   "file": "output/validation/cellhint_replication/cellhint_replication.json",
+   "field": "procrustes.n_types",
+   "value_read": 15,
+   "kind": "json",
+   "path": [
+    "procrustes",
+    "n_types"
+   ],
+   "format": "int",
+   "inventory_row": "T21",
+   "inventory_source_file": "output/validation/cellhint_replication/cellhint_replication.json",
+   "inventory_source_field": "procrustes.p_value"
+  },
+  {
+   "figure": "Fig 3",
+   "panel": "(single panel)",
+   "what": "CellHint (Human): p",
+   "as_drawn": "p < 10^-4",
+   "file": "output/validation/cellhint_replication/cellhint_replication.json",
+   "field": "procrustes.p_value",
+   "value_read": 9.999000099990002e-05,
+   "kind": "json",
+   "path": [
+    "procrustes",
+    "p_value"
+   ],
+   "format": "p_floor",
+   "inventory_row": "T21",
+   "inventory_source_file": "output/validation/cellhint_replication/cellhint_replication.json",
+   "inventory_source_field": "procrustes.p_value",
+   "note": "printed as the bound it is: the inventory row gives it as a permutation floor (stored permutation p (10,000 permutations), at the floor 1/10,001 (no permuted value reaches the observed one): a bound)"
+  },
+  {
+   "figure": "Fig 3",
+   "panel": "(single panel)",
+   "what": "CellHint (Human): status that decides the hatching (hatched: False)",
+   "as_drawn": "(no hatching)",
+   "file": "analysis/redteam/revision/s13_inventory_closed.csv",
+   "field": "significance_status[number=T21]",
+   "value_read": "significant after correction (a bound)",
+   "kind": "csv_value",
+   "inventory_row": "T21",
+   "inventory_source_file": "output/validation/cellhint_replication/cellhint_replication.json",
+   "inventory_source_field": "procrustes.p_value",
+   "column": "significance_status",
+   "where": {
+    "number": "T21"
+   }
+  },
+  {
+   "figure": "Fig 3",
+   "panel": "(single panel)",
+   "what": "CellHint (Human): matched-n primary baseline (segment across the bar)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/l5d_matched_baselines.json",
+   "field": "detail.CellHint.baseline.obs_null",
+   "value_read": 0.43030179001041724,
+   "kind": "json",
+   "path": [
+    "detail",
+    "CellHint",
+    "baseline",
+    "obs_null"
+   ]
+  },
+  {
+   "figure": "Fig 3",
+   "panel": "(single panel)",
+   "what": "Andrews (liver): obs/null (bar height)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+   "field": "tests.a_andrews.as_the_script_defines_it.obs_null_stored",
+   "value_read": 0.6556764083843444,
+   "kind": "json",
+   "path": [
+    "tests",
+    "a_andrews",
+    "as_the_script_defines_it",
+    "obs_null_stored"
+   ],
+   "inventory_row": "T23",
+   "inventory_source_file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+   "inventory_source_field": "tests.a_andrews.exact.exact_p"
+  },
+  {
+   "figure": "Fig 3",
+   "panel": "(single panel)",
+   "what": "Andrews (liver): number of matched cell types",
+   "as_drawn": "6",
+   "file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+   "field": "tests.a_andrews.n_types",
+   "value_read": 6,
+   "kind": "json",
+   "path": [
+    "tests",
+    "a_andrews",
+    "n_types"
+   ],
+   "format": "int",
+   "inventory_row": "T23",
+   "inventory_source_file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+   "inventory_source_field": "tests.a_andrews.exact.exact_p"
+  },
+  {
+   "figure": "Fig 3",
+   "panel": "(single panel)",
+   "what": "Andrews (liver): p",
+   "as_drawn": "p = 0.022",
+   "file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+   "field": "tests.a_andrews.exact.exact_p",
+   "value_read": 0.022222222222222223,
+   "kind": "json",
+   "path": [
+    "tests",
+    "a_andrews",
+    "exact",
+    "exact_p"
+   ],
+   "format": "p2g",
+   "inventory_row": "T23",
+   "inventory_source_file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+   "inventory_source_field": "tests.a_andrews.exact.exact_p",
+   "note": "the exact p (exact p: 16 of the 720 relabelings of six landmarks at or below the observed distance, the identity included (RV19 a))"
+  },
+  {
+   "figure": "Fig 3",
+   "panel": "(single panel)",
+   "what": "Andrews (liver): status that decides the hatching (hatched: True)",
+   "as_drawn": "(hatching)",
+   "file": "analysis/redteam/revision/s13_inventory_closed.csv",
+   "field": "significance_status[number=T23]",
+   "value_read": "significant before correction only",
+   "kind": "csv_value",
+   "inventory_row": "T23",
+   "inventory_source_file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+   "inventory_source_field": "tests.a_andrews.exact.exact_p",
+   "column": "significance_status",
+   "where": {
+    "number": "T23"
+   }
+  },
+  {
+   "figure": "Fig 3",
+   "panel": "(single panel)",
+   "what": "Andrews (liver): matched-n primary baseline (segment across the bar)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/l5d_matched_baselines.json",
+   "field": "detail.Andrews.baseline.obs_null",
+   "value_read": 0.3233342522568567,
+   "kind": "json",
+   "path": [
+    "detail",
+    "Andrews",
+    "baseline",
+    "obs_null"
+   ]
+  },
+  {
+   "figure": "Fig 3",
+   "panel": "(single panel)",
+   "what": "pan-Census (pooled): obs/null (bar height)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/rv10_pan_census_rebuild.json",
+   "field": "step3_corrected.permutation_test.obs_null_ratio",
+   "value_read": 0.8118544746183695,
+   "kind": "json",
+   "path": [
+    "step3_corrected",
+    "permutation_test",
+    "obs_null_ratio"
+   ],
+   "inventory_row": "T22",
+   "inventory_source_file": "analysis/redteam/revision/rv10_pan_census_rebuild.json",
+   "inventory_source_field": "step3_corrected.permutation_test.p_value"
+  },
+  {
+   "figure": "Fig 3",
+   "panel": "(single panel)",
+   "what": "pan-Census (pooled): number of matched cell types",
+   "as_drawn": "22",
+   "file": "analysis/redteam/revision/rv10_pan_census_rebuild.json",
+   "field": "step3_corrected.n_cell_types",
+   "value_read": 22,
+   "kind": "json",
+   "path": [
+    "step3_corrected",
+    "n_cell_types"
+   ],
+   "format": "int",
+   "inventory_row": "T22",
+   "inventory_source_file": "analysis/redteam/revision/rv10_pan_census_rebuild.json",
+   "inventory_source_field": "step3_corrected.permutation_test.p_value"
+  },
+  {
+   "figure": "Fig 3",
+   "panel": "(single panel)",
+   "what": "pan-Census (pooled): p",
+   "as_drawn": "p < 10^-4",
+   "file": "analysis/redteam/revision/rv10_pan_census_rebuild.json",
+   "field": "step3_corrected.permutation_test.p_value",
+   "value_read": 9.999000099990002e-05,
+   "kind": "json",
+   "path": [
+    "step3_corrected",
+    "permutation_test",
+    "p_value"
+   ],
+   "format": "p_floor",
+   "inventory_row": "T22",
+   "inventory_source_file": "analysis/redteam/revision/rv10_pan_census_rebuild.json",
+   "inventory_source_field": "step3_corrected.permutation_test.p_value",
+   "note": "printed as the bound it is: the inventory row gives it as a permutation floor (stored permutation p, at the floor 1/10,001 of 10,000 permutations (no permuted value reaches the observed one): a bound)"
+  },
+  {
+   "figure": "Fig 3",
+   "panel": "(single panel)",
+   "what": "pan-Census (pooled): status that decides the hatching (hatched: False)",
+   "as_drawn": "(no hatching)",
+   "file": "analysis/redteam/revision/s13_inventory_closed.csv",
+   "field": "significance_status[number=T22]",
+   "value_read": "significant after correction (a bound)",
+   "kind": "csv_value",
+   "inventory_row": "T22",
+   "inventory_source_file": "analysis/redteam/revision/rv10_pan_census_rebuild.json",
+   "inventory_source_field": "step3_corrected.permutation_test.p_value",
+   "column": "significance_status",
+   "where": {
+    "number": "T22"
+   }
+  },
+  {
+   "figure": "Fig 3",
+   "panel": "(single panel)",
+   "what": "pan-Census (pooled): matched-n primary baseline (segment across the bar)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/l5d_matched_baselines.json",
+   "field": "detail.pan-Census.baseline.obs_null",
+   "value_read": 0.4288080759239867,
+   "kind": "json",
+   "path": [
+    "detail",
+    "pan-Census",
+    "baseline",
+    "obs_null"
+   ]
+  },
+  {
+   "figure": "Fig 3",
+   "panel": "(single panel)",
+   "what": "MCA × HCA (microwell): obs/null (bar height)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/rv9_hca_mca_rebuild.json",
+   "field": "step4.mca_x_hca.corrected.obs_null_ratio",
+   "value_read": 0.7326589731196835,
+   "kind": "json",
+   "path": [
+    "step4",
+    "mca_x_hca",
+    "corrected",
+    "obs_null_ratio"
+   ],
+   "inventory_row": "T24",
+   "inventory_source_file": "analysis/redteam/revision/rv9_hca_mca_rebuild.json",
+   "inventory_source_field": "step4.mca_x_hca.corrected.p_value"
+  },
+  {
+   "figure": "Fig 3",
+   "panel": "(single panel)",
+   "what": "MCA × HCA (microwell): number of matched cell types",
+   "as_drawn": "17",
+   "file": "analysis/redteam/revision/rv9_hca_mca_rebuild.json",
+   "field": "step4.mca_x_hca.corrected.n_types",
+   "value_read": 17,
+   "kind": "json",
+   "path": [
+    "step4",
+    "mca_x_hca",
+    "corrected",
+    "n_types"
+   ],
+   "format": "int",
+   "inventory_row": "T24",
+   "inventory_source_file": "analysis/redteam/revision/rv9_hca_mca_rebuild.json",
+   "inventory_source_field": "step4.mca_x_hca.corrected.p_value"
+  },
+  {
+   "figure": "Fig 3",
+   "panel": "(single panel)",
+   "what": "MCA × HCA (microwell): p",
+   "as_drawn": "p < 10^-4",
+   "file": "analysis/redteam/revision/rv9_hca_mca_rebuild.json",
+   "field": "step4.mca_x_hca.corrected.p_value",
+   "value_read": 9.999000099990002e-05,
+   "kind": "json",
+   "path": [
+    "step4",
+    "mca_x_hca",
+    "corrected",
+    "p_value"
+   ],
+   "format": "p_floor",
+   "inventory_row": "T24",
+   "inventory_source_file": "analysis/redteam/revision/rv9_hca_mca_rebuild.json",
+   "inventory_source_field": "step4.mca_x_hca.corrected.p_value",
+   "note": "printed as the bound it is: the inventory row gives it as a permutation floor (stored permutation p, at the floor 1/10,001 of 10,000 permutations (no permuted value reaches the observed one): a bound)"
+  },
+  {
+   "figure": "Fig 3",
+   "panel": "(single panel)",
+   "what": "MCA × HCA (microwell): status that decides the hatching (hatched: False)",
+   "as_drawn": "(no hatching)",
+   "file": "analysis/redteam/revision/s13_inventory_closed.csv",
+   "field": "significance_status[number=T24]",
+   "value_read": "significant after correction (a bound)",
+   "kind": "csv_value",
+   "inventory_row": "T24",
+   "inventory_source_file": "analysis/redteam/revision/rv9_hca_mca_rebuild.json",
+   "inventory_source_field": "step4.mca_x_hca.corrected.p_value",
+   "column": "significance_status",
+   "where": {
+    "number": "T24"
+   }
+  },
+  {
+   "figure": "Fig 3",
+   "panel": "(single panel)",
+   "what": "MCA × HCA (microwell): matched-n primary baseline (segment across the bar)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/l5d_matched_baselines.json",
+   "field": "detail.MCA x HCA.baseline.obs_null",
+   "value_read": 0.5425405210440186,
+   "kind": "json",
+   "path": [
+    "detail",
+    "MCA x HCA",
+    "baseline",
+    "obs_null"
+   ]
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "A",
+   "what": "rank of each type by Procrustes residual (dots)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/bootstrap_rankings/bootstrap_summary.csv",
+   "field": "original_rank (the column)",
+   "value_read": {
+    "n": 35,
+    "sha256_of_float64_bytes": "b0b87b4076ee49f65acb692cbe6a2107e41c833c1b5b9426bdac5f292a885940",
+    "minimum": 1.0,
+    "maximum": 35.0,
+    "median": 18.0
+   },
+   "kind": "csv_column",
+   "column": "original_rank",
+   "where": null
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "A",
+   "what": "lower end of each type's bootstrap 95% interval of the rank (bars)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/bootstrap_rankings/bootstrap_summary.csv",
+   "field": "ci_lower (the column)",
+   "value_read": {
+    "n": 35,
+    "sha256_of_float64_bytes": "a16495fa8be66fbb45b00f5c1b0d67114983610700d0d0a73b75a09380478ac8",
+    "minimum": 1.0,
+    "maximum": 35.0,
+    "median": 16.0
+   },
+   "kind": "csv_column",
+   "column": "ci_lower",
+   "where": null
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "A",
+   "what": "upper end of each type's bootstrap 95% interval of the rank (bars)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/bootstrap_rankings/bootstrap_summary.csv",
+   "field": "ci_upper (the column)",
+   "value_read": {
+    "n": 35,
+    "sha256_of_float64_bytes": "e60ade700391aa36d50a702570f1101e0541b2556285c14f871a249f4215f65b",
+    "minimum": 1.0,
+    "maximum": 35.0,
+    "median": 19.0
+   },
+   "kind": "csv_column",
+   "column": "ci_upper",
+   "where": null
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "A",
+   "what": "median width of the bootstrap 95% intervals",
+   "as_drawn": "3",
+   "file": "analysis/bootstrap_rankings/bootstrap_summary.csv",
+   "field": "median of ci_width",
+   "value_read": 3.0,
+   "kind": "csv_column_op",
+   "format": "g",
+   "column": "ci_width",
+   "where": null,
+   "op": "median"
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "A",
+   "what": "number of cell types",
+   "as_drawn": "35",
+   "file": "analysis/bootstrap_rankings/bootstrap_summary.csv",
+   "field": "count of cell_type",
+   "value_read": 35,
+   "kind": "csv_column_op",
+   "format": "int",
+   "column": "cell_type",
+   "where": null,
+   "op": "count"
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "A",
+   "what": "number of types whose category is STABLE_*",
+   "as_drawn": "35",
+   "file": "analysis/bootstrap_rankings/bootstrap_summary.csv",
+   "field": "number of rows whose category starts with 'STABLE'",
+   "value_read": 35,
+   "kind": "csv_count_prefix",
+   "format": "int",
+   "column": "category",
+   "prefix": "STABLE"
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "B",
+   "what": "bootstrap CI width of each included type (x of the points)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/rv13_precision_vs_shift_corrected.json",
+   "field": "per_type_mean_rank_shift[*].bootstrap_CI_width where included=True",
+   "value_read": {
+    "n": 20,
+    "sha256_of_float64_bytes": "767d0d356e532852f27f20f8d08b019392ac6f04a8813e643ee706e944c1ef7d",
+    "minimum": 0.0,
+    "maximum": 7.0,
+    "median": 3.0
+   },
+   "kind": "json_table",
+   "path": [
+    "per_type_mean_rank_shift"
+   ],
+   "inventory_row": "T59",
+   "inventory_source_file": "analysis/redteam/revision/rv13_precision_vs_shift_corrected.json",
+   "inventory_source_field": "rv13.p",
+   "table_field": "bootstrap_CI_width",
+   "where": {
+    "included": true
+   }
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "B",
+   "what": "mean cross-atlas rank shift of each included type, corrected columns (y of the points)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/rv13_precision_vs_shift_corrected.json",
+   "field": "per_type_mean_rank_shift[*].mean_rank_shift_rv13 where included=True",
+   "value_read": {
+    "n": 20,
+    "sha256_of_float64_bytes": "c87f71262beff9fb9f47e65c6ebff6d8a2a24a019b236053d2ca535058ca77ba",
+    "minimum": 2.4285714285714284,
+    "maximum": 10.0,
+    "median": 4.333333333333334
+   },
+   "kind": "json_table",
+   "path": [
+    "per_type_mean_rank_shift"
+   ],
+   "inventory_row": "T59",
+   "inventory_source_file": "analysis/redteam/revision/rv13_precision_vs_shift_corrected.json",
+   "inventory_source_field": "rv13.p",
+   "table_field": "mean_rank_shift_rv13",
+   "where": {
+    "included": true
+   }
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "B",
+   "what": "Spearman rho",
+   "as_drawn": "−0.40",
+   "file": "analysis/redteam/revision/rv13_precision_vs_shift_corrected.json",
+   "field": "rv13.rho",
+   "value_read": -0.400556892248486,
+   "kind": "json",
+   "path": [
+    "rv13",
+    "rho"
+   ],
+   "format": "minus2",
+   "inventory_row": "T59",
+   "inventory_source_file": "analysis/redteam/revision/rv13_precision_vs_shift_corrected.json",
+   "inventory_source_field": "rv13.p"
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "B",
+   "what": "lower end of the 95% interval of rho (Fisher)",
+   "as_drawn": "−0.73",
+   "file": "analysis/redteam/revision/rv13_precision_vs_shift_corrected.json",
+   "field": "rv13.fisher_ci95[0]",
+   "value_read": -0.7297511558618509,
+   "kind": "json",
+   "path": [
+    "rv13",
+    "fisher_ci95",
+    0
+   ],
+   "format": "signed2",
+   "inventory_row": "T59",
+   "inventory_source_file": "analysis/redteam/revision/rv13_precision_vs_shift_corrected.json",
+   "inventory_source_field": "rv13.p"
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "B",
+   "what": "upper end of the 95% interval of rho (Fisher)",
+   "as_drawn": "+0.08",
+   "file": "analysis/redteam/revision/rv13_precision_vs_shift_corrected.json",
+   "field": "rv13.fisher_ci95[1]",
+   "value_read": 0.07940317280057613,
+   "kind": "json",
+   "path": [
+    "rv13",
+    "fisher_ci95",
+    1
+   ],
+   "format": "signed2",
+   "inventory_row": "T59",
+   "inventory_source_file": "analysis/redteam/revision/rv13_precision_vs_shift_corrected.json",
+   "inventory_source_field": "rv13.p"
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "B",
+   "what": "p of rho (two-sided)",
+   "as_drawn": "p = 0.080",
+   "file": "analysis/redteam/revision/rv13_precision_vs_shift_corrected.json",
+   "field": "rv13.p",
+   "value_read": 0.08009400602367057,
+   "kind": "json",
+   "path": [
+    "rv13",
+    "p"
+   ],
+   "format": "p3f",
+   "inventory_row": "T59",
+   "inventory_source_file": "analysis/redteam/revision/rv13_precision_vs_shift_corrected.json",
+   "inventory_source_field": "rv13.p"
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "B",
+   "what": "number of cell types",
+   "as_drawn": "20",
+   "file": "analysis/redteam/revision/rv13_precision_vs_shift_corrected.json",
+   "field": "rv13.n",
+   "value_read": 20,
+   "kind": "json",
+   "path": [
+    "rv13",
+    "n"
+   ],
+   "format": "int",
+   "inventory_row": "T59",
+   "inventory_source_file": "analysis/redteam/revision/rv13_precision_vs_shift_corrected.json",
+   "inventory_source_field": "rv13.p"
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "replicates per condition (key)",
+   "as_drawn": "100",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "replicates_per_condition",
+   "value_read": 100,
+   "kind": "json",
+   "path": [
+    "replicates_per_condition"
+   ],
+   "format": "int"
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "calibrated signal (key)",
+   "as_drawn": "3.68",
+   "file": "analysis/simulation_study/sweep_spread_results.json",
+   "field": "sweep[sigma=1.0].calibrated_signal",
+   "value_read": 3.683416443528231,
+   "kind": "json",
+   "path": [
+    "sweep",
+    {
+     "sigma": 1.0
+    },
+    "calibrated_signal"
+   ],
+   "format": "f2"
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "median recovery at the calibrated signal and 200 cells (dotted line and its label)",
+   "as_drawn": "0.45",
+   "file": "analysis/simulation_study/sweep_spread_results.json",
+   "field": "sweep[sigma=1.0].recovery[n_cells=200].median_rho",
+   "value_read": 0.4494397759103642,
+   "kind": "json",
+   "path": [
+    "sweep",
+    {
+     "sigma": 1.0
+    },
+    "recovery",
+    {
+     "n_cells": 200
+    },
+    "median_rho"
+   ],
+   "format": "f2"
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "signal 3.0, 50 cells: median over the replicates (point)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "conditions[curve=signal 3.0, n_cells_per_type=50].median_rho",
+   "value_read": 0.446218487394958,
+   "kind": "json",
+   "path": [
+    "conditions",
+    {
+     "curve": "signal 3.0",
+     "n_cells_per_type": 50
+    },
+    "median_rho"
+   ]
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "signal 3.0, 50 cells: lower quartile (bar)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "conditions[curve=signal 3.0, n_cells_per_type=50].q25_rho",
+   "value_read": 0.2897058823529412,
+   "kind": "json",
+   "path": [
+    "conditions",
+    {
+     "curve": "signal 3.0",
+     "n_cells_per_type": 50
+    },
+    "q25_rho"
+   ]
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "signal 3.0, 50 cells: upper quartile (bar)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "conditions[curve=signal 3.0, n_cells_per_type=50].q75_rho",
+   "value_read": 0.5301120448179272,
+   "kind": "json",
+   "path": [
+    "conditions",
+    {
+     "curve": "signal 3.0",
+     "n_cells_per_type": 50
+    },
+    "q75_rho"
+   ]
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "signal 3.0, 200 cells: median over the replicates (point)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "conditions[curve=signal 3.0, n_cells_per_type=200].median_rho",
+   "value_read": 0.4224089635854342,
+   "kind": "json",
+   "path": [
+    "conditions",
+    {
+     "curve": "signal 3.0",
+     "n_cells_per_type": 200
+    },
+    "median_rho"
+   ]
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "signal 3.0, 200 cells: lower quartile (bar)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "conditions[curve=signal 3.0, n_cells_per_type=200].q25_rho",
+   "value_read": 0.325140056022409,
+   "kind": "json",
+   "path": [
+    "conditions",
+    {
+     "curve": "signal 3.0",
+     "n_cells_per_type": 200
+    },
+    "q25_rho"
+   ]
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "signal 3.0, 200 cells: upper quartile (bar)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "conditions[curve=signal 3.0, n_cells_per_type=200].q75_rho",
+   "value_read": 0.5375350140056023,
+   "kind": "json",
+   "path": [
+    "conditions",
+    {
+     "curve": "signal 3.0",
+     "n_cells_per_type": 200
+    },
+    "q75_rho"
+   ]
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "signal 3.0, 500 cells: median over the replicates (point)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "conditions[curve=signal 3.0, n_cells_per_type=500].median_rho",
+   "value_read": 0.4137254901960785,
+   "kind": "json",
+   "path": [
+    "conditions",
+    {
+     "curve": "signal 3.0",
+     "n_cells_per_type": 500
+    },
+    "median_rho"
+   ]
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "signal 3.0, 500 cells: lower quartile (bar)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "conditions[curve=signal 3.0, n_cells_per_type=500].q25_rho",
+   "value_read": 0.296078431372549,
+   "kind": "json",
+   "path": [
+    "conditions",
+    {
+     "curve": "signal 3.0",
+     "n_cells_per_type": 500
+    },
+    "q25_rho"
+   ]
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "signal 3.0, 500 cells: upper quartile (bar)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "conditions[curve=signal 3.0, n_cells_per_type=500].q75_rho",
+   "value_read": 0.5352941176470588,
+   "kind": "json",
+   "path": [
+    "conditions",
+    {
+     "curve": "signal 3.0",
+     "n_cells_per_type": 500
+    },
+    "q75_rho"
+   ]
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "signal 3.0, 2000 cells: median over the replicates (point)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "conditions[curve=signal 3.0, n_cells_per_type=2000].median_rho",
+   "value_read": 0.4205882352941177,
+   "kind": "json",
+   "path": [
+    "conditions",
+    {
+     "curve": "signal 3.0",
+     "n_cells_per_type": 2000
+    },
+    "median_rho"
+   ]
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "signal 3.0, 2000 cells: lower quartile (bar)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "conditions[curve=signal 3.0, n_cells_per_type=2000].q25_rho",
+   "value_read": 0.275,
+   "kind": "json",
+   "path": [
+    "conditions",
+    {
+     "curve": "signal 3.0",
+     "n_cells_per_type": 2000
+    },
+    "q25_rho"
+   ]
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "signal 3.0, 2000 cells: upper quartile (bar)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "conditions[curve=signal 3.0, n_cells_per_type=2000].q75_rho",
+   "value_read": 0.5240196078431373,
+   "kind": "json",
+   "path": [
+    "conditions",
+    {
+     "curve": "signal 3.0",
+     "n_cells_per_type": 2000
+    },
+    "q75_rho"
+   ]
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "signal 3.0: signal level (key)",
+   "as_drawn": "3.0",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "conditions[curve=signal 3.0, n_cells_per_type=50].signal_strength",
+   "value_read": 3.0,
+   "kind": "json",
+   "path": [
+    "conditions",
+    {
+     "curve": "signal 3.0",
+     "n_cells_per_type": 50
+    },
+    "signal_strength"
+   ],
+   "format": "f1"
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "signal 5.0, 50 cells: median over the replicates (point)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "conditions[curve=signal 5.0, n_cells_per_type=50].median_rho",
+   "value_read": 0.44481792717086843,
+   "kind": "json",
+   "path": [
+    "conditions",
+    {
+     "curve": "signal 5.0",
+     "n_cells_per_type": 50
+    },
+    "median_rho"
+   ]
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "signal 5.0, 50 cells: lower quartile (bar)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "conditions[curve=signal 5.0, n_cells_per_type=50].q25_rho",
+   "value_read": 0.3593837535014006,
+   "kind": "json",
+   "path": [
+    "conditions",
+    {
+     "curve": "signal 5.0",
+     "n_cells_per_type": 50
+    },
+    "q25_rho"
+   ]
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "signal 5.0, 50 cells: upper quartile (bar)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "conditions[curve=signal 5.0, n_cells_per_type=50].q75_rho",
+   "value_read": 0.5536414565826331,
+   "kind": "json",
+   "path": [
+    "conditions",
+    {
+     "curve": "signal 5.0",
+     "n_cells_per_type": 50
+    },
+    "q75_rho"
+   ]
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "signal 5.0, 200 cells: median over the replicates (point)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "conditions[curve=signal 5.0, n_cells_per_type=200].median_rho",
+   "value_read": 0.4292717086834734,
+   "kind": "json",
+   "path": [
+    "conditions",
+    {
+     "curve": "signal 5.0",
+     "n_cells_per_type": 200
+    },
+    "median_rho"
+   ]
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "signal 5.0, 200 cells: lower quartile (bar)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "conditions[curve=signal 5.0, n_cells_per_type=200].q25_rho",
+   "value_read": 0.3452380952380953,
+   "kind": "json",
+   "path": [
+    "conditions",
+    {
+     "curve": "signal 5.0",
+     "n_cells_per_type": 200
+    },
+    "q25_rho"
+   ]
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "signal 5.0, 200 cells: upper quartile (bar)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "conditions[curve=signal 5.0, n_cells_per_type=200].q75_rho",
+   "value_read": 0.5281512605042018,
+   "kind": "json",
+   "path": [
+    "conditions",
+    {
+     "curve": "signal 5.0",
+     "n_cells_per_type": 200
+    },
+    "q75_rho"
+   ]
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "signal 5.0, 500 cells: median over the replicates (point)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "conditions[curve=signal 5.0, n_cells_per_type=500].median_rho",
+   "value_read": 0.4179271708683474,
+   "kind": "json",
+   "path": [
+    "conditions",
+    {
+     "curve": "signal 5.0",
+     "n_cells_per_type": 500
+    },
+    "median_rho"
+   ]
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "signal 5.0, 500 cells: lower quartile (bar)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "conditions[curve=signal 5.0, n_cells_per_type=500].q25_rho",
+   "value_read": 0.3120448179271709,
+   "kind": "json",
+   "path": [
+    "conditions",
+    {
+     "curve": "signal 5.0",
+     "n_cells_per_type": 500
+    },
+    "q25_rho"
+   ]
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "signal 5.0, 500 cells: upper quartile (bar)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "conditions[curve=signal 5.0, n_cells_per_type=500].q75_rho",
+   "value_read": 0.5351540616246498,
+   "kind": "json",
+   "path": [
+    "conditions",
+    {
+     "curve": "signal 5.0",
+     "n_cells_per_type": 500
+    },
+    "q75_rho"
+   ]
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "signal 5.0, 2000 cells: median over the replicates (point)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "conditions[curve=signal 5.0, n_cells_per_type=2000].median_rho",
+   "value_read": 0.4,
+   "kind": "json",
+   "path": [
+    "conditions",
+    {
+     "curve": "signal 5.0",
+     "n_cells_per_type": 2000
+    },
+    "median_rho"
+   ]
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "signal 5.0, 2000 cells: lower quartile (bar)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "conditions[curve=signal 5.0, n_cells_per_type=2000].q25_rho",
+   "value_read": 0.3014005602240897,
+   "kind": "json",
+   "path": [
+    "conditions",
+    {
+     "curve": "signal 5.0",
+     "n_cells_per_type": 2000
+    },
+    "q25_rho"
+   ]
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "signal 5.0, 2000 cells: upper quartile (bar)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "conditions[curve=signal 5.0, n_cells_per_type=2000].q75_rho",
+   "value_read": 0.5203081232492998,
+   "kind": "json",
+   "path": [
+    "conditions",
+    {
+     "curve": "signal 5.0",
+     "n_cells_per_type": 2000
+    },
+    "q75_rho"
+   ]
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "signal 5.0: signal level (key)",
+   "as_drawn": "5.0",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "conditions[curve=signal 5.0, n_cells_per_type=50].signal_strength",
+   "value_read": 5.0,
+   "kind": "json",
+   "path": [
+    "conditions",
+    {
+     "curve": "signal 5.0",
+     "n_cells_per_type": 50
+    },
+    "signal_strength"
+   ],
+   "format": "f1"
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "calibrated signal, 50 cells: median over the replicates (point)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "conditions[curve=calibrated signal, n_cells_per_type=50].median_rho",
+   "value_read": 0.46036414565826334,
+   "kind": "json",
+   "path": [
+    "conditions",
+    {
+     "curve": "calibrated signal",
+     "n_cells_per_type": 50
+    },
+    "median_rho"
+   ]
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "calibrated signal, 50 cells: lower quartile (bar)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "conditions[curve=calibrated signal, n_cells_per_type=50].q25_rho",
+   "value_read": 0.3437675070028011,
+   "kind": "json",
+   "path": [
+    "conditions",
+    {
+     "curve": "calibrated signal",
+     "n_cells_per_type": 50
+    },
+    "q25_rho"
+   ]
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "calibrated signal, 50 cells: upper quartile (bar)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "conditions[curve=calibrated signal, n_cells_per_type=50].q75_rho",
+   "value_read": 0.5530812324929972,
+   "kind": "json",
+   "path": [
+    "conditions",
+    {
+     "curve": "calibrated signal",
+     "n_cells_per_type": 50
+    },
+    "q75_rho"
+   ]
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "calibrated signal, 200 cells: median over the replicates (point)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "conditions[curve=calibrated signal, n_cells_per_type=200].median_rho",
+   "value_read": 0.4494397759103642,
+   "kind": "json",
+   "path": [
+    "conditions",
+    {
+     "curve": "calibrated signal",
+     "n_cells_per_type": 200
+    },
+    "median_rho"
+   ]
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "calibrated signal, 200 cells: lower quartile (bar)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "conditions[curve=calibrated signal, n_cells_per_type=200].q25_rho",
+   "value_read": 0.35973389355742297,
+   "kind": "json",
+   "path": [
+    "conditions",
+    {
+     "curve": "calibrated signal",
+     "n_cells_per_type": 200
+    },
+    "q25_rho"
+   ]
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "calibrated signal, 200 cells: upper quartile (bar)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "conditions[curve=calibrated signal, n_cells_per_type=200].q75_rho",
+   "value_read": 0.5530112044817928,
+   "kind": "json",
+   "path": [
+    "conditions",
+    {
+     "curve": "calibrated signal",
+     "n_cells_per_type": 200
+    },
+    "q75_rho"
+   ]
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "calibrated signal, 500 cells: median over the replicates (point)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "conditions[curve=calibrated signal, n_cells_per_type=500].median_rho",
+   "value_read": 0.43795518207282913,
+   "kind": "json",
+   "path": [
+    "conditions",
+    {
+     "curve": "calibrated signal",
+     "n_cells_per_type": 500
+    },
+    "median_rho"
+   ]
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "calibrated signal, 500 cells: lower quartile (bar)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "conditions[curve=calibrated signal, n_cells_per_type=500].q25_rho",
+   "value_read": 0.32703081232493,
+   "kind": "json",
+   "path": [
+    "conditions",
+    {
+     "curve": "calibrated signal",
+     "n_cells_per_type": 500
+    },
+    "q25_rho"
+   ]
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "calibrated signal, 500 cells: upper quartile (bar)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "conditions[curve=calibrated signal, n_cells_per_type=500].q75_rho",
+   "value_read": 0.5377450980392157,
+   "kind": "json",
+   "path": [
+    "conditions",
+    {
+     "curve": "calibrated signal",
+     "n_cells_per_type": 500
+    },
+    "q75_rho"
+   ]
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "calibrated signal, 2000 cells: median over the replicates (point)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "conditions[curve=calibrated signal, n_cells_per_type=2000].median_rho",
+   "value_read": 0.4354341736694678,
+   "kind": "json",
+   "path": [
+    "conditions",
+    {
+     "curve": "calibrated signal",
+     "n_cells_per_type": 2000
+    },
+    "median_rho"
+   ]
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "calibrated signal, 2000 cells: lower quartile (bar)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "conditions[curve=calibrated signal, n_cells_per_type=2000].q25_rho",
+   "value_read": 0.3089635854341737,
+   "kind": "json",
+   "path": [
+    "conditions",
+    {
+     "curve": "calibrated signal",
+     "n_cells_per_type": 2000
+    },
+    "q25_rho"
+   ]
+  },
+  {
+   "figure": "Fig 4",
+   "panel": "C",
+   "what": "calibrated signal, 2000 cells: upper quartile (bar)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/fig4c_simulation_replicates.json",
+   "field": "conditions[curve=calibrated signal, n_cells_per_type=2000].q75_rho",
+   "value_read": 0.555952380952381,
+   "kind": "json",
+   "path": [
+    "conditions",
+    {
+     "curve": "calibrated signal",
+     "n_cells_per_type": 2000
+    },
+    "q75_rho"
+   ]
+  },
+  {
+   "figure": "Fig 5",
+   "panel": "A, B, C",
+   "what": "conservation score C of the valid orthologs (histogram of A, y of both plots of B, percentile ranks of C)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/conserved_contribution/gene_conservation_core.csv",
+   "field": "C_pearson, rows where it is defined",
+   "value_read": {
+    "n": 15940,
+    "sha256_of_float64_bytes": "ba7b23aa3d78ca137540b3731f6975892926f75f1a7af9122f886641073bf5aa",
+    "minimum": -0.5670391587885288,
+    "maximum": 0.9999500281753492,
+    "median": 0.355615432915397
+   },
+   "kind": "csv_column",
+   "column": "C_pearson",
+   "where": null,
+   "dropna": true
+  },
+  {
+   "figure": "Fig 5",
+   "panel": "B",
+   "what": "mean expression of the valid orthologs (x of the left plot)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/conserved_contribution/gene_conservation_core.csv",
+   "field": "mean_expression, rows where C_pearson is defined",
+   "value_read": {
+    "n": 15940,
+    "sha256_of_float64_bytes": "d195ceb014ab6e0e8a9251642ffcdf33cbb577ccc87669da95d32eb413ad4f85",
+    "minimum": 3.1431845714285725e-08,
+    "maximum": 3.2251777571428577,
+    "median": 0.09394359584285705
+   },
+   "kind": "csv_column",
+   "column": "mean_expression",
+   "where": null,
+   "dropna_on": "C_pearson"
+  },
+  {
+   "figure": "Fig 5",
+   "panel": "B",
+   "what": "specificity Tau of the valid orthologs (x of the right plot)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "docs/supplementary_materials/table_S11_gene_conservation.csv",
+   "field": "tau, the genes with a defined C in the order of gene_conservation_core.csv",
+   "value_read": {
+    "n": 15940,
+    "sha256_of_float64_bytes": "39ee9b5f256f7b131e84aae48c02cf3a45e4df454402940784a2cd3566c1a4bc",
+    "minimum": 0.2026744896667387,
+    "maximum": 1.0,
+    "median": 0.7385033077720256
+   },
+   "kind": "csv_column",
+   "column": "tau",
+   "where": null,
+   "order_of": "analysis/conserved_contribution/gene_conservation_core.csv",
+   "dropna_on": "C_pearson"
+  },
+  {
+   "figure": "Fig 5",
+   "panel": "A",
+   "what": "number of valid orthologs (title)",
+   "as_drawn": "15,940",
+   "file": "analysis/conserved_contribution/gate_results.json",
+   "field": "n_valid",
+   "value_read": 15940,
+   "kind": "json",
+   "path": [
+    "n_valid"
+   ],
+   "format": "comma"
+  },
+  {
+   "figure": "Fig 5",
+   "panel": "A",
+   "what": "upper quartile of C (dashed line and label)",
+   "as_drawn": "0.59",
+   "file": "analysis/conserved_contribution/gate_results.json",
+   "field": "thresholds.q75",
+   "value_read": 0.5918600112339998,
+   "kind": "json",
+   "path": [
+    "thresholds",
+    "q75"
+   ],
+   "format": "f2"
+  },
+  {
+   "figure": "Fig 5",
+   "panel": "A",
+   "what": "lower quartile of C (dashed line and label)",
+   "as_drawn": "0.10",
+   "file": "analysis/conserved_contribution/gate_results.json",
+   "field": "thresholds.q25",
+   "value_read": 0.09594101028127276,
+   "kind": "json",
+   "path": [
+    "thresholds",
+    "q25"
+   ],
+   "format": "f2"
+  },
+  {
+   "figure": "Fig 5",
+   "panel": "A",
+   "what": "Hartigan dip statistic D (title)",
+   "as_drawn": "0.007",
+   "file": "analysis/conserved_contribution/robustness_results.json",
+   "field": "dip_D",
+   "value_read": 0.006989131871422039,
+   "kind": "json",
+   "path": [
+    "dip_D"
+   ],
+   "format": "f3",
+   "inventory_row": "T92",
+   "inventory_source_file": "analysis/conserved_contribution/robustness_results.json",
+   "inventory_source_field": "dip_p"
+  },
+  {
+   "figure": "Fig 5",
+   "panel": "B",
+   "what": "Spearman rho of C with mean expression (title)",
+   "as_drawn": "0.22",
+   "file": "analysis/conserved_contribution/gate_results.json",
+   "field": "check2.spearman_C_vs_expr",
+   "value_read": 0.22154583490169433,
+   "kind": "json",
+   "path": [
+    "check2",
+    "spearman_C_vs_expr"
+   ],
+   "format": "f2"
+  },
+  {
+   "figure": "Fig 5",
+   "panel": "B",
+   "what": "Spearman rho of C with specificity (title)",
+   "as_drawn": "0.06",
+   "file": "analysis/conserved_contribution/robustness_results.json",
+   "field": "rho_C_tau",
+   "value_read": 0.05570998566246312,
+   "kind": "json",
+   "path": [
+    "rho_C_tau"
+   ],
+   "format": "f2"
+  },
+  {
+   "figure": "Fig 5",
+   "panel": "C",
+   "what": "number of master regulators in the gene space (title)",
+   "as_drawn": "73",
+   "file": "analysis/conserved_contribution/highN_tf_pvalues.json",
+   "field": "n_testable_tfs",
+   "value_read": 73,
+   "kind": "json",
+   "path": [
+    "n_testable_tfs"
+   ],
+   "format": "int",
+   "inventory_row": "T93",
+   "inventory_source_file": "analysis/conserved_contribution/highN_tf_pvalues.json",
+   "inventory_source_field": "expression_matched.p_empirical"
+  },
+  {
+   "figure": "Fig 5",
+   "panel": "C",
+   "what": "median C percentile of the master regulators (orange line, its label and the key)",
+   "as_drawn": "0.94",
+   "file": "analysis/conserved_contribution/highN_tf_pvalues.json",
+   "field": "expression_matched.obs_median",
+   "value_read": 0.9377038895859473,
+   "kind": "json",
+   "path": [
+    "expression_matched",
+    "obs_median"
+   ],
+   "format": "f2",
+   "inventory_row": "T93",
+   "inventory_source_file": "analysis/conserved_contribution/highN_tf_pvalues.json",
+   "inventory_source_field": "expression_matched.p_empirical"
+  },
+  {
+   "figure": "Fig 5",
+   "panel": "C",
+   "what": "median of the expression-matched null (key)",
+   "as_drawn": "0.54",
+   "file": "analysis/conserved_contribution/highN_tf_pvalues.json",
+   "field": "expression_matched.null_median",
+   "value_read": 0.5399623588456712,
+   "kind": "json",
+   "path": [
+    "expression_matched",
+    "null_median"
+   ],
+   "format": "f2",
+   "inventory_row": "T93",
+   "inventory_source_file": "analysis/conserved_contribution/highN_tf_pvalues.json",
+   "inventory_source_field": "expression_matched.p_empirical"
+  },
+  {
+   "figure": "Fig 5",
+   "panel": "C",
+   "what": "median of the null matched on expression and specificity (key)",
+   "as_drawn": "0.76",
+   "file": "analysis/conserved_contribution/highN_tf_pvalues.json",
+   "field": "joint_expr_tau_matched.null_median",
+   "value_read": 0.7611041405269762,
+   "kind": "json",
+   "path": [
+    "joint_expr_tau_matched",
+    "null_median"
+   ],
+   "format": "f2",
+   "inventory_row": "T94",
+   "inventory_source_file": "analysis/conserved_contribution/highN_tf_pvalues.json",
+   "inventory_source_field": "joint_expr_tau_matched.p_empirical"
+  },
+  {
+   "figure": "Fig 5",
+   "panel": "C",
+   "what": "the 1,000 expression-matched null medians (histogram)",
+   "as_drawn": "(drawn as a histogram)",
+   "file": "analysis/conserved_contribution/highN_tf_pvalues.json",
+   "field": "the draws are in no file; their median is compared with null_median of the 1,000,000-draw run",
+   "value_read": {
+    "n": 1000,
+    "sha256_of_float64_bytes": "21bf0776d50af7484813a8c8e52a04ce4e8b206b75754f4194ce402f35c58aac",
+    "minimum": 0.3737766624843162,
+    "maximum": 0.6961731493099121,
+    "median": 0.5411543287327478
+   },
+   "kind": "regenerated",
+   "note": "regenerated when the figure is drawn by gate_lib.matched_draws with numpy default_rng(42), as analysis/conserved_contribution/make_figure7.py does; their median equals the printed one at the two decimals printed",
+   "median_minus_stored": 0.0011919698870765938
+  },
+  {
+   "figure": "Fig 5",
+   "panel": "C",
+   "what": "the 1,000 expression- and specificity-matched null medians (histogram)",
+   "as_drawn": "(drawn as a histogram)",
+   "file": "analysis/conserved_contribution/highN_tf_pvalues.json",
+   "field": "the draws are in no file; their median is compared with null_median of the 1,000,000-draw run",
+   "value_read": {
+    "n": 1000,
+    "sha256_of_float64_bytes": "409b31461cddc63cab4105ee96b3b127ee189e587990d1fabf6cbd8b50fc291c",
+    "minimum": 0.4655583437892095,
+    "maximum": 0.888582183186951,
+    "median": 0.7611355081555835
+   },
+   "kind": "regenerated",
+   "note": "regenerated when the figure is drawn by gate_lib.matched_draws with numpy default_rng(123), as analysis/conserved_contribution/make_figure7.py does; their median equals the printed one at the two decimals printed",
+   "median_minus_stored": 3.136762860733722e-05
+  },
+  {
+   "figure": "Fig 5",
+   "panel": "C",
+   "what": "number of draws of the high-N run, expression_matched (sets the bound in the title)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/conserved_contribution/highN_tf_pvalues.json",
+   "field": "expression_matched.n_draws",
+   "value_read": 1000000,
+   "kind": "json",
+   "path": [
+    "expression_matched",
+    "n_draws"
+   ],
+   "inventory_row": "T93",
+   "inventory_source_file": "analysis/conserved_contribution/highN_tf_pvalues.json",
+   "inventory_source_field": "expression_matched.p_empirical"
+  },
+  {
+   "figure": "Fig 5",
+   "panel": "C",
+   "what": "empirical p of the high-N run, expression_matched (title)",
+   "as_drawn": "p < 10^-6",
+   "file": "analysis/conserved_contribution/highN_tf_pvalues.json",
+   "field": "expression_matched.p_empirical",
+   "value_read": 9.99999000001e-07,
+   "kind": "json",
+   "path": [
+    "expression_matched",
+    "p_empirical"
+   ],
+   "format": "p_floor",
+   "inventory_row": "T93",
+   "inventory_source_file": "analysis/conserved_contribution/highN_tf_pvalues.json",
+   "inventory_source_field": "expression_matched.p_empirical"
+  },
+  {
+   "figure": "Fig 5",
+   "panel": "C",
+   "what": "number of draws of the high-N run, joint_expr_tau_matched (sets the bound in the title)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/conserved_contribution/highN_tf_pvalues.json",
+   "field": "joint_expr_tau_matched.n_draws",
+   "value_read": 1000000,
+   "kind": "json",
+   "path": [
+    "joint_expr_tau_matched",
+    "n_draws"
+   ],
+   "inventory_row": "T94",
+   "inventory_source_file": "analysis/conserved_contribution/highN_tf_pvalues.json",
+   "inventory_source_field": "joint_expr_tau_matched.p_empirical"
+  },
+  {
+   "figure": "Fig 5",
+   "panel": "C",
+   "what": "empirical p of the high-N run, joint_expr_tau_matched (title)",
+   "as_drawn": "p < 10^-6",
+   "file": "analysis/conserved_contribution/highN_tf_pvalues.json",
+   "field": "joint_expr_tau_matched.p_empirical",
+   "value_read": 9.99999000001e-07,
+   "kind": "json",
+   "path": [
+    "joint_expr_tau_matched",
+    "p_empirical"
+   ],
+   "format": "p_floor",
+   "inventory_row": "T94",
+   "inventory_source_file": "analysis/conserved_contribution/highN_tf_pvalues.json",
+   "inventory_source_field": "joint_expr_tau_matched.p_empirical"
+  },
+  {
+   "figure": "Fig 5",
+   "panel": "C",
+   "what": "bound of the p in the title and the number of nulls that clear it",
+   "as_drawn": "p < 10^-6 vs both",
+   "file": "analysis/conserved_contribution/highN_tf_pvalues.json",
+   "field": "expression_matched.p_empirical; joint_expr_tau_matched.p_empirical",
+   "value_read": {
+    "statement": "2 of the 2 empirical p-values are below 10^-6, the power of ten just above the floor 1/(n_draws + 1)",
+    "true": true
+   },
+   "kind": "derived",
+   "inputs": [
+    {
+     "file": "analysis/conserved_contribution/highN_tf_pvalues.json",
+     "field": "expression_matched.p_empirical",
+     "path": [
+      "expression_matched",
+      "p_empirical"
+     ]
+    },
+    {
+     "file": "analysis/conserved_contribution/highN_tf_pvalues.json",
+     "field": "joint_expr_tau_matched.p_empirical",
+     "path": [
+      "joint_expr_tau_matched",
+      "p_empirical"
+     ]
+    }
+   ]
+  },
+  {
+   "figure": "Fig 5",
+   "panel": "D",
+   "what": "number of donor splits (key)",
+   "as_drawn": "100",
+   "file": "analysis/conserved_contribution/donor_stability/donor_stability_results.json",
+   "field": "donor_split_cap10000.n_split",
+   "value_read": 100,
+   "kind": "json",
+   "path": [
+    "donor_split_cap10000",
+    "n_split"
+   ],
+   "format": "int"
+  },
+  {
+   "figure": "Fig 5",
+   "panel": "D",
+   "what": "median cross-half agreement over the donor splits (line, its label, key and title)",
+   "as_drawn": "0.80",
+   "file": "analysis/conserved_contribution/donor_stability/donor_stability_results.json",
+   "field": "donor_split_cap10000.cross_half_C_spearman_median",
+   "value_read": 0.7954227089705543,
+   "kind": "json",
+   "path": [
+    "donor_split_cap10000",
+    "cross_half_C_spearman_median"
+   ],
+   "format": "f2"
+  },
+  {
+   "figure": "Fig 5",
+   "panel": "D",
+   "what": "cell-sampling ceiling (dashed line and key)",
+   "as_drawn": "0.94",
+   "file": "analysis/conserved_contribution/donor_stability/donor_stability_results.json",
+   "field": "ceiling_cellsplit_spearman_median",
+   "value_read": 0.9433716176241689,
+   "kind": "json",
+   "path": [
+    "ceiling_cellsplit_spearman_median"
+   ],
+   "format": "f2"
+  },
+  {
+   "figure": "Fig 5",
+   "panel": "D",
+   "what": "95th percentile of the shuffle null (dotted line and key)",
+   "as_drawn": "0.015",
+   "file": "analysis/conserved_contribution/donor_stability/donor_stability_results.json",
+   "field": "null_shuffle_spearman_95",
+   "value_read": 0.014904606321176139,
+   "kind": "json",
+   "path": [
+    "null_shuffle_spearman_95"
+   ],
+   "format": "f3"
+  },
+  {
+   "figure": "Fig 5",
+   "panel": "D",
+   "what": "share of halves in which the master regulators are recovered (title: halves recovered of 2 x the number of splits)",
+   "as_drawn": "200/200",
+   "file": "analysis/conserved_contribution/donor_stability/donor_stability_results.json",
+   "field": "donor_split_cap10000.frac_halves_BOTH",
+   "value_read": 1.0,
+   "kind": "json",
+   "path": [
+    "donor_split_cap10000",
+    "frac_halves_BOTH"
+   ],
+   "format": "int(value x 2 x n_split) / (2 x n_split)"
+  },
+  {
+   "figure": "Fig 5",
+   "panel": "D",
+   "what": "the 100 donor-split cross-half correlations (histogram)",
+   "as_drawn": "(drawn as a histogram)",
+   "file": "analysis/conserved_contribution/donor_stability/donor_stability_results.json",
+   "field": "donor_split_cap10000.cross_half_C_spearman_median is the median of these values; the values themselves are in no file",
+   "value_read": {
+    "n": 100,
+    "sha256_of_float64_bytes": "d22a021d2418df274c36a570af3b131fcbbacf18f3a889323583874d28455e05",
+    "minimum": 0.683686924995293,
+    "maximum": 0.8370825253014786,
+    "median": 0.7954227458437315
+   },
+   "kind": "regenerated",
+   "note": "recomputed when the figure is drawn from the per-donor aggregates (git-ignored; found in the other clone (~/cellwarp), read in place) with numpy default_rng(100 + split), as analysis/conserved_contribution/make_figure7.py does; their median differs from the stored value by 3.7e-08",
+   "aggregates": {
+    "agg_human_cap10000.npz": "0ca5f3325a98853757365bb256e6104bb9132bfccbd3a3b50aabd5717d26134b",
+    "agg_human_cap10000_groups.csv": "7d77cdcfa8e75701cb9116538c334ec3b607cd2bc8227c93af912d7b2e4ebe51",
+    "agg_mouse_cap10000.npz": "dd6b590bd93b7d7ac5fdf1b86b1663b36172d6a331c6423549d0925463d07e2b",
+    "agg_mouse_cap10000_groups.csv": "f24709f596cc4af6c92481a08b3d13fd459a0cb5860c7d1ef993ca2c8fc43269"
+   },
+   "median_minus_stored": 3.687317717826488e-08
+  },
+  {
+   "figure": "Fig 5",
+   "panel": "(line under the panels)",
+   "what": "number of matched cell types in the definition of C",
+   "as_drawn": "35",
+   "file": "analysis/permutation_1M/results_1M.json",
+   "field": "n_cell_types",
+   "value_read": 35,
+   "kind": "json",
+   "path": [
+    "n_cell_types"
+   ],
+   "format": "int"
+  },
+  {
+   "figure": "S1 Fig",
+   "panel": "A",
+   "what": "null distribution of the independent-PCA test (histogram, 120 bins)",
+   "as_drawn": "(drawn as a histogram)",
+   "file": "analysis/independent_pca_sensitivity/null_distribution_independent_pca.npy",
+   "field": "(the whole array)",
+   "value_read": {
+    "n": 1000000,
+    "sha256_of_float64_bytes": "201c1f3959480201b324f3b39e3ed9bdc81554a2e9d1ce200495e5ebca961057",
+    "minimum": 93.74832666748514,
+    "maximum": 119.33002760218488,
+    "median": 111.47293116087236
+   },
+   "kind": "npy",
+   "inventory_row": "T05",
+   "inventory_source_file": "analysis/independent_pca_sensitivity/independent_pca_results.json",
+   "inventory_source_field": "permutation_test.p_value"
+  },
+  {
+   "figure": "S1 Fig",
+   "panel": "A",
+   "what": "observed Procrustes distance (line and its label)",
+   "as_drawn": "52.7",
+   "file": "analysis/independent_pca_sensitivity/independent_pca_results.json",
+   "field": "procrustes.distance",
+   "value_read": 52.715912645073274,
+   "kind": "json",
+   "path": [
+    "procrustes",
+    "distance"
+   ],
+   "format": "f1",
+   "inventory_row": "T05",
+   "inventory_source_file": "analysis/independent_pca_sensitivity/independent_pca_results.json",
+   "inventory_source_field": "permutation_test.p_value"
+  },
+  {
+   "figure": "S1 Fig",
+   "panel": "A",
+   "what": "obs/null of the independent-PCA test",
+   "as_drawn": "0.473",
+   "file": "analysis/independent_pca_sensitivity/independent_pca_results.json",
+   "field": "permutation_test.obs_null_ratio",
+   "value_read": 0.47290326087322676,
+   "kind": "json",
+   "path": [
+    "permutation_test",
+    "obs_null_ratio"
+   ],
+   "format": "f3",
+   "inventory_row": "T05",
+   "inventory_source_file": "analysis/independent_pca_sensitivity/independent_pca_results.json",
+   "inventory_source_field": "permutation_test.p_value"
+  },
+  {
+   "figure": "S1 Fig",
+   "panel": "A",
+   "what": "p of the independent-PCA test",
+   "as_drawn": "p < 10^-6",
+   "file": "analysis/independent_pca_sensitivity/independent_pca_results.json",
+   "field": "permutation_test.p_value",
+   "value_read": 9.99999000001e-07,
+   "kind": "json",
+   "path": [
+    "permutation_test",
+    "p_value"
+   ],
+   "format": "p_floor",
+   "inventory_row": "T05",
+   "inventory_source_file": "analysis/independent_pca_sensitivity/independent_pca_results.json",
+   "inventory_source_field": "permutation_test.p_value"
+  },
+  {
+   "figure": "S1 Fig",
+   "panel": "A",
+   "what": "number of permutations",
+   "as_drawn": "1,000,000",
+   "file": "analysis/independent_pca_sensitivity/independent_pca_results.json",
+   "field": "permutation_test.n_permutations",
+   "value_read": 1000000,
+   "kind": "json",
+   "path": [
+    "permutation_test",
+    "n_permutations"
+   ],
+   "format": "comma",
+   "inventory_row": "T05",
+   "inventory_source_file": "analysis/independent_pca_sensitivity/independent_pca_results.json",
+   "inventory_source_field": "permutation_test.p_value"
+  },
+  {
+   "figure": "S1 Fig",
+   "panel": "B",
+   "what": "joint-PCA rank of each type (x of the points)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/independent_pca_sensitivity/independent_pca_results.json",
+   "field": "residuals[*].joint_rank",
+   "value_read": {
+    "n": 35,
+    "sha256_of_float64_bytes": "a327085a5756b1d963bbe5b343e476bd1648f55c5c87746a20d18440fc3e5213",
+    "minimum": 1.0,
+    "maximum": 35.0,
+    "median": 18.0
+   },
+   "kind": "json_table",
+   "path": [
+    "residuals"
+   ],
+   "table_field": "joint_rank",
+   "where": null
+  },
+  {
+   "figure": "S1 Fig",
+   "panel": "B",
+   "what": "independent-PCA rank of each type (y of the points)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/independent_pca_sensitivity/independent_pca_results.json",
+   "field": "residuals[*].rank",
+   "value_read": {
+    "n": 35,
+    "sha256_of_float64_bytes": "b00b1f68f192e61bc4fe89ebea3879612c44300c8140c12231990a7d0bbac8ab",
+    "minimum": 1.0,
+    "maximum": 35.0,
+    "median": 18.0
+   },
+   "kind": "json_table",
+   "path": [
+    "residuals"
+   ],
+   "table_field": "rank",
+   "where": null
+  },
+  {
+   "figure": "S1 Fig",
+   "panel": "B",
+   "what": "Spearman rho between the two rankings",
+   "as_drawn": "0.915",
+   "file": "analysis/independent_pca_sensitivity/independent_pca_results.json",
+   "field": "comparison_to_joint_pca.spearman_rho",
+   "value_read": 0.9151260504201681,
+   "kind": "json",
+   "path": [
+    "comparison_to_joint_pca",
+    "spearman_rho"
+   ],
+   "format": "f3",
+   "inventory_row": "T06",
+   "inventory_source_file": "analysis/independent_pca_sensitivity/independent_pca_results.json",
+   "inventory_source_field": "comparison_to_joint_pca.spearman_p"
+  },
+  {
+   "figure": "S1 Fig",
+   "panel": "B",
+   "what": "p of that rho",
+   "as_drawn": "p = 1.4 x 10^-14",
+   "file": "analysis/independent_pca_sensitivity/independent_pca_results.json",
+   "field": "comparison_to_joint_pca.spearman_p",
+   "value_read": 1.4340654644161655e-14,
+   "kind": "json",
+   "path": [
+    "comparison_to_joint_pca",
+    "spearman_p"
+   ],
+   "inventory_row": "T06",
+   "inventory_source_file": "analysis/independent_pca_sensitivity/independent_pca_results.json",
+   "inventory_source_field": "comparison_to_joint_pca.spearman_p",
+   "format": "mantissa to one decimal times a power of ten"
+  },
+  {
+   "figure": "S1 Fig",
+   "panel": "C",
+   "what": "detection rate at each signal strength, 15 types (line)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/simulation_study/simulation_results.json",
+   "field": "power_curve[*].detection_rate where n_types=15",
+   "value_read": {
+    "n": 10,
+    "sha256_of_float64_bytes": "b9b8eb4bf3a3d4f93e72009463fbc0c03a755c88e201df5fd12dd6a79c1d84a2",
+    "minimum": 0.05,
+    "maximum": 1.0,
+    "median": 0.895
+   },
+   "kind": "json_table",
+   "path": [
+    "power_curve"
+   ],
+   "table_field": "detection_rate",
+   "where": {
+    "n_types": 15
+   }
+  },
+  {
+   "figure": "S1 Fig",
+   "panel": "C",
+   "what": "detection rate at each signal strength, 25 types (line)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/simulation_study/simulation_results.json",
+   "field": "power_curve[*].detection_rate where n_types=25",
+   "value_read": {
+    "n": 10,
+    "sha256_of_float64_bytes": "e6de2a6b42a9ca0b25ce3fcdb56c7997e54cb30ebc2db27cbf4d89b45b740fd9",
+    "minimum": 0.02,
+    "maximum": 1.0,
+    "median": 0.995
+   },
+   "kind": "json_table",
+   "path": [
+    "power_curve"
+   ],
+   "table_field": "detection_rate",
+   "where": {
+    "n_types": 25
+   }
+  },
+  {
+   "figure": "S1 Fig",
+   "panel": "C",
+   "what": "detection rate at each signal strength, 35 types (line)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/simulation_study/simulation_results.json",
+   "field": "power_curve[*].detection_rate where n_types=35",
+   "value_read": {
+    "n": 10,
+    "sha256_of_float64_bytes": "ac5eb391445f881d17d23dfe526057653f04e01afa055f1be1bd3d25224e6f6f",
+    "minimum": 0.02,
+    "maximum": 1.0,
+    "median": 1.0
+   },
+   "kind": "json_table",
+   "path": [
+    "power_curve"
+   ],
+   "table_field": "detection_rate",
+   "where": {
+    "n_types": 35
+   }
+  },
+  {
+   "figure": "S1 Fig",
+   "panel": "C",
+   "what": "calibrated signal of the real data (dashed vertical line)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/simulation_study/simulation_results.json",
+   "field": "calibration.estimated_real_signal",
+   "value_read": 3.683,
+   "kind": "json",
+   "path": [
+    "calibration",
+    "estimated_real_signal"
+   ]
+  },
+  {
+   "figure": "S1 Fig",
+   "panel": "C",
+   "what": "obs/null of the real data that the signal was calibrated to (annotation)",
+   "as_drawn": "0.522",
+   "file": "analysis/simulation_study/simulation_results.json",
+   "field": "calibration.real_obs_null_target",
+   "value_read": 0.522,
+   "kind": "json",
+   "path": [
+    "calibration",
+    "real_obs_null_target"
+   ],
+   "format": "f3"
+  },
+  {
+   "figure": "S1 Fig",
+   "panel": "D",
+   "what": "mean recovery at each signal strength, 50 cells per type (points)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/simulation_study/simulation_results.json",
+   "field": "ranking_recovery[*].mean_rho where n_cells_per_type=50",
+   "value_read": {
+    "n": 7,
+    "sha256_of_float64_bytes": "d2e151ebcb070e5bcd6c04f692cf478570788496167b8f3fc18466a44435b984",
+    "minimum": -0.5440784313725492,
+    "maximum": 0.4358291316526611,
+    "median": 0.2260812324929972
+   },
+   "kind": "json_table",
+   "path": [
+    "ranking_recovery"
+   ],
+   "table_field": "mean_rho",
+   "where": {
+    "n_cells_per_type": 50
+   }
+  },
+  {
+   "figure": "S1 Fig",
+   "panel": "D",
+   "what": "sd of the recovery at each signal strength, 50 cells per type (bars)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/simulation_study/simulation_results.json",
+   "field": "ranking_recovery[*].std_rho where n_cells_per_type=50",
+   "value_read": {
+    "n": 7,
+    "sha256_of_float64_bytes": "5ebd82666796c8b6aade50bdcacd0b3e555f0a8af280d6aa2e0a298e1f5af99d",
+    "minimum": 0.13460445627742884,
+    "maximum": 0.1966535419161833,
+    "median": 0.1490641190026674
+   },
+   "kind": "json_table",
+   "path": [
+    "ranking_recovery"
+   ],
+   "table_field": "std_rho",
+   "where": {
+    "n_cells_per_type": 50
+   }
+  },
+  {
+   "figure": "S1 Fig",
+   "panel": "D",
+   "what": "mean recovery at each signal strength, 200 cells per type (points)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/simulation_study/simulation_results.json",
+   "field": "ranking_recovery[*].mean_rho where n_cells_per_type=200",
+   "value_read": {
+    "n": 7,
+    "sha256_of_float64_bytes": "f7aaac226714a7d579271e723d8138188b439d3c791e16a3c8f9aa6968f5f876",
+    "minimum": -0.5321176470588236,
+    "maximum": 0.42932212885154075,
+    "median": 0.23131932773109248
+   },
+   "kind": "json_table",
+   "path": [
+    "ranking_recovery"
+   ],
+   "table_field": "mean_rho",
+   "where": {
+    "n_cells_per_type": 200
+   }
+  },
+  {
+   "figure": "S1 Fig",
+   "panel": "D",
+   "what": "sd of the recovery at each signal strength, 200 cells per type (bars)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/simulation_study/simulation_results.json",
+   "field": "ranking_recovery[*].std_rho where n_cells_per_type=200",
+   "value_read": {
+    "n": 7,
+    "sha256_of_float64_bytes": "14c909660a66ef8e939d4e4d3f0ef5f19d08a718b05fbe6471e887fbbe79f11a",
+    "minimum": 0.13204614432294104,
+    "maximum": 0.2009381136100886,
+    "median": 0.15855644280905684
+   },
+   "kind": "json_table",
+   "path": [
+    "ranking_recovery"
+   ],
+   "table_field": "std_rho",
+   "where": {
+    "n_cells_per_type": 200
+   }
+  },
+  {
+   "figure": "S1 Fig",
+   "panel": "D",
+   "what": "mean recovery at each signal strength, 500 cells per type (points)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/simulation_study/simulation_results.json",
+   "field": "ranking_recovery[*].mean_rho where n_cells_per_type=500",
+   "value_read": {
+    "n": 7,
+    "sha256_of_float64_bytes": "6bd0a610646268412b3adbd196e4607818b0f927e84f38be14825badc4239997",
+    "minimum": -0.5264509803921569,
+    "maximum": 0.4218599439775911,
+    "median": 0.22632492997198878
+   },
+   "kind": "json_table",
+   "path": [
+    "ranking_recovery"
+   ],
+   "table_field": "mean_rho",
+   "where": {
+    "n_cells_per_type": 500
+   }
+  },
+  {
+   "figure": "S1 Fig",
+   "panel": "D",
+   "what": "sd of the recovery at each signal strength, 500 cells per type (bars)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/simulation_study/simulation_results.json",
+   "field": "ranking_recovery[*].std_rho where n_cells_per_type=500",
+   "value_read": {
+    "n": 7,
+    "sha256_of_float64_bytes": "6843d6f4781b244a6c82438ec26ec413c5894fbf9e5aac5326e1aa07d67f0db2",
+    "minimum": 0.1354386968386014,
+    "maximum": 0.2246009711607269,
+    "median": 0.16219913366241892
+   },
+   "kind": "json_table",
+   "path": [
+    "ranking_recovery"
+   ],
+   "table_field": "std_rho",
+   "where": {
+    "n_cells_per_type": 500
+   }
+  },
+  {
+   "figure": "S1 Fig",
+   "panel": "D",
+   "what": "mean recovery at each signal strength, 2000 cells per type (points)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/simulation_study/simulation_results.json",
+   "field": "ranking_recovery[*].mean_rho where n_cells_per_type=2000",
+   "value_read": {
+    "n": 7,
+    "sha256_of_float64_bytes": "e9d59cb7695cb90eee019cc8032dd76f32383eefc6bd623f640e21067531dd93",
+    "minimum": -0.525280112044818,
+    "maximum": 0.4058179271708684,
+    "median": 0.22543417366946783
+   },
+   "kind": "json_table",
+   "path": [
+    "ranking_recovery"
+   ],
+   "table_field": "mean_rho",
+   "where": {
+    "n_cells_per_type": 2000
+   }
+  },
+  {
+   "figure": "S1 Fig",
+   "panel": "D",
+   "what": "sd of the recovery at each signal strength, 2000 cells per type (bars)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/simulation_study/simulation_results.json",
+   "field": "ranking_recovery[*].std_rho where n_cells_per_type=2000",
+   "value_read": {
+    "n": 7,
+    "sha256_of_float64_bytes": "0e659bd8fb715233ad8c9b6b1aeb959d3b8cc7517395b8a01b523ce6219b5cb6",
+    "minimum": 0.1265555045581972,
+    "maximum": 0.20013080564250824,
+    "median": 0.15769639511974431
+   },
+   "kind": "json_table",
+   "path": [
+    "ranking_recovery"
+   ],
+   "table_field": "std_rho",
+   "where": {
+    "n_cells_per_type": 2000
+   }
+  },
+  {
+   "figure": "S1 Fig",
+   "panel": "D",
+   "what": "calibrated signal of the real data (dashed vertical line)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/simulation_study/simulation_results.json",
+   "field": "calibration.estimated_real_signal",
+   "value_read": 3.683,
+   "kind": "json",
+   "path": [
+    "calibration",
+    "estimated_real_signal"
+   ]
+  },
+  {
+   "figure": "S1 Fig",
+   "panel": "E",
+   "what": "cells per type of each point",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/simulation_study/simulation_results.json",
+   "field": "stability[*].n_cells_per_type",
+   "value_read": {
+    "n": 8,
+    "sha256_of_float64_bytes": "c8e93e862b78bc9e5f64b7dd5c36ff0b396092b5763e58fcf419333fddad1755",
+    "minimum": 25.0,
+    "maximum": 5000.0,
+    "median": 350.0
+   },
+   "kind": "json_table",
+   "path": [
+    "stability"
+   ],
+   "table_field": "n_cells_per_type",
+   "where": null
+  },
+  {
+   "figure": "S1 Fig",
+   "panel": "E",
+   "what": "mean test-retest rho (line)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/simulation_study/simulation_results.json",
+   "field": "stability[*].mean_rho",
+   "value_read": {
+    "n": 8,
+    "sha256_of_float64_bytes": "52f367e0ded155fe62aa274c3998b6908a928944b40e08ee9361838ef2fec76f",
+    "minimum": 0.9736778711484593,
+    "maximum": 0.9992997198879552,
+    "median": 0.9952282913165267
+   },
+   "kind": "json_table",
+   "path": [
+    "stability"
+   ],
+   "table_field": "mean_rho",
+   "where": null
+  },
+  {
+   "figure": "S1 Fig",
+   "panel": "E",
+   "what": "lower end of the interval (band)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/simulation_study/simulation_results.json",
+   "field": "stability[*].ci_lower",
+   "value_read": {
+    "n": 8,
+    "sha256_of_float64_bytes": "b2db0e4b8c5d370db1c29543b01bf01226a1441890106d44ceafed721b9a053d",
+    "minimum": 0.9475560224089637,
+    "maximum": 0.9977450980392157,
+    "median": 0.9854761904761904
+   },
+   "kind": "json_table",
+   "path": [
+    "stability"
+   ],
+   "table_field": "ci_lower",
+   "where": null
+  },
+  {
+   "figure": "S1 Fig",
+   "panel": "E",
+   "what": "upper end of the interval (band)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/simulation_study/simulation_results.json",
+   "field": "stability[*].ci_upper",
+   "value_read": {
+    "n": 8,
+    "sha256_of_float64_bytes": "a0136a570c4c7dedc5b662ab60b0e28f016aea2abcca2ff672734312e9460a4e",
+    "minimum": 0.9898389355742298,
+    "maximum": 1.0,
+    "median": 0.9986729691876751
+   },
+   "kind": "json_table",
+   "path": [
+    "stability"
+   ],
+   "table_field": "ci_upper",
+   "where": null
+  },
+  {
+   "figure": "S1 Fig",
+   "panel": "F",
+   "what": "the 1,000 p-values under the null (points, sorted)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/simulation_study/simulation_results.json",
+   "field": "null_calibration.p_values",
+   "value_read": {
+    "n": 1000,
+    "sha256_of_float64_bytes": "b6904600289f6779a6eab9520e48dfa5392e552f8993655f5ed50107a7d03bfb",
+    "minimum": 0.000999000999000999,
+    "maximum": 0.999000999000999,
+    "median": 0.5094905094905096
+   },
+   "kind": "json_series",
+   "path": [
+    "null_calibration",
+    "p_values"
+   ]
+  },
+  {
+   "figure": "S1 Fig",
+   "panel": "F",
+   "what": "share of null replicates rejected at 0.05 (annotation)",
+   "as_drawn": "4.8%",
+   "file": "analysis/simulation_study/simulation_results.json",
+   "field": "null_calibration.rejection_rate_05",
+   "value_read": 0.048,
+   "kind": "json",
+   "path": [
+    "null_calibration",
+    "rejection_rate_05"
+   ],
+   "format": "pct1"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "A, B",
+   "what": "number of components of the run 'ref'",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/validation/pca_sensitivity/pca_sensitivity_results.json",
+   "field": "ref.n_components",
+   "value_read": 33,
+   "kind": "json",
+   "path": [
+    "ref",
+    "n_components"
+   ]
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "B",
+   "what": "obs/null of the run 'ref' (point)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/validation/pca_sensitivity/pca_sensitivity_results.json",
+   "field": "ref.obs_null_ratio",
+   "value_read": 0.5222,
+   "kind": "json",
+   "path": [
+    "ref",
+    "obs_null_ratio"
+   ]
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "A",
+   "what": "rho against the reference ranking, run 'ref' (point; the reference run itself is not drawn)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/validation/pca_sensitivity/pca_sensitivity_results.json",
+   "field": "ref.spearman_rho_vs_reference",
+   "value_read": 1.0,
+   "kind": "json",
+   "path": [
+    "ref",
+    "spearman_rho_vs_reference"
+   ]
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "A, B",
+   "what": "number of components of the run '10'",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/validation/pca_sensitivity/pca_sensitivity_results.json",
+   "field": "10.n_components",
+   "value_read": 10,
+   "kind": "json",
+   "path": [
+    "10",
+    "n_components"
+   ]
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "B",
+   "what": "obs/null of the run '10' (point)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/validation/pca_sensitivity/pca_sensitivity_results.json",
+   "field": "10.obs_null_ratio",
+   "value_read": 0.506,
+   "kind": "json",
+   "path": [
+    "10",
+    "obs_null_ratio"
+   ]
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "A",
+   "what": "rho against the reference ranking, run '10' (point; the reference run itself is not drawn)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/validation/pca_sensitivity/pca_sensitivity_results.json",
+   "field": "10.spearman_rho_vs_reference",
+   "value_read": 0.7554621848739497,
+   "kind": "json",
+   "path": [
+    "10",
+    "spearman_rho_vs_reference"
+   ]
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "A, B",
+   "what": "number of components of the run '20'",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/validation/pca_sensitivity/pca_sensitivity_results.json",
+   "field": "20.n_components",
+   "value_read": 20,
+   "kind": "json",
+   "path": [
+    "20",
+    "n_components"
+   ]
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "B",
+   "what": "obs/null of the run '20' (point)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/validation/pca_sensitivity/pca_sensitivity_results.json",
+   "field": "20.obs_null_ratio",
+   "value_read": 0.4935,
+   "kind": "json",
+   "path": [
+    "20",
+    "obs_null_ratio"
+   ]
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "A",
+   "what": "rho against the reference ranking, run '20' (point; the reference run itself is not drawn)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/validation/pca_sensitivity/pca_sensitivity_results.json",
+   "field": "20.spearman_rho_vs_reference",
+   "value_read": 0.8490196078431372,
+   "kind": "json",
+   "path": [
+    "20",
+    "spearman_rho_vs_reference"
+   ]
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "A, B",
+   "what": "number of components of the run '33'",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/validation/pca_sensitivity/pca_sensitivity_results.json",
+   "field": "33.n_components",
+   "value_read": 33,
+   "kind": "json",
+   "path": [
+    "33",
+    "n_components"
+   ]
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "B",
+   "what": "obs/null of the run '33' (point)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/validation/pca_sensitivity/pca_sensitivity_results.json",
+   "field": "33.obs_null_ratio",
+   "value_read": 0.5222,
+   "kind": "json",
+   "path": [
+    "33",
+    "obs_null_ratio"
+   ]
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "A",
+   "what": "rho against the reference ranking, run '33' (point; the reference run itself is not drawn)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/validation/pca_sensitivity/pca_sensitivity_results.json",
+   "field": "33.spearman_rho_vs_reference",
+   "value_read": 1.0,
+   "kind": "json",
+   "path": [
+    "33",
+    "spearman_rho_vs_reference"
+   ]
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "A, B",
+   "what": "number of components of the run '50'",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/validation/pca_sensitivity/pca_sensitivity_results.json",
+   "field": "50.n_components",
+   "value_read": 50,
+   "kind": "json",
+   "path": [
+    "50",
+    "n_components"
+   ]
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "B",
+   "what": "obs/null of the run '50' (point)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/validation/pca_sensitivity/pca_sensitivity_results.json",
+   "field": "50.obs_null_ratio",
+   "value_read": 0.4909,
+   "kind": "json",
+   "path": [
+    "50",
+    "obs_null_ratio"
+   ]
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "A",
+   "what": "rho against the reference ranking, run '50' (point; the reference run itself is not drawn)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/validation/pca_sensitivity/pca_sensitivity_results.json",
+   "field": "50.spearman_rho_vs_reference",
+   "value_read": 0.900560224089636,
+   "kind": "json",
+   "path": [
+    "50",
+    "spearman_rho_vs_reference"
+   ]
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "A",
+   "what": "number of components of the reference run (labels)",
+   "as_drawn": "33",
+   "file": "output/validation/pca_sensitivity/pca_sensitivity_results.json",
+   "field": "reference_k",
+   "value_read": 33,
+   "kind": "json",
+   "path": [
+    "reference_k"
+   ],
+   "format": "int"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "C",
+   "what": "rank of each type in the full analysis (x of the points)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/phase2/sensitivity/smartseq2/rigidity_comparison.csv",
+   "field": "rank (the column)",
+   "value_read": {
+    "n": 35,
+    "sha256_of_float64_bytes": "b00b1f68f192e61bc4fe89ebea3879612c44300c8140c12231990a7d0bbac8ab",
+    "minimum": 1.0,
+    "maximum": 35.0,
+    "median": 18.0
+   },
+   "kind": "csv_column",
+   "column": "rank",
+   "where": null
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "C",
+   "what": "rank of each type with 10x cells only (y of the points)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/phase2/sensitivity/smartseq2/rigidity_comparison.csv",
+   "field": "rank_10x (the column)",
+   "value_read": {
+    "n": 35,
+    "sha256_of_float64_bytes": "fd6f2cf966d490df3d4513b269e2952864d79b2fa359d0e39ee62a29fd87b2ff",
+    "minimum": 1.0,
+    "maximum": 35.0,
+    "median": 18.0
+   },
+   "kind": "csv_column",
+   "column": "rank_10x",
+   "where": null
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "C",
+   "what": "Spearman rho between the two rankings",
+   "as_drawn": "0.754",
+   "file": "output/phase2/sensitivity/smartseq2/sensitivity_results.json",
+   "field": "rigidity_comparison.spearman_rho_magnitudes",
+   "value_read": 0.7535014005602241,
+   "kind": "json",
+   "path": [
+    "rigidity_comparison",
+    "spearman_rho_magnitudes"
+   ],
+   "format": "f3"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "C",
+   "what": "p of that rho",
+   "as_drawn": "p = 1.75 x 10^-7",
+   "file": "output/phase2/sensitivity/smartseq2/sensitivity_results.json",
+   "field": "rigidity_comparison.spearman_p_magnitudes",
+   "value_read": 1.748607199290298e-07,
+   "kind": "json",
+   "path": [
+    "rigidity_comparison",
+    "spearman_p_magnitudes"
+   ],
+   "format": "mantissa to two decimals times a power of ten"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "D",
+   "what": "Smart-seq2 fraction of each type (x of the points, as a percentage)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/phase2/sensitivity/smartseq2/protocol_breakdown.csv",
+   "field": "fraction_smartseq2 (the column)",
+   "value_read": {
+    "n": 35,
+    "sha256_of_float64_bytes": "656e7d12f551fee72e72ae3fce68e3e6807db6783815082d9bb2e8a044fa9665",
+    "minimum": 0.0,
+    "maximum": 0.9885,
+    "median": 0.28
+   },
+   "kind": "csv_column",
+   "column": "fraction_smartseq2",
+   "where": null
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "D",
+   "what": "Spearman rho of the Smart-seq2 fraction with the rank change",
+   "as_drawn": "0.137",
+   "file": "output/phase2/sensitivity/smartseq2/sensitivity_results.json",
+   "field": "rigidity_comparison.ss2_fraction_vs_rank_change_rho",
+   "value_read": 0.13701526090475288,
+   "kind": "json",
+   "path": [
+    "rigidity_comparison",
+    "ss2_fraction_vs_rank_change_rho"
+   ],
+   "format": "f3",
+   "inventory_row": "T96",
+   "inventory_source_file": "output/phase2/sensitivity/smartseq2/sensitivity_results.json",
+   "inventory_source_field": "rigidity_comparison.ss2_fraction_vs_rank_change_p"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "D",
+   "what": "p of that rho",
+   "as_drawn": "p = 0.433",
+   "file": "output/phase2/sensitivity/smartseq2/sensitivity_results.json",
+   "field": "rigidity_comparison.ss2_fraction_vs_rank_change_p",
+   "value_read": 0.4325316509189918,
+   "kind": "json",
+   "path": [
+    "rigidity_comparison",
+    "ss2_fraction_vs_rank_change_p"
+   ],
+   "format": "p3f",
+   "inventory_row": "T96",
+   "inventory_source_file": "output/phase2/sensitivity/smartseq2/sensitivity_results.json",
+   "inventory_source_field": "rigidity_comparison.ss2_fraction_vs_rank_change_p"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "E",
+   "what": "obs/null of each within-species tissue pair (violin and points)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/expanded_negative_controls/within_species_pairs.csv",
+   "field": "obs_to_null_ratio (the column)",
+   "value_read": {
+    "n": 24,
+    "sha256_of_float64_bytes": "a4ea88899b71b188b448706d851796e5fbbbe3b1d7819cd45b996240b81cea55",
+    "minimum": 0.206291131258345,
+    "maximum": 0.7972906641159946,
+    "median": 0.45701906258810265
+   },
+   "kind": "csv_column",
+   "column": "obs_to_null_ratio",
+   "where": null
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "E",
+   "what": "obs/null of each self-comparison (violin and points)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/expanded_negative_controls/self_comparison_results.csv",
+   "field": "obs_to_null_ratio (the column)",
+   "value_read": {
+    "n": 50,
+    "sha256_of_float64_bytes": "7f12557835a21ae362cef1e74ff427ff9e5acb10f58fcc23cbec5040638caffc",
+    "minimum": 0.0254232919770412,
+    "maximum": 0.0502077565589504,
+    "median": 0.03256588451011285
+   },
+   "kind": "csv_column",
+   "column": "obs_to_null_ratio",
+   "where": null
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "E",
+   "what": "cross-species observed distance (numerator of the star)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/phase2/scaled_35types/procrustes_results_35.json",
+   "field": "procrustes.distance",
+   "value_read": 61.1529953159736,
+   "kind": "json",
+   "path": [
+    "procrustes",
+    "distance"
+   ]
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "E",
+   "what": "median of the cross-species null (denominator of the star and of the null violin)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/phase2/scaled_35types/procrustes_results_35.json",
+   "field": "permutation_test.null_distribution_summary.median",
+   "value_read": 117.10549426602002,
+   "kind": "json",
+   "path": [
+    "permutation_test",
+    "null_distribution_summary",
+    "median"
+   ]
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "E",
+   "what": "cross-species null draws (violin of 500 sampled ratios)",
+   "as_drawn": "(drawn as a violin)",
+   "file": "output/phase2/scaled_35types/null_distribution_35.npy",
+   "field": "(the whole array)",
+   "value_read": {
+    "n": 10000,
+    "sha256_of_float64_bytes": "023c7331979cb89e9168a6f720921615eebb8e7fd1ee525139e462972a928025",
+    "minimum": 105.76825924509055,
+    "maximum": 123.0221260671448,
+    "median": 117.10549426602002
+   },
+   "kind": "npy"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "E",
+   "what": "within-species pairs at or below the cross-species ratio (annotation)",
+   "as_drawn": "17/24 pairs (71%)",
+   "file": "analysis/expanded_negative_controls/within_species_pairs.csv",
+   "field": "number of rows whose obs_to_null_ratio is at or below procrustes.distance / null_distribution_summary.median of procrustes_results_35.json",
+   "value_read": 17,
+   "kind": "csv_count_le_ratio",
+   "column": "obs_to_null_ratio",
+   "ratio_file": "output/phase2/scaled_35types/procrustes_results_35.json",
+   "numerator": [
+    "procrustes",
+    "distance"
+   ],
+   "denominator": [
+    "permutation_test",
+    "null_distribution_summary",
+    "median"
+   ],
+   "total": 24
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "Sun et al. 2023: observed Procrustes distance (line)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/validation/sun2023_replication_expanded/sun2023_expanded.json",
+   "field": "procrustes.distance",
+   "value_read": 34.81316343317309,
+   "kind": "json",
+   "path": [
+    "procrustes",
+    "distance"
+   ],
+   "inventory_row": "T19",
+   "inventory_source_file": "output/validation/sun2023_replication_expanded/sun2023_expanded.json",
+   "inventory_source_field": "procrustes.p_value"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "Sun et al. 2023: obs/null",
+   "as_drawn": "0.554",
+   "file": "output/validation/sun2023_replication_expanded/sun2023_expanded.json",
+   "field": "procrustes.obs_null_ratio",
+   "value_read": 0.5535267863044209,
+   "kind": "json",
+   "path": [
+    "procrustes",
+    "obs_null_ratio"
+   ],
+   "format": "f3",
+   "inventory_row": "T19",
+   "inventory_source_file": "output/validation/sun2023_replication_expanded/sun2023_expanded.json",
+   "inventory_source_field": "procrustes.p_value"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "Sun et al. 2023: p",
+   "as_drawn": "p < 10^-4",
+   "file": "output/validation/sun2023_replication_expanded/sun2023_expanded.json",
+   "field": "procrustes.p_value",
+   "value_read": 9.999000099990002e-05,
+   "kind": "json",
+   "path": [
+    "procrustes",
+    "p_value"
+   ],
+   "format": "p_floor",
+   "inventory_row": "T19",
+   "inventory_source_file": "output/validation/sun2023_replication_expanded/sun2023_expanded.json",
+   "inventory_source_field": "procrustes.p_value",
+   "note": "printed as the bound it is: the inventory row gives it as a permutation floor"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "Sun et al. 2023: number of matched cell types (title)",
+   "as_drawn": "15",
+   "file": "output/validation/sun2023_replication_expanded/sun2023_expanded.json",
+   "field": "procrustes.n_types",
+   "value_read": 15,
+   "kind": "json",
+   "path": [
+    "procrustes",
+    "n_types"
+   ],
+   "format": "int",
+   "inventory_row": "T19",
+   "inventory_source_file": "output/validation/sun2023_replication_expanded/sun2023_expanded.json",
+   "inventory_source_field": "procrustes.p_value"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "Sun et al. 2023: status that decides the frame (orange frame: False) and the stars (***)",
+   "as_drawn": "(teal frame)",
+   "file": "analysis/redteam/revision/s13_inventory_closed.csv",
+   "field": "significance_status[number=T19]",
+   "value_read": "significant after correction (a bound)",
+   "kind": "csv_value",
+   "inventory_row": "T19",
+   "inventory_source_file": "output/validation/sun2023_replication_expanded/sun2023_expanded.json",
+   "inventory_source_field": "procrustes.p_value",
+   "column": "significance_status",
+   "where": {
+    "number": "T19"
+   }
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "Sun et al. 2023: the null draws of the deposited run (histogram, 40 bins)",
+   "as_drawn": "(drawn as a histogram)",
+   "file": "output/validation/sun2023_replication_expanded/null_distribution.npy",
+   "field": "(the whole array)",
+   "value_read": {
+    "n": 10000,
+    "sha256_of_float64_bytes": "bcf8c8693fcaaac0d3217ff6e719383a1856517604c4f1b72e463a5c035b56ba",
+    "minimum": 47.983877674525786,
+    "maximum": 70.81650907717352,
+    "median": 62.89336721281459
+   },
+   "kind": "npy",
+   "inventory_row": "T19",
+   "inventory_source_file": "output/validation/sun2023_replication_expanded/sun2023_expanded.json",
+   "inventory_source_field": "procrustes.p_value"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "PanSci: observed Procrustes distance (line)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/validation/pansci_replication/pansci_replication.json",
+   "field": "procrustes.distance",
+   "value_read": 38.32270785064544,
+   "kind": "json",
+   "path": [
+    "procrustes",
+    "distance"
+   ],
+   "inventory_row": "T20",
+   "inventory_source_file": "output/validation/pansci_replication/pansci_replication.json",
+   "inventory_source_field": "procrustes.p_value"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "PanSci: obs/null",
+   "as_drawn": "0.552",
+   "file": "output/validation/pansci_replication/pansci_replication.json",
+   "field": "procrustes.obs_null_ratio",
+   "value_read": 0.5518603574068689,
+   "kind": "json",
+   "path": [
+    "procrustes",
+    "obs_null_ratio"
+   ],
+   "format": "f3",
+   "inventory_row": "T20",
+   "inventory_source_file": "output/validation/pansci_replication/pansci_replication.json",
+   "inventory_source_field": "procrustes.p_value"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "PanSci: p",
+   "as_drawn": "p < 10^-4",
+   "file": "output/validation/pansci_replication/pansci_replication.json",
+   "field": "procrustes.p_value",
+   "value_read": 9.999000099990002e-05,
+   "kind": "json",
+   "path": [
+    "procrustes",
+    "p_value"
+   ],
+   "format": "p_floor",
+   "inventory_row": "T20",
+   "inventory_source_file": "output/validation/pansci_replication/pansci_replication.json",
+   "inventory_source_field": "procrustes.p_value",
+   "note": "printed as the bound it is: the inventory row gives it as a permutation floor"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "PanSci: number of matched cell types (title)",
+   "as_drawn": "16",
+   "file": "output/validation/pansci_replication/pansci_replication.json",
+   "field": "procrustes.n_types",
+   "value_read": 16,
+   "kind": "json",
+   "path": [
+    "procrustes",
+    "n_types"
+   ],
+   "format": "int",
+   "inventory_row": "T20",
+   "inventory_source_file": "output/validation/pansci_replication/pansci_replication.json",
+   "inventory_source_field": "procrustes.p_value"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "PanSci: status that decides the frame (orange frame: False) and the stars (***)",
+   "as_drawn": "(teal frame)",
+   "file": "analysis/redteam/revision/s13_inventory_closed.csv",
+   "field": "significance_status[number=T20]",
+   "value_read": "significant after correction (a bound)",
+   "kind": "csv_value",
+   "inventory_row": "T20",
+   "inventory_source_file": "output/validation/pansci_replication/pansci_replication.json",
+   "inventory_source_field": "procrustes.p_value",
+   "column": "significance_status",
+   "where": {
+    "number": "T20"
+   }
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "PanSci: the null draws of the deposited run (histogram, 40 bins)",
+   "as_drawn": "(drawn as a histogram)",
+   "file": "output/validation/pansci_replication/null_distribution.npy",
+   "field": "(the whole array)",
+   "value_read": {
+    "n": 10000,
+    "sha256_of_float64_bytes": "f9e3c2d3a8390c3791420f5081068536c009d3c397cd42469776d9adcf712af5",
+    "minimum": 55.754220001850285,
+    "maximum": 77.74670847192638,
+    "median": 69.44276271395834
+   },
+   "kind": "npy",
+   "inventory_row": "T20",
+   "inventory_source_file": "output/validation/pansci_replication/pansci_replication.json",
+   "inventory_source_field": "procrustes.p_value"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "CellHint: observed Procrustes distance (line)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/validation/cellhint_replication/cellhint_replication.json",
+   "field": "procrustes.distance",
+   "value_read": 28.147057450514172,
+   "kind": "json",
+   "path": [
+    "procrustes",
+    "distance"
+   ],
+   "inventory_row": "T21",
+   "inventory_source_file": "output/validation/cellhint_replication/cellhint_replication.json",
+   "inventory_source_field": "procrustes.p_value"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "CellHint: obs/null",
+   "as_drawn": "0.448",
+   "file": "output/validation/cellhint_replication/cellhint_replication.json",
+   "field": "procrustes.obs_null_ratio",
+   "value_read": 0.44750163306632756,
+   "kind": "json",
+   "path": [
+    "procrustes",
+    "obs_null_ratio"
+   ],
+   "format": "f3",
+   "inventory_row": "T21",
+   "inventory_source_file": "output/validation/cellhint_replication/cellhint_replication.json",
+   "inventory_source_field": "procrustes.p_value"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "CellHint: p",
+   "as_drawn": "p < 10^-4",
+   "file": "output/validation/cellhint_replication/cellhint_replication.json",
+   "field": "procrustes.p_value",
+   "value_read": 9.999000099990002e-05,
+   "kind": "json",
+   "path": [
+    "procrustes",
+    "p_value"
+   ],
+   "format": "p_floor",
+   "inventory_row": "T21",
+   "inventory_source_file": "output/validation/cellhint_replication/cellhint_replication.json",
+   "inventory_source_field": "procrustes.p_value",
+   "note": "printed as the bound it is: the inventory row gives it as a permutation floor"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "CellHint: number of matched cell types (title)",
+   "as_drawn": "15",
+   "file": "output/validation/cellhint_replication/cellhint_replication.json",
+   "field": "procrustes.n_types",
+   "value_read": 15,
+   "kind": "json",
+   "path": [
+    "procrustes",
+    "n_types"
+   ],
+   "format": "int",
+   "inventory_row": "T21",
+   "inventory_source_file": "output/validation/cellhint_replication/cellhint_replication.json",
+   "inventory_source_field": "procrustes.p_value"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "CellHint: status that decides the frame (orange frame: False) and the stars (***)",
+   "as_drawn": "(teal frame)",
+   "file": "analysis/redteam/revision/s13_inventory_closed.csv",
+   "field": "significance_status[number=T21]",
+   "value_read": "significant after correction (a bound)",
+   "kind": "csv_value",
+   "inventory_row": "T21",
+   "inventory_source_file": "output/validation/cellhint_replication/cellhint_replication.json",
+   "inventory_source_field": "procrustes.p_value",
+   "column": "significance_status",
+   "where": {
+    "number": "T21"
+   }
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "CellHint: the null draws of the deposited run (histogram, 40 bins)",
+   "as_drawn": "(drawn as a histogram)",
+   "file": "output/validation/cellhint_replication/null_distribution.npy",
+   "field": "(the whole array)",
+   "value_read": {
+    "n": 10000,
+    "sha256_of_float64_bytes": "fb4ace5ea8cadf124ba4ab32751d8c4d2f15a6c78f576dce1851f4abeedc31ef",
+    "minimum": 46.42622457416539,
+    "maximum": 69.82470594497062,
+    "median": 62.898222868255516
+   },
+   "kind": "npy",
+   "inventory_row": "T21",
+   "inventory_source_file": "output/validation/cellhint_replication/cellhint_replication.json",
+   "inventory_source_field": "procrustes.p_value"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "pan-Census: observed Procrustes distance (line)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/rv10_pan_census_rebuild.json",
+   "field": "step3_corrected.procrustes.distance",
+   "value_read": 58.271863998351144,
+   "kind": "json",
+   "path": [
+    "step3_corrected",
+    "procrustes",
+    "distance"
+   ],
+   "inventory_row": "T22",
+   "inventory_source_file": "analysis/redteam/revision/rv10_pan_census_rebuild.json",
+   "inventory_source_field": "step3_corrected.permutation_test.p_value"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "pan-Census: obs/null",
+   "as_drawn": "0.812",
+   "file": "analysis/redteam/revision/rv10_pan_census_rebuild.json",
+   "field": "step3_corrected.permutation_test.obs_null_ratio",
+   "value_read": 0.8118544746183695,
+   "kind": "json",
+   "path": [
+    "step3_corrected",
+    "permutation_test",
+    "obs_null_ratio"
+   ],
+   "format": "f3",
+   "inventory_row": "T22",
+   "inventory_source_file": "analysis/redteam/revision/rv10_pan_census_rebuild.json",
+   "inventory_source_field": "step3_corrected.permutation_test.p_value"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "pan-Census: p",
+   "as_drawn": "p < 10^-4",
+   "file": "analysis/redteam/revision/rv10_pan_census_rebuild.json",
+   "field": "step3_corrected.permutation_test.p_value",
+   "value_read": 9.999000099990002e-05,
+   "kind": "json",
+   "path": [
+    "step3_corrected",
+    "permutation_test",
+    "p_value"
+   ],
+   "format": "p_floor",
+   "inventory_row": "T22",
+   "inventory_source_file": "analysis/redteam/revision/rv10_pan_census_rebuild.json",
+   "inventory_source_field": "step3_corrected.permutation_test.p_value",
+   "note": "printed as the bound it is: the inventory row gives it as a permutation floor"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "pan-Census: number of matched cell types (title)",
+   "as_drawn": "22",
+   "file": "analysis/redteam/revision/rv10_pan_census_rebuild.json",
+   "field": "step3_corrected.n_cell_types",
+   "value_read": 22,
+   "kind": "json",
+   "path": [
+    "step3_corrected",
+    "n_cell_types"
+   ],
+   "format": "int",
+   "inventory_row": "T22",
+   "inventory_source_file": "analysis/redteam/revision/rv10_pan_census_rebuild.json",
+   "inventory_source_field": "step3_corrected.permutation_test.p_value"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "pan-Census: status that decides the frame (orange frame: False) and the stars (***)",
+   "as_drawn": "(teal frame)",
+   "file": "analysis/redteam/revision/s13_inventory_closed.csv",
+   "field": "significance_status[number=T22]",
+   "value_read": "significant after correction (a bound)",
+   "kind": "csv_value",
+   "inventory_row": "T22",
+   "inventory_source_file": "analysis/redteam/revision/rv10_pan_census_rebuild.json",
+   "inventory_source_field": "step3_corrected.permutation_test.p_value",
+   "column": "significance_status",
+   "where": {
+    "number": "T22"
+   }
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "pan-Census: median of the null (dashed line; no histogram)",
+   "as_drawn": "71.8",
+   "file": "analysis/redteam/revision/rv10_pan_census_rebuild.json",
+   "field": "step3_corrected.permutation_test.null_median",
+   "value_read": 71.77624293534029,
+   "kind": "json",
+   "path": [
+    "step3_corrected",
+    "permutation_test",
+    "null_median"
+   ],
+   "format": "f1",
+   "inventory_row": "T22",
+   "inventory_source_file": "analysis/redteam/revision/rv10_pan_census_rebuild.json",
+   "inventory_source_field": "step3_corrected.permutation_test.p_value"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "Andrews et al.: observed Procrustes distance (line)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+   "field": "tests.a_andrews.observed.procrustes_align_distance",
+   "value_read": 15.502069094630375,
+   "kind": "json",
+   "path": [
+    "tests",
+    "a_andrews",
+    "observed",
+    "procrustes_align_distance"
+   ],
+   "inventory_row": "T23",
+   "inventory_source_file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+   "inventory_source_field": "tests.a_andrews.exact.exact_p"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "Andrews et al.: obs/null",
+   "as_drawn": "0.656",
+   "file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+   "field": "tests.a_andrews.as_the_script_defines_it.obs_null_stored",
+   "value_read": 0.6556764083843444,
+   "kind": "json",
+   "path": [
+    "tests",
+    "a_andrews",
+    "as_the_script_defines_it",
+    "obs_null_stored"
+   ],
+   "format": "f3",
+   "inventory_row": "T23",
+   "inventory_source_file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+   "inventory_source_field": "tests.a_andrews.exact.exact_p"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "Andrews et al.: p",
+   "as_drawn": "p = 0.022",
+   "file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+   "field": "tests.a_andrews.exact.exact_p",
+   "value_read": 0.022222222222222223,
+   "kind": "json",
+   "path": [
+    "tests",
+    "a_andrews",
+    "exact",
+    "exact_p"
+   ],
+   "format": "p2g",
+   "inventory_row": "T23",
+   "inventory_source_file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+   "inventory_source_field": "tests.a_andrews.exact.exact_p",
+   "note": "exact p: 16 of the 720 relabelings of six landmarks at or below the observed distance, the identity included (RV19 a)"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "Andrews et al.: number of matched cell types (title)",
+   "as_drawn": "6",
+   "file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+   "field": "tests.a_andrews.n_types",
+   "value_read": 6,
+   "kind": "json",
+   "path": [
+    "tests",
+    "a_andrews",
+    "n_types"
+   ],
+   "format": "int",
+   "inventory_row": "T23",
+   "inventory_source_file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+   "inventory_source_field": "tests.a_andrews.exact.exact_p"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "Andrews et al.: status that decides the frame (orange frame: True) and the stars (*)",
+   "as_drawn": "(orange frame)",
+   "file": "analysis/redteam/revision/s13_inventory_closed.csv",
+   "field": "significance_status[number=T23]",
+   "value_read": "significant before correction only",
+   "kind": "csv_value",
+   "inventory_row": "T23",
+   "inventory_source_file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+   "inventory_source_field": "tests.a_andrews.exact.exact_p",
+   "column": "significance_status",
+   "where": {
+    "number": "T23"
+   }
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "Andrews et al.: the distances of all 720 relabelings (histogram, 40 bins)",
+   "as_drawn": "(drawn as a histogram)",
+   "file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+   "field": "tests.a_andrews.distances_of_the_720_relabelings_in_itertools_order",
+   "value_read": {
+    "n": 720,
+    "sha256_of_float64_bytes": "221c843100a0c41d1c7d2c8be1ba0dc1fd6a91d0769d546f0426317a02777f5d",
+    "minimum": 12.346612917635422,
+    "maximum": 28.672479289845487,
+    "median": 23.65585972170098
+   },
+   "kind": "json_series",
+   "path": [
+    "tests",
+    "a_andrews",
+    "distances_of_the_720_relabelings_in_itertools_order"
+   ],
+   "inventory_row": "T23",
+   "inventory_source_file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+   "inventory_source_field": "tests.a_andrews.exact.exact_p"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "MCA × HCA: observed Procrustes distance (line)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/rv9_hca_mca_rebuild.json",
+   "field": "step4.mca_x_hca.corrected.distance",
+   "value_read": 41.20357289961321,
+   "kind": "json",
+   "path": [
+    "step4",
+    "mca_x_hca",
+    "corrected",
+    "distance"
+   ],
+   "inventory_row": "T24",
+   "inventory_source_file": "analysis/redteam/revision/rv9_hca_mca_rebuild.json",
+   "inventory_source_field": "step4.mca_x_hca.corrected.p_value"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "MCA × HCA: obs/null",
+   "as_drawn": "0.733",
+   "file": "analysis/redteam/revision/rv9_hca_mca_rebuild.json",
+   "field": "step4.mca_x_hca.corrected.obs_null_ratio",
+   "value_read": 0.7326589731196835,
+   "kind": "json",
+   "path": [
+    "step4",
+    "mca_x_hca",
+    "corrected",
+    "obs_null_ratio"
+   ],
+   "format": "f3",
+   "inventory_row": "T24",
+   "inventory_source_file": "analysis/redteam/revision/rv9_hca_mca_rebuild.json",
+   "inventory_source_field": "step4.mca_x_hca.corrected.p_value"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "MCA × HCA: p",
+   "as_drawn": "p < 10^-4",
+   "file": "analysis/redteam/revision/rv9_hca_mca_rebuild.json",
+   "field": "step4.mca_x_hca.corrected.p_value",
+   "value_read": 9.999000099990002e-05,
+   "kind": "json",
+   "path": [
+    "step4",
+    "mca_x_hca",
+    "corrected",
+    "p_value"
+   ],
+   "format": "p_floor",
+   "inventory_row": "T24",
+   "inventory_source_file": "analysis/redteam/revision/rv9_hca_mca_rebuild.json",
+   "inventory_source_field": "step4.mca_x_hca.corrected.p_value",
+   "note": "printed as the bound it is: the inventory row gives it as a permutation floor"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "MCA × HCA: number of matched cell types (title)",
+   "as_drawn": "17",
+   "file": "analysis/redteam/revision/rv9_hca_mca_rebuild.json",
+   "field": "step4.mca_x_hca.corrected.n_types",
+   "value_read": 17,
+   "kind": "json",
+   "path": [
+    "step4",
+    "mca_x_hca",
+    "corrected",
+    "n_types"
+   ],
+   "format": "int",
+   "inventory_row": "T24",
+   "inventory_source_file": "analysis/redteam/revision/rv9_hca_mca_rebuild.json",
+   "inventory_source_field": "step4.mca_x_hca.corrected.p_value"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "MCA × HCA: status that decides the frame (orange frame: False) and the stars (***)",
+   "as_drawn": "(teal frame)",
+   "file": "analysis/redteam/revision/s13_inventory_closed.csv",
+   "field": "significance_status[number=T24]",
+   "value_read": "significant after correction (a bound)",
+   "kind": "csv_value",
+   "inventory_row": "T24",
+   "inventory_source_file": "analysis/redteam/revision/rv9_hca_mca_rebuild.json",
+   "inventory_source_field": "step4.mca_x_hca.corrected.p_value",
+   "column": "significance_status",
+   "where": {
+    "number": "T24"
+   }
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "MCA × HCA: stored median of the null (checks the draws)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/rv9_hca_mca_rebuild.json",
+   "field": "step4.mca_x_hca.corrected.null_median",
+   "value_read": 56.238406149817806,
+   "kind": "json",
+   "path": [
+    "step4",
+    "mca_x_hca",
+    "corrected",
+    "null_median"
+   ],
+   "inventory_row": "T24",
+   "inventory_source_file": "analysis/redteam/revision/rv9_hca_mca_rebuild.json",
+   "inventory_source_field": "step4.mca_x_hca.corrected.p_value"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "MCA × HCA: the 10,000 null draws of RV9's run (histogram, 40 bins)",
+   "as_drawn": "(drawn as a histogram)",
+   "file": "data/revision/rv9/out_script14/null_distribution.npy",
+   "field": "(the whole array)",
+   "value_read": {
+    "n": 10000,
+    "sha256_of_float64_bytes": "f1255a2d09aec3579691aa5665b4651903e379ac9fd4afcce55341043fa361c9",
+    "minimum": 45.27370302528862,
+    "maximum": 62.386809941954404,
+    "median": 56.238406149817806
+   },
+   "kind": "npy",
+   "inventory_row": "T24",
+   "inventory_source_file": "analysis/redteam/revision/rv9_hca_mca_rebuild.json",
+   "inventory_source_field": "step4.mca_x_hca.corrected.p_value",
+   "note": "a working file of RV9 that git ignores; its median equals the stored null median exactly"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "HCA × Tabula Sapiens: observed Procrustes distance (line)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+   "field": "tests.b_within_human_control.observed.procrustes_align_distance",
+   "value_read": 10.477477135956683,
+   "kind": "json",
+   "path": [
+    "tests",
+    "b_within_human_control",
+    "observed",
+    "procrustes_align_distance"
+   ],
+   "inventory_row": "T90",
+   "inventory_source_file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+   "inventory_source_field": "tests.b_within_human_control.exact.exact_p; amendment_1.exact_p"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "HCA × Tabula Sapiens: obs/null",
+   "as_drawn": "0.275",
+   "file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+   "field": "tests.b_within_human_control.as_the_script_defines_it.obs_null_stored",
+   "value_read": 0.27479935127241767,
+   "kind": "json",
+   "path": [
+    "tests",
+    "b_within_human_control",
+    "as_the_script_defines_it",
+    "obs_null_stored"
+   ],
+   "format": "f3",
+   "inventory_row": "T90",
+   "inventory_source_file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+   "inventory_source_field": "tests.b_within_human_control.exact.exact_p; amendment_1.exact_p"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "HCA × Tabula Sapiens: p",
+   "as_drawn": "p = 0.0014",
+   "file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+   "field": "tests.b_within_human_control.exact.exact_p",
+   "value_read": 0.001388888888888889,
+   "kind": "json",
+   "path": [
+    "tests",
+    "b_within_human_control",
+    "exact",
+    "exact_p"
+   ],
+   "format": "p2g",
+   "inventory_row": "T90",
+   "inventory_source_file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+   "inventory_source_field": "tests.b_within_human_control.exact.exact_p; amendment_1.exact_p",
+   "note": "exact p: 1 of the 720 relabelings of six landmarks at or below the observed distance, the identity included (RV19 b; gate passed under amendment 1)"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "HCA × Tabula Sapiens: number of matched cell types (title)",
+   "as_drawn": "6",
+   "file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+   "field": "tests.b_within_human_control.n_types",
+   "value_read": 6,
+   "kind": "json",
+   "path": [
+    "tests",
+    "b_within_human_control",
+    "n_types"
+   ],
+   "format": "int",
+   "inventory_row": "T90",
+   "inventory_source_file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+   "inventory_source_field": "tests.b_within_human_control.exact.exact_p; amendment_1.exact_p"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "HCA × Tabula Sapiens: status that decides the frame (orange frame: True) and the stars (**)",
+   "as_drawn": "(orange frame)",
+   "file": "analysis/redteam/revision/s13_inventory_closed.csv",
+   "field": "significance_status[number=T90]",
+   "value_read": "significant before correction only",
+   "kind": "csv_value",
+   "inventory_row": "T90",
+   "inventory_source_file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+   "inventory_source_field": "tests.b_within_human_control.exact.exact_p; amendment_1.exact_p",
+   "column": "significance_status",
+   "where": {
+    "number": "T90"
+   }
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "HCA × Tabula Sapiens: the distances of all 720 relabelings (histogram, 40 bins)",
+   "as_drawn": "(drawn as a histogram)",
+   "file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+   "field": "tests.b_within_human_control.distances_of_the_720_relabelings_in_itertools_order",
+   "value_read": {
+    "n": 720,
+    "sha256_of_float64_bytes": "395c772bd9483d1df15abe50a643839be8c9493ebb2691bace0ff8a547f486da",
+    "minimum": 10.477477470097032,
+    "maximum": 41.96568038214323,
+    "median": 38.15725690229347
+   },
+   "kind": "json_series",
+   "path": [
+    "tests",
+    "b_within_human_control",
+    "distances_of_the_720_relabelings_in_itertools_order"
+   ],
+   "inventory_row": "T90",
+   "inventory_source_file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+   "inventory_source_field": "tests.b_within_human_control.exact.exact_p; amendment_1.exact_p"
+  },
+  {
+   "figure": "S3 Fig",
+   "panel": "A",
+   "what": "median bootstrap rank of each type (dots)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/bootstrap_rankings/bootstrap_summary.csv",
+   "field": "median_rank (the column)",
+   "value_read": {
+    "n": 35,
+    "sha256_of_float64_bytes": "12f3e93b860cdb7e94c2ade7b84feaf8abbd01460dbbd3e48372370af34e678c",
+    "minimum": 1.0,
+    "maximum": 35.0,
+    "median": 18.0
+   },
+   "kind": "csv_column",
+   "column": "median_rank",
+   "where": null
+  },
+  {
+   "figure": "S3 Fig",
+   "panel": "A",
+   "what": "lower end of each type's 95% interval (bars)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/bootstrap_rankings/bootstrap_summary.csv",
+   "field": "ci_lower (the column)",
+   "value_read": {
+    "n": 35,
+    "sha256_of_float64_bytes": "a16495fa8be66fbb45b00f5c1b0d67114983610700d0d0a73b75a09380478ac8",
+    "minimum": 1.0,
+    "maximum": 35.0,
+    "median": 16.0
+   },
+   "kind": "csv_column",
+   "column": "ci_lower",
+   "where": null
+  },
+  {
+   "figure": "S3 Fig",
+   "panel": "A",
+   "what": "upper end of each type's 95% interval (bars)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/bootstrap_rankings/bootstrap_summary.csv",
+   "field": "ci_upper (the column)",
+   "value_read": {
+    "n": 35,
+    "sha256_of_float64_bytes": "e60ade700391aa36d50a702570f1101e0541b2556285c14f871a249f4215f65b",
+    "minimum": 1.0,
+    "maximum": 35.0,
+    "median": 19.0
+   },
+   "kind": "csv_column",
+   "column": "ci_upper",
+   "where": null
+  },
+  {
+   "figure": "S3 Fig",
+   "panel": "A",
+   "what": "number of bootstrap iterations (title)",
+   "as_drawn": "1000",
+   "file": "analysis/bootstrap_rankings/bootstrap_rankings_raw.csv",
+   "field": "number of distinct values of iteration",
+   "value_read": 1000,
+   "kind": "csv_nunique",
+   "format": "int",
+   "column": "iteration"
+  },
+  {
+   "figure": "S3 Fig",
+   "panel": "A",
+   "what": "number of cell types (x label)",
+   "as_drawn": "35",
+   "file": "analysis/bootstrap_rankings/bootstrap_summary.csv",
+   "field": "count of cell_type",
+   "value_read": 35,
+   "kind": "csv_column_op",
+   "format": "int",
+   "column": "cell_type",
+   "where": null,
+   "op": "count"
+  },
+  {
+   "figure": "S3 Fig",
+   "panel": "B",
+   "what": "bootstrap CI width of each included type (x of the points)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/rv13_precision_vs_shift_corrected.json",
+   "field": "per_type_mean_rank_shift[*].bootstrap_CI_width where included=True",
+   "value_read": {
+    "n": 20,
+    "sha256_of_float64_bytes": "767d0d356e532852f27f20f8d08b019392ac6f04a8813e643ee706e944c1ef7d",
+    "minimum": 0.0,
+    "maximum": 7.0,
+    "median": 3.0
+   },
+   "kind": "json_table",
+   "path": [
+    "per_type_mean_rank_shift"
+   ],
+   "inventory_row": "T59",
+   "inventory_source_file": "analysis/redteam/revision/rv13_precision_vs_shift_corrected.json",
+   "inventory_source_field": "rv13.p",
+   "table_field": "bootstrap_CI_width",
+   "where": {
+    "included": true
+   }
+  },
+  {
+   "figure": "S3 Fig",
+   "panel": "B",
+   "what": "mean cross-atlas rank shift of each included type, corrected columns (y of the points)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/rv13_precision_vs_shift_corrected.json",
+   "field": "per_type_mean_rank_shift[*].mean_rank_shift_rv13 where included=True",
+   "value_read": {
+    "n": 20,
+    "sha256_of_float64_bytes": "c87f71262beff9fb9f47e65c6ebff6d8a2a24a019b236053d2ca535058ca77ba",
+    "minimum": 2.4285714285714284,
+    "maximum": 10.0,
+    "median": 4.333333333333334
+   },
+   "kind": "json_table",
+   "path": [
+    "per_type_mean_rank_shift"
+   ],
+   "inventory_row": "T59",
+   "inventory_source_file": "analysis/redteam/revision/rv13_precision_vs_shift_corrected.json",
+   "inventory_source_field": "rv13.p",
+   "table_field": "mean_rank_shift_rv13",
+   "where": {
+    "included": true
+   }
+  },
+  {
+   "figure": "S3 Fig",
+   "panel": "B",
+   "what": "Spearman rho",
+   "as_drawn": "−0.401",
+   "file": "analysis/redteam/revision/rv13_precision_vs_shift_corrected.json",
+   "field": "rv13.rho",
+   "value_read": -0.400556892248486,
+   "kind": "json",
+   "path": [
+    "rv13",
+    "rho"
+   ],
+   "format": "minus3",
+   "inventory_row": "T59",
+   "inventory_source_file": "analysis/redteam/revision/rv13_precision_vs_shift_corrected.json",
+   "inventory_source_field": "rv13.p"
+  },
+  {
+   "figure": "S3 Fig",
+   "panel": "B",
+   "what": "p of rho (two-sided)",
+   "as_drawn": "p = 0.080",
+   "file": "analysis/redteam/revision/rv13_precision_vs_shift_corrected.json",
+   "field": "rv13.p",
+   "value_read": 0.08009400602367057,
+   "kind": "json",
+   "path": [
+    "rv13",
+    "p"
+   ],
+   "format": "p3f",
+   "inventory_row": "T59",
+   "inventory_source_file": "analysis/redteam/revision/rv13_precision_vs_shift_corrected.json",
+   "inventory_source_field": "rv13.p"
+  },
+  {
+   "figure": "S3 Fig",
+   "panel": "B",
+   "what": "number of cell types",
+   "as_drawn": "20",
+   "file": "analysis/redteam/revision/rv13_precision_vs_shift_corrected.json",
+   "field": "rv13.n",
+   "value_read": 20,
+   "kind": "json",
+   "path": [
+    "rv13",
+    "n"
+   ],
+   "format": "int",
+   "inventory_row": "T59",
+   "inventory_source_file": "analysis/redteam/revision/rv13_precision_vs_shift_corrected.json",
+   "inventory_source_field": "rv13.p"
+  },
+  {
+   "figure": "S3 Fig",
+   "panel": "B",
+   "what": "stability category of each included type (colour of the points)",
+   "as_drawn": "(colour)",
+   "file": "analysis/cross_reference/master_ranking_table.csv",
+   "field": "bootstrap_category of the included types",
+   "value_read": [
+    "STABLE_FLEXIBLE",
+    "STABLE_MIDDLE",
+    "STABLE_RIGID"
+   ],
+   "kind": "csv_categories",
+   "column": "bootstrap_category",
+   "types": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "T cell",
+    "endothelial cell",
+    "epithelial cell",
+    "fibroblast",
+    "granulocyte",
+    "hepatocyte",
+    "macrophage",
+    "mature NK T cell",
+    "mesenchymal stem cell",
+    "monocyte",
+    "myeloid dendritic cell",
+    "myeloid leukocyte",
+    "natural killer cell",
+    "neutrophil",
+    "plasma cell",
+    "smooth muscle cell",
+    "stromal cell"
+   ]
+  },
+  {
+   "figure": "S4 Fig",
+   "panel": "(single panel)",
+   "what": "Human x Mouse: observed distance of the deposited run (checks the obs/null read from the exact-p file)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/phase2/procrustes_results.json",
+   "field": "procrustes.distance",
+   "value_read": 12.427310325548715,
+   "kind": "json",
+   "path": [
+    "procrustes",
+    "distance"
+   ]
+  },
+  {
+   "figure": "S4 Fig",
+   "panel": "(single panel)",
+   "what": "Human x Mouse: median of the deposited null (normalizes the violin)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/phase2/procrustes_results.json",
+   "field": "permutation_test.null_distribution_summary.median",
+   "value_read": 39.25758219423939,
+   "kind": "json",
+   "path": [
+    "permutation_test",
+    "null_distribution_summary",
+    "median"
+   ]
+  },
+  {
+   "figure": "S4 Fig",
+   "panel": "(single panel)",
+   "what": "Human x Mouse: the 10,000 null draws of the deposited run (violin, divided by their median)",
+   "as_drawn": "(drawn as a violin)",
+   "file": "output/phase2/null_distribution.npy",
+   "field": "(the whole array)",
+   "value_read": {
+    "n": 10000,
+    "sha256_of_float64_bytes": "d41ff29d7696607f59b3373cd6a068d65f776264d0c88b6f1769eb26f9c0906f",
+    "minimum": 12.208065848145255,
+    "maximum": 45.39487948331479,
+    "median": 39.25758219423939
+   },
+   "kind": "npy"
+  },
+  {
+   "figure": "S4 Fig",
+   "panel": "(single panel)",
+   "what": "Human x Human: observed distance of the deposited run (checks the obs/null read from the exact-p file)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/phase2/negative_control_v2/negctrl_v2_results.json",
+   "field": "procrustes.distance",
+   "value_read": 24.008688408425147,
+   "kind": "json",
+   "path": [
+    "procrustes",
+    "distance"
+   ]
+  },
+  {
+   "figure": "S4 Fig",
+   "panel": "(single panel)",
+   "what": "Human x Human: median of the deposited null (normalizes the violin)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/phase2/negative_control_v2/negctrl_v2_results.json",
+   "field": "permutation_test.null_distribution_summary.median",
+   "value_read": 39.576332731611004,
+   "kind": "json",
+   "path": [
+    "permutation_test",
+    "null_distribution_summary",
+    "median"
+   ]
+  },
+  {
+   "figure": "S4 Fig",
+   "panel": "(single panel)",
+   "what": "Human x Human: the 10,000 null draws of the deposited run (violin, divided by their median)",
+   "as_drawn": "(drawn as a violin)",
+   "file": "output/phase2/negative_control_v2/null_distribution_negctrl_v2.npy",
+   "field": "(the whole array)",
+   "value_read": {
+    "n": 10000,
+    "sha256_of_float64_bytes": "38ef2878e1da43ce7dde7422de8ebdcb614c720b53f3e84ab8abff86b9e6fa59",
+    "minimum": 22.18732594040306,
+    "maximum": 44.831193859868804,
+    "median": 39.576332731611004
+   },
+   "kind": "npy"
+  },
+  {
+   "figure": "S4 Fig",
+   "panel": "(single panel)",
+   "what": "Human x Mouse, six types: obs/null (diamond and label)",
+   "as_drawn": "0.317",
+   "file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+   "field": "tests.c_scripts09.as_the_script_defines_it.obs_null_stored",
+   "value_read": 0.3165582196086514,
+   "kind": "json",
+   "path": [
+    "tests",
+    "c_scripts09",
+    "as_the_script_defines_it",
+    "obs_null_stored"
+   ],
+   "format": "f3",
+   "inventory_row": "T17",
+   "inventory_source_file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+   "inventory_source_field": "tests.c_scripts09.exact.exact_p"
+  },
+  {
+   "figure": "S4 Fig",
+   "panel": "(single panel)",
+   "what": "Human x Mouse, six types: exact p (2 of 720 relabelings)",
+   "as_drawn": "p = 0.0028",
+   "file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+   "field": "tests.c_scripts09.exact.exact_p",
+   "value_read": 0.002777777777777778,
+   "kind": "json",
+   "path": [
+    "tests",
+    "c_scripts09",
+    "exact",
+    "exact_p"
+   ],
+   "format": "p4f",
+   "inventory_row": "T17",
+   "inventory_source_file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+   "inventory_source_field": "tests.c_scripts09.exact.exact_p"
+  },
+  {
+   "figure": "S4 Fig",
+   "panel": "(single panel)",
+   "what": "Human x Human, six types: obs/null (diamond and label)",
+   "as_drawn": "0.607",
+   "file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+   "field": "tests.d_s4_control.as_the_script_defines_it.obs_null_stored",
+   "value_read": 0.6066425752795576,
+   "kind": "json",
+   "path": [
+    "tests",
+    "d_s4_control",
+    "as_the_script_defines_it",
+    "obs_null_stored"
+   ],
+   "format": "f3",
+   "inventory_row": "T16",
+   "inventory_source_file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+   "inventory_source_field": "tests.d_s4_control.exact.exact_p"
+  },
+  {
+   "figure": "S4 Fig",
+   "panel": "(single panel)",
+   "what": "Human x Human, six types: exact p (6 of 720 relabelings)",
+   "as_drawn": "p = 0.0083",
+   "file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+   "field": "tests.d_s4_control.exact.exact_p",
+   "value_read": 0.008333333333333333,
+   "kind": "json",
+   "path": [
+    "tests",
+    "d_s4_control",
+    "exact",
+    "exact_p"
+   ],
+   "format": "p4f",
+   "inventory_row": "T16",
+   "inventory_source_file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+   "inventory_source_field": "tests.d_s4_control.exact.exact_p"
+  },
+  {
+   "figure": "S4 Fig",
+   "panel": "(single panel)",
+   "what": "fold difference between the two obs/null values (label between the diamonds, followed by '-fold')",
+   "as_drawn": "1.92",
+   "file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+   "field": "tests.d_s4_control.as_the_script_defines_it.obs_null_stored / tests.c_scripts09.as_the_script_defines_it.obs_null_stored",
+   "value_read": 1.9163696840016544,
+   "kind": "ratio",
+   "format": "f2",
+   "numerator": [
+    "tests",
+    "d_s4_control",
+    "as_the_script_defines_it",
+    "obs_null_stored"
+   ],
+   "denominator": [
+    "tests",
+    "c_scripts09",
+    "as_the_script_defines_it",
+    "obs_null_stored"
+   ]
+  },
+  {
+   "figure": "S5 Fig",
+   "panel": "A",
+   "what": "Ward linkage: K of each point",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/rv2_partition_structure.json",
+   "field": "step2_sweep.ward[*].K_requested",
+   "value_read": {
+    "n": 20,
+    "sha256_of_float64_bytes": "c49e12fe7ea2276c34dfc3179710d02be0c49ada9a8240c7f3c73f29aa4b0a51",
+    "minimum": 1.0,
+    "maximum": 20.0,
+    "median": 10.5
+   },
+   "kind": "json_table",
+   "path": [
+    "step2_sweep",
+    "ward"
+   ],
+   "inventory_row": "T108",
+   "inventory_source_file": "analysis/redteam/revision/rv2_partition_structure.json",
+   "inventory_source_field": "step2_sweep.ward[*].p",
+   "table_field": "K_requested",
+   "where": null
+  },
+  {
+   "figure": "S5 Fig",
+   "panel": "A",
+   "what": "Ward linkage: obs/null at each K (points and line)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/rv2_partition_structure.json",
+   "field": "step2_sweep.ward[*].obs_null",
+   "value_read": {
+    "n": 20,
+    "sha256_of_float64_bytes": "9914bff8957732329dc4bc01fa3748977fd049070e5cecb29f91c689085f11ce",
+    "minimum": 0.5222676908552913,
+    "maximum": 0.9911463636893433,
+    "median": 0.9127398328844027
+   },
+   "kind": "json_table",
+   "path": [
+    "step2_sweep",
+    "ward"
+   ],
+   "inventory_row": "T108",
+   "inventory_source_file": "analysis/redteam/revision/rv2_partition_structure.json",
+   "inventory_source_field": "step2_sweep.ward[*].p",
+   "table_field": "obs_null",
+   "where": null
+  },
+  {
+   "figure": "S5 Fig",
+   "panel": "A",
+   "what": "Ward linkage: p at each K (filled when below 0.05, open when not)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/rv2_partition_structure.json",
+   "field": "step2_sweep.ward[*].p",
+   "value_read": {
+    "n": 20,
+    "sha256_of_float64_bytes": "f69e2965461416dd38c1e1778b74e6b406f1c309273c995be5fc19028114e16f",
+    "minimum": 9.99990000099999e-06,
+    "maximum": 0.3652263477365226,
+    "median": 0.0019549804501954983
+   },
+   "kind": "json_table",
+   "path": [
+    "step2_sweep",
+    "ward"
+   ],
+   "inventory_row": "T108",
+   "inventory_source_file": "analysis/redteam/revision/rv2_partition_structure.json",
+   "inventory_source_field": "step2_sweep.ward[*].p",
+   "table_field": "p",
+   "where": null
+  },
+  {
+   "figure": "S5 Fig",
+   "panel": "A",
+   "what": "correlation linkage: K of each point",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/rv2_partition_structure.json",
+   "field": "step2_sweep.correlation[*].K_requested",
+   "value_read": {
+    "n": 20,
+    "sha256_of_float64_bytes": "c49e12fe7ea2276c34dfc3179710d02be0c49ada9a8240c7f3c73f29aa4b0a51",
+    "minimum": 1.0,
+    "maximum": 20.0,
+    "median": 10.5
+   },
+   "kind": "json_table",
+   "path": [
+    "step2_sweep",
+    "correlation"
+   ],
+   "inventory_row": "T109",
+   "inventory_source_file": "analysis/redteam/revision/rv2_partition_structure.json",
+   "inventory_source_field": "step2_sweep.correlation[*].p",
+   "table_field": "K_requested",
+   "where": null
+  },
+  {
+   "figure": "S5 Fig",
+   "panel": "A",
+   "what": "correlation linkage: obs/null at each K (points and line)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/rv2_partition_structure.json",
+   "field": "step2_sweep.correlation[*].obs_null",
+   "value_read": {
+    "n": 20,
+    "sha256_of_float64_bytes": "b5e242606ce1b8005971f17e18f35126a46f6fcf9a8b7c1108b560fd91b71e99",
+    "minimum": 0.5222676908552913,
+    "maximum": 0.9667503450742411,
+    "median": 0.8248484315884792
+   },
+   "kind": "json_table",
+   "path": [
+    "step2_sweep",
+    "correlation"
+   ],
+   "inventory_row": "T109",
+   "inventory_source_file": "analysis/redteam/revision/rv2_partition_structure.json",
+   "inventory_source_field": "step2_sweep.correlation[*].p",
+   "table_field": "obs_null",
+   "where": null
+  },
+  {
+   "figure": "S5 Fig",
+   "panel": "A",
+   "what": "correlation linkage: p at each K (filled when below 0.05, open when not)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "analysis/redteam/revision/rv2_partition_structure.json",
+   "field": "step2_sweep.correlation[*].p",
+   "value_read": {
+    "n": 20,
+    "sha256_of_float64_bytes": "9ec51882aa13d528287fb99f6f008fbad414791c944316705230d7e189af00cd",
+    "minimum": 9.99990000099999e-06,
+    "maximum": 0.07411925880741192,
+    "median": 2.4999750002499978e-05
+   },
+   "kind": "json_table",
+   "path": [
+    "step2_sweep",
+    "correlation"
+   ],
+   "inventory_row": "T109",
+   "inventory_source_file": "analysis/redteam/revision/rv2_partition_structure.json",
+   "inventory_source_field": "step2_sweep.correlation[*].p",
+   "table_field": "p",
+   "where": null
+  },
+  {
+   "figure": "S5 Fig",
+   "panel": "A",
+   "what": "obs/null at K = 1, the unrestricted null (key)",
+   "as_drawn": "0.522",
+   "file": "analysis/redteam/revision/rv2_partition_structure.json",
+   "field": "step2_sweep.ward[K_requested=1].obs_null",
+   "value_read": 0.5222676908552913,
+   "kind": "json",
+   "path": [
+    "step2_sweep",
+    "ward",
+    {
+     "K_requested": 1
+    },
+    "obs_null"
+   ],
+   "format": "f3",
+   "inventory_row": "T108",
+   "inventory_source_file": "analysis/redteam/revision/rv2_partition_structure.json",
+   "inventory_source_field": "step2_sweep.ward[*].p"
+  },
+  {
+   "figure": "S5 Fig",
+   "panel": "B",
+   "what": "Procrustes residual of each type (y of the points)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/phase2/scaled_35types/residuals_ranked.csv",
+   "field": "residual_magnitude (the column)",
+   "value_read": {
+    "n": 35,
+    "sha256_of_float64_bytes": "ecbd3ddaca5bbc52cd029e26eed4291cff182795d8b7e1957944c652d3490833",
+    "minimum": 5.376250842092007,
+    "maximum": 16.984601860305755,
+    "median": 9.65411330485748
+   },
+   "kind": "csv_column",
+   "column": "residual_magnitude",
+   "where": null
+  },
+  {
+   "figure": "S5 Fig",
+   "panel": "B",
+   "what": "Spearman rho of residual with marker-distinctness (title)",
+   "as_drawn": "−0.136",
+   "file": "analysis/sensitivity_analyses/markernull_results.json",
+   "field": "monotonicity.spearman_rho",
+   "value_read": -0.13613445378151262,
+   "kind": "json",
+   "path": [
+    "monotonicity",
+    "spearman_rho"
+   ],
+   "format": "signed3",
+   "inventory_row": "T68",
+   "inventory_source_file": "analysis/sensitivity_analyses/markernull_results.json",
+   "inventory_source_field": "monotonicity.spearman_p"
+  },
+  {
+   "figure": "S5 Fig",
+   "panel": "B",
+   "what": "p of that rho (title)",
+   "as_drawn": "0.44",
+   "file": "analysis/sensitivity_analyses/markernull_results.json",
+   "field": "monotonicity.spearman_p",
+   "value_read": 0.435524194238914,
+   "kind": "json",
+   "path": [
+    "monotonicity",
+    "spearman_p"
+   ],
+   "format": "f2",
+   "inventory_row": "T68",
+   "inventory_source_file": "analysis/sensitivity_analyses/markernull_results.json",
+   "inventory_source_field": "monotonicity.spearman_p"
+  },
+  {
+   "figure": "S5 Fig",
+   "panel": "B",
+   "what": "number of cell types (title)",
+   "as_drawn": "35",
+   "file": "output/phase2/scaled_35types/residuals_ranked.csv",
+   "field": "count of cell_type",
+   "value_read": 35,
+   "kind": "csv_column_op",
+   "format": "int",
+   "column": "cell_type",
+   "where": null,
+   "op": "count"
+  },
+  {
+   "figure": "S5 Fig",
+   "panel": "B",
+   "what": "marker-distinctness of each type (x of the points)",
+   "as_drawn": "(drawn, not printed)",
+   "file": "output/phase2/scaled_35types/centroids_human_35.csv; output/phase2/scaled_35types/centroids_mouse_35.csv",
+   "field": "mean Euclidean distance of the species-averaged centroid of a type to those of the other 34 types",
+   "value_read": {
+    "n": 35,
+    "sha256_of_float64_bytes": "08266e101d45265740b07a14c8ed7d3f39b4fcf16a2999c0634f1c01b9f20f51",
+    "minimum": 23.985066245301535,
+    "maximum": 39.84931141658316,
+    "median": 27.717589987353193
+   },
+   "kind": "computed_from_centroids",
+   "note": "no file stores these 35 values; they are computed when the panel is drawn exactly as analysis/sensitivity_analyses/markernull.py computes them, and with the stored residuals they return the stored rho and p to 1e-9"
+  }
+ ]
+}
