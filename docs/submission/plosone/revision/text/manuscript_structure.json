@@ -1,0 +1,132 @@
+{
+ "written_by": "docs/submission/plosone/revision/text/src/apply_main_text.py",
+ "describes": "docs/submission/plosone/revision/text/manuscript_combined.txt",
+ "source_md5": "7a46449c54f640a4995ce5ee85d3e98e",
+ "rule_line_text": "========================================================================",
+ "banners": [
+  {
+   "line": 2,
+   "submitted": "TITLE",
+   "revised": "TITLE"
+  },
+  {
+   "line": 18,
+   "submitted": "Abstract",
+   "revised": "Abstract"
+  },
+  {
+   "line": 29,
+   "submitted": "INTRODUCTION",
+   "revised": "Introduction"
+  },
+  {
+   "line": 43,
+   "submitted": "RESULTS",
+   "revised": "Results"
+  },
+  {
+   "line": 132,
+   "submitted": "DISCUSSION",
+   "revised": "Discussion"
+  },
+  {
+   "line": 150,
+   "submitted": "Materials and Methods",
+   "revised": "Materials and methods"
+  },
+  {
+   "line": 242,
+   "submitted": "ACKNOWLEDGMENTS",
+   "revised": "Acknowledgments"
+  },
+  {
+   "line": 250,
+   "submitted": "REFERENCES",
+   "revised": "References"
+  },
+  {
+   "line": 328,
+   "submitted": "Supporting Information",
+   "revised": "Supporting information"
+  }
+ ],
+ "title_page": {
+  "title": 6,
+  "short_title": 8,
+  "author": 10,
+  "affiliation": 11,
+  "corresponding": 13,
+  "email": 14
+ },
+ "title_superscripts": [
+  {
+   "line": 10,
+   "start": 15,
+   "end": 16,
+   "text": "*",
+   "why": "the corresponding-author asterisk on the author line"
+  }
+ ],
+ "results_heading_lines": [
+  47,
+  63,
+  81,
+  93,
+  121
+ ],
+ "methods_heading_lines": [
+  154,
+  160,
+  170,
+  178,
+  184,
+  192,
+  196,
+  212,
+  222,
+  232,
+  236
+ ],
+ "methods_headings": [
+  "Ethics statement",
+  "Data and cell-type matching",
+  "The Procrustes framework",
+  "The two-layer decomposition",
+  "Primate replication (basal ganglia)",
+  "Simulation",
+  "Analyses added after submission",
+  "Statistical analysis",
+  "Conserved-contribution and identity-gene analysis",
+  "Data and code availability",
+  "Use of generative AI"
+ ],
+ "new_methods_heading_lines": [
+  196
+ ],
+ "body_without_terminal_period": [
+  25
+ ],
+ "abstract_line": 22,
+ "tables": [
+  {
+   "title_line": 100,
+   "begin_marker_line": 101,
+   "end_marker_line": 107,
+   "legend_line": 108,
+   "header_line": 102,
+   "row_lines": [
+    103,
+    104,
+    105,
+    106
+   ],
+   "columns": 6
+  }
+ ],
+ "table_markers": {
+  "begin": "#TABLE-BEGIN",
+  "end": "#TABLE-END",
+  "cell_separator": "TAB"
+ },
+ "n_lines": 405
+}
