@@ -1,0 +1,892 @@
+{
+ "written_by": "docs/submission/plosone/revision/text/src/apply_supporting_text.py",
+ "files": {
+  "S1_Text.txt": {
+   "revised_file": "docs/submission/plosone/revision/text/S1_Text.txt",
+   "revised_md5": "ad1c1fcc67e8df0172ed65f956d8712d"
+  },
+  "S2_Text.txt": {
+   "revised_file": "docs/submission/plosone/revision/text/S2_Text.txt",
+   "revised_md5": "9d5da1fe9b2ac8e74d5548990ac3ae83"
+  }
+ },
+ "entries": [
+  {
+   "key": "A01",
+   "file": "S1_Text.txt",
+   "source": "SUPPORTING_TEXT_PROPOSED.md",
+   "input_line": 11,
+   "heading": "Section 2, line 13 (marker-similarity-stratified null): rewritten from the full sweep",
+   "kind": "rewrite",
+   "strings": 0,
+   "submitted_lines": [
+    13
+   ],
+   "chars_before": 1329,
+   "notes_not_applied": [],
+   "action": "replace the paragraph at line 13",
+   "chars_after": 2685,
+   "similarity": 0.567,
+   "result": "pass",
+   "revised_lines": [
+    13
+   ]
+  },
+  {
+   "key": "A02",
+   "file": "S1_Text.txt",
+   "source": "SUPPORTING_TEXT_PROPOSED.md",
+   "input_line": 15,
+   "heading": "Section 2, line 15 (parent-and-child landmark sensitivity): two values",
+   "kind": "rewrite",
+   "strings": 0,
+   "submitted_lines": [
+    15
+   ],
+   "chars_before": 993,
+   "notes_not_applied": [],
+   "action": "replace the paragraph at line 15",
+   "chars_after": 993,
+   "similarity": 0.998,
+   "result": "pass",
+   "revised_lines": [
+    15
+   ]
+  },
+  {
+   "key": "A03",
+   "file": "S1_Text.txt",
+   "source": "SUPPORTING_TEXT_PROPOSED.md",
+   "input_line": 19,
+   "heading": "Section 3, line 19 (normalization schemes): table numbers only",
+   "kind": "rewrite",
+   "strings": 0,
+   "submitted_lines": [
+    19
+   ],
+   "chars_before": 811,
+   "notes_not_applied": [
+    "The submitted paragraph says 'across the 35 centroids'. The caption of the standardization table and, by an earlier pass that did not check it directly, the script say 70, so the paragraph now says 70; the engineer confirms it against the script."
+   ],
+   "action": "replace the paragraph at line 19; 1 further paragraph of the entry is a note to the engineer and is not applied",
+   "chars_after": 830,
+   "similarity": 0.985,
+   "result": "pass",
+   "revised_lines": [
+    19
+   ]
+  },
+  {
+   "key": "A04",
+   "file": "S1_Text.txt",
+   "source": "SUPPORTING_TEXT_PROPOSED.md",
+   "input_line": 25,
+   "heading": "Section 4, line 23 (ribosomal-protein-gene exclusion)",
+   "kind": "rewrite",
+   "strings": 0,
+   "submitted_lines": [
+    23
+   ],
+   "chars_before": 617,
+   "notes_not_applied": [],
+   "action": "replace the paragraph at line 23",
+   "chars_after": 688,
+   "similarity": 0.855,
+   "result": "pass",
+   "revised_lines": [
+    23
+   ]
+  },
+  {
+   "key": "A05",
+   "file": "S1_Text.txt",
+   "source": "SUPPORTING_TEXT_PROPOSED.md",
+   "input_line": 29,
+   "heading": "Section 4, line 25 (ribosomal-set definition): the claim of invariance is narrowed",
+   "kind": "rewrite",
+   "strings": 0,
+   "submitted_lines": [
+    25
+   ],
+   "chars_before": 1381,
+   "notes_not_applied": [],
+   "action": "replace the paragraph at line 25",
+   "chars_after": 1408,
+   "similarity": 0.919,
+   "result": "pass",
+   "revised_lines": [
+    25
+   ]
+  },
+  {
+   "key": "A06",
+   "file": "S1_Text.txt",
+   "source": "SUPPORTING_TEXT_PROPOSED.md",
+   "input_line": 33,
+   "heading": "Section 4, line 27 (marker-classification scope): the three fractions",
+   "kind": "rewrite",
+   "strings": 0,
+   "submitted_lines": [
+    27
+   ],
+   "chars_before": 1127,
+   "notes_not_applied": [],
+   "action": "replace the paragraph at line 27",
+   "chars_after": 1127,
+   "similarity": 0.997,
+   "result": "pass",
+   "revised_lines": [
+    27
+   ]
+  },
+  {
+   "key": "A07",
+   "file": "S1_Text.txt",
+   "source": "SUPPORTING_TEXT_PROPOSED.md",
+   "input_line": 37,
+   "heading": "Section 4, line 29 (Macaca pooling sensitivity): on the recovered counts",
+   "kind": "rewrite",
+   "strings": 0,
+   "submitted_lines": [
+    29
+   ],
+   "chars_before": 1979,
+   "notes_not_applied": [],
+   "action": "replace the paragraph at line 29",
+   "chars_after": 2050,
+   "similarity": 0.944,
+   "result": "pass",
+   "revised_lines": [
+    29
+   ]
+  },
+  {
+   "key": "A08",
+   "file": "S1_Text.txt",
+   "source": "SUPPORTING_TEXT_PROPOSED.md",
+   "input_line": 41,
+   "heading": "Section 6, lines 37 to 44 (replication inventory)",
+   "kind": "rewrite",
+   "strings": 0,
+   "submitted_lines": [
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44
+   ],
+   "chars_before": 1283,
+   "action": "replace lines 37 to 44, line for line (7 lines of text)",
+   "chars_after": 1880,
+   "result": "pass",
+   "revised_lines": [
+    37,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44
+   ]
+  },
+  {
+   "key": "A09",
+   "file": "S1_Text.txt",
+   "source": "SUPPORTING_TEXT_PROPOSED.md",
+   "input_line": 52,
+   "heading": "Section 6, line 46 (within-human comparison): rewritten",
+   "kind": "rewrite",
+   "strings": 0,
+   "submitted_lines": [
+    46
+   ],
+   "chars_before": 520,
+   "notes_not_applied": [],
+   "action": "replace the paragraph at line 46",
+   "chars_after": 882,
+   "similarity": 0.328,
+   "result": "pass",
+   "revised_lines": [
+    46
+   ]
+  },
+  {
+   "key": "A10",
+   "file": "S1_Text.txt",
+   "source": "SUPPORTING_TEXT_PROPOSED.md",
+   "input_line": 56,
+   "heading": "Section 6, line 48 (ranking by Procrustes residual across atlases)",
+   "kind": "rewrite",
+   "strings": 0,
+   "submitted_lines": [
+    48
+   ],
+   "chars_before": 763,
+   "notes_not_applied": [],
+   "action": "replace the paragraph at line 48",
+   "chars_after": 916,
+   "similarity": 0.79,
+   "result": "pass",
+   "revised_lines": [
+    48
+   ]
+  },
+  {
+   "key": "A11",
+   "file": "S1_Text.txt",
+   "source": "SUPPORTING_TEXT_PROPOSED.md",
+   "input_line": 60,
+   "heading": "Section 6, line 50 (matched-n baselines): one sentence",
+   "kind": "rewrite",
+   "strings": 0,
+   "submitted_lines": [
+    50
+   ],
+   "chars_before": 1479,
+   "notes_not_applied": [],
+   "action": "replace the paragraph at line 50",
+   "chars_after": 1499,
+   "similarity": 0.952,
+   "result": "pass",
+   "revised_lines": [
+    50
+   ]
+  },
+  {
+   "key": "A12",
+   "file": "S1_Text.txt",
+   "source": "SUPPORTING_TEXT_PROPOSED.md",
+   "input_line": 64,
+   "heading": "Section 6, line 52 (retained dimension per arm)",
+   "kind": "rewrite",
+   "strings": 0,
+   "submitted_lines": [
+    52
+   ],
+   "chars_before": 1096,
+   "notes_not_applied": [],
+   "action": "replace the paragraph at line 52",
+   "chars_after": 902,
+   "similarity": 0.849,
+   "result": "pass",
+   "revised_lines": [
+    52
+   ]
+  },
+  {
+   "key": "A13",
+   "file": "S1_Text.txt",
+   "source": "SUPPORTING_TEXT_PROPOSED.md",
+   "input_line": 68,
+   "heading": "Section 7, line 56 (macaque extension, setup): last sentence",
+   "kind": "rewrite",
+   "strings": 0,
+   "submitted_lines": [
+    56
+   ],
+   "chars_before": 777,
+   "notes_not_applied": [],
+   "action": "replace the paragraph at line 56",
+   "chars_after": 930,
+   "similarity": 0.83,
+   "result": "pass",
+   "revised_lines": [
+    56
+   ]
+  },
+  {
+   "key": "A14",
+   "file": "S1_Text.txt",
+   "source": "SUPPORTING_TEXT_PROPOSED.md",
+   "input_line": 72,
+   "heading": "Section 7, line 58 (macaque extension, result)",
+   "kind": "rewrite",
+   "strings": 0,
+   "submitted_lines": [
+    58
+   ],
+   "chars_before": 1135,
+   "notes_not_applied": [],
+   "action": "replace the paragraph at line 58",
+   "chars_after": 1265,
+   "similarity": 0.806,
+   "result": "pass",
+   "revised_lines": [
+    58
+   ]
+  },
+  {
+   "key": "A15",
+   "file": "S1_Text.txt",
+   "source": "SUPPORTING_TEXT_PROPOSED.md",
+   "input_line": 91,
+   "heading": "Section 8, line 60 (heading)",
+   "kind": "rewrite",
+   "strings": 0,
+   "submitted_lines": [
+    60
+   ],
+   "chars_before": 54,
+   "notes_not_applied": [],
+   "action": "replace the paragraph at line 60",
+   "chars_after": 56,
+   "similarity": 0.855,
+   "result": "pass",
+   "revised_lines": [
+    60
+   ]
+  },
+  {
+   "key": "A16",
+   "file": "S1_Text.txt",
+   "source": "SUPPORTING_TEXT_PROPOSED.md",
+   "input_line": 95,
+   "heading": "Section 8, line 62 (mechanistic tests): rewritten",
+   "kind": "rewrite",
+   "strings": 0,
+   "submitted_lines": [
+    62
+   ],
+   "chars_before": 1206,
+   "notes_not_applied": [],
+   "action": "replace the paragraph at line 62",
+   "chars_after": 1209,
+   "similarity": 0.811,
+   "result": "pass",
+   "revised_lines": [
+    62
+   ]
+  },
+  {
+   "key": "A17",
+   "file": "S1_Text.txt",
+   "source": "SUPPORTING_TEXT_PROPOSED.md",
+   "input_line": 99,
+   "heading": "Section 8, line 64: one word",
+   "kind": "changes",
+   "strings": 1,
+   "submitted_lines": [
+    64
+   ],
+   "chars_before": 552,
+   "fragments": [
+    {
+     "label": "Submitted",
+     "occurrences": 1,
+     "old_chars": 42,
+     "new_chars": 43
+    }
+   ],
+   "action": "replace 1 string in line 64",
+   "chars_after": 553,
+   "result": "pass",
+   "revised_lines": [
+    64
+   ]
+  },
+  {
+   "key": "A18",
+   "file": "S1_Text.txt",
+   "source": "SUPPORTING_TEXT_PROPOSED.md",
+   "input_line": 103,
+   "heading": "Section 9, line 68 (donor-split control): the last sentence, and one sentence added",
+   "kind": "changes",
+   "strings": 1,
+   "submitted_lines": [
+    68
+   ],
+   "chars_before": 1838,
+   "fragments": [
+    {
+     "label": "Submitted, last sentence",
+     "occurrences": 1,
+     "old_chars": 337,
+     "new_chars": 584
+    }
+   ],
+   "action": "replace 1 string in line 68",
+   "chars_after": 2085,
+   "result": "pass",
+   "revised_lines": [
+    68
+   ]
+  },
+  {
+   "key": "A19",
+   "file": "S1_Text.txt",
+   "source": "SUPPORTING_TEXT_PROPOSED.md",
+   "input_line": 109,
+   "heading": "Section 10, line 74 (derangement null): one clause added",
+   "kind": "changes",
+   "strings": 1,
+   "submitted_lines": [
+    74
+   ],
+   "chars_before": 1124,
+   "fragments": [
+    {
+     "label": "Submitted",
+     "occurrences": 1,
+     "old_chars": 44,
+     "new_chars": 164
+    }
+   ],
+   "action": "replace 1 string in line 74",
+   "chars_after": 1244,
+   "result": "pass",
+   "revised_lines": [
+    74
+   ]
+  },
+  {
+   "key": "A20",
+   "file": "S1_Text.txt",
+   "source": "SUPPORTING_TEXT_PROPOSED.md",
+   "input_line": 113,
+   "heading": "Section 10, line 76 (out-of-sample selection): one phrase",
+   "kind": "changes",
+   "strings": 1,
+   "submitted_lines": [
+    76
+   ],
+   "chars_before": 1240,
+   "fragments": [
+    {
+     "label": "Submitted",
+     "occurrences": 1,
+     "old_chars": 108,
+     "new_chars": 146
+    }
+   ],
+   "action": "replace 1 string in line 76",
+   "chars_after": 1278,
+   "result": "pass",
+   "revised_lines": [
+    76
+   ]
+  },
+  {
+   "key": "A21",
+   "file": "S1_Text.txt",
+   "source": "SUPPORTING_TEXT_PROPOSED.md",
+   "input_line": 117,
+   "heading": "Section 10, line 80 (annotation-derived structure in C): the two measurements",
+   "kind": "changes",
+   "strings": 1,
+   "submitted_lines": [
+    80
+   ],
+   "chars_before": 1061,
+   "fragments": [
+    {
+     "label": "Submitted",
+     "occurrences": 1,
+     "old_chars": 318,
+     "new_chars": 396
+    }
+   ],
+   "action": "replace 1 string in line 80",
+   "chars_after": 1139,
+   "result": "pass",
+   "revised_lines": [
+    80
+   ]
+  },
+  {
+   "key": "A22",
+   "file": "S1_Text.txt",
+   "source": "SUPPORTING_TEXT_PROPOSED.md",
+   "input_line": 123,
+   "heading": "Section 11, line 88 (bootstrap ranking stability): rewritten",
+   "kind": "rewrite",
+   "strings": 0,
+   "submitted_lines": [
+    88
+   ],
+   "chars_before": 451,
+   "notes_not_applied": [],
+   "action": "replace the paragraph at line 88",
+   "chars_after": 853,
+   "similarity": 0.66,
+   "result": "pass",
+   "revised_lines": [
+    88
+   ]
+  },
+  {
+   "key": "A23",
+   "file": "S1_Text.txt",
+   "source": "SUPPORTING_TEXT_PROPOSED.md",
+   "input_line": 127,
+   "heading": "Section 12, line 96 (enrichment against matched nulls): one sentence",
+   "kind": "changes",
+   "strings": 1,
+   "submitted_lines": [
+    96
+   ],
+   "chars_before": 1652,
+   "fragments": [
+    {
+     "label": "Submitted",
+     "occurrences": 1,
+     "old_chars": 399,
+     "new_chars": 570
+    }
+   ],
+   "action": "replace 1 string in line 96",
+   "chars_after": 1823,
+   "result": "pass",
+   "revised_lines": [
+    96
+   ]
+  },
+  {
+   "key": "A24",
+   "file": "S1_Text.txt",
+   "source": "SUPPORTING_TEXT_PROPOSED.md",
+   "input_line": 133,
+   "heading": "Section 12, line 98 (geometry attribution): two changes",
+   "kind": "changes",
+   "strings": 2,
+   "submitted_lines": [
+    98
+   ],
+   "chars_before": 1525,
+   "fragments": [
+    {
+     "label": "Submitted",
+     "occurrences": 1,
+     "old_chars": 48,
+     "new_chars": 104
+    },
+    {
+     "label": "Submitted, last sentence before the path",
+     "occurrences": 1,
+     "old_chars": 121,
+     "new_chars": 410
+    }
+   ],
+   "action": "replace 2 strings in line 98",
+   "chars_after": 1870,
+   "result": "pass",
+   "revised_lines": [
+    98
+   ]
+  },
+  {
+   "key": "A25",
+   "file": "S1_Text.txt",
+   "source": "SUPPORTING_TEXT_PROPOSED.md",
+   "input_line": 139,
+   "heading": "Section 12, line 100 (detection breadth): one insertion",
+   "kind": "changes",
+   "strings": 1,
+   "submitted_lines": [
+    100
+   ],
+   "chars_before": 2096,
+   "fragments": [
+    {
+     "label": "insert after an anchor",
+     "occurrences": 1,
+     "old_chars": 0,
+     "new_chars": 54
+    }
+   ],
+   "action": "replace 1 string in line 100",
+   "chars_after": 2150,
+   "result": "pass",
+   "revised_lines": [
+    100
+   ]
+  },
+  {
+   "key": "A26",
+   "file": "S1_Text.txt",
+   "source": "SUPPORTING_TEXT_PROPOSED.md",
+   "input_line": 143,
+   "heading": "Section 13, line 106 (ontology restriction, the null): rewritten on the recovered counts",
+   "kind": "rewrite",
+   "strings": 0,
+   "submitted_lines": [
+    106
+   ],
+   "chars_before": 620,
+   "notes_not_applied": [],
+   "action": "replace the paragraph at line 106",
+   "chars_after": 651,
+   "similarity": 0.861,
+   "result": "pass",
+   "revised_lines": [
+    106
+   ]
+  },
+  {
+   "key": "A27",
+   "file": "S1_Text.txt",
+   "source": "SUPPORTING_TEXT_PROPOSED.md",
+   "input_line": 147,
+   "heading": "Section 13, line 108 (ontology restriction, the direction of the shift): rewritten on the recovered counts",
+   "kind": "rewrite",
+   "strings": 0,
+   "submitted_lines": [
+    108
+   ],
+   "chars_before": 988,
+   "notes_not_applied": [],
+   "action": "replace the paragraph at line 108",
+   "chars_after": 936,
+   "similarity": 0.734,
+   "result": "pass",
+   "revised_lines": [
+    108
+   ]
+  },
+  {
+   "key": "N15",
+   "file": "S1_Text.txt",
+   "source": "SUPPORTING_TEXT_PROPOSED.md",
+   "input_line": 164,
+   "heading": "15. Within-atlas floors and the composition-matched comparison",
+   "kind": "new_section",
+   "strings": 0,
+   "submitted_lines": [],
+   "action": "append a new section after section 14: its heading and one paragraph",
+   "chars_before": 0,
+   "chars_after": 1211,
+   "result": "pass",
+   "revised_lines": [
+    114,
+    116
+   ]
+  },
+  {
+   "key": "N16",
+   "file": "S1_Text.txt",
+   "source": "SUPPORTING_TEXT_PROPOSED.md",
+   "input_line": 168,
+   "heading": "16. Alternative per-type measures on the four atlas pairs",
+   "kind": "new_section",
+   "strings": 0,
+   "submitted_lines": [],
+   "action": "append a new section after section 14: its heading and one paragraph",
+   "chars_before": 0,
+   "chars_after": 1878,
+   "result": "pass",
+   "revised_lines": [
+    118,
+    120
+   ]
+  },
+  {
+   "key": "N17",
+   "file": "S1_Text.txt",
+   "source": "SUPPORTING_TEXT_PROPOSED.md",
+   "input_line": 172,
+   "heading": "17. Same-species baseline for the gene-standardized distance",
+   "kind": "new_section",
+   "strings": 0,
+   "submitted_lines": [],
+   "action": "append a new section after section 14: its heading and one paragraph",
+   "chars_before": 0,
+   "chars_after": 1086,
+   "result": "pass",
+   "revised_lines": [
+    122,
+    124
+   ]
+  },
+  {
+   "key": "N18",
+   "file": "S1_Text.txt",
+   "source": "SUPPORTING_TEXT_PROPOSED.md",
+   "input_line": 176,
+   "heading": "18. Variance components of the ranking by Procrustes residual",
+   "kind": "new_section",
+   "strings": 0,
+   "submitted_lines": [],
+   "action": "append a new section after section 14: its heading and one paragraph",
+   "chars_before": 0,
+   "chars_after": 625,
+   "result": "pass",
+   "revised_lines": [
+    126,
+    128
+   ]
+  },
+  {
+   "key": "N19",
+   "file": "S1_Text.txt",
+   "source": "SUPPORTING_TEXT_PROPOSED.md",
+   "input_line": 180,
+   "heading": "19. Planted orderings in real cells",
+   "kind": "new_section",
+   "strings": 0,
+   "submitted_lines": [],
+   "action": "append a new section after section 14: its heading and one paragraph",
+   "chars_before": 0,
+   "chars_after": 1818,
+   "result": "pass",
+   "revised_lines": [
+    130,
+    132
+   ]
+  },
+  {
+   "key": "N20",
+   "file": "S1_Text.txt",
+   "source": "SUPPORTING_TEXT_PROPOSED.md",
+   "input_line": 184,
+   "heading": "20. Harmonized, within-protocol designs",
+   "kind": "new_section",
+   "strings": 0,
+   "submitted_lines": [],
+   "action": "append a new section after section 14: its heading and one paragraph",
+   "chars_before": 0,
+   "chars_after": 1142,
+   "result": "pass",
+   "revised_lines": [
+    134,
+    136
+   ]
+  },
+  {
+   "key": "N21",
+   "file": "S1_Text.txt",
+   "source": "SUPPORTING_TEXT_PROPOSED.md",
+   "input_line": 188,
+   "heading": "21. Sensitivity of the covariance layer to library complexity and to donors",
+   "kind": "new_section",
+   "strings": 0,
+   "submitted_lines": [],
+   "action": "append a new section after section 14: its heading and one paragraph",
+   "chars_before": 0,
+   "chars_after": 1980,
+   "result": "pass",
+   "revised_lines": [
+    138,
+    140
+   ]
+  },
+  {
+   "key": "N22",
+   "file": "S1_Text.txt",
+   "source": "SUPPORTING_TEXT_PROPOSED.md",
+   "input_line": 192,
+   "heading": "22. What each input matrix held, and four corrections",
+   "kind": "new_section",
+   "strings": 0,
+   "submitted_lines": [],
+   "action": "append a new section after section 14: its heading and one paragraph",
+   "chars_before": 0,
+   "chars_after": 1511,
+   "result": "pass",
+   "revised_lines": [
+    142,
+    144
+   ]
+  },
+  {
+   "key": "N23",
+   "file": "S1_Text.txt",
+   "source": "SUPPORTING_TEXT_PROPOSED.md",
+   "input_line": 196,
+   "heading": "23. Exact p-values for the tests on six landmarks",
+   "kind": "new_section",
+   "strings": 0,
+   "submitted_lines": [],
+   "action": "append a new section after section 14: its heading and one paragraph",
+   "chars_before": 0,
+   "chars_after": 729,
+   "result": "pass",
+   "revised_lines": [
+    146,
+    148
+   ]
+  },
+  {
+   "key": "B01",
+   "file": "S2_Text.txt",
+   "source": "SUPPORTING_TEXT_PROPOSED.md",
+   "input_line": 202,
+   "heading": "Line 5 (setup): two percentages",
+   "kind": "changes",
+   "strings": 1,
+   "submitted_lines": [
+    5
+   ],
+   "chars_before": 812,
+   "fragments": [
+    {
+     "label": "Submitted",
+     "occurrences": 1,
+     "old_chars": 71,
+     "new_chars": 71
+    }
+   ],
+   "action": "replace 1 string in line 5",
+   "chars_after": 812,
+   "result": "pass",
+   "revised_lines": [
+    5
+   ]
+  },
+  {
+   "key": "B02",
+   "file": "S2_Text.txt",
+   "source": "SUPPORTING_TEXT_PROPOSED.md",
+   "input_line": 206,
+   "heading": "Line 13 (what the same-protocol replication controls): three values and the last two sentences",
+   "kind": "changes",
+   "strings": 2,
+   "submitted_lines": [
+    13
+   ],
+   "chars_before": 1434,
+   "fragments": [
+    {
+     "label": "Submitted",
+     "occurrences": 1,
+     "old_chars": 181,
+     "new_chars": 181
+    },
+    {
+     "label": "Submitted, last two sentences",
+     "occurrences": 1,
+     "old_chars": 257,
+     "new_chars": 348
+    }
+   ],
+   "action": "replace 2 strings in line 13",
+   "chars_after": 1525,
+   "result": "pass",
+   "revised_lines": [
+    13
+   ]
+  }
+ ],
+ "reference_places": {
+  "S1_Text.txt": [
+   {
+    "line": 96,
+    "tag": "[ref A]",
+    "rendered": ", Lambert et al. 2018",
+    "inside_parenthesis": true,
+    "before": " regulators, a full human transcription-factor census (Human TFs v1.01[ref A]; 1,217 of its genes fall in t",
+    "after": " regulators, a full human transcription-factor census (Human TFs v1.01, Lambert et al. 2018; 1,217 of its genes fall in the ortholog space with a defin"
+   },
+   {
+    "line": 96,
+    "tag": "[ref B]",
+    "rendered": ", Zhang et al. 2019",
+    "inside_parenthesis": true,
+    "before": "enes named by the experimentally supported human entries of CellMarker[ref B]) sit at the jointly matched b",
+    "after": "factors (539 genes named by the experimentally supported human entries of CellMarker, Zhang et al. 2019) sit at the jointly matched background (0.75 "
+   }
+  ],
+  "S2_Text.txt": []
+ }
+}

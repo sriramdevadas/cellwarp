@@ -1,0 +1,23 @@
+check_revised_texts.log
+Engineer brief 10A, Parts 1 and 2. Written by docs/submission/plosone/revision/text/src/check_revised_texts.py: a second reading of the three revised texts.
+Revised files read: manuscript_combined.txt (405 lines); S1_Text.txt (148 lines); S2_Text.txt (17 lines)
+
+  pass: manuscript: every line of the revised file is accounted for (158 lines of text besides the reference list)
+  pass: manuscript: every line that an entry asks for stands in the revised file once (96 lines from 51 main entries and 15 caption entries)
+  pass: manuscript: every submitted line that no entry names stands in the revised file (62 lines)
+  pass: manuscript: the lines stand in the order of the submitted file
+  pass: manuscript: the revised list is the submitted list less [29, 30] plus the 2 new references (36 references)
+  pass: manuscript: the list is numbered in the order of first citation, counted again here (order of first citation, in submitted numbers: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 'ref A', 'ref B', 15, 16, 17, 18, 19, 20, 32, 33, 36, 34, 21, 22, 23, 24, 25, 26, 27, 28, 31, 35])
+  pass: manuscript: no '[ref' left
+  pass: S1_Text.txt: every line of the revised file is accounted for (77 lines of text)
+  pass: S1_Text.txt: every line that an entry asks for stands in the revised file once (51 lines)
+  pass: S1_Text.txt: every submitted line that no entry names stands in the revised file
+  pass: S1_Text.txt: the lines stand in the order of the submitted file
+  pass: S1_Text.txt: no '[ref' left
+  pass: S2_Text.txt: every line of the revised file is accounted for (9 lines of text)
+  pass: S2_Text.txt: every line that an entry asks for stands in the revised file once (2 lines)
+  pass: S2_Text.txt: every submitted line that no entry names stands in the revised file
+  pass: S2_Text.txt: the lines stand in the order of the submitted file
+  pass: S2_Text.txt: no '[ref' left
+
+17 checks, 0 failed.
