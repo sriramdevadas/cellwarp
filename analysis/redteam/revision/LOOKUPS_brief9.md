@@ -311,3 +311,113 @@ The file was written to the session's scratch folder to be read. It was not adde
   raw file has no column for the method; "Experiment" is the only value the filter reads.
 - The filtered file committed on 2026-03-16 has the sha256 of the file tracked today, so the list has not changed
   since the download.
+
+---
+
+## L10. The marker check of the conserved-contribution gate (`run_gate.py`, lines 146 to 148)
+
+Added in the second pass of brief 9 (step 6), on 2026-11-22. Read-only: nothing was run, and no file other than
+this one was changed. The commands are in `COMMANDS_brief9_pass2.log`.
+
+**In short.** The lines feed the second arm of the gate's "check 3b": is the top quartile of genes by C enriched
+for marker genes. The result is stored in `analysis/conserved_contribution/gate_results.json`
+(`check3b.H_cellmarker`: 124 genes against 65.5 expected, 1.89-fold, p at the floor of 1,000 draws). No text, table
+or figure of the paper prints it, or a number derived from it.
+
+### 1. What the check computes
+
+`analysis/conserved_contribution/run_gate.py`:
+
+| Lines | What they do |
+|---|---|
+| 126 to 135 | `sym_to_pos` maps a gene symbol to its position among the 15,940 genes with a defined C. `syms_to_pos()` keeps a value only `if s in sym_to_pos` |
+| 146 to 148 | Read the marker list through `gate_lib.CELLMARKER_H` and take the distinct `gene_symbol` values: `cm_pos = syms_to_pos(cm_syms)`. The whole cell value is matched, as in the three scripts of lookup L9(a), so `cm_pos` holds the 256 genes of the whole-cell match |
+| 182 to 213 | "CHECK 3b — coherent enrichment (expr-matched)", the only place `cm_pos` is used (line 196) |
+| 185 to 191 | `overlap_enrichment(set_pos, ref_pos, n=1000)`: the number of genes of a set that are in a reference list, against the same number in 1,000 random sets drawn to match the set over 20 bins of mean expression; p = (random sets with at least the observed overlap + 1)/1,001, one-sided |
+| 194, 196 | The set is the conserved set, the top quartile by C (C ≥ Q75 = 0.592; 3,985 genes). Arm H3b-i: its overlap with the transcription factors of the CollecTRI list. Arm H3b-ii: its overlap with the marker genes |
+| 198 to 200 | The two p-values are adjusted together (Benjamini–Hochberg) |
+| 207 | `pass_3b` is true if either arm has an adjusted p below 0.05 and more overlap than expected |
+| 320 | The gate's verdict is "PASS" only if `pass_3b` is true (with checks 2, 3a and 4) |
+
+The random generator is seeded once, at line 23 (`G.SEED`, 42), and is used by check 3a before check 3b.
+
+The check is hypothesis H3b-ii of the deposited plan, `docs/preregistration_conserved_contribution_2026-06-05.md`,
+lines 96 and 97: "H3b-ii: the conserved set is enriched for **CellMarker 2.0 canonical identity markers**". Its
+lines 98 and 99 give the rule: "PASS(3b) iff ≥ 1 hypothesis is significant vs the expression-matched background
+after FDR".
+
+### 2. Where the result is stored
+
+`analysis/conserved_contribution/gate_results.json` (tracked; unchanged since the first commit of this clone):
+
+| Field | Stored value |
+|---|---|
+| `check3b.H_cellmarker.ref_n` | 256 |
+| `check3b.H_cellmarker.observed` | 124 |
+| `check3b.H_cellmarker.expected_matched` | 65.49 |
+| `check3b.H_cellmarker.fold` | 1.8934188425713852 |
+| `check3b.H_cellmarker.p` | 0.000999000999000999 (1/1,001: no random set reaches the observed overlap) |
+| `check3b.H_cellmarker.p_adj` | 0.000999000999000999 |
+| `check3b.H_tf` (the other arm) | `ref_n` 287; 127 against 75.932; fold 1.6725; p and adjusted p 1/1,001 |
+| `check3b.pass`; `verdict.pass_3b`; `verdict.verdict` | true; true; "PASS" |
+
+Numbers derived from the marker arm: the adjusted p of the other arm (the two are adjusted together),
+`check3b.pass`, `verdict.pass_3b` and `verdict.verdict`. As stored, the pass does not rest on the marker arm: the
+transcription-factor arm is at the floor, so its adjusted p is at most 2/1,001 whatever the marker p is.
+
+### 3. Whether the paper prints it
+
+**It does not.**
+
+- Searched for the fold (1.89), the counts (124; 65.49 or 65.5), "H3b", "3b", "coherent enrichment" and "CellMarker",
+  and for the same of the other arm (1.67; 127; 75.9): the three submitted texts (`manuscript_combined.txt`,
+  `S1_Text.txt`, `S2_Text.txt`), every cell of the files of the supporting tables under
+  `docs/supplementary_materials/` (11 CSV files, 4 workbooks) and the 958 text objects of the ten revised
+  figures. No number of the check is in any of them. The only matches were by accident, all in the per-gene
+  table S11: 12 gene names such as `SH3BP2` for "H3b", and digits inside other numbers. The searchable text of the
+  11 submitted figure files has no match either, but several of their panels are pasted images, so that is weak
+  evidence; the stronger one is that no builder of a figure of the paper reads `check3b` (the only tracked script
+  that reads it besides `run_gate.py` is `make_figure.py`, below).
+- The word "CellMarker" is in two cells of the paper's files and nowhere else: S13 Table, rows 34 and 35, the
+  descriptions of T34 and T35. It is not in the manuscript, in S1 Text or in S2 Text.
+- The texts do not mention the gate, its verdict or check 3b. What they state about the conserved genes and
+  transcription factors (manuscript lines 22, 105, 124 and 190) is check 3a and its run at 1,000,000 draws
+  (T93, T94), the 73 master regulators, not check 3b.
+- No row of the inventory reads `check3b`. Its p is a stored p-value that no row carries. `RESULTS_brief8.md`,
+  item 6, counts 16 "other transcription-factor draws and overlap tests" among the 81 stored p-values that the texts
+  do not report; no file of the revision names those 16 one by one, so the record does not say whether this p is
+  among them.
+
+Three files of the repository that are not part of the paper do name the check:
+
+| File | What it says |
+|---|---|
+| `CROSSWALK.md`, lines 313 and 314 | Lists "TF fold-enrichment at conserved end (joint-matched) \| 1.67" and "CellMarker fold-enrichment (raw) \| 1.89" among the claims of Results §5, with the status "mapped". The submitted texts print neither number |
+| `docs/preregistration_conserved_contribution_2026-06-05.md`, lines 91 to 99 (mirrored as `docs/submission/figures_for_review/Supplementary_Preregistration.md`) | Pre-specifies the check and calls the list "CellMarker 2.0". `SCOPE.md`, lines 36 and 37, marks both files as the pre-specification of record of the paper |
+| `analysis/conserved_contribution/make_figure.py`, lines 66 and 67 | Draws the two folds into `gate_figure.png`, which is not a figure of the paper (`reproduce/figure_script_map.md` does not list it) |
+
+### 4. An addition: every script that reads the marker list
+
+Not asked. Lookup L9(a), section 3, gave the join of the scripts of T217, T34 and T35 and, in a note, of
+`run_gate.py`: three of the scripts below. It did not list the other four, although its own search reaches them
+(entry 21 of `COMMANDS_brief9.log`, a grep of every Python file for the path of the list). A search of all tracked
+scripts for that path finds seven that read the list, and all seven match the whole cell value.
+
+| Script | Lines of the join | What it computes | Stored in | Printed in the paper |
+|---|---|---|---|---|
+| `analysis/conserved_contribution/block2_w3_tfcensus.py` | 120 to 123 | T217 | RV22; with the split, RV24 | Yes: the sentence on the markers (manuscript lines 105, 190; S1 Text lines 80, 96) |
+| `scripts/cellmarker_35type_rerun.py` | 66, 68; 87 to 89 | T34, T35 | Its result file; with the split, RV25 | Yes: S13 Table, rows 34 and 35 |
+| `analysis/conserved_contribution/run_gate.py` | 146 to 148 | Check 3b, marker arm (this lookup) | `gate_results.json`, `check3b.H_cellmarker` | No |
+| `analysis/conserved_contribution/run_robustness.py` | 65, 66, 70; used at 94 | The same overlap against sets matched on expression and specificity | `robustness_results.json`, `joint_matched_3b.CellMarker`: 124 against 107.3, fold 1.156, p = 0.011 (11/1,001) | No: none of its numbers was found by the search of section 3 |
+| `analysis/sensitivity_analyses/ortholog_retention.py` | 47 to 61 | For each cell type, the share of its marker values that are one-to-one ortholog symbols; a value that is a list of symbols counts as one marker that is not retained | `cellmarker_retention.csv`; `ortholog_retention_results.json`, `cellmarker_secondary` (ρ = 0.308, p = 0.086, 32 types) | No. `docs/supplementary_materials/table_S8_marker_ortholog_retention.csv` is this file byte for byte, and `MANIFEST.md` lists it as a legacy file: "the S8 Table was cut from the current paper". "S8" does not occur in the manuscript or in S1 Text |
+| `scripts/cellmarker_background_validated.py` | 70, 71 | The expression-matched test of T35, rebuilt in March | `output/validation/v3_cellmarker/v3_background_validated.json` (fold 3.3247, the unrounded form of T35's stored 3.325) | Only as T35 |
+| `scripts/v3_cellmarker_validation.py` | 118, 122 | The validation record of March | `output/validation/v3_cellmarker/v3_cellmarker_results.json` | No |
+
+- Four more tracked files name the list or its results without reading the list: `reproduce/validate.py` (lines 102
+  to 126: three of its 232 checks compare the stored fold and two p-values of T34 and T35 with typed values, each
+  marked "not in current paper (CellMarker validation tooling; old Fig S6, cut)"),
+  `scripts/54_rebuild_figS6_matplotlib.py` and `scripts/generate_phase1_figures.py` (`fig2b_cellmarker`), which draw
+  panels that are not in the current paper from the result file of T34 and T35, and
+  `scripts/hpa_35type_validation.py`, which copies its numbers for comparison.
+- RV24 and RV25 wrote their results under `analysis/redteam/revision/`. The result files of the seven scripts
+  above are as they were: they hold the values of the whole-cell join.
