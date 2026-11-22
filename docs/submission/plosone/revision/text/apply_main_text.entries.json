@@ -1,12 +1,12 @@
 {
  "written_by": "docs/submission/plosone/revision/text/src/apply_main_text.py",
  "revised_file": "docs/submission/plosone/revision/text/manuscript_combined.txt",
- "revised_md5": "7a46449c54f640a4995ce5ee85d3e98e",
+ "revised_md5": "2839d79ddb9248d4d588cc25ebf65e51",
  "entries": [
   {
    "key": "M01",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 17,
+   "input_line": 19,
    "heading": "M6 (review PDF lines 1-2): replace the title",
    "kind": "line",
    "strings": 0,
@@ -24,7 +24,7 @@
   {
    "key": "M02",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 24,
+   "input_line": 26,
    "heading": "M8 (review PDF lines 3-4): replace the short title",
    "kind": "line",
    "strings": 0,
@@ -42,7 +42,7 @@
   {
    "key": "M03",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 33,
+   "input_line": 35,
    "heading": "M10 to M14: title page in the journal's style (journal requirement 1)",
    "kind": "titlepage",
    "strings": 0,
@@ -66,7 +66,7 @@
   {
    "key": "M04",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 43,
+   "input_line": 45,
    "heading": "M22 (review PDF lines 10-32): replace the whole paragraph",
    "kind": "whole",
    "strings": 0,
@@ -84,7 +84,7 @@
   {
    "key": "M05",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 57,
+   "input_line": 59,
    "heading": "M35 (review PDF lines 48-54): replace one fragment",
    "kind": "fragments",
    "strings": 1,
@@ -112,7 +112,7 @@
   {
    "key": "M06",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 71,
+   "input_line": 73,
    "heading": "M39 (review PDF lines 65-79): replace the whole paragraph",
    "kind": "whole",
    "strings": 0,
@@ -130,7 +130,7 @@
   {
    "key": "M07",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 82,
+   "input_line": 84,
    "heading": "M49 (review PDF lines 82-92): replace the whole paragraph",
    "kind": "whole",
    "strings": 0,
@@ -148,7 +148,7 @@
   {
    "key": "M08",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 89,
+   "input_line": 91,
    "heading": "M52 (review PDF lines 94-107): replace one fragment (Fig 1 legend)",
    "kind": "fragments",
    "strings": 1,
@@ -176,7 +176,7 @@
   {
    "key": "M09",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 103,
+   "input_line": 105,
    "heading": "M54 (review PDF lines 108-124): replace the whole paragraph",
    "kind": "whole",
    "strings": 0,
@@ -194,7 +194,7 @@
   {
    "key": "M10",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 111,
+   "input_line": 113,
    "heading": "After M54: insert a new paragraph (Results 1, paragraph 3: the marker-similarity null)",
    "kind": "after",
    "strings": 0,
@@ -212,7 +212,7 @@
   {
    "key": "M11",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 118,
+   "input_line": 120,
    "heading": "M56 (review PDF lines 125-134): replace one fragment",
    "kind": "fragments",
    "strings": 1,
@@ -240,7 +240,7 @@
   {
    "key": "M12",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 138,
+   "input_line": 140,
    "heading": "M66 (review PDF lines 169-198): replace one fragment (Fig 2 legend)",
    "kind": "fragments",
    "strings": 1,
@@ -268,7 +268,7 @@
   {
    "key": "M13",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 153,
+   "input_line": 155,
    "heading": "After M66: insert a new paragraph (Results 2, paragraph 2: sensitivity to technical factors)",
    "kind": "after",
    "strings": 0,
@@ -286,7 +286,7 @@
   {
    "key": "M14",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 161,
+   "input_line": 163,
    "heading": "M68 (review PDF lines 199-217): replace the whole paragraph",
    "kind": "whole",
    "strings": 0,
@@ -304,7 +304,7 @@
   {
    "key": "M15",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 168,
+   "input_line": 170,
    "heading": "M70 (review PDF lines 218-232): replace the whole paragraph",
    "kind": "whole",
    "strings": 0,
@@ -322,7 +322,7 @@
   {
    "key": "M16",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 181,
+   "input_line": 183,
    "heading": "M79 (review PDF lines 243-259): replace the whole paragraph",
    "kind": "whole",
    "strings": 0,
@@ -340,7 +340,7 @@
   {
    "key": "M17",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 188,
+   "input_line": 190,
    "heading": "M82 (review PDF lines 260-279): replace the whole paragraph",
    "kind": "whole",
    "strings": 0,
@@ -358,7 +358,7 @@
   {
    "key": "M18",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 196,
+   "input_line": 198,
    "heading": "M84 (review PDF lines 280-291): replace the whole paragraph",
    "kind": "whole",
    "strings": 0,
@@ -376,7 +376,7 @@
   {
    "key": "M19",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 203,
+   "input_line": 205,
    "heading": "M86 (review PDF lines 292-295): replace the whole paragraph",
    "kind": "whole",
    "strings": 0,
@@ -394,7 +394,7 @@
   {
    "key": "M20",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 212,
+   "input_line": 214,
    "heading": "M89 (review PDF lines 296-297): replace the heading",
    "kind": "line",
    "strings": 0,
@@ -412,7 +412,7 @@
   {
    "key": "M21",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 219,
+   "input_line": 221,
    "heading": "M91 (review PDF lines 298-313): replace the whole paragraph",
    "kind": "whole",
    "strings": 0,
@@ -430,7 +430,7 @@
   {
    "key": "M22",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 226,
+   "input_line": 228,
    "heading": "M93 (review PDF lines 314-315): replace the Fig 4 title",
    "kind": "line",
    "strings": 0,
@@ -448,7 +448,7 @@
   {
    "key": "M23",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 233,
+   "input_line": 235,
    "heading": "M94 (review PDF lines 315-330): replace the whole paragraph",
    "kind": "whole",
    "strings": 0,
@@ -466,7 +466,7 @@
   {
    "key": "M24",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 241,
+   "input_line": 243,
    "heading": "After M94: insert Table 1",
    "kind": "after",
    "strings": 0,
@@ -475,7 +475,7 @@
    ],
    "chars_before": 0,
    "action": "insert after the line: a table of 6 columns and 4 rows with its title and legend",
-   "chars_after": 861,
+   "chars_after": 900,
    "result": "pass",
    "revised_lines": [
     100,
@@ -492,7 +492,7 @@
   {
    "key": "M25",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 259,
+   "input_line": 261,
    "heading": "After M94: insert two new paragraphs after Table 1 (Results 4, paragraphs 2 and 3)",
    "kind": "after",
    "strings": 0,
@@ -501,7 +501,7 @@
    ],
    "chars_before": 0,
    "action": "insert after the line: 2 paragraphs",
-   "chars_after": 2678,
+   "chars_after": 2660,
    "result": "pass",
    "revised_lines": [
     110,
@@ -511,7 +511,7 @@
   {
    "key": "M26",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 270,
+   "input_line": 272,
    "heading": "M96 (review PDF lines 331-357): replace the whole paragraph",
    "kind": "whole",
    "strings": 0,
@@ -529,7 +529,7 @@
   {
    "key": "M27",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 277,
+   "input_line": 279,
    "heading": "M98 (review PDF lines 358-371): replace the whole paragraph",
    "kind": "whole",
    "strings": 0,
@@ -547,7 +547,7 @@
   {
    "key": "M28",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 284,
+   "input_line": 286,
    "heading": "M100 (review PDF lines 372-390): replace the whole paragraph",
    "kind": "whole",
    "strings": 0,
@@ -565,7 +565,7 @@
   {
    "key": "M29",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 295,
+   "input_line": 297,
    "heading": "M105 (review PDF lines 392-411): replace two fragments",
    "kind": "fragments",
    "strings": 2,
@@ -601,7 +601,7 @@
   {
    "key": "M30",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 320,
+   "input_line": 322,
    "heading": "M110 (review PDF lines 431-438): replace the whole paragraph",
    "kind": "whole",
    "strings": 0,
@@ -619,7 +619,7 @@
   {
    "key": "M31",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 329,
+   "input_line": 331,
    "heading": "M118 (review PDF lines 440-450): replace the whole paragraph",
    "kind": "whole",
    "strings": 0,
@@ -638,7 +638,7 @@
   {
    "key": "M32",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 341,
+   "input_line": 343,
    "heading": "M120 (review PDF lines 451-465): replace the whole paragraph",
    "kind": "whole",
    "strings": 0,
@@ -656,7 +656,7 @@
   {
    "key": "M33",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 348,
+   "input_line": 350,
    "heading": "M122 (review PDF lines 466-476): replace the whole paragraph",
    "kind": "whole",
    "strings": 0,
@@ -674,7 +674,7 @@
   {
    "key": "M34",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 357,
+   "input_line": 359,
    "heading": "M126 (review PDF lines 485-490): replace the whole paragraph",
    "kind": "whole",
    "strings": 0,
@@ -692,7 +692,7 @@
   {
    "key": "M35",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 368,
+   "input_line": 370,
    "heading": "M142 (review PDF lines 503-524): replace three fragments",
    "kind": "fragments",
    "strings": 3,
@@ -736,7 +736,7 @@
   {
    "key": "M36",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 404,
+   "input_line": 406,
    "heading": "After M142: insert a new paragraph (which arm each replication replaces)",
    "kind": "after",
    "strings": 0,
@@ -754,7 +754,7 @@
   {
    "key": "M37",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 411,
+   "input_line": 413,
    "heading": "M144 (review PDF lines 525-540): replace one fragment",
    "kind": "fragments",
    "strings": 1,
@@ -782,7 +782,7 @@
   {
    "key": "M38",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 427,
+   "input_line": 429,
    "heading": "M150 (review PDF lines 558-577): replace one fragment",
    "kind": "fragments",
    "strings": 1,
@@ -793,10 +793,10 @@
    "fragments": [
     {
      "n": 1,
-     "label": "the standardization summary is now S8 Table",
+     "label": "the section name as the heading now reads, and the standardization summary is now S8 Table",
      "occurrences": 1,
-     "old_chars": 18,
-     "new_chars": 18,
+     "old_chars": 77,
+     "new_chars": 77,
      "deleted": false
     }
    ],
@@ -810,7 +810,7 @@
   {
    "key": "M39",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 443,
+   "input_line": 445,
    "heading": "M154 (review PDF lines 595-618): replace three fragments",
    "kind": "fragments",
    "strings": 3,
@@ -840,12 +840,12 @@
      "label": "the sentence on the mechanistic tests",
      "occurrences": 1,
      "old_chars": 346,
-     "new_chars": 408,
+     "new_chars": 516,
      "deleted": false
     }
    ],
    "action": "replace 3 OLD strings in the line",
-   "chars_after": 2747,
+   "chars_after": 2855,
    "result": "pass",
    "revised_lines": [
     176
@@ -854,7 +854,7 @@
   {
    "key": "M40",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 479,
+   "input_line": 481,
    "heading": "M158 (review PDF lines 620-644): replace one fragment",
    "kind": "fragments",
    "strings": 1,
@@ -882,7 +882,7 @@
   {
    "key": "M41",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 495,
+   "input_line": 497,
    "heading": "M164 (review PDF lines 660-693): replace three fragments",
    "kind": "fragments",
    "strings": 3,
@@ -926,7 +926,7 @@
   {
    "key": "M42",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 531,
+   "input_line": 533,
    "heading": "M166 (review PDF lines 694-710): replace one fragment",
    "kind": "fragments",
    "strings": 1,
@@ -940,12 +940,12 @@
      "label": "the results sentences, to the end of the paragraph",
      "occurrences": 1,
      "old_chars": 712,
-     "new_chars": 1342,
+     "new_chars": 1405,
      "deleted": false
     }
    ],
    "action": "replace 1 OLD string in the line",
-   "chars_after": 2103,
+   "chars_after": 2166,
    "result": "pass",
    "revised_lines": [
     188
@@ -954,10 +954,10 @@
   {
    "key": "M43",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 548,
-   "heading": "M172 (review PDF lines 719-748): replace three fragments",
+   "input_line": 550,
+   "heading": "M172 (review PDF lines 719-748): replace five fragments",
    "kind": "fragments",
-   "strings": 3,
+   "strings": 5,
    "submitted_lines": [
     172
    ],
@@ -981,15 +981,31 @@
     },
     {
      "n": 3,
+     "label": "the sentence on detection power is made exact",
+     "occurrences": 1,
+     "old_chars": 78,
+     "new_chars": 134,
+     "deleted": false
+    },
+    {
+     "n": 4,
      "label": "the parenthesis on spread becomes three sentences",
      "occurrences": 1,
      "old_chars": 202,
-     "new_chars": 562,
+     "new_chars": 564,
+     "deleted": false
+    },
+    {
+     "n": 5,
+     "label": "the last sentence is made exact",
+     "occurrences": 1,
+     "old_chars": 36,
+     "new_chars": 61,
      "deleted": false
     }
    ],
-   "action": "replace 3 OLD strings in the line",
-   "chars_after": 3350,
+   "action": "replace 5 OLD strings in the line",
+   "chars_after": 3433,
    "result": "pass",
    "revised_lines": [
     194
@@ -998,7 +1014,7 @@
   {
    "key": "M44",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 584,
+   "input_line": 608,
    "heading": "After M172: insert a new subsection, before M174 (Statistical analysis)",
    "kind": "after",
    "strings": 0,
@@ -1007,7 +1023,7 @@
    ],
    "chars_before": 0,
    "action": "insert after the line: 8 paragraphs, the first of them a subsection heading",
-   "chars_after": 4171,
+   "chars_after": 4484,
    "result": "pass",
    "revised_lines": [
     196,
@@ -1023,7 +1039,7 @@
   {
    "key": "M45",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 621,
+   "input_line": 645,
    "heading": "M178 (review PDF lines 755-763): replace the whole paragraph",
    "kind": "whole",
    "strings": 0,
@@ -1041,7 +1057,7 @@
   {
    "key": "M46",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 629,
+   "input_line": 653,
    "heading": "M180 (review PDF lines 764-773): replace one fragment",
    "kind": "fragments",
    "strings": 1,
@@ -1069,7 +1085,7 @@
   {
    "key": "M47",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 645,
+   "input_line": 669,
    "heading": "M188 (review PDF lines 794-804): replace one fragment",
    "kind": "fragments",
    "strings": 1,
@@ -1097,7 +1113,7 @@
   {
    "key": "M48",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 659,
+   "input_line": 683,
    "heading": "M190 (review PDF lines 805-821): replace one fragment",
    "kind": "fragments",
    "strings": 1,
@@ -1125,7 +1141,7 @@
   {
    "key": "M49",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 673,
+   "input_line": 697,
    "heading": "M192 (review PDF lines 822-834): replace one fragment",
    "kind": "fragments",
    "strings": 1,
@@ -1153,10 +1169,10 @@
   {
    "key": "M50",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 687,
-   "heading": "M196 (review PDF lines 836-865): replace seven fragments (Data and code availability)",
+   "input_line": 711,
+   "heading": "M196 (review PDF lines 836-865): replace eight fragments (Data and code availability)",
    "kind": "fragments",
-   "strings": 7,
+   "strings": 8,
    "submitted_lines": [
     196
    ],
@@ -1212,6 +1228,14 @@
     },
     {
      "n": 7,
+     "label": "one sentence added: where the cortex series came from",
+     "occurrences": 1,
+     "old_chars": 39,
+     "new_chars": 222,
+     "deleted": false
+    },
+    {
+     "n": 8,
      "label": "the last sentence is replaced and three sentences are added",
      "occurrences": 1,
      "old_chars": 66,
@@ -1219,8 +1243,8 @@
      "deleted": false
     }
    ],
-   "action": "replace 7 OLD strings in the line",
-   "chars_after": 2908,
+   "action": "replace 8 OLD strings in the line",
+   "chars_after": 3091,
    "result": "pass",
    "revised_lines": [
     234
@@ -1229,7 +1253,7 @@
   {
    "key": "M51",
    "source": "MAIN_TEXT_PROPOSED.md",
-   "input_line": 765,
+   "input_line": 800,
    "heading": "M198 and M200 (Use of generative AI): unchanged",
    "kind": "unchanged",
    "strings": 0,
@@ -1249,24 +1273,30 @@
   {
    "key": "C01",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 229,
-   "heading": "S1 Fig (line 295), panel E",
+   "input_line": 239,
+   "heading": "S1 Fig (line 295), panels C and E",
    "kind": "changes",
-   "strings": 1,
+   "strings": 2,
    "submitted_lines": [
     295
    ],
    "chars_before": 1729,
    "fragments": [
     {
-     "label": "Submitted",
+     "label": "Panel C, submitted",
+     "occurrences": 1,
+     "old_chars": 115,
+     "new_chars": 139
+    },
+    {
+     "label": "Panel E, submitted",
      "occurrences": 1,
      "old_chars": 197,
      "new_chars": 244
     }
    ],
-   "action": "replace 1 string in line 295",
-   "chars_after": 1776,
+   "action": "replace 2 strings in line 295",
+   "chars_after": 1800,
    "result": "pass",
    "revised_lines": [
     333
@@ -1275,7 +1305,7 @@
   {
    "key": "C02",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 235,
+   "input_line": 247,
    "heading": "S2 Fig (line 298), panels C and F and the closing summary",
    "kind": "changes",
    "strings": 4,
@@ -1319,7 +1349,7 @@
   {
    "key": "C03",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 245,
+   "input_line": 257,
    "heading": "S3 Fig (lines 300 and 301): rewritten",
    "kind": "rewrite",
    "strings": 0,
@@ -1339,7 +1369,7 @@
   {
    "key": "C04",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 251,
+   "input_line": 263,
    "heading": "S4 Fig (line 304): rewritten",
    "kind": "rewrite",
    "strings": 0,
@@ -1357,7 +1387,7 @@
   {
    "key": "C05",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 255,
+   "input_line": 267,
    "heading": "S5 Fig (line 307), panel A: rewritten",
    "kind": "rewrite",
    "strings": 0,
@@ -1375,7 +1405,7 @@
   {
    "key": "C06",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 259,
+   "input_line": 271,
    "heading": "S1 Table (line 310)",
    "kind": "none",
    "strings": 0,
@@ -1393,7 +1423,7 @@
   {
    "key": "C07",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 263,
+   "input_line": 275,
    "heading": "S3 Table (lines 315 and 316)",
    "kind": "changes",
    "strings": 2,
@@ -1427,7 +1457,7 @@
   {
    "key": "C08",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 269,
+   "input_line": 281,
    "heading": "S5 Table (line 322)",
    "kind": "changes",
    "strings": 1,
@@ -1453,10 +1483,10 @@
   {
    "key": "C09",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 273,
+   "input_line": 285,
    "heading": "S6 Table (line 325)",
    "kind": "changes",
-   "strings": 2,
+   "strings": 4,
    "submitted_lines": [
     325
    ],
@@ -1473,9 +1503,21 @@
      "occurrences": 1,
      "old_chars": 99,
      "new_chars": 159
+    },
+    {
+     "label": "Submitted",
+     "occurrences": 1,
+     "old_chars": 86,
+     "new_chars": 86
+    },
+    {
+     "label": "Submitted",
+     "occurrences": 1,
+     "old_chars": 56,
+     "new_chars": 56
     }
    ],
-   "action": "replace 2 strings in line 325",
+   "action": "replace 4 strings in line 325",
    "chars_after": 3303,
    "result": "pass",
    "revised_lines": [
@@ -1485,7 +1527,7 @@
   {
    "key": "C10",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 279,
+   "input_line": 295,
    "heading": "S8 Table and S9 Table (lines 330 and 331): the former S9 caption, split in two",
    "kind": "rewrite",
    "strings": 0,
@@ -1507,7 +1549,7 @@
   {
    "key": "C11",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 289,
+   "input_line": 305,
    "heading": "S10 Table (line 334): rewritten",
    "kind": "rewrite",
    "strings": 0,
@@ -1516,7 +1558,7 @@
    ],
    "chars_before": 1189,
    "action": "replace the legend at line 334",
-   "chars_after": 1446,
+   "chars_after": 1502,
    "result": "pass",
    "revised_lines": [
     375
@@ -1525,7 +1567,7 @@
   {
    "key": "C12",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 293,
+   "input_line": 309,
    "heading": "S13 Table (line 343): rewritten",
    "kind": "rewrite",
    "strings": 0,
@@ -1543,7 +1585,7 @@
   {
    "key": "C13",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 307,
+   "input_line": 325,
    "heading": "S14 Table (line 346): two sentences",
    "kind": "changes",
    "strings": 2,
@@ -1575,7 +1617,7 @@
   {
    "key": "C14",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 313,
+   "input_line": 331,
    "heading": "New supporting tables",
    "kind": "new_captions",
    "strings": 0,
@@ -1584,7 +1626,7 @@
    ],
    "chars_before": 0,
    "action": "insert after line 346 (the legend of the caption that starts 'S14 Table.'): 4 captions, each split into its title (the label and the first sentence) and its legend",
-   "chars_after": 1565,
+   "chars_after": 2116,
    "new_captions": [
     {
      "title": "S15 Table. Agreement of per-type rankings between the primary pair and four further atlas pairs, for the Procrustes residual and five alignment-free measures.",
@@ -1618,15 +1660,21 @@
   {
    "key": "C15",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 323,
+   "input_line": 341,
    "heading": "S1 Text (line 349)",
    "kind": "changes",
-   "strings": 1,
+   "strings": 2,
    "submitted_lines": [
     349
    ],
    "chars_before": 468,
    "fragments": [
+    {
+     "label": "Submitted",
+     "occurrences": 1,
+     "old_chars": 55,
+     "new_chars": 57
+    },
     {
      "label": "append one sentence",
      "occurrences": 1,
@@ -1634,8 +1682,8 @@
      "new_chars": 62
     }
    ],
-   "action": "replace 1 string in line 349",
-   "chars_after": 530,
+   "action": "replace 2 strings in line 349",
+   "chars_after": 532,
    "result": "pass",
    "revised_lines": [
     402

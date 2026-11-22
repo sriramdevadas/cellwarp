@@ -372,6 +372,49 @@ def supporting(name, entries, new_sections, rendered):
     return len(rev) - 1
 
 
+def dashes_and_brackets():
+    """Added in the second pass of brief 10A (Part 1, step 3): em dashes and square brackets in the three files.
+
+    A square bracket that is not a citation and does not stand in the submitted file was brought in by an entry:
+    it is a placeholder still to be filled, and none may remain. An em dash is not allowed in the manuscript (the
+    DOCX builder stops on one); in S1 Text and S2 Text an em dash is reported, and the check is that none was
+    brought in by an entry, that is, that each stands with the words around it in the submitted file.
+    """
+    em_dash = chr(0x2014)
+    any_bracket = re.compile(r"\[[^\]\n]*\]")
+    for name in ("manuscript_combined.txt", "S1_Text.txt", "S2_Text.txt"):
+        sub = (PLOS / name).read_text(encoding="utf-8")
+        rev_lines = [None] + (TEXT / name).read_text(encoding="utf-8").split("\n")
+        placeholders, kept, dashes, brought = [], {}, [], []
+        for n in range(1, len(rev_lines)):
+            line = rev_lines[n]
+            for found in any_bracket.finditer(line):
+                text = found.group(0)
+                if BRACKET.fullmatch(text):
+                    continue
+                if text in sub:
+                    kept[text] = kept.get(text, 0) + 1
+                else:
+                    placeholders.append("line %d: %s" % (n, text))
+            at = line.find(em_dash)
+            while at >= 0:
+                dashes.append(n)
+                if line[max(0, at - 12):at + 13] not in sub:
+                    brought.append("line %d: ...%s..." % (n, line[max(0, at - 30):at + 31]))
+                at = line.find(em_dash, at + 1)
+        check("%s: no square bracket that an entry brought in is left (a placeholder)" % name, not placeholders,
+              "; ".join(placeholders) if placeholders else
+              "brackets that are not citations and stand in the submitted file too: %s"
+              % (", ".join("%s x%d" % kv for kv in sorted(kept.items())) or "none"))
+        if name == "manuscript_combined.txt":
+            check("%s: no em dash" % name, not dashes, "lines %s" % dashes if dashes else "0 found")
+        else:
+            check("%s: no em dash brought in by an entry" % name, not brought,
+                  "; ".join(brought) if brought else
+                  "%d in the file, at lines %s, each with the words around it as in the submitted file (which has %d)"
+                  % (len(dashes), sorted(set(dashes)), sub.count(em_dash)))
+
+
 def main():
     supp = P.parse_supporting(REV / "inputs" / "SUPPORTING_TEXT_PROPOSED.md")
     places = json.loads((TEXT / "apply_supporting_text.entries.json").read_text(encoding="utf-8"))
@@ -382,9 +425,11 @@ def main():
     counts = {"manuscript_combined.txt": manuscript(),
               "S1_Text.txt": supporting("S1_Text.txt", supp["s1_entries"], supp["new_sections"], rendered),
               "S2_Text.txt": supporting("S2_Text.txt", supp["s2_entries"], [], {})}
+    dashes_and_brackets()
     log = ["check_revised_texts.log",
-           "Engineer brief 10A, Parts 1 and 2. Written by docs/submission/plosone/revision/text/src/"
-           "check_revised_texts.py: a second reading of the three revised texts.",
+           "Engineer brief 10A, Parts 1 and 2, and its second pass, Part 1. Written by "
+           "docs/submission/plosone/revision/text/src/check_revised_texts.py: a second reading of the three "
+           "revised texts.",
            "Revised files read: " + "; ".join("%s (%d lines)" % item for item in counts.items()), ""]
     for name, ok, detail in results:
         log.append("  %s: %s%s" % ("pass" if ok else "FAIL", name, " (%s)" % detail if detail else ""))

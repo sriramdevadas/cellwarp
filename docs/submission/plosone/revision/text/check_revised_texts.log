@@ -1,5 +1,5 @@
 check_revised_texts.log
-Engineer brief 10A, Parts 1 and 2. Written by docs/submission/plosone/revision/text/src/check_revised_texts.py: a second reading of the three revised texts.
+Engineer brief 10A, Parts 1 and 2, and its second pass, Part 1. Written by docs/submission/plosone/revision/text/src/check_revised_texts.py: a second reading of the three revised texts.
 Revised files read: manuscript_combined.txt (405 lines); S1_Text.txt (148 lines); S2_Text.txt (17 lines)
 
   pass: manuscript: every line of the revised file is accounted for (158 lines of text besides the reference list)
@@ -19,5 +19,11 @@ Revised files read: manuscript_combined.txt (405 lines); S1_Text.txt (148 lines)
   pass: S2_Text.txt: every submitted line that no entry names stands in the revised file
   pass: S2_Text.txt: the lines stand in the order of the submitted file
   pass: S2_Text.txt: no '[ref' left
+  pass: manuscript_combined.txt: no square bracket that an entry brought in is left (a placeholder) (brackets that are not citations and stand in the submitted file too: [A] x3, [B] x3, [Preprint] x2, [human] x1, [mouse] x1)
+  pass: manuscript_combined.txt: no em dash (0 found)
+  pass: S1_Text.txt: no square bracket that an entry brought in is left (a placeholder) (brackets that are not citations and stand in the submitted file too: none)
+  pass: S1_Text.txt: no em dash brought in by an entry (6 in the file, at lines [7, 27, 52, 106], each with the words around it as in the submitted file (which has 12))
+  pass: S2_Text.txt: no square bracket that an entry brought in is left (a placeholder) (brackets that are not citations and stand in the submitted file too: none)
+  pass: S2_Text.txt: no em dash brought in by an entry (0 in the file, at lines [], each with the words around it as in the submitted file (which has 0))
 
-17 checks, 0 failed.
+23 checks, 0 failed.
