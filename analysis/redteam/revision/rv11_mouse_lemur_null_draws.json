@@ -1,0 +1,221 @@
+{
+ "what": "Brief 9, repeat 1: the null draws of RV11's corrected mouse lemur run (T13), for Fig 1D",
+ "script": "analysis/redteam/revision/rv11_mouse_lemur_null_draws.py",
+ "date": "2026-11-22 08:25:12 EST",
+ "rule": "PLAN.md, 'Brief 9 (2026-11-22)', Figures: the stored run is repeated through its own code path and seed, only to store the array; the repeat must return its stored values exactly, otherwise the panel is not built and the difference is reported",
+ "code_path": {
+  "script_run_whole": "analysis/redteam/revision/rv11_mouse_lemur_rebuild.py, main()",
+  "sha256_of_that_script": "94c2b4e5c1bf424024bf3976cfcb621b625a566a2323e420bc19f120fe657645",
+  "names_rebound": [
+   "JSON_PATH",
+   "CENTROIDS_PATH",
+   "run_pipeline (output folder only)",
+   "load_script (keeps the third return value of step2_procrustes)"
+  ],
+  "deposited_script": "analysis/mouse_lemur/01_run_pipeline.py",
+  "sha256_of_the_deposited_script_in_this_run": "1938ad061dc2c6c3d52e6e131636dda9d4249aa0b6c95750da18aeba051567fb",
+  "sha256_of_the_deposited_script_recorded_by_RV11": "1938ad061dc2c6c3d52e6e131636dda9d4249aa0b6c95750da18aeba051567fb",
+  "seed": "RANDOM_SEED = 42 of the deposited script, 10,000 permutations",
+  "input_file": "data/revision/rv11/downloads/49f31029-ba87-4a53-a92f-acd7fdc2336a.h5ad",
+  "input_sha256": "2cde6a80757a5efffce585a96d3b4d1a4c6f343758eadbb0097aa43614defa4e"
+ },
+ "environment_now": {
+  "python": "3.12.13",
+  "numpy": "2.4.3",
+  "pandas": "2.3.3",
+  "scipy": "1.17.1",
+  "anndata": "0.12.10",
+  "scanpy": "1.12"
+ },
+ "environment_of_RV11": {
+  "python": "3.12.13",
+  "numpy": "2.4.3",
+  "pandas": "2.3.3",
+  "scipy": "1.17.1",
+  "anndata": "0.12.10",
+  "scanpy": "1.12"
+ },
+ "stored_values": {
+  "file": "analysis/redteam/revision/rv11_mouse_lemur_rebuild.json",
+  "corrected.distance": 21.34944411312249,
+  "corrected.null_median": 61.97638620589332,
+  "corrected.p_value": 9.999000099990002e-05,
+  "corrected.obs_null_ratio": 0.344477072964483,
+  "corrected.n_types": 15
+ },
+ "corrected_block_leaves_compared": 100,
+ "corrected_block_differences": [],
+ "reproduction_blocks_leaves_compared": 141,
+ "reproduction_blocks_differences": [],
+ "checks": [
+  {
+   "check": "RV11 main() ended normally (exit status 0)",
+   "repeated": 0,
+   "stored": 0,
+   "equal_exactly": true
+  },
+  {
+   "check": "step2_procrustes was called four times (three treatments of X, then the corrected run)",
+   "repeated": 4,
+   "stored": 4,
+   "equal_exactly": true
+  },
+  {
+   "check": "corrected block: number of leaves that differ (centroid_table compared separately)",
+   "repeated": 0,
+   "stored": 0,
+   "equal_exactly": true
+  },
+  {
+   "check": "three reproduction blocks: number of leaves that differ",
+   "repeated": 0,
+   "stored": 0,
+   "equal_exactly": true
+  },
+  {
+   "check": "corrected.distance",
+   "repeated": 21.34944411312249,
+   "stored": 21.34944411312249,
+   "equal_exactly": true
+  },
+  {
+   "check": "corrected.null_median",
+   "repeated": 61.97638620589332,
+   "stored": 61.97638620589332,
+   "equal_exactly": true
+  },
+  {
+   "check": "corrected.null_mean",
+   "repeated": 61.67051365773125,
+   "stored": 61.67051365773125,
+   "equal_exactly": true
+  },
+  {
+   "check": "corrected.p_value",
+   "repeated": 9.999000099990002e-05,
+   "stored": 9.999000099990002e-05,
+   "equal_exactly": true
+  },
+  {
+   "check": "corrected.obs_null_ratio",
+   "repeated": 0.344477072964483,
+   "stored": 0.344477072964483,
+   "equal_exactly": true
+  },
+  {
+   "check": "corrected.permuted_distances_at_or_below_observed",
+   "repeated": 0,
+   "stored": 0,
+   "equal_exactly": true
+  },
+  {
+   "check": "corrected.n_permutations",
+   "repeated": 10000,
+   "stored": 10000,
+   "equal_exactly": true
+  },
+  {
+   "check": "corrected.n_types",
+   "repeated": 15,
+   "stored": 15,
+   "equal_exactly": true
+  },
+  {
+   "check": "corrected.scaling",
+   "repeated": 1.1027830820781848,
+   "stored": 1.1027830820781848,
+   "equal_exactly": true
+  },
+  {
+   "check": "corrected.pca_components",
+   "repeated": 16,
+   "stored": 16,
+   "equal_exactly": true
+  },
+  {
+   "check": "corrected.pca_cumulative_variance",
+   "repeated": 0.9576033341787502,
+   "stored": 0.9576033341787502,
+   "equal_exactly": true
+  },
+  {
+   "check": "sha256 of the repeated corrected centroid table against the one RV11 recorded",
+   "repeated": "663f5868ec35a2fb4c7d53cc725c7e5e1c456b781726ae39c8574c28346ac8f1",
+   "stored": "663f5868ec35a2fb4c7d53cc725c7e5e1c456b781726ae39c8574c28346ac8f1",
+   "equal_exactly": true
+  },
+  {
+   "check": "sha256 of the repeated corrected centroid table against the tracked file",
+   "repeated": "663f5868ec35a2fb4c7d53cc725c7e5e1c456b781726ae39c8574c28346ac8f1",
+   "stored": "663f5868ec35a2fb4c7d53cc725c7e5e1c456b781726ae39c8574c28346ac8f1",
+   "equal_exactly": true
+  },
+  {
+   "check": "draws: number",
+   "repeated": 10000,
+   "stored": 10000,
+   "equal_exactly": true
+  },
+  {
+   "check": "draws: median equals the stored null median",
+   "repeated": 61.97638620589332,
+   "stored": 61.97638620589332,
+   "equal_exactly": true
+  },
+  {
+   "check": "draws: mean equals the stored null mean",
+   "repeated": 61.67051365773125,
+   "stored": 61.67051365773125,
+   "equal_exactly": true
+  },
+  {
+   "check": "draws: number at or below the observed distance",
+   "repeated": 0,
+   "stored": 0,
+   "equal_exactly": true
+  },
+  {
+   "check": "draws: (count + 1) / (n + 1) equals the stored p",
+   "repeated": 9.999000099990002e-05,
+   "stored": 9.999000099990002e-05,
+   "equal_exactly": true
+  },
+  {
+   "check": "draws: observed distance / median equals the stored obs/null",
+   "repeated": 0.344477072964483,
+   "stored": 0.344477072964483,
+   "equal_exactly": true
+  },
+  {
+   "check": "RV11's tracked result file and centroid table are byte for byte as before the run",
+   "repeated": [
+    "9f6dde7ca4227729ea261a5926a1c44772ae7e26cfc0ce0c164a13d5d667dbc1",
+    "663f5868ec35a2fb4c7d53cc725c7e5e1c456b781726ae39c8574c28346ac8f1"
+   ],
+   "stored": [
+    "9f6dde7ca4227729ea261a5926a1c44772ae7e26cfc0ce0c164a13d5d667dbc1",
+    "663f5868ec35a2fb4c7d53cc725c7e5e1c456b781726ae39c8574c28346ac8f1"
+   ],
+   "equal_exactly": true
+  }
+ ],
+ "n_checks": 24,
+ "n_checks_equal_exactly": 24,
+ "all_checks_equal_exactly": true,
+ "repeat_working_folder_untracked": "data/revision/rv11_repeat_brief9",
+ "wall_seconds": 23.8,
+ "null_draws": {
+  "file": "analysis/redteam/revision/rv11_mouse_lemur_null_draws.npy",
+  "sha256": "b1acd6a4e46a4f51cc8c206f8e2aff463c9e6e919d3cda98298674dd0cb0f1c8",
+  "dtype": "float64",
+  "n": 10000,
+  "order": "as drawn",
+  "minimum": 47.31733447584752,
+  "maximum": 69.36665706354796,
+  "median": 61.97638620589332,
+  "mean": 61.67051365773125,
+  "observed_distance": 21.34944411312249,
+  "draws_at_or_below_observed": 0
+ },
+ "verdict": "every stored value is returned exactly; the draws are stored and Fig 1D may be built"
+}
