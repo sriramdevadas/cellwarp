@@ -1,0 +1,14 @@
+{
+ "what": "summary of number_trace_brief10a.csv",
+ "script": "analysis/redteam/revision/brief10a_number_trace.py",
+ "stored_values_searched": 516169,
+ "files_read_besides_the_inventory_and_table_values": 123,
+ "entries": 51,
+ "numbers_new_or_changed": 280,
+ "whole_numbers_below_100_left_out": 250,
+ "by_status": {
+  "found, weak": 170,
+  "found, strong": 107,
+  "not found": 3
+ }
+}
