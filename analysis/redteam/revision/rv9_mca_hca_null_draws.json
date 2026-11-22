@@ -1,0 +1,40 @@
+{
+ "what": "A tracked copy of the 10,000 null draws of RV9's corrected MCA x HCA run (T19), for S2 Fig F",
+ "rule": "PLAN.md, 'Brief 9, amendment 1 (2026-11-22)'; brief 9, second pass, step 3, item 2",
+ "date": "2026-11-22 09:45:37 EST",
+ "how_made": "shutil.copyfile from the source, by the command of this entry in COMMANDS_brief9_pass2.log; no value was computed again",
+ "source_file": "data/revision/rv9/out_script14/null_distribution.npy",
+ "source_tracked": false,
+ "source_note": "written by the deposited script 14 when RV9 ran it on the corrected centroids (2026-11-20); data/ is ignored by git",
+ "source_sha256": "c4a70831340bf4df7f4be2999c899e75786fe8b06633282b69de5526f6e4bae7",
+ "source_bytes": 80128,
+ "copy": "analysis/redteam/revision/rv9_mca_hca_null_draws.npy",
+ "copy_sha256": "c4a70831340bf4df7f4be2999c899e75786fe8b06633282b69de5526f6e4bae7",
+ "copy_bytes": 80128,
+ "dtype": "float64",
+ "n": 10000,
+ "order": "as stored by the script",
+ "median": 56.238406149817806,
+ "mean": 56.098317877520515,
+ "minimum": 45.27370302528862,
+ "maximum": 62.386809941954404,
+ "stored_by_RV9": {
+  "file": "analysis/redteam/revision/rv9_hca_mca_rebuild.json",
+  "field": "step4.mca_x_hca.corrected",
+  "null_median": 56.238406149817806,
+  "distance": 41.20357289961321,
+  "p_value": 9.999000099990002e-05,
+  "obs_null_ratio": 0.7326589731196835
+ },
+ "draws_at_or_below_the_observed_distance": 0,
+ "checks": {
+  "the copy has the sha256 of the source file": true,
+  "the copy holds the same array as the source (numpy.array_equal)": true,
+  "10,000 draws, float64": true,
+  "the median of the draws equals the null median RV9 stored": true,
+  "the observed distance over the median equals the obs/null RV9 stored": true,
+  "(draws at or below the observed distance + 1) / (n + 1) equals the p RV9 stored": true,
+  "the result file beside the source (t1a_results.json) holds the same distance, p and obs/null as RV9's result file": true
+ },
+ "all_checks_true": true
+}

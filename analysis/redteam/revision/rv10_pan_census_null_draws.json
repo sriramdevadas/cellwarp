@@ -1,0 +1,342 @@
+{
+ "what": "Brief 9, second pass, the third repeat: the null draws of RV10's corrected pan-Census run (T22), for S2 Fig F",
+ "script": "analysis/redteam/revision/rv10_pan_census_null_draws.py",
+ "date": "2026-11-22 09:45:18 EST",
+ "rule": "PLAN.md, 'Brief 9, amendment 1 (2026-11-22)', a third repeat: the corrected pan-Census run may be repeated through its own script and seed to store its null draws for S2 Fig F, on the terms of the two repeats of brief 9: the observed distance, the null median and the p must equal the stored ones exactly",
+ "code_path": {
+  "script_run": "analysis/redteam/revision/rv10_pan_census_rebuild.py, stage_analyze(), whole",
+  "sha256_of_that_script": "ef318c51b529c99fb5b5b5c9e9f445998b68f17e8951bb8f3e72673edd84df82",
+  "names_rebound": [
+   "JSON_PATH",
+   "CENT_H",
+   "CENT_M (the three output paths)",
+   "pipeline (notes which run is in progress)",
+   "cellwarp.procrustes.permutation_test (keeps its second return value)"
+  ],
+  "deposited_script": "analysis/census_replication/02_run_replication.py",
+  "sha256_of_the_deposited_script_in_this_run": "97709beeb25a4d3a6e2f2d99abef064206cf6c0cb3ba98b698015b65bda39125",
+  "sha256_of_the_deposited_script_recorded_by_RV10": "97709beeb25a4d3a6e2f2d99abef064206cf6c0cb3ba98b698015b65bda39125",
+  "seed": "RANDOM_SEED = 42 of cellwarp.procrustes (the default of permutation_test), 10,000 permutations",
+  "inputs": "data/revision/rv10/rows/ (the selected rows of X and raw.X), data/revision/rv10/selection/ and data/revision/rv10/parts/, written by RV10's own stages; untracked"
+ },
+ "environment_now": {
+  "python": "3.12.13",
+  "numpy": "2.4.3",
+  "pandas": "2.3.3",
+  "scipy": "1.17.1"
+ },
+ "environment_of_RV10": {
+  "python": "3.12.13",
+  "numpy": "2.4.3",
+  "pandas": "2.3.3",
+  "scipy": "1.17.1"
+ },
+ "stored_values": {
+  "file": "analysis/redteam/revision/rv10_pan_census_rebuild.json",
+  "step3_corrected.procrustes.distance": 58.271863998351144,
+  "step3_corrected.permutation_test.null_median": 71.77624293534029,
+  "step3_corrected.permutation_test.p_value": 9.999000099990002e-05,
+  "step3_corrected.permutation_test.obs_null_ratio": 0.8118544746183695,
+  "step3_corrected.n_cell_types": 22
+ },
+ "permutation_test_calls": [
+  {
+   "run": [
+    "all_15",
+    "X"
+   ],
+   "arguments_beyond_the_two_matrices": 0,
+   "p_returned": 9.999000099990002e-05,
+   "draws": 10000
+  },
+  {
+   "run": [
+    "at_or_under_5GB",
+    "X"
+   ],
+   "arguments_beyond_the_two_matrices": 0,
+   "p_returned": 0.00019998000199980003,
+   "draws": 10000
+  },
+  {
+   "run": [
+    "all_15",
+    "counts"
+   ],
+   "arguments_beyond_the_two_matrices": 0,
+   "p_returned": 9.999000099990002e-05,
+   "draws": 10000
+  }
+ ],
+ "corrected_block_leaves_compared": 259,
+ "corrected_block_differences": [],
+ "whole_file_leaves_compared": 4568,
+ "entries_not_compared": [
+  "date",
+  "resources"
+ ],
+ "whole_file_differences": [],
+ "checks": [
+  {
+   "check": "RV10 stage_analyze() ended normally (exit status 0)",
+   "repeated": 0,
+   "stored": 0,
+   "equal_exactly": true
+  },
+  {
+   "check": "the permutation test was called three times, all from pipeline(), with its defaults (no argument beyond the two matrices)",
+   "repeated": [
+    [
+     [
+      "all_15",
+      "X"
+     ],
+     0
+    ],
+    [
+     [
+      "at_or_under_5GB",
+      "X"
+     ],
+     0
+    ],
+    [
+     [
+      "all_15",
+      "counts"
+     ],
+     0
+    ]
+   ],
+   "stored": [
+    [
+     [
+      "all_15",
+      "X"
+     ],
+     0
+    ],
+    [
+     [
+      "at_or_under_5GB",
+      "X"
+     ],
+     0
+    ],
+    [
+     [
+      "all_15",
+      "counts"
+     ],
+     0
+    ]
+   ],
+   "equal_exactly": true
+  },
+  {
+   "check": "the corrected run is the run on counts of the set that reproduces the deposit",
+   "repeated": [
+    "all_15",
+    "counts"
+   ],
+   "stored": [
+    "all_15",
+    "counts"
+   ],
+   "equal_exactly": true
+  },
+  {
+   "check": "corrected run: observed distance",
+   "repeated": 58.271863998351144,
+   "stored": 58.271863998351144,
+   "equal_exactly": true
+  },
+  {
+   "check": "corrected run: null median",
+   "repeated": 71.77624293534029,
+   "stored": 71.77624293534029,
+   "equal_exactly": true
+  },
+  {
+   "check": "corrected run: p",
+   "repeated": 9.999000099990002e-05,
+   "stored": 9.999000099990002e-05,
+   "equal_exactly": true
+  },
+  {
+   "check": "corrected run: permutation_test.null_mean",
+   "repeated": 71.60422055652009,
+   "stored": 71.60422055652009,
+   "equal_exactly": true
+  },
+  {
+   "check": "corrected run: permutation_test.null_std",
+   "repeated": 2.1586298863346154,
+   "stored": 2.1586298863346154,
+   "equal_exactly": true
+  },
+  {
+   "check": "corrected run: permutation_test.obs_null_ratio",
+   "repeated": 0.8118544746183695,
+   "stored": 0.8118544746183695,
+   "equal_exactly": true
+  },
+  {
+   "check": "corrected run: permutation_test.permuted_distances_at_or_below_observed",
+   "repeated": 0,
+   "stored": 0,
+   "equal_exactly": true
+  },
+  {
+   "check": "corrected run: permutation_test.n_permutations",
+   "repeated": 10000,
+   "stored": 10000,
+   "equal_exactly": true
+  },
+  {
+   "check": "corrected run: n_cell_types",
+   "repeated": 22,
+   "stored": 22,
+   "equal_exactly": true
+  },
+  {
+   "check": "corrected run: n_shared_genes",
+   "repeated": 12816,
+   "stored": 12816,
+   "equal_exactly": true
+  },
+  {
+   "check": "corrected run: human_cells",
+   "repeated": 41857,
+   "stored": 41857,
+   "equal_exactly": true
+  },
+  {
+   "check": "corrected run: mouse_cells",
+   "repeated": 41226,
+   "stored": 41226,
+   "equal_exactly": true
+  },
+  {
+   "check": "corrected block: number of leaves that differ",
+   "repeated": 0,
+   "stored": 0,
+   "equal_exactly": true
+  },
+  {
+   "check": "sha256 of the repeated human centroid table against the one RV10 recorded",
+   "repeated": "f3b2b0b1c61112cb2c58b0ace9beea12109ab0078bff7194496baebc46e2b810",
+   "stored": "f3b2b0b1c61112cb2c58b0ace9beea12109ab0078bff7194496baebc46e2b810",
+   "equal_exactly": true
+  },
+  {
+   "check": "sha256 of the repeated mouse centroid table against the one RV10 recorded",
+   "repeated": "760d36331673ee89d94d2f0de577a8f46590431c10d8f3b204df16c525d32424",
+   "stored": "760d36331673ee89d94d2f0de577a8f46590431c10d8f3b204df16c525d32424",
+   "equal_exactly": true
+  },
+  {
+   "check": "sha256 of the two repeated centroid tables against the tracked files",
+   "repeated": [
+    "f3b2b0b1c61112cb2c58b0ace9beea12109ab0078bff7194496baebc46e2b810",
+    "760d36331673ee89d94d2f0de577a8f46590431c10d8f3b204df16c525d32424"
+   ],
+   "stored": [
+    "f3b2b0b1c61112cb2c58b0ace9beea12109ab0078bff7194496baebc46e2b810",
+    "760d36331673ee89d94d2f0de577a8f46590431c10d8f3b204df16c525d32424"
+   ],
+   "equal_exactly": true
+  },
+  {
+   "check": "whole result file apart from the date and the run times: number of leaves that differ",
+   "repeated": 0,
+   "stored": 0,
+   "equal_exactly": true
+  },
+  {
+   "check": "draws: number",
+   "repeated": 10000,
+   "stored": 10000,
+   "equal_exactly": true
+  },
+  {
+   "check": "draws: median equals the stored null median",
+   "repeated": 71.77624293534029,
+   "stored": 71.77624293534029,
+   "equal_exactly": true
+  },
+  {
+   "check": "draws: mean equals the stored null mean",
+   "repeated": 71.60422055652009,
+   "stored": 71.60422055652009,
+   "equal_exactly": true
+  },
+  {
+   "check": "draws: standard deviation equals the stored one",
+   "repeated": 2.1586298863346154,
+   "stored": 2.1586298863346154,
+   "equal_exactly": true
+  },
+  {
+   "check": "draws: number at or below the observed distance",
+   "repeated": 0,
+   "stored": 0,
+   "equal_exactly": true
+  },
+  {
+   "check": "draws: (count + 1) / (n + 1) equals the stored p",
+   "repeated": 9.999000099990002e-05,
+   "stored": 9.999000099990002e-05,
+   "equal_exactly": true
+  },
+  {
+   "check": "draws: observed distance / median equals the stored obs/null",
+   "repeated": 0.8118544746183695,
+   "stored": 0.8118544746183695,
+   "equal_exactly": true
+  },
+  {
+   "check": "the p returned by the permutation test of the corrected run equals the stored p",
+   "repeated": [
+    9.999000099990002e-05
+   ],
+   "stored": [
+    9.999000099990002e-05
+   ],
+   "equal_exactly": true
+  },
+  {
+   "check": "RV10's tracked result file and two centroid tables are byte for byte as before the run",
+   "repeated": [
+    "015872b7cad614462f053b8dcb895e650f82fa9a322e2f6b0fb257b7b3d15b6e",
+    "f3b2b0b1c61112cb2c58b0ace9beea12109ab0078bff7194496baebc46e2b810",
+    "760d36331673ee89d94d2f0de577a8f46590431c10d8f3b204df16c525d32424"
+   ],
+   "stored": [
+    "015872b7cad614462f053b8dcb895e650f82fa9a322e2f6b0fb257b7b3d15b6e",
+    "f3b2b0b1c61112cb2c58b0ace9beea12109ab0078bff7194496baebc46e2b810",
+    "760d36331673ee89d94d2f0de577a8f46590431c10d8f3b204df16c525d32424"
+   ],
+   "equal_exactly": true
+  }
+ ],
+ "n_checks": 29,
+ "n_checks_equal_exactly": 29,
+ "all_checks_equal_exactly": true,
+ "repeat_working_folder_untracked": "data/revision/rv10_repeat_brief9_pass2",
+ "wall_seconds": 18.4,
+ "null_draws": {
+  "file": "analysis/redteam/revision/rv10_pan_census_null_draws.npy",
+  "sha256": "2519ea1e9bff829dbe6550d1dd33e368aa32db27701eec18e3ca9043d2e35495",
+  "dtype": "float64",
+  "n": 10000,
+  "order": "as drawn",
+  "minimum": 61.57103593442579,
+  "maximum": 78.66576059510453,
+  "median": 71.77624293534029,
+  "mean": 71.60422055652009,
+  "observed_distance": 58.271863998351144,
+  "draws_at_or_below_observed": 0
+ },
+ "verdict": "every stored value is returned exactly; the draws are stored and the panel may be built"
+}
