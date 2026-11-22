@@ -46,6 +46,16 @@ Every change made in this copy:
      Table cells are double spaced as well.
   9. Words added to NOT_A_GENUS for the revised text: sentence-initial words and names that form a
      binomial-shaped pair. Each pair was read; none is a species name. The guard itself is unchanged.
+     Second pass of brief 10A: one more word, "Reactome" (the pair "Reactome pathways", which the
+     second issue of the main input file brings into Methods).
+ 10. Second pass of brief 10A: the column widths of Table 1. In the first build each of the six columns
+     was 1 in wide and the table was left to the automatic fit, so that the header "Gene-standardized
+     correlation" broke inside a word. The widths are now fixed (TABLE_COLUMN_WIDTHS: 0.85, 0.90, 0.70,
+     1.10, 1.30 and 1.15 in, together the 6.00 in of the text block) and the table layout is fixed. They
+     are chosen so that the widest piece of a cell that cannot break (a word, or the part of a word up to
+     a hyphen) takes about four fifths of the room inside its cell in Times New Roman 12 pt; the script
+     review/src/check_table_widths.py measures that on the written file. The widths are read back from
+     the written file and printed.
 
 Unchanged from the source: the page setup, the fonts, the superscript substitution, the italic species
 names, the removal of the package thumbnail, the PAGE field, and the principle that the written file is
@@ -111,7 +121,7 @@ try:
     from docx.opc.constants import RELATIONSHIP_TYPE
     from docx.oxml import OxmlElement
     from docx.oxml.ns import qn
-    from docx.shared import Inches, Pt, RGBColor
+    from docx.shared import Inches, Pt, RGBColor, Twips
 except ImportError as exc:  # pragma: no cover - the dependency is declared
     sys.exit("ERROR: python-docx is required (pip install 'python-docx>=1.1'): %s" % exc)
 
@@ -288,13 +298,14 @@ NOT_A_GENUS = (
 # Added for the revised text (brief 10A): leading words of binomial-shaped
 # pairs that the revised text introduces. Each pair was read; none is a species
 # name ("Ward linkage", "Enrichr libraries", "Fisher interval", "Basal ganglia",
-# "Arm replaced" in the header of Table 1, and sentence-initial words).
+# "Arm replaced" in the header of Table 1, and sentence-initial words). Second
+# pass: "Reactome" ("Reactome pathways" in Methods).
 NOT_A_GENUS += (
     "Added", "Adjusted", "Agreement", "Alternative", "Analyses", "Arm", "Bars", "Basal",
     "Before", "Between", "Composition", "Correlation", "Counts",
     "Distinctiveness", "Enrichr", "Expression", "Filled", "Fisher",
     "Harmonized", "Here", "Integer", "Intervals", "Longer", "Membership",
-    "Mouse", "Nine", "Planted", "Points", "Projecting", "Raw", "Scored",
+    "Mouse", "Nine", "Planted", "Points", "Projecting", "Raw", "Reactome", "Scored",
     "Shared", "Subspace", "Supporting", "Tests", "They", "Tissue", "Ward",
     "When", "Where", "Which", "Why",
 )
@@ -312,6 +323,10 @@ HEADING3_SIZE = Pt(14)
 TITLE_SIZE = Pt(16)
 LINE_SPACING = 2.0
 REFERENCE_HANGING_INDENT = Inches(0.5)
+# Change 10 (second pass of brief 10A): the fixed column widths of a table, in twentieths of a point, by
+# its number of columns. Table 1 has six columns: 0.85, 0.90, 0.70, 1.10, 1.30 and 1.15 in, which together
+# are the width of the text block (6.00 in). A table with another number of columns gets equal widths.
+TABLE_COLUMN_WIDTHS = {6: (1224, 1296, 1008, 1584, 1872, 1656)}
 
 # w:lnNumType must precede w:cols and w:docGrid: CT_SectPr's schema fixes the
 # child order, and sectPr.append() would place it after both, where Word drops
@@ -772,6 +787,22 @@ def strip_package_thumbnail(document):
     return dropped
 
 
+def table_column_widths(section, n_columns):
+    """The widths of the columns of a table, in twentieths of a point (change 10).
+
+    The fixed widths of TABLE_COLUMN_WIDTHS for a table with that number of columns, which must add up
+    to the width of the text block; equal widths otherwise.
+    """
+    text_width = int(round((section.page_width - section.left_margin - section.right_margin) / 635.0))
+    widths = TABLE_COLUMN_WIDTHS.get(n_columns)
+    if widths is None:
+        return (text_width // n_columns,) * n_columns
+    require(sum(widths) == text_width,
+            "the column widths of a table of %d columns add up to %d twentieths of a point, the text block "
+            "is %d wide" % (n_columns, sum(widths), text_width))
+    return widths
+
+
 def build_document(plan):
     document = Document()
     strip_package_thumbnail(document)
@@ -782,12 +813,21 @@ def build_document(plan):
     break_done = False
     for kind, text, label_length, source in plan:
         if kind == "table":
-            # A cell-based Word table; the header row in bold.
+            # A cell-based Word table; the header row in bold; fixed column widths (change 10).
             table = document.add_table(rows=len(text), cols=len(text[0]))
             table.style = "Table Grid"
+            widths = table_column_widths(document.sections[0], len(text[0]))
+            table.autofit = False
+            table_width = table._tbl.tblPr.find(qn("w:tblW"))
+            table_width.set(qn("w:type"), "dxa")
+            table_width.set(qn("w:w"), str(sum(widths)))
+            for c, width in enumerate(widths):
+                table.columns[c].width = Twips(width)
             for r, row in enumerate(text):
                 for c, cell_text in enumerate(row):
-                    paragraph = table.cell(r, c).paragraphs[0]
+                    cell = table.cell(r, c)
+                    cell.width = Twips(widths[c])
+                    paragraph = cell.paragraphs[0]
                     add_runs(paragraph, cell_text, len(cell_text) if r == 0 else 0)
                     paragraph.paragraph_format.line_spacing = LINE_SPACING
             continue
@@ -940,11 +980,21 @@ def verify(path, plan, lines, content):
     require(len(document.tables) == len(table_plan) == len(TABLES),
             "the document contains %d table(s), the text file declares %d"
             % (len(document.tables), len(TABLES)))
-    table_texts, table_runs, table_cells = [], [], 0
+    table_texts, table_runs, table_cells, table_widths = [], [], 0, []
     for table, (_, rows, _, source) in zip(document.tables, table_plan):
         require(len(table.rows) == len(rows) and len(table.columns) == len(rows[0]),
                 "the table from line %d has %d rows and %d columns, the source %d and %d"
                 % (source[0], len(table.rows), len(table.columns), len(rows), len(rows[0])))
+        # change 10: the widths as written, each cell and each column of the grid, and the fixed layout
+        expected_widths = table_column_widths(document.sections[0], len(rows[0]))
+        require(table.autofit is False, "the table from line %d does not have a fixed layout" % source[0])
+        require([column.width.twips for column in table.columns] == list(expected_widths),
+                "the grid of the table from line %d is %s, expected %s"
+                % (source[0], [column.width.twips for column in table.columns], list(expected_widths)))
+        require(all(table.cell(r, c).width.twips == expected_widths[c]
+                    for r in range(len(rows)) for c in range(len(rows[0]))),
+                "a cell of the table from line %d does not have the width of its column" % source[0])
+        table_widths.append(tuple(expected_widths))
         for r, row in enumerate(rows):
             for c, cell_text in enumerate(row):
                 cell = table.cell(r, c)
@@ -1055,6 +1105,9 @@ def verify(path, plan, lines, content):
         "tables": len(document.tables),
         "table_cells": table_cells,
         "table_shape": [(len(rows), len(rows[0])) for _, rows, _, _ in table_plan],
+        "table_widths": table_widths,
+        "text_width": int(round((document.sections[0].page_width - document.sections[0].left_margin
+                                 - document.sections[0].right_margin) / 635.0)),
         "italic_runs": italic_runs,
         "species": dict(species),
         "superscript_runs": len(superscript_runs),
@@ -1187,6 +1240,10 @@ def print_report(path, digest, handler, report):
           % (report["heading1"], report["heading2"], report["heading3"]))
     print("  tables, rows x columns              %s; %d cells, the header row bold"
           % (", ".join("%d x %d" % shape for shape in report["table_shape"]), report["table_cells"]))
+    for widths in report["table_widths"]:
+        print("  table column widths (in)            %s; together %.2f, the text block %.2f; fixed layout"
+              % (", ".join("%.2f" % (w / 1440.0) for w in widths), sum(widths) / 1440.0,
+                 report["text_width"] / 1440.0))
     print("  title page                          %s" % " | ".join(report["title_page"]))
     print("  title-page superscripts beyond the map  %r" % report["title_superscripts"])
     print()

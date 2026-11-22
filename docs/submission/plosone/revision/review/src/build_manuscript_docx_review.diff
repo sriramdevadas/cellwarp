@@ -1,6 +1,6 @@
 --- docs/submission/plosone/build_manuscript_docx.py	2026-09-18 12:49:22
-+++ docs/submission/plosone/revision/review/src/build_manuscript_docx_review.py	2026-11-22 14:32:24
-@@ -1,5 +1,58 @@
++++ docs/submission/plosone/revision/review/src/build_manuscript_docx_review.py	2026-11-22 17:34:21
+@@ -1,5 +1,68 @@
  #!/usr/bin/env python3
  """
 +Build the REVIEW COPY of the revised PLOS ONE manuscript as a DOCX (engineer brief 10A, Part 5).
@@ -49,6 +49,16 @@
 +     Table cells are double spaced as well.
 +  9. Words added to NOT_A_GENUS for the revised text: sentence-initial words and names that form a
 +     binomial-shaped pair. Each pair was read; none is a species name. The guard itself is unchanged.
++     Second pass of brief 10A: one more word, "Reactome" (the pair "Reactome pathways", which the
++     second issue of the main input file brings into Methods).
++ 10. Second pass of brief 10A: the column widths of Table 1. In the first build each of the six columns
++     was 1 in wide and the table was left to the automatic fit, so that the header "Gene-standardized
++     correlation" broke inside a word. The widths are now fixed (TABLE_COLUMN_WIDTHS: 0.85, 0.90, 0.70,
++     1.10, 1.30 and 1.15 in, together the 6.00 in of the text block) and the table layout is fixed. They
++     are chosen so that the widest piece of a cell that cannot break (a word, or the part of a word up to
++     a hyphen) takes about four fifths of the room inside its cell in Times New Roman 12 pt; the script
++     review/src/check_table_widths.py measures that on the written file. The widths are read back from
++     the written file and printed.
 +
 +Unchanged from the source: the page setup, the fonts, the superscript substitution, the italic species
 +names, the removal of the package thumbnail, the PAGE field, and the principle that the written file is
@@ -59,7 +69,7 @@
  Build the PLOS ONE submission DOCX from the plosone manuscript source.
  
  PLOS accepts DOC, DOCX or RTF, so docs/submission/plosone/manuscript_combined.txt
-@@ -45,6 +98,7 @@
+@@ -45,6 +108,7 @@
  
  import argparse
  import hashlib
@@ -67,7 +77,15 @@
  import re
  import sys
  import zipfile
-@@ -64,39 +118,49 @@
+@@ -57,46 +121,56 @@
+     from docx.opc.constants import RELATIONSHIP_TYPE
+     from docx.oxml import OxmlElement
+     from docx.oxml.ns import qn
+-    from docx.shared import Inches, Pt, RGBColor
++    from docx.shared import Inches, Pt, RGBColor, Twips
+ except ImportError as exc:  # pragma: no cover - the dependency is declared
+     sys.exit("ERROR: python-docx is required (pip install 'python-docx>=1.1'): %s" % exc)
+ 
  
  # --- Paths -------------------------------------------------------------------
  
@@ -142,7 +160,7 @@
  METHODS_HEADINGS = (
      "Ethics statement",
      "Data and cell-type matching",
-@@ -112,54 +176,28 @@
+@@ -112,54 +186,28 @@
  
  # The one body paragraph that legitimately has no terminal period. Any other
  # body line without one is a sub-heading this script has not been told about.
@@ -211,7 +229,7 @@
  # --- Character-level formatting ----------------------------------------------
  
  # Seven code points become real superscript runs. Every substitution is 1:1, so
-@@ -168,12 +206,10 @@
+@@ -168,12 +216,10 @@
  # confusing them is exactly the kind of silent defect this script exists to
  # prevent. The comment carries the Unicode name.
  #
@@ -228,7 +246,7 @@
  SUPERSCRIPT = {
      "\u00b9": "1",         # SUPERSCRIPT ONE
      "\u00b2": "2",         # SUPERSCRIPT TWO
-@@ -183,41 +219,21 @@
+@@ -183,41 +229,21 @@
      "\u207b": "\u2212",    # SUPERSCRIPT MINUS -> MINUS SIGN
      "\u1d40": "T",         # MODIFIER LETTER CAPITAL T -> transpose operator
  }
@@ -281,27 +299,28 @@
  BINOMIALS = {"Homo sapiens": 1, "Microcebus murinus": 1,
               "Macaca mulatta": 3, "Macaca nemestrina": 1}
  
-@@ -269,6 +285,19 @@
+@@ -269,6 +295,20 @@
      "Treating", "Two", "Under", "Variance", "Wasserstein", "We", "Were",
      "What", "Whether", "With", "Within", "Zenodo",
  )
 +# Added for the revised text (brief 10A): leading words of binomial-shaped
 +# pairs that the revised text introduces. Each pair was read; none is a species
 +# name ("Ward linkage", "Enrichr libraries", "Fisher interval", "Basal ganglia",
-+# "Arm replaced" in the header of Table 1, and sentence-initial words).
++# "Arm replaced" in the header of Table 1, and sentence-initial words). Second
++# pass: "Reactome" ("Reactome pathways" in Methods).
 +NOT_A_GENUS += (
 +    "Added", "Adjusted", "Agreement", "Alternative", "Analyses", "Arm", "Bars", "Basal",
 +    "Before", "Between", "Composition", "Correlation", "Counts",
 +    "Distinctiveness", "Enrichr", "Expression", "Filled", "Fisher",
 +    "Harmonized", "Here", "Integer", "Intervals", "Longer", "Membership",
-+    "Mouse", "Nine", "Planted", "Points", "Projecting", "Raw", "Scored",
++    "Mouse", "Nine", "Planted", "Points", "Projecting", "Raw", "Reactome", "Scored",
 +    "Shared", "Subspace", "Supporting", "Tests", "They", "Tissue", "Ward",
 +    "When", "Where", "Which", "Why",
 +)
  BINOMIAL_SHAPE = re.compile(r"\b[A-Z][a-z]+ [a-z]{3,}\b")
  
  
-@@ -276,7 +305,10 @@
+@@ -276,10 +316,17 @@
  
  FONT_NAME = "Times New Roman"  # PLOS prohibits only Symbol
  FONT_SIZE = Pt(12)
@@ -313,7 +332,14 @@
  TITLE_SIZE = Pt(16)
  LINE_SPACING = 2.0
  REFERENCE_HANGING_INDENT = Inches(0.5)
-@@ -312,32 +344,21 @@
++# Change 10 (second pass of brief 10A): the fixed column widths of a table, in twentieths of a point, by
++# its number of columns. Table 1 has six columns: 0.85, 0.90, 0.70, 1.10, 1.30 and 1.15 in, which together
++# are the width of the text block (6.00 in). A table with another number of columns gets equal widths.
++TABLE_COLUMN_WIDTHS = {6: (1224, 1296, 1008, 1584, 1872, 1656)}
+ 
+ # w:lnNumType must precede w:cols and w:docGrid: CT_SectPr's schema fixes the
+ # child order, and sectPr.append() would place it after both, where Word drops
+@@ -312,32 +359,21 @@
  
  # --- Source loading ----------------------------------------------------------
  
@@ -356,7 +382,7 @@
      )
      lines = raw.decode("utf-8").split("\n")
      if lines and lines[-1] == "":
-@@ -361,9 +382,11 @@
+@@ -361,9 +397,11 @@
      names = [lines[i] for i in banners]
      require(
          tuple(names) == SECTIONS,
@@ -369,7 +395,7 @@
  
      section_of = {}
      current = None
-@@ -375,30 +398,35 @@
+@@ -375,30 +413,35 @@
      banner_set = set(banners)
      content = [i for i, line in enumerate(lines)
                 if line.strip() and i not in rules and i not in banner_set]
@@ -413,7 +439,7 @@
  
      def claim(index, kind):
          require(index + 1 not in handler,
-@@ -419,7 +447,7 @@
+@@ -419,7 +462,7 @@
  
          if section == SECTIONS[0]:
              require(lineno in TITLE_LINES,
@@ -422,12 +448,10 @@
              claim(index, "title")
              plan.append(("title", text, 0, (lineno,)))
              continue
-@@ -427,6 +455,41 @@
-         if lineno in RESULTS_HEADING_LINES or lineno in METHODS_HEADING_LINES:
-             claim(index, "h2")
+@@ -429,6 +472,41 @@
              plan.append(("h2", text, 0, (lineno,)))
-+            continue
-+
+             continue
+ 
 +        if lineno in table_at:
 +            table = table_at[lineno]
 +            require(TABLE_TITLE.match(text) and text.endswith("."),
@@ -461,10 +485,12 @@
 +            plan.append(("table_title", text, len(text), (lineno,)))
 +            plan.append(("table", rows, 0, tuple(row_lines)))
 +            plan.append(("table_legend", legend, 0, (legend_line,)))
-             continue
- 
++            continue
++
          match = FIG_CAPTION.match(text) or SI_CAPTION.match(text)
-@@ -448,13 +511,15 @@
+         if match:
+             position = order[index]
+@@ -448,13 +526,15 @@
              claim(index, "caption")
              claim(legend_index, "legend")
              consumed.add(legend_index + 1)
@@ -483,7 +509,7 @@
              claim(index, "reference")
              plan.append(("reference", text, 0, (lineno,)))
              continue
-@@ -462,9 +527,9 @@
+@@ -462,9 +542,9 @@
          require(
              text.endswith(".") or lineno in BODY_WITHOUT_TERMINAL_PERIOD,
              "line %d has no terminal period and is not a known heading or a "
@@ -496,7 +522,7 @@
          )
          require(
              not NUMBERED.match(text),
-@@ -474,13 +539,9 @@
+@@ -474,13 +554,9 @@
          claim(index, "body")
          plan.append(("body", text, 0, (lineno,)))
  
@@ -513,7 +539,7 @@
  
      validate_headings(section_of, plan)
      validate_captions(plan)
-@@ -501,8 +562,8 @@
+@@ -501,8 +577,8 @@
  
      numbers = []
      for _, text, _, source in results:
@@ -524,7 +550,7 @@
          match = NUMBERED.match(text)
          require(match, "Results sub-heading at line %d is not numbered:\n  %r"
                  % (source[0], text))
-@@ -511,13 +572,16 @@
+@@ -511,13 +587,16 @@
              "Results sub-headings are not numbered 1..%d in order: %s"
              % (len(RESULTS_HEADING_LINES), numbers))
  
@@ -545,7 +571,7 @@
                  % source[0])
  
      for _, text, _, source in results + methods:
-@@ -526,47 +590,42 @@
+@@ -526,47 +605,42 @@
  
  
  def validate_captions(plan):
@@ -611,7 +637,7 @@
          for name in BINOMIALS:
              counts[name] += text.count(name)
          for match in BINOMIAL_SHAPE.finditer(text):
-@@ -574,7 +633,7 @@
+@@ -574,7 +648,7 @@
              if pair.split(" ", 1)[0] in NOT_A_GENUS or pair in NOT_A_BINOMIAL:
                  continue
              if pair not in BINOMIALS:
@@ -620,7 +646,7 @@
      require(
          not unclassified,
          "binomial-shaped pairs that are neither a handled species name nor a "
-@@ -582,15 +641,12 @@
+@@ -582,15 +656,12 @@
          "word to NOT_A_GENUS:\n  %s"
          % "\n  ".join("line %d: %r" % item for item in unclassified),
      )
@@ -638,7 +664,7 @@
      """Split text into (text, bold, italic, superscript) runs.
  
      Substitution is 1:1 per character, so offsets into the original text stay
-@@ -605,6 +661,9 @@
+@@ -605,6 +676,9 @@
          if char in SUPERSCRIPT:
              chars[i] = SUPERSCRIPT[char]
              superscript[i] = True
@@ -648,7 +674,7 @@
  
      for name in BINOMIALS:
          start = text.find(name)
-@@ -623,8 +682,8 @@
+@@ -623,8 +697,8 @@
      return [("".join(buffer), key[0], key[1], key[2]) for key, buffer in spans]
  
  
@@ -659,7 +685,7 @@
          run = paragraph.add_run(content)
          if bold:
              run.bold = True
-@@ -653,7 +712,8 @@
+@@ -653,7 +727,8 @@
  
  def configure_styles(document):
      set_style_font(document.styles["Normal"], FONT_SIZE)
@@ -669,19 +695,51 @@
          style = document.styles[name]
          set_style_font(style, size, bold=True)
          style.paragraph_format.keep_with_next = True
-@@ -720,11 +780,22 @@
+@@ -712,6 +787,22 @@
+     return dropped
+ 
+ 
++def table_column_widths(section, n_columns):
++    """The widths of the columns of a table, in twentieths of a point (change 10).
++
++    The fixed widths of TABLE_COLUMN_WIDTHS for a table with that number of columns, which must add up
++    to the width of the text block; equal widths otherwise.
++    """
++    text_width = int(round((section.page_width - section.left_margin - section.right_margin) / 635.0))
++    widths = TABLE_COLUMN_WIDTHS.get(n_columns)
++    if widths is None:
++        return (text_width // n_columns,) * n_columns
++    require(sum(widths) == text_width,
++            "the column widths of a table of %d columns add up to %d twentieths of a point, the text block "
++            "is %d wide" % (n_columns, sum(widths), text_width))
++    return widths
++
++
+ def build_document(plan):
+     document = Document()
+     strip_package_thumbnail(document)
+@@ -720,11 +811,31 @@
  
      title_done = False
      break_done = False
 -    for kind, text, label_length, _ in plan:
 +    for kind, text, label_length, source in plan:
 +        if kind == "table":
-+            # A cell-based Word table; the header row in bold.
++            # A cell-based Word table; the header row in bold; fixed column widths (change 10).
 +            table = document.add_table(rows=len(text), cols=len(text[0]))
 +            table.style = "Table Grid"
++            widths = table_column_widths(document.sections[0], len(text[0]))
++            table.autofit = False
++            table_width = table._tbl.tblPr.find(qn("w:tblW"))
++            table_width.set(qn("w:type"), "dxa")
++            table_width.set(qn("w:w"), str(sum(widths)))
++            for c, width in enumerate(widths):
++                table.columns[c].width = Twips(width)
 +            for r, row in enumerate(text):
 +                for c, cell_text in enumerate(row):
-+                    paragraph = table.cell(r, c).paragraphs[0]
++                    cell = table.cell(r, c)
++                    cell.width = Twips(widths[c])
++                    paragraph = cell.paragraphs[0]
 +                    add_runs(paragraph, cell_text, len(cell_text) if r == 0 else 0)
 +                    paragraph.paragraph_format.line_spacing = LINE_SPACING
 +            continue
@@ -694,7 +752,7 @@
              if not title_done:
                  for run in paragraph.runs:
                      run.bold = True
-@@ -745,6 +816,7 @@
+@@ -745,6 +856,7 @@
              paragraph.paragraph_format.first_line_indent = -REFERENCE_HANGING_INDENT
              add_runs(paragraph, text)
          else:
@@ -702,7 +760,7 @@
              paragraph = document.add_paragraph()
              add_runs(paragraph, text, label_length)
          paragraph.paragraph_format.line_spacing = LINE_SPACING
-@@ -763,19 +835,20 @@
+@@ -763,19 +875,20 @@
      return tag.rpartition("}")[2]
  
  
@@ -729,7 +787,7 @@
          if kind != "caption":
              rebuilt.append(text)
              continue
-@@ -794,10 +867,7 @@
+@@ -794,10 +907,7 @@
                  % (source[1], tail, text[cut + len(CAPTION_JOIN):]))
          rebuilt.extend([head, tail])
          boundaries += 1
@@ -741,7 +799,7 @@
      require(rebuilt == expected,
              "the document does not cut back apart into the %d source lines "
              "(%d reconstructed)" % (len(expected), len(rebuilt)))
-@@ -805,18 +875,22 @@
+@@ -805,18 +915,22 @@
  
  
  def verify(path, plan, lines, content):
@@ -775,7 +833,7 @@
  
      document = Document(str(path))
      paragraphs = document.paragraphs
-@@ -829,18 +903,21 @@
+@@ -829,18 +943,21 @@
  
      heading1 = [t for t, s in zip(texts, styles) if s == "Heading 1"]
      heading2 = [t for t, s in zip(texts, styles) if s == "Heading 2"]
@@ -804,7 +862,7 @@
      require(len(content_texts) == len(expected_texts),
              "expected %d content paragraphs, found %d"
              % (len(expected_texts), len(content_texts)))
-@@ -854,110 +931,145 @@
+@@ -854,110 +971,158 @@
      require(joined == expected_joined,
              "round trip is not character-identical (%d vs %d characters)"
              % (len(joined), len(expected_joined)))
@@ -827,11 +885,21 @@
 +    require(len(document.tables) == len(table_plan) == len(TABLES),
 +            "the document contains %d table(s), the text file declares %d"
 +            % (len(document.tables), len(TABLES)))
-+    table_texts, table_runs, table_cells = [], [], 0
++    table_texts, table_runs, table_cells, table_widths = [], [], 0, []
 +    for table, (_, rows, _, source) in zip(document.tables, table_plan):
 +        require(len(table.rows) == len(rows) and len(table.columns) == len(rows[0]),
 +                "the table from line %d has %d rows and %d columns, the source %d and %d"
 +                % (source[0], len(table.rows), len(table.columns), len(rows), len(rows[0])))
++        # change 10: the widths as written, each cell and each column of the grid, and the fixed layout
++        expected_widths = table_column_widths(document.sections[0], len(rows[0]))
++        require(table.autofit is False, "the table from line %d does not have a fixed layout" % source[0])
++        require([column.width.twips for column in table.columns] == list(expected_widths),
++                "the grid of the table from line %d is %s, expected %s"
++                % (source[0], [column.width.twips for column in table.columns], list(expected_widths)))
++        require(all(table.cell(r, c).width.twips == expected_widths[c]
++                    for r in range(len(rows)) for c in range(len(rows[0]))),
++                "a cell of the table from line %d does not have the width of its column" % source[0])
++        table_widths.append(tuple(expected_widths))
 +        for r, row in enumerate(rows):
 +            for c, cell_text in enumerate(row):
 +                cell = table.cell(r, c)
@@ -993,6 +1061,9 @@
 +        "tables": len(document.tables),
 +        "table_cells": table_cells,
 +        "table_shape": [(len(rows), len(rows[0])) for _, rows, _, _ in table_plan],
++        "table_widths": table_widths,
++        "text_width": int(round((document.sections[0].page_width - document.sections[0].left_margin
++                                 - document.sections[0].right_margin) / 635.0)),
          "italic_runs": italic_runs,
 +        "species": dict(species),
          "superscript_runs": len(superscript_runs),
@@ -1013,7 +1084,7 @@
      """Assert the structural facts only the written XML can settle."""
      with zipfile.ZipFile(path) as archive:
          names = archive.namelist()
-@@ -980,7 +1092,9 @@
+@@ -980,7 +1145,9 @@
              "the document contains footnote references")
      require("<w:drawing" not in document_xml and "<w:pict" not in document_xml,
              "the document contains embedded graphics")
@@ -1024,7 +1095,7 @@
      require(re.search(r"<w:instrText[^>]*>\s*PAGE\s*</w:instrText>", footer_xml),
              "no PAGE field in the footer")
      require("w:footerReference" in document_xml,
-@@ -1009,12 +1123,19 @@
+@@ -1009,12 +1176,19 @@
      spaced = sum(1 for tag in spacing_tags
                   if 'w:line="480"' in tag and 'w:lineRule="auto"' in tag)
      require(spaced == paragraph_count,
@@ -1045,7 +1116,7 @@
  
      return {
          "sect_pr_order": order,
-@@ -1029,6 +1150,7 @@
+@@ -1029,6 +1203,7 @@
          "parts": len(names),
          "thumbnail_parts": len(thumbnails),
          "thumbnail_rels": package_rels.lower().count("thumbnail"),
@@ -1053,7 +1124,7 @@
      }
  
  
-@@ -1038,50 +1160,56 @@
+@@ -1038,50 +1213,60 @@
      xml = report["xml"]
      tally = Counter(handler.values())
      print("SOURCE  %s" % SOURCE)
@@ -1093,6 +1164,10 @@
 +          % (report["heading1"], report["heading2"], report["heading3"]))
 +    print("  tables, rows x columns              %s; %d cells, the header row bold"
 +          % (", ".join("%d x %d" % shape for shape in report["table_shape"]), report["table_cells"]))
++    for widths in report["table_widths"]:
++        print("  table column widths (in)            %s; together %.2f, the text block %.2f; fixed layout"
++              % (", ".join("%.2f" % (w / 1440.0) for w in widths), sum(widths) / 1440.0,
++                 report["text_width"] / 1440.0))
 +    print("  title page                          %s" % " | ".join(report["title_page"]))
 +    print("  title-page superscripts beyond the map  %r" % report["title_superscripts"])
      print()
@@ -1133,7 +1208,7 @@
      print("  ASCII T, content paragraphs         %d" % report["ascii_t_content"])
      print("  ASCII T, incl. Heading 1            %d" % report["ascii_t_all"])
      print()
-@@ -1092,12 +1220,12 @@
+@@ -1092,12 +1277,12 @@
      print("  lnNumType countBy / restart         %s / %s"
            % (xml["count_by"], xml["restart"]))
      print("  columns                             %s" % xml["columns"])
@@ -1149,7 +1224,7 @@
      print("  italic runs                         %d  %s"
            % (len(report["italic_runs"]), ", ".join(report["italic_runs"])))
      print("  package parts                       %d" % xml["parts"])
-@@ -1111,34 +1239,15 @@
+@@ -1111,34 +1296,15 @@
  
  def parse_args(argv):
      parser = argparse.ArgumentParser(

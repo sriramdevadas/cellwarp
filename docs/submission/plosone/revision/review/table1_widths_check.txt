@@ -1,0 +1,15 @@
+file: review/CellWarp_PLOSONE_manuscript_revised.docx; body text Times New Roman 12 pt; fonts measured: Times New Roman.ttf, Times New Roman Bold.ttf
+
+table 1: 5 rows, 6 columns; table style 'TableGrid', cell margins 5.4 pt left and 5.4 pt right; layout fixed: True
+  column  width (in)  room (pt)  widest piece that cannot break (pt)            piece / room
+  1       0.85        50.4       41.3  'CellHint', row 4                          0.82
+  2       0.90        54.0       44.0  'replaced', row 1, bold                    0.81
+  3       0.70        39.6       30.7  'Types', row 1, bold                       0.77
+  4       1.10        68.4       54.6  'Procrustes', row 1, bold                  0.80
+  5       1.30        82.8       66.7  'standardized', row 1, bold                0.81
+  6       1.15        72.0       56.6  'correlation', row 1, bold                 0.79
+  header row: Atlas pair | Arm replaced | Types | Procrustes residual | Gene-standardized correlation | Raw correlation
+  pieces of the header row that do not fit in their cell: 0 of 12
+  pieces of any row that do not fit in their cell: 0
+
+No cell has to break inside a word in Times New Roman. The tightest piece takes 0.82 of its room, so a font up to 22% wider than Times New Roman would still fit.
