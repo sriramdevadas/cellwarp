@@ -1,0 +1,23 @@
+file,md5_first_build,md5_now,byte_identical,what
+S10_Table.csv,17f6f916fdf26910fad2216541a9c6a4,f2fd2f66f1344a05f4f26d081626d474,no,"43 rows, 12 columns; cells filled that were empty: n_within_group_relabelings 20, log10_n_within_group_relabelings 1; other cells changed: 0"
+S10_Table_rule1_check.csv,,74836949ff744c1b35a5c915b9294fc0,,new in the second pass
+S11_Table.csv,18ccbdd76d18a25e2c86e7157f6789b0,18ccbdd76d18a25e2c86e7157f6789b0,yes,
+S12_Table.csv,1a208d4e44f2854a2c104bd78d039b59,1a208d4e44f2854a2c104bd78d039b59,yes,
+S13_Table.xlsx,bedfa727e572ee795679c17860fdd62f,074f5f4d63bda90d4d8f41a5999c6f09,no,"219 rows, 18 columns; cells changed on sheet 1: 332 (Description 8, Figure/Table 156, Note 8, Statistic 2, Status 155, Value 3), the 332 cells the changes file names: True; empty cells of Status and Figure/Table: 0; sheet 2: 12 lines (first build 10), of which 9 stand as in the first build"
+S14_Table.csv,ebf7ea74d9d961b59861872e3296fedf,ebf7ea74d9d961b59861872e3296fedf,yes,
+S15_Table.csv,0a0ca6f4b798c8028caaebee9268916f,6d9fcb6f9ed1d0395506b80758454381,no,"24 rows, 14 columns; empty cells of the bootstrap interval that now hold the dash: 8; other cells changed: 0; empty cells left: 0"
+S16_Table.csv,4c17e17406fc37c36f7bd4cb3d1bf23c,c86272ddbe6b7f76e401a038652ad2a1,no,"78 rows, 22 columns; the column measure renamed in every row (procrustes_residual to 'Procrustes residual'; pearson_dist to 'raw correlation distance'; spearman_dist to 'rank-correlation distance'; euclidean to 'Euclidean distance'; pearson_dist_genestd to 'gene-standardized correlation distance'; pearson_dist_specificity to 'specificity distance'); other cells changed: 0"
+S17_Table.csv,9adf76ee1826d74211751d25e30c8c37,1800c9a39cca430391ae6a841b817afb,no,"15 rows, 12 columns (first build 13); column dropped: prenatal_share_of_cells_used, empty in every row of the first build: True; other cells changed: 0"
+S18_Table.csv,75d5141126491be4b968aaf2f150d8e4,75d5141126491be4b968aaf2f150d8e4,yes,
+S1_Table.xlsx,c6960a2470bc1c39e93d86c6febcd7cc,c6960a2470bc1c39e93d86c6febcd7cc,yes,
+S1_Table_changes.csv,4a35a61d8e0f3c8e59b06a01bfb30b15,4a35a61d8e0f3c8e59b06a01bfb30b15,yes,
+S2_Table.xlsx,8870b738a2d93fea58d422d63267ecb0,8870b738a2d93fea58d422d63267ecb0,yes,
+S3_Table.csv,85481d90eb703c13f16ca916e9c4cbbd,85481d90eb703c13f16ca916e9c4cbbd,yes,
+S4_Table.csv,22d16410ce5bde2abd1a94ce2d4785cc,22d16410ce5bde2abd1a94ce2d4785cc,yes,
+S5_Table.csv,b961236aad7a1d4a939b50ee49021983,b961236aad7a1d4a939b50ee49021983,yes,
+S6_Table.xlsx,df2b3767768645c3a71cf123ff5db048,df2b3767768645c3a71cf123ff5db048,yes,
+S7_Table.csv,302c45fb2aca9b41827b5a838b006c0b,302c45fb2aca9b41827b5a838b006c0b,yes,
+S8_Table.csv,64525cf0007cd47b0b01d851a9c76609,64525cf0007cd47b0b01d851a9c76609,yes,
+S9_Table.csv,87dcb0b27606aafc0ef4f97f1a6c3661,87dcb0b27606aafc0ef4f97f1a6c3661,yes,
+byte_copies.csv,0f10c538365055c402e711b39115364f,0f10c538365055c402e711b39115364f,yes,
+table_values.json,33f9ac07f4ec6889c42194ca36e90935,c61b5ab87a32b71e1155b0df4b61b5a8,no,"values 5861 (first build 5530); cells listed as empty 0 (first build 354: S10 Table 21, S13 Table 310, S15 Table 8, S17 Table 15)"

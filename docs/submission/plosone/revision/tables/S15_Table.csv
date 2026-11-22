@@ -1,8 +1,8 @@
 measure,atlas_pair,arm_replaced,n_types,rho,fisher_ci95_low,fisher_ci95_high,bootstrap_ci95_low,bootstrap_ci95_high,raw_p,bonferroni_p,adjusted_rho,s13_entry,s13_entry_adjusted
-Procrustes residual,Sun 2023,mouse,15,0.189,-0.387,0.659,,,0.499263,1,-,T25,-
-Procrustes residual,PanSci,mouse,16,0.141,-0.409,0.616,,,0.602003,1,-,T26,-
-Procrustes residual,CellHint,human,15,-0.139,-0.629,0.430,,,0.620546,1,-,T27,-
-Procrustes residual,pan-Census,both,22,-0.304,-0.659,0.161,,,0.168475,1,-,T28,-
+Procrustes residual,Sun 2023,mouse,15,0.189,-0.387,0.659,-,-,0.499263,1,-,T25,-
+Procrustes residual,PanSci,mouse,16,0.141,-0.409,0.616,-,-,0.602003,1,-,T26,-
+Procrustes residual,CellHint,human,15,-0.139,-0.629,0.430,-,-,0.620546,1,-,T27,-
+Procrustes residual,pan-Census,both,22,-0.304,-0.659,0.161,-,-,0.168475,1,-,T28,-
 gene-standardized correlation distance,Sun 2023,mouse,15,0.657,0.186,0.883,0.090,0.989,0.00777025,1,0.668,T115,T131
 gene-standardized correlation distance,PanSci,mouse,16,0.753,0.383,0.915,0.418,0.886,0.000761081,0.133189,0.038,T116,T132
 gene-standardized correlation distance,CellHint,human,15,0.932,0.791,0.979,0.711,0.989,4.24122e-07,7.42213e-05,0.761,T117,T133

@@ -1,4 +1,4 @@
-"""build_S10.py: S10 Table of the review copy (brief 10A, Part 3), rebuilt.
+"""build_S10.py: S10 Table of the review copy (brief 10A, Part 3; second pass, Part 2), rebuilt.
 
 The marker-similarity-stratified null at every number of groups K from 1 to 20 under both clusterings (Ward
 linkage and average linkage on correlation distance), with the two anchor rows and the last row of the submitted
@@ -29,11 +29,22 @@ Columns
   n_permutations                   permutations behind obs_null and p
   group_sizes                      sizes of the groups, largest first
   n_groups, n_singleton_groups, n_nonsingleton_groups
-  n_within_group_relabelings       the number of distinct within-group relabelings, where a file stores it
+  n_within_group_relabelings       the number of distinct within-group relabelings: the product of the factorials
+                                   of the group sizes of the row, an exact integer (see below)
   log10_n_within_group_relabelings its base-10 logarithm, three decimals
 
-A cell that does not apply to its row holds "-", as in the submitted table. A cell whose value no stored result
-holds is left empty and is listed in tables/table_values.json under "empty".
+A cell that does not apply to its row holds "-", as in the submitted table.
+
+The number of relabelings (second pass; amendment 1 of the brief 10A block of PLAN.md, rule 1). The first build wrote
+the number only where a result file stores it and left 21 cells empty: the sweep of RV2 keeps the exact number only
+where its logarithm is below 15, and no file holds it for the lineage partition. By the amendment the number is the
+product of the factorials of the group sizes. It is computed here for every row that shows group sizes, by exact
+integer arithmetic from the sizes the row shows, and written in full. Before anything is written it must equal the
+stored number wherever a result file stores one, and its logarithm must equal the stored logarithm wherever a result
+file stores one (to within 1e-9, and as written at three decimals): all 40 sweep rows and the K = 1 anchor. If a row
+fails, nothing is written and the rows are listed. The logarithm of the lineage row, which no file stores, is
+written from the computed number. The comparison is written, one line for each row and stored value, to
+tables/S10_Table_rule1_check.csv.
 
 Checks before anything is written (the build stops if one fails): the three kept rows equal the submitted rows in
 every cell both have; for the 20 runs that markernull_results.json also holds, obs/null and p as written here
@@ -44,6 +55,7 @@ Writes tables/S10_Table.csv and the entries of S10 Table in tables/table_values.
 Usage (clone root):  .venv/bin/python -I -B docs/submission/plosone/revision/tables/src/build_S10.py
 """
 import csv
+import math
 import re
 import sys
 
@@ -58,6 +70,7 @@ RV2 = "analysis/redteam/revision/rv2_partition_structure.json"
 LIN = "output/validation/lineage_stratified/lineage_stratified_results.json"
 SUBMITTED = SUPP / "table_S10_markernull.csv"
 OUT = TABLES / "S10_Table.csv"
+CHECK_OUT = TABLES / "S10_Table_rule1_check.csv"
 
 COLUMNS = ["partition", "linkage", "K", "obs_null", "p", "n_permutations", "group_sizes", "n_groups",
            "n_singleton_groups", "n_nonsingleton_groups", "n_within_group_relabelings",
@@ -72,6 +85,48 @@ def fail(message):
 
 def sizes_text(sizes):
     return ", ".join(str(s) for s in sorted(sizes, reverse=True))
+
+
+RULE_1 = ("the product of the factorials of the group sizes of the row, by exact integer arithmetic (amendment 1 of "
+          "the brief 10A block of PLAN.md, rule 1)")
+LOG_TOLERANCE = 1e-9
+mismatches = []       # rows whose computed number or logarithm differs from a stored one
+rule1_record = []     # one line for each row and stored value compared (written to CHECK_OUT)
+rule1 = {"numbers": 0, "logarithms": 0, "largest_log_difference": 0.0}
+
+
+def relabelings(sizes):
+    """The number of within-group relabelings: the product of the factorials of the group sizes, an exact integer."""
+    number = 1
+    for size in sizes:
+        number *= math.factorial(size)
+    return number
+
+
+def check_relabelings(label, sizes, number, stored_number, stored_logs):
+    """Rule 1: the computed number against the stored number and logarithm(s), wherever a file stores one."""
+    line = {"partition": label, "group_sizes": sizes_text(sizes), "product_of_factorials": str(number),
+            "stored_number": "" if stored_number is None else str(stored_number),
+            "numbers_equal": "" if stored_number is None else str(int(stored_number) == number),
+            "log10_of_the_product": repr(math.log10(number)), "stored_log10": "", "stored_log10_in": "",
+            "absolute_difference": "", "logs_equal": ""}
+    if stored_number is not None:
+        rule1["numbers"] += 1
+        if int(stored_number) != number:
+            mismatches.append("%s: the product of the factorials is %d, the stored number is %s"
+                              % (label, number, stored_number))
+    if not stored_logs:
+        rule1_record.append(line)
+    for where, stored_log in stored_logs:
+        rule1["logarithms"] += 1
+        difference = abs(math.log10(number) - stored_log)
+        rule1["largest_log_difference"] = max(rule1["largest_log_difference"], difference)
+        equal = difference <= LOG_TOLERANCE and round(math.log10(number), 3) == round(stored_log, 3)
+        if not equal:
+            mismatches.append("%s: log10 of the product of the factorials is %r, the stored logarithm (%s) is %r"
+                              % (label, math.log10(number), where, stored_log))
+        rule1_record.append(dict(line, stored_log10=repr(stored_log), stored_log10_in=where,
+                                 absolute_difference="%.1e" % difference, logs_equal=str(equal)))
 
 
 def main():
@@ -116,9 +171,11 @@ def main():
     put(row, k1_label, "group_sizes", sizes_text(sizes), MN, f)
     v, f = jget(MN, ["ward_sweep", "1", "n_nonsingleton"])
     put(row, k1_label, "n_nonsingleton_groups", v, MN, f)
+    sizes_field = f
     v, f = jget(MN, ["ward_sweep", "1", "log10_permspace"])
     put(row, k1_label, "log10_n_within_group_relabelings", round(v, 3), MN, f, source_value=v,
         rule="rounded to 3 decimals")
+    k1_stored_logs = [("%s, %s" % (MN, f), v)]
     sel = ["step2_sweep", "ward", {"K_requested": 1}]
     if jget(RV2, sel + ["group_sizes"])[0] != sizes:
         fail("the K = 1 partition of the two result files differs")
@@ -127,14 +184,14 @@ def main():
     put(row, k1_label, "n_groups", v, RV2, f, rule="the same partition in the sweep of RV2")
     v, f = jget(RV2, sel + ["n_singleton_types"])
     put(row, k1_label, "n_singleton_groups", v, RV2, f, rule="the same partition in the sweep of RV2")
-    v, f = jget(RV2, sel + ["n_within_group_permutations"])
-    if v is None:
-        row["n_within_group_relabelings"] = ""
-        values.add_empty("", k1_label, "n_within_group_relabelings",
-                         "%s stores no exact number for this partition (%s is null); the log10 column is filled"
-                         % (RV2, f))
-    else:
-        put(row, k1_label, "n_within_group_relabelings", v, RV2, f)
+    stored, f = jget(RV2, sel + ["n_within_group_permutations"])
+    stored_log, f_log = jget(RV2, sel + ["log10_n_within_group_permutations"])
+    k1_stored_logs.append(("%s, %s" % (RV2, f_log), stored_log))
+    number = relabelings(sizes)
+    check_relabelings(k1_label, sizes, number, stored, k1_stored_logs)
+    put(row, k1_label, "n_within_group_relabelings", str(number), MN, sizes_field, rule=RULE_1,
+        stored_number="%s, %s: %s" % (RV2, f, "null (the script of RV2 keeps the exact number only where its log10 "
+                                               "is below 15)" if stored is None else stored))
     for column, name in (("obs_null", "obs_null"), ("p", "p_100k"),
                          ("n_nonsingleton_groups", "n_nonsingleton_groups")):
         if str(row[column]) != sub[name]:
@@ -165,9 +222,14 @@ def main():
         f + ".<block>.n_types", rule=counted)
     put(row, lineage_label, "n_nonsingleton_groups", sum(1 for s in block_sizes if s > 1), LIN,
         f + ".<block>.n_types", rule=counted)
-    for column in ("n_within_group_relabelings", "log10_n_within_group_relabelings"):
-        row[column] = ""
-        values.add_empty("", lineage_label, column, "no stored result holds it for the lineage partition")
+    number = relabelings(block_sizes)
+    check_relabelings(lineage_label, block_sizes, number, None, [])      # nothing is stored for this partition
+    put(row, lineage_label, "n_within_group_relabelings", str(number), LIN, f + ".<block>.n_types", rule=RULE_1,
+        stored_number="no result file stores it for the lineage partition")
+    put(row, lineage_label, "log10_n_within_group_relabelings", round(math.log10(number), 3), LIN,
+        f + ".<block>.n_types", source_value=math.log10(number),
+        rule="the base-10 logarithm of the number of relabelings of this row, rounded to 3 decimals; no result "
+             "file stores it for the lineage partition")
     if str(row["obs_null"]) != sub["obs_null"] or str(row["n_nonsingleton_groups"]) != sub["n_nonsingleton_groups"]:
         fail("the lineage anchor differs from the submitted row")
     rows.append(row)
@@ -205,17 +267,15 @@ def main():
             put(row, label, "n_singleton_groups", v, RV2, f)
             v, f = jget(RV2, sel + ["n_nonsingleton_groups"])
             put(row, label, "n_nonsingleton_groups", v, RV2, f)
-            v, f = jget(RV2, sel + ["n_within_group_permutations"])
-            if v is None:
-                row["n_within_group_relabelings"] = ""
-                values.add_empty("", label, "n_within_group_relabelings",
-                                 "%s stores no exact number for this partition (%s is null: the script keeps "
-                                 "the exact number only where its log10 is below 15); the log10 column is filled"
-                                 % (RV2, f))
-            else:
-                put(row, label, "n_within_group_relabelings", v, RV2, f)
-            v, f = jget(RV2, sel + ["log10_n_within_group_permutations"])
-            put(row, label, "log10_n_within_group_relabelings", round(v, 3), RV2, f, source_value=v,
+            sizes_field = jget(RV2, sel + ["group_sizes"])[1]
+            stored, f = jget(RV2, sel + ["n_within_group_permutations"])
+            v, f_log = jget(RV2, sel + ["log10_n_within_group_permutations"])
+            number = relabelings(sizes)
+            check_relabelings(label, sizes, number, stored, [("%s, %s" % (RV2, f_log), v)])
+            put(row, label, "n_within_group_relabelings", str(number), RV2, sizes_field, rule=RULE_1,
+                stored_number="%s: %s" % (f, "null (kept by the script of RV2 only where its log10 is below 15)"
+                                          if stored is None else stored))
+            put(row, label, "log10_n_within_group_relabelings", round(v, 3), RV2, f_log, source_value=v,
                 rule="rounded to 3 decimals")
             # the runs that the deposited result file also holds
             try:
@@ -256,6 +316,14 @@ def main():
         fail("the last row differs from the submitted one")
     rows.append(row)
 
+    # rule 1 of the amendment: nothing is written if a computed number or logarithm differs from a stored one
+    if mismatches:
+        fail("the number of relabelings differs from a stored value in %d row(s); nothing was written:\n  %s"
+             % (len(mismatches), "\n  ".join(mismatches)))
+    with_sizes = [r for r in rows if r["group_sizes"] != NA]
+    if any(not re.fullmatch(r"[1-9]\d*", str(r["n_within_group_relabelings"])) for r in with_sizes):
+        fail("a row that shows group sizes has no number of relabelings")
+
     with OUT.open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=COLUMNS, lineterminator="\n")
         w.writeheader()
@@ -265,17 +333,26 @@ def main():
     if len(back) != len(rows) or any(b[c] != str(r[c]) for b, r in zip(back, rows) for c in COLUMNS):
         fail("the written file does not read back as built")
     n_values, n_empty = values.save()
+    with CHECK_OUT.open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rule1_record[0].keys()), lineterminator="\n")
+        w.writeheader()
+        w.writerows(rule1_record)
     print("rows: %d (2 anchors, %d Ward, %d correlation linkage, 1 correlation row); columns: %d"
           % (len(rows), len(KS), len(KS), len(COLUMNS)))
     print("checks: the three kept rows and the %d submitted sweep rows equal the submitted table as written; "
           "%d runs equal the deposited result file as written" % (len(submitted) - 3, compared))
+    print("rule 1 of the amendment: the number of relabelings written for %d rows that show group sizes; equal to "
+          "the stored number in %d of %d rows that store one; its logarithm equal to the stored logarithm in %d of "
+          "%d comparisons (the 40 sweep rows, and the K = 1 anchor against both result files), largest difference "
+          "%.1e" % (len(with_sizes), rule1["numbers"], rule1["numbers"], rule1["logarithms"],
+                    rule1["logarithms"], rule1["largest_log_difference"]))
     print("values recorded: %d; cells left empty and listed: %d" % (n_values, n_empty))
     for r in rows:
         print("  %-46s %-12s %-3s %-7s %-8s %-7s %-28s %s" % (r["partition"][:46], r["linkage"], r["K"], r["obs_null"],
                                                                 r["p"], r["n_permutations"],
                                                                 r["n_within_group_relabelings"],
                                                                 r["log10_n_within_group_relabelings"]))
-    print("wrote", rel(OUT))
+    print("wrote", rel(OUT), "and", rel(CHECK_OUT), "(%d lines)" % len(rule1_record))
 
 
 if __name__ == "__main__":

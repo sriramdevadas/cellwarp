@@ -1,4 +1,4 @@
-"""build_S13.py: S13 Table of the review copy (brief 10A, Part 3).
+"""build_S13.py: S13 Table of the review copy (brief 10A, Part 3; second pass, Part 2).
 
 The public form of the closed inventory analysis/redteam/revision/s13_inventory_closed_v2.csv: 219 entries, every
 value unchanged. No analysis is run and no value is computed.
@@ -9,12 +9,20 @@ Reads
                                                                  its header look, and its columns "Status" and
                                                                  "Figure/Table" for the 64 submitted rows
   tables/src/s13_public_text.csv                                 the wording for readers: number, description, note
-  tables/src/s13_public_text_other_cells.csv                     a few cells of other columns reworded: number,
-                                                                 column of the closed table, text (a fourth
-                                                                 column, read by s13_compare_numeric.py, names the
-                                                                 identifiers with a digit that the text replaces)
+  tables/src/s13_public_text_other_cells.csv                     the cells of other columns: number, column, text
+                                                                 (a fourth column, read by s13_compare_numeric.py,
+                                                                 names the identifiers with a digit that the text
+                                                                 replaces). The column is a column of the closed
+                                                                 table for a reworded cell, or one of the two
+                                                                 public columns "Status" and "Figure/Table"
   docs/submission/plosone/revision/text/manuscript_combined.txt  the title and caption of S13 Table as revised
-  docs/submission/plosone/revision/inputs/SUPPORTING_TEXT_PROPOSED.md   the seven-item footnote
+  docs/submission/plosone/revision/inputs/SUPPORTING_TEXT_PROPOSED.md   the footnote (nine items in the second issue)
+
+Second pass of brief 10A. The two wording files were changed by apply_s13_public_changes.py from the adviser's file
+inputs/S13_PUBLIC_CHANGES.csv (amendment 1 of the brief 10A block of PLAN.md, rule 2); this script reads the two
+files and not the changes file, so the public wording has one source. What changed here: the cells "Status" and
+"Figure/Table" are read from the other-cells file where it holds them (the 155 entries added in revision, and T51),
+and a cell of either column may no longer be empty.
 
 Columns of the sheet "S13 Table"
   The eleven columns of the submitted table, names and order kept, with one change of necessity: the submitted
@@ -30,14 +38,15 @@ Columns of the sheet "S13 Table"
                       counts in this column). Descriptive rows: an em dash.
   Bonferroni p        family rows: corrected_p of the closed table, a bound shown as a bound. Rows outside the
                       family: an em dash, as the caption says.
-  Status, Figure/Table   the submitted table's cells for the 64 rows it has. No stored result holds these two
-                      for the 155 rows added in revision: left empty and listed.
+  Status, Figure/Table   the cell that s13_public_text_other_cells.csv holds for the row, if it holds one (the
+                      155 rows added in revision, written by the adviser; T51's Figure/Table); otherwise the
+                      submitted table's cell (the 64 rows it has). The build stops if a cell is empty.
   Category, Test Type, Statistic, Class, Status in revision, Label, Significance status, Source file, Source field
                       the closed table's cells, or the reworded cell where the second csv holds one
   Description, Note   s13_public_text.csv
 
 The sheet "Caption and footnote" holds the title and caption of S13 Table as the revised manuscript has them and
-the seven items of the footnote as the supporting input file has them.
+the items of the footnote as the supporting input file has them.
 
 Checks before the file is written (the build stops if one fails): the wording file names exactly the 219 rows, in
 order; every reworded cell names a row and a column that exist; the "Status" and "Figure/Table" cells of the
@@ -78,6 +87,7 @@ BOUND = chr(0x2264) + " "
 SHEET = "S13 Table"
 SHEET2 = "Caption and footnote"
 NEW_COLUMNS = ["Class", "Status in revision", "Label", "Significance status", "Note", "Source file", "Source field"]
+PUBLIC_ONLY = ("Status", "Figure/Table")     # columns of the public table that the closed table does not hold
 # public column -> column of the closed table (None: formed in this script or read elsewhere)
 FROM_CLOSED = {"ID": "number", "Category": "category", "Test Type": "test_type", "n": "n", "Statistic": "statistic",
                "Value": "value", "Class": "class", "Status in revision": "status", "Label": "label",
@@ -104,8 +114,10 @@ def main():
         other_rows = list(csv.DictReader(fh))
     other = {}
     for r in other_rows:
-        if r["number"] not in numbers or r["column"] not in closed[0]:
+        if r["number"] not in numbers or (r["column"] not in closed[0] and r["column"] not in PUBLIC_ONLY):
             fail("s13_public_text_other_cells.csv names a row or column that does not exist: %r" % r)
+        if (r["number"], r["column"]) in other:
+            fail("s13_public_text_other_cells.csv names a cell twice: %r" % r)
         other[(r["number"], r["column"])] = r["text"]
 
     # ---- the submitted workbook ---------------------------------------------------------------------------------
@@ -132,6 +144,7 @@ def main():
     header = [new_corrected_header if h == corrected_header[0] else h for h in sub_header] + NEW_COLUMNS
     values = Values("S13 Table")
     table = []
+    from_wording = {column: 0 for column in PUBLIC_ONLY}
     for r in closed:
         number = r["number"]
         row_name = number
@@ -183,17 +196,21 @@ def main():
                            "row[number=%s].cells_passing and .cells" % number)
             else:
                 out["Raw p"] = EM_DASH
-        if number in submitted:
-            for column in ("Status", "Figure/Table"):
+        for column in PUBLIC_ONLY:
+            if (number, column) in other:
+                out[column] = other[(number, column)]
+                values.add(SHEET, row_name, column, out[column], rel(OTHER),
+                           "row[number=%s, column=%s].text" % (number, column))
+                from_wording[column] += 1
+            elif number in submitted:
                 out[column] = submitted[number][sub_cols[column]]
                 values.add(SHEET, row_name, column, out[column], rel(SUBMITTED),
                            "sheet %r, row with ID %s, column %r" % (sub_ws.title, number, column))
-        else:
-            for column in ("Status", "Figure/Table"):
-                out[column] = ""
-                values.add_empty(SHEET, row_name, column,
-                                 "the submitted table has no such row, and no stored result holds this cell for "
-                                 "a row added in revision")
+            else:
+                fail("%s: no cell for %r: the submitted table has no such row and the wording file holds none"
+                     % (number, column))
+            if not out[column]:
+                fail("%s: the cell %r is empty" % (number, column))
         table.append(out)
 
     # ---- the caption and the footnote -----------------------------------------------------------------------------
@@ -278,8 +295,10 @@ def main():
     print("descriptions reworded against the closed table: %d of %d; notes: %d; other cells reworded: %d"
           % (sum(1 for r in closed if public[r["number"]]["description"] != r["description"]), len(closed),
              sum(1 for r in closed if public[r["number"]]["note"]), len(other)))
-    print("Status and Figure/Table: filled from the submitted table for %d rows; empty for %d rows"
-          % (len(submitted), len(table) - len(submitted)))
+    print("Status and Figure/Table: %d rows of the submitted table; cells read from the wording file: %s; "
+          "empty cells in the two columns: %d"
+          % (len(submitted), ", ".join("%s %d" % kv for kv in from_wording.items()),
+             sum(1 for out in table for column in PUBLIC_ONLY if not out[column])))
     print("second sheet: title, caption and %d footnote items" % len(footnote))
     print("values recorded: %d; cells left empty and listed: %d" % (n_values, n_empty))
     print("wrote", rel(OUT))

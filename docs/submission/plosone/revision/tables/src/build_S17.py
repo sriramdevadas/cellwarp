@@ -1,4 +1,4 @@
-"""build_S17.py: S17 Table of the review copy (brief 10A, Part 3), new.
+"""build_S17.py: S17 Table of the review copy (brief 10A, Part 3; second pass, Part 2), new.
 
 The fifteen datasets of the pan-Census replication, one row each, in the order of the stored list. No analysis is
 run: every value is read from a stored result file.
@@ -9,12 +9,11 @@ Columns, as the caption of S17 Table in the supporting input file names them
   dataset_version_id           the same file: the version of the dataset whose file was read
   assay_of_cells_used          the same file, column assay_of_used_cells (assays with the number of cells used)
   cells_used                   the same file, column cells_used_in_corrected_run
-  prenatal_share_of_cells_used LEFT EMPTY AND LISTED. No result file stores this share for a dataset. The lookup
-                               stores the share for each species (l5a_pan_census_datasets.json,
-                               development_stage_of_used_cells_no_rule_reads_it) and, for each dataset, the
-                               development stages of the cells used with their counts (the csv, column
-                               development_stage_of_used_cells), which is written here as stored in the column
-                               development_stage_of_cells_used so that the reader has what the share rests on.
+  development_stage_of_cells_used  the same file, column development_stage_of_used_cells: the development
+                               stages of the cells used, with the number of cells at each, as stored.
+                               (The first build also had a column prenatal_share_of_cells_used, empty in every
+                               row because no result file stores that share for a single dataset. The second pass
+                               drops the column, and the caption now names the stages. Nothing else changes.)
   file_sha256                  analysis/redteam/revision/rv10_pan_census_rebuild.json, downloads[...].sha256: the
                                checksum of the file that the corrected run read (the dataset list itself holds no
                                checksum). file_bytes is the size stored beside it.
@@ -55,8 +54,7 @@ FROM_LIST = [
     ("cells_used", "cells_used_in_corrected_run"),
     ("development_stage_of_cells_used", "development_stage_of_used_cells"),
 ]
-COLUMNS = [c for c, _ in FROM_LIST[:9]] + ["prenatal_share_of_cells_used", "development_stage_of_cells_used",
-                                          "file_sha256", "file_bytes"]
+COLUMNS = [c for c, _ in FROM_LIST[:9]] + ["development_stage_of_cells_used", "file_sha256", "file_bytes"]
 
 
 def fail(message):
@@ -86,11 +84,6 @@ def main():
             row[column] = r[source_column]
             values.add("", name, column, r[source_column], L5A,
                        "row[dataset_id=%s].%s" % (r["dataset_id"], source_column))
-        row["prenatal_share_of_cells_used"] = ""
-        values.add_empty("", name, "prenatal_share_of_cells_used",
-                         "no result file stores the prenatal share of the cells used for a single dataset; "
-                         "l5a_pan_census_datasets.json stores it for each species, and the list stores the "
-                         "development stages of the cells used with their counts (written in the next column)")
         file_name = r["dataset_id"] + ".h5ad"
         hits = [k for k, d in enumerate(downloads) if d["path"].endswith("/" + file_name)]
         if len(hits) != 1:

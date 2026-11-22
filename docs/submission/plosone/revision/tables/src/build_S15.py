@@ -1,4 +1,4 @@
-"""build_S15.py: S15 Table of the review copy (brief 10A, Part 3), new.
+"""build_S15.py: S15 Table of the review copy (brief 10A, Part 3; second pass, Part 2), new.
 
 Agreement of per-type rankings between the primary pair and four further atlas pairs, for the Procrustes residual
 and five alignment-free measures: 24 rows (6 measures x 4 pairs). No analysis is run. Each correlation is read from
@@ -25,8 +25,10 @@ Where each cell comes from
   fisher_ci95_*            the Fisher 95% interval stored beside the correlation (for CellHint under the Procrustes
                            residual: v8_matched_n_reruns.json, rows 'CellHint (Level 0, deposited)')
   bootstrap_ci95_*         the percentile bootstrap interval stored beside the correlation. No result file stores
-                           one for the four Procrustes-residual correlations: those eight cells are left empty
-                           and listed.
+                           one for the four Procrustes-residual correlations: those eight cells hold '-', the dash
+                           this table uses for a cell with no value (second pass: amendment 1 of the brief 10A
+                           block of PLAN.md, rule 3; the first build left them empty). The caption says which
+                           measures have a bootstrap interval.
   raw_p, bonferroni_p      the closed inventory, columns raw_p and corrected_p of the row in s13_entry
   adjusted_rho             gene-standardized measure only: rv18_pan_census_adjusted_genestd.json (gate.pairs.<pair>.
                            adjusted; pan-Census: pan_census.reading_A_v3_covariates_as_they_are.adjusted). Its
@@ -94,13 +96,13 @@ def f3(value):
     return "%.3f" % value
 
 
-def main():
-    main_in = P.parse_main(REVISION / "inputs" / "MAIN_TEXT_PROPOSED.md")
-    supp = P.parse_supporting(REVISION / "inputs" / "SUPPORTING_TEXT_PROPOSED.md")
-    table1 = [e["table"] for e in main_in["entries"] if e["kind"] == "after" and "table" in e][0]
-    pairs = [{"label": r[0], "arm": r[1], "types": int(r[2])} for r in table1["rows"]]
-    if len(pairs) != 4:
-        fail("Table 1 of the main input file does not hold four pairs")
+def measure_labels(supp):
+    """The names of the six measures as the paper writes them: {stored key: name}, in the order of MEASURES.
+
+    They are read from the sentence of section 16 of S1 Text in the supporting input file that lists the
+    correlations. build_S16.py takes the names from this function (second pass of brief 10A), so that the two
+    tables name a measure alike.
+    """
     section = [s for s in supp["new_sections"] if "Alternative per-type measures" in s["title"]]
     if len(section) != 1:
         fail("the section of S1 Text on the alternative measures was not found once")
@@ -115,6 +117,18 @@ def main():
         labels.append(found.group(1))
     if len(labels) != len(MEASURES):
         fail("the sentence names %d measures, this script holds %d" % (len(labels), len(MEASURES)))
+    return dict(zip([key for key, _ in MEASURES], labels))
+
+
+def main():
+    main_in = P.parse_main(REVISION / "inputs" / "MAIN_TEXT_PROPOSED.md")
+    supp = P.parse_supporting(REVISION / "inputs" / "SUPPORTING_TEXT_PROPOSED.md")
+    table1 = [e["table"] for e in main_in["entries"] if e["kind"] == "after" and "table" in e][0]
+    pairs = [{"label": r[0], "arm": r[1], "types": int(r[2])} for r in table1["rows"]]
+    if len(pairs) != 4:
+        fail("Table 1 of the main input file does not hold four pairs")
+    names = measure_labels(supp)
+    labels = [names[key] for key, _ in MEASURES]
 
     closed = {r["number"]: r for r in csv_rows(CLOSED)}
     sens = [r for r in csv_rows(SENS) if r["level"] == "0_unharmonized" and r["seed"] == "42"]
@@ -123,6 +137,7 @@ def main():
 
     values = Values("S15 Table")
     rows = []
+    no_bootstrap = []
     for (key, numbers), label in zip(MEASURES, labels):
         for position, (pair, number) in enumerate(zip(pairs, numbers)):
             name = "%s, %s" % (label, pair["label"])
@@ -183,12 +198,11 @@ def main():
             put("fisher_ci95_high", f3(ci[1]), ci_source, ci_field + "[1]", source_value=ci[1],
                 rule="written with three decimals")
             if boot is None:
+                # no result file stores a bootstrap interval for the correlation of the ranking by Procrustes
+                # residual: the two cells keep the dash of a cell with no value (rule 3 of the amendment)
+                no_bootstrap.append(name)
                 for column in ("bootstrap_ci95_low", "bootstrap_ci95_high"):
-                    row[column] = ""
-                    values.add_empty("", name, column,
-                                     "no result file stores a bootstrap interval for the correlation of the "
-                                     "ranking by Procrustes residual on this pair (the per-type vectors are "
-                                     "stored; no analysis is run in this brief)")
+                    row[column] = NA
             else:
                 put("bootstrap_ci95_low", f3(boot[0]), block_source, boot_field + "[0]", source_value=boot[0],
                     rule="written with three decimals")
@@ -230,6 +244,10 @@ def main():
     print("rows: %d (%d measures x %d pairs); columns: %d" % (len(rows), len(MEASURES), len(pairs), len(COLUMNS)))
     print("checks: every correlation and n equals its inventory row; n equals the 'Types' cell of Table 1")
     print("values recorded: %d; cells left empty and listed: %d" % (n_values, n_empty))
+    print("rows with no stored bootstrap interval, whose two cells hold %r: %d (%s)"
+          % (NA, len(no_bootstrap), "; ".join(no_bootstrap)))
+    if any(r[c] == "" for r in rows for c in COLUMNS):
+        fail("a cell is empty")
     for r in rows:
         print("  %-40s %-11s %-6s %2s  %7s [%7s, %7s]  boot [%7s, %7s]  p %-12s corr %-12s adj %-6s %s %s" % (
             r["measure"], r["atlas_pair"], r["arm_replaced"], r["n_types"], r["rho"], r["fisher_ci95_low"],

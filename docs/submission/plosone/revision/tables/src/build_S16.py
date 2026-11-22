@@ -1,4 +1,4 @@
-"""build_S16.py: S16 Table of the review copy (brief 10A, Part 3), new.
+"""build_S16.py: S16 Table of the review copy (brief 10A, Part 3; second pass, Part 2), new.
 
 Concordance of per-type rankings between species pairs in two harmonized, within-protocol atlases. No analysis is
 run: every value is read from a stored result file.
@@ -28,7 +28,12 @@ Columns
   pairing                         the two species pairs compared, as stored; or 'median over the pairings'
   shared_species                  the species that the two pairs share, as stored; '-' where there is none
   n_types                         types common to the pairs
-  measure                         the stored name of the measure
+  measure                         the name of the measure as S15 Table writes it, taken from where build_S15.py
+                                  holds the six names (measure_labels: read from the sentence of section 16 of
+                                  S1 Text in the supporting input file). Second pass of brief 10A: the first build
+                                  wrote the stored name here (procrustes_residual, pearson_dist, spearman_dist,
+                                  euclidean, pearson_dist_genestd, pearson_dist_specificity). Rows, their order
+                                  and every number are as in the first build.
   rho, fisher_ci95_*, bootstrap_ci95_*             Spearman correlation of the two pairs' per-type values
   adjusted_rho, adjusted_fisher_ci95_*, adjusted_bootstrap_ci95_*   after rank-residualization on the two
                                   distinctiveness norms and the smaller cell count
@@ -58,6 +63,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "text" / "src"))
 import proposed_inputs as P                                    # the parser of the two input files
+from build_S15 import measure_labels                           # the names of the six measures, as S15 Table has them
 from common import REVISION, TABLES, Values, csv_rows, jget, rel
 
 RV7 = "analysis/redteam/revision/rv7_bg_harmonized_concordance.json"
@@ -101,10 +107,14 @@ def main():
                if p.startswith("S16 Table.")]
     if len(caption) != 1:
         fail("the caption of S16 Table was not found once in the supporting input file")
-    atlas_labels = re.findall(r"(?:^|\. )([A-Z][a-z]+(?: [a-z]+)?): ", caption[0])
+    # the second issue of the caption sets a parenthesis between the second label and its colon
+    atlas_labels = re.findall(r"(?:^|\. )([A-Z][a-z]+(?: [a-z]+)?)(?: \([^)]*\))?: ", caption[0])
     if len(atlas_labels) != 2:
         fail("the caption of S16 Table does not name two atlases before a colon: %r" % atlas_labels)
     bg_label, cortex_label = atlas_labels
+    labels = measure_labels(supp)
+    if sorted(labels) != sorted(MEASURES):
+        fail("build_S15.py does not hold a name for each of the six measures: %r" % sorted(labels))
     closed = {r["number"]: r for r in csv_rows(CLOSED)}
 
     values = Values("S16 Table")
@@ -117,9 +127,10 @@ def main():
         pairing = " vs ".join(pairs)
         written = {}
         for measure in MEASURES:
-            name = "%s, %s, %s, %s" % (atlas, design, pairing, measure)
+            name = "%s, %s, %s, %s" % (atlas, design, pairing, labels[measure])
             row = {c: NA for c in COLUMNS}
-            row.update(atlas=atlas, design=design, pairing=pairing, shared_species=shared or NA, measure=measure)
+            row.update(atlas=atlas, design=design, pairing=pairing, shared_species=shared or NA,
+                       measure=labels[measure])
 
             def put(column, value, source, field, **more):
                 row[column] = value
@@ -169,10 +180,10 @@ def main():
 
     def median_rows(atlas, design, shared, per_pairing, source_g2, sel_g2, source_c3, sel_c3):
         for measure in MEASURES:
-            name = "%s, %s, %s, %s" % (atlas, design, MEDIAN_LABEL, measure)
+            name = "%s, %s, %s, %s" % (atlas, design, MEDIAN_LABEL, labels[measure])
             row = {c: NA for c in COLUMNS}
             row.update(atlas=atlas, design=design, pairing=MEDIAN_LABEL, shared_species=shared or NA,
-                       measure=measure)
+                       measure=labels[measure])
             med, med_field = jget(source_g2, sel_g2 + [measure])
             adj, adj_field = jget(source_c3, sel_c3 + [measure, "adjusted"])
             if abs(jget(source_c3, sel_c3 + [measure, "unadjusted"])[0] - med) > 1e-12:
@@ -233,7 +244,8 @@ def main():
           % (len(rows), len(COLUMNS), bg_label, cortex_label))
     print("values recorded: %d; cells left empty and listed: %d" % (n_values, n_empty))
     for r in rows:
-        if r["pairing"] == MEDIAN_LABEL or r["measure"] in ("procrustes_residual", "pearson_dist_genestd"):
+        if r["pairing"] == MEDIAN_LABEL or r["measure"] in (labels["procrustes_residual"],
+                                                            labels["pearson_dist_genestd"]):
             print("  %-13s %-22s %-34s %-9s %2s %-24s %7s adj %7s  p %-11s %-11s %s %s" % (
                 r["atlas"], r["design"], r["pairing"], r["shared_species"], r["n_types"], r["measure"], r["rho"],
                 r["adjusted_rho"], r["raw_p"], r["bonferroni_p"], r["s13_entry"], r["s13_entry_adjusted"]))
