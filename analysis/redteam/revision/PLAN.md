@@ -832,3 +832,47 @@ A label that states something about several values ("all p < 10^-4") is computed
 and the build stops if the statement is false.
 Fig 3: a bar is hatched when its row in s13_inventory_closed.csv has the status "significant
 before correction only". Hatching no longer marks a failed replication.
+
+2026-11-22. Brief 9, amendment 1. Written by the adviser after RESULTS_brief9.md, LOOKUPS_brief9.md and the notes had been read in full and every revised figure had been looked at.
+
+## Brief 9, amendment 1 (2026-11-22): the marker list, its release, one more repeat and the figure changes
+
+Written by the adviser after reading RESULTS_brief9.md, LOOKUPS_brief9.md and the notes in full, and after
+looking at every revised figure.
+
+Rulings on the lookups.
+1. L9(c). The raw file has 467 cell names, 158 tissues without "Undefined" and 13,605 markers, all human.
+   These are the counts of the first CellMarker release. By the rule fixed in brief 9 the paper cites Zhang et
+   al. 2019, names http://xteam.xbio.top/CellMarker/ and the download date of 16 March 2026, and does not say
+   "2.0".
+2. L9(b). T49 takes +0.058 and T50 +0.429, in the inventory and in S1 Text. No p changes.
+3. L9(a). The submitted scripts match a whole cell of the list, so 256 of its genes entered where 612 are
+   named. This is a defect of the join and it is corrected: T217, T34 and T35 are run again with the list split
+   (RV24, RV25). Each row keeps its number and the family stays 175.
+
+RV24 (T217). The submitted script through the mirrored code path of RV22, with one further change: each
+gene_symbol value is split by the rule of lookup L9(a) (brackets removed, split on commas, blanks trimmed)
+before it is matched. Everything else is as in RV22, including the null sets (ruling 3 of brief 9 stands).
+Gate. With the split switched off the run returns RV22's stored values for T217 exactly: 232 genes, the
+observed median, the null median and the count. If not, stop RV24.
+Stored: the number of marker genes with a defined C, how many of them are census genes, the size of the set
+once those are removed, its median percentile, the median and the 2.5th and 97.5th percentiles of the 50,000
+joint-null medians, the count and the script's p; and the same against the expression-matched null.
+Reading rule (fixed). The text gives the two medians. "Sit at the jointly matched background" stays if the
+set's median lies between the 2.5th and 97.5th percentiles of the joint-null medians. Below that range the text
+says "lie below". Above it the text says "lie above", and the sentence of S1 Text line 80 on annotation markers
+is reworded to say by how much. T217 takes the values of this run and the script's p, and its note keeps the
+submitted ones.
+
+RV25 (T34, T35). scripts/cellmarker_35type_rerun.py through a mirrored code path with the same split.
+Gate. With the split switched off the run returns the stored fold and p of both rows exactly. If not, stop
+RV25.
+Rule (fixed). The two rows take the fold and p of this run, and their notes keep the submitted ones. No
+sentence of the paper depends on either. A change of status after correction is reported.
+
+A third repeat. The corrected pan-Census run (RV10) may be repeated through its own script and seed to store
+its null draws for S2 Fig F, on the terms of the two repeats of brief 9: the observed distance, the null median
+and the p must equal the stored ones exactly.
+
+What the adviser knew when ruling: the counts of lookup L9(a) (765 entries after the split, 612 in the gene
+space, 73 of them census genes and 539 not), and nothing about the conservation scores of the added genes.
