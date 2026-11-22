@@ -908,3 +908,37 @@ b. The Data Availability statement held in the submission system is revised with
    section: the marker list is the first CellMarker release, the transcription-factor census gets
    an entry, the Andrews data are read through the Census, and pan-Census gets an entry of its own.
 c. The citation of the standardization summary in Methods becomes S8 Table.
+
+2026-11-22. Brief 10A, amendment 1. Written by the adviser after RESULTS_brief10a.md, TO_CONFIRM_brief10a.md and IMPLEMENTATION_NOTES_brief10a.md had been read in full, the three revised text files compared with his own assembled copy and every row of tables/src/s13_public_text.csv read.
+
+## Brief 10A, amendment 1 (2026-11-22): second issue of the input files
+
+No analysis is run and no result changes. The review copy is rebuilt from the second issue of
+MAIN_TEXT_PROPOSED.md and SUPPORTING_TEXT_PROPOSED.md, in which the adviser corrected the
+statements that TO_CONFIRM_brief10a.md and RESULTS_brief10a.md showed to be wrong or inexact.
+Nothing becomes canonical.
+
+Rules 1, 3, 4 and 5 of the brief 10A block stand. Rule 2 is amended in three places, each fixed
+here before the tables are rebuilt.
+1. S10 Table. The number of within-group relabelings of a row is the product of the factorials
+   of its group sizes. It is written for every row that shows group sizes, by exact integer
+   arithmetic from those sizes, and must equal the stored number, and its logarithm the stored
+   logarithm, wherever the result file stores one.
+2. S13 Table. For the 155 entries added in revision the cells Status and Figure/Table are
+   written by the adviser, in S13_PUBLIC_CHANGES.csv, with the other changes of public wording
+   that file lists. Status follows the Label of the closed table: "Post hoc" where the label is
+   post hoc, "Post hoc in part" for the two sweeps labelled so, a dash otherwise. No number of
+   the closed table changes.
+3. S15 Table. The bootstrap interval of the four correlations of the Procrustes residual is not
+   stored. Those eight cells carry the dash that the table uses for a cell with no value, and
+   the caption says which measures have a bootstrap interval.
+
+Proposed by the adviser on 22 November for the author's review; the review copy is built with
+them.
+d. The primate cortex series behind half of S16 Table (Jorstad et al. 2023; analysis/redteam/
+   gate2) is described in S1 Text section 20 and named in Methods and in both availability
+   statements. The submitted paper cites its publication and did not use its data.
+e. The sentence on detection power in Methods and the caption of S1 Fig, panel C, name the
+   signal at which the stored power curve holds the rate.
+f. The Data Availability statement names the two Enrichr libraries that supplied the
+   niche-adaptation gene sets and the MSigDB set that supplied the housekeeping genes.
