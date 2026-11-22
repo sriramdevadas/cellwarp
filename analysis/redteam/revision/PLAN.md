@@ -788,3 +788,47 @@ counts from this run.
 Reading rules (unchanged). The text attaches no status word to T95. The sensitivity statement of
 amendment 3 stands, with the closed family in place of 174 and the widest reading recomputed.
 Guard. If the family exceeds 400, stop and report before anything else.
+
+2026-11-22. Brief 9. Written by the adviser after RESULTS_brief8_closing.md, its notes and its lookup, the closed table and the list of stale values had been read in full, and before any lookup or figure below existed.
+
+## Brief 9 (2026-11-22): rulings after the closing pass, three lookups and the figure rebuild
+
+Rulings after the closing pass. The adviser had read RESULTS_brief8_closing.md, its notes and its
+lookup in full. Sriram agreed ruling 3 on 22 November.
+1. Reading the per-donor aggregates in place from the other clone was within ground rule 4 of the
+   closing brief. RV23 and T222 stand.
+2. The record of the August result files (rv22_rv23_earlier_runs) is accepted as an output. "No
+   stored run" was true of the repository only. No ruling changes.
+3. No null is drawn for each set in the census and marker comparisons. T216, T217 and T220 keep the
+   p of the submitted script, with the note that its null sets are those drawn for the 73
+   regulators. The revised text keeps the three statements, gives both medians and says which
+   background sets the comparisons use.
+4. The S13 footnote gives 330 as the widest reading and names T95 as the one row whose status
+   differs there.
+5. Sign convention. A correlation with the per-type Procrustes residual is given against the
+   residual itself, as was done for T60 and T61. T49 takes +0.058. T50 is checked by lookup L9(b)
+   and takes the sign it has against the residual itself. No p changes.
+6. T223 keeps two cells.
+
+Lookups (rules fixed before they are made).
+L9(a) Marker list and gene space. Counts only; no enrichment and no null is computed. If the
+   gene_symbol values of the marker list include entries that are not single gene symbols, the
+   lookup reports how many further genes of the gene space a split of those entries would give.
+   The adviser then rules whether T217, T34 and T35 are run again, with a reading rule fixed first.
+L9(c) Which release of CellMarker the marker list comes from. The paper cites the release whose
+   published counts the raw downloaded file fits, and names the address that the record of the
+   download shows. Published counts: first release (Zhang et al. 2019), 13,605 human markers in
+   467 human cell types and 158 human tissues; CellMarker 2.0 (Hu et al. 2023), 83,361 entries,
+   2,578 cell types and 656 tissues over human and mouse. If the raw file cannot be read, or its
+   counts fit neither, the paper names the address and the download date and says that the release
+   was not recorded.
+
+Figures. No analysis is run. Two stored runs may be repeated, each through its own code path and
+seed, only to store an array that a figure needs: the null draws of RV11 (Fig 1D) and the
+per-replicate values of the simulation sweep (Fig 4C). Each repeat must return its stored values
+exactly. If it does not, the panel is not built and the difference is reported.
+Every number that a figure draws or prints is read from a result file when the figure is built.
+A label that states something about several values ("all p < 10^-4") is computed from those values,
+and the build stops if the statement is false.
+Fig 3: a bar is hatched when its row in s13_inventory_closed.csv has the status "significant
+before correction only". Hatching no longer marks a failed replication.
