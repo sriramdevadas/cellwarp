@@ -1,0 +1,83 @@
+SOURCE  /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/revision/text/manuscript_combined.txt
+  md5 of the source (no pin checked)  7a46449c54f640a4995ce5ee85d3e98e
+  structure file                      manuscript_structure.json (describes this md5)
+  section banners                     9: TITLE, Abstract, Introduction, Results, Discussion, Materials and methods, Acknowledgments, References, Supporting information
+  content lines                       194
+    body                              67
+    caption                           30
+    h2                                16
+    legend                            30
+    reference                         36
+    table_legend                      1
+    table_marker                      2
+    table_row                         5
+    table_title                       1
+    title                             6
+  figure / SI captions / tables       5 / 25 / 1
+  references                          36
+  Methods sub-headings added          'Analyses added after submission'
+  species names italicized            Homo sapiens x1 (submitted text: 1), Macaca mulatta x3 (submitted text: 3), Macaca nemestrina x1 (submitted text: 1), Microcebus murinus x1 (submitted text: 1)
+
+OUTPUT  /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/revision/review/CellWarp_PLOSONE_manuscript_revised.docx
+  bytes                               82678
+  font                                Times New Roman 12pt, single column, 2 line spacing
+  heading styles (pt, bold)           level 1: 18, True; level 2: 16, True; level 3: 14, True
+  paragraphs, all / content           165 / 157
+  Heading 1 / Heading 2 / Heading 3   8 / 16 / 0
+  tables, rows x columns              5 x 6; 30 cells, the header row bold
+  title page                          Conserved geometry of cell-type identity across mammals, and a limit on ranking cell types by Procrustes residual | Short title: Conserved cell-type geometry across mammals and the limits of Procrustes residual rankings | Sriram Devadas1* | 1 Independent Researcher, Acton, Massachusetts, United States of America | * Corresponding author | E-mail: sriram@sriramdevadas.com (SD)
+  title-page superscripts beyond the map  '*'
+
+ROUND TRIP
+  source lines joined bare            132333 characters (table rows and markers apart)
+  caption boundaries taking ' '       30
+  joined characters                   132363
+  joined words                        20034
+  character-identical                 True
+  joined incl. Heading 1 paragraphs   132468
+
+CODE POINTS in the extracted text (paragraphs and table cells)
+  U+00B2 in the source / as superscript  1 / 1
+  U+00B9 in the source / as superscript  5 / 5
+  U+1D40 in the source / as superscript  5 / 5
+  U+2074 in the source / as superscript  35 / 35
+  U+2075 in the source / as superscript  2 / 2
+  U+2076 in the source / as superscript  9 / 9
+  U+2078 in the source / as superscript  1 / 1
+  U+2079 in the source / as superscript  1 / 1
+  U+207B in the source / as superscript  45 / 45
+  U+2212 minus, literal and substituted  84
+  U+00D7 literal                       11
+  U+00F3 literal                       1
+  U+00F6 literal                       1
+  U+0107 literal                       1
+  U+03A3 literal                       1
+  U+03B1 literal                       1
+  U+03C1 literal                       54
+  U+2013 literal                       87
+  U+2016 literal                       2
+  U+2032 literal                       1
+  U+2192 literal                       8
+  U+2208 literal                       5
+  U+221A literal                       2
+  U+2248 literal                       9
+  U+2264 literal                       5
+  U+2265 literal                       3
+  U+2014 em dash (the guard)           0
+  ASCII T, content paragraphs         425
+  ASCII T, incl. Heading 1            425
+
+XML  word/document.xml
+  w:sectPr children                   footerReference pgSz pgMar lnNumType cols docGrid
+  lnNumType / cols / docGrid index    3 / 4 / 5
+  lnNumType countBy / restart         1 / continuous
+  columns                             1
+  paragraphs at w:line=480 auto       195 (table cells included)
+  PAGE field in footer                yes
+  w:vertAlign superscript elements    57, carrying 105 characters
+  bold runs, total / Fig / S / Table  38 / 5 / 25 / 1
+  italic runs                         6  Macaca mulatta, Macaca nemestrina, Macaca mulatta, Microcebus murinus, Macaca mulatta, Homo sapiens
+  package parts                       17
+  thumbnail parts / relationships     0 / 0
+
+OK  /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/revision/review/CellWarp_PLOSONE_manuscript_revised.docx
