@@ -1,0 +1,15 @@
+number,column,text,closed_tokens_replaced
+T185,test_type,Descriptive (check of data recovery),
+T176,statistic,unplanted A-vs-B obs/null (median over splits) per split family; per-type difference in tissue composition between halves (sum of absolute differences); excess (0.52 - floor)/(1 - floor),
+T210,statistic,"First reading: Spearman rho of the six-metric recovery profile against Tabula Sapiens per plant model, with the direction-change row replaced by the displacement-calibrated values; second reading: median recovery rho of spearman_dist on the primary model and, where it counts, on the secondary model",
+T210,value,"First reading: HMBA: random direction=0.943; identity axis=0.886; direction change=1.000; Jorstad: random direction=0.943; identity axis=0.886; direction change=0.943; direction change before calibration: HMBA=0.257; Jorstad=-0.314; second reading: spearman_dist recovery, primary / secondary model: HMBA=0.819 / 0.887 (secondary informational; fraction 0.110); Jorstad=0.929 / 0.688 (secondary counts; fraction 0.229); TS (reported only)=0.906 / 0.781 (fraction 0.299)",C1a|C1b|part 1
+T108,label,post hoc in part: K = 17 to 20 were added after submission; K = 1 to 16 are the deposited runs,
+T109,label,"post hoc in part: K = 5, 8, 10 and 15 are the deposited runs; the other 16 values of K were added after submission",
+T51,status,unchanged,
+T52,status,unchanged,
+T208,category,Post-submission test,
+T209,category,Post-submission test,
+T210,category,Post-submission test,
+T211,category,Post-submission test,
+T212,category,Post-submission test,
+T213,category,Post-submission test,

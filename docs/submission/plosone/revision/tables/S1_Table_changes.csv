@@ -1,0 +1,26 @@
+sheet,cell,row,column,old,new,source_file,source_field
+Cross-Atlas Ranking,F2,stromal cell,PanCensus_rank,19,20,analysis/redteam/revision/rv13_precision_vs_shift_corrected.json,columns_replaced.Pan_Census.per_type[stromal cell].replication_rank_corrected
+Cross-Atlas Ranking,F9,neutrophil,PanCensus_rank,2,3,analysis/redteam/revision/rv13_precision_vs_shift_corrected.json,columns_replaced.Pan_Census.per_type[neutrophil].replication_rank_corrected
+Cross-Atlas Ranking,F11,myeloid leukocyte,PanCensus_rank,7,4,analysis/redteam/revision/rv13_precision_vs_shift_corrected.json,columns_replaced.Pan_Census.per_type[myeloid leukocyte].replication_rank_corrected
+Cross-Atlas Ranking,F13,plasma cell,PanCensus_rank,8,10,analysis/redteam/revision/rv13_precision_vs_shift_corrected.json,columns_replaced.Pan_Census.per_type[plasma cell].replication_rank_corrected
+Cross-Atlas Ranking,F14,mesenchymal stem cell,PanCensus_rank,14,16,analysis/redteam/revision/rv13_precision_vs_shift_corrected.json,columns_replaced.Pan_Census.per_type[mesenchymal stem cell].replication_rank_corrected
+Cross-Atlas Ranking,F15,"CD4-positive, alpha-beta T cell",PanCensus_rank,9,8,analysis/redteam/revision/rv13_precision_vs_shift_corrected.json,"columns_replaced.Pan_Census.per_type[CD4-positive, alpha-beta T cell].replication_rank_corrected"
+Cross-Atlas Ranking,F17,macrophage,PanCensus_rank,20,19,analysis/redteam/revision/rv13_precision_vs_shift_corrected.json,columns_replaced.Pan_Census.per_type[macrophage].replication_rank_corrected
+Cross-Atlas Ranking,F18,B cell,PanCensus_rank,12,17,analysis/redteam/revision/rv13_precision_vs_shift_corrected.json,columns_replaced.Pan_Census.per_type[B cell].replication_rank_corrected
+Cross-Atlas Ranking,F24,natural killer cell,PanCensus_rank,16,12,analysis/redteam/revision/rv13_precision_vs_shift_corrected.json,columns_replaced.Pan_Census.per_type[natural killer cell].replication_rank_corrected
+Cross-Atlas Ranking,F26,mature NK T cell,PanCensus_rank,4,2,analysis/redteam/revision/rv13_precision_vs_shift_corrected.json,columns_replaced.Pan_Census.per_type[mature NK T cell].replication_rank_corrected
+Cross-Atlas Ranking,F29,fibroblast,PanCensus_rank,15,14,analysis/redteam/revision/rv13_precision_vs_shift_corrected.json,columns_replaced.Pan_Census.per_type[fibroblast].replication_rank_corrected
+Cross-Atlas Ranking,F31,pancreatic ductal cell,PanCensus_rank,3,5,analysis/redteam/revision/rv13_precision_vs_shift_corrected.json,columns_replaced.Pan_Census.per_type[pancreatic ductal cell].replication_rank_corrected
+Cross-Atlas Ranking,F33,hepatocyte,PanCensus_rank,5,9,analysis/redteam/revision/rv13_precision_vs_shift_corrected.json,columns_replaced.Pan_Census.per_type[hepatocyte].replication_rank_corrected
+Cross-Atlas Ranking,F34,endothelial cell,PanCensus_rank,17,15,analysis/redteam/revision/rv13_precision_vs_shift_corrected.json,columns_replaced.Pan_Census.per_type[endothelial cell].replication_rank_corrected
+Cross-Atlas Ranking,F36,"CD8-positive, alpha-beta T cell",PanCensus_rank,10,7,analysis/redteam/revision/rv13_precision_vs_shift_corrected.json,"columns_replaced.Pan_Census.per_type[CD8-positive, alpha-beta T cell].replication_rank_corrected"
+Cross-Atlas Ranking,H9,neutrophil,Mouse_lemur_rank,5,3,analysis/redteam/revision/rv13_precision_vs_shift_corrected.json,columns_replaced.Mouse_lemur.per_type[neutrophil].replication_rank_corrected
+Cross-Atlas Ranking,H13,plasma cell,Mouse_lemur_rank,14,8,analysis/redteam/revision/rv13_precision_vs_shift_corrected.json,columns_replaced.Mouse_lemur.per_type[plasma cell].replication_rank_corrected
+Cross-Atlas Ranking,H15,"CD4-positive, alpha-beta T cell",Mouse_lemur_rank,8,9,analysis/redteam/revision/rv13_precision_vs_shift_corrected.json,"columns_replaced.Mouse_lemur.per_type[CD4-positive, alpha-beta T cell].replication_rank_corrected"
+Cross-Atlas Ranking,H17,macrophage,Mouse_lemur_rank,12,14,analysis/redteam/revision/rv13_precision_vs_shift_corrected.json,columns_replaced.Mouse_lemur.per_type[macrophage].replication_rank_corrected
+Cross-Atlas Ranking,H18,B cell,Mouse_lemur_rank,4,7,analysis/redteam/revision/rv13_precision_vs_shift_corrected.json,columns_replaced.Mouse_lemur.per_type[B cell].replication_rank_corrected
+Cross-Atlas Ranking,H21,enterocyte of epithelium of large intestine,Mouse_lemur_rank,9,5,analysis/redteam/revision/rv13_precision_vs_shift_corrected.json,columns_replaced.Mouse_lemur.per_type[enterocyte of epithelium of large intestine].replication_rank_corrected
+Cross-Atlas Ranking,H23,monocyte,Mouse_lemur_rank,3,4,analysis/redteam/revision/rv13_precision_vs_shift_corrected.json,columns_replaced.Mouse_lemur.per_type[monocyte].replication_rank_corrected
+Cross-Atlas Ranking,H24,natural killer cell,Mouse_lemur_rank,7,10,analysis/redteam/revision/rv13_precision_vs_shift_corrected.json,columns_replaced.Mouse_lemur.per_type[natural killer cell].replication_rank_corrected
+Cross-Atlas Ranking,H26,mature NK T cell,Mouse_lemur_rank,10,12,analysis/redteam/revision/rv13_precision_vs_shift_corrected.json,columns_replaced.Mouse_lemur.per_type[mature NK T cell].replication_rank_corrected
+Three-Species Summary,E4,Human-mouse lemur,obs_null_ratio,0.346,0.344,analysis/redteam/revision/rv11_mouse_lemur_rebuild.json,corrected.obs_null_ratio

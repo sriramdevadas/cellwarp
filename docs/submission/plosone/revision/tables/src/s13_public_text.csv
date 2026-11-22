@@ -1,0 +1,220 @@
+number,description,note
+T01,"Primary Procrustes coherence (human-mouse, 35 types, 1M perms)",
+T02,Lineage-stratified permutation (within-block labels),
+T03,"Bootstrap stability (100 iter, 50% subsample)",Each cell is one bootstrap iteration (a 50% subsample) with its own permutation test. None is a family row.
+T04,LOOCV predictive stability (35 folds),"Each cell is one leave-one-out fold, passing when its prediction error is below that of the null. None is a family row."
+T05,Independent PCA sensitivity (1M perms),
+T06,Independent vs joint PCA ranking correlation,
+T07,Mantel test — pairwise distance conservation (Pearson),"The submitted table printed this p as '< 0.001'. The stored permutation p is shown: the floor of 10,000 permutations, a bound."
+T08,Mantel test — pairwise distance conservation (Spearman),"The submitted table printed this p as '< 0.001'. The stored permutation p is shown: the floor of 10,000 permutations, a bound."
+T09,Donor-split within-species Procrustes (median of 100 splits),"Each cell is one random donor split of the within-species comparison with its own permutation test, passing at p < 0.01. None is a family row."
+T10,Donor-split cross-species matched Procrustes (median of 100 splits),"Each cell is one random donor split of the cross-species comparison on the matched types with its own permutation test, passing at p < 0.01. None is a family row."
+T11,Donor-split delta (cross-species minus within-species),"No p-value: the row reports a resampling interval over 100 donor splits, with the difference positive in 100 of 100."
+T12,Human–macaque Procrustes coherence (12 types),
+T13,Human-mouse lemur Procrustes coherence (15 types),Submitted value 0.346. Rebuilt from raw counts: the submitted run read a matrix that does not hold counts.
+T14,Macaque no-immune sensitivity (7 non-immune types),
+T15,Macaque ranking correlation,
+T16,Human-vs-human within-species control (6 types),"Submitted p 0.0088, from 10,000 random relabelings; the value is unchanged. The p is now exact, from all 720 relabelings of the six types."
+T17,Human-vs-mouse matched-scale control (6 types),"Submitted p 0.0035, from 10,000 random relabelings; the value is unchanged. The p is now exact, from all 720 relabelings of the six types."
+T18,Within-species 24 tissue-pair controls,Each cell is one within-species tissue pair with its own permutation test. None is a family row.
+T19,Sun2023 replication (15 types),
+T20,PanSci replication (16 types),
+T21,CellHint replication (15 types),
+T22,Pan-Census replication (22 types),Submitted value 0.811. Rebuilt from raw counts on the same cells.
+T23,Andrews liver replication (6 types),"Submitted as a non-replication: obs/null 0.797, p = 0.116. Corrected by selecting the cells by identifier, with an exact p from all 720 relabelings of the six types."
+T24,MCA × HCA replication (17 types),"Submitted as a non-replication: obs/null 1.003, p = 0.542. Corrected by selecting the human cells by identifier."
+T25,Sun2023 ranking correlation,Submitted value +0.146 (p = 0.603). Recomputed on the cell types shared with the primary: the primary pair is fitted again on the 15 shared types.
+T26,PanSci ranking correlation,Submitted value +0.194 (p = 0.471). Recomputed on the cell types shared with the primary: the primary pair is fitted again on the 16 shared types.
+T27,CellHint ranking correlation (matched 15-type baseline),
+T28,Pan-Census ranking correlation,"Submitted value −0.05 (p = 0.817). Recomputed on the cell types shared with the primary, with the pan-Census values rebuilt from raw counts."
+T30,"Layer 2 (ellipsoid orientation, post-rotation) significance",
+T31,Layer 1 vs Layer 2 per-type independence,
+T32,Eigenvalue profile similarity permutation,
+T33,Eigenvalue conservation vs Procrustes residual (post-hoc),
+T34,"Overall 500-gene identity-set CellMarker enrichment (primary 16,959-gene background)","Submitted fold 4.49 (p = 2.1e-13). The marker list is now split into its gene symbols: 619 marker genes enter, where the submitted match of whole list entries found 257."
+T35,Overall 500-gene identity-set CellMarker enrichment (expression-matched background),"Submitted fold 3.32 (p = 1.15e-12). The marker list is now split into its gene symbols: 130 marker genes enter the expression-matched background, where the submitted match of whole list entries found 56."
+T36,Cell count vs Procrustes residual,
+T37,"Cell count vs Procrustes residual (partial, lineage control)",
+T38,L1000 ranking preservation,
+T39,L1000 vs random baseline,
+T40,Progenitor/stem cell status vs Procrustes residual,
+T41,Progenitor status (10x-only restriction),
+T42,Null 1: Housekeeping gene ratio,
+T43,Null 2: TF network complexity,
+T44,Null 3: Niche adaptation gene sets (0/6 sig),"Six sub-tests, one per gene set (p = 0.045 to 1.0); the smallest p is shown. None is significant after false-discovery correction, which is taken over the nine gene sets of that analysis."
+T45,Null 4: Within-type expression variance,
+T46,Null 5: Inter-donor expression variance,
+T47,Null 6: Expression-level confounds,"Eleven sub-tests, every |ρ| below 0.21 and every p above 0.2. The smallest p is shown."
+T48,Null 7: PPI network centrality (best of 27),The best of 27 combinations of metric and threshold is shown. Its false-discovery q is 0.756.
+T49,Null 8: Promoter phastCons conservation,"Submitted value −0.058. The sign is now given against the residual itself; the submitted value was the correlation with minus the residual, and the p is the same."
+T50,Null 9: H3K27ac enhancer conservation,"Submitted value −0.429. The sign is now given against the residual itself; the submitted value was the correlation with minus the residual, and the p is the same."
+T51,Null 10: Drug target conservation,Performed and no longer reported in the paper: the inputs of this test cannot be reconstructed from the deposit. The row remains counted in the family.
+T52,Drug target exploratory (negative trend),Performed and no longer reported in the paper: the inputs of this test cannot be reconstructed from the deposit. The row remains counted in the family.
+T53,SAMap vs CellWarp Procrustes residual correlation,
+T58,CellHint tissue count vs rank reversal magnitude,
+T59,Bootstrap CI width vs cross-atlas rank shift,"Submitted value −0.41 (p = 0.073). Recomputed on the cell types shared with the primary, with the pan-Census and mouse lemur values rebuilt from raw counts."
+T60,Mouse Smart-seq2 fraction vs Procrustes residual,"Submitted value −0.042. The sign is now given against the residual itself; the submitted value was the correlation with rank position (rank 1 = largest residual), and the p is the same."
+T61,Human Smart-seq2 fraction vs Procrustes residual,"Submitted value +0.083. The sign is now given against the residual itself; the submitted value was the correlation with rank position (rank 1 = largest residual), and the p is the same."
+T62,10x-only vs full ranking correlation,
+T63,FPR calibration (α = 0.05),
+T64,Ranking recovery ceiling (calibrated signal),
+T65,Test-retest stability,
+T66,"Layer 2 PanSci replication (Krzanowski S, k=5, post-rotation)",
+T67,Marker-similarity-stratified null (Ward K = 15),
+T68,Per-type residual vs marker-distinctness,
+T69,"Layer 2 PanSci replication (Krzanowski S, k=5, pre-rotation)",
+T70,"Marker-similarity-stratified null, correlation-linkage partition at K = 15",
+T71,"Layer 2 on the primary pair: mean S before the centroid-optimal rotation, k = 1, against its label-shuffle null",
+T72,"Layer 2 on the primary pair: mean S before the centroid-optimal rotation, k = 3, against its label-shuffle null",
+T73,"Layer 2 on the primary pair: mean S before the centroid-optimal rotation, k = 5, against its label-shuffle null",
+T74,"Layer 2 on the primary pair: mean S after the centroid-optimal rotation, k = 1, against its label-shuffle null",
+T75,"Layer 2 on the primary pair: mean S after the centroid-optimal rotation, k = 3, against its label-shuffle null",
+T76,"Layer 2 on the primary pair after excluding ribosomal-protein genes: mean S before rotation, k = 1",
+T77,"Layer 2 on the primary pair after excluding ribosomal-protein genes: mean S after rotation, k = 1",
+T78,"Layer 2 on the primary pair after excluding ribosomal-protein genes: mean S before rotation, k = 5",
+T79,"Layer 2 on the primary pair after excluding ribosomal-protein genes: mean S after rotation, k = 5",
+T80,"Layer 1 with nested labels dropped: the five parent labels dropped, 30 types","The submitted text printed 0.521, the ratio to the mean of the null. The value here is the ratio to the null median, as obs/null is defined."
+T81,"Layer 1 with nested labels dropped: the nine child labels dropped, 26 types","The submitted text printed 0.544, the ratio to the mean of the null. The value here is the ratio to the null median, as obs/null is defined."
+T82,Layer 1 after excluding ribosomal-protein genes (68 genes),
+T83,"Layer 1 after excluding ribosomal-protein and housekeeping genes (1,158 genes in all: the 68 ribosomal-protein genes of T82 and 1,090 further housekeeping genes)",
+T84,"Layer 1 with pseudobulk centroids, equal-cell-weighted, global null",
+T85,"Layer 1 with pseudobulk centroids, library-size-weighted, global null",
+T86,"Layer 1 with pseudobulk centroids, equal-cell-weighted, lineage-stratified null",
+T87,"Layer 1 with pseudobulk centroids, library-size-weighted, lineage-stratified null",
+T88,"Layer 1 under per-gene standardization, Scheme A (each gene standardized across the stacked centroids)",
+T89,"Layer 1 under per-gene standardization, Scheme B (each gene standardized across cells within species)",
+T90,Within-human control: the pooled human set against Tabula Sapiens on six types,"The submitted text printed obs/null 0.728, p = 0.003. Corrected by selecting the human cells by identifier, with an exact p from all 720 relabelings of the six types."
+T91,"Sun 2023 replication, tissue-matched variant (lung endothelial cells from lung only)",
+T92,Hartigan dip test of unimodality of the per-gene conservation score C,
+T93,"Transcription-factor conservation against an expression-matched null (1,000,000 draws)",
+T94,"Transcription-factor conservation against an expression-and-specificity-matched null (1,000,000 draws)",
+T95,"Transcription-factor conservation in the filtered gene pool (genes detected in all 35 types in both species), expression-and-specificity-matched null (100,000 draws)","Its corrected p is 0.049 over the family of this table and 0.092 under the widest reading of the membership rule (footnote 1), where it is significant before correction only."
+T96,Protocol confound check: |rank change| between the full and the 10x-only per-type rankings against the per-type Smart-seq2 fraction,
+T97,CellHint ranking correlation at harmonization level 1 ('T cell' excluded),
+T98,CellHint ranking correlation at harmonization level 2 (shared tissues),
+T99,"Layer 2 basal-ganglia replication, Human-Macaque: covariance-axis statistic S after the centroid-optimal rotation, unscaled weighting, k = 5, log1p CP10K of the recovered counts","The submitted S14 Table printed 0.519, computed on the matrix as distributed. Rebuilt from the recovered raw counts."
+T100,"Layer 2 basal-ganglia replication, Human-Marmoset: covariance-axis statistic S after the centroid-optimal rotation, unscaled weighting, k = 5, log1p CP10K of the recovered counts","The submitted S14 Table printed 0.431, computed on the matrix as distributed. Rebuilt from the recovered raw counts."
+T101,"Layer 2 basal-ganglia replication, Macaque-Marmoset: covariance-axis statistic S after the centroid-optimal rotation, unscaled weighting, k = 5, log1p CP10K of the recovered counts","The submitted S14 Table printed 0.498, computed on the matrix as distributed. Rebuilt from the recovered raw counts."
+T102,"Layer 2 basal-ganglia grid (S14 Table): 3 pairs x 2 weightings x k = 1, 3, 5 x before and after rotation, each against its label-permutation null","Counts the 36 cells of S14 Table. Three of them are also family rows: T99, T100 and T101 (unscaled weighting, k = 5, after rotation)."
+T103,"Layer 2 basal ganglia, Macaca mulatta restriction: 2 pairs x 2 weightings x k = 1, 3, 5 x before and after rotation","Counts the 24 cells of the same grid for the two pairs that include macaque, with the macaque arm restricted to Macaca mulatta. None is a family row."
+T104,"Layer 2 basal ganglia, ontology restriction (types whose label an independent cell-ontology lookup corroborates, strict reading): the 36 cells, each against a null built on the restricted set",Counts the 36 cells of the grid computed again on the types whose label is corroborated independently in the cell ontology. None is a family row.
+T105,"Layer 2 basal ganglia after projecting out the transcript-length axis: post-rotation S of the residualized data, 3 pairs x 3 length parameterizations (transcript, span, joint) x k = 1, 3, 5, log-length regression","Counts 27 cells: 3 pairs × 3 length measures × k = 1, 3, 5, after rotation, with the transcript-length axis projected out. None is a family row."
+T106,"Layer 2 basal ganglia restricted to well-sampled types (at least 500 cells in both species): post-rotation S at k = 5, 3 pairs x 2 weightings","Counts 6 cells: 3 pairs × 2 weightings at k = 5 after rotation, on the types with at least 500 cells in both species. None is a family row."
+T107,"Per-type correlation of the magnitude of the CPC1 gene loading with gene length in the basal-ganglia pairs (S2 Text): one Spearman test per type, canonical transcript length and genomic span, unscaled weighting","Counts one test per cell type, pair and length measure: (55 + 52 + 52) types × 2 measures. The result file stores the share of types with p < 0.05, not each p."
+T108,"Marker-similarity-stratified null, sweep over the number of groups K = 1 to 20, Ward linkage, as deposited: obs/null against the within-group label-permutation null at each K","Counts the 20 values of K under Ward linkage. The cell at K = 15 is also the family row T67; K = 1 is the unrestricted null, which T01 tests at 1,000,000 permutations."
+T109,"Marker-similarity-stratified null, sweep over the number of groups K = 1 to 20, correlation linkage (average linkage on correlation distance): obs/null against the within-group label-permutation null at each K",Counts the 20 values of K under correlation linkage. The cells at K = 15 and K = 20 are also the family rows T70 and T195.
+T110,"Composition-matched cross-species coherence: human-mouse obs/null with each type's tissue composition matched between the species, log1p CP10K",
+T111,"Cross-atlas agreement of per-type raw correlation distance (pearson_dist), Sun2023: Spearman correlation across the matched types between the replication pair and the primary pair recomputed on the same types and genes",The p is computed from the stored correlation (three decimals) and n.
+T112,"Cross-atlas agreement of per-type raw correlation distance (pearson_dist), PanSci: Spearman correlation across the matched types between the replication pair and the primary pair recomputed on the same types and genes",The p is computed from the stored correlation (three decimals) and n.
+T113,"Cross-atlas agreement of per-type raw correlation distance (pearson_dist), CellHint: Spearman correlation across the matched types between the replication pair and the primary pair recomputed on the same types and genes",The p is computed from the stored correlation (three decimals) and n.
+T114,"Cross-atlas agreement of per-type raw correlation distance (pearson_dist), pan-Census: Spearman correlation across the matched types between the replication pair and the primary pair recomputed on the same types and genes",The p is computed from the stored correlation (three decimals) and n.
+T115,"Cross-atlas agreement of per-type gene-standardized correlation distance (pearson_dist_genestd), Sun2023: Spearman correlation across the matched types between the replication pair and the primary pair recomputed on the same types and genes",The p is computed from the stored correlation and n.
+T116,"Cross-atlas agreement of per-type gene-standardized correlation distance (pearson_dist_genestd), PanSci: Spearman correlation across the matched types between the replication pair and the primary pair recomputed on the same types and genes",The p is computed from the stored correlation and n.
+T117,"Cross-atlas agreement of per-type gene-standardized correlation distance (pearson_dist_genestd), CellHint: Spearman correlation across the matched types between the replication pair and the primary pair recomputed on the same types and genes",The p is computed from the stored correlation and n.
+T118,"Cross-atlas agreement of per-type gene-standardized correlation distance (pearson_dist_genestd), pan-Census: Spearman correlation across the matched types between the replication pair and the primary pair recomputed on the same types and genes",
+T119,"Cross-atlas agreement of per-type rank-correlation distance (spearman_dist), Sun2023: Spearman correlation across the matched types between the replication pair and the primary pair recomputed on the same types and genes",The p is computed from the stored correlation (three decimals) and n.
+T120,"Cross-atlas agreement of per-type rank-correlation distance (spearman_dist), PanSci: Spearman correlation across the matched types between the replication pair and the primary pair recomputed on the same types and genes",The p is computed from the stored correlation (three decimals) and n.
+T121,"Cross-atlas agreement of per-type rank-correlation distance (spearman_dist), CellHint: Spearman correlation across the matched types between the replication pair and the primary pair recomputed on the same types and genes",The p is computed from the stored correlation (three decimals) and n.
+T122,"Cross-atlas agreement of per-type rank-correlation distance (spearman_dist), pan-Census: Spearman correlation across the matched types between the replication pair and the primary pair recomputed on the same types and genes",The p is computed from the stored correlation (three decimals) and n.
+T123,"Cross-atlas agreement of per-type Euclidean distance (euclidean), Sun2023: Spearman correlation across the matched types between the replication pair and the primary pair recomputed on the same types and genes",The p is computed from the stored correlation (three decimals) and n.
+T124,"Cross-atlas agreement of per-type Euclidean distance (euclidean), PanSci: Spearman correlation across the matched types between the replication pair and the primary pair recomputed on the same types and genes",The p is computed from the stored correlation (three decimals) and n.
+T125,"Cross-atlas agreement of per-type Euclidean distance (euclidean), CellHint: Spearman correlation across the matched types between the replication pair and the primary pair recomputed on the same types and genes",The p is computed from the stored correlation (three decimals) and n.
+T126,"Cross-atlas agreement of per-type Euclidean distance (euclidean), pan-Census: Spearman correlation across the matched types between the replication pair and the primary pair recomputed on the same types and genes",The p is computed from the stored correlation (three decimals) and n.
+T127,"Cross-atlas agreement of per-type specificity-centred correlation distance (pearson_dist_specificity), Sun2023: Spearman correlation across the matched types between the replication pair and the primary pair recomputed on the same types and genes",The p is computed from the stored correlation (three decimals) and n.
+T128,"Cross-atlas agreement of per-type specificity-centred correlation distance (pearson_dist_specificity), PanSci: Spearman correlation across the matched types between the replication pair and the primary pair recomputed on the same types and genes",The p is computed from the stored correlation (three decimals) and n.
+T129,"Cross-atlas agreement of per-type specificity-centred correlation distance (pearson_dist_specificity), CellHint: Spearman correlation across the matched types between the replication pair and the primary pair recomputed on the same types and genes",The p is computed from the stored correlation (three decimals) and n.
+T130,"Cross-atlas agreement of per-type specificity-centred correlation distance (pearson_dist_specificity), pan-Census: Spearman correlation across the matched types between the replication pair and the primary pair recomputed on the same types and genes",The p is computed from the stored correlation (three decimals) and n.
+T131,"Cross-atlas agreement of per-type gene-standardized correlation distance after adjustment, Sun2023: Spearman correlation of the two per-type vectors after rank-residualizing each on the specificity norm in each species and on the smaller cell count","The p is computed from the stored adjusted correlation and n, with n − 5 degrees of freedom."
+T132,"Cross-atlas agreement of per-type gene-standardized correlation distance after adjustment, PanSci: Spearman correlation of the two per-type vectors after rank-residualizing each on the specificity norm in each species and on the smaller cell count","The p is computed from the stored adjusted correlation and n, with n − 5 degrees of freedom."
+T133,"Cross-atlas agreement of per-type gene-standardized correlation distance after adjustment, CellHint: Spearman correlation of the two per-type vectors after rank-residualizing each on the specificity norm in each species and on the smaller cell count","The p is computed from the stored adjusted correlation and n, with n − 5 degrees of freedom."
+T134,"Cross-atlas agreement of per-type gene-standardized correlation distance after adjustment, pan-Census: Spearman correlation of the two per-type vectors after rank-residualizing each on the specificity norm in each species and on the smaller cell count","The p is computed from the stored adjusted correlation and n, with n − 5 degrees of freedom."
+T135,"Same-species baseline, human: Spearman correlation across 14 types between the cross-species gene-standardized distance of the primary pair and the same-species distance of CellHint against the pooled human set; primary distance computed on the 14 common types",
+T136,"Same-species baseline, mouse: Spearman correlation across 14 types between the cross-species gene-standardized distance of the primary pair and the same-species distance of Sun2023 against PanSci; primary distance computed on the 14 common types",
+T137,"Same-species baseline, human: Spearman correlation across 14 types between the cross-species gene-standardized distance of the primary pair and the same-species distance of CellHint against the pooled human set; primary distance computed once on the 35 types (the second reading, reported beside the first)",
+T138,"Same-species baseline, mouse: Spearman correlation across 14 types between the cross-species gene-standardized distance of the primary pair and the same-species distance of Sun2023 against PanSci; primary distance computed once on the 35 types (the second reading, reported beside the first)",
+T139,"Concordance of the Procrustes-residual ranking across the five human-mouse comparisons, with the corrected pan-Census values: Kendall's W on the complete block of 12 types",
+T140,"Top-set overlap across the five human-mouse comparisons: number of types in the top quartile of at least three comparisons, against a permutation null",
+T141,"Layer 2 sensitivity on the primary pair, version A (per-cell covariates regressed out): mean S at k = 5 before the centroid-optimal rotation, against its label-shuffle null",
+T142,"Layer 2 sensitivity on the primary pair, version A (per-cell covariates regressed out): mean S at k = 5 after the centroid-optimal rotation, against its label-shuffle null",
+T143,"Layer 2 sensitivity on the primary pair, version B (centred on the donor group): mean S at k = 5 before the centroid-optimal rotation, against its label-shuffle null",
+T144,"Layer 2 sensitivity on the primary pair, version B (centred on the donor group): mean S at k = 5 after the centroid-optimal rotation, against its label-shuffle null",
+T145,"Layer 2 sensitivity on the primary pair, version C (both): mean S at k = 5 before the centroid-optimal rotation, against its label-shuffle null",
+T146,"Layer 2 sensitivity on the primary pair, version C (both): mean S at k = 5 after the centroid-optimal rotation, against its label-shuffle null",
+T147,"Layer 2 sensitivity on the basal ganglia, Human-Macaque, version A (per-cell covariates regressed out): S after the centroid-optimal rotation, unscaled weighting, k = 5, against its label-permutation null",
+T148,"Layer 2 sensitivity on the basal ganglia, Human-Macaque, version B (centred on the donor group): S after the centroid-optimal rotation, unscaled weighting, k = 5, against its label-permutation null",
+T149,"Layer 2 sensitivity on the basal ganglia, Human-Macaque, version C (both): S after the centroid-optimal rotation, unscaled weighting, k = 5, against its label-permutation null",
+T150,"Layer 2 sensitivity on the basal ganglia, Human-Marmoset, version A (per-cell covariates regressed out): S after the centroid-optimal rotation, unscaled weighting, k = 5, against its label-permutation null",
+T151,"Layer 2 sensitivity on the basal ganglia, Human-Marmoset, version B (centred on the donor group): S after the centroid-optimal rotation, unscaled weighting, k = 5, against its label-permutation null",
+T152,"Layer 2 sensitivity on the basal ganglia, Human-Marmoset, version C (both): S after the centroid-optimal rotation, unscaled weighting, k = 5, against its label-permutation null",
+T153,"Layer 2 sensitivity on the basal ganglia, Macaque-Marmoset, version A (per-cell covariates regressed out): S after the centroid-optimal rotation, unscaled weighting, k = 5, against its label-permutation null",
+T154,"Layer 2 sensitivity on the basal ganglia, Macaque-Marmoset, version B (centred on the donor group): S after the centroid-optimal rotation, unscaled weighting, k = 5, against its label-permutation null",
+T155,"Layer 2 sensitivity on the basal ganglia, Macaque-Marmoset, version C (both): S after the centroid-optimal rotation, unscaled weighting, k = 5, against its label-permutation null",
+T156,"Harmonized-design agreement in the basal ganglia, human-macaque against human-marmoset (shared arm: human), Procrustes residual, unadjusted: Spearman correlation of the two pairs' per-type values across the 50 shared types",
+T157,"Harmonized-design agreement in the basal ganglia, human-macaque against human-marmoset (shared arm: human), Procrustes residual, adjusted (rank-residualized on the two specificity norms and the smaller cell count): Spearman correlation of the residual vectors","The p is computed from the stored adjusted correlation and n, with n − 5 degrees of freedom."
+T158,"Harmonized-design agreement in the basal ganglia, human-macaque against human-marmoset (shared arm: human), raw correlation distance (pearson_dist), unadjusted: Spearman correlation of the two pairs' per-type values across the 50 shared types",
+T159,"Harmonized-design agreement in the basal ganglia, human-macaque against human-marmoset (shared arm: human), raw correlation distance (pearson_dist), adjusted (rank-residualized on the two specificity norms and the smaller cell count): Spearman correlation of the residual vectors","The p is computed from the stored adjusted correlation and n, with n − 5 degrees of freedom."
+T160,"Harmonized-design agreement in the basal ganglia, human-macaque against human-marmoset (shared arm: human), gene-standardized correlation distance (pearson_dist_genestd), unadjusted: Spearman correlation of the two pairs' per-type values across the 50 shared types",
+T161,"Harmonized-design agreement in the basal ganglia, human-macaque against human-marmoset (shared arm: human), gene-standardized correlation distance (pearson_dist_genestd), adjusted (rank-residualized on the two specificity norms and the smaller cell count): Spearman correlation of the residual vectors","The p is computed from the stored adjusted correlation and n, with n − 5 degrees of freedom."
+T162,"Harmonized-design agreement in the basal ganglia, human-macaque against macaque-marmoset (shared arm: macaque), Procrustes residual, unadjusted: Spearman correlation of the two pairs' per-type values across the 50 shared types",
+T163,"Harmonized-design agreement in the basal ganglia, human-macaque against macaque-marmoset (shared arm: macaque), Procrustes residual, adjusted (rank-residualized on the two specificity norms and the smaller cell count): Spearman correlation of the residual vectors","The p is computed from the stored adjusted correlation and n, with n − 5 degrees of freedom."
+T164,"Harmonized-design agreement in the basal ganglia, human-macaque against macaque-marmoset (shared arm: macaque), raw correlation distance (pearson_dist), unadjusted: Spearman correlation of the two pairs' per-type values across the 50 shared types",
+T165,"Harmonized-design agreement in the basal ganglia, human-macaque against macaque-marmoset (shared arm: macaque), raw correlation distance (pearson_dist), adjusted (rank-residualized on the two specificity norms and the smaller cell count): Spearman correlation of the residual vectors","The p is computed from the stored adjusted correlation and n, with n − 5 degrees of freedom."
+T166,"Harmonized-design agreement in the basal ganglia, human-macaque against macaque-marmoset (shared arm: macaque), gene-standardized correlation distance (pearson_dist_genestd), unadjusted: Spearman correlation of the two pairs' per-type values across the 50 shared types",
+T167,"Harmonized-design agreement in the basal ganglia, human-macaque against macaque-marmoset (shared arm: macaque), gene-standardized correlation distance (pearson_dist_genestd), adjusted (rank-residualized on the two specificity norms and the smaller cell count): Spearman correlation of the residual vectors","The p is computed from the stored adjusted correlation and n, with n − 5 degrees of freedom."
+T168,"Harmonized-design agreement in the basal ganglia, human-marmoset against macaque-marmoset (shared arm: marmoset), Procrustes residual, unadjusted: Spearman correlation of the two pairs' per-type values across the 50 shared types",
+T169,"Harmonized-design agreement in the basal ganglia, human-marmoset against macaque-marmoset (shared arm: marmoset), Procrustes residual, adjusted (rank-residualized on the two specificity norms and the smaller cell count): Spearman correlation of the residual vectors","The p is computed from the stored adjusted correlation and n, with n − 5 degrees of freedom."
+T170,"Harmonized-design agreement in the basal ganglia, human-marmoset against macaque-marmoset (shared arm: marmoset), raw correlation distance (pearson_dist), unadjusted: Spearman correlation of the two pairs' per-type values across the 50 shared types",
+T171,"Harmonized-design agreement in the basal ganglia, human-marmoset against macaque-marmoset (shared arm: marmoset), raw correlation distance (pearson_dist), adjusted (rank-residualized on the two specificity norms and the smaller cell count): Spearman correlation of the residual vectors","The p is computed from the stored adjusted correlation and n, with n − 5 degrees of freedom."
+T172,"Harmonized-design agreement in the basal ganglia, human-marmoset against macaque-marmoset (shared arm: marmoset), gene-standardized correlation distance (pearson_dist_genestd), unadjusted: Spearman correlation of the two pairs' per-type values across the 50 shared types",
+T173,"Harmonized-design agreement in the basal ganglia, human-marmoset against macaque-marmoset (shared arm: marmoset), gene-standardized correlation distance (pearson_dist_genestd), adjusted (rank-residualized on the two specificity norms and the smaller cell count): Spearman correlation of the residual vectors","The p is computed from the stored adjusted correlation and n, with n − 5 degrees of freedom."
+T174,"Layer 2 sensitivity on the primary pair, the other cells: mean S at k = 3, before and after rotation, under versions A, B and C, each against its label-shuffle null","Counts the 6 cells at k = 3 (before and after rotation, three versions). The cells at k = 5 and k = 1 are the family rows T141 to T146 and T189 to T194."
+T175,"Layer 2 sensitivity on the basal ganglia, the other cells: 3 pairs x 2 weightings x k = 1, 3, 5 x before and after rotation under versions A, B and C, less the nine family cells",Counts the 108 cells of the three versions less the nine that are the family rows T147 to T155.
+T176,"Within-atlas floors: obs/null between two halves of one atlas, by the way the halves are drawn",
+T177,"Donor-half stability of the per-type ranking, per measure",
+T178,Simulation rerun with every replicate retained: recovery of the planted ranking by cells per type,
+T179,"Planted orderings on real Tabula Sapiens cells: recovery of the planted ranking, per plant model and measure",
+T180,"Planted orderings, mechanics: PCA retention of the planted displacement and the full recovery table",
+T181,"Intraclass correlation of cell type in the Procrustes-residual ranking across the five human-mouse comparisons, with the corrected pan-Census values, and its bootstrap interval over types",
+T182,Leave-one-comparison-out consensus: comparisons in which the consensus of the others ranks the held-out comparison no better than the median single comparison,
+T183,"Overlap check: does the CellHint arm share a dataset, a donor or a cell with the Tabula Sapiens dataset?",
+T184,"Overlap check: do the fifteen pan-Census datasets share a collection or a donor with the two primary atlases, and are the used cells from normal tissue?",
+T185,Counts recovery: integer counts recovered from the basal-ganglia matrix as distributed,
+T186,"Harmonized-design agreement in the cortex series (S16 Table): Spearman correlation of two species pairs' per-type values, six measures, unadjusted and adjusted, tabulated with intervals",
+T187,"Harmonized-design agreement in the basal ganglia for the other measures (S16 Table): rank-correlation distance, Euclidean distance and specificity-centred correlation distance, three pairings, unadjusted and adjusted, tabulated with intervals",
+T188,"Same-species composition-matched coherence (obs/null between two atlases of one species with tissue composition matched), and the other fits of the composition-matched analysis",
+T189,"Layer 2 sensitivity on the primary pair, version A (per-cell covariates regressed out): mean S at k = 1 before the centroid-optimal rotation, against its label-shuffle null",
+T190,"Layer 2 sensitivity on the primary pair, version A (per-cell covariates regressed out): mean S at k = 1 after the centroid-optimal rotation, against its label-shuffle null",
+T191,"Layer 2 sensitivity on the primary pair, version B (centred on the donor group): mean S at k = 1 before the centroid-optimal rotation, against its label-shuffle null",
+T192,"Layer 2 sensitivity on the primary pair, version B (centred on the donor group): mean S at k = 1 after the centroid-optimal rotation, against its label-shuffle null",
+T193,"Layer 2 sensitivity on the primary pair, version C (both): mean S at k = 1 before the centroid-optimal rotation, against its label-shuffle null",
+T194,"Layer 2 sensitivity on the primary pair, version C (both): mean S at k = 1 after the centroid-optimal rotation, against its label-shuffle null",
+T195,"Marker-similarity-stratified null, correlation-linkage partition at K = 20",
+T196,"Transcription-factor conservation in the filtered gene pool (genes detected in all 35 types in both species), expression-matched null (100,000 draws)",
+T197,"Per-type feature against the Procrustes residual: Cell cycle fraction (S1 Table, sheet 'Biological Predictors')",
+T198,"Per-type feature against the Procrustes residual: TF entropy (S1 Table, sheet 'Biological Predictors')",
+T199,"Per-type feature against the Procrustes residual: Marker seq divergence (S1 Table, sheet 'Biological Predictors')",
+T200,"Per-type feature against the Procrustes residual: Mean active TFs (S1 Table, sheet 'Biological Predictors')",
+T201,"Per-type feature against the Procrustes residual: Within-type heterogeneity (S1 Table, sheet 'Biological Predictors')",
+T202,"Per-type feature against the Procrustes residual: Mean HK ratio (S1 Table, sheet 'Biological Predictors')",
+T203,"Per-type feature against the Procrustes residual: Tissue breadth (S1 Table, sheet 'Biological Predictors')",
+T204,"Per-type feature against the Procrustes residual: Transcriptomic complexity (S1 Table, sheet 'Biological Predictors')",
+T205,"Per-type feature against the Procrustes residual: Is endoderm (S1 Table, sheet 'Biological Predictors')",
+T206,"Per-type feature against the Procrustes residual: Log min cell count (S1 Table, sheet 'Biological Predictors')",
+T207,"Per-type feature against the Procrustes residual: N marker genes (S1 Table, sheet 'Biological Predictors')",
+T208,"Arm perturbation: how different each replacement arm is from the arm it replaced, against a sham-replacement ceiling",
+T209,Benchmark transfer: do the plant-and-recover metric profiles transfer from Tabula Sapiens to two other datasets,
+T210,"Displacement confirmation: the benchmark transfer with the planted displacement calibrated to each dataset (one run, read in two ways)",
+T211,Type-count comparability: the floored statistic on random type subsets of the basal-ganglia human-macaque pair,
+T212,Faithfulness check: the basal-ganglia human-macaque obs/null recomputed from the deposit's file,
+T213,"Phylogenetic validity: the floored configuration statistic against divergence time across primate pairs: the configuration test of each pair fit (10 Jorstad pairs and 3 basal-ganglia pairs, each in 4 series: two type sets by two transforms)",Counts the configuration test of each pair fit: 13 pairs × 4 series. None is a family row.
+T214,"Simulation study, detection of the planted configuration: replicates in which the permutation test rejects at 0.05, at signal strength 3.0 with 15, 25 and 35 types","Counts 300 simulated replicates: 100 at each of 15, 25 and 35 types, at signal strength 3.0. None is a family row."
+T215,"Master-regulator enrichment across donor splits: halves (two per split, 100 splits) in which the regulators' median conservation percentile is above 0.75 and their overlap test against matched draws has p < 0.05","Counts 200 halves, two for each of 100 donor splits. The result file stores shares over the halves, not each half's p."
+T216,"Full human transcription-factor census (1,217 genes in the ortholog space) against the expression-matched null: median conservation percentile",
+T217,Canonical non-transcription-factor markers of the 35 types (CellMarker genes less the census) against the expression-and-specificity-matched null,"The submitted analysis matched whole entries of the marker list (232 genes; median 0.743, p = 0.63). The marker list is now split into its gene symbols."
+T218,"Selection control: obs/null of the configuration on the conserved quartile of genes against the correspondence-derangement null (per draw the 35 mouse centroid rows are deranged, C recomputed, the top quartile re-selected and the pipeline re-run; 1,000 draws)","The control has 1,000 draws, so its raw p is the bound 1/1,001. After correction it cannot be shown below 0.05."
+T219,"Layer 1 on the primary pair across the number of retained joint-PCA components (10, 20, 33, 50), each against its label-permutation null","Counts 4 cells: 10, 20, 33 and 50 retained components. The cell at 33 components is the primary test itself, which T01 gives at 1,000,000 permutations."
+T220,"Full human transcription-factor census (1,217 genes in the ortholog space) against the expression-and-specificity-matched null: median conservation percentile",
+T221,Selection control: obs/null of the configuration on the conserved quartile of genes against 20 expression-matched random gene sets of the same size,"There are 20 random sets, so the raw p is the bound 1/21 and cannot be shown below 0.05 after correction. T218 gives the same value against the derangement null."
+T222,"Out-of-sample selection control: the configuration on the quartile of genes selected on one half of the donors, evaluated on the other half, against 100 expression-matched random gene sets drawn on the evaluation half; both directions of the first donor split","Counts the two directions of the first donor split, each against 100 random sets. None is a family row."
+T223,"Selection control, the two other cells of the derangement control: the conserved set against the label-shuffle cross-check of the null, and the full gene space against the derangement null (1,000 draws each)",Counts the two other cells of the derangement control. The control's family row is T218.
+T224,Master-regulator enrichment within each protocol (10x only; Smart-seq2 only): the overlap test against matched draws on C computed from the cells of one protocol,Counts two cells: the cells of 10x only and of Smart-seq2 only. T215 is the same test over the donor-split halves.
