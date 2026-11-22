@@ -26,6 +26,11 @@ Changes made in this copy (brief 9, S5 Fig)
   5. Text is Arial at 8 points or more (the note and the key were 6 and 7 points; the source used DejaVu Sans).
      Panel letters are separate bold letters, as in the other figures; the titles keep their words. The title
      of panel B is set in three lines and its x label in two.
+
+Second pass of brief 9 (2026-11-22; PLAN.md, "Brief 9, amendment 1")
+  6. Axis labels start with a capital letter: "Cluster granularity K (marker-similarity groups)" and "Obs/null
+     (lower = stronger)" in panel A, "Marker-distinctness (mean dist. to other types)" in panel B. Nothing else
+     is changed.
 """
 import sys
 from pathlib import Path
@@ -71,8 +76,8 @@ def panel_a(ax):
     k1, t_k1 = rc.read_json(FIG, "A", "obs/null at K = 1, the unrestricted null (key)", F_RV2,
                             ["step2_sweep", "ward", {"K_requested": 1}, "obs_null"], "f3", row="T108")
     ax.scatter([1], [k1], s=95, facecolors="none", edgecolors="green", lw=1.5, zorder=5)
-    ax.set_xlabel("cluster granularity K (marker-similarity groups)")
-    ax.set_ylabel("obs/null (lower = stronger)")
+    ax.set_xlabel("Cluster granularity K (marker-similarity groups)")
+    ax.set_ylabel("Obs/null (lower = stronger)")
     ax.set_title("Coherence vs marker-similarity-null granularity", loc="left")
     ax.set_xticks(list(range(1, 21)))
     ax.set_ylim(0.45, 1.05)
@@ -127,7 +132,7 @@ def panel_b(ax):
                       "analysis/sensitivity_analyses/markernull.py computes them, and with the stored residuals they "
                       "return the stored rho and p to 1e-9")
     ax.scatter(distinct, resid_mag, s=26, c="#34495e", alpha=0.85, edgecolors="white", lw=0.4)
-    ax.set_xlabel("marker-distinctness\n(mean dist. to other types)", linespacing=1.15)
+    ax.set_xlabel("Marker-distinctness\n(mean dist. to other types)", linespacing=1.15)
     ax.set_ylabel("Procrustes residual (per type)")
     ax.set_title(f"Per-type residual vs\nmarker-distinctness\nSpearman \u03c1 = {t_rho}, p = {t_p}, n = {t_n}", loc="left",
                  linespacing=1.2)

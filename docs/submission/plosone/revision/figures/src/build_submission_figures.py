@@ -33,6 +33,13 @@ Changes made in this copy
      T90), S3 Fig B (the file of T59), S4 Fig (exact p of T16 and T17), S5 Fig A (both sweeps at K = 1 to 20).
   4. The VERIFICATION block of the source, which looked for panel letters in the assembled PDFs, is replaced by
      the text audit of revfig_common and by check_figures.py.
+
+Second pass of brief 9 (2026-11-22; PLAN.md, "Brief 9, amendment 1")
+  5. S2 Fig: the key of the lineages that colour the points of panels C and D stands under the two panels (its
+     handles come from generate_phase3_figures.figs7_smartseq2), and the page is 0.25 in taller to hold it. The
+     other changes of the second pass are in the copied modules and are listed in their headers: S1 Fig D and E
+     (polish_figS7), S2 Fig C and D (generate_phase3_figures), S2 Fig F (56_add_figs2_panel_f), S3 Fig A and B
+     (composite_figS3), and the axis labels of S4 Fig and S5 Fig (49_build_figS7_matched_scale, markernull).
 """
 import importlib.util
 import sys
@@ -91,18 +98,23 @@ def build_s2():
     import generate_phase3_figures as g3
     import negative_control_figure as ncf
     pf = load("56_add_figs2_panel_f.py", "add_figs2_panel_f")
-    W, H = FULL_WIDTH_IN, 16.55
+    W, H = FULL_WIDTH_IN, 16.80
     fig = plt.figure(figsize=(W, H))
     # A, B: PCA sensitivity
-    axA = axes_in(fig, 0.66, 14.45, 2.85, 1.75)
-    axB = axes_in(fig, 4.46, 14.45, 2.85, 1.75)
+    axA = axes_in(fig, 0.66, 14.70, 2.85, 1.75)
+    axB = axes_in(fig, 4.46, 14.70, 2.85, 1.75)
     g3.figs3_pca_sensitivity(axA, axB)
     panel_letter(axA, "A", dx_pt=-44, dy_pt=8)
     panel_letter(axB, "B", dx_pt=-44, dy_pt=8)
     # C, D: protocol sensitivity
-    axC = axes_in(fig, 0.66, 11.20, 2.85, 2.45)
-    axD = axes_in(fig, 4.46, 11.20, 2.85, 2.45)
-    g3.figs7_smartseq2(axC, axD)
+    axC = axes_in(fig, 0.66, 11.45, 2.85, 2.45)
+    axD = axes_in(fig, 4.46, 11.45, 2.85, 2.45)
+    _, _, lineage_handles = g3.figs7_smartseq2(axC, axD)
+    # second pass of brief 9: the key of the lineages that colour the points of C and D, under the two panels
+    leg = fig.legend(handles=lineage_handles, title="Lineage", loc="center", bbox_to_anchor=(0.5, 10.80 / H),
+                     ncol=len(lineage_handles), fontsize=rc.FS_TEXT, frameon=False, handlelength=1.0,
+                     handletextpad=0.3, columnspacing=1.6, borderaxespad=0.0)
+    leg.get_title().set_fontsize(rc.FS_TEXT)
     panel_letter(axC, "C", dx_pt=-44, dy_pt=8)
     panel_letter(axD, "D", dx_pt=-44, dy_pt=8)
     # E: within-species negative controls

@@ -31,6 +31,18 @@ Changes made in this copy
      of panel C keeps its form (mantissa times a power of ten) with the exponent as a raised Arial text object.
      The note "Colors as in Fig. 3A" is kept as the submitted panels print it, without its white box, at the
      top right of each panel. The fallback panel of the source for a missing protocol table is removed.
+
+Second pass of brief 9 (2026-11-22; PLAN.md, "Brief 9, amendment 1")
+  8. S2 Fig C, D: the note "Colors as in Fig. 3A" is removed from both panels. The colours stand for the lineage
+     of a cell type, and the builder names the groups: lineage_color() of src/cellwarp/figure_style.py reads
+     LINEAGE_MAP (type to lineage) and LINEAGE_COLORS (Immune, Epithelial, Stromal, Endothelial, Metabolic). A key
+     of the lineages present is therefore added: figs7_smartseq2() returns its handles and
+     build_submission_figures.py places it under the two panels. The build stops if a plotted type has no lineage
+     in LINEAGE_MAP. Item 7 above describes the note as it was.
+  9. Two axis labels are left as they are, because the rule of the second pass (axis labels start with a capital
+     letter) has nothing to capitalise in them without changing a symbol, a name or the wording: the y label of
+     S2 Fig A, "rho vs k=33 ranking", which begins with the symbol rho, and the y label of S2 Fig C, "10x-only
+     ranking", which begins with the name of the protocol. RESULTS_brief9_pass2.md reports both.
 """
 import sys
 from pathlib import Path
@@ -247,9 +259,6 @@ def figs7_smartseq2(ax, ax2, figure="S2 Fig"):
                                                       ("sup", f"−{abs(int(exp))}")]], ha="left", va="top")
     ax.set_xlabel("Full ranking")
     ax.set_ylabel("10x-only ranking")
-    # The note of the source, kept as it is printed in the submitted panel.
-    ax.text(0.97, 0.975, "Colors as in Fig. 3A", transform=ax.transAxes, fontsize=rc.FS_TEXT, color=rc.C_GRAY,
-            fontstyle="italic", ha="right", va="top", zorder=10)
     clean_spine(ax)
 
     # D: Smart-seq2 fraction against the absolute rank change
@@ -271,7 +280,18 @@ def figs7_smartseq2(ax, ax2, figure="S2 Fig"):
              color=C_DARKGRAY, linespacing=1.2)
     ax2.set_xlabel("Smart-seq2 fraction (%)")
     ax2.set_ylabel("|Rank change|")
-    ax2.text(0.97, 0.975, "Colors as in Fig. 3A", transform=ax2.transAxes, fontsize=rc.FS_TEXT, color=rc.C_GRAY,
-             fontstyle="italic", ha="right", va="top", zorder=10)
     clean_spine(ax2)
-    return ax, ax2
+
+    # Second pass of brief 9: the key of the colours, in place of the note "Colors as in Fig. 3A". The groups are
+    # named in src/cellwarp/figure_style.py: lineage_color() looks a type up in LINEAGE_MAP and its lineage in
+    # LINEAGE_COLORS. The handles are returned; build_submission_figures.py places the key under the two panels.
+    from cellwarp.figure_style import LINEAGE_COLORS, LINEAGE_MAP
+    from matplotlib.lines import Line2D
+    plotted = list(df["cell_type"]) + list(merged["cell_type"])
+    missing = sorted({ct for ct in plotted if ct not in LINEAGE_MAP})
+    if missing:
+        raise SystemExit(f"STOP: no lineage in LINEAGE_MAP for {missing}; the key of S2 Fig C, D would not be true")
+    present = {LINEAGE_MAP[ct] for ct in plotted}
+    handles = [Line2D([], [], marker="o", linestyle="", markersize=5.5, markerfacecolor=c, markeredgecolor="white",
+                      markeredgewidth=0.3, label=name) for name, c in LINEAGE_COLORS.items() if name in present]
+    return ax, ax2, handles

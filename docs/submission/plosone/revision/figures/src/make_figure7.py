@@ -41,6 +41,11 @@ Content of the four panels is unchanged (brief 9). Changes made in this copy
      ignores. They are read from analysis/conserved_contribution/donor_stability/ of this clone if they are
      there, otherwise in place from the same folder of the other clone (~/cellwarp), read-only. The check of the
      ceiling against the cell-split aggregates is kept and, as in the source, is skipped when those are absent.
+
+Second pass of brief 9 (2026-11-22; PLAN.md, "Brief 9, amendment 1")
+  8. The italic definition of C under the panels is removed; the legend of the figure carries it. With it goes
+     the one value it printed (the 35 matched types, read from analysis/permutation_1M/results_1M.json) and its
+     entry in figure_values.json. Items 3 and 4 above describe the note as it was. The four panels are unchanged.
 """
 from __future__ import annotations
 
@@ -70,7 +75,6 @@ F_GATE = "analysis/conserved_contribution/gate_results.json"
 F_ROB = "analysis/conserved_contribution/robustness_results.json"
 F_DON = "analysis/conserved_contribution/donor_stability/donor_stability_results.json"
 F_HIGHN = "analysis/conserved_contribution/highN_tf_pvalues.json"
-F_PRIMARY = "analysis/permutation_1M/results_1M.json"
 AGG_NAMES = ["agg_human_cap10000.npz", "agg_human_cap10000_groups.csv", "agg_mouse_cap10000.npz",
              "agg_mouse_cap10000_groups.csv"]
 AGG_DIRS = [CC / "donor_stability", Path.home() / "cellwarp/analysis/conserved_contribution/donor_stability"]
@@ -268,8 +272,6 @@ def compute():
                           f"their median differs from the stored value by {diff:.1e}",
                      aggregates={n: rc.hashlib.sha256((agg / n).read_bytes()).hexdigest() for n in AGG_NAMES},
                      median_minus_stored=float(np.median(cross)) - cross_stored)
-    n_types, D["t_types"] = rc.read_json(FIG, "(line under the panels)", "number of matched cell types in the "
-                                         "definition of C", F_PRIMARY, ["n_cell_types"], "int")
     D.update(C=C, me=me, tau=tau_stored, C_rank=C_rank, tf_pos=tf_pos, null_e=null_e, null_j=null_j, cross=cross,
              tf=tf_stored, cross_med=cross_stored, n_split=n_split)
     return D
@@ -278,7 +280,6 @@ def compute():
 def draw(axA, axBe, axBt, axC, axD, D):
     """Draw the four panels of Fig 5 into the axes given."""
     from revfig_common import C_BLUE, C_DARKGRAY, C_GRAY, C_LIGHTGRAY, C_ORANGE, C_PURPLE, C_TEAL, clean_spine
-    fig = axA.figure
     for ax in (axA, axBe, axBt, axC, axD):
         clean_spine(ax)
     C, me, tau = D["C"], D["me"], D["tau"]
@@ -368,9 +369,3 @@ def draw(axA, axBe, axBt, axC, axD, D):
                   fontsize=rc.FS_TEXT, pad=5, linespacing=1.15)
     axD.legend(loc="upper left", bbox_to_anchor=(0.0, -0.33), fontsize=rc.FS_TEXT, frameon=False, handlelength=1.4,
                labelspacing=0.25, borderaxespad=0.0, ncol=1)
-
-    # figure-wide definition of the core quantity
-    fig.text(0.5, 0.012,
-             f"C = per-gene Pearson correlation of the expression profile across the {D['t_types']} matched cell-type "
-             "centroids,\nhuman vs mouse (computed independently of the Procrustes axes).",
-             ha="center", va="bottom", fontsize=rc.FS_TEXT, style="italic", color=C_DARKGRAY, linespacing=1.2)

@@ -9,7 +9,7 @@
     4459,
     2677
    ],
-   "bytes": 1012308
+   "bytes": 1015300
   },
   "text": {
    "text_objects": 85,
@@ -25,6 +25,56 @@
    "all_arial": true,
    "all_8_to_12": true
   },
+  "axis_labels": [
+   {
+    "axis": "x",
+    "label": "Procrustes distance",
+    "first_letter_or_digit": "P",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "y",
+    "label": "Density",
+    "first_letter_or_digit": "D",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "x",
+    "label": "Procrustes distance",
+    "first_letter_or_digit": "P",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "y",
+    "label": "Density",
+    "first_letter_or_digit": "D",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "x",
+    "label": "Procrustes distance",
+    "first_letter_or_digit": "P",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "y",
+    "label": "Permutations",
+    "first_letter_or_digit": "P",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   }
+  ],
   "text_objects": [
    {
     "text": "Single-cell\natlases\n(Human, Mouse)",
@@ -523,7 +573,7 @@
     "mathtext": false
    },
    {
-    "text": "observed\n21.3",
+    "text": "Observed\n(21.35)",
     "size": 8.0,
     "weight": "normal",
     "style": "normal",
@@ -531,7 +581,7 @@
     "mathtext": false
    },
    {
-    "text": "null median\n62.0",
+    "text": "Null median\n62.0",
     "size": 8.0,
     "weight": "normal",
     "style": "normal",
@@ -627,7 +677,7 @@
     "mathtext": false
    },
    {
-    "text": "permutations",
+    "text": "Permutations",
     "size": 9.0,
     "weight": "normal",
     "style": "normal",
@@ -734,6 +784,40 @@
    "all_arial": true,
    "all_8_to_12": true
   },
+  "axis_labels": [
+   {
+    "axis": "x",
+    "label": "Principal components",
+    "first_letter_or_digit": "P",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "y",
+    "label": "Krzanowski subspace similarity (S)",
+    "first_letter_or_digit": "K",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "y",
+    "label": "Krzanowski subspace similarity (S)",
+    "first_letter_or_digit": "K",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "y",
+    "label": "Krzanowski subspace similarity  S (k = 5)",
+    "first_letter_or_digit": "K",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   }
+  ],
   "text_objects": [
    {
     "text": "A",
@@ -1659,6 +1743,16 @@
    "all_arial": true,
    "all_8_to_12": true
   },
+  "axis_labels": [
+   {
+    "axis": "y",
+    "label": "Obs/null ratio",
+    "first_letter_or_digit": "O",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   }
+  ],
   "text_objects": [
    {
     "text": "n = 35",
@@ -2008,7 +2102,7 @@
     4465,
     1772
    ],
-   "bytes": 588894
+   "bytes": 592976
   },
   "text": {
    "text_objects": 52,
@@ -2024,6 +2118,56 @@
    "all_arial": true,
    "all_8_to_12": true
   },
+  "axis_labels": [
+   {
+    "axis": "x",
+    "label": "Rank by Procrustes residual",
+    "first_letter_or_digit": "R",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "y",
+    "label": "Cell type (ranked)",
+    "first_letter_or_digit": "C",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "x",
+    "label": "Within-atlas 95% CI width",
+    "first_letter_or_digit": "W",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "y",
+    "label": "Cross-atlas mean rank shift",
+    "first_letter_or_digit": "C",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "x",
+    "label": "Cells sampled per type",
+    "first_letter_or_digit": "C",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "y",
+    "label": "Recovery ρ (true vs estimated)",
+    "first_letter_or_digit": "R",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   }
+  ],
   "text_objects": [
    {
     "text": "median 95% CI width\n= 3 ranks\nall 35 types stable",
@@ -2098,7 +2242,7 @@
     "mathtext": false
    },
    {
-    "text": "cell type (ranked)",
+    "text": "Cell type (ranked)",
     "size": 9.0,
     "weight": "normal",
     "style": "normal",
@@ -2130,7 +2274,7 @@
     "mathtext": false
    },
    {
-    "text": "within-atlas 95% CI width",
+    "text": "Within-atlas 95% CI width",
     "size": 9.0,
     "weight": "normal",
     "style": "normal",
@@ -2186,7 +2330,7 @@
     "mathtext": false
    },
    {
-    "text": "cross-atlas mean rank shift",
+    "text": "Cross-atlas mean rank shift",
     "size": 9.0,
     "weight": "normal",
     "style": "normal",
@@ -2274,7 +2418,7 @@
     "mathtext": false
    },
    {
-    "text": "cells sampled per type",
+    "text": "Cells sampled per type",
     "size": 9.0,
     "weight": "normal",
     "style": "normal",
@@ -2314,7 +2458,7 @@
     "mathtext": false
    },
    {
-    "text": "recovery ρ (true vs estimated)",
+    "text": "Recovery ρ (true vs estimated)",
     "size": 9.0,
     "weight": "normal",
     "style": "normal",
@@ -2446,22 +2590,21 @@
  "Fig5": {
   "figure": "Fig5",
   "width_in": 7.4352,
-  "height_in": 6.5757,
+  "height_in": 6.1142,
   "tiff": {
    "dpi": 600,
    "pixels": [
     4461,
-    3945
+    3668
    ],
-   "bytes": 2021798
+   "bytes": 1920582
   },
   "text": {
-   "text_objects": 103,
+   "text_objects": 102,
    "smallest_pt": 8.0,
    "largest_pt": 12.0,
    "font_files": [
     "Arial Bold.ttf",
-    "Arial Italic.ttf",
     "Arial.ttf"
    ],
    "not_arial": [],
@@ -2470,6 +2613,80 @@
    "all_arial": true,
    "all_8_to_12": true
   },
+  "axis_labels": [
+   {
+    "axis": "x",
+    "label": "Conservation score C",
+    "first_letter_or_digit": "C",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "y",
+    "label": "Orthologs",
+    "first_letter_or_digit": "O",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "x",
+    "label": "Mean expression (log1p)",
+    "first_letter_or_digit": "M",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "y",
+    "label": "Conservation score C",
+    "first_letter_or_digit": "C",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "x",
+    "label": "Specificity (Tau)",
+    "first_letter_or_digit": "S",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "x",
+    "label": "C percentile rank",
+    "first_letter_or_digit": "C",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "y",
+    "label": "Density (matched-null medians)",
+    "first_letter_or_digit": "D",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "x",
+    "label": "Cross-half agreement of C\n(Spearman ρ between donor halves A and B)",
+    "first_letter_or_digit": "C",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "y",
+    "label": "Donor splits",
+    "first_letter_or_digit": "D",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   }
+  ],
   "text_objects": [
    {
     "text": "conserved\n(Q75=0.59)",
@@ -3286,14 +3503,6 @@
     "style": "normal",
     "font_file": "Arial.ttf",
     "mathtext": false
-   },
-   {
-    "text": "C = per-gene Pearson correlation of the expression profile across the 35 matched cell-type centroids,\nhuman vs mouse (computed independently of the Procrustes axes).",
-    "size": 8.0,
-    "weight": "normal",
-    "style": "italic",
-    "font_file": "Arial Italic.ttf",
-    "mathtext": false
    }
   ]
  },
@@ -3302,7 +3511,7 @@
   "width_in": 7.3256,
   "height_in": 8.7325,
   "text": {
-   "text_objects": 148,
+   "text_objects": 151,
    "smallest_pt": 8.0,
    "largest_pt": 12.0,
    "font_files": [
@@ -3315,6 +3524,104 @@
    "all_arial": true,
    "all_8_to_12": true
   },
+  "axis_labels": [
+   {
+    "axis": "x",
+    "label": "Procrustes distance",
+    "first_letter_or_digit": "P",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "y",
+    "label": "Density",
+    "first_letter_or_digit": "D",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "x",
+    "label": "Joint-PCA rank",
+    "first_letter_or_digit": "J",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "y",
+    "label": "Independent-PCA rank",
+    "first_letter_or_digit": "I",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "x",
+    "label": "Signal strength",
+    "first_letter_or_digit": "S",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "y",
+    "label": "Detection rate (p < 0.05)",
+    "first_letter_or_digit": "D",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "x",
+    "label": "Signal strength",
+    "first_letter_or_digit": "S",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "y",
+    "label": "Spearman ρ (planted vs recovered)",
+    "first_letter_or_digit": "S",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "x",
+    "label": "Cells per type",
+    "first_letter_or_digit": "C",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "y",
+    "label": "Test-retest Spearman ρ",
+    "first_letter_or_digit": "T",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "x",
+    "label": "Expected quantile (uniform)",
+    "first_letter_or_digit": "E",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "y",
+    "label": "Observed p-value",
+    "first_letter_or_digit": "O",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   }
+  ],
   "text_objects": [
    {
     "text": "Observed\n(52.7)",
@@ -4061,7 +4368,7 @@
     "mathtext": false
    },
    {
-    "text": "−0.2",
+    "text": "−0.75",
     "size": 8.0,
     "weight": "normal",
     "style": "normal",
@@ -4069,7 +4376,7 @@
     "mathtext": false
    },
    {
-    "text": "0.0",
+    "text": "−0.50",
     "size": 8.0,
     "weight": "normal",
     "style": "normal",
@@ -4077,7 +4384,7 @@
     "mathtext": false
    },
    {
-    "text": "0.2",
+    "text": "−0.25",
     "size": 8.0,
     "weight": "normal",
     "style": "normal",
@@ -4085,7 +4392,7 @@
     "mathtext": false
    },
    {
-    "text": "0.4",
+    "text": "0.00",
     "size": 8.0,
     "weight": "normal",
     "style": "normal",
@@ -4093,7 +4400,7 @@
     "mathtext": false
    },
    {
-    "text": "0.6",
+    "text": "0.25",
     "size": 8.0,
     "weight": "normal",
     "style": "normal",
@@ -4101,7 +4408,7 @@
     "mathtext": false
    },
    {
-    "text": "0.8",
+    "text": "0.50",
     "size": 8.0,
     "weight": "normal",
     "style": "normal",
@@ -4109,7 +4416,7 @@
     "mathtext": false
    },
    {
-    "text": "1.0",
+    "text": "0.75",
     "size": 8.0,
     "weight": "normal",
     "style": "normal",
@@ -4117,7 +4424,15 @@
     "mathtext": false
    },
    {
-    "text": "1.2",
+    "text": "1.00",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "1.25",
     "size": 8.0,
     "weight": "normal",
     "style": "normal",
@@ -4173,7 +4488,7 @@
     "mathtext": false
    },
    {
-    "text": "real replication\nρ ≈ 0.15",
+    "text": "Cross-atlas ρ, four pairs:\n−0.30 to +0.19",
     "size": 8.0,
     "weight": "normal",
     "style": "normal",
@@ -4247,6 +4562,22 @@
    {
     "text": "Test-retest Spearman ρ",
     "size": 9.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−0.6",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "−0.4",
+    "size": 8.0,
     "weight": "normal",
     "style": "normal",
     "font_file": "Arial.ttf",
@@ -4505,9 +4836,9 @@
  "S2_Fig": {
   "figure": "S2_Fig",
   "width_in": 7.4055,
-  "height_in": 16.3352,
+  "height_in": 16.5852,
   "text": {
-   "text_objects": 247,
+   "text_objects": 250,
    "smallest_pt": 8.0,
    "largest_pt": 12.0,
    "font_files": [
@@ -4521,6 +4852,192 @@
    "all_arial": true,
    "all_8_to_12": true
   },
+  "axis_labels": [
+   {
+    "axis": "x",
+    "label": "PCA components (k)",
+    "first_letter_or_digit": "P",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "y",
+    "label": "ρ vs k=33 ranking",
+    "first_letter_or_digit": "ρ",
+    "starts_with_a_capital": false,
+    "starts_with_a_symbol": true,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "x",
+    "label": "PCA components (k)",
+    "first_letter_or_digit": "P",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "y",
+    "label": "Obs/null ratio",
+    "first_letter_or_digit": "O",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "x",
+    "label": "Full ranking",
+    "first_letter_or_digit": "F",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "y",
+    "label": "10x-only ranking",
+    "first_letter_or_digit": "1",
+    "starts_with_a_capital": false,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": true
+   },
+   {
+    "axis": "x",
+    "label": "Smart-seq2 fraction (%)",
+    "first_letter_or_digit": "S",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "y",
+    "label": "|Rank change|",
+    "first_letter_or_digit": "R",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "y",
+    "label": "Procrustes distance / null median\n(lower = more coherent)",
+    "first_letter_or_digit": "P",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "x",
+    "label": "Procrustes distance",
+    "first_letter_or_digit": "P",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "y",
+    "label": "Density",
+    "first_letter_or_digit": "D",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "x",
+    "label": "Procrustes distance",
+    "first_letter_or_digit": "P",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "y",
+    "label": "Density",
+    "first_letter_or_digit": "D",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "x",
+    "label": "Procrustes distance",
+    "first_letter_or_digit": "P",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "y",
+    "label": "Density",
+    "first_letter_or_digit": "D",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "x",
+    "label": "Procrustes distance",
+    "first_letter_or_digit": "P",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "y",
+    "label": "Density",
+    "first_letter_or_digit": "D",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "x",
+    "label": "Procrustes distance",
+    "first_letter_or_digit": "P",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "y",
+    "label": "Density",
+    "first_letter_or_digit": "D",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "x",
+    "label": "Procrustes distance",
+    "first_letter_or_digit": "P",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "y",
+    "label": "Density",
+    "first_letter_or_digit": "D",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "x",
+    "label": "Procrustes distance",
+    "first_letter_or_digit": "P",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "y",
+    "label": "Density",
+    "first_letter_or_digit": "D",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   }
+  ],
   "text_objects": [
    {
     "text": "k=33 baseline",
@@ -4955,14 +5472,6 @@
     "mathtext": false
    },
    {
-    "text": "Colors as in Fig. 3A",
-    "size": 8.0,
-    "weight": "normal",
-    "style": "italic",
-    "font_file": "Arial Italic.ttf",
-    "mathtext": false
-   },
-   {
     "text": "C",
     "size": 12.0,
     "weight": "bold",
@@ -5160,14 +5669,6 @@
     "weight": "normal",
     "style": "normal",
     "font_file": "Arial.ttf",
-    "mathtext": false
-   },
-   {
-    "text": "Colors as in Fig. 3A",
-    "size": 8.0,
-    "weight": "normal",
-    "style": "italic",
-    "font_file": "Arial Italic.ttf",
     "mathtext": false
    },
    {
@@ -5491,14 +5992,6 @@
     "mathtext": false
    },
    {
-    "text": " ***",
-    "size": 10.0,
-    "weight": "normal",
-    "style": "normal",
-    "font_file": "Arial.ttf",
-    "mathtext": false
-   },
-   {
     "text": "F",
     "size": 12.0,
     "weight": "bold",
@@ -5629,14 +6122,6 @@
    {
     "text": "−4",
     "size": 8.0,
-    "weight": "normal",
-    "style": "normal",
-    "font_file": "Arial.ttf",
-    "mathtext": false
-   },
-   {
-    "text": " ***",
-    "size": 10.0,
     "weight": "normal",
     "style": "normal",
     "font_file": "Arial.ttf",
@@ -5779,14 +6264,6 @@
     "mathtext": false
    },
    {
-    "text": " ***",
-    "size": 10.0,
-    "weight": "normal",
-    "style": "normal",
-    "font_file": "Arial.ttf",
-    "mathtext": false
-   },
-   {
     "text": "Procrustes distance",
     "size": 8.0,
     "weight": "normal",
@@ -5907,22 +6384,6 @@
     "mathtext": false
    },
    {
-    "text": "null median\n71.8",
-    "size": 8.0,
-    "weight": "normal",
-    "style": "normal",
-    "font_file": "Arial.ttf",
-    "mathtext": false
-   },
-   {
-    "text": "null draws of the\ncorrected run not stored",
-    "size": 8.0,
-    "weight": "normal",
-    "style": "italic",
-    "font_file": "Arial Italic.ttf",
-    "mathtext": false
-   },
-   {
     "text": "obs/null = 0.812",
     "size": 8.0,
     "weight": "normal",
@@ -5941,14 +6402,6 @@
    {
     "text": "−4",
     "size": 8.0,
-    "weight": "normal",
-    "style": "normal",
-    "font_file": "Arial.ttf",
-    "mathtext": false
-   },
-   {
-    "text": " ***",
-    "size": 10.0,
     "weight": "normal",
     "style": "normal",
     "font_file": "Arial.ttf",
@@ -6011,6 +6464,54 @@
     "mathtext": false
    },
    {
+    "text": "Density",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.0",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.1",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.2",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.3",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "0.4",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
     "text": "pan-Census (n = 22)",
     "size": 8.0,
     "weight": "bold",
@@ -6027,7 +6528,7 @@
     "mathtext": false
    },
    {
-    "text": "p = 0.022 *",
+    "text": "p = 0.022",
     "size": 8.0,
     "weight": "normal",
     "style": "normal",
@@ -6163,14 +6664,6 @@
     "mathtext": false
    },
    {
-    "text": " ***",
-    "size": 10.0,
-    "weight": "normal",
-    "style": "normal",
-    "font_file": "Arial.ttf",
-    "mathtext": false
-   },
-   {
     "text": "Procrustes distance",
     "size": 8.0,
     "weight": "normal",
@@ -6291,7 +6784,7 @@
     "mathtext": false
    },
    {
-    "text": "p = 0.0014 **",
+    "text": "p = 0.0014",
     "size": 8.0,
     "weight": "normal",
     "style": "normal",
@@ -6497,13 +6990,61 @@
     "style": "italic",
     "font_file": "Arial Italic.ttf",
     "mathtext": false
+   },
+   {
+    "text": "Lineage",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Immune",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Epithelial",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Stromal",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Endothelial",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
+   },
+   {
+    "text": "Metabolic",
+    "size": 8.0,
+    "weight": "normal",
+    "style": "normal",
+    "font_file": "Arial.ttf",
+    "mathtext": false
    }
   ]
  },
  "S3_Fig": {
   "figure": "S3_Fig",
   "width_in": 7.3877,
-  "height_in": 7.0624,
+  "height_in": 7.0757,
   "text": {
    "text_objects": 94,
    "smallest_pt": 8.0,
@@ -6518,9 +7059,35 @@
    "all_arial": true,
    "all_8_to_12": true
   },
+  "axis_labels": [
+   {
+    "axis": "x",
+    "label": "Rank by Procrustes residual\n(1 = largest, 35 = smallest)",
+    "first_letter_or_digit": "R",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "x",
+    "label": "Bootstrap CI width (within-atlas stability)",
+    "first_letter_or_digit": "B",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "y",
+    "label": "Mean cross-atlas rank shift",
+    "first_letter_or_digit": "M",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   }
+  ],
   "text_objects": [
    {
-    "text": "divergent\n(high residual)",
+    "text": "High residual",
     "size": 8.0,
     "weight": "normal",
     "style": "normal",
@@ -6528,7 +7095,7 @@
     "mathtext": false
    },
    {
-    "text": "conserved\n(low residual)",
+    "text": "Low residual",
     "size": 8.0,
     "weight": "normal",
     "style": "normal",
@@ -6544,7 +7111,7 @@
     "mathtext": false
    },
    {
-    "text": "Residual magnitude rank\n(1 = most diverged, 35 = most conserved)",
+    "text": "Rank by Procrustes residual\n(1 = largest, 35 = smallest)",
     "size": 9.0,
     "weight": "normal",
     "style": "normal",
@@ -6872,7 +7439,7 @@
     "mathtext": false
    },
    {
-    "text": "Bootstrap 95% CI on per-type\ndivergence rankings\n(n = 1000, full pipeline)",
+    "text": "Bootstrap 95% CI on per-type\nranks by Procrustes residual\n(n = 1000, full pipeline)",
     "size": 9.0,
     "weight": "bold",
     "style": "normal",
@@ -6888,7 +7455,7 @@
     "mathtext": false
    },
    {
-    "text": "Stable divergent",
+    "text": "Stable, high residual",
     "size": 8.0,
     "weight": "normal",
     "style": "normal",
@@ -6896,7 +7463,7 @@
     "mathtext": false
    },
    {
-    "text": "Stable conserved",
+    "text": "Stable, intermediate",
     "size": 8.0,
     "weight": "normal",
     "style": "normal",
@@ -6904,7 +7471,7 @@
     "mathtext": false
    },
    {
-    "text": "Stable intermediate",
+    "text": "Stable, low residual",
     "size": 8.0,
     "weight": "normal",
     "style": "normal",
@@ -7248,7 +7815,7 @@
     "mathtext": false
    },
    {
-    "text": "Stable divergent",
+    "text": "Stable, high residual",
     "size": 8.0,
     "weight": "normal",
     "style": "normal",
@@ -7256,7 +7823,7 @@
     "mathtext": false
    },
    {
-    "text": "Stable intermediate",
+    "text": "Stable, intermediate",
     "size": 8.0,
     "weight": "normal",
     "style": "normal",
@@ -7264,7 +7831,7 @@
     "mathtext": false
    },
    {
-    "text": "Stable conserved",
+    "text": "Stable, low residual",
     "size": 8.0,
     "weight": "normal",
     "style": "normal",
@@ -7292,6 +7859,16 @@
    "all_arial": true,
    "all_8_to_12": true
   },
+  "axis_labels": [
+   {
+    "axis": "y",
+    "label": "Obs/null ratio",
+    "first_letter_or_digit": "O",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   }
+  ],
   "text_objects": [
    {
     "text": "permutation null\n(obs/null = 1.0)",
@@ -7350,7 +7927,7 @@
     "mathtext": false
    },
    {
-    "text": "obs/null ratio",
+    "text": "Obs/null ratio",
     "size": 9.0,
     "weight": "normal",
     "style": "normal",
@@ -7433,6 +8010,40 @@
    "all_arial": true,
    "all_8_to_12": true
   },
+  "axis_labels": [
+   {
+    "axis": "x",
+    "label": "Cluster granularity K (marker-similarity groups)",
+    "first_letter_or_digit": "C",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "y",
+    "label": "Obs/null (lower = stronger)",
+    "first_letter_or_digit": "O",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "x",
+    "label": "Marker-distinctness\n(mean dist. to other types)",
+    "first_letter_or_digit": "M",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   },
+   {
+    "axis": "y",
+    "label": "Procrustes residual (per type)",
+    "first_letter_or_digit": "P",
+    "starts_with_a_capital": true,
+    "starts_with_a_symbol": false,
+    "starts_with_a_number": false
+   }
+  ],
   "text_objects": [
    {
     "text": "A",
@@ -7443,7 +8054,7 @@
     "mathtext": false
    },
    {
-    "text": "cluster granularity K (marker-similarity groups)",
+    "text": "Cluster granularity K (marker-similarity groups)",
     "size": 9.0,
     "weight": "normal",
     "style": "normal",
@@ -7611,7 +8222,7 @@
     "mathtext": false
    },
    {
-    "text": "obs/null (lower = stronger)",
+    "text": "Obs/null (lower = stronger)",
     "size": 9.0,
     "weight": "normal",
     "style": "normal",
@@ -7739,7 +8350,7 @@
     "mathtext": false
    },
    {
-    "text": "marker-distinctness\n(mean dist. to other types)",
+    "text": "Marker-distinctness\n(mean dist. to other types)",
     "size": 9.0,
     "weight": "normal",
     "style": "normal",

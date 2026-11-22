@@ -11,6 +11,10 @@ What it holds
 
 Nothing here computes a result. Every number a figure shows is read from a file through read_json(), read_csv()
 or read_npy(), which record the file and the field.
+
+Second pass of brief 9 (2026-11-22): axis_labels() lists the x and y label of every axes of a figure (a colour
+bar is an axes) and whether each starts with a capital letter, a Greek symbol or a number. Both writers store
+the list in out/text_audit.json, and check_figures.py reads it. Nothing else is changed here.
 """
 import hashlib
 import io
@@ -515,6 +519,29 @@ def audit_summary(rows):
             "all_arial": not bad_font, "all_8_to_12": not bad_size}
 
 
+def axis_labels(fig):
+    """The x and y label of every visible axes of the figure (a colour bar is an axes), and whether each starts with
+    a capital letter: the first letter or digit of the label is tested (a leading sign such as "|" is passed over).
+    A label that starts with a Greek symbol (the quantity rho) or with a number (the name "10x") is listed apart:
+    neither has a capital form that keeps its meaning."""
+    rows = []
+    for ax in fig.get_axes():
+        if not ax.get_visible():
+            continue
+        for which, axis in (("x", ax.xaxis), ("y", ax.yaxis)):
+            lab = axis.get_label()
+            s = lab.get_text()
+            if not s or not s.strip() or not lab.get_visible() or not axis.get_visible():
+                continue
+            first = next((ch for ch in s if ch.isalnum()), "")
+            number = first.isdigit()
+            symbol = bool(first) and "\u0370" <= first <= "\u03ff"
+            rows.append({"axis": which, "label": s, "first_letter_or_digit": first,
+                         "starts_with_a_capital": bool(first) and first.isupper() and not symbol and not number,
+                         "starts_with_a_symbol": symbol, "starts_with_a_number": number})
+    return rows
+
+
 # ----------------------------------------------------------------------------------------------- writers
 def page_bbox(fig, margin_pt=MARGIN_PT):
     """The bounding box of everything drawn, in inches, with the white margin added.
@@ -576,7 +603,7 @@ def save_main_figure(fig, stem, *, audit_json=None):
         if size < TIFF_MAX_BYTES:
             break
     result = {"figure": stem, "width_in": round(w_in, 4), "height_in": round(h_in, 4), "tiff": info, "text": summ,
-              "text_objects": rows}
+              "axis_labels": axis_labels(fig), "text_objects": rows}
     if audit_json is not None:
         audit_json[stem] = result
     print(f"wrote {stem}: {w_in:.3f} x {h_in:.3f} in; TIFF {info['pixels'][0]} x {info['pixels'][1]} px at "
@@ -598,7 +625,7 @@ def save_supporting_figure(fig, stem, *, audit_json=None):
     fig.savefig(OUT / f"{stem}.pdf", bbox_inches=box, metadata={"CreationDate": None})
     fig.savefig(OUT / f"{stem}.png", dpi=150, bbox_inches=box, metadata={"Software": None})
     result = {"figure": stem, "width_in": round(box.width, 4), "height_in": round(box.height, 4), "text": summ,
-              "text_objects": rows}
+              "axis_labels": axis_labels(fig), "text_objects": rows}
     if audit_json is not None:
         audit_json[stem] = result
     print(f"wrote {stem}: {box.width:.3f} x {box.height:.3f} in; text {summ['smallest_pt']:g} to "

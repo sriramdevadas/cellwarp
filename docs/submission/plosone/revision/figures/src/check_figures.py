@@ -13,6 +13,9 @@ status 1 if a check fails.
   3. figure_values.json against the result files: every entry is read again from its file and field and compared
      with the value recorded; where the entry gives a format, the text as drawn is formed again from the value.
   4. One image per main figure with the submitted and the revised figure side by side, and one sheet of the five.
+  5. Second pass of brief 9: every axis label starts with a capital letter, from the labels each builder recorded
+     in out/text_audit.json. A label that begins with a Greek symbol or with a number is listed and does not fail
+     the check: neither has a capital form that keeps its meaning.
 """
 import csv
 import glob
@@ -346,6 +349,36 @@ def compare_images():
     return made
 
 
+# ------------------------------------------------------------------------------------- 5. the axis labels
+def check_axis_labels():
+    """Every axis label of the ten figures starts with a capital letter (second pass of brief 9)."""
+    audit = json.load(open(OUT / "text_audit.json"))
+    per_fig, lower, symbols, numbers, n = {}, [], [], [], 0
+    for stem in MAIN + SUPP:
+        labels = audit[stem].get("axis_labels")
+        if labels is None:
+            fail(f"{stem}: no axis labels recorded in text_audit.json; build the figure again")
+            continue
+        low = [l["label"] for l in labels if not l["starts_with_a_capital"] and not l["starts_with_a_symbol"]
+               and not l["starts_with_a_number"]]
+        sym = [l["label"] for l in labels if l["starts_with_a_symbol"]]
+        num = [l["label"] for l in labels if l["starts_with_a_number"]]
+        per_fig[stem] = {"axis_labels": len(labels),
+                         "start_with_a_capital": sum(1 for l in labels if l["starts_with_a_capital"]),
+                         "start_with_a_symbol": sym, "start_with_a_number": num,
+                         "start_with_a_lower_case_letter": low,
+                         "labels": [l["label"] for l in labels]}
+        n += len(labels)
+        lower += [[stem, l] for l in low]
+        symbols += [[stem, l] for l in sym]
+        numbers += [[stem, l] for l in num]
+        for l in low:
+            fail(f"{stem}: the axis label {l!r} does not start with a capital letter")
+    return {"axis_labels": n, "start_with_a_capital": n - len(lower) - len(symbols) - len(numbers),
+            "start_with_a_lower_case_letter": lower, "start_with_a_symbol": symbols, "start_with_a_number": numbers,
+            "per_figure": per_fig, "pass": not lower}
+
+
 def main():
     report = {"what": "Checks of engineer brief 9 on the revised figures",
               "script": "docs/submission/plosone/revision/figures/src/check_figures.py"}
@@ -353,6 +386,7 @@ def main():
     report["2_text"] = check_text()
     report["3_values"] = check_values()
     report["4_images"] = compare_images()
+    report["5_axis_labels"] = check_axis_labels()
     for stem in SUPP:
         p = OUT / f"{stem}.pdf"
         report.setdefault("supporting_pdfs", {})[stem] = {"bytes": p.stat().st_size,
@@ -378,6 +412,10 @@ def main():
           f"{v['equal']} equal; {v['as_drawn_formed_again']} of {v['with_a_format']} drawn texts formed again; "
           f"{len(v['regenerated_when_drawn_no_file_holds_them'])} arrays regenerated when drawn; "
           f"{len(v['problems'])} problems")
+    a = report["5_axis_labels"]
+    print(f"axis labels: {a['axis_labels']}; {a['start_with_a_capital']} start with a capital; start with a lower-case "
+          f"letter: {a['start_with_a_lower_case_letter']}; with a symbol: {a['start_with_a_symbol']}; with a number: "
+          f"{a['start_with_a_number']}")
     print(f"images: {len(report['4_images'])} written; failures: {len(FAILS)}")
     sys.exit(0 if not FAILS else 1)
 

@@ -8,7 +8,7 @@
   "inventory_row": "the row of s13_inventory_closed.csv, with the file and field that row names"
  },
  "checked_by": "docs/submission/plosone/revision/figures/src/check_figures.py",
- "n_entries": 322,
+ "n_entries": 326,
  "entries": [
   {
    "figure": "Fig 1",
@@ -330,7 +330,7 @@
    "figure": "Fig 1",
    "panel": "D",
    "what": "observed Procrustes distance (red line and its label)",
-   "as_drawn": "21.3",
+   "as_drawn": "21.35",
    "file": "analysis/redteam/revision/rv11_mouse_lemur_rebuild.json",
    "field": "corrected.distance",
    "value_read": 21.34944411312249,
@@ -339,7 +339,7 @@
     "corrected",
     "distance"
    ],
-   "format": "f1",
+   "format": "f2",
    "inventory_row": "T13",
    "inventory_source_file": "analysis/redteam/revision/rv11_mouse_lemur_rebuild.json",
    "inventory_source_field": "corrected.p_value"
@@ -3519,20 +3519,6 @@
    "median_minus_stored": 3.687317717826488e-08
   },
   {
-   "figure": "Fig 5",
-   "panel": "(line under the panels)",
-   "what": "number of matched cell types in the definition of C",
-   "as_drawn": "35",
-   "file": "analysis/permutation_1M/results_1M.json",
-   "field": "n_cell_types",
-   "value_read": 35,
-   "kind": "json",
-   "path": [
-    "n_cell_types"
-   ],
-   "format": "int"
-  },
-  {
    "figure": "S1 Fig",
    "panel": "A",
    "what": "null distribution of the independent-PCA test (histogram, 120 bins)",
@@ -4080,6 +4066,81 @@
    ],
    "table_field": "ci_upper",
    "where": null
+  },
+  {
+   "figure": "S1 Fig",
+   "panel": "E",
+   "what": "matched-n cross-atlas ranking correlation, Sun 2023 (upper end of the band and of its label)",
+   "as_drawn": "+0.19",
+   "file": "analysis/redteam/gate1/followup/v8_matched_n_reruns.json",
+   "field": "rows.Sun2023.matched_n_rho",
+   "value_read": 0.189,
+   "kind": "json",
+   "path": [
+    "rows",
+    "Sun2023",
+    "matched_n_rho"
+   ],
+   "format": "signed2",
+   "inventory_row": "T25",
+   "inventory_source_file": "analysis/redteam/gate1/followup/v8_matched_n_reruns.json; output/validation/sun2023_replication_expanded/ranking_comparison.csv",
+   "inventory_source_field": "rows.Sun2023.primary_matched_n_residuals; column sun2023_residual",
+   "note": "the file stores three decimals"
+  },
+  {
+   "figure": "S1 Fig",
+   "panel": "E",
+   "what": "matched-n cross-atlas ranking correlation, PanSci (inside the band)",
+   "as_drawn": "(inside the band; not printed)",
+   "file": "analysis/redteam/gate1/followup/v8_matched_n_reruns.json",
+   "field": "rows.PanSci.matched_n_rho",
+   "value_read": 0.141,
+   "kind": "json",
+   "path": [
+    "rows",
+    "PanSci",
+    "matched_n_rho"
+   ],
+   "inventory_row": "T26",
+   "inventory_source_file": "analysis/redteam/gate1/followup/v8_matched_n_reruns.json; output/validation/pansci_replication/ranking_comparison.csv",
+   "inventory_source_field": "rows.PanSci.primary_matched_n_residuals; column pansci_residual",
+   "note": "the file stores three decimals"
+  },
+  {
+   "figure": "S1 Fig",
+   "panel": "E",
+   "what": "matched-n cross-atlas ranking correlation, CellHint (inside the band)",
+   "as_drawn": "(inside the band; not printed)",
+   "file": "analysis/harmonized_replication/sensitivity_analysis.csv",
+   "field": "rho[level=0_unharmonized]",
+   "value_read": -0.1392857142857142,
+   "kind": "csv_value",
+   "inventory_row": "T27",
+   "inventory_source_file": "analysis/harmonized_replication/sensitivity_analysis.csv",
+   "inventory_source_field": "row[level=0_unharmonized].p_value",
+   "column": "rho",
+   "where": {
+    "level": "0_unharmonized"
+   }
+  },
+  {
+   "figure": "S1 Fig",
+   "panel": "E",
+   "what": "matched-n cross-atlas ranking correlation, pan-Census (lower end of the band and of its label)",
+   "as_drawn": "−0.30",
+   "file": "analysis/redteam/revision/rv10_pan_census_rebuild.json",
+   "field": "step4_ranking_at_matched_n_as_V8.corrected.matched_n_rho",
+   "value_read": -0.30434782608695654,
+   "kind": "json",
+   "path": [
+    "step4_ranking_at_matched_n_as_V8",
+    "corrected",
+    "matched_n_rho"
+   ],
+   "format": "signed2",
+   "inventory_row": "T28",
+   "inventory_source_file": "analysis/redteam/revision/rv10_pan_census_rebuild.json",
+   "inventory_source_field": "step4_ranking_at_matched_n_as_V8.corrected.primary_matched_n_residuals; step3_corrected.per_type_residuals"
   },
   {
    "figure": "S1 Fig",
@@ -4638,7 +4699,7 @@
   {
    "figure": "S2 Fig",
    "panel": "F",
-   "what": "Sun et al. 2023: status that decides the frame (orange frame: False) and the stars (***)",
+   "what": "Sun et al. 2023: status that decides the frame (orange frame: False)",
    "as_drawn": "(teal frame)",
    "file": "analysis/redteam/revision/s13_inventory_closed.csv",
    "field": "significance_status[number=T19]",
@@ -4746,7 +4807,7 @@
   {
    "figure": "S2 Fig",
    "panel": "F",
-   "what": "PanSci: status that decides the frame (orange frame: False) and the stars (***)",
+   "what": "PanSci: status that decides the frame (orange frame: False)",
    "as_drawn": "(teal frame)",
    "file": "analysis/redteam/revision/s13_inventory_closed.csv",
    "field": "significance_status[number=T20]",
@@ -4854,7 +4915,7 @@
   {
    "figure": "S2 Fig",
    "panel": "F",
-   "what": "CellHint: status that decides the frame (orange frame: False) and the stars (***)",
+   "what": "CellHint: status that decides the frame (orange frame: False)",
    "as_drawn": "(teal frame)",
    "file": "analysis/redteam/revision/s13_inventory_closed.csv",
    "field": "significance_status[number=T21]",
@@ -4965,7 +5026,7 @@
   {
    "figure": "S2 Fig",
    "panel": "F",
-   "what": "pan-Census: status that decides the frame (orange frame: False) and the stars (***)",
+   "what": "pan-Census: status that decides the frame (orange frame: False)",
    "as_drawn": "(teal frame)",
    "file": "analysis/redteam/revision/s13_inventory_closed.csv",
    "field": "significance_status[number=T22]",
@@ -4982,8 +5043,8 @@
   {
    "figure": "S2 Fig",
    "panel": "F",
-   "what": "pan-Census: median of the null (dashed line; no histogram)",
-   "as_drawn": "71.8",
+   "what": "pan-Census: stored median of the null (checks the draws)",
+   "as_drawn": "(not drawn; it checks the draws)",
    "file": "analysis/redteam/revision/rv10_pan_census_rebuild.json",
    "field": "step3_corrected.permutation_test.null_median",
    "value_read": 71.77624293534029,
@@ -4993,10 +5054,29 @@
     "permutation_test",
     "null_median"
    ],
-   "format": "f1",
    "inventory_row": "T22",
    "inventory_source_file": "analysis/redteam/revision/rv10_pan_census_rebuild.json",
    "inventory_source_field": "step3_corrected.permutation_test.p_value"
+  },
+  {
+   "figure": "S2 Fig",
+   "panel": "F",
+   "what": "pan-Census: the 10,000 null draws of the corrected run (histogram, 40 bins)",
+   "as_drawn": "(drawn as a histogram)",
+   "file": "analysis/redteam/revision/rv10_pan_census_null_draws.npy",
+   "field": "(the whole array)",
+   "value_read": {
+    "n": 10000,
+    "sha256_of_float64_bytes": "0ae1d94652bc3a1347d18c90db9c76a129cb1a21a2e2360e1721ab26df754a95",
+    "minimum": 61.57103593442579,
+    "maximum": 78.66576059510453,
+    "median": 71.77624293534029
+   },
+   "kind": "npy",
+   "inventory_row": "T22",
+   "inventory_source_file": "analysis/redteam/revision/rv10_pan_census_rebuild.json",
+   "inventory_source_field": "step3_corrected.permutation_test.p_value",
+   "note": "stored by rv10_pan_census_null_draws.py (brief 9, second pass, the third repeat)"
   },
   {
    "figure": "S2 Fig",
@@ -5080,7 +5160,7 @@
   {
    "figure": "S2 Fig",
    "panel": "F",
-   "what": "Andrews et al.: status that decides the frame (orange frame: True) and the stars (*)",
+   "what": "Andrews et al.: status that decides the frame (orange frame: True)",
    "as_drawn": "(orange frame)",
    "file": "analysis/redteam/revision/s13_inventory_closed.csv",
    "field": "significance_status[number=T23]",
@@ -5201,7 +5281,7 @@
   {
    "figure": "S2 Fig",
    "panel": "F",
-   "what": "MCA × HCA: status that decides the frame (orange frame: False) and the stars (***)",
+   "what": "MCA × HCA: status that decides the frame (orange frame: False)",
    "as_drawn": "(teal frame)",
    "file": "analysis/redteam/revision/s13_inventory_closed.csv",
    "field": "significance_status[number=T24]",
@@ -5219,7 +5299,7 @@
    "figure": "S2 Fig",
    "panel": "F",
    "what": "MCA × HCA: stored median of the null (checks the draws)",
-   "as_drawn": "(drawn, not printed)",
+   "as_drawn": "(not drawn; it checks the draws)",
    "file": "analysis/redteam/revision/rv9_hca_mca_rebuild.json",
    "field": "step4.mca_x_hca.corrected.null_median",
    "value_read": 56.238406149817806,
@@ -5237,9 +5317,9 @@
   {
    "figure": "S2 Fig",
    "panel": "F",
-   "what": "MCA × HCA: the 10,000 null draws of RV9's run (histogram, 40 bins)",
+   "what": "MCA × HCA: the 10,000 null draws of the corrected run (histogram, 40 bins)",
    "as_drawn": "(drawn as a histogram)",
-   "file": "data/revision/rv9/out_script14/null_distribution.npy",
+   "file": "analysis/redteam/revision/rv9_mca_hca_null_draws.npy",
    "field": "(the whole array)",
    "value_read": {
     "n": 10000,
@@ -5252,7 +5332,7 @@
    "inventory_row": "T24",
    "inventory_source_file": "analysis/redteam/revision/rv9_hca_mca_rebuild.json",
    "inventory_source_field": "step4.mca_x_hca.corrected.p_value",
-   "note": "a working file of RV9 that git ignores; its median equals the stored null median exactly"
+   "note": "a tracked copy, byte for byte, of the draws that RV9's run of the deposited script left in its working folder (rv9_mca_hca_null_draws.json)"
   },
   {
    "figure": "S2 Fig",
@@ -5336,7 +5416,7 @@
   {
    "figure": "S2 Fig",
    "panel": "F",
-   "what": "HCA × Tabula Sapiens: status that decides the frame (orange frame: True) and the stars (**)",
+   "what": "HCA × Tabula Sapiens: status that decides the frame (orange frame: True)",
    "as_drawn": "(orange frame)",
    "file": "analysis/redteam/revision/s13_inventory_closed.csv",
    "field": "significance_status[number=T90]",

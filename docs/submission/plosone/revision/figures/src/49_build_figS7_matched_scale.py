@@ -18,6 +18,9 @@ Changes made in this copy (brief 9, S4 Fig: the two values and their exact p, an
      italic. The fold difference is still the ratio of the two obs/null values, computed when drawn. The label
      of the dashed line is set in two lines to the right of the second violin.
   5. The legend labels of the two scatter calls, which the source never displayed, are dropped.
+
+Second pass of brief 9 (2026-11-22; PLAN.md, "Brief 9, amendment 1")
+  6. The y label starts with a capital letter: "Obs/null ratio". Nothing else is changed.
 """
 from __future__ import annotations
 
@@ -113,7 +116,7 @@ def draw(ax):
                        fontsize=rc.FS_TICK)
     ax.set_xlim(-0.6, 1.9)
     ax.set_ylim(0, 1.1)
-    ax.set_ylabel("obs/null ratio")
+    ax.set_ylabel("Obs/null ratio")
     for spine in ("top", "right"):
         ax.spines[spine].set_visible(False)
 

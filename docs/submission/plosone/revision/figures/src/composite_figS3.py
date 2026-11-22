@@ -22,6 +22,15 @@ Changes made in this copy (brief 9, S3 Fig: panel B takes the values of the file
   4. Panel A, content unchanged. The number of bootstrap iterations in its title is counted from
      analysis/bootstrap_rankings/bootstrap_rankings_raw.csv instead of being typed (1000 in the source).
   5. Both keys stand under their axes.
+
+Second pass of brief 9 (2026-11-22; PLAN.md, "Brief 9, amendment 1")
+  6. Panel A: the title reads "Bootstrap 95% CI on per-type ranks by Procrustes residual", with its last line
+     (n and "full pipeline") as before; the two header labels read "High residual" and "Low residual"; the
+     x label reads "Rank by Procrustes residual (1 = largest, 35 = smallest)", the 35 still counted from the file.
+  7. Panels A and B: the stability categories of both keys read "Stable, high residual", "Stable,
+     intermediate" and "Stable, low residual". The key of panel A lists them in that order, as the key of
+     panel B already did (it followed the order of the colour table: high, low, intermediate). Nothing else is
+     changed.
 """
 import sys
 from pathlib import Path
@@ -56,9 +65,14 @@ CATEGORY_COLORS = {
     "UNSTABLE": C_GRAY,              # unstable
 }
 CATEGORY_DISPLAY = {
-    "STABLE_FLEXIBLE": "Stable divergent", "STABLE_RIGID": "Stable conserved", "STABLE_MIDDLE": "Stable intermediate",
+    "STABLE_FLEXIBLE": "Stable, high residual", "STABLE_RIGID": "Stable, low residual",
+    "STABLE_MIDDLE": "Stable, intermediate",
     "MODERATE": "Moderate", "UNSTABLE": "Unstable",
 }
+
+
+# the order of the entries of both keys (second pass of brief 9): from high residual to low, as panel B lists them
+KEY_ORDER = ("STABLE_FLEXIBLE", "STABLE_MIDDLE", "STABLE_RIGID", "MODERATE", "UNSTABLE")
 
 
 def short_name(ct):
@@ -99,15 +113,15 @@ def generate_panel_c(ax):
     ax.axvline(RANK_TOP_THIRD + 0.5, color=C_GRAY, linestyle=":", alpha=0.5, linewidth=0.6)
     ax.axvline(RANK_BOTTOM_THIRD - 0.5, color=C_GRAY, linestyle=":", alpha=0.5, linewidth=0.6)
     # Zone labels
-    ax.text(RANK_TOP_THIRD / 2, len(df) + 0.5, "divergent\n(high residual)", ha="center", va="bottom",
+    ax.text(RANK_TOP_THIRD / 2, len(df) + 0.5, "High residual", ha="center", va="bottom",
             fontsize=rc.FS_TEXT, color=C_ORANGE)
-    ax.text((RANK_BOTTOM_THIRD + n_types) / 2, len(df) + 0.5, "conserved\n(low residual)", ha="center", va="bottom",
+    ax.text((RANK_BOTTOM_THIRD + n_types) / 2, len(df) + 0.5, "Low residual", ha="center", va="bottom",
             fontsize=rc.FS_TEXT, color=C_TEAL)
 
     ax.set_xlim(0, n_types + 1)
     ax.set_ylim(-1, len(df) + 3.2)
-    ax.set_xlabel(f"Residual magnitude rank\n(1 = most diverged, {t_types} = most conserved)")
-    ax.set_title(f"Bootstrap 95% CI on per-type\ndivergence rankings\n(n = {n_boot}, full pipeline)",
+    ax.set_xlabel(f"Rank by Procrustes residual\n(1 = largest, {t_types} = smallest)")
+    ax.set_title(f"Bootstrap 95% CI on per-type\nranks by Procrustes residual\n(n = {n_boot}, full pipeline)",
                  fontsize=rc.FS_TITLE, fontweight="bold", linespacing=1.15)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
@@ -117,7 +131,7 @@ def generate_panel_c(ax):
 
     # Key: only the categories present in this run
     present = set(df["category"].unique())
-    handles = [mpatches.Patch(color=c, label=CATEGORY_DISPLAY.get(l, l)) for l, c in CATEGORY_COLORS.items()
+    handles = [mpatches.Patch(color=CATEGORY_COLORS[l], label=CATEGORY_DISPLAY.get(l, l)) for l in KEY_ORDER
                if l in present]
     ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.30, -0.105), fontsize=rc.FS_TEXT, ncol=1,
               title="Stability category", frameon=False, handlelength=1.2, labelspacing=0.25)

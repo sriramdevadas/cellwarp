@@ -35,6 +35,16 @@ Changes made in this copy (brief 9, S2 Fig F: every value, p and mark from the f
   5. A p at a permutation floor is printed as the bound it is, with the exponent as a raised Arial text object;
      an exact p is printed to two significant digits.
   6. Text is Arial at 8 points or more (tick labels were 6 points, labels and annotations 7).
+
+Second pass of brief 9 (2026-11-22; PLAN.md, "Brief 9, amendment 1")
+  7. pan-Census (T22) has its histogram: the 10,000 draws of the corrected run, stored by the third repeat
+     (analysis/redteam/revision/rv10_pan_census_null_draws.npy). MCA x HCA (T24) reads the tracked copy of RV9's
+     draws (analysis/redteam/revision/rv9_mca_hca_null_draws.npy), which is byte for byte the working file it read
+     before. For both the build stops if the median of the draws is not the null median the result file stores.
+     The branch that drew a panel without a histogram is removed, and with it the dashed line and the printed
+     value of the null median in the pan-Census panel. Item 3 above describes T22 and T24 as they were.
+  8. The stars after the p-values are removed from all seven panels (sig_marker() is gone); the frame carries the
+     status. Item 4 above describes the stars as they were.
 """
 import sys
 from pathlib import Path
@@ -51,7 +61,8 @@ HATCH_STATUS = "significant before correction only"
 F_EXACT6 = "analysis/redteam/revision/rv19_exact_p_six_landmarks.json"
 F_RV10 = "analysis/redteam/revision/rv10_pan_census_rebuild.json"
 F_RV9 = "analysis/redteam/revision/rv9_hca_mca_rebuild.json"
-RV9_DRAWS = "data/revision/rv9/out_script14/null_distribution.npy"
+RV9_DRAWS = "analysis/redteam/revision/rv9_mca_hca_null_draws.npy"          # second pass: the tracked copy
+RV10_DRAWS = "analysis/redteam/revision/rv10_pan_census_null_draws.npy"     # second pass: the third repeat
 
 # Colours of the source (no red-green pair)
 COLOR_DEFAULT = "#2C7A7B"   # muted teal: the frame of a panel with no mark
@@ -82,7 +93,8 @@ DATASETS = [
          obs=["step3_corrected", "procrustes", "distance"],
          ratio=["step3_corrected", "permutation_test", "obs_null_ratio"],
          p=["step3_corrected", "permutation_test", "p_value"], n=["step3_corrected", "n_cell_types"],
-         null=("median_only", ["step3_corrected", "permutation_test", "null_median"])),
+         null=("checked_npy", RV10_DRAWS, ["step3_corrected", "permutation_test", "null_median"],
+               "stored by rv10_pan_census_null_draws.py (brief 9, second pass, the third repeat)")),
     dict(key="andrews", title="Andrews et al.", row="T23", file=F_EXACT6,
          obs=["tests", "a_andrews", "observed", "procrustes_align_distance"],
          ratio=["tests", "a_andrews", "as_the_script_defines_it", "obs_null_stored"],
@@ -91,7 +103,9 @@ DATASETS = [
     dict(key="mca_hca", title="MCA × HCA", row="T24", file=F_RV9,
          obs=["step4", "mca_x_hca", "corrected", "distance"], ratio=["step4", "mca_x_hca", "corrected", "obs_null_ratio"],
          p=["step4", "mca_x_hca", "corrected", "p_value"], n=["step4", "mca_x_hca", "corrected", "n_types"],
-         null=("untracked_npy", RV9_DRAWS, ["step4", "mca_x_hca", "corrected", "null_median"])),
+         null=("checked_npy", RV9_DRAWS, ["step4", "mca_x_hca", "corrected", "null_median"],
+               "a tracked copy, byte for byte, of the draws that RV9's run of the deposited script left in its "
+               "working folder (rv9_mca_hca_null_draws.json)")),
 ]
 DIAGNOSTIC = dict(key="hca_ts", title="HCA × Tabula Sapiens", subtitle="(within-human diagnostic)", row="T90",
                   file=F_EXACT6, obs=["tests", "b_within_human_control", "observed", "procrustes_align_distance"],
@@ -99,17 +113,6 @@ DIAGNOSTIC = dict(key="hca_ts", title="HCA × Tabula Sapiens", subtitle="(within
                   p=["tests", "b_within_human_control", "exact", "exact_p"], n=["tests", "b_within_human_control", "n_types"],
                   null=("json", ["tests", "b_within_human_control", "distances_of_the_720_relabelings_in_itertools_order"]))
 NOTES = {}
-
-
-def sig_marker(p):
-    """The stars of the source, from the p read."""
-    if p <= 0.0001:
-        return "***"
-    if p <= 0.01:
-        return "**"
-    if p <= 0.05:
-        return "*"
-    return "n.s."
 
 
 def plot_mini_panel(ax, ds, is_diagnostic=False):
@@ -127,65 +130,47 @@ def plot_mini_panel(ax, ds, is_diagnostic=False):
         raise SystemExit(f"STOP: {row} read from {ds['file']} differs from its row of s13_inventory_closed.csv")
     status = inv["significance_status"]
     marked = status == HATCH_STATUS
-    star = sig_marker(p)
-    rc.log_value(FIG, PANEL, f"{name}: status that decides the frame (orange frame: {marked}) and the stars ({star})",
+    rc.log_value(FIG, PANEL, f"{name}: status that decides the frame (orange frame: {marked})",
                  "(orange frame)" if marked else "(teal frame)", rc.INVENTORY, f"significance_status[number={row}]",
                  status, kind="csv_value", row=row, column="significance_status", where={"number": row})
     edge = COLOR_MARKED if marked else COLOR_DEFAULT
     hist_color = COLOR_HIST_D if is_diagnostic else (COLOR_HIST_M if marked else COLOR_HIST)
 
     kind = ds["null"][0]
-    null, median_line = None, None
+    null = None
     if kind == "npy":
         null = rc.read_npy(FIG, PANEL, f"{name}: the null draws of the deposited run (histogram, 40 bins)", ds["null"][1], row=row)
     elif kind == "json":
         null = rc.read_json_series(FIG, PANEL, f"{name}: the distances of all 720 relabelings (histogram, 40 bins)",
                                    ds["file"], ds["null"][1], row=row, drawn="(drawn as a histogram)")
-    elif kind == "untracked_npy":
+    elif kind == "checked_npy":
+        # the 10,000 draws of a corrected run, in a tracked file; drawn only if they are the draws of the result file
         stored_med, _ = rc.read_json(FIG, PANEL, f"{name}: stored median of the null (checks the draws)", ds["file"],
-                                     ds["null"][2], None, row=row)
-        path = rc.ROOT / ds["null"][1]
-        if path.is_file() and float(np.median(np.load(path))) == stored_med:
-            null = rc.read_npy(FIG, PANEL, f"{name}: the 10,000 null draws of RV9's run (histogram, 40 bins)", ds["null"][1],
-                               row=row, note="a working file of RV9 that git ignores; its median equals the stored "
-                               "null median exactly")
-        else:
-            median_line = stored_med
-            NOTES[name] = "the null draws of the corrected run are not on disk; no histogram"
+                                     ds["null"][2], None, row=row, drawn="(not drawn; it checks the draws)")
+        null = rc.read_npy(FIG, PANEL, f"{name}: the 10,000 null draws of the corrected run (histogram, 40 bins)",
+                           ds["null"][1], row=row, note=ds["null"][3])
+        if float(np.median(null)) != stored_med or len(null) != 10000:
+            raise SystemExit(f"STOP: the stored null draws of {name} are not those of its result file")
     else:
-        median_line, _ = rc.read_json(FIG, PANEL, f"{name}: median of the null (dashed line; no histogram)", ds["file"],
-                                      ds["null"][1], "f1", row=row)
-        NOTES[name] = "the null draws of the corrected run were not stored and are not on disk; no histogram"
+        raise SystemExit(f"STOP: no null is given for {name}")
 
-    if null is not None:
-        counts, _e, _p = ax.hist(null, bins=40, density=True, color=hist_color, edgecolor="#4A5568", linewidth=0.4, alpha=0.85)
-        # head room: the lower half holds the histogram, the upper half the annotation
-        ax.set_ylim(0, float(counts.max()) * 2.05)
-    else:
-        ax.axvline(median_line, color="#4A5568", linewidth=1.0, linestyle=(0, (4, 2)))
-        # the observed line at 6% of the width and the null median at 80%, so that the statistics fit between them
-        full = abs(median_line - obs) / 0.74
-        ax.set_xlim(min(obs, median_line) - 0.06 * full, min(obs, median_line) + 0.94 * full)
-        ax.set_ylim(0, 1)
-        ax.set_yticks([])
-        ax.annotate(f"null median\n{median_line:.1f}", xy=(median_line, 0.52), xycoords=ax.get_xaxis_transform(), xytext=(-4, 0),
-                    textcoords="offset points", fontsize=rc.FS_TEXT, color="#4A5568", ha="right", va="top", linespacing=1.15)
-        ax.text(0.43, 0.05, "null draws of the\ncorrected run not stored", transform=ax.transAxes, fontsize=rc.FS_TEXT,
-                color="#4A5568", ha="center", va="bottom", style="italic", linespacing=1.15)
+    counts, _e, _p = ax.hist(null, bins=40, density=True, color=hist_color, edgecolor="#4A5568", linewidth=0.4, alpha=0.85)
+    # head room: the lower half holds the histogram, the upper half the annotation
+    ax.set_ylim(0, float(counts.max()) * 2.05)
     ax.axvline(obs, color=COLOR_OBS, linewidth=1.4, linestyle="-")
 
     title = f"{name} (n = {t_n})"
     if is_diagnostic:
         title = f"{name}\n{ds['subtitle']} (n = {t_n})"
     ax.set_title(title, fontsize=rc.FS_TEXT, pad=3, fontweight="normal" if is_diagnostic else "bold", linespacing=1.15)
-    p_line = (rc.exp_parts(rc.p_floor_exponent(p)) + [f" {star}"]) if at_floor else f"{t_p} {star}"
+    p_line = rc.exp_parts(rc.p_floor_exponent(p)) if at_floor else t_p
     # in the head room, to the right of the observed line and clear of it
     lo, hi = ax.get_xlim()
     x_ann = (obs - lo) / (hi - lo) + 0.045
     rc.stat_lines(ax, x_ann, 0.955, [f"obs/null = {t_ratio}", p_line], ha="left", va="top", color="black",
                   sizes=[rc.FS_TEXT, rc.FS_EXP_BASE - 1.0 if at_floor else rc.FS_TEXT])
     ax.set_xlabel("Procrustes distance", fontsize=rc.FS_TEXT, labelpad=1.5)
-    ax.set_ylabel("Density" if null is not None else "", fontsize=rc.FS_TEXT, labelpad=1.5)
+    ax.set_ylabel("Density", fontsize=rc.FS_TEXT, labelpad=1.5)
     ax.tick_params(axis="both", labelsize=rc.FS_TICK, length=2.5, pad=1.5)
     # frame: colour by status, dashed for the diagnostic
     for spine_name in ("top", "right", "bottom", "left"):

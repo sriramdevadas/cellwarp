@@ -54,6 +54,16 @@ Changes made in this copy
      under the axes, and C runs across the page under both with its key and the label over the grid under the
      axes. Fig 4B: head room is added above the points for the statistics, because the corrected values put a
      point in the corner where the source printed rho.
+
+Changes of the second pass of brief 9 (2026-11-22; PLAN.md, "Brief 9, amendment 1")
+ 10. Fig 1D: the label of the observed line reads "Observed" with the value in brackets on the line below, the
+     form panels B and C use, and the value is printed to two decimals as there (21.35; it read "observed" over
+     21.3). The value is read from the same file and field as before. "Null median" has its capital.
+ 11. Axis labels start with a capital letter: "Permutations" (Fig 1D); "Cell type (ranked)" (Fig 4A);
+     "Within-atlas 95% CI width" and "Cross-atlas mean rank shift" (Fig 4B); "Cells sampled per type" and
+     "Recovery rho (true vs estimated)" (Fig 4C). No other wording is changed.
+ 12. Fig 5: the italic definition of C under the panels is removed (the copy of make_figure7 in this folder).
+     Fig 2 and Fig 3 are not changed.
 """
 import sys
 from pathlib import Path
@@ -88,7 +98,7 @@ def fig1d_mouse_lemur(ax, figure="Fig 1", panel="D"):
                        "analysis/redteam/revision/rv11_mouse_lemur_null_draws.npy", row="T13",
                        note="stored by rv11_mouse_lemur_null_draws.py (brief 9, repeat 1)")
     obs, t_obs = rc.read_json(figure, panel, "observed Procrustes distance (red line and its label)", F,
-                              ["corrected", "distance"], "f1", row="T13")
+                              ["corrected", "distance"], "f2", row="T13")
     ratio, t_ratio = rc.read_json(figure, panel, "obs/null", F, ["corrected", "obs_null_ratio"], "f2", row="T13")
     p, _ = rc.read_json(figure, panel, "p of the permutation test", F, ["corrected", "p_value"], "p_floor", row="T13")
     n_perm, _ = rc.read_json(figure, panel, "number of permutations (decides whether the p is printed as a bound)",
@@ -110,15 +120,15 @@ def fig1d_mouse_lemur(ax, figure="Fig 1", panel="D"):
     ax.axvline(med, color=C_DARKGRAY, lw=0.9, ls=(0, (4, 2)))
     # Cap the bars at 62% of the axis and round to a whole tick, so the headroom follows the data.
     ax.set_ylim(0, np.ceil(cnt.max() / 0.62 / 100) * 100)
-    ax.annotate(f"observed\n{t_obs}", xy=(obs, 0.97), xycoords=ax.get_xaxis_transform(), xytext=(4, 0),
+    ax.annotate(f"Observed\n({t_obs})", xy=(obs, 0.97), xycoords=ax.get_xaxis_transform(), xytext=(4, 0),
                 textcoords="offset points", fontsize=rc.FS_TEXT, color=RED, ha="left", va="top")
-    ax.annotate(f"null median\n{t_med}", xy=(med, 0.97), xycoords=ax.get_xaxis_transform(), xytext=(-4, 0),
+    ax.annotate(f"Null median\n{t_med}", xy=(med, 0.97), xycoords=ax.get_xaxis_transform(), xytext=(-4, 0),
                 textcoords="offset points", fontsize=rc.FS_TEXT, color=C_DARKGRAY, ha="right", va="top")
     rc.stat_lines(ax, 0.16, 0.56, [f"obs/null {t_ratio}", rc.exp_parts(rc.p_floor_exponent(p)), f"n = {t_n}"],
                   ha="left", va="top", color="black")
     ax.set_title(f"Human–mouse lemur (~{t_mya} Mya)")
     ax.set_xlabel("Procrustes distance")
-    ax.set_ylabel("permutations")
+    ax.set_ylabel("Permutations")
     ax.spines[["top", "right"]].set_visible(False)
     return ax
 
@@ -204,7 +214,7 @@ def fig4a_forest(ax, figure="Fig 4", panel="A"):
     ax.set_ylim(-1, len(bs2))
     ax.invert_yaxis()
     ax.set_xlabel("Rank by Procrustes residual")
-    ax.set_ylabel("cell type (ranked)")
+    ax.set_ylabel("Cell type (ranked)")
     # Both claims are derived from the file rather than restated. The second is a universal, so it is computed
     # as a predicate over the category column: if any type were not classified STABLE the annotation would
     # report the count instead. "Stable" is the classification bootstrap_ranking_analysis writes.
@@ -248,8 +258,8 @@ def fig4b_precision_vs_shift(ax, figure="Fig 4", panel="B"):
     ax.set_ylim(float(yv.min()) - 0.07 * span, float(yv.max()) + 0.42 * span)
     ax.text(0.98, 0.985, f"Spearman \u03c1 = {t_rho}\n95% CI [{t_lo}, {t_hi}]\n{t_p}, n = {t_n}",
             transform=ax.transAxes, ha="right", va="top", fontsize=rc.FS_TEXT, linespacing=1.2)
-    ax.set_xlabel("within-atlas 95% CI width")
-    ax.set_ylabel("cross-atlas mean rank shift")
+    ax.set_xlabel("Within-atlas 95% CI width")
+    ax.set_ylabel("Cross-atlas mean rank shift")
     ax.spines[["top", "right"]].set_visible(False)
     ax.set_title("Precision vs reproducibility")
     return ax
@@ -303,8 +313,8 @@ def fig4c_recovery(ax, figure="Fig 4", panel="C"):
     ax.minorticks_off()
     ax.set_xlim(cells[0] * 0.72, cells[-1] * 1.38)
     ax.set_ylim(0, 0.75)
-    ax.set_xlabel("cells sampled per type")
-    ax.set_ylabel("recovery \u03c1 (true vs estimated)")
+    ax.set_xlabel("Cells sampled per type")
+    ax.set_ylabel("Recovery \u03c1 (true vs estimated)")
     leg = ax.legend(loc="lower left", bbox_to_anchor=(0.0, 0.0), fontsize=rc.FS_TEXT, frameon=False, handlelength=1.6,
                     labelspacing=0.25, borderaxespad=0.3, title=f"median and IQR of {t_rep} replicates")
     leg._legend_box.align = "left"

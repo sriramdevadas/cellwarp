@@ -20,6 +20,23 @@ The four panels are unchanged in content (brief 9 changes panel A of S1 Fig only
   4. Typed in the source and kept as typed, because no result file of the simulation holds them: "~200
      cells/type" and the line at 200 in panel E; "real replication rho ~ 0.15" and the line at 0.15 in panel E;
      "alpha = 0.05" and "(expected: 5.0%)" in panels C and F. RESULTS_brief9.md lists them.
+
+Second pass of brief 9 (2026-11-22; PLAN.md, "Brief 9, amendment 1")
+  5. Panel D: the y range shows every plotted mean with its bar. The lower limit follows from the lowest end of a
+     bar (the means at signal 0.5 and 1.0 are negative and lay below the axis of the source); the upper limit is
+     the source's. Item 2 above describes the range as it was.
+  6. Panel E: the dotted line at 0.15 and its label "real replication rho ~ 0.15", which the source typed, are
+     replaced by a shaded band from the smallest to the largest of the four matched-n cross-atlas ranking
+     correlations (T25 to T28), each read from the file its row of s13_inventory_closed.csv names:
+        T25 Sun 2023     analysis/redteam/gate1/followup/v8_matched_n_reruns.json, rows.Sun2023.matched_n_rho
+        T26 PanSci       the same file, rows.PanSci.matched_n_rho
+        T27 CellHint     analysis/harmonized_replication/sensitivity_analysis.csv, rho of the row level = 0_unharmonized
+        T28 pan-Census   analysis/redteam/revision/rv10_pan_census_rebuild.json,
+                         step4_ranking_at_matched_n_as_V8.corrected.matched_n_rho
+     The build stops if a value read differs from the value its row carries (the first file stores three
+     decimals, so T25 and T26 are compared at that precision). The band is labelled "Cross-atlas rho, four
+     pairs:" with its two ends formed from the values, and the y range is extended downward to show it. Item 4
+     above lists the typed line as it was; "~200 cells/type" and the line at 200 are still typed.
 """
 from __future__ import annotations
 
@@ -84,6 +101,7 @@ def panel_recovery(ax, panel="D"):
     recovery = rc.resolve(rc.load_json(F_SIM), ["ranking_recovery"])
     n_cells = sorted({r["n_cells_per_type"] for r in recovery})
     cell_colors = dict(zip(n_cells, [C_ORANGE, C_BLUE, C_TEAL, C_PURPLE]))
+    lows, highs = [], []                          # the two ends of every bar, for the y range
     for nc in n_cells:
         idx, rhos = rc.read_json_table(FIG, panel, f"mean recovery at each signal strength, {nc} cells per type (points)",
                                        F_SIM, ["ranking_recovery"], "mean_rho", where={"n_cells_per_type": nc})
@@ -92,16 +110,64 @@ def panel_recovery(ax, panel="D"):
         sigs = [recovery[i]["signal_strength"] for i in idx]
         ax.errorbar(sigs, rhos, yerr=stds, fmt="o-", color=cell_colors[nc], markersize=4, linewidth=1.5, capsize=2,
                     label=f"{nc} cells/type")
+        lows.append(float(np.min(rhos - stds)))
+        highs.append(float(np.max(rhos + stds)))
     ax.axvline(_real_signal(panel), color="0.45", ls="--", lw=1, alpha=0.7)
     ax.set_xlabel("Signal strength")
     ax.set_ylabel("Spearman ρ (planted vs recovered)")
     ax.set_xlim(-0.5, 10.5)
-    # The y range of the source is kept. The means at signal 0.5 and 1.0 are negative (-0.30 to -0.54) and lie
-    # below it, as in the submitted panel.
-    ax.set_ylim(-0.15, 1.08)
+    # Second pass of brief 9: the y range shows every plotted mean with its bar. The range of the source (-0.15 to
+    # 1.08) left the means at signal 0.5 and 1.0, which are negative, below the axis. The lower limit now follows
+    # from the lowest end of a bar; the upper limit is the source's unless a bar reaches above it.
+    ax.set_ylim(min(-0.15, min(lows) - 0.06), max(1.08, max(highs) + 0.06))
     ax.legend(loc="lower right", bbox_to_anchor=(0.92, 0.02), frameon=False, fontsize=rc.FS_TEXT, labelspacing=0.25)
     ax.set_title("Ranking recovery", fontweight="bold", loc="left")
     return ax
+
+
+# The four matched-n cross-atlas ranking correlations (rows T25 to T28), each in the file its row of
+# s13_inventory_closed.csv names: row, pair, kind of file, file, field, tolerance against the value of the row, note
+F_V8 = "analysis/redteam/gate1/followup/v8_matched_n_reruns.json"
+CROSS_ATLAS = [
+    ("T25", "Sun 2023", "json", F_V8, ["rows", "Sun2023", "matched_n_rho"], 5e-4, "the file stores three decimals"),
+    ("T26", "PanSci", "json", F_V8, ["rows", "PanSci", "matched_n_rho"], 5e-4, "the file stores three decimals"),
+    ("T27", "CellHint", "csv", "analysis/harmonized_replication/sensitivity_analysis.csv",
+     ("rho", {"level": "0_unharmonized"}), 5e-7, None),
+    ("T28", "pan-Census", "json", "analysis/redteam/revision/rv10_pan_census_rebuild.json",
+     ["step4_ranking_at_matched_n_as_V8", "corrected", "matched_n_rho"], 5e-7, None),
+]
+
+
+def cross_atlas_band(panel):
+    """The smallest and the largest of the four correlations and the two ends as printed. Every value is logged with
+    its row, and the build stops if a value differs from the value its row carries."""
+    values = []
+    for row, _pair, kind, file, field, tol, _why in CROSS_ATLAS:
+        if kind == "json":
+            v = float(rc.resolve(rc.load_json(file), field))
+        else:
+            df = rc.load_csv(file)
+            m = np.ones(len(df), dtype=bool)
+            for k, want in field[1].items():
+                m &= (df[k] == want).to_numpy()
+            if m.sum() != 1:
+                raise SystemExit(f"STOP: {file}: {field[1]} matches {int(m.sum())} rows, expected one")
+            v = float(df.loc[m, field[0]].iloc[0])
+        if abs(v - float(rc.inventory_row(row)["value"])) > tol:
+            raise SystemExit(f"STOP: {row} read from {file} differs from its row of s13_inventory_closed.csv")
+        values.append(v)
+    lo, hi = min(values), max(values)
+    texts = {}
+    for (row, pair, kind, file, field, _tol, why), v in zip(CROSS_ATLAS, values):
+        end = ("lower end of the band and of its label" if v == lo else
+               "upper end of the band and of its label" if v == hi else None)
+        what = f"matched-n cross-atlas ranking correlation, {pair} ({end or 'inside the band'})"
+        fmt, drawn = ("signed2", None) if end else (None, "(inside the band; not printed)")
+        if kind == "json":
+            _, texts[v] = rc.read_json(FIG, panel, what, file, field, fmt, row=row, note=why, drawn=drawn)
+        else:
+            _, texts[v] = rc.read_csv_value(FIG, panel, what, file, field[0], field[1], fmt, row=row, note=why, drawn=drawn)
+    return lo, hi, texts[lo], texts[hi]
 
 
 def panel_stability(ax, panel="E"):
@@ -113,13 +179,16 @@ def panel_stability(ax, panel="E"):
     ax.fill_between(nc_vals, ci_lo, ci_hi, alpha=0.20, color=C_BLUE)
     ax.plot(nc_vals, m_rhos, "o-", color=C_BLUE, markersize=5, linewidth=1.5)
 
-    # the two reference lines and their labels are typed in the source and kept as typed
+    # the line at 200 cells and its label are typed in the source and kept as typed
     ax.axvline(200, color="0.45", ls="--", lw=1, alpha=0.7)
     ax.annotate("real sample size\n(~200 cells/type)", xy=(200 * 1.1, 0.5), fontsize=rc.FS_TEXT, color="0.35", ha="left",
                 va="center")
-    ax.axhline(0.15, color=C_ORANGE, ls=":", lw=1, alpha=0.7)
-    ax.annotate("real replication\nρ ≈ 0.15", xy=(max(nc_vals), 0.15), xytext=(0, -3), textcoords="offset points",
-                fontsize=rc.FS_TEXT, color=C_ORANGE, ha="right", va="top")
+    # Second pass of brief 9: a band from the smallest to the largest of the four matched-n cross-atlas ranking
+    # correlations, in place of the dotted line at 0.15 that the source typed ("real replication rho ~ 0.15")
+    band_lo, band_hi, t_lo, t_hi = cross_atlas_band(panel)
+    ax.axhspan(band_lo, band_hi, facecolor=C_ORANGE, alpha=0.16, edgecolor="none", zorder=1)
+    ax.annotate(f"Cross-atlas ρ, four pairs:\n{t_lo} to {t_hi}", xy=(max(nc_vals), band_hi), xytext=(0, -3),
+                textcoords="offset points", fontsize=rc.FS_TEXT, color="0.35", ha="right", va="top", linespacing=1.15)
     ax.set_xlabel("Cells per type")
     ax.set_ylabel("Test-retest Spearman ρ")
     ax.set_xscale("log")
@@ -128,7 +197,7 @@ def panel_stability(ax, panel="E"):
     from matplotlib.ticker import FuncFormatter, NullFormatter
     ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _pos: f"{int(round(v)):,}"))
     ax.xaxis.set_minor_formatter(NullFormatter())
-    ax.set_ylim(-0.15, 1.08)
+    ax.set_ylim(min(-0.15, band_lo - 0.10), 1.08)          # extended downward to show the band
     ax.set_title("Ranking stability", fontweight="bold", loc="left")
     return ax
 

@@ -1,7 +1,5 @@
 {
- "S2 Fig F, panels without a histogram": {
-  "pan-Census": "the null draws of the corrected run were not stored and are not on disk; no histogram"
- },
+ "S2 Fig F, panels without a histogram": {},
  "S5 Fig A, K = 15 against T67 and T70": {
   "T67": {
    "linkage": "ward",

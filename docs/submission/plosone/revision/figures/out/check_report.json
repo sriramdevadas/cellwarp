@@ -22,8 +22,8 @@
    "compression": "tiff_lzw",
    "extra_samples_tag": null,
    "pages": 1,
-   "bytes": 1012308,
-   "megabytes": 1.012,
+   "bytes": 1015300,
+   "megabytes": 1.015,
    "width_in": 7.4317,
    "height_in": 4.4617,
    "white_margin_pt": {
@@ -32,7 +32,7 @@
     "top": 2.04,
     "bottom": 2.16
    },
-   "sha256": "9c71dbbc585a1be5878a6efcbb6fc68f61c0b7a70f7da814180d5cec2d422999",
+   "sha256": "fe4e55329d8406c954038fdab742dc77158ded51bc9ca177df15d76e6702cb18",
    "requirements": {
     "TIFF, one page": true,
     "RGB, 8 bits per channel": true,
@@ -154,17 +154,17 @@
    "compression": "tiff_lzw",
    "extra_samples_tag": null,
    "pages": 1,
-   "bytes": 588894,
-   "megabytes": 0.589,
+   "bytes": 592976,
+   "megabytes": 0.593,
    "width_in": 7.4417,
    "height_in": 2.9533,
    "white_margin_pt": {
     "left": 2.04,
     "right": 2.16,
     "top": 2.16,
-    "bottom": 1.8
+    "bottom": 1.68
    },
-   "sha256": "a3a136aadfb7685d19a55b35ba09c969c3995538a32de48aa4deb4b7b10e190f",
+   "sha256": "d481cb9fc73ec730eaebd0c81296dfdeb7809d3ff054073a3e9c08ca78a40fea",
    "requirements": {
     "TIFF, one page": true,
     "RGB, 8 bits per channel": true,
@@ -182,7 +182,7 @@
    "file": "docs/submission/plosone/revision/figures/out/Fig5.tif",
    "pixels": [
     4461,
-    3945
+    3668
    ],
    "dpi": [
     600.0,
@@ -198,17 +198,17 @@
    "compression": "tiff_lzw",
    "extra_samples_tag": null,
    "pages": 1,
-   "bytes": 2021798,
-   "megabytes": 2.022,
+   "bytes": 1920582,
+   "megabytes": 1.921,
    "width_in": 7.435,
-   "height_in": 6.575,
+   "height_in": 6.1133,
    "white_margin_pt": {
     "left": 2.04,
     "right": 2.28,
     "top": 2.04,
-    "bottom": 2.04
+    "bottom": 1.68
    },
-   "sha256": "a8d1894d966192d13c76e3d5b75d8f6cc27e66c5a534de50a5f7d41cac151436",
+   "sha256": "bed0f18fe00eb7e2dc472912019299e4d5ec14d7801e0d486d3ad6ae5b69a673",
    "requirements": {
     "TIFF, one page": true,
     "RGB, 8 bits per channel": true,
@@ -409,34 +409,27 @@
    "pass": true
   },
   "Fig5": {
-   "text_objects": 103,
+   "text_objects": 102,
    "smallest_pt_text_objects": 8.0,
    "largest_pt_text_objects": 12.0,
    "font_files_text_objects": [
     "Arial Bold.ttf",
-    "Arial Italic.ttf",
     "Arial.ttf"
    ],
    "pdf": {
     "pages": 1,
     "page_in": [
      7.4352,
-     6.5757
+     6.1142
     ],
-    "text_spans": 97,
+    "text_spans": 95,
     "smallest_pt": 8.0,
     "largest_pt": 12.0,
     "fonts_of_the_text": [
      "Arial-BoldMT",
-     "Arial-ItalicMT",
      "ArialMT"
     ],
     "fonts_embedded": [
-     {
-      "name": "Arial-ItalicMT",
-      "type": "Type0",
-      "embedded_as": "ttf"
-     },
      {
       "name": "Arial-BoldMT",
       "type": "Type0",
@@ -462,7 +455,7 @@
    "pass": true
   },
   "S1_Fig": {
-   "text_objects": 148,
+   "text_objects": 151,
    "smallest_pt_text_objects": 8.0,
    "largest_pt_text_objects": 12.0,
    "font_files_text_objects": [
@@ -475,7 +468,7 @@
      7.3256,
      8.7325
     ],
-    "text_spans": 133,
+    "text_spans": 136,
     "smallest_pt": 8.0,
     "largest_pt": 12.0,
     "fonts_of_the_text": [
@@ -505,7 +498,7 @@
    "pass": true
   },
   "S2_Fig": {
-   "text_objects": 247,
+   "text_objects": 250,
    "smallest_pt_text_objects": 8.0,
    "largest_pt_text_objects": 12.0,
    "font_files_text_objects": [
@@ -517,7 +510,7 @@
     "pages": 1,
     "page_in": [
      7.4055,
-     16.3352
+     16.5852
     ],
     "text_spans": 220,
     "smallest_pt": 8.0,
@@ -566,9 +559,9 @@
     "pages": 1,
     "page_in": [
      7.3877,
-     7.0624
+     7.0757
     ],
-    "text_spans": 95,
+    "text_spans": 93,
     "smallest_pt": 8.0,
     "largest_pt": 12.0,
     "fonts_of_the_text": [
@@ -692,9 +685,9 @@
   }
  },
  "3_values": {
-  "entries": 322,
-  "read_again_from_a_file": 319,
-  "equal": 319,
+  "entries": 326,
+  "read_again_from_a_file": 323,
+  "equal": 323,
   "with_a_format": 135,
   "as_drawn_formed_again": 135,
   "regenerated_when_drawn_no_file_holds_them": [
@@ -740,18 +733,18 @@
     "regenerated_when_drawn": 0
    },
    "Fig 5": {
-    "entries": 27,
-    "found_and_equal": 24,
+    "entries": 26,
+    "found_and_equal": 23,
     "regenerated_when_drawn": 3
    },
    "S1 Fig": {
-    "entries": 29,
-    "found_and_equal": 29,
+    "entries": 33,
+    "found_and_equal": 33,
     "regenerated_when_drawn": 0
    },
    "S2 Fig": {
-    "entries": 72,
-    "found_and_equal": 72,
+    "entries": 73,
+    "found_and_equal": 73,
     "regenerated_when_drawn": 0
    },
    "S3 Fig": {
@@ -810,7 +803,7 @@
    "file": "docs/submission/plosone/revision/figures/out/compare_Fig5.png",
    "pixels": [
     2127,
-    1036
+    967
    ],
    "scale": "150 pixels per printed inch, both"
   },
@@ -823,26 +816,209 @@
    "scale": "75 pixels per printed inch"
   }
  ],
+ "5_axis_labels": {
+  "axis_labels": 69,
+  "start_with_a_capital": 67,
+  "start_with_a_lower_case_letter": [],
+  "start_with_a_symbol": [
+   [
+    "S2_Fig",
+    "ρ vs k=33 ranking"
+   ]
+  ],
+  "start_with_a_number": [
+   [
+    "S2_Fig",
+    "10x-only ranking"
+   ]
+  ],
+  "per_figure": {
+   "Fig1": {
+    "axis_labels": 6,
+    "start_with_a_capital": 6,
+    "start_with_a_symbol": [],
+    "start_with_a_number": [],
+    "start_with_a_lower_case_letter": [],
+    "labels": [
+     "Procrustes distance",
+     "Density",
+     "Procrustes distance",
+     "Density",
+     "Procrustes distance",
+     "Permutations"
+    ]
+   },
+   "Fig2": {
+    "axis_labels": 4,
+    "start_with_a_capital": 4,
+    "start_with_a_symbol": [],
+    "start_with_a_number": [],
+    "start_with_a_lower_case_letter": [],
+    "labels": [
+     "Principal components",
+     "Krzanowski subspace similarity (S)",
+     "Krzanowski subspace similarity (S)",
+     "Krzanowski subspace similarity  S (k = 5)"
+    ]
+   },
+   "Fig3": {
+    "axis_labels": 1,
+    "start_with_a_capital": 1,
+    "start_with_a_symbol": [],
+    "start_with_a_number": [],
+    "start_with_a_lower_case_letter": [],
+    "labels": [
+     "Obs/null ratio"
+    ]
+   },
+   "Fig4": {
+    "axis_labels": 6,
+    "start_with_a_capital": 6,
+    "start_with_a_symbol": [],
+    "start_with_a_number": [],
+    "start_with_a_lower_case_letter": [],
+    "labels": [
+     "Rank by Procrustes residual",
+     "Cell type (ranked)",
+     "Within-atlas 95% CI width",
+     "Cross-atlas mean rank shift",
+     "Cells sampled per type",
+     "Recovery ρ (true vs estimated)"
+    ]
+   },
+   "Fig5": {
+    "axis_labels": 9,
+    "start_with_a_capital": 9,
+    "start_with_a_symbol": [],
+    "start_with_a_number": [],
+    "start_with_a_lower_case_letter": [],
+    "labels": [
+     "Conservation score C",
+     "Orthologs",
+     "Mean expression (log1p)",
+     "Conservation score C",
+     "Specificity (Tau)",
+     "C percentile rank",
+     "Density (matched-null medians)",
+     "Cross-half agreement of C\n(Spearman ρ between donor halves A and B)",
+     "Donor splits"
+    ]
+   },
+   "S1_Fig": {
+    "axis_labels": 12,
+    "start_with_a_capital": 12,
+    "start_with_a_symbol": [],
+    "start_with_a_number": [],
+    "start_with_a_lower_case_letter": [],
+    "labels": [
+     "Procrustes distance",
+     "Density",
+     "Joint-PCA rank",
+     "Independent-PCA rank",
+     "Signal strength",
+     "Detection rate (p < 0.05)",
+     "Signal strength",
+     "Spearman ρ (planted vs recovered)",
+     "Cells per type",
+     "Test-retest Spearman ρ",
+     "Expected quantile (uniform)",
+     "Observed p-value"
+    ]
+   },
+   "S2_Fig": {
+    "axis_labels": 23,
+    "start_with_a_capital": 21,
+    "start_with_a_symbol": [
+     "ρ vs k=33 ranking"
+    ],
+    "start_with_a_number": [
+     "10x-only ranking"
+    ],
+    "start_with_a_lower_case_letter": [],
+    "labels": [
+     "PCA components (k)",
+     "ρ vs k=33 ranking",
+     "PCA components (k)",
+     "Obs/null ratio",
+     "Full ranking",
+     "10x-only ranking",
+     "Smart-seq2 fraction (%)",
+     "|Rank change|",
+     "Procrustes distance / null median\n(lower = more coherent)",
+     "Procrustes distance",
+     "Density",
+     "Procrustes distance",
+     "Density",
+     "Procrustes distance",
+     "Density",
+     "Procrustes distance",
+     "Density",
+     "Procrustes distance",
+     "Density",
+     "Procrustes distance",
+     "Density",
+     "Procrustes distance",
+     "Density"
+    ]
+   },
+   "S3_Fig": {
+    "axis_labels": 3,
+    "start_with_a_capital": 3,
+    "start_with_a_symbol": [],
+    "start_with_a_number": [],
+    "start_with_a_lower_case_letter": [],
+    "labels": [
+     "Rank by Procrustes residual\n(1 = largest, 35 = smallest)",
+     "Bootstrap CI width (within-atlas stability)",
+     "Mean cross-atlas rank shift"
+    ]
+   },
+   "S4_Fig": {
+    "axis_labels": 1,
+    "start_with_a_capital": 1,
+    "start_with_a_symbol": [],
+    "start_with_a_number": [],
+    "start_with_a_lower_case_letter": [],
+    "labels": [
+     "Obs/null ratio"
+    ]
+   },
+   "S5_Fig": {
+    "axis_labels": 4,
+    "start_with_a_capital": 4,
+    "start_with_a_symbol": [],
+    "start_with_a_number": [],
+    "start_with_a_lower_case_letter": [],
+    "labels": [
+     "Cluster granularity K (marker-similarity groups)",
+     "Obs/null (lower = stronger)",
+     "Marker-distinctness\n(mean dist. to other types)",
+     "Procrustes residual (per type)"
+    ]
+   }
+  },
+  "pass": true
+ },
  "supporting_pdfs": {
   "S1_Fig": {
-   "bytes": 61682,
-   "sha256": "a551ed5e3ed5b3b70db8ff832c9002b138db5efd31afb53a0d4408c05c75a8d3"
+   "bytes": 61466,
+   "sha256": "dc4c539fd7b0e16d94271694a9b52918cc7d732291172d3d32694310fce00e4c"
   },
   "S2_Fig": {
-   "bytes": 85076,
-   "sha256": "12b120eaa1ec5e3155dd9bb35e9129ef15788079d9069415bee5248abad507b8"
+   "bytes": 82425,
+   "sha256": "6120566ae82c1b9d50c1b99b52950843542e07d172e5a670669e9e0e34e6d018"
   },
   "S3_Fig": {
-   "bytes": 55562,
-   "sha256": "6eebf527810dc4f07ab5f1c8c3fe6f655e0177aaa225cd0e9c7dd953e05936d3"
+   "bytes": 55320,
+   "sha256": "c3a1e587419a87fe49887defaa6e8592c0785f0f29c3524ef361360e537eac49"
   },
   "S4_Fig": {
-   "bytes": 50742,
-   "sha256": "3fba0c476da5ebb5a2266c3873bb003fa45397f11e739a7dc612bb462adff61e"
+   "bytes": 51024,
+   "sha256": "b2296546b4870741e842686609be41a5f05be407a71484fdfc0d6f564ddd2d4d"
   },
   "S5_Fig": {
-   "bytes": 39133,
-   "sha256": "5a96e47573eae7ac8d2b6b093584fc97f9425f42ccd193d288f234f853d65122"
+   "bytes": 39960,
+   "sha256": "4123fa15ce3d7bcd2ec752054c4d18b3662da6db5907b54f35142a76e7419918"
   }
  },
  "failures": [],
