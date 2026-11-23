@@ -1,0 +1,213 @@
+{
+ "what": "summary of number_trace_brief10a_pass3.csv",
+ "second_build": "1f498e2",
+ "script": "analysis/redteam/revision/brief10a_pass3_number_trace.py",
+ "stored_values_searched": 516211,
+ "files_read_besides_the_inventory_and_table_values": 123,
+ "entries_read": 104,
+ "entries_whose_text_differs_from_the_second_build": [
+  "M05",
+  "M20",
+  "M21",
+  "M22",
+  "M30",
+  "M34",
+  "M39",
+  "M45",
+  "M50"
+ ],
+ "numbers_new_in_the_third_build": 0,
+ "numbers_of_the_second_build_no_longer_in_those_entries": 0,
+ "whole_numbers_below_100_in_those_lines_left_out": 17,
+ "by_status": {},
+ "citation_brackets_of_those_entries": {
+  "M05": {
+   "heading": "M35 (review PDF lines 48-54): replace one fragment",
+   "lines_now": [
+    35
+   ],
+   "cited_in_the_second_build": [
+    2,
+    3
+   ],
+   "cited_now": [
+    2,
+    3
+   ],
+   "cited_now_and_not_in_the_second_build": [],
+   "cited_in_the_second_build_and_not_now": [],
+   "the_text_without_its_brackets_is_the_same": false
+  },
+  "M20": {
+   "heading": "M89 (review PDF lines 296-297): replace the heading",
+   "lines_now": [
+    93
+   ],
+   "cited_in_the_second_build": [],
+   "cited_now": [],
+   "cited_now_and_not_in_the_second_build": [],
+   "cited_in_the_second_build_and_not_now": [],
+   "the_text_without_its_brackets_is_the_same": false
+  },
+  "M21": {
+   "heading": "M91 (review PDF lines 298-313): replace the whole paragraph",
+   "lines_now": [
+    95
+   ],
+   "cited_in_the_second_build": [],
+   "cited_now": [],
+   "cited_now_and_not_in_the_second_build": [],
+   "cited_in_the_second_build_and_not_now": [],
+   "the_text_without_its_brackets_is_the_same": false
+  },
+  "M22": {
+   "heading": "M93 (review PDF lines 314-315): replace the Fig 4 title",
+   "lines_now": [
+    97
+   ],
+   "cited_in_the_second_build": [],
+   "cited_now": [],
+   "cited_now_and_not_in_the_second_build": [],
+   "cited_in_the_second_build_and_not_now": [],
+   "the_text_without_its_brackets_is_the_same": false
+  },
+  "M30": {
+   "heading": "M110 (review PDF lines 431-438): replace the whole paragraph",
+   "lines_now": [
+    128
+   ],
+   "cited_in_the_second_build": [],
+   "cited_now": [],
+   "cited_now_and_not_in_the_second_build": [],
+   "cited_in_the_second_build_and_not_now": [],
+   "the_text_without_its_brackets_is_the_same": false
+  },
+  "M34": {
+   "heading": "M126 (review PDF lines 485-490): replace the whole paragraph",
+   "lines_now": [
+    146
+   ],
+   "cited_in_the_second_build": [],
+   "cited_now": [],
+   "cited_now_and_not_in_the_second_build": [],
+   "cited_in_the_second_build_and_not_now": [],
+   "the_text_without_its_brackets_is_the_same": false
+  },
+  "M39": {
+   "heading": "M154 (review PDF lines 595-618): replace three fragments",
+   "lines_now": [
+    176
+   ],
+   "cited_in_the_second_build": [
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+   ],
+   "cited_now": [
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37
+   ],
+   "cited_now_and_not_in_the_second_build": [
+    36,
+    37
+   ],
+   "cited_in_the_second_build_and_not_now": [],
+   "the_text_without_its_brackets_is_the_same": true
+  },
+  "M45": {
+   "heading": "M178 (review PDF lines 755-763): replace the whole paragraph",
+   "lines_now": [
+    216
+   ],
+   "cited_in_the_second_build": [
+    35
+   ],
+   "cited_now": [
+    37
+   ],
+   "cited_now_and_not_in_the_second_build": [
+    37
+   ],
+   "cited_in_the_second_build_and_not_now": [
+    35
+   ],
+   "the_text_without_its_brackets_is_the_same": true
+  },
+  "M50": {
+   "heading": "M196 (review PDF lines 836-865): replace eight fragments (Data and cod",
+   "lines_now": [
+    234
+   ],
+   "cited_in_the_second_build": [
+    2,
+    12,
+    13,
+    14,
+    15,
+    16,
+    19,
+    20,
+    21,
+    23,
+    24,
+    25,
+    26,
+    36
+   ],
+   "cited_now": [
+    2,
+    12,
+    13,
+    14,
+    15,
+    16,
+    19,
+    20,
+    21,
+    23,
+    24,
+    25,
+    26,
+    38
+   ],
+   "cited_now_and_not_in_the_second_build": [
+    38
+   ],
+   "cited_in_the_second_build_and_not_now": [
+    36
+   ],
+   "the_text_without_its_brackets_is_the_same": true
+  }
+ },
+ "entries_of_the_reference_list_that_are_new": [
+  {
+   "number_in_the_list": 35,
+   "first_words": "Kuleshov MV, Jones",
+   "words_of_the_entry_that_hold_a_digit": [
+    "2016",
+    "2016;44:",
+    "W90–W97.",
+    "doi:10.1093/nar/gkw377"
+   ]
+  },
+  {
+   "number_in_the_list": 36,
+   "first_words": "Milacic M, Beavers",
+   "words_of_the_entry_that_hold_a_digit": [
+    "2024.",
+    "2024;52:",
+    "D672–D678.",
+    "doi:10.1093/nar/gkad1025"
+   ]
+  }
+ ]
+}
