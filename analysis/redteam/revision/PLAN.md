@@ -942,3 +942,29 @@ e. The sentence on detection power in Methods and the caption of S1 Fig, panel C
    signal at which the stored power curve holds the rate.
 f. The Data Availability statement names the two Enrichr libraries that supplied the
    niche-adaptation gene sets and the MSigDB set that supplied the housekeeping genes.
+
+2026-11-22. Brief 10A, amendment 2. Written by the adviser after RESULTS_brief10a_pass2.md, TO_CONFIRM_brief10a_pass2.md and IMPLEMENTATION_NOTES_brief10a_pass2.md had been read, the three rebuilt text files compared with his own assembled copy, and the five changed tables and the declarations checked against his files.
+
+## Brief 10A, amendment 2 (2026-11-22): third issue of the input files, and a review PDF
+
+No analysis is run and no result changes. The review copy is rebuilt from the third issue of
+MAIN_TEXT_PROPOSED.md, SUPPORTING_TEXT_PROPOSED.md and S13_PUBLIC_CHANGES.csv. Nothing becomes
+canonical. The rules of the brief 10A block and of amendment 1 stand.
+
+Agreed by the author on 22 November:
+g. Where the text said that the ranking by Procrustes residual is "not reproducible across
+   atlases", it says that the ranking "does not reproduce across atlases": the heading of
+   Results 4, the title of Fig 4 and four sentences. No number and no other claim changes.
+h. Enrichr and Reactome, named in Methods since the second issue, are cited there (Kuleshov et
+   al. 2016; Milacic et al. 2024). The reference list has 38 entries.
+
+Corrections of wording that the report of the second build called for:
+i. S13 Table. Item 8 of the footnote names the third value of Status, "Post hoc in part". The
+   notes of T209 to T213 say whether the row's basal-ganglia values were computed on the stored
+   values of the matrix as distributed, on values converted from them, or on both, as item 3 of
+   TO_CONFIRM_brief10a_pass2.md found. No number of the closed table changes.
+
+Added to the review folder as reading aids:
+j. Table 1 of the marked-up copy takes the column widths of the revised copy.
+k. A PDF of the revised manuscript with the revised figures, built by a copy of
+   docs/submission/plosone/build_review_pdf.py. The canonical script is not changed.
