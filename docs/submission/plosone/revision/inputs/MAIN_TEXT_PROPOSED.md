@@ -1,8 +1,8 @@
 # PONE-D-26-42571: proposed main text, keyed to the submitted file
 
-Built by script on 2026-11-22 from the changes document at revision 153. Target: `docs/submission/plosone/manuscript_combined.txt` at commit `4b2d14b` (352 lines). Companion file for the supporting text and captions: `SUPPORTING_TEXT_PROPOSED.md`.
+Built by script on 2026-11-22 from the changes document at revision 162. Target: `docs/submission/plosone/manuscript_combined.txt` at commit `4b2d14b` (352 lines). Companion file for the supporting text and captions: `SUPPORTING_TEXT_PROPOSED.md`.
 
-**Second issue.** This file replaces the first issue, which brief 10A applied (sha256 `3dc5896c...b23a31`). It is applied to the submitted file in the same way, entry by entry. The entries that differ from the first issue are listed under "Changed since the first issue"; every other entry is word for word that of the first issue.
+**Third issue.** This file replaces the second issue, which the second pass of brief 10A applied (sha256 `4e7efec2...64f0cc`). It is applied to the submitted file in the same way, entry by entry. The entries that differ from the second issue are listed under "Changed since the second issue"; every other entry is word for word that of the second issue.
 
 ## How to read this file
 
@@ -11,7 +11,7 @@ Built by script on 2026-11-22 from the changes document at revision 153. Target:
 - **Replace fragments**: inside that paragraph each OLD string occurs exactly once and is replaced by its NEW string. Nothing else in the paragraph changes.
 - **After M n**: new paragraphs or a table are placed after that line, each as its own paragraph.
 - Paragraphs and lines that are not listed are unchanged.
-- Citation numbers in the proposed text are those of the SUBMITTED reference list. `[ref A]` and `[ref B]` are the two new references. All numbers are reassigned at the end by the rule under References.
+- Citation numbers in the proposed text are those of the SUBMITTED reference list. `[ref A]`, `[ref B]`, `[ref C]` and `[ref D]` are the four new references. All numbers are reassigned at the end by the rule under References.
 - Text inside a fence is manuscript text. Text outside a fence is instruction.
 
 ## Title page
@@ -67,7 +67,7 @@ The conserved arrangement is reproducible. The per-type divergence ranking that 
 
 NEW:
 ~~~text
-The conserved arrangement is reproducible. Rankings of cell types by divergence are widely reported[2,3]; the one this framework yields, by Procrustes residual, is not reproducible across atlases, whereas a ranking by gene-standardized correlation computed on the same data agrees across them more closely.
+The conserved arrangement is reproducible. Rankings of cell types by divergence are widely reported[2,3]; the one this framework yields, by Procrustes residual, does not reproduce across atlases, whereas a ranking by gene-standardized correlation computed on the same data agrees across them more closely.
 ~~~
 
 ### M39 (review PDF lines 65-79): replace the whole paragraph
@@ -215,21 +215,21 @@ The configuration, then, recurs across independent atlases, including two compar
 Source: changes document, block .3949. Submitted: "4. Per-type divergence rankings are precise within an atlas but not resolvable across atlases"
 
 ~~~text
-4. Rankings by Procrustes residual are stable within an atlas but not reproducible across atlases
+4. Rankings by Procrustes residual are stable within an atlas but do not reproduce across atlases
 ~~~
 
 ### M91 (review PDF lines 298-313): replace the whole paragraph
 Source: changes document, block .4084. Submitted paragraph begins: "The same alignment that yields the conserved configuration also yields…"
 
 ~~~text
-The same alignment that yields the conserved configuration also yields the single most-requested output of a cross-species comparison, a ranking of cell types by how far each has moved. Here that ranking is the per-type Procrustes residual, and it behaves nothing like the global signal. Within one atlas it is stable when cells are resampled: every one of the 35 types holds its rank, with a median 95% confidence interval of three ranks (Fig 4A; S3 Fig), and rankings from two halves of the cells drawn within tissue agree at ρ = 0.99. That interval excludes donor-level variation. When the 24 human donors are instead split into two halves of 12, with the mouse arm held fixed, the two rankings agree at ρ = 0.73 (range over 20 splits, 0.63 to 0.81), against 0.88 and 0.94 for raw and gene-standardized correlation distance on the same halves (S1 Text). No single pre-specified factor we tested explains the ranking (network centrality, sequence conservation, expression-level confounds, and others; S1 Text), although at 35 types those tests have roughly 37% power against a correlation of 0.30 and so rule out strong rather than moderate associations. Across atlases the ranking is not reproducible. Recomputed on the cell types each pair shares, it is not demonstrably correlated between the primary pair and four further atlas pairs (Table 1): Spearman ρ = +0.19, +0.14, −0.14 and −0.30, each with a 95% confidence interval that includes zero. Three of the four replace one arm of the primary comparison and so are not independent of it; the fourth, pan-Census, replaces both. With atlas treated as a factor, cell type accounts for none of the variance in rank (intraclass correlation 0.00, 95% CI 0.00 to 0.09; S1 Text). The types ranked most precisely within an atlas tend, if anything, to shift most across them, though the trend is only suggestive (ρ = −0.40, 95% CI −0.73 to +0.08, p = 0.080, n = 20; Fig 4B).
+The same alignment that yields the conserved configuration also yields the single most-requested output of a cross-species comparison, a ranking of cell types by how far each has moved. Here that ranking is the per-type Procrustes residual, and it behaves nothing like the global signal. Within one atlas it is stable when cells are resampled: every one of the 35 types holds its rank, with a median 95% confidence interval of three ranks (Fig 4A; S3 Fig), and rankings from two halves of the cells drawn within tissue agree at ρ = 0.99. That interval excludes donor-level variation. When the 24 human donors are instead split into two halves of 12, with the mouse arm held fixed, the two rankings agree at ρ = 0.73 (range over 20 splits, 0.63 to 0.81), against 0.88 and 0.94 for raw and gene-standardized correlation distance on the same halves (S1 Text). No single pre-specified factor we tested explains the ranking (network centrality, sequence conservation, expression-level confounds, and others; S1 Text), although at 35 types those tests have roughly 37% power against a correlation of 0.30 and so rule out strong rather than moderate associations. Across atlases the ranking does not reproduce. Recomputed on the cell types each pair shares, it is not demonstrably correlated between the primary pair and four further atlas pairs (Table 1): Spearman ρ = +0.19, +0.14, −0.14 and −0.30, each with a 95% confidence interval that includes zero. Three of the four replace one arm of the primary comparison and so are not independent of it; the fourth, pan-Census, replaces both. With atlas treated as a factor, cell type accounts for none of the variance in rank (intraclass correlation 0.00, 95% CI 0.00 to 0.09; S1 Text). The types ranked most precisely within an atlas tend, if anything, to shift most across them, though the trend is only suggestive (ρ = −0.40, 95% CI −0.73 to +0.08, p = 0.080, n = 20; Fig 4B).
 ~~~
 
 ### M93 (review PDF lines 314-315): replace the Fig 4 title
 Source: changes document, block .68576. Submitted: "Fig 4. Per-type divergence rankings are precise within an atlas but not resolvable across atlases."
 
 ~~~text
-Fig 4. Rankings by Procrustes residual are stable within an atlas but not reproducible across atlases.
+Fig 4. Rankings by Procrustes residual are stable within an atlas but do not reproduce across atlases.
 ~~~
 
 ### M94 (review PDF lines 315-330): replace the whole paragraph
@@ -323,7 +323,7 @@ a full human transcription-factor census[ref A] shows no enrichment against the 
 Source: changes document, block .37171. Submitted paragraph begins: "Taken together, the results draw a clean line through what current dat…"
 
 ~~~text
-Taken together, the results draw a clean line through what this framework can and cannot support. The configuration of cell types is conserved across two mammalian orders, the primate–rodent divergence of roughly 90 million years, replicates at the level of within-type covariance in three primate pairs, and is carried by conserved identity genes. The ranking of cell types by Procrustes residual that the same framework produces is stable when cells are resampled within an atlas, less so across donors, and not reproducible across atlases, and more cells do not resolve it. Conserved cell-type geometry is measurable; the finer question of which types have diverged most is not answered by the Procrustes residual, and a measure whose rankings agree across atlases is not thereby shown to rank types by divergence.
+Taken together, the results draw a clean line through what this framework can and cannot support. The configuration of cell types is conserved across two mammalian orders, the primate–rodent divergence of roughly 90 million years, replicates at the level of within-type covariance in three primate pairs, and is carried by conserved identity genes. The ranking of cell types by Procrustes residual that the same framework produces is stable when cells are resampled within an atlas, less so across donors, and does not reproduce across atlases, and more cells do not resolve it. Conserved cell-type geometry is measurable; the finer question of which types have diverged most is not answered by the Procrustes residual, and a measure whose rankings agree across atlases is not thereby shown to rank types by divergence.
 ~~~
 
 ## Discussion
@@ -360,7 +360,7 @@ M124 is unchanged.
 Source: changes document, block .43803. Submitted paragraph begins: "The methodological contribution is the pair of findings taken together…"
 
 ~~~text
-The methodological contribution is the pair of findings taken together: that conserved cell-type geometry is real, replicable, and identity-bearing, and that the per-type ranking the same method produces is not reproducible across atlases, for reasons that lie in the measure. Reporting both, rather than the positive alone, is what the measurement supports; it marks the line between what landmark superimposition can establish about cell-type evolution and what it cannot.
+The methodological contribution is the pair of findings taken together: that conserved cell-type geometry is real, replicable, and identity-bearing, and that the per-type ranking the same method produces does not reproduce across atlases, for reasons that lie in the measure. Reporting both, rather than the positive alone, is what the measurement supports; it marks the line between what landmark superimposition can establish about cell-type evolution and what it cannot.
 ~~~
 
 ## Materials and methods
@@ -475,7 +475,7 @@ Ten mechanistic hypotheses for the per-type residual were tested using DoRothEA[
 
 NEW:
 ~~~text
-Nine mechanistic hypotheses for the per-type residual were tested using DoRothEA[25], MSigDB[26], STRING v12[27] and the UCSC phastCons 20-way alignment[28]; the citations are to the resources rather than to the releases used: no release was recorded for the DoRothEA regulon or for the MSigDB housekeeping gene set, and the niche-adaptation gene sets were taken from two named Enrichr libraries (the MSigDB hallmark collection and Reactome pathways) and not from a numbered release (see Data and code availability).
+Nine mechanistic hypotheses for the per-type residual were tested using DoRothEA[25], MSigDB[26], STRING v12[27] and the UCSC phastCons 20-way alignment[28]; the citations are to the resources rather than to the releases used: no release was recorded for the DoRothEA regulon or for the MSigDB housekeeping gene set, and the niche-adaptation gene sets were taken from two named Enrichr[ref C] libraries (the MSigDB hallmark collection and Reactome pathways[ref D]) and not from a numbered release (see Data and code availability).
 ~~~
 
 ### M158 (review PDF lines 620-644): replace one fragment
@@ -805,7 +805,7 @@ M204 to M208 (Acknowledgments) are unchanged.
 ## References
 
 - Remove reference 29 (ChEMBL) and reference 30 (DrugBank). They are cited only in the sentence at M154 that changes.
-- Add the two references below. `[ref A]` is first cited in Results 5 (M105) and `[ref B]` in the same sentence, after it.
+- Add the four references below, in the order A, B, C, D. `[ref A]` is first cited in Results 5 (M105) and `[ref B]` in the same sentence, after it. `[ref C]` is first cited in Materials and methods (M154) and `[ref D]` in the same sentence, after it.
 - Then number the whole list in order of first citation in the revised main text, as the submitted list is (PLOS ONE style). Legends and Table 1 count where they stand in the text. Apply the same old-to-new map to every bracketed citation in the manuscript file, the supporting captions included, and report the map.
 
 ~~~text
@@ -816,23 +816,30 @@ Lambert SA, Jolma A, Campitelli LF, Das PK, Yin Y, Albu M, et al. The Human Tran
 Zhang X, Lan Y, Xu J, Quan F, Zhao E, Deng C, et al. CellMarker: a manually curated resource of cell markers in human and mouse. Nucleic Acids Res. 2019;47: D721–D728. doi:10.1093/nar/gky900
 ~~~
 
+~~~text
+Kuleshov MV, Jones MR, Rouillard AD, Fernandez NF, Duan Q, Wang Z, et al. Enrichr: a comprehensive gene set enrichment analysis web server 2016 update. Nucleic Acids Res. 2016;44: W90–W97. doi:10.1093/nar/gkw377
+~~~
+
+~~~text
+Milacic M, Beavers D, Conley P, Gong C, Gillespie M, Griss J, et al. The Reactome Pathway Knowledgebase 2024. Nucleic Acids Res. 2024;52: D672–D678. doi:10.1093/nar/gkad1025
+~~~
+
 ## Supporting information captions (M294 to M352)
 
 Every caption that changes is in `SUPPORTING_TEXT_PROPOSED.md`, with the new captions for S15 to S18 Table.
 
-## Changed since the first issue
+## Changed since the second issue
 
-Each change answers a point of `TO_CONFIRM_brief10a.md` or of section 12 of `RESULTS_brief10a.md`, or a fact the engineer reported from the code.
+Two points that the author agreed on 22 November, and nothing else. The wording point changes six places; the citations change one sentence and the reference list.
 
-1. After M94, legend of Table 1: the sentence on bootstrap intervals. No bootstrap interval is stored for the Procrustes residual.
-2. After M94, first new paragraph: the sentence on the raw correlation distance cites Table 1 and prints no value. The stored 0.925 does not fix a second decimal.
-3. M150: the fragment also turns "Materials and Methods" into "Materials and methods", as the heading now reads.
-4. M154: the sentence on the mechanistic tests says what the code shows: the housekeeping set is from MSigDB with no release recorded, and the six niche-adaptation sets are from two Enrichr libraries.
-5. M166: one clause added. Under the raw-base-pair parameterization the statistic clears its null in every comparison, as the first build confirmed (36 of 36 rows).
-6. M172: five fragments, where the first issue had three. The declines at the two bracketing signals are 0.032 and 0.045, the stored values at three decimals. The sentence on detection power names the signal at which the power curve stores it. The last sentence says what S2 Table holds.
-7. After M172, "Alternative per-type measures": the bootstrap interval is that of the five alignment-free measures.
-8. After M172, "Harmonized designs": one sentence added on the cortex series.
-9. M196: eight fragments, where the first issue had seven. One sentence added: where the cortex series came from.
+1. M35 (Introduction): "is not reproducible across atlases" becomes "does not reproduce across atlases".
+2. M89 (Results 4, heading): "but not reproducible across atlases" becomes "but do not reproduce across atlases".
+3. M91 (Results 4, paragraph 1): "Across atlases the ranking is not reproducible." becomes "Across atlases the ranking does not reproduce."
+4. M93 (Fig 4 title): as the heading.
+5. M110 (Results 5, closing paragraph): "and not reproducible across atlases" becomes "and does not reproduce across atlases".
+6. M126 (Discussion, last paragraph): "is not reproducible across atlases" becomes "does not reproduce across atlases".
+7. M154, fragment 3: Enrichr and Reactome are cited, as `[ref C]` and `[ref D]`. No other word of the sentence changes.
+8. References: four references are added, where the second issue added two. The two new ones are those of Enrichr and of Reactome.
 
 ## Added while assembling this file
 
@@ -852,12 +859,7 @@ These points are not in the changes document as separate entries, or were made e
 
 Each point is checked against the submitted text or a result file. A point that does not hold is reported, not fixed silently.
 
-1. M172: the detection rate that the stored power curve holds at signal 3.0 and at its next signal above the calibrated one, for 15, 25 and 35 types; the number of replicates behind each rate; and that the curve has no point at the calibrated signal (3.68).
-2. M154: that the sentence on the mechanistic tests agrees with what section 5 of `RESULTS_brief10a.md` reports from the code, for the housekeeping set and for the six niche-adaptation sets.
-3. After M172 ("Harmonized designs") and M196: that the cortex series of S16 Table is the one whose source `analysis/redteam/gate2/prep2_jorstad_nemo.json` records (field `source.url`), and that reference 2 of the submitted list is its paper (doi 10.1126/science.ade9516, as `analysis/redteam/gate2/FEASIBILITY.md`, section B, gives it).
-4. Every fence that differs from the first issue: each number in it against its stored value, as in point 1 of the first list.
-5. Abstract: still 300 words; title and short title unchanged.
-
-## Open with the author (no action in the build)
-
-Enrichr and Reactome are named at M154 without a citation, and Enrichr at M196. If the author wants citations, they are Kuleshov et al. 2016 for Enrichr (Nucleic Acids Res 44: W90-W97; doi:10.1093/nar/gkw377) and Milacic et al. 2024 for Reactome (Nucleic Acids Res 52: D672-D678; doi:10.1093/nar/gkad1025), as a third and a fourth new reference. Until he says so, none is added.
+1. The wording: the string "not reproducible" stands nowhere in the revised manuscript, in S1 Text or in S2 Text. The six places named under "Changed since the second issue" read as given there.
+2. The references: the list has 38 entries, numbered in order of first citation. `[ref C]` is 35 and `[ref D]` is 36; Benjamini and Hochberg is 37 and Qu et al. is 38; no other number differs from the second build. Every number from 1 to 38 is cited at least once and no bracket holds a number above 38.
+3. Nothing else: apart from the six places, the sentence at M154, the brackets that take a new number and the reference list, the revised manuscript is that of the second build, character for character.
+4. Abstract: still 300 words; title and short title unchanged.

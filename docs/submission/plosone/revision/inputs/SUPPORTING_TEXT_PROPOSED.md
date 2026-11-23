@@ -2,24 +2,13 @@
 
 Drafted by the adviser on 2026-11-22 for the revision. Four parts: S1 Text sections 1 to 7; S1 Text sections 8 to 13; the new S1 Text sections 15 to 23 with the S2 Text changes; and the supporting captions with the S13 caption and footnote. Each part ends with the points to confirm against the record when the review copy is built.
 
-**Second issue.** This file replaces the first issue, which brief 10A applied (sha256 `bb3bc985...fc95e`). It is applied to the submitted files in the same way. The entries that differ from the first issue are listed here; every other entry is word for word that of the first issue. No value stands in square brackets any more.
+**Third issue.** This file replaces the second issue, which the second pass of brief 10A applied (sha256 `cbbb9f55...99bc`). It is applied to the submitted files in the same way. One entry differs from the second issue; every other entry is word for word that of the second issue.
 
-Changed since the first issue:
+Changed since the second issue:
 
-1. S1 Text line 52: the last sentence gives the three stored percentages, and the bracket is gone.
-2. S1 Text line 62: the parenthesis in the first sentence names the one test that is not a correlation.
-3. S1 Text line 88: the agreement of the two correlation distances on the donor halves, which Results 4 cites from S1 Text.
-4. Section 16: every correlation at three decimals, as S15 Table has them; the sentence on the bootstrap interval; the Euclidean distance on Sun2023 named among the results significant after correction; and the correlations with distinctiveness, which Results 4 cites from S1 Text.
-5. Section 18: the number of types in the complete block.
-6. Section 19: what the median retained share is taken over.
-7. Section 20: three decimals, as S16 Table has them, and the cortex series written out in place of the bracket.
-8. S1 Fig, panel C: the signal at which the power curve stores the detection rate.
-9. S6 Table: "Materials and Methods" becomes "Materials and methods" in two places.
-10. S10 Table: one sentence on the permutation floor.
-11. S13 Table, footnote: item 4 rewritten; items 8 and 9 added.
-12. S15, S16 and S17 Table: captions brought into line with the files.
-13. S1 Text caption: "ten" becomes "nine".
-14. The four lists of points to confirm are those of the second build.
+1. S13 Table, footnote: item 8 names the third value of Status, "Post hoc in part", which the table gives to the two sweeps T108 and T109.
+
+The four lists of points to confirm are those of the second issue. They were confirmed in the second build and are not confirmed again.
 
 ---
 
@@ -319,7 +308,7 @@ Every test performed in this study, numbered, with its category, description, te
 5. Signs. A correlation with the per-type Procrustes residual is signed against the residual itself. For T49, T50, T60 and T61 the submitted table showed the opposite sign, from a correlation with minus the residual or with rank position. No p-value changes.
 6. Pass-rate rows. A pass-rate row counts the cells of its sweep or grid, and its note names any cell that is also a family row (T67 for the Ward sweep; T70 and T195 for the correlation-linkage sweep; T218 for the derangement control).
 7. Corrected rows. A row whose computation was corrected keeps its number, and its note gives the submitted value. T34, T35 and T217 were recomputed after a fault in how the marker list was read was corrected. T51 and T52 are no longer reported in the paper, because the inputs of that test cannot be reconstructed from the deposit, and they remain counted.
-8. Columns carried from the submitted table. Status is the design status given in the submitted inventory; an entry added in revision shows "Post hoc" where the test was added after submission, and a dash where it belonged to the submitted analyses and had not been inventoried. Figure/Table names the figure, table or supporting text that shows the result; a dash means that none does, the result being in the main text or, for an entry whose note says so, in the deposit alone.
+8. Columns carried from the submitted table. Status is the design status given in the submitted inventory; an entry added in revision shows "Post hoc" where the test was added after submission, "Post hoc in part" for the two sweeps over the number of groups of which some values were run after submission (T108 and T109), and a dash where it belonged to the submitted analyses and had not been inventoried. Figure/Table names the figure, table or supporting text that shows the result; a dash means that none does, the result being in the main text or, for an entry whose note says so, in the deposit alone.
 9. Names of the measures. A name in parentheses or in a value cell is the name in the code: procrustes_residual, Procrustes residual; pearson_dist, raw correlation distance; spearman_dist, rank-correlation distance; pearson_dist_genestd, gene-standardized correlation distance; pearson_dist_specificity, specificity distance; euclidean, Euclidean distance.
 
 ## S14 Table (line 346): two sentences
