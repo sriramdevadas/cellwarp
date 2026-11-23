@@ -8,8 +8,28 @@ table 1: 5 rows, 6 columns; table style 'TableGrid', cell margins 5.4 pt left an
   4       1.10        68.4       54.6  'Procrustes', row 1, bold                  0.80
   5       1.30        82.8       66.7  'standardized', row 1, bold                0.81
   6       1.15        72.0       56.6  'correlation', row 1, bold                 0.79
-  header row: Atlas pair | Arm replaced | Types | Procrustes residual | Gene-standardized correlation | Raw correlation
+  widths together: 6.00 in
+  header row (bold): Atlas pair | Arm replaced | Types | Procrustes residual | Gene-standardized correlation | Raw correlation
   pieces of the header row that do not fit in their cell: 0 of 12
   pieces of any row that do not fit in their cell: 0
 
 No cell has to break inside a word in Times New Roman. The tightest piece takes 0.82 of its room, so a font up to 22% wider than Times New Roman would still fit.
+
+----------------------------------------------------------------------------------------------------
+
+file: review/CellWarp_PLOSONE_manuscript_markup.docx; body text Times New Roman 11 pt; fonts measured: Times New Roman.ttf, Times New Roman Bold.ttf
+
+table 1: 5 rows, 6 columns; table style 'TableGrid', cell margins 5.4 pt left and 5.4 pt right; layout fixed: True
+  column  width (in)  room (pt)  widest piece that cannot break (pt)            piece / room
+  1       0.85        50.4       37.9  'CellHint', row 4                          0.75
+  2       0.90        54.0       37.2  'replaced', row 1                          0.69
+  3       0.70        39.6       26.9  'Types', row 1                             0.68
+  4       1.10        68.4       45.8  'Procrustes', row 1                        0.67
+  5       1.30        82.8       55.6  'standardized', row 1                      0.67
+  6       1.15        72.0       47.6  'correlation', row 1                       0.66
+  widths together: 6.00 in
+  header row (not bold): Atlas pair | Arm replaced | Types | Procrustes residual | Gene-standardized correlation | Raw correlation
+  pieces of the header row that do not fit in their cell: 0 of 12
+  pieces of any row that do not fit in their cell: 0
+
+No cell has to break inside a word in Times New Roman. The tightest piece takes 0.75 of its room, so a font up to 33% wider than Times New Roman would still fit.

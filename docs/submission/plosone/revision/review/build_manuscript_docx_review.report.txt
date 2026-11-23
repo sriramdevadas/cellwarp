@@ -1,28 +1,28 @@
 SOURCE  /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/revision/text/manuscript_combined.txt
-  md5 of the source (no pin checked)  2839d79ddb9248d4d588cc25ebf65e51
+  md5 of the source (no pin checked)  20d00f2719b77d696cf2e0f1e61a09cd
   structure file                      manuscript_structure.json (describes this md5)
   section banners                     9: TITLE, Abstract, Introduction, Results, Discussion, Materials and methods, Acknowledgments, References, Supporting information
-  content lines                       194
+  content lines                       196
     body                              67
     caption                           30
     h2                                16
     legend                            30
-    reference                         36
+    reference                         38
     table_legend                      1
     table_marker                      2
     table_row                         5
     table_title                       1
     title                             6
   figure / SI captions / tables       5 / 25 / 1
-  references                          36
+  references                          38
   Methods sub-headings added          'Analyses added after submission'
   species names italicized            Homo sapiens x1 (submitted text: 1), Macaca mulatta x3 (submitted text: 3), Macaca nemestrina x1 (submitted text: 1), Microcebus murinus x1 (submitted text: 1)
 
 OUTPUT  /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/revision/review/CellWarp_PLOSONE_manuscript_revised.docx
-  bytes                               83257
+  bytes                               83458
   font                                Times New Roman 12pt, single column, 2 line spacing
   heading styles (pt, bold)           level 1: 18, True; level 2: 16, True; level 3: 14, True
-  paragraphs, all / content           165 / 157
+  paragraphs, all / content           167 / 159
   Heading 1 / Heading 2 / Heading 3   8 / 16 / 0
   tables, rows x columns              5 x 6; 30 cells, the header row bold
   table column widths (in)            0.85, 0.90, 0.70, 1.10, 1.30, 1.15; together 6.00, the text block 6.00; fixed layout
@@ -30,12 +30,12 @@ OUTPUT  /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/revision/re
   title-page superscripts beyond the map  '*'
 
 ROUND TRIP
-  source lines joined bare            133737 characters (table rows and markers apart)
+  source lines joined bare            134136 characters (table rows and markers apart)
   caption boundaries taking ' '       30
-  joined characters                   133767
-  joined words                        20249
+  joined characters                   134166
+  joined words                        20308
   character-identical                 True
-  joined incl. Heading 1 paragraphs   133872
+  joined incl. Heading 1 paragraphs   134271
 
 CODE POINTS in the extracted text (paragraphs and table cells)
   U+00B2 in the source / as superscript  1 / 1
@@ -55,7 +55,7 @@ CODE POINTS in the extracted text (paragraphs and table cells)
   U+03A3 literal                       1
   U+03B1 literal                       1
   U+03C1 literal                       54
-  U+2013 literal                       88
+  U+2013 literal                       90
   U+2016 literal                       2
   U+2032 literal                       1
   U+2192 literal                       8
@@ -65,15 +65,15 @@ CODE POINTS in the extracted text (paragraphs and table cells)
   U+2264 literal                       5
   U+2265 literal                       3
   U+2014 em dash (the guard)           0
-  ASCII T, content paragraphs         431
-  ASCII T, incl. Heading 1            431
+  ASCII T, content paragraphs         432
+  ASCII T, incl. Heading 1            432
 
 XML  word/document.xml
   w:sectPr children                   footerReference pgSz pgMar lnNumType cols docGrid
   lnNumType / cols / docGrid index    3 / 4 / 5
   lnNumType countBy / restart         1 / continuous
   columns                             1
-  paragraphs at w:line=480 auto       195 (table cells included)
+  paragraphs at w:line=480 auto       197 (table cells included)
   PAGE field in footer                yes
   w:vertAlign superscript elements    58, carrying 107 characters
   bold runs, total / Fig / S / Table  38 / 5 / 25 / 1

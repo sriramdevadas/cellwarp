@@ -50,9 +50,18 @@ the file is opened again and the text of every paragraph is compared with what w
 No word of the paper is typed here. The first line of the file and the key under it are the two sentences of
 explanation that the brief asks for.
 
+Changed in the third pass of brief 10A (2026-11-22), in one place: the column widths of Table 1. Until then the
+table was left with equal columns and the automatic fit, so that a word of its header could break inside. It now
+takes the six widths of the revised copy (0.85, 0.90, 0.70, 1.10, 1.30 and 1.15 in, together the 6.00 in of the
+text block, which this file has too) with the fixed table layout. The widths are not written here a second time:
+they are read from the line TABLE_COLUMN_WIDTHS of build_manuscript_docx_review.py (same folder), so that the two
+copies cannot come apart; the build stops if they do not add up to the width of the text block of this file, and
+the written file is opened again and its widths and layout are compared with them.
+
 Usage:  .venv/bin/python -I -B docs/submission/plosone/revision/review/src/build_markup_docx.py
 """
 
+import ast
 import csv
 import difflib
 import json
@@ -63,7 +72,7 @@ from pathlib import Path
 try:
     from docx import Document
     from docx.oxml.ns import qn
-    from docx.shared import Pt, RGBColor
+    from docx.shared import Pt, RGBColor, Twips
 except ImportError as exc:      # pragma: no cover
     sys.exit("ERROR: python-docx is required: %s" % exc)
 
@@ -78,6 +87,7 @@ ENTRIES = REVISION / "text" / "apply_main_text.entries.json"
 STRUCTURE = REVISION / "text" / "manuscript_structure.json"
 REFMAP = REVISION / "text" / "reference_map.csv"
 OUT = REVIEW / "CellWarp_PLOSONE_manuscript_markup.docx"
+BUILDER_COPY = HERE / "build_manuscript_docx_review.py"     # holds the column widths of Table 1 (third pass)
 
 FIRST_LINE = "Review markup of the changes. Not the file for upload."
 KEY_LINE = ("Words deleted from the submitted text are struck through in red; words inserted in the revised "
@@ -91,6 +101,22 @@ NUMBERED = re.compile(r"^(\d+)\. (.*)$")
 
 def fail(message):
     sys.exit("build_markup_docx: STOPPED: " + message)
+
+
+def table_column_widths(n_columns, section):
+    """The column widths of a table, in twentieths of a point (third pass of brief 10A): those of the revised
+    copy, read from the line of the builder copy that holds them. They must fill the text block of this file."""
+    found = re.findall(r"^TABLE_COLUMN_WIDTHS = (\{.*\})$", BUILDER_COPY.read_text(encoding="utf-8"), flags=re.M)
+    if len(found) != 1:
+        fail("the builder copy does not hold exactly one line TABLE_COLUMN_WIDTHS")
+    widths = ast.literal_eval(found[0]).get(n_columns)
+    if widths is None:
+        fail("the builder copy gives no widths for a table of %d columns" % n_columns)
+    text_width = int(round((section.page_width - section.left_margin - section.right_margin) / 635.0))
+    if sum(widths) != text_width:
+        fail("the column widths add up to %d twentieths of a point, the text block of this file is %d wide"
+             % (sum(widths), text_width))
+    return tuple(widths)
 
 
 def read_lines(path):
@@ -347,6 +373,7 @@ def main():
     document.add_paragraph().add_run(KEY_LINE).italic = True
 
     built = [FIRST_LINE, KEY_LINE]      # the text of every paragraph, to compare after writing
+    table_widths = []                   # the column widths given to each table, to compare after writing
     stats = {"paragraphs_unchanged": 0, "paragraphs_changed": 0, "paragraphs_inserted": 0,
              "paragraphs_deleted": 0, "words_deleted": 0, "words_inserted": 0, "words_same": 0,
              "tables": 0, "absorbed": 0, "marker_lines_not_printed": 0}
@@ -372,11 +399,20 @@ def main():
                 built.append(rev[n])
             table = document.add_table(rows=len(rows), cols=len(rows[0]))
             table.style = "Table Grid"
+            widths = table_column_widths(len(rows[0]), document.sections[0])
+            table.autofit = False
+            table_width = table._tbl.tblPr.find(qn("w:tblW"))
+            table_width.set(qn("w:type"), "dxa")
+            table_width.set(qn("w:w"), str(sum(widths)))
+            for c, width in enumerate(widths):
+                table.columns[c].width = Twips(width)
             for r, row in enumerate(rows):
                 for c, cell in enumerate(row):
+                    table.cell(r, c).width = Twips(widths[c])
                     add_marked(table.cell(r, c).paragraphs[0], [(w, "inserted") for w in cell.split(" ")])
                     stats["words_inserted"] += len(cell.split(" "))
             stats["tables"] += 1
+            table_widths.append(widths)
             for n in after:
                 add_marked(document.add_paragraph(), [(w, "inserted") for w in rev[n].split(" ")])
                 built.append(rev[n])
@@ -416,6 +452,16 @@ def main():
     texts = [p.text for p in back.paragraphs]
     if texts != built:
         fail("the written file does not read back as built (%d paragraphs against %d)" % (len(texts), len(built)))
+    if len(back.tables) != len(table_widths):
+        fail("the written file has %d tables, %d were built" % (len(back.tables), len(table_widths)))
+    for table, widths in zip(back.tables, table_widths):
+        for row in table.rows:
+            if tuple(int(round(cell.width.pt * 20)) for cell in row.cells) != widths:
+                fail("a row of a table of the written file does not have the column widths that were set")
+        if table.autofit is not False:
+            fail("a table of the written file does not have the fixed layout")
+        print("table column widths (in): %s; together %.2f; fixed layout"
+              % (", ".join("%.2f" % (w / 1440.0) for w in widths), sum(widths) / 1440.0))
     struck = sum(1 for p in back.paragraphs for r in p.runs if r.font.strike)
     underlined = sum(1 for p in back.paragraphs for r in p.runs if r.font.underline)
     print("pairs: %d (every revised line of text, %d, and every submitted line of text, %d, in exactly one)"
