@@ -1,0 +1,36 @@
+file: docs/submission/plosone/revision/review/CellWarp_PLOSONE_review_revised.pdf
+1. PAGES AND SIZE: 40 pages; 667,102 bytes (0.67 MB)
+
+2. THE FIGURES
+  Fig1.pdf    1 page, 535 x 321 pt, 144 words: in the PDF on page 31
+  Fig2.pdf    1 page, 531 x 586 pt, 190 words: in the PDF on page 32
+  Fig3.pdf    1 page, 519 x 238 pt, 88 words: in the PDF on page 33
+  Fig4.pdf    1 page, 536 x 213 pt, 106 words: in the PDF on page 34
+  Fig5.pdf    1 page, 535 x 440 pt, 172 words: in the PDF on page 35
+  S1_Fig.pdf  1 page, 527 x 629 pt, 213 words: in the PDF on page 36
+  S2_Fig.pdf  1 page, 533 x 1194 pt, 347 words: in the PDF on page 37
+  S3_Fig.pdf  1 page, 532 x 509 pt, 202 words: in the PDF on page 38
+  S4_Fig.pdf  1 page, 354 x 283 pt, 48 words: in the PDF on page 39
+  S5_Fig.pdf  1 page, 529 x 271 pt, 92 words: in the PDF on page 40
+  each of the five main figures is on a page of the PDF: True (5 of 5); supporting figures on a page: 5 of 5
+  the figure pages follow the text pages, in the order of the list above: True (text pages 1 to 30, figure pages 31, 32, 33, 34, 35, 36, 37, 38, 39, 40)
+  a figure page holds the figure and nothing else: no label and no legend (the legends are in the text)
+
+3. THE TEXT READ BACK
+  text pages: 30 (pages 1 to 30); words read from them outside the table: 20,496; words of the text file outside the table and its two marker lines: 20,496; words left over at the end: 0
+  paragraphs of main text: 104; read back word for word, in order: 104; missing: 0
+  paragraphs of the rest of the file: 112; read back word for word, in order: 112; missing: 0
+  (main text: the lines of the text file under the banners of the Introduction, the Results, the Discussion and the Methods, headings and legends included; the rest: title page, abstract, acknowledgments, references, supporting captions, and the banner and rule lines themselves)
+  Table 1 (lines 102 to 106 of the text file): on page 9 of the PDF, between rules that give 5 rows and 6 columns; cells: 30; read back with the words of the text file: 30; not: 0
+  nothing is missing: every paragraph of the text file, and every cell of Table 1, is read back from the PDF
+
+4. WHAT THIS PDF DOES NOT SHOW AS THE REVIEW DOCX DOES (CellWarp_PLOSONE_manuscript_revised.docx)
+  - Typeface and spacing. The PDF sets all text in one font at one size (DejaVuSansMono, Type0; 7.2 pt), single-spaced, 30 text pages. The DOCX is in Times New Roman 12 pt with line spacing 2.
+  - Line numbers. The DOCX numbers its lines (continuous); the PDF has none, and no page numbers.
+  - Bold and italic. The PDF has neither. In the DOCX 38 runs are bold (headings, the titles of captions, the header row of Table 1) and 6 are italic.
+  - Headings. In the PDF a heading is a line like any other; the banner lines stand between two rule lines, as in the text file (9 banners; the first, which only marks the title page, is printed too). The DOCX sets 24 paragraphs in heading styles and does not print the marker of the title page.
+  - Superscripts. The PDF prints the characters of the text file, of which 106 are superscript characters of Unicode. The DOCX sets 58 runs as true superscripts.
+  - Table 1. A table in both: in the DOCX a Word table of 5 rows and 6 columns; in the PDF the same cells in ruled columns of the monospace grid, at the top of page 9, the page before it ending early.
+  - Figures. The DOCX holds no figure. The PDF holds 10 figure pages after the text, without a label or a legend on the page: pages 31 Fig1; 32 Fig2; 33 Fig3; 34 Fig4; 35 Fig5; 36 S1 Fig; 37 S2 Fig; 38 S3 Fig; 39 S4 Fig; 40 S5 Fig.
+
+PASSED: the five main figures are each on a page, and the text is read back in full.
