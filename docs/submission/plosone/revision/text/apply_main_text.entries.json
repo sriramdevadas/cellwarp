@@ -1,7 +1,7 @@
 {
  "written_by": "docs/submission/plosone/revision/text/src/apply_main_text.py",
  "revised_file": "docs/submission/plosone/revision/text/manuscript_combined.txt",
- "revised_md5": "2839d79ddb9248d4d588cc25ebf65e51",
+ "revised_md5": "20d00f2719b77d696cf2e0f1e61a09cd",
  "entries": [
   {
    "key": "M01",
@@ -98,12 +98,12 @@
      "label": "the last two sentences",
      "occurrences": 1,
      "old_chars": 173,
-     "new_chars": 306,
+     "new_chars": 305,
      "deleted": false
     }
    ],
    "action": "replace 1 OLD string in the line",
-   "chars_after": 670,
+   "chars_after": 669,
    "result": "pass",
    "revised_lines": [
     35
@@ -421,7 +421,7 @@
    ],
    "chars_before": 1397,
    "action": "replace the whole paragraph by 1 paragraph",
-   "chars_after": 1921,
+   "chars_after": 1920,
    "result": "pass",
    "revised_lines": [
     95
@@ -610,7 +610,7 @@
    ],
    "chars_before": 689,
    "action": "replace the whole paragraph by 1 paragraph",
-   "chars_after": 817,
+   "chars_after": 819,
    "result": "pass",
    "revised_lines": [
     128
@@ -683,7 +683,7 @@
    ],
    "chars_before": 464,
    "action": "replace the whole paragraph by 1 paragraph",
-   "chars_after": 474,
+   "chars_after": 473,
    "result": "pass",
    "revised_lines": [
     146
@@ -840,12 +840,12 @@
      "label": "the sentence on the mechanistic tests",
      "occurrences": 1,
      "old_chars": 346,
-     "new_chars": 516,
+     "new_chars": 530,
      "deleted": false
     }
    ],
    "action": "replace 3 OLD strings in the line",
-   "chars_after": 2855,
+   "chars_after": 2869,
    "result": "pass",
    "revised_lines": [
     176
@@ -1273,7 +1273,7 @@
   {
    "key": "C01",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 239,
+   "input_line": 228,
    "heading": "S1 Fig (line 295), panels C and E",
    "kind": "changes",
    "strings": 2,
@@ -1299,13 +1299,13 @@
    "chars_after": 1800,
    "result": "pass",
    "revised_lines": [
-    333
+    337
    ]
   },
   {
    "key": "C02",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 247,
+   "input_line": 236,
    "heading": "S2 Fig (line 298), panels C and F and the closing summary",
    "kind": "changes",
    "strings": 4,
@@ -1343,13 +1343,13 @@
    "chars_after": 3328,
    "result": "pass",
    "revised_lines": [
-    336
+    340
    ]
   },
   {
    "key": "C03",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 257,
+   "input_line": 246,
    "heading": "S3 Fig (lines 300 and 301): rewritten",
    "kind": "rewrite",
    "strings": 0,
@@ -1362,14 +1362,14 @@
    "chars_after": 751,
    "result": "pass",
    "revised_lines": [
-    338,
-    339
+    342,
+    343
    ]
   },
   {
    "key": "C04",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 263,
+   "input_line": 252,
    "heading": "S4 Fig (line 304): rewritten",
    "kind": "rewrite",
    "strings": 0,
@@ -1381,13 +1381,13 @@
    "chars_after": 856,
    "result": "pass",
    "revised_lines": [
-    342
+    346
    ]
   },
   {
    "key": "C05",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 267,
+   "input_line": 256,
    "heading": "S5 Fig (line 307), panel A: rewritten",
    "kind": "rewrite",
    "strings": 0,
@@ -1399,13 +1399,13 @@
    "chars_after": 619,
    "result": "pass",
    "revised_lines": [
-    345
+    349
    ]
   },
   {
    "key": "C06",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 271,
+   "input_line": 260,
    "heading": "S1 Table (line 310)",
    "kind": "none",
    "strings": 0,
@@ -1417,13 +1417,13 @@
    "chars_after": 347,
    "result": "pass",
    "revised_lines": [
-    348
+    352
    ]
   },
   {
    "key": "C07",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 275,
+   "input_line": 264,
    "heading": "S3 Table (lines 315 and 316)",
    "kind": "changes",
    "strings": 2,
@@ -1450,14 +1450,14 @@
    "chars_after": 1840,
    "result": "pass",
    "revised_lines": [
-    353,
-    354
+    357,
+    358
    ]
   },
   {
    "key": "C08",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 281,
+   "input_line": 270,
    "heading": "S5 Table (line 322)",
    "kind": "changes",
    "strings": 1,
@@ -1477,13 +1477,13 @@
    "chars_after": 991,
    "result": "pass",
    "revised_lines": [
-    360
+    364
    ]
   },
   {
    "key": "C09",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 285,
+   "input_line": 274,
    "heading": "S6 Table (line 325)",
    "kind": "changes",
    "strings": 4,
@@ -1521,13 +1521,13 @@
    "chars_after": 3303,
    "result": "pass",
    "revised_lines": [
-    363
+    367
    ]
   },
   {
    "key": "C10",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 295,
+   "input_line": 284,
    "heading": "S8 Table and S9 Table (lines 330 and 331): the former S9 caption, split in two",
    "kind": "rewrite",
    "strings": 0,
@@ -1540,16 +1540,16 @@
    "chars_after": 1305,
    "result": "pass",
    "revised_lines": [
-    368,
-    369,
-    371,
-    372
+    372,
+    373,
+    375,
+    376
    ]
   },
   {
    "key": "C11",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 305,
+   "input_line": 294,
    "heading": "S10 Table (line 334): rewritten",
    "kind": "rewrite",
    "strings": 0,
@@ -1561,13 +1561,13 @@
    "chars_after": 1502,
    "result": "pass",
    "revised_lines": [
-    375
+    379
    ]
   },
   {
    "key": "C12",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 309,
+   "input_line": 298,
    "heading": "S13 Table (line 343): rewritten",
    "kind": "rewrite",
    "strings": 0,
@@ -1579,13 +1579,13 @@
    "chars_after": 1260,
    "result": "pass",
    "revised_lines": [
-    384
+    388
    ]
   },
   {
    "key": "C13",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 325,
+   "input_line": 314,
    "heading": "S14 Table (line 346): two sentences",
    "kind": "changes",
    "strings": 2,
@@ -1611,13 +1611,13 @@
    "chars_after": 1098,
    "result": "pass",
    "revised_lines": [
-    387
+    391
    ]
   },
   {
    "key": "C14",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 331,
+   "input_line": 320,
    "heading": "New supporting tables",
    "kind": "new_captions",
    "strings": 0,
@@ -1647,20 +1647,20 @@
    ],
    "result": "pass",
    "revised_lines": [
-    389,
-    390,
-    392,
     393,
-    395,
+    394,
     396,
-    398,
-    399
+    397,
+    399,
+    400,
+    402,
+    403
    ]
   },
   {
    "key": "C15",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 341,
+   "input_line": 330,
    "heading": "S1 Text (line 349)",
    "kind": "changes",
    "strings": 2,
@@ -1686,7 +1686,7 @@
    "chars_after": 532,
    "result": "pass",
    "revised_lines": [
-    402
+    406
    ]
   }
  ],
@@ -1901,55 +1901,55 @@
   "213": 251,
   "214": 252,
   "215": 253,
-  "287": 325,
-  "288": 326,
-  "289": 327,
-  "290": 328,
-  "291": 329,
-  "292": 330,
-  "293": 331,
-  "294": 332,
-  "296": 334,
-  "297": 335,
-  "299": 337,
-  "302": 340,
-  "303": 341,
-  "305": 343,
-  "306": 344,
-  "308": 346,
-  "309": 347,
-  "310": 348,
-  "311": 349,
-  "312": 350,
-  "313": 351,
-  "314": 352,
-  "317": 355,
-  "318": 356,
-  "319": 357,
-  "320": 358,
-  "321": 359,
-  "323": 361,
-  "324": 362,
-  "326": 364,
-  "327": 365,
-  "328": 366,
-  "329": 367,
-  "332": 373,
-  "333": 374,
-  "335": 376,
-  "336": 377,
-  "337": 378,
-  "338": 379,
-  "339": 380,
-  "340": 381,
-  "341": 382,
-  "342": 383,
-  "344": 385,
-  "345": 386,
-  "347": 400,
-  "348": 401,
-  "350": 403,
-  "351": 404,
-  "352": 405
+  "287": 329,
+  "288": 330,
+  "289": 331,
+  "290": 332,
+  "291": 333,
+  "292": 334,
+  "293": 335,
+  "294": 336,
+  "296": 338,
+  "297": 339,
+  "299": 341,
+  "302": 344,
+  "303": 345,
+  "305": 347,
+  "306": 348,
+  "308": 350,
+  "309": 351,
+  "310": 352,
+  "311": 353,
+  "312": 354,
+  "313": 355,
+  "314": 356,
+  "317": 359,
+  "318": 360,
+  "319": 361,
+  "320": 362,
+  "321": 363,
+  "323": 365,
+  "324": 366,
+  "326": 368,
+  "327": 369,
+  "328": 370,
+  "329": 371,
+  "332": 377,
+  "333": 378,
+  "335": 380,
+  "336": 381,
+  "337": 382,
+  "338": 383,
+  "339": 384,
+  "340": 385,
+  "341": 386,
+  "342": 387,
+  "344": 389,
+  "345": 390,
+  "347": 404,
+  "348": 405,
+  "350": 407,
+  "351": 408,
+  "352": 409
  }
 }

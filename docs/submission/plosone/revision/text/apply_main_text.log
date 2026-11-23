@@ -1,10 +1,10 @@
 apply_main_text.log
 Engineer brief 10A, Part 1. Written by docs/submission/plosone/revision/text/src/apply_main_text.py.
 Submitted file: docs/submission/plosone/manuscript_combined.txt, 352 lines, md5 a225aff3ac1a40fc5a0898da9bf11c25
-Input file: docs/submission/plosone/revision/inputs/MAIN_TEXT_PROPOSED.md, sha256 4e7efec2e66c3926e3e06c0f45a392b69a5cb722e6aa2f5bfaefd73a5464f0cc
-Input file: docs/submission/plosone/revision/inputs/SUPPORTING_TEXT_PROPOSED.md, sha256 cbbb9f55828254b5c0cab8966d786acfc2b0fad4e2c11b0104fa4dd2b29699bc
+Input file: docs/submission/plosone/revision/inputs/MAIN_TEXT_PROPOSED.md, sha256 133243ec35c677da32cfd3893d6cba9b9b6c86ec268f9d2347bf755aee819eba
+Input file: docs/submission/plosone/revision/inputs/SUPPORTING_TEXT_PROPOSED.md, sha256 40e2d5fd4fc5108a13dbc12395287e326e3825918d00363eed1e2fdc0e7147b6
 
-RESULT: 66 entries, 66 passed, 0 failed. Revised file: docs/submission/plosone/revision/text/manuscript_combined.txt, 405 lines, 136606 bytes, md5 2839d79ddb9248d4d588cc25ebf65e51
+RESULT: 66 entries, 66 passed, 0 failed. Revised file: docs/submission/plosone/revision/text/manuscript_combined.txt, 409 lines, 137013 bytes, md5 20d00f2719b77d696cf2e0f1e61a09cd
   main file: 51 entries = 21 whole paragraphs, 4 lines, 18 with fragments (36 OLD strings, 1 of them deleted), 6 inserts, 1 title page, 1 named as unchanged
   captions part of the supporting file: 15 entries = 6 rewritten, 7 with quoted changes (17 strings in all), 1 with no change, 1 with the new captions
 
@@ -17,9 +17,9 @@ M03 |   35 | 10,11,12,14 | title page: line 10 dropped; lines 11 and 12 rewritte
       heading: M10 to M14: title page in the journal's style (journal requirement 1)
 M04 |   45 | 22 | replace the whole paragraph by 1 paragraph | 0 | 1937 -> 2020 | pass
       heading: M22 (review PDF lines 10-32): replace the whole paragraph
-M05 |   59 | 35 | replace 1 OLD string in the line | 1 | 537 -> 670 | pass
+M05 |   59 | 35 | replace 1 OLD string in the line | 1 | 537 -> 669 | pass
       heading: M35 (review PDF lines 48-54): replace one fragment
-      fragment 1 (the last two sentences): occurrences in the submitted line 1; 173 -> 306 characters
+      fragment 1 (the last two sentences): occurrences in the submitted line 1; 173 -> 305 characters
 M06 |   73 | 39 | replace the whole paragraph by 1 paragraph | 0 | 1289 -> 1693 | pass
       heading: M39 (review PDF lines 65-79): replace the whole paragraph
 M07 |   84 | 49 | replace the whole paragraph by 1 paragraph | 0 | 921 -> 2008 | pass
@@ -53,7 +53,7 @@ M19 |  205 | 86 | replace the whole paragraph by 1 paragraph | 0 | 358 -> 319 | 
       heading: M86 (review PDF lines 292-295): replace the whole paragraph
 M20 |  214 | 89 | replace the line (heading) | 0 | 93 -> 97 | pass
       heading: M89 (review PDF lines 296-297): replace the heading
-M21 |  221 | 91 | replace the whole paragraph by 1 paragraph | 0 | 1397 -> 1921 | pass
+M21 |  221 | 91 | replace the whole paragraph by 1 paragraph | 0 | 1397 -> 1920 | pass
       heading: M91 (review PDF lines 298-313): replace the whole paragraph
 M22 |  228 | 93 | replace the line (Fig 4 title) | 0 | 98 -> 102 | pass
       heading: M93 (review PDF lines 314-315): replace the Fig 4 title
@@ -73,7 +73,7 @@ M29 |  297 | 105 | replace 2 OLD strings in the line | 2 | 1703 -> 1815 | pass
       heading: M105 (review PDF lines 392-411): replace two fragments
       fragment 1 (the out-of-sample sentence: one phrase added): occurrences in the submitted line 1; 94 -> 131 characters
       fragment 2 (the census and marker sentence): occurrences in the submitted line 1; 206 -> 281 characters
-M30 |  322 | 110 | replace the whole paragraph by 1 paragraph | 0 | 689 -> 817 | pass
+M30 |  322 | 110 | replace the whole paragraph by 1 paragraph | 0 | 689 -> 819 | pass
       heading: M110 (review PDF lines 431-438): replace the whole paragraph
 M31 |  331 | 118 | replace the whole paragraph by 2 paragraphs | 0 | 937 -> 2311 | pass
       heading: M118 (review PDF lines 440-450): replace the whole paragraph
@@ -81,7 +81,7 @@ M32 |  343 | 120 | replace the whole paragraph by 1 paragraph | 0 | 1331 -> 2607
       heading: M120 (review PDF lines 451-465): replace the whole paragraph
 M33 |  350 | 122 | replace the whole paragraph by 1 paragraph | 0 | 921 -> 967 | pass
       heading: M122 (review PDF lines 466-476): replace the whole paragraph
-M34 |  359 | 126 | replace the whole paragraph by 1 paragraph | 0 | 464 -> 474 | pass
+M34 |  359 | 126 | replace the whole paragraph by 1 paragraph | 0 | 464 -> 473 | pass
       heading: M126 (review PDF lines 485-490): replace the whole paragraph
 M35 |  370 | 142 | replace 3 OLD strings in the line | 3 | 1852 -> 2053 | pass
       heading: M142 (review PDF lines 503-524): replace three fragments
@@ -96,11 +96,11 @@ M37 |  413 | 144 | replace 1 OLD string in the line | 1 | 1322 -> 1298 | pass
 M38 |  429 | 150 | replace 1 OLD string in the line | 1 | 1651 -> 1651 | pass
       heading: M150 (review PDF lines 558-577): replace one fragment
       fragment 1 (the section name as the heading now reads, and the standardization summary is now S8 Table): occurrences in the submitted line 1; 77 -> 77 characters
-M39 |  445 | 154 | replace 3 OLD strings in the line | 3 | 2019 -> 2855 | pass
+M39 |  445 | 154 | replace 3 OLD strings in the line | 3 | 2019 -> 2869 | pass
       heading: M154 (review PDF lines 595-618): replace three fragments
       fragment 1 (one sentence added: exact p-values on six landmarks): occurrences in the submitted line 1; 69 -> 264 characters
       fragment 2 (two sentences added: the marker-similarity null): occurrences in the submitted line 1; 52 -> 523 characters
-      fragment 3 (the sentence on the mechanistic tests): occurrences in the submitted line 1; 346 -> 516 characters
+      fragment 3 (the sentence on the mechanistic tests): occurrences in the submitted line 1; 346 -> 530 characters
 M40 |  481 | 158 | replace 1 OLD string in the line | 1 | 2090 -> 3081 | pass
       heading: M158 (review PDF lines 620-644): replace one fragment
       fragment 1 (the sentence on library complexity becomes the description of the sensitivity analysis): occurrences in the submitted line 1; 208 -> 1199 characters
@@ -147,48 +147,48 @@ M50 |  711 | 196 | replace 8 OLD strings in the line | 8 | 2395 -> 3091 | pass
       fragment 8 (the last sentence is replaced and three sentences are added): occurrences in the submitted line 1; 66 -> 675 characters
 M51 |  800 | 198,200 | none: the file says these lines stay as submitted | 0 | 991 -> 991 | pass
       heading: M198 and M200 (Use of generative AI): unchanged
-C01 |  239 | 295 | replace 2 strings in line 295 | 2 | 1729 -> 1800 | pass
+C01 |  228 | 295 | replace 2 strings in line 295 | 2 | 1729 -> 1800 | pass
       heading: S1 Fig (line 295), panels C and E
       Panel C, submitted: occurrences in the submitted line 1; 115 -> 139 characters
       Panel E, submitted: occurrences in the submitted line 1; 197 -> 244 characters
-C02 |  247 | 298 | replace 4 strings in line 298 | 4 | 3360 -> 3328 | pass
+C02 |  236 | 298 | replace 4 strings in line 298 | 4 | 3360 -> 3328 | pass
       heading: S2 Fig (line 298), panels C and F and the closing summary
       Panel C, submitted first sentence: occurrences in the submitted line 1; 140 -> 168 characters
       Panel C, submitted last sentence: occurrences in the submitted line 1; 158 -> 159 characters
       Closing summary, submitted: occurrences in the submitted line 1; 137 -> 170 characters
       Panel F, from ... to ...: occurrences in the submitted line 1 and 1; 1396 -> 1302 characters
-C03 |  257 | 300,301 | replace the caption at lines 300 and 301 by 1 caption (title and legend each) | 0 | 679 -> 751 | pass
+C03 |  246 | 300,301 | replace the caption at lines 300 and 301 by 1 caption (title and legend each) | 0 | 679 -> 751 | pass
       heading: S3 Fig (lines 300 and 301): rewritten
-C04 |  263 | 304 | replace the legend at line 304 | 0 | 487 -> 856 | pass
+C04 |  252 | 304 | replace the legend at line 304 | 0 | 487 -> 856 | pass
       heading: S4 Fig (line 304): rewritten
-C05 |  267 | 307 | replace panel (A) of line 307, from the start of the line to the start of panel (B), which stays; the instruction sentence 'Panel B is unchanged.' is not text | 0 | 536 -> 619 | pass
+C05 |  256 | 307 | replace panel (A) of line 307, from the start of the line to the start of panel (B), which stays; the instruction sentence 'Panel B is unchanged.' is not text | 0 | 536 -> 619 | pass
       heading: S5 Fig (line 307), panel A: rewritten
-C06 |  271 | 310 | none: No change to the caption. The file changes: sheet 2 is regenerated with the corrected pan-Census and mouse lemur columns, and sheet 3 takes the corrected mouse lemur value. | 0 | 347 -> 347 | pass
+C06 |  260 | 310 | none: No change to the caption. The file changes: sheet 2 is regenerated with the corrected pan-Census and mouse lemur columns, and sheet 3 takes the corrected mouse lemur value. | 0 | 347 -> 347 | pass
       heading: S1 Table (line 310)
-C07 |  275 | 315,316 | replace 2 strings in lines 315, 316 | 2 | 1914 -> 1840 | pass
+C07 |  264 | 315,316 | replace 2 strings in lines 315, 316 | 2 | 1914 -> 1840 | pass
       heading: S3 Table (lines 315 and 316)
       Title, submitted: occurrences in the submitted line 1; 173 -> 97 characters
       Body, submitted: occurrences in the submitted line 1; 41 -> 43 characters
-C08 |  281 | 322 | replace 1 string in line 322 | 1 | 998 -> 991 | pass
+C08 |  270 | 322 | replace 1 string in line 322 | 1 | 998 -> 991 | pass
       heading: S5 Table (line 322)
       Submitted: occurrences in the submitted line 1; 47 -> 40 characters
-C09 |  285 | 325 | replace 4 strings in line 325 | 4 | 3262 -> 3303 | pass
+C09 |  274 | 325 | replace 4 strings in line 325 | 4 | 3262 -> 3303 | pass
       heading: S6 Table (line 325)
       Submitted: occurrences in the submitted line 1; 64 -> 45 characters
       Submitted: occurrences in the submitted line 1; 99 -> 159 characters
       Submitted: occurrences in the submitted line 1; 86 -> 86 characters
       Submitted: occurrences in the submitted line 1; 56 -> 56 characters
-C10 |  295 | 330,331 | replace the caption at lines 330 and 331 by 2 captions (title and legend each) | 0 | 1381 -> 1305 | pass
+C10 |  284 | 330,331 | replace the caption at lines 330 and 331 by 2 captions (title and legend each) | 0 | 1381 -> 1305 | pass
       heading: S8 Table and S9 Table (lines 330 and 331): the former S9 caption, split in two
-C11 |  305 | 334 | replace the legend at line 334 | 0 | 1189 -> 1502 | pass
+C11 |  294 | 334 | replace the legend at line 334 | 0 | 1189 -> 1502 | pass
       heading: S10 Table (line 334): rewritten
-C12 |  309 | 343 | replace the legend at line 343 | 0 | 643 -> 1260 | pass
+C12 |  298 | 343 | replace the legend at line 343 | 0 | 643 -> 1260 | pass
       heading: S13 Table (line 343): rewritten
-C13 |  325 | 346 | replace 2 strings in line 346 | 2 | 1091 -> 1098 | pass
+C13 |  314 | 346 | replace 2 strings in line 346 | 2 | 1091 -> 1098 | pass
       heading: S14 Table (line 346): two sentences
       Submitted: occurrences in the submitted line 1; 182 -> 179 characters
       Submitted: occurrences in the submitted line 1; 191 -> 201 characters
-C14 |  331 | 346 | insert after line 346 (the legend of the caption that starts 'S14 Table.'): 4 captions, each split into its title (the label and the first sentence) and its legend | 0 | 0 -> 2116 | pass
+C14 |  320 | 346 | insert after line 346 (the legend of the caption that starts 'S14 Table.'): 4 captions, each split into its title (the label and the first sentence) and its legend | 0 | 0 -> 2116 | pass
       heading: New supporting tables
       title: S15 Table. Agreement of per-type rankings between the primary pair and four further atlas pairs, for the Procrustes residual and five alignment-free measures.
       legend begins: For each measure and pair: the arm of the primary comparison
@@ -198,7 +198,7 @@ C14 |  331 | 346 | insert after line 346 (the legend of the caption that starts 
       legend begins: For each: species, CZ CELLxGENE dataset identifier and colle
       title: S18 Table. Layer 2 under three adjustments.
       legend begins: Subspace similarity S before and after the centroid-optimal 
-C15 |  341 | 349 | replace 2 strings in line 349 | 2 | 468 -> 532 | pass
+C15 |  330 | 349 | replace 2 strings in line 349 | 2 | 468 -> 532 | pass
       heading: S1 Text (line 349)
       Submitted: occurrences in the submitted line 1; 55 -> 57 characters
       append one sentence: occurrences in the submitted line 1; 0 -> 62 characters
@@ -255,21 +255,21 @@ WHERE EACH ENTRY STANDS IN THE REVISED FILE (key: revised line(s))
   M49: 230
   M50: 234
   M51: 236,238
-  C01: 333
-  C02: 336
-  C03: 338,339
-  C04: 342
-  C05: 345
-  C06: 348
-  C07: 353,354
-  C08: 360
-  C09: 363
-  C10: 368,369,371,372
-  C11: 375
-  C12: 384
-  C13: 387
-  C14: 389,390,392,393,395,396,398,399
-  C15: 402
+  C01: 337
+  C02: 340
+  C03: 342,343
+  C04: 346
+  C05: 349
+  C06: 352
+  C07: 357,358
+  C08: 364
+  C09: 367
+  C10: 372,373,375,376
+  C11: 379
+  C12: 388
+  C13: 391
+  C14: 393,394,396,397,399,400,402,403
+  C15: 406
 
 BANNERS (submitted -> revised; sentence case by str.capitalize; the first is a marker that the builder does not print)
   line 2: TITLE -> TITLE
@@ -280,7 +280,7 @@ BANNERS (submitted -> revised; sentence case by str.capitalize; the first is a m
   line 150: Materials and Methods -> Materials and methods
   line 242: ACKNOWLEDGMENTS -> Acknowledgments
   line 250: REFERENCES -> References
-  line 328: Supporting Information -> Supporting information
+  line 332: Supporting Information -> Supporting information
 
 THE RULE ON THE PHRASE IN SUPPORTING CAPTIONS: 'per-type divergence ranking' becomes 'ranking by Procrustes residual' (plural: 'rankings by Procrustes residual')
   5 places, after the entries above were applied:
@@ -300,7 +300,7 @@ THE RULE ON THE PHRASE IN SUPPORTING CAPTIONS: 'per-type divergence ranking' bec
       before: ...fter excluding the listed genes; obs/null and the per-type divergence ranking were recomputed (10,000-permutation nul...
       after:  ...fter excluding the listed genes; obs/null and the ranking by Procrustes residual were recomputed (10,000-permutation nul...
 
-REFERENCES: 36 in the submitted list; [29, 30] removed; 2 added; 36 in the revised list; 38 citation brackets rewritten
+REFERENCES: 36 in the submitted list; [29, 30] removed; 4 added; 38 in the revised list; 40 citation brackets rewritten
   old -> new (first-citation line in the revised file; first author, year)
        1 -> 1   (33; Dryden IL 2016)
        2 -> 2   (35; Jorstad NL 2023)
@@ -332,40 +332,42 @@ REFERENCES: 36 in the submitted list; [29, 30] removed; 2 added; 36 in the revis
       28 -> 34  (176; Siepel A 2005)
       29 -> -   (-; Mendez D 2019)  removed
       30 -> -   (-; Wishart DS 2018)  removed
-      31 -> 35  (176; Benjamini Y 1995)
+      31 -> 37  (176; Benjamini Y 1995)
       32 -> 23  (164; Sun S 2023)
       33 -> 24  (164; Zhang Z 2025)
       34 -> 26  (164; Andrews TS 2024)
-      35 -> 36  (234; Qu J 2022)
+      35 -> 38  (234; Qu J 2022)
       36 -> 25  (164; Xu C 2023)
    ref A -> 15  (123; Lambert SA 2018)  new reference
    ref B -> 16  (123; Zhang X 2019)  new reference
+   ref C -> 35  (176; Kuleshov MV 2016)  new reference
+   ref D -> 36  (176; Milacic M 2024)  new reference
 
 CHECKS OF THE RESULT
   pass: no em dash (U+2014) in the file (0 found)
   pass: no '[ref' left (0 found)
-  pass: every reference of the list is cited at least once (36 references, all cited)
+  pass: every reference of the list is cited at least once (38 references, all cited)
   pass: every citation is in the list (no citation outside the list)
-  pass: first citations are in ascending order, 1 to 36 (order of first citation in the revised file: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36])
-  pass: the reference list is numbered 1 to 36 in order (36 entries)
+  pass: first citations are in ascending order, 1 to 38 (order of first citation in the revised file: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38])
+  pass: the reference list is numbered 1 to 38 in order (38 entries)
   pass: TAB only in table rows; '#' at the start of a line only on the two markers (tabs at [], '#' at [])
   pass: no line with leading or trailing blanks (lines [])
   pass: no double space in any line (lines [])
   pass: no run of three empty lines (at [])
   pass: an inserted or replaced paragraph is separated from the one before by an empty line (lines [])
-  pass: the phrase of the caption rule no longer stands in a supporting caption (0 found after line 328)
+  pass: the phrase of the caption rule no longer stands in a supporting caption (0 found after line 332)
 
 SQUARE BRACKETS THAT REMAIN AND ARE NOT CITATIONS (10)
   line 268: [Preprint]
   line 276: [Preprint]
-  line 363: [human]
-  line 363: [mouse]
-  line 369: [A]
-  line 369: [B]
-  line 369: [A]
-  line 369: [B]
-  line 369: [A]
-  line 369: [B]
+  line 367: [human]
+  line 367: [mouse]
+  line 373: [A]
+  line 373: [B]
+  line 373: [A]
+  line 373: [B]
+  line 373: [A]
+  line 373: [B]
 
 LINES OF THE SUBMITTED TEXT (1 to the acknowledgments) THAT NO ENTRY CHANGES AND NO STATEMENT NAMES AS UNCHANGED
   [51, 140, 148, 156, 162, 170, 194] (unchanged by the file's rule: 'Paragraphs and lines that are not listed are unchanged')

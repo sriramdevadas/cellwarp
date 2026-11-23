@@ -19,6 +19,15 @@ are outside their fences and are not manuscript text.
 
 The parsers refuse to guess: a heading or a body line that fits none of the known forms raises
 InputError, and the caller applies nothing.
+
+Changed in the third pass of brief 10A (2026-11-22), in one place: the "Add" line of the References
+section of the main file. The first and second issues add two references ("Add the two references
+below. `[ref A]` is first cited ... and `[ref B]` in the same sentence, after it."); the third issue
+adds four, names their order ("Add the four references below, in the order A, B, C, D.") and gives one
+such sentence for each pair of tags. The line is now read in that general form: a number word, an
+optional order, and one or more sentences that each name two tags. The number word, the order (where
+given), the tags named and the number of fences that follow must agree, or InputError is raised. The
+line of the second issue is read as before.
 """
 
 import re
@@ -80,8 +89,10 @@ TP_AFFIL = re.compile(r"^- M(\d+) becomes `([^`]*)` \(the number as a superscrip
 TP_TWO = re.compile(r"^- M(\d+) becomes two lines: `([^`]*)` and `([^`]*)`\.$")
 
 REF_REMOVE = re.compile(r"^- Remove reference (\d+) \(([^)]*)\) and reference (\d+) \(([^)]*)\)\.")
-REF_ADD = re.compile(r"^- Add the two references below\. `\[ref ([A-Z])\]` is first cited .* and "
-                     r"`\[ref ([A-Z])\]` in the same sentence, after it\.$")
+REF_ADD = re.compile(r"^- Add the (two|three|four|five|six|seven|eight|nine) references below"
+                     r"(?:, in the order ([A-Z](?:, [A-Z])*))?\. (.*)$")
+REF_ADD_PAIR = re.compile(r"`\[ref ([A-Z])\]` is first cited [^`]* and `\[ref ([A-Z])\]` in the same "
+                          r"sentence, after it\.")
 
 
 def _tokenize_main(lines):
@@ -308,10 +319,23 @@ def parse_main(path):
             remove = [(int(found.group(1)), found.group(2)), (int(found.group(3)), found.group(4))]
         found = REF_ADD.match(value)
         if found:
-            add_order = [found.group(1), found.group(2)]
+            pairs = REF_ADD_PAIR.findall(found.group(3))
+            rest = REF_ADD_PAIR.sub("", found.group(3)).strip()
+            need(pairs and not rest,
+                 "the 'Add' line of the References section has a part of an unknown form: %r" % rest)
+            add_order = [tag for pair in pairs for tag in pair]
+            need(len(set(add_order)) == len(add_order),
+                 "the 'Add' line of the References section names a tag twice: %s" % add_order)
+            need(len(add_order) == NUMBER_WORDS[found.group(1)],
+                 "the 'Add' line of the References section says %s references and names %d tags"
+                 % (found.group(1), len(add_order)))
+            need(found.group(2) is None or found.group(2).split(", ") == add_order,
+                 "the 'Add' line of the References section gives the order %s and names the tags %s"
+                 % (found.group(2), add_order))
     ref_fences = [v for kind, v, _ in refs["items"] if kind == "fence"]
-    need(remove is not None and add_order is not None and len(ref_fences) == 2,
-         "the References section does not hold one 'Remove' line, one 'Add' line and two fences")
+    need(remove is not None and add_order is not None and len(ref_fences) == len(add_order),
+         "the References section does not hold one 'Remove' line, one 'Add' line and one fence for "
+         "each reference that the 'Add' line names")
     references = {"remove": remove, "add": dict(zip(add_order, ref_fences)), "add_order": add_order,
                   "instructions": [v for kind, v, _ in refs["items"] if kind == "text"]}
 

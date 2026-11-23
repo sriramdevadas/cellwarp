@@ -1,7 +1,7 @@
 apply_supporting_text.log
 Engineer brief 10A, Part 2. Written by docs/submission/plosone/revision/text/src/apply_supporting_text.py.
-Input file: docs/submission/plosone/revision/inputs/SUPPORTING_TEXT_PROPOSED.md, sha256 cbbb9f55828254b5c0cab8966d786acfc2b0fad4e2c11b0104fa4dd2b29699bc
-Input file: docs/submission/plosone/revision/inputs/MAIN_TEXT_PROPOSED.md, sha256 4e7efec2e66c3926e3e06c0f45a392b69a5cb722e6aa2f5bfaefd73a5464f0cc
+Input file: docs/submission/plosone/revision/inputs/SUPPORTING_TEXT_PROPOSED.md, sha256 40e2d5fd4fc5108a13dbc12395287e326e3825918d00363eed1e2fdc0e7147b6
+Input file: docs/submission/plosone/revision/inputs/MAIN_TEXT_PROPOSED.md, sha256 133243ec35c677da32cfd3893d6cba9b9b6c86ec268f9d2347bf755aee819eba
 
 S1_Text.txt: 36 entries, 36 passed, 0 failed (19 rewrite; 8 changes; 9 new_section). Submitted: 112 lines, md5 412e83edd33b623dceb284802bdc68ef. Revised: docs/submission/plosone/revision/text/S1_Text.txt, 148 lines, 58571 bytes, md5 0becfc178f796eb38a50ea12cada862a
   'Submitted'/'Replace with' pairs applied: 8; insertions after an anchor: 1
@@ -9,110 +9,110 @@ S2_Text.txt: 2 entries, 2 passed, 0 failed (2 changes). Submitted: 17 lines, md5
   'Submitted'/'Replace with' pairs applied: 3; insertions after an anchor: 0
 
 ENTRIES (one row per entry: key | file | input line | submitted line(s) | action | strings | characters before -> after | revised line(s) | result)
-A01 | S1_Text.txt |   30 | 13 | replace the paragraph at line 13 | 0 | 1329 -> 2685 | 13 | pass
+A01 | S1_Text.txt |   19 | 13 | replace the paragraph at line 13 | 0 | 1329 -> 2685 | 13 | pass
       heading: Section 2, line 13 (marker-similarity-stratified null): rewritten from the full sweep
       similarity of the submitted and the proposed paragraph (0 to 1): 0.567
-A02 | S1_Text.txt |   34 | 15 | replace the paragraph at line 15 | 0 | 993 -> 993 | 15 | pass
+A02 | S1_Text.txt |   23 | 15 | replace the paragraph at line 15 | 0 | 993 -> 993 | 15 | pass
       heading: Section 2, line 15 (parent-and-child landmark sensitivity): two values
       similarity of the submitted and the proposed paragraph (0 to 1): 0.998
-A03 | S1_Text.txt |   38 | 19 | replace the paragraph at line 19; 1 further paragraph of the entry is a note to the engineer and is not applied | 0 | 811 -> 830 | 19 | pass
+A03 | S1_Text.txt |   27 | 19 | replace the paragraph at line 19; 1 further paragraph of the entry is a note to the engineer and is not applied | 0 | 811 -> 830 | 19 | pass
       heading: Section 3, line 19 (normalization schemes): table numbers only
       similarity of the submitted and the proposed paragraph (0 to 1): 0.985
       note of the entry, not applied: The submitted paragraph says 'across the 35 centroids'. The caption of the standardization table and, by an earlier pass that did not check it directly, the script say 70, so the paragraph now says 70; the engineer confirms it against the script.
-A04 | S1_Text.txt |   44 | 23 | replace the paragraph at line 23 | 0 | 617 -> 688 | 23 | pass
+A04 | S1_Text.txt |   33 | 23 | replace the paragraph at line 23 | 0 | 617 -> 688 | 23 | pass
       heading: Section 4, line 23 (ribosomal-protein-gene exclusion)
       similarity of the submitted and the proposed paragraph (0 to 1): 0.855
-A05 | S1_Text.txt |   48 | 25 | replace the paragraph at line 25 | 0 | 1381 -> 1408 | 25 | pass
+A05 | S1_Text.txt |   37 | 25 | replace the paragraph at line 25 | 0 | 1381 -> 1408 | 25 | pass
       heading: Section 4, line 25 (ribosomal-set definition): the claim of invariance is narrowed
       similarity of the submitted and the proposed paragraph (0 to 1): 0.919
-A06 | S1_Text.txt |   52 | 27 | replace the paragraph at line 27 | 0 | 1127 -> 1127 | 27 | pass
+A06 | S1_Text.txt |   41 | 27 | replace the paragraph at line 27 | 0 | 1127 -> 1127 | 27 | pass
       heading: Section 4, line 27 (marker-classification scope): the three fractions
       similarity of the submitted and the proposed paragraph (0 to 1): 0.997
-A07 | S1_Text.txt |   56 | 29 | replace the paragraph at line 29 | 0 | 1979 -> 2050 | 29 | pass
+A07 | S1_Text.txt |   45 | 29 | replace the paragraph at line 29 | 0 | 1979 -> 2050 | 29 | pass
       heading: Section 4, line 29 (Macaca pooling sensitivity): on the recovered counts
       similarity of the submitted and the proposed paragraph (0 to 1): 0.944
-A08 | S1_Text.txt |   60 | 37,38,39,40,41,42,43,44 | replace lines 37 to 44, line for line (7 lines of text) | 0 | 1283 -> 1880 | 37,39,40,41,42,43,44 | pass
+A08 | S1_Text.txt |   49 | 37,38,39,40,41,42,43,44 | replace lines 37 to 44, line for line (7 lines of text) | 0 | 1283 -> 1880 | 37,39,40,41,42,43,44 | pass
       heading: Section 6, lines 37 to 44 (replication inventory)
-A09 | S1_Text.txt |   71 | 46 | replace the paragraph at line 46 | 0 | 520 -> 882 | 46 | pass
+A09 | S1_Text.txt |   60 | 46 | replace the paragraph at line 46 | 0 | 520 -> 882 | 46 | pass
       heading: Section 6, line 46 (within-human comparison): rewritten
       similarity of the submitted and the proposed paragraph (0 to 1): 0.328
-A10 | S1_Text.txt |   75 | 48 | replace the paragraph at line 48 | 0 | 763 -> 916 | 48 | pass
+A10 | S1_Text.txt |   64 | 48 | replace the paragraph at line 48 | 0 | 763 -> 916 | 48 | pass
       heading: Section 6, line 48 (ranking by Procrustes residual across atlases)
       similarity of the submitted and the proposed paragraph (0 to 1): 0.790
-A11 | S1_Text.txt |   79 | 50 | replace the paragraph at line 50 | 0 | 1479 -> 1499 | 50 | pass
+A11 | S1_Text.txt |   68 | 50 | replace the paragraph at line 50 | 0 | 1479 -> 1499 | 50 | pass
       heading: Section 6, line 50 (matched-n baselines): one sentence
       similarity of the submitted and the proposed paragraph (0 to 1): 0.952
-A12 | S1_Text.txt |   83 | 52 | replace the paragraph at line 52 | 0 | 1096 -> 977 | 52 | pass
+A12 | S1_Text.txt |   72 | 52 | replace the paragraph at line 52 | 0 | 1096 -> 977 | 52 | pass
       heading: Section 6, line 52 (retained dimension per arm)
       similarity of the submitted and the proposed paragraph (0 to 1): 0.827
-A13 | S1_Text.txt |   87 | 56 | replace the paragraph at line 56 | 0 | 777 -> 930 | 56 | pass
+A13 | S1_Text.txt |   76 | 56 | replace the paragraph at line 56 | 0 | 777 -> 930 | 56 | pass
       heading: Section 7, line 56 (macaque extension, setup): last sentence
       similarity of the submitted and the proposed paragraph (0 to 1): 0.830
-A14 | S1_Text.txt |   91 | 58 | replace the paragraph at line 58 | 0 | 1135 -> 1265 | 58 | pass
+A14 | S1_Text.txt |   80 | 58 | replace the paragraph at line 58 | 0 | 1135 -> 1265 | 58 | pass
       heading: Section 7, line 58 (macaque extension, result)
       similarity of the submitted and the proposed paragraph (0 to 1): 0.806
-A15 | S1_Text.txt |  105 | 60 | replace the paragraph at line 60 | 0 | 54 -> 56 | 60 | pass
+A15 | S1_Text.txt |   94 | 60 | replace the paragraph at line 60 | 0 | 54 -> 56 | 60 | pass
       heading: Section 8, line 60 (heading)
       similarity of the submitted and the proposed paragraph (0 to 1): 0.855
-A16 | S1_Text.txt |  109 | 62 | replace the paragraph at line 62 | 0 | 1206 -> 1273 | 62 | pass
+A16 | S1_Text.txt |   98 | 62 | replace the paragraph at line 62 | 0 | 1206 -> 1273 | 62 | pass
       heading: Section 8, line 62 (mechanistic tests): rewritten
       similarity of the submitted and the proposed paragraph (0 to 1): 0.792
-A17 | S1_Text.txt |  113 | 64 | replace 1 string in line 64 | 1 | 552 -> 553 | 64 | pass
+A17 | S1_Text.txt |  102 | 64 | replace 1 string in line 64 | 1 | 552 -> 553 | 64 | pass
       heading: Section 8, line 64: one word
       Submitted: occurrences in the submitted line 1; 42 -> 43 characters
-A18 | S1_Text.txt |  117 | 68 | replace 1 string in line 68 | 1 | 1838 -> 2085 | 68 | pass
+A18 | S1_Text.txt |  106 | 68 | replace 1 string in line 68 | 1 | 1838 -> 2085 | 68 | pass
       heading: Section 9, line 68 (donor-split control): the last sentence, and one sentence added
       Submitted, last sentence: occurrences in the submitted line 1; 337 -> 584 characters
-A19 | S1_Text.txt |  123 | 74 | replace 1 string in line 74 | 1 | 1124 -> 1244 | 74 | pass
+A19 | S1_Text.txt |  112 | 74 | replace 1 string in line 74 | 1 | 1124 -> 1244 | 74 | pass
       heading: Section 10, line 74 (derangement null): one clause added
       Submitted: occurrences in the submitted line 1; 44 -> 164 characters
-A20 | S1_Text.txt |  127 | 76 | replace 1 string in line 76 | 1 | 1240 -> 1278 | 76 | pass
+A20 | S1_Text.txt |  116 | 76 | replace 1 string in line 76 | 1 | 1240 -> 1278 | 76 | pass
       heading: Section 10, line 76 (out-of-sample selection): one phrase
       Submitted: occurrences in the submitted line 1; 108 -> 146 characters
-A21 | S1_Text.txt |  131 | 80 | replace 1 string in line 80 | 1 | 1061 -> 1139 | 80 | pass
+A21 | S1_Text.txt |  120 | 80 | replace 1 string in line 80 | 1 | 1061 -> 1139 | 80 | pass
       heading: Section 10, line 80 (annotation-derived structure in C): the two measurements
       Submitted: occurrences in the submitted line 1; 318 -> 396 characters
-A22 | S1_Text.txt |  137 | 88 | replace the paragraph at line 88 | 0 | 451 -> 962 | 88 | pass
+A22 | S1_Text.txt |  126 | 88 | replace the paragraph at line 88 | 0 | 451 -> 962 | 88 | pass
       heading: Section 11, line 88 (bootstrap ranking stability): rewritten
       similarity of the submitted and the proposed paragraph (0 to 1): 0.609
-A23 | S1_Text.txt |  141 | 96 | replace 1 string in line 96 | 1 | 1652 -> 1823 | 96 | pass
+A23 | S1_Text.txt |  130 | 96 | replace 1 string in line 96 | 1 | 1652 -> 1823 | 96 | pass
       heading: Section 12, line 96 (enrichment against matched nulls): one sentence
       Submitted: occurrences in the submitted line 1; 399 -> 570 characters
-A24 | S1_Text.txt |  147 | 98 | replace 2 strings in line 98 | 2 | 1525 -> 1870 | 98 | pass
+A24 | S1_Text.txt |  136 | 98 | replace 2 strings in line 98 | 2 | 1525 -> 1870 | 98 | pass
       heading: Section 12, line 98 (geometry attribution): two changes
       Submitted: occurrences in the submitted line 1; 48 -> 104 characters
       Submitted, last sentence before the path: occurrences in the submitted line 1; 121 -> 410 characters
-A25 | S1_Text.txt |  153 | 100 | replace 1 string in line 100 | 1 | 2096 -> 2150 | 100 | pass
+A25 | S1_Text.txt |  142 | 100 | replace 1 string in line 100 | 1 | 2096 -> 2150 | 100 | pass
       heading: Section 12, line 100 (detection breadth): one insertion
       insert after an anchor: occurrences in the submitted line 1; 0 -> 54 characters
-A26 | S1_Text.txt |  157 | 106 | replace the paragraph at line 106 | 0 | 620 -> 651 | 106 | pass
+A26 | S1_Text.txt |  146 | 106 | replace the paragraph at line 106 | 0 | 620 -> 651 | 106 | pass
       heading: Section 13, line 106 (ontology restriction, the null): rewritten on the recovered counts
       similarity of the submitted and the proposed paragraph (0 to 1): 0.861
-A27 | S1_Text.txt |  161 | 108 | replace the paragraph at line 108 | 0 | 988 -> 936 | 108 | pass
+A27 | S1_Text.txt |  150 | 108 | replace the paragraph at line 108 | 0 | 988 -> 936 | 108 | pass
       heading: Section 13, line 108 (ontology restriction, the direction of the shift): rewritten on the recovered counts
       similarity of the submitted and the proposed paragraph (0 to 1): 0.734
-N15 | S1_Text.txt |  176 | - | append a new section after section 14: its heading and one paragraph | 0 | 0 -> 1211 | 114,116 | pass
+N15 | S1_Text.txt |  165 | - | append a new section after section 14: its heading and one paragraph | 0 | 0 -> 1211 | 114,116 | pass
       heading: 15. Within-atlas floors and the composition-matched comparison
-N16 | S1_Text.txt |  180 | - | append a new section after section 14: its heading and one paragraph | 0 | 0 -> 2332 | 118,120 | pass
+N16 | S1_Text.txt |  169 | - | append a new section after section 14: its heading and one paragraph | 0 | 0 -> 2332 | 118,120 | pass
       heading: 16. Alternative per-type measures on the four atlas pairs
-N17 | S1_Text.txt |  184 | - | append a new section after section 14: its heading and one paragraph | 0 | 0 -> 1086 | 122,124 | pass
+N17 | S1_Text.txt |  173 | - | append a new section after section 14: its heading and one paragraph | 0 | 0 -> 1086 | 122,124 | pass
       heading: 17. Same-species baseline for the gene-standardized distance
-N18 | S1_Text.txt |  188 | - | append a new section after section 14: its heading and one paragraph | 0 | 0 -> 628 | 126,128 | pass
+N18 | S1_Text.txt |  177 | - | append a new section after section 14: its heading and one paragraph | 0 | 0 -> 628 | 126,128 | pass
       heading: 18. Variance components of the ranking by Procrustes residual
-N19 | S1_Text.txt |  192 | - | append a new section after section 14: its heading and one paragraph | 0 | 0 -> 1856 | 130,132 | pass
+N19 | S1_Text.txt |  181 | - | append a new section after section 14: its heading and one paragraph | 0 | 0 -> 1856 | 130,132 | pass
       heading: 19. Planted orderings in real cells
-N20 | S1_Text.txt |  196 | - | append a new section after section 14: its heading and one paragraph | 0 | 0 -> 2626 | 134,136 | pass
+N20 | S1_Text.txt |  185 | - | append a new section after section 14: its heading and one paragraph | 0 | 0 -> 2626 | 134,136 | pass
       heading: 20. Harmonized, within-protocol designs
-N21 | S1_Text.txt |  200 | - | append a new section after section 14: its heading and one paragraph | 0 | 0 -> 1980 | 138,140 | pass
+N21 | S1_Text.txt |  189 | - | append a new section after section 14: its heading and one paragraph | 0 | 0 -> 1980 | 138,140 | pass
       heading: 21. Sensitivity of the covariance layer to library complexity and to donors
-N22 | S1_Text.txt |  204 | - | append a new section after section 14: its heading and one paragraph | 0 | 0 -> 1511 | 142,144 | pass
+N22 | S1_Text.txt |  193 | - | append a new section after section 14: its heading and one paragraph | 0 | 0 -> 1511 | 142,144 | pass
       heading: 22. What each input matrix held, and four corrections
-N23 | S1_Text.txt |  208 | - | append a new section after section 14: its heading and one paragraph | 0 | 0 -> 729 | 146,148 | pass
+N23 | S1_Text.txt |  197 | - | append a new section after section 14: its heading and one paragraph | 0 | 0 -> 729 | 146,148 | pass
       heading: 23. Exact p-values for the tests on six landmarks
-B01 | S2_Text.txt |  214 | 5 | replace 1 string in line 5 | 1 | 812 -> 812 | 5 | pass
+B01 | S2_Text.txt |  203 | 5 | replace 1 string in line 5 | 1 | 812 -> 812 | 5 | pass
       heading: Line 5 (setup): two percentages
       Submitted: occurrences in the submitted line 1; 71 -> 71 characters
-B02 | S2_Text.txt |  218 | 13 | replace 2 strings in line 13 | 2 | 1434 -> 1525 | 13 | pass
+B02 | S2_Text.txt |  207 | 13 | replace 2 strings in line 13 | 2 | 1434 -> 1525 | 13 | pass
       heading: Line 13 (what the same-protocol replication controls): three values and the last two sentences
       Submitted: occurrences in the submitted line 1; 181 -> 181 characters
       Submitted, last two sentences: occurrences in the submitted line 1; 257 -> 348 characters
@@ -123,6 +123,8 @@ HOW THE SUBMITTED TEXTS CITE SOURCES
   Form used for the two new references: author and year (no reference number), as the submitted S1 Text does at its line 96.
   [ref A] -> 'Lambert et al. 2018', from the reference 'Lambert SA, Jolma A, Campitelli LF, Das PK, Yin Y, Albu M, et al. The ...'
   [ref B] -> 'Zhang et al. 2019', from the reference 'Zhang X, Lan Y, Xu J, Quan F, Zhao E, Deng C, et al. CellMarker: a man...'
+  [ref C] -> 'Kuleshov et al. 2016', from the reference 'Kuleshov MV, Jones MR, Rouillard AD, Fernandez NF, Duan Q, Wang Z, et ...'
+  [ref D] -> 'Milacic et al. 2024', from the reference 'Milacic M, Beavers D, Conley P, Gong C, Gillespie M, Griss J, et al. T...'
   S1_Text.txt line 96: [ref A] rendered ', Lambert et al. 2018' (inside a parenthesis: after a comma)
       before: ... regulators, a full human transcription-factor census (Human TFs v1.01[ref A]; 1,217 of its genes fall in t...
       after:  ... regulators, a full human transcription-factor census (Human TFs v1.01, Lambert et al. 2018; 1,217 of its genes fall in the ortholog space with a defin...

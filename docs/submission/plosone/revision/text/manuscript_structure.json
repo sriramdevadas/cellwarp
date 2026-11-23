@@ -1,7 +1,7 @@
 {
  "written_by": "docs/submission/plosone/revision/text/src/apply_main_text.py",
  "describes": "docs/submission/plosone/revision/text/manuscript_combined.txt",
- "source_md5": "2839d79ddb9248d4d588cc25ebf65e51",
+ "source_md5": "20d00f2719b77d696cf2e0f1e61a09cd",
  "rule_line_text": "========================================================================",
  "banners": [
   {
@@ -45,7 +45,7 @@
    "revised": "References"
   },
   {
-   "line": 328,
+   "line": 332,
    "submitted": "Supporting Information",
    "revised": "Supporting information"
   }
@@ -128,5 +128,5 @@
   "end": "#TABLE-END",
   "cell_separator": "TAB"
  },
- "n_lines": 405
+ "n_lines": 409
 }

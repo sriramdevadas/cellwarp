@@ -415,6 +415,25 @@ def dashes_and_brackets():
                   % (len(dashes), sorted(set(dashes)), sub.count(em_dash)))
 
 
+def strings_that_stand_nowhere():
+    """Added in the third pass of brief 10A (Part 1, step 4): a string that the main input file says stands nowhere.
+
+    Point 1 of the list 'To confirm when the review copy is built' of the third issue of the main input file names
+    a string of the earlier wording and says that it stands nowhere in the revised manuscript, in S1 Text or in
+    S2 Text. The string is read from that point (it is not typed here) and counted in the three revised files. An
+    issue of the input file that names no such string adds no check.
+    """
+    main = P.parse_main(REV / "inputs" / "MAIN_TEXT_PROPOSED.md")
+    named = []
+    for point in main["to_confirm"]:
+        named += re.findall(r'the string "([^"]+)" stands nowhere', point["text"])
+    for string in named:
+        counts = [(name, (TEXT / name).read_text(encoding="utf-8").count(string))
+                  for name in ("manuscript_combined.txt", "S1_Text.txt", "S2_Text.txt")]
+        check("the string %r, which the main input file says stands nowhere, stands 0 times in the three files"
+              % string, all(n == 0 for _, n in counts), "; ".join("%s %d" % item for item in counts))
+
+
 def main():
     supp = P.parse_supporting(REV / "inputs" / "SUPPORTING_TEXT_PROPOSED.md")
     places = json.loads((TEXT / "apply_supporting_text.entries.json").read_text(encoding="utf-8"))
@@ -426,8 +445,9 @@ def main():
               "S1_Text.txt": supporting("S1_Text.txt", supp["s1_entries"], supp["new_sections"], rendered),
               "S2_Text.txt": supporting("S2_Text.txt", supp["s2_entries"], [], {})}
     dashes_and_brackets()
+    strings_that_stand_nowhere()
     log = ["check_revised_texts.log",
-           "Engineer brief 10A, Parts 1 and 2, and its second pass, Part 1. Written by "
+           "Engineer brief 10A, Parts 1 and 2, and Part 1 of its second and third passes. Written by "
            "docs/submission/plosone/revision/text/src/check_revised_texts.py: a second reading of the three "
            "revised texts.",
            "Revised files read: " + "; ".join("%s (%d lines)" % item for item in counts.items()), ""]
