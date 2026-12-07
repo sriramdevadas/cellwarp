@@ -5278,3 +5278,278 @@ git status --porcelain=v1 | grep -v conserved_contribution; echo "(end of status
 find "$BG" -newer $S/pytest_before.txt | wc -l | awk '{print $1, "files of the basal-ganglia repository newer than the first check"}'
 === end of post_commit.sh
 [153 20:33:32] O=analysis/redteam/revision; git add -f $O/COMMANDS_brief11_lookup.log && git add $O/DEPOSIT_LOOKUP.md $O/deposit_statements.csv $O/deposit_named_files.csv $O/deposit_untracked_needed.csv $O/deposit_bg_map.csv && git status --porcelain=v1 && git commit -q -m 'Revision brief 11, lookup: what the deposits and the public step will need (DEPOSIT_LOOKUP.md, one section for each of Parts A to D, then the 12 items that are not settled and the 15 choices that brief 11 will have to make, listed and not chosen; deposit_statements.csv, the 74 sentences of the review copy that speak of a deposit, each with the record it means, its files, whether they are tracked and whether the rule of the manifest takes them; deposit_named_files.csv, the 109 file names that the review copy quotes, 108 of them found (the 9 rows of S13 Table whose source cell is empty are named in the report); deposit_untracked_needed.csv, 63 rows: 47 files needed in a record and not tracked, 11 not settled, 5 not needed; deposit_bg_map.csv, the 11 sentences that point to the basal-ganglia record, each with the file as submitted, the file recomputed and the values; COMMANDS_brief11_lookup.log, 153 entries with the texts of the scratch scripts and its closing block; a read-only lookup: no tracked file changed, nothing archived, tagged, pushed or uploaded, nothing written in the basal-ganglia repository, which is at bf562d2 and clean; no stop point ended it; the two checks before and after, 195 passed and 232 of 232 both times)' && git log -2 --format='%h %ad %an | %s' --date=iso | cut -c1-130 && git show --stat --format= HEAD | tail -7 && git status --porcelain=v1 && echo "(end of status)"
+
+NOTE (20:36) ADDENDUM TO THE CLOSING BLOCK, written after the closing commit (fff9a12, entry 153) and after the script
+printed above had run. The closing block left three things unnamed. All three are readings and changed no file.
+  1. The shell command that appended the closing block did not end with the append. It went on to print the number of
+     lines and of bytes of this log, the number of its lines that hold the account name (1) and the home path (0), the
+     lines on which its NOTE blocks and its script texts begin, its last two lines, and the counter of the helper
+     (152).
+  2. The script printed above was started as "bash <S>/post_commit.sh 2>&1 | sed", the sed writing the home folder
+     as ~ in what the command showed. It changed the output on the screen and nothing else.
+  3. After the script the session read three files with the editor's Read tool: the message that the script had just
+     written, ~/Downloads/revision_brief11_lookup_for_adviser.txt, to give its text in chat, and two notes of the
+     memory folder of the harness, which it meant to bring up to date.
+Two sentences of the closing block therefore no longer hold: "One entry follows this block" and "Nothing is appended
+to this log after this block". This addendum follows it, with the entries from 154 on.
+What the script printed above did, from its output. On fff9a12 the two checks gave "195 passed in 1.67s" and
+"232/232 passed | 0 failed | 0 errors". git status, with the four untracked files of
+analysis/conserved_contribution/ left out, printed nothing before the checks, after them and at the end. The six
+working files were those of the commit. The zip was written with 18 members, each read back and equal to its source
+(258,646 B, md5 044576d51572fd9c506eef1fddddb767), and the message beside it (30 lines, 8,326 characters). No file
+of the basal-ganglia repository was newer than the first check. That zip holds this log without the addendum, and
+that message names fff9a12 as the tip. Both are therefore replaced: the script at the end of this addendum moves
+them into the scratch folder, deleting nothing, and builds them again from the commit that adds the addendum.
+From here on every shell command goes through the helper again, except the two that the second closing note names.
+The addendum ends with that note, the texts of the two scripts that are new, and the entry of its commit, which
+adds this log and nothing else.
+[154 20:36:41] S=<S>; L=analysis/redteam/revision/COMMANDS_brief11_lookup.log; date '+%H:%M:%S'; git log -2 --format='%h %s' | cut -c1-70; git status --porcelain=v1; echo "(end of status)"; wc -l -c $L; grep -n "^NOTE (" $L | tail -3 | cut -c1-110; echo "--- the last line before this entry"; tail -3 $L | head -2 | cut -c1-120; cp $S/final_message.py $S/final_message2.py; md5 -r $S/final_message.py $S/final_message2.py | sed "s|$S/||"; ls ~/Downloads | grep revision_brief11
+[155 20:38:22] S=<S>; O=analysis/redteam/revision; date '+%H:%M:%S'; .venv/bin/python -I -B -c "import ast; ast.parse(open('$S/final_message2.py', encoding='utf-8').read()); print('final_message2.py parses')" || exit 1; bash -n $S/post_commit2.sh && echo "post_commit2.sh: syntax holds"; echo "--- final_message2.py against final_message.py"; diff $S/final_message.py $S/final_message2.py | cut -c1-330; echo "--- post_commit2.sh against post_commit.sh: lines changed"; diff $S/post_commit.sh $S/post_commit2.sh | grep -c '^[<>]'; echo "--- the message, tried with placeholders for the second commit and for the checks on the tip"; cp $S/pytest_commit.txt $S/pytest_tip.txt; cp $S/validate_commit.txt $S/validate_tip.txt; .venv/bin/python -I -B $S/final_message2.py $O fff9a12 0000000 $S/message_trial2.txt | sed -n '1p' | cut -c1-1200; rm $S/pytest_tip.txt $S/validate_tip.txt; diff <(sed -n '2,$p' $S/message_trial2.txt) <(sed -n '2,$p' ~/Downloads/revision_brief11_lookup_for_adviser.txt) && echo "lines 2 to 30 are those of the first message"; echo "--- the five files other than the log: unchanged since the commit"; git diff --stat HEAD | cut -c1-110; git status --porcelain=v1; echo "(end of status)"; md5 -r $S/final_message2.py $S/post_commit2.sh | sed "s|$S/||"; wc -c $S/final_message2.py $S/post_commit2.sh | sed "s|$S/||"; echo "--- the transcript"; .venv/bin/python -I -B $S/transcript_audit.py 2>&1 | cut -c1-2600; cat $S/runlog11.count; date '+%H:%M:%S'
+
+NOTE (20:39) SECOND CLOSING NOTE, for the addendum. Entries 154 and 155 are the addendum's. One entry follows the texts
+below, the commit of the addendum (entry 156), which adds this log and nothing else. Nothing is appended to this log
+after the texts below.
+The session, counted again from the transcript by transcript_audit.py at entry 155: 169 shell commands, 154 of them
+beginning with the helper and 15 not; the counter stands at 155, and the starts of the helper are 155, one of them
+inside the seventh of the commands that do not begin with it, as the closing block says. The 15 are the 12 of the
+closing block and three since: the command that appended the closing block and then listed this log (item 1 of the
+addendum); the run of post_commit.sh (item 2); and the command that appended the first note of this addendum, which
+ends with the append. Still to come after this count, outside the helper: the command that appends this note and the
+two texts below, which ends with the append; and the script post_commit2.sh, run once after the commit, started as
+"bash <S>/post_commit2.sh 2>&1". Nothing else follows: the script prints the message, and the session gives it in
+chat from that output.
+The editor's tools since the count of entry 148, up to entry 155: Read 6 calls (the message of the first send-back
+in ~/Downloads; three notes of the memory folder of the harness, MEMORY.md, readonly-repos-git-no-optional-locks.md
+and revision-command-log-practice.md; final_message2.py in the scratch folder, twice), which makes 91 in all; Write
+4 calls, all on scratch files (closing_head.txt and closing_block.txt, the two files of the closing block;
+addendum_a.txt; post_commit2.sh), 26 in all; Edit 8 calls (closing_block.txt twice, before the closing block was
+appended; final_message2.py twice; and four on the three notes of the memory folder, which were brought up to date
+before this count, so that nothing of the kind follows the commit), 114 in all. After this count: this note, written
+into a scratch file (addendum_b.txt) with the Write tool. No other tool was used. The memory folder lies outside
+every repository.
+The places not to be touched, searched again at entry 155: the four places that name ~/cellwarp are those of the
+closing block; ~/plos_submission is named nowhere; 9 shell commands name the basal-ganglia repository together with
+git, none with a git call on it without --no-optional-locks; no network request, no package installed, no window
+application. The search for fetch, push, pull, rebase, archive, commit and add now finds a third command, the
+closing commit of entry 153 (git add of the six outputs and git commit); the commit of the addendum will be the
+fourth. python was started on files of the clone for the two checks only: at the five entries that the closing block
+names, in post_commit.sh, and once more in post_commit2.sh.
+The two scripts that are new. final_message2.py is final_message.py with its first line changed and nothing else: it
+names the two commits and gives the two checks on each. The diff is printed in entry 155, where lines 2 to 30 of its
+message, tried with a placeholder, are those of the first message. post_commit2.sh is post_commit.sh with these
+changes: it expects the tip to be one commit above fff9a12; it prints what differs between fff9a12 and the tip, and
+of this log the size, the number of lines that hold the account name and the home path, the heads of the last three
+notes and the last line, where the first script printed the files of its commit; it writes the two checks into
+pytest_tip.txt and validate_tip.txt; it moves the first zip and the first message into <S>/first_send_back/ before
+it builds them again; it calls final_message2.py; and it ends by printing the message. New scratch files of the
+addendum: addendum_a.txt and addendum_a_text.txt, addendum_b.txt and addendum_text.txt, final_message2.py,
+post_commit2.sh, message_trial2.txt, and, written by the script, pytest_tip.txt, validate_tip.txt,
+message_final2.out and first_send_back/. In the texts below the path of the scratch folder is written <S>.
+=== final_message2.py | 15377 B | md5 77667ac627cfbecf895c1f342de1a31a
+# final_message2.py (scratch; brief 11 lookup, addendum). final_message.py with its first line changed and nothing
+# else: the message names the two commits, the one of the lookup and the one that adds the addendum to the command
+# log, and gives the two checks on each. Writes the message for the adviser, at most 30 lines, from the report as
+# committed: every number is taken out of DEPOSIT_LOOKUP.md by a pattern, and the script fails if a pattern does not
+# match. Arguments: the folder of the report; the id of the commit of the lookup; the id of the commit of the
+# addendum; the file to write. The summary lines of pytest and of validate.py are read from the scratch folder
+# (before, after, on the first commit, on the tip).
+import re, sys
+from pathlib import Path
+
+S = Path('<S>')
+OUT, CID, CID2, DEST = Path(sys.argv[1]), sys.argv[2], sys.argv[3], Path(sys.argv[4])
+rep = (OUT / 'DEPOSIT_LOOKUP.md').read_text(encoding='utf-8')
+
+
+def g(pattern, flags=0):
+    m = re.search(pattern, rep, flags)
+    assert m, pattern
+    return m.groups() if m.groups() else m.group(0)
+
+
+def has(text):
+    assert text in rep, text
+    return text
+
+
+def summary(name, rx):
+    t = (S / name).read_text(encoding='utf-8', errors='replace').split('\n')
+    return next(l for l in reversed(t) if re.search(rx, l)).strip('= ').strip()
+
+
+def checks(tag):
+    p = re.search(r'(\d+) passed', summary('pytest_%s.txt' % tag, r'\d+ passed')).group(1)
+    v = re.search(r'(\d+)/(\d+) passed', summary('validate_%s.txt' % tag, r'\d+/\d+ passed'))
+    return '%s passed and %s of %s' % (p, v.group(1), v.group(2))
+
+
+L = []
+has('8. No stop point ended the lookup. Stop point 2 applied in one place')
+L.append('BRIEF 11 LOOKUP, PONE-D-26-42571, 6 December 2026. Two commits on plosone-revision, not pushed: %s holds the lookup; %s, now the tip, adds an addendum to its command log and changes no other file (the closing note of the log had left three readings unnamed; the report and the four tables are those of the first commit). The tip before them: 7f52190. No stop point ended the lookup; stop point 2 applied in one place: the medians that S2:9.3 prints are stored in no file and were not computed, so two rows of deposit_bg_map.csv give no value from the table. The two checks: before the first step %s; after the last step %s; on %s %s; on the tip %s.' % (
+    CID, CID2, checks('before'), checks('after'), CID, checks('commit'), checks('tip')))
+c, o, b, two, ns = g(r'By record meant: code (\d+), outputs (\d+), basal ganglia (\d+), two records (\d+), not settled (\d+)\.')
+has('1. The basal-ganglia sentences, MS:186.10, MS:188.7, MS:190.1, MS:190.2, S1:29.6, S2:17.1.')
+for s in ('2. MS:234.8 ', 'DECL:30.1 says the same', '3. MS:234.6 ', '4. MS:364.4 '):
+    has(s)
+L.append('Deposit statements: %d (code %s, outputs %s, basal ganglia %s, two records %s, record not settled %s). File not tracked or not taken, 10 sentences: MS:186.10, MS:188.7, MS:190.1, MS:190.2, S1:29.6 and S2:17.1 (the record holds the results as submitted; the recomputed files are git-ignored and in neither repository); MS:234.8 and DECL:30.1 (per-donor aggregates ignored and absent from this clone, four result files untracked); MS:234.6 (the manifest holds no such list); MS:364.4 (no document named).' % (
+    int(c) + int(o) + int(b) + int(two) + int(ns), c, o, b, two, ns))
+q, = g(r'Distinct names and paths quoted: \*\*(\d+)\*\*')
+f, q2, t, tb, tn, n1, n2 = g(r'Found: \*\*(\d+)\*\* of (\d+)\. Tracked in this clone: \*\*(\d+)\*\*\. Tracked in the basal-ganglia repository and not in this clone: \*\*(\d+)\*\*\. Tracked nowhere: \*\*(\d+)\*\* \(`([^`]+)`, `([^`]+)`\)')
+d, = g(r'Taken by the DATA rule: \*\*(\d+)\*\*')
+rows13, e, ids = g(r'S13 Table: (\d+) rows\. The source cell is empty in \*\*(\d+)\*\* \(([^)]+)\)')
+L.append('Named files: %s quoted, %s found, %s tracked in this clone and %s in the basal-ganglia repository only, %s tracked nowhere (%s, %s), %s taken by the DATA rule. S13 rows without a source: %s of %s (%s).' % (q, f, t, tb, tn, n1, n2, d, e, rows13, ids))
+cn, cb = g(r'\*\*CODE at the tip:\*\* ([\d,]+) files, ([\d,]+) B')
+v3, = g(r'\| `98e67a7` \(CODE version 3\) \| ([\d,]+) \|')
+sub, = g(r'\| `4b2d14b` \(the text as submitted\) \| ([\d,]+) \|')
+an, ab = g(r'\*\*([\d,]+) files added \(([\d,]+) B\)\*\*')
+rt, = g(r'`analysis/redteam/` \((\d+) files, \d+ of them scripts')
+rc, rcmb = g(r'takes nothing under `docs/submission/plosone/revision/` \((\d+) tracked files, ([\d.]+ MB)\)')
+big_b, big_p = g(r'The twenty largest files of the CODE listing:\n\n\|[^\n]*\n\|[^\n]*\n\| ([\d,]+) \| (\S+) \|')
+L.append('CODE listing (git ls-files) at the tip: %s files, %s B. Version 3 had %s files, the commit of the text as submitted (4b2d14b) %s.' % (cn, cb, v3, sub))
+L.append('CODE, added since 4b2d14b: %s files, %s B: %s under analysis/redteam/, %s under docs/submission/plosone/revision/, %d elsewhere. Largest file of the listing: %s, %s B.' % (
+    an, ab, rt, rc, int(an) - int(rt) - int(rc), big_p, big_b))
+dn, db, do, df, da = g(r'\*\*DATA at the tip:\*\* ([\d,]+) files, ([\d,]+) B \([\d.]+ MB\): `output/` (\d+) files, [\d,]+ B; `figures/` (\d+) files, [\d,]+ B; `analysis/` (\d+) files')
+v2 = g(r'\| `5e77414` \(version 2\) \| [\d,]+ \| [\d,]+ \| ([\d,]+) \| [\d,]+ \| (\d+) \| (\d+) \| (\d+) \|')
+gain, gainb = g(r'\| \*\*all\*\* \| 507 \| [\d,]+ \| (\d+) \| ([\d,]+) \|')
+has('`analysis/` has %s more, all of them under `analysis/redteam/`' % gain)
+L.append('DATA listing (the rule of the manifest) at the tip: %s files, %s B: output/ %s, figures/ %s, analysis/ %s. Version 2 had %s (%s, %s, %s).' % (dn, db, do, df, da, v2[0], v2[1], v2[2], v2[3]))
+L.append('DATA: the %s files it gains are all under analysis/redteam/ (%s B). It takes nothing under docs/submission/plosone/revision/ (%s files, %s), so the revised figures and tables are in the CODE listing only.' % (gain, gainb, rc, rcmb))
+un, ub, uo, uob, ug, ugb, us, usb = g(r'\*\*(\d+) files needed, ([\d,]+) B\*\* \((\d+) for the outputs record, ([\d,]+) B; (\d+) for the basal-ganglia record, ([\d,]+) B\); (\d+) not settled \(([\d,]+) B\)')
+pn, pb = g(r'\*\*Plainly working papers: (\d+) files, ([\d,]+) B\.\*\*')
+nn, nb = g(r'\*\*Not plainly one or the other: (\d+) files, ([\d,]+) B\.\*\*')
+sn, = g(r'By their names, (\d+) of the files above are notes and logs of sessions')
+has('No file added since `4b2d14b` is itself a brief, a letter, a reviewer report, the decision letter or a hand-off note')
+L.append('Untracked files needed: %s, %s B (outputs record %s: four per-donor aggregates in ~/cellwarp and four result files, three of which have tracked copies; basal-ganglia record %s recomputed result files, %s B); %s more not settled (%s B). Working papers: %s plainly (%s B) and %s not plainly (%s B), %s of the latter session notes and command logs by name; no brief, letter, reviewer report or decision letter is tracked.' % (
+    un, ub, uo, ug, ugb, us, usb, pn, pb, nn, nb, sn))
+alls = re.findall(r'\| \*\*all\*\* \| (\d+) \| ([\d,]+) \| (\d+) \| (\d+) \| ([\d,]+) \| (\d+) \|', rep)
+assert len(alls) == 2, alls
+cent_n, cent_b = g(r'\| (\d+) corrected centroid tables under `analysis/redteam/revision/` \| ([\d,]+) \|')
+has('states **no licence and no terms of use for any source**')
+has('| Basal-ganglia atlas (HMBA; DECL:54.1) | none: no entry | none | CC BY-NC 4.0: bg README.md')
+has('| Primate cortex series (DECL:74.1) | none: no entry | none | not named there |')
+has('| Transcription-factor census (DECL:96.1) | none: no entry | none | not named there |')
+has('| CellMarker (DECL:88.1) |')
+L.append('Third-party-derived files added, by source: basal-ganglia atlas %s result files, %s B, %s taken by DATA (licence found: CC BY-NC 4.0, stated in the basal-ganglia repository only); cortex series %s files, %s B, %s taken by DATA (no licence statement found); transcription-factor list, 2 files, DATA (none found); CellMarker subset, 1 file, CODE only (none found); %s centroid tables, %s B, DATA (none found). DATA_SOURCES.md states no licence or terms for any source.' % (
+    alls[0][0], alls[0][1], alls[0][2], alls[1][0], alls[1][1], alls[1][2], cent_n, cent_b))
+s1, s2, s3, s4, s5 = g(r'Stale statements by file, counting the quoted items above: `DEPOSIT_MANIFEST\.md` (\d+), `CITATION\.cff` (\d+), `\.zenodo\.json` (\d+), `DATA_SOURCES\.md` (\d+) and five missing entries, `README\.md` (\d+)\.')
+has('**`DEPOSIT_MANIFEST.md` holds no such list.**')
+has('No other tracked file is such a list either.')
+gaps, = g(r'a section "Known gaps" \(line \d+\) with \*\*(\d+) entries\*\*')
+sc, = g(r'\*\*(\d+) script files are not covered\*\*')
+sf, sfa = g(r'- `analysis/`: (\d+) of (\d+) folders are not classified')
+sp, spa = g(r'- Dated plans: (\d+) of (\d+) are not named')
+L.append('Stale statements: DEPOSIT_MANIFEST.md %s, CITATION.cff %s, .zenodo.json %s, DATA_SOURCES.md %s and five missing entries, README.md %s; the title of the paper stands in none of the five. List of artifacts with no producing script: there is none, in the manifest or in any other tracked file (notes of the kind: reproduce/figure_script_map.md, "Known gaps", %s entries; CROSSWALK.md; SCOPE.md; reproduce/README.md). SCOPE.md does not cover %s script files (and with them %s of the %s folders of analysis/ and %s of the %s dated plans).' % (s1, s2, s3, s4, s5, gaps, sc, sf, sfa, sp, spa))
+bh, bbr, bn, bbytes, brem, btag = g(r'HEAD `(\w+)` \([^\n]*?\), branch `(\w+)`, clean \([^)]*\), \*\*(\d+) tracked files, ([\d,]+) B\*\*, remotes: (\w+), tags: (\w+)\.')
+has('one that it does not list: `rev-parse`')
+L.append('Basal-ganglia record, state: HEAD %s on %s, clean, %s tracked files, %s B, remotes %s, tags %s. Nothing was written there. One git command outside the list of rule 2 was run there, rev-parse, which writes nothing (C1).' % (bh[:7], bbr, bn, bbytes, brem, btag))
+g1n, g1b = g(r'\*\*Group 1\. In the repository and still right: (\d+) files, ([\d,]+) B\.\*\*')
+g2n, g2b = g(r'\*\*Group 2\. In the repository and superseded: (\d+) files, ([\d,]+) B\.\*\*')
+rs, = g(r'- (\d+) result and statistic files that differ in the recomputed tree')
+lg, = g(r'- (\d+) logs \([\d,]+ B;')
+st8, = g(r'`README\.md` \((\d+) statements, C5\)')
+L.append('Basal-ganglia record, superseded: %s of the %s files, %s B (%s result and statistic files, all eight .npz archives among them; %s logs; DEPOSIT_DATA_MANIFEST.md; README.md in %s statements). Still right: %s files (the 16 scripts, the 15 metadata files, three inputs, .gitignore, LICENSE and requirements.txt).' % (g2n, bn, g2b, rs, lg, st8, g1n))
+has('- The 16 scripts of `analysis/bg/`'); has('- The 15 files of `analysis/hmba_meta/`')
+an3, ab3 = g(r'\(a\) The recomputed results, git-ignored, in the mirror: \*\*(\d+) files, ([\d,]+) B\*\*')
+bn3, bb3 = g(r'\(b\) Tracked here, the scripts and records that the recomputation of the results of the record needs: \*\*(\d+) files, ([\d,]+) B\*\*')
+L.append('Basal-ganglia record, missing: the %s recomputed result files (%s B), which are git-ignored in this clone and in neither repository; and the scripts, records and logs of the recomputation (%s files, %s B), which are tracked in this clone only. The README says nothing on the transform of the matrix.' % (an3, ab3, bn3, bb3))
+has('**On the transform of the matrix the README says nothing.**')
+rd, tot = g(r'(\d+) of the (\d+) scripts read the matrix')
+has('All 16 scripts in the mirror are byte-identical to the tracked ones (md5).')
+has('none takes the path of the matrix as an argument or from the environment')
+vk, vall, vd, vf = g(r'reads the vendored basal-ganglia files as submitted in (\d+) of its (\d+) checks\. In (\d+) of them the recomputed file holds another value, and in (\d+) of those')
+L.append('Basal-ganglia record, scripts: the %s scripts ran unchanged, as byte-identical copies, but only inside a mirror: %s of them read the matrix by one fixed path and file name and none takes it as an argument; the recovery of the counts and the layout of the mirror exist only in this clone. Beside it: %s of the %s checks of validate.py read the vendored as-submitted files, %s differ in the recomputed files, %s would not pass as written.' % (tot, rd, vk, vall, vd, vf))
+wn, wb, rn, rb = g(r'The whole list without the two matrices comes to (\d+) files and ([\d,]+) B\. Groups 1, 3a and 3b together, [^\n]*?, are (\d+) files and ([\d,]+) B\.')
+has('14,117,004,666 B'); has('21,157,363,403 B')
+L.append('Basal-ganglia record, size: the first version has 82 entries; with the superseded files replaced and the scripts of the recomputation added, %s files and %s B; the whole list of step 5, %s files and %s B; a matrix would add 14,117,004,666 B (recovered counts) or 21,157,363,403 B (the matrix of the mirror).' % (rn, rb, wn, wb))
+ah, bh2 = g(r'`plosone-revision` is \*\*(\d+) commits ahead of and (\d+) behind\*\* `origin/main`')
+has('`origin https://github.com/sriramdevadas/cellwarp.git (fetch)`'); has('**No tag marks `4b2d14b`**'); has('Nothing has been fetched since')
+has('`pcompbiol-submission-2026-06` -> `4fca942`'); has('`zenodo-v2-2026-08` -> `5e77414`'); has('`zenodo-v3-2026-08` -> `98e67a7`')
+L.append('Public step, state: origin is github.com/sriramdevadas/cellwarp; plosone-revision is %s commits ahead of and %s behind origin/main and origin/plosone as last fetched, which is the day the clone was made (18 September 2026); local tags pcompbiol-submission-2026-06, zenodo-v2-2026-08 and zenodo-v3-2026-08; no tag marks 4b2d14b.' % (ah, bh2))
+pc, pt, pbl, pbb = g(r'- \*\*(\d+) commits\*\*, (\d+) trees, \*\*(\d+) blobs\*\*\. The blobs are ([\d,]+) B uncompressed')
+pa, = g(r'the tip \*\*adds (\d+) files\*\*')
+pv, = g(r'(\d+) paths have more than one version in the range')
+lb, lp = g(r'\| Bytes \| Path of the ten largest new blobs \|\n\|[^\n]*\n\| ([\d,]+) \| (\S+) \|')
+hp, = g(r'\*\*(\d+) tracked files hold the absolute path of the home folder of this machine\*\*')
+L.append('Public step, a push: %s commits, %s files added, %s new blobs, %s B uncompressed (%s paths in more than one version); the largest new blob is %s, %s B. Seen besides: %s of the tracked files hold the home path of this machine.' % (pc, pa, pbl, pbb, pv, lp.rsplit('/', 1)[-1], lb, hp))
+has('on: push: branches: [main, plosone] pull_request: workflow_dispatch:'); has('**A push of `plosone-revision` under its own name does not match.**')
+L.append('Public step, gates.yml: it runs on a push to main or plosone, on any pull request and by hand, so a push of plosone-revision under its own name starts nothing. Its four gates are validate.py, pytest, the submission packet with --verify and the md5 of the manuscript; Gates 3 and 4 check the paper as submitted.')
+sec = rep.split('\n## Items not settled\n', 1)[1].split('\n## ', 1)[0]
+items = re.findall(r'^(\d+)\. (.+)$', sec, re.M)
+assert [int(k) for k, _ in items] == list(range(1, len(items) + 1)) and len(items) == 12, len(items)
+for k, t in items:
+    L.append('Not settled %s: %s' % (k, t.replace('`', '')))
+assert len(L) <= 30 and all('\n' not in x for x in L), len(L)
+text = '\n'.join(L) + '\n'
+home = str(Path.home())
+assert home not in text and Path(home).name not in text
+DEST.write_text(text, encoding='utf-8')
+print(text, end='')
+print('--- %d lines, %d characters, written to %s' % (len(L), len(text), str(DEST).replace(home, '~')), file=sys.stderr)
+=== end of final_message2.py
+=== post_commit2.sh | 4678 B | md5 379dcf8c9bd84036e4cd2cefc88f65b3
+#!/bin/bash
+# post_commit2.sh (scratch; brief 11 lookup, addendum). Run once after the commit of the addendum, outside the log
+# helper, so that that commit is the last entry of the log. It changes no tracked file: it runs the two checks on the
+# tip, moves the first zip and the first message from ~/Downloads into the scratch folder (nothing is deleted),
+# builds both again from the tip, and prints the message. Started as: bash <this file> 2>&1
+set -u
+S=<S>
+cd ~/cellwarpnext/cellwarp || exit 1
+A=analysis/redteam/revision
+L=$A/COMMANDS_brief11_lookup.log
+Z=~/Downloads/revision_brief11_lookup_for_adviser.zip
+M=~/Downloads/revision_brief11_lookup_for_adviser.txt
+BG=~/cellwarp_plans/cellwarp-basal-ganglia
+date '+%Y-%m-%d %H:%M:%S'
+echo "--- the two commits"
+[ "$(git rev-parse --abbrev-ref HEAD)" = "plosone-revision" ] && [ "$(git rev-parse --short=7 HEAD~1)" = "fff9a12" ] && [ "$(git rev-parse --short=7 HEAD~2)" = "7f52190" ] || { echo "the tip is not one commit above fff9a12 on plosone-revision; nothing done"; exit 1; }
+git log -2 --format='%h %H %ad %s' --date=iso | cut -c1-150
+echo "files that differ between fff9a12 and the tip, with the lines added and removed:"; git diff --numstat fff9a12 HEAD
+git status --porcelain=v1 | grep -v conserved_contribution; echo "(end of status)"
+echo "--- the log at the tip"
+echo "$(wc -l < $L | tr -d ' ') lines, $(wc -c < $L | tr -d ' ') B; lines with the account name: $(grep -c "$(basename "$HOME")" $L); lines with the home path: $(grep -c "$HOME" $L)"
+grep -n "^NOTE (" $L | tail -3 | cut -c1-100
+tail -1 $L | cut -c1-100
+echo "--- the two checks on the tip"
+.venv/bin/python -m pytest > $S/pytest_tip.txt 2>&1; echo "pytest exit $?"; tail -1 $S/pytest_tip.txt
+.venv/bin/python reproduce/validate.py > $S/validate_tip.txt 2>&1; echo "validate exit $?"; grep -E '[0-9]+/[0-9]+ passed' $S/validate_tip.txt | tail -1
+git status --porcelain=v1 | grep -v conserved_contribution; echo "(end of status after the checks)"
+echo "--- the first zip and the first message: moved into the scratch folder"
+[ -e "$S/first_send_back" ] && { echo "the folder for the first zip is already there; nothing done"; exit 1; }
+[ "$(md5 -q "$Z")" = "044576d51572fd9c506eef1fddddb767" ] || { echo "the zip in ~/Downloads is not the one the first script wrote; nothing done"; exit 1; }
+mkdir "$S/first_send_back" && mv "$Z" "$M" "$S/first_send_back/" && ls -l "$S/first_send_back" | awk 'NR>1 {print "  " $5, $9}'
+echo "--- the zip"
+if [ -e "$Z" ] || [ -e "$M" ]; then echo "a file of that name is still in ~/Downloads; nothing written"; exit 1; fi
+git diff --quiet HEAD -- $A/DEPOSIT_LOOKUP.md $A/deposit_statements.csv $A/deposit_named_files.csv $A/deposit_untracked_needed.csv $A/deposit_bg_map.csv $L && echo "the six working files are those of the tip"
+.venv/bin/python -I -B - "$Z" "$BG" <<'PY'
+import hashlib, sys, zipfile
+from pathlib import Path
+z, bg = Path(sys.argv[1]), Path(sys.argv[2])
+A = Path('analysis/redteam/revision')
+own = ['DEPOSIT_LOOKUP.md', 'deposit_statements.csv', 'deposit_named_files.csv', 'deposit_untracked_needed.csv', 'deposit_bg_map.csv', 'COMMANDS_brief11_lookup.log']
+copies = ['DEPOSIT_MANIFEST.md', '.zenodo.json', 'CITATION.cff', 'DATA_SOURCES.md', 'README.md', '.gitignore', 'SCOPE.md']
+bgc = ['README.md', 'LICENSE', 'DEPOSIT_DATA_MANIFEST.md', 'requirements.txt', '.gitignore']
+members = [(A / f, f) for f in own] + [(Path(f), 'copies/' + f) for f in copies] + [(bg / f, 'copies/bg/' + f) for f in bgc]
+with zipfile.ZipFile(z, 'x', zipfile.ZIP_DEFLATED) as zf:
+    for src, arc in members:
+        zf.write(src, arc)
+with zipfile.ZipFile(z) as zf:
+    assert zf.testzip() is None
+    for src, arc in members:
+        a, b = hashlib.md5(zf.read(arc)).hexdigest(), hashlib.md5(src.read_bytes()).hexdigest()
+        assert a == b, arc
+        print('  %9d  %s  %s' % (zf.getinfo(arc).file_size, a, arc))
+    print('  %d members; each read back and equal to its source' % len(zf.namelist()))
+print('  zip: %d bytes, md5 %s' % (z.stat().st_size, hashlib.md5(z.read_bytes()).hexdigest()))
+PY
+echo "--- the message"
+.venv/bin/python -I -B $S/final_message2.py $A fff9a12 "$(git log -1 --format=%h)" "$M" > $S/message_final2.out; echo "message exit $?"
+wc -l "$M" | awk '{print $1, "lines"}'
+ls -l ~/Downloads | grep revision_brief11 | awk '{print "  " $5, $6, $7, $8, $9}'
+echo "--- nothing else changed"
+git status --porcelain=v1 | grep -v conserved_contribution; echo "(end of status)"
+find "$BG" -newer $S/pytest_before.txt | wc -l | awk '{print $1, "files of the basal-ganglia repository newer than the first check"}'
+echo "--- the text of the message"
+cat "$M"
+=== end of post_commit2.sh
+[156 20:39:20] git add analysis/redteam/revision/COMMANDS_brief11_lookup.log && git status --porcelain=v1 && git commit -q -m 'Revision brief 11, lookup: addendum to the command log (COMMANDS_brief11_lookup.log and no other file: a note on three readings that the closing block of fff9a12 had left unnamed, which are the listing of the log by the command that appended the block, the form in which the post-commit script was started and three files read with the editor afterwards, none of which changed a file; entries 154 to 156, a second closing note with the count of the session taken again from its transcript, and the texts of the two scripts that build the zip and the message again from this commit; the report and the four tables are those of fff9a12)' && git log -3 --format='%h %ad %an | %s' --date=iso | cut -c1-120 && git show --stat --format= HEAD | tail -2 && git status --porcelain=v1 && echo "(end of status)"
