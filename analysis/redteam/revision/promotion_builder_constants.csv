@@ -1,0 +1,136 @@
+constant,tied_to,canonical_line,canonical_value,copy_line,copy_value,compare
+HERE,path,67,Path(__file__).resolve().parent,131,Path(__file__).resolve().parent,same
+REPO_ROOT,path,68,HERE.parent.parent.parent,134,REVISION.parent.parent.parent.parent,differs
+SOURCE,path,69,"HERE / ""manuscript_combined.txt""",135,"REVISION / ""text"" / ""manuscript_combined.txt""",differs
+MD5_PIN,other,70,"REPO_ROOT / ""reproduce"" / ""MANUSCRIPT_MD5""",,,canonical only
+MD5_PIN_PATH,path,71,"""docs/submission/plosone/manuscript_combined.txt""",,,canonical only
+DEFAULT_OUTPUT,path,72,"HERE / ""CellWarp_PLOSONE_manuscript.docx""",137,"REVIEW / ""CellWarp_PLOSONE_manuscript_revised.docx""",differs
+RULE,other,77,"""="" * 72",142,"""="" * 72",same
+SECTIONS,other,80,"tuple of 9: ( ""TITLE"", ""Abstract"", ""INTRODUCTION"", ""RESULTS"", ""DISCUSSION"", ""Materials and Methods"", ""ACKNOWLEDGMENTS"", ""REFERENCES"", ""Supporting Information"", )",152,"tuple(banner[""revised""] for banner in STRUCTURE[""banners""])",differs
+TITLE_LINES,line numbers or structure of the text,95,"(6, 8, 10, 11, 12, 14)",160,tuple(sorted(TITLE_PAGE.values())),differs
+RESULTS_HEADING_LINES,line numbers or structure of the text,96,"(47, 61, 77, 89, 103)",167,"tuple(STRUCTURE[""results_heading_lines""])",differs
+METHODS_HEADING_LINES,line numbers or structure of the text,97,"tuple of 10: (134, 140, 148, 156, 162, 170, 174, 184, 194, 198)",168,"tuple(STRUCTURE[""methods_heading_lines""])",differs
+METHODS_HEADINGS,other,100,"tuple of 10: ( ""Ethics statement"", ""Data and cell-type matching"", ""The Procrustes framework"", ""The two-layer decomposition"", ""Primate replication (basal ganglia)"", ""Simulation"", ""Statistical analysis"", ""Conserved-contribution and identity-gene analysis…",174,"tuple of 10: ( ""Ethics statement"", ""Data and cell-type matching"", ""The Procrustes framework"", ""The two-layer decomposition"", ""Primate replication (basal ganglia)"", ""Simulation"", ""Statistical analysis"", ""Conserved-contribution and identity-gene analysis…",same
+BODY_WITHOUT_TERMINAL_PERIOD,other,115,"(25,)",189,"tuple(STRUCTURE[""body_without_terminal_period""])",differs
+FIG_CAPTION,other,117,"re.compile(r""^Fig \d+\. "")",191,"re.compile(r""^Fig \d+\. "")",same
+SI_CAPTION,other,118,"re.compile(r""^S\d+ (Fig|Table|Text)\. "")",192,"re.compile(r""^S\d+ (Fig|Table|Text)\. "")",same
+NUMBERED,other,119,"re.compile(r""^(\d+)\. "")",194,"re.compile(r""^(\d+)\. "")",same
+CAPTION_JOIN,count or total of the text,127,""" """,208,""" """,same
+HANDLER_COUNTS,count or total of the text,129,"{ ""title"": 6, ""h2"": 15, ""caption"": 25, ""legend"": 25, ""reference"": 36, ""body"": 54, }",,,canonical only
+EXPECTED_CONTENT_LINES,line numbers or structure of the text,137,161,,,canonical only
+EXPECTED_CAPTION_BOUNDARIES,count or total of the text,138,25,,,canonical only
+EXPECTED_RAW_JOINED_CHARS,count or total of the text,144,102462,,,canonical only
+EXPECTED_JOINED_CHARS,count or total of the text,147,102487,,,canonical only
+EXPECTED_JOINED_WORDS,count or total of the text,148,14989,,,canonical only
+EXPECTED_ASCII_T,count or total of the text,157,310,,,canonical only
+EXPECTED_REFERENCES,count or total of the text,158,36,,,canonical only
+EXPECTED_FIG_CAPTIONS,count or total of the text,159,5,,,canonical only
+EXPECTED_SI_CAPTIONS,count or total of the text,160,20,,,canonical only
+SUPERSCRIPT,count or total of the text,177,"dict of 7: { ""\u00b9"": ""1"", # SUPERSCRIPT ONE ""\u00b2"": ""2"", # SUPERSCRIPT TWO ""\u2074"": ""4"", # SUPERSCRIPT FOUR ""\u2075"": ""5"", # SUPERSCRIPT FIVE ""\u2076"": ""6"", # SUPERSCRIPT SIX ""\u207b"": ""\u2212"", # SUPERSCRIPT MINUS -> MINUS SIGN ""\u1d40"": ""T"", #…",223,"dict of 7: { ""\u00b9"": ""1"", # SUPERSCRIPT ONE ""\u00b2"": ""2"", # SUPERSCRIPT TWO ""\u2074"": ""4"", # SUPERSCRIPT FOUR ""\u2075"": ""5"", # SUPERSCRIPT FIVE ""\u2076"": ""6"", # SUPERSCRIPT SIX ""\u207b"": ""\u2212"", # SUPERSCRIPT MINUS -> MINUS SIGN ""\u1d40"": ""T"", #…",same
+SUPERSCRIPT_EXPECTED,count or total of the text,186,"dict of 7: { ""\u00b9"": 1, ""\u00b2"": 1, ""\u2074"": 34, ""\u2075"": 2, ""\u2076"": 9, ""\u207b"": 44, ""\u1d40"": 5, }",,,canonical only
+SUPER_MINUS,other,195,"""\u207b""",237,"""\u207b""",same
+MINUS,other,196,"""\u2212""",238,"""\u2212""",same
+LITERAL_EXPECTED,count or total of the text,199,"dict of 18: { ""\u00d7"": 15, # MULTIPLICATION SIGN ""\u00e9"": 1, # LATIN SMALL LETTER E WITH ACUTE (Felix E, ChEMBL entry) ""\u00f3"": 1, # LATIN SMALL LETTER O WITH ACUTE (Thorvaldsdottir H, MSigDB entry) ""\u00f6"": 1, # LATIN SMALL LETTER O WITH DIAERESI…",,,canonical only
+BINOMIALS,list of binomials or of words that are not a genus,221,"{""Homo sapiens"": 1, ""Microcebus murinus"": 1, ""Macaca mulatta"": 3, ""Macaca nemestrina"": 1}",247,"{""Homo sapiens"": 1, ""Microcebus murinus"": 1, ""Macaca mulatta"": 3, ""Macaca nemestrina"": 1}",same
+NOT_A_BINOMIAL,list of binomials or of words that are not a genus,230,"(""Microcebus consortia"", ""Macaca species"")",256,"(""Microcebus consortia"", ""Macaca species"")",same
+NOT_A_GENUS,list of binomials or of words that are not a genus,237,"tuple of 163: ( # Added with the Fig 2A / Fig 3 / Fig 4C caption edits: ""Read each"", # ""Horizontal segments"", ""Six bars"", ""Against those"", ""Andrews and"", # ""Methods reads"". Andrews is a surname, the rest sentence-initial. ""Against"", ""Andrews"", ""Horizont…",263,"tuple of 206: ( # Added with the Fig 2A / Fig 3 / Fig 4C caption edits: ""Read each"", # ""Horizontal segments"", ""Six bars"", ""Against those"", ""Andrews and"", # ""Methods reads"". Andrews is a surname, the rest sentence-initial. ""Against"", ""Andrews"", ""Horizont…",differs
+BINOMIAL_SHAPE,list of binomials or of words that are not a genus,272,"re.compile(r""\b[A-Z][a-z]+ [a-z]{3,}\b"")",312,"re.compile(r""\b[A-Z][a-z]+ [a-z]{3,}\b"")",same
+FONT_NAME,style,277,"""Times New Roman""",317,"""Times New Roman""",same
+FONT_SIZE,style,278,Pt(12),318,Pt(12),same
+HEADING1_SIZE,style,279,Pt(14),320,Pt(18),differs
+TITLE_SIZE,style,280,Pt(16),323,Pt(16),same
+LINE_SPACING,style,281,2.0,324,2.0,same
+REFERENCE_HANGING_INDENT,style,282,Inches(0.5),325,Inches(0.5),same
+LNNUMTYPE_SUCCESSORS,other,288,"tuple of 12: ( ""w:pgNumType"", ""w:cols"", ""w:formProt"", ""w:vAlign"", ""w:noEndnote"", ""w:titlePg"", ""w:textDirection"", ""w:bidi"", ""w:rtlGutter"", ""w:docGrid"", ""w:printerSettings"", ""w:sectPrChange"", )",335,"tuple of 12: ( ""w:pgNumType"", ""w:cols"", ""w:formProt"", ""w:vAlign"", ""w:noEndnote"", ""w:titlePg"", ""w:textDirection"", ""w:bidi"", ""w:rtlGutter"", ""w:docGrid"", ""w:printerSettings"", ""w:sectPrChange"", )",same
+COLS_SUCCESSORS,other,293,LNNUMTYPE_SUCCESSORS[2:],340,LNNUMTYPE_SUCCESSORS[2:],same
+THEME_FONT_ATTRS,style,297,"(""w:asciiTheme"", ""w:hAnsiTheme"", ""w:cstheme"", ""w:eastAsiaTheme"")",344,"(""w:asciiTheme"", ""w:hAnsiTheme"", ""w:cstheme"", ""w:eastAsiaTheme"")",same
+EXPLICIT_FONT_ATTRS,style,298,"(""w:ascii"", ""w:hAnsi"", ""w:cs"", ""w:eastAsia"")",345,"(""w:ascii"", ""w:hAnsi"", ""w:cs"", ""w:eastAsia"")",same
+REVIEW,path,,,132,HERE.parent,copy only
+REVISION,path,,,133,REVIEW.parent,copy only
+STRUCTURE_PATH,path,,,136,"REVISION / ""text"" / ""manuscript_structure.json""",copy only
+STRUCTURE,path,,,148,"json.loads(STRUCTURE_PATH.read_text(encoding=""utf-8""))",copy only
+_REVISED_NAME,other,,,153,"{banner[""submitted""]: banner[""revised""] for banner in STRUCTURE[""banners""]}",copy only
+RESULTS_SECTION,other,,,154,"_REVISED_NAME[""RESULTS""]",copy only
+METHODS_SECTION,other,,,155,"_REVISED_NAME[""Materials and Methods""]",copy only
+REFERENCES_SECTION,other,,,156,"_REVISED_NAME[""REFERENCES""]",copy only
+TITLE_PAGE,other,,,159,"STRUCTURE[""title_page""]",copy only
+TITLE_SUPERSCRIPTS,count or total of the text,,,163,{},copy only
+TITLE_SUPERSCRIPT_TEXT,count or total of the text,,,166,""""".join(_span[""text""] for _span in STRUCTURE[""title_superscripts""])",copy only
+NEW_METHODS_HEADING_LINES,line numbers or structure of the text,,,169,"tuple(STRUCTURE[""new_methods_heading_lines""])",copy only
+TABLE_TITLE,line numbers or structure of the text,,,193,"re.compile(r""^Table \d+\. "")",copy only
+TABLES,other,,,199,"STRUCTURE[""tables""]",copy only
+TABLE_BEGIN,line numbers or structure of the text,,,200,"STRUCTURE[""table_markers""][""begin""]",copy only
+TABLE_END,line numbers or structure of the text,,,201,"STRUCTURE[""table_markers""][""end""]",copy only
+EM_DASH,other,,,243,chr(0x2014),copy only
+HEADING2_SIZE,style,,,321,Pt(16),copy only
+HEADING3_SIZE,style,,,322,Pt(14),copy only
+TABLE_COLUMN_WIDTHS,line numbers or structure of the text,,,329,"{6: (1224, 1296, 1008, 1584, 1872, 1656)}",copy only
+require() at line 316 of the canonical builder,guard condition that the other file does not have,316,MD5_PIN.is_file(),,,canonical only
+require() at line 322 of the canonical builder,guard condition that the other file does not have,322,len(matches) == 1,,,canonical only
+require() at line 336 of the canonical builder,guard condition that the other file does not have,336,digest == pinned,,,canonical only
+require() at line 378 of the canonical builder,guard condition that the other file does not have,378,len(content) == EXPECTED_CONTENT_LINES,,,canonical only
+require() at line 478 of the canonical builder,guard condition that the other file does not have,478,dict(tally) == HANDLER_COUNTS,,,canonical only
+require() at line 481 of the canonical builder,guard condition that the other file does not have,481,len(handler) == EXPECTED_CONTENT_LINES,,,canonical only
+require() at line 544 of the canonical builder,guard condition that the other file does not have,544,len(figs) == EXPECTED_FIG_CAPTIONS,,,canonical only
+require() at line 547 of the canonical builder,guard condition that the other file does not have,547,len(sis) == EXPECTED_SI_CAPTIONS,,,canonical only
+require() at line 550 of the canonical builder,guard condition that the other file does not have,550,len(figs) + len(sis) == EXPECTED_CAPTION_BOUNDARIES,,,canonical only
+require() at line 558 of the canonical builder,guard condition that the other file does not have,558,len(numbers) == EXPECTED_REFERENCES,,,canonical only
+require() at line 560 of the canonical builder,guard condition that the other file does not have,560,"numbers == list(range(1, EXPECTED_REFERENCES + 1))",,,canonical only
+require() at line 797 of the canonical builder,guard condition that the other file does not have,797,boundaries == EXPECTED_CAPTION_BOUNDARIES,,,canonical only
+require() at line 810 of the canonical builder,guard condition that the other file does not have,810,len(raw_joined) == EXPECTED_RAW_JOINED_CHARS,,,canonical only
+require() at line 814 of the canonical builder,guard condition that the other file does not have,814,len(source_joined) == EXPECTED_RAW_JOINED_CHARS + EXPECTED_CAPTION_BOUNDARIES * len(CAPTION_JOIN),,,canonical only
+require() at line 838 of the canonical builder,guard condition that the other file does not have,838,"len(heading2) == HANDLER_COUNTS[""h2""]",,,canonical only
+require() at line 857 of the canonical builder,guard condition that the other file does not have,857,len(joined) == EXPECTED_JOINED_CHARS,,,canonical only
+require() at line 860 of the canonical builder,guard condition that the other file does not have,860,len(joined.split()) == EXPECTED_JOINED_WORDS,,,canonical only
+require() at line 865 of the canonical builder,guard condition that the other file does not have,865,"joined.count(""T"") == EXPECTED_ASCII_T",,,canonical only
+require() at line 874 of the canonical builder,guard condition that the other file does not have,874,joined.count(MINUS) == expected_minus,,,canonical only
+require() at line 883 of the canonical builder,guard condition that the other file does not have,883,not document.tables,,,canonical only
+require() at line 894 of the canonical builder,guard condition that the other file does not have,894,len(fig_labels) == EXPECTED_FIG_CAPTIONS,,,canonical only
+require() at line 897 of the canonical builder,guard condition that the other file does not have,897,len(si_labels) == EXPECTED_SI_CAPTIONS,,,canonical only
+require() at line 927 of the canonical builder,guard condition that the other file does not have,927,not _unexpected,,,canonical only
+require() at line 983 of the canonical builder,guard condition that the other file does not have,983,"""<w:tbl>"" not in document_xml",,,canonical only
+require() at line 1122 of the canonical builder,guard condition that the other file does not have,1122,EXPECTED_JOINED_CHARS == EXPECTED_RAW_JOINED_CHARS + EXPECTED_CAPTION_BOUNDARIES * len(CAPTION_JOIN),,,canonical only
+require() at line 1132 of the canonical builder,guard condition that the other file does not have,1132,EXPECTED_CAPTION_BOUNDARIES == EXPECTED_FIG_CAPTIONS + EXPECTED_SI_CAPTIONS,,,canonical only
+require() at line 504 of the canonical builder,guard condition that the other file does not have,504,"section_of[source[0] - 1] == ""RESULTS""",,,canonical only
+require() at line 519 of the canonical builder,guard condition that the other file does not have,519,"section_of[source[0] - 1] == ""Materials and Methods""",,,canonical only
+require() at line 541 of the canonical builder,guard condition that the other file does not have,541,"label.endswith("". "")",,,canonical only
+require() at line 586 of the canonical builder,guard condition that the other file does not have,586,counts[name] == expected,,,canonical only
+require() at line 870 of the canonical builder,guard condition that the other file does not have,870,joined.count(char) == 0,,,canonical only
+require() at line 879 of the canonical builder,guard condition that the other file does not have,879,joined.count(char) == count,,,canonical only
+require() at line 922 of the canonical builder,guard condition that the other file does not have,922,_ch in _from_output,,,canonical only
+require() at line 372 of the copy,guard condition that the other file does not have,,,372,"digest == STRUCTURE[""source_md5""]",copy only
+require() at line 403 of the copy,guard condition that the other file does not have,,,403,"[i + 1 for i in banners] == [banner[""line""] for banner in STRUCTURE[""banners""]]",copy only
+require() at line 557 of the copy,guard condition that the other file does not have,,,557,len(handler) == len(content),copy only
+require() at line 595 of the copy,guard condition that the other file does not have,,,595,len(methods) == len(METHODS_HEADINGS) + len(NEW_METHODS_HEADING_LINES),copy only
+require() at line 633 of the copy,guard condition that the other file does not have,,,633,"numbers == list(range(1, len(numbers) + 1))",copy only
+require() at line 800 of the copy,guard condition that the other file does not have,,,800,sum(widths) == text_width,copy only
+require() at line 931 of the copy,guard condition that the other file does not have,,,931,len(source_joined) == len(raw_joined) + n_captions * len(CAPTION_JOIN),copy only
+require() at line 955 of the copy,guard condition that the other file does not have,,,955,len(heading2) == n_h2,copy only
+require() at line 975 of the copy,guard condition that the other file does not have,,,975,boundaries == n_captions,copy only
+require() at line 980 of the copy,guard condition that the other file does not have,,,980,len(document.tables) == len(table_plan) == len(TABLES),copy only
+require() at line 1020 of the copy,guard condition that the other file does not have,,,1020,"all_text.count(EM_DASH) == 0 and """".join(heading1).count(EM_DASH) == 0",copy only
+require() at line 1033 of the copy,guard condition that the other file does not have,,,1033,len(fig_labels) == n_fig,copy only
+require() at line 1035 of the copy,guard condition that the other file does not have,,,1035,len(si_labels) == n_si,copy only
+require() at line 1037 of the copy,guard condition that the other file does not have,,,1037,len(table_titles) == len(TABLES),copy only
+require() at line 1062 of the copy,guard condition that the other file does not have,,,1062,len(_from_output) == len(SUPERSCRIPT),copy only
+require() at line 1075 of the copy,guard condition that the other file does not have,,,1075,""""".join(title_extra) == TITLE_SUPERSCRIPT_TEXT",copy only
+require() at line 1148 of the copy,guard condition that the other file does not have,,,1148,"document_xml.count(""<w:tbl>"") == table_count",copy only
+require() at line 580 of the copy,guard condition that the other file does not have,,,580,section_of[source[0] - 1] == RESULTS_SECTION,copy only
+require() at line 598 of the copy,guard condition that the other file does not have,,,598,section_of[source[0] - 1] == METHODS_SECTION,copy only
+require() at line 621 of the copy,guard condition that the other file does not have,,,621,"title.endswith(""."")",copy only
+require() at line 624 of the copy,guard condition that the other file does not have,,,624,text[label_length:label_length + len(CAPTION_JOIN)] == CAPTION_JOIN,copy only
+require() at line 985 of the copy,guard condition that the other file does not have,,,985,len(table.rows) == len(rows) and len(table.columns) == len(rows[0]),copy only
+require() at line 990 of the copy,guard condition that the other file does not have,,,990,table.autofit is False,copy only
+require() at line 991 of the copy,guard condition that the other file does not have,,,991,[column.width.twips for column in table.columns] == list(expected_widths),copy only
+require() at line 994 of the copy,guard condition that the other file does not have,,,994,"all(table.cell(r, c).width.twips == expected_widths[c] for r in range(len(rows)) for c in range(len(rows[0])))",copy only
+require() at line 1016 of the copy,guard condition that the other file does not have,,,1016,all_text.count(char) == 0,copy only
+require() at line 477 of the copy,guard condition that the other file does not have,,,477,"TABLE_TITLE.match(text) and text.endswith(""."")",copy only
+require() at line 479 of the copy,guard condition that the other file does not have,,,479,"lines[table[""begin_marker_line""] - 1] == TABLE_BEGIN and lines[table[""end_marker_line""] - 1] == TABLE_END",copy only
+require() at line 483 of the copy,guard condition that the other file does not have,,,483,"table[""begin_marker_line""] == lineno + 1 and row_lines == list(range(table[""begin_marker_line""] + 1, table[""end_marker_line""])) and table[""legend_line""] == table[""end_marker_line""] + 1",copy only
+require() at line 489 of the copy,guard condition that the other file does not have,,,489,"all(len(row) == table[""columns""] for row in rows)",copy only
+require() at line 492 of the copy,guard condition that the other file does not have,,,492,all(cell and cell == cell.strip() for row in rows for cell in row),copy only
+require() at line 496 of the copy,guard condition that the other file does not have,,,496,"legend.endswith(""."")",copy only
+require() at line 1043 of the copy,guard condition that the other file does not have,,,1043,bold_text == substitute(text[:label_length]),copy only
+require() at line 1001 of the copy,guard condition that the other file does not have,,,1001,len(cell.paragraphs) == 1 and cell.text == substitute(cell_text),copy only
+require() at line 1006 of the copy,guard condition that the other file does not have,,,1006,all(bool(run.bold) == (r == 0) for run in runs),copy only
+require() at line 1047 of the copy,guard condition that the other file does not have,,,1047,"bold_text == """"",copy only
