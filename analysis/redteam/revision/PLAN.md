@@ -968,3 +968,45 @@ Added to the review folder as reading aids:
 j. Table 1 of the marked-up copy takes the column widths of the revised copy.
 k. A PDF of the revised manuscript with the revised figures, built by a copy of
    docs/submission/plosone/build_review_pdf.py. The canonical script is not changed.
+
+2026-12-09. Brief 11B. Reading rules written by the adviser before any file of a raw matrix was downloaded.
+
+## RV26: the raw matrix of the basal-ganglia release against the recovered counts (a check of the source)
+
+Written by the adviser on 2026-12-08, after reading analysis/redteam/gate2/FEASIBILITY.md lines 115
+to 118 (the same release has a raw matrix, 17.16 GB, which was not downloaded; newer releases
+exist), rv5_bg_counts_recovery.json (provenance.counts_file_in_same_release), and the release file
+lists of the Allen Brain Cell Atlas as a web reading tool showed them on 2026-12-08 (bytes and
+checksums of the log2 and raw files of version 20250630; the dataset re-released under the name
+HMBA-10xMultiome-BG-Cross-Species, version 20261031). No value of any raw matrix had been seen by
+the adviser.
+
+Why. The revised paper says that the atlas is distributed as a matrix of transformed values and
+that integer counts were recovered from it (RV5). The same release distributes a second matrix,
+labelled raw. The paper must say what that matrix holds and how the recovered counts relate to it.
+
+Data. R1: HMBA-10xMultiome-BG-Aligned-raw.h5ad of version 20250630, from the public bucket of the
+atlas, with the checksum that its release file list gives. The recovered counts of RV5,
+data/revision/rv5/aligned_counts_20250630.h5ad (1,896,133 nuclei x 16,630 genes). If rule (c) or
+(d) applies, R2: HMBA-10xMultiome-BG-Cross-Species-raw.h5ad of version 20261031.
+
+Design. Rows are matched by cell label and columns by gene identifier. Differences between the two
+files in the set of nuclei or of genes are counted first. Then every stored value of every matched
+nucleus is compared, and positions stored in one matrix and not in the other are counted.
+
+Reading rules (fixed).
+(a) R1 holds whole numbers, has the same nuclei and genes, and equals the recovered counts in every
+    value: the paper states that the recovered counts equal the raw counts of the release.
+(b) R1 holds whole numbers and differs in any value, nucleus or gene: the differences are reported
+    by number, size, species, donor and gene, and the test stops there. Until the adviser has read
+    the report, the paper may not describe the basal-ganglia values as computed from the atlas's
+    counts without qualification. Whether any value is recomputed is decided in a new amendment,
+    written before any recomputation.
+(c) R1 does not hold whole numbers: what it holds is reported (whether it equals ln(1 + CPM) of the
+    recovered counts over the 16,630 genes, which the forward transform of RV5 implies, to a
+    relative error of 1e-5 in every stored value), and R2 is then compared under rules (a) and (b).
+    The paper says what each raw matrix holds.
+(d) R1 is no longer served: R2 is compared under rules (a) and (b), and the paper says that the
+    raw matrix of the release analysed could not be obtained.
+In no case does this test change a result file of the paper, the recovered counts, or any file of
+the basal-ganglia repository.
