@@ -1010,3 +1010,38 @@ Reading rules (fixed).
     raw matrix of the release analysed could not be obtained.
 In no case does this test change a result file of the paper, the recovered counts, or any file of
 the basal-ganglia repository.
+
+2026-12-10. Brief 10A, amendment 3. Written by the adviser on 2026-12-09, after the author accepted two lists of cuts and after the lookup of 9 December (TISSUE_PAIR_LOOKUP.md).
+
+## Brief 10A, amendment 3 (2026-12-09): fourth issue of the input files
+
+No analysis is run under this amendment and no result changes; RV27 has a block of its own. The
+review copy is rebuilt from the fourth issue of MAIN_TEXT_PROPOSED.md, SUPPORTING_TEXT_PROPOSED.md
+and S13_PUBLIC_CHANGES.csv. Nothing becomes canonical. The rules of the brief 10A block and of
+amendments 1 and 2 stand.
+
+Agreed by the author on 8 December:
+l. Twenty-nine cuts: 15 in Results, one paragraph of Methods and 13 legends of supporting
+   captions. A cut removes words that another place of the paper already holds. Three sentences
+   that had Results as their only place move to S1 Text (sections 4 and 21). Three details
+   leave the paper, and none carried a claim: six numbers of the hepatocyte example, one
+   quotient in the legend of S4 Fig, and a note on the third level in the legend of S4 Table.
+m. The caption of S5 Table names the two scripts that implement the selection.
+
+Corrections and sentences made exact by the adviser:
+n. Methods, length control: "0.15 to 0.25 before" (the unrounded value is 0.2547); "0.05 or less"
+   in the human-mouse pair after the projection; the raw-base-pair sentence ends "wherever the
+   un-residualized statistic did".
+o. Methods, pre-specification: the plan of every test was committed before its result, and each
+   amendment says what had been seen when it was written (Part L1 of the 10B lookup).
+p. Data and code availability: the four per-donor aggregate files (item 2 of the brief 11 lookup).
+q. S13 Table: nine rows that had no source get the file and field that hold their value (Part L2
+   of the 10B lookup). No number of the closed table changes.
+r. S1 Text section 15 describes the within-species tissue-pair control of S2 Fig panel E, which
+   the submitted texts used and did not describe (TISSUE_PAIR_LOOKUP.md of 9 December). The legend
+   of S2 Fig says "uncorrected permutation p" where it said "significant", says what the
+   self-comparison and the null of the panel are, and points to S1 Text.
+s. Panel E of S2 Fig points to S1 Text. The heading it named stands in no version of the PLOS ONE
+   texts (Part C of the same lookup). No value of the panel changes.
+
+A value that the text no longer prints is not thereby removed from a table or a figure.
