@@ -3,8 +3,8 @@ Engineer brief 10A, Parts 1 and 2, and Part 1 of its second and third passes. Wr
 Revised files read: manuscript_combined.txt (409 lines); S1_Text.txt (148 lines); S2_Text.txt (17 lines)
 
   pass: manuscript: every line of the revised file is accounted for (158 lines of text besides the reference list)
-  pass: manuscript: every line that an entry asks for stands in the revised file once (96 lines from 51 main entries and 15 caption entries)
-  pass: manuscript: every submitted line that no entry names stands in the revised file (62 lines)
+  pass: manuscript: every line that an entry asks for stands in the revised file once (99 lines from 52 main entries and 17 caption entries)
+  pass: manuscript: every submitted line that no entry names stands in the revised file (59 lines)
   pass: manuscript: the lines stand in the order of the submitted file
   pass: manuscript: the revised list is the submitted list less [29, 30] plus the 4 new references (38 references)
   pass: manuscript: the list is numbered in the order of first citation, counted again here (order of first citation, in submitted numbers: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 'ref A', 'ref B', 15, 16, 17, 18, 19, 20, 32, 33, 36, 34, 21, 22, 23, 24, 25, 26, 27, 28, 'ref C', 'ref D', 31, 35])
@@ -19,7 +19,7 @@ Revised files read: manuscript_combined.txt (409 lines); S1_Text.txt (148 lines)
   pass: S2_Text.txt: every submitted line that no entry names stands in the revised file
   pass: S2_Text.txt: the lines stand in the order of the submitted file
   pass: S2_Text.txt: no '[ref' left
-  pass: manuscript_combined.txt: no square bracket that an entry brought in is left (a placeholder) (brackets that are not citations and stand in the submitted file too: [A] x3, [B] x3, [Preprint] x2, [human] x1, [mouse] x1)
+  pass: manuscript_combined.txt: no square bracket that an entry brought in is left (a placeholder) (brackets that are not citations and stand in the submitted file too: [Preprint] x2)
   pass: manuscript_combined.txt: no em dash (0 found)
   pass: S1_Text.txt: no square bracket that an entry brought in is left (a placeholder) (brackets that are not citations and stand in the submitted file too: none)
   pass: S1_Text.txt: no em dash brought in by an entry (6 in the file, at lines [7, 27, 52, 106], each with the words around it as in the submitted file (which has 12))
