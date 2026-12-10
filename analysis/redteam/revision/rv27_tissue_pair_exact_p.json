@@ -1,0 +1,2375 @@
+{
+ "test": "RV27",
+ "plan": "analysis/redteam/revision/PLAN.md, block RV27 (commit 'Revision plan: RV27 reading rules')",
+ "what": "exact p-values for the six-type pairs of the within-species tissue-pair control (entry T18)",
+ "control": {
+  "script": "analysis/expanded_negative_controls/expanded_negative_controls.py",
+  "sha256": "a071d83ffce549b4908cbd018f63badeee262eae3433c5e9a5e4fa185cc6be33",
+  "functions_imported_unchanged": [
+   "compute_tissue_centroids",
+   "enumerate_tissue_pairs",
+   "_pca_and_procrustes",
+   "_procrustes_distance_silent",
+   "_permutation_test_silent (called by _pca_and_procrustes; wrapped here by a recorder that copies its two matrices and passes the call on unchanged)"
+  ],
+  "main_run": false,
+  "constants": {
+   "MIN_SHARED_TYPES": 6,
+   "MIN_CELLS_PER_TYPE": 50,
+   "N_PERMUTATIONS": 10000,
+   "PCA_VARIANCE_THRESHOLD": 0.95,
+   "RANDOM_SEED": 42
+  },
+  "stored_results": "analysis/expanded_negative_controls/within_species_pairs.csv",
+  "stored_results_sha256": "7b0e7e9ba03cd5b554857ba4a5c2bbfe8890de291ac16f1d2775fb1b004a0aed",
+  "stored_pairs": 24
+ },
+ "loaders": {
+  "obs": "rv14_layer2_primary_sensitivity.read_obs (analysis/redteam/revision/rv14_layer2_primary_sensitivity.py), with the paths of rv4_layer2_primary_gate.CELLS",
+  "X": "brief5_common.backed_rows (analysis/redteam/revision/brief5_common.py) on the file opened by anndata.read_h5ad(path, backed='r'), all rows in file order",
+  "normalization_applied_here": "none: the files already hold log1p of counts per 10,000",
+  "matrix_inspected_by": "brief5_common.h5ad_matrix_check"
+ },
+ "inputs": {
+  "human": {
+   "file": "data/redteam_gate1/ts_primary_cells.h5ad",
+   "bytes": 1456907736,
+   "sha256": "34fb20954e61aa2ea6c7c4a5516ad4e22ee9bc7d67ff4dbd9cfe0937eaaf0606",
+   "groups_of_the_file": [
+    "X",
+    "layers",
+    "obs",
+    "obsm",
+    "obsp",
+    "uns",
+    "var",
+    "varm",
+    "varp"
+   ],
+   "layers": [],
+   "raw": false,
+   "uns": [
+    "log1p"
+   ],
+   "columns_of_obs": [
+    "assay",
+    "cell_type",
+    "cell_type_ontology_term_id",
+    "dataset_id",
+    "disease",
+    "donor_id",
+    "is_primary_data",
+    "sex",
+    "soma_joinid",
+    "tissue",
+    "tissue_general"
+   ],
+   "X": {
+    "storage": "csr_matrix",
+    "dtype": "float32",
+    "shape": [
+     62708,
+     16959
+    ],
+    "stored_values": 181374973,
+    "counts_check_of_brief5_common": {
+     "matrix": "X of the human file",
+     "stored_values_tested": 181374973,
+     "stored_nonzero_values": 181374973,
+     "noninteger_nonzero_values": 181374970,
+     "share_integer_of_stored_nonzero": 1.654031944742229e-08,
+     "maximum": 9.080083847045898,
+     "minimum_nonzero": 0.00016624166164547205,
+     "negative_values": 0,
+     "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+     "is_counts_by_rule": false
+    },
+    "row_sample_of_brief5_common": {
+     "rows_sampled": 2000,
+     "seed": 42,
+     "percentiles": "min, 1, 25, 50, 75, 99, max",
+     "row_sum_of_x": [
+      215.06880379654467,
+      892.562475874424,
+      2618.028836017009,
+      3145.9006617069244,
+      3593.7370545864105,
+      4401.303544054032,
+      4936.087211579084
+     ],
+     "row_sum_of_expm1_x": [
+      9999.996747863272,
+      9999.999198708925,
+      9999.99977286263,
+      9999.999999621508,
+      10000.000234623647,
+      10000.000852813124,
+      10000.0025767031
+     ],
+     "stored_values_per_row": [
+      222.0,
+      638.96,
+      1768.75,
+      2534.0,
+      3655.25,
+      7431.11,
+      9984.0
+     ]
+    },
+    "sum_of_expm1_over_every_row": {
+     "rows": 62708,
+     "min": 9999.996363755048,
+     "max": 10000.003427929256,
+     "largest_distance_from_10000": 0.0036362449518492213
+    }
+   },
+   "genes": {
+    "n": 16959,
+    "first_five": [
+     "ENSG00000000003",
+     "ENSG00000000005",
+     "ENSG00000000419",
+     "ENSG00000000457",
+     "ENSG00000000460"
+    ],
+    "tracked_centroids": "output/phase2/scaled_35types/centroids_human_35.csv",
+    "columns_of_the_tracked_centroids": 16959,
+    "the_same_names_in_the_same_order": true
+   },
+   "cells": {
+    "n": 62708,
+    "n_in_the_rv4_record": 62708,
+    "types": 35,
+    "types_of_the_tracked_centroids": 35,
+    "the_same_types": true,
+    "fewest_cells_of_a_type": 571,
+    "most_cells_of_a_type": 2000,
+    "tissues": 30,
+    "donors": 24
+   },
+   "means_of_the_types_against_the_tracked_centroids": {
+    "largest_absolute_difference": 2.3837280238581116e-07,
+    "in_type": "fibroblast of cardiac tissue",
+    "tolerance": 1e-05
+   },
+   "checks": {
+    "values are not counts (brief5_common counts rule)": true,
+    "every row sums to 10,000 after expm1": true,
+    "the genes are the columns of the tracked centroids, in their order": true,
+    "the types are those of the tracked centroids": true,
+    "at most 2,000 cells per type": true,
+    "obs has tissue_general and cell_type": true,
+    "the number of cells is that of the RV4 record": true,
+    "the means of the types are the tracked centroids": true
+   },
+   "has_the_form_of_the_input_of_the_control": true,
+   "read_obs_of_rv14": {
+    "n_genes": 16959,
+    "stored_zeros": 0,
+    "min_stored_value": 0.00016624166164547205
+   },
+   "tissues_with_a_centroid": {
+    "adipose tissue": 14,
+    "bladder organ": 8,
+    "blood": 13,
+    "bone marrow": 11,
+    "colon": 4,
+    "endocrine gland": 7,
+    "exocrine gland": 10,
+    "eye": 5,
+    "heart": 4,
+    "large intestine": 4,
+    "liver": 10,
+    "lung": 9,
+    "lymph node": 14,
+    "musculature": 5,
+    "ovary": 3,
+    "pancreas": 3,
+    "peripheral nervous system": 1,
+    "prostate gland": 3,
+    "respiratory system": 2,
+    "sensory system": 1,
+    "skin of body": 5,
+    "small intestine": 3,
+    "spleen": 15,
+    "stomach": 5,
+    "tongue": 3,
+    "uterus": 3,
+    "vasculature": 5
+   }
+  },
+  "mouse": {
+   "file": "data/redteam_gate1/tms/tms_primary_cells.h5ad",
+   "bytes": 926416098,
+   "sha256": "8ed7e4867cd852758cdfa8616115b6a7c04392c9019ff831faad6941b900a33c",
+   "groups_of_the_file": [
+    "X",
+    "layers",
+    "obs",
+    "obsm",
+    "obsp",
+    "uns",
+    "var",
+    "varm",
+    "varp"
+   ],
+   "layers": [],
+   "raw": false,
+   "uns": [
+    "log1p"
+   ],
+   "columns_of_obs": [
+    "assay",
+    "cell_type",
+    "cell_type_ontology_term_id",
+    "dataset_id",
+    "disease",
+    "donor_id",
+    "is_primary_data",
+    "sex",
+    "soma_joinid",
+    "tissue",
+    "tissue_general"
+   ],
+   "X": {
+    "storage": "csr_matrix",
+    "dtype": "float32",
+    "shape": [
+     59745,
+     16959
+    ],
+    "stored_values": 115188340,
+    "counts_check_of_brief5_common": {
+     "matrix": "X of the mouse file",
+     "stored_values_tested": 115188340,
+     "stored_nonzero_values": 115188340,
+     "noninteger_nonzero_values": 115188337,
+     "share_integer_of_stored_nonzero": 2.604430271446745e-08,
+     "maximum": 8.83505630493164,
+     "minimum_nonzero": 0.00032065995037555695,
+     "negative_values": 0,
+     "rule": "counts if share_integer_of_stored_nonzero >= 0.9999 (PLAN.md, common rules)",
+     "is_counts_by_rule": false
+    },
+    "row_sample_of_brief5_common": {
+     "rows_sampled": 2000,
+     "seed": 42,
+     "percentiles": "min, 1, 25, 50, 75, 99, max",
+     "row_sum_of_x": [
+      409.7577364370227,
+      511.44445254564283,
+      1994.3404695093632,
+      2358.045094013214,
+      2785.324211835861,
+      3843.9478383934497,
+      4308.169284202158
+     ],
+     "row_sum_of_expm1_x": [
+      9999.997772612613,
+      9999.999214544763,
+      9999.999768389102,
+      10000.000018739984,
+      10000.000238010121,
+      10000.0008003351,
+      10000.001821285005
+     ],
+     "stored_values_per_row": [
+      178.0,
+      208.97,
+      1113.0,
+      1588.5,
+      2513.5,
+      5481.69,
+      8287.0
+     ]
+    },
+    "sum_of_expm1_over_every_row": {
+     "rows": 59745,
+     "min": 9999.997051879469,
+     "max": 10000.00266667163,
+     "largest_distance_from_10000": 0.002948120531073073
+    }
+   },
+   "genes": {
+    "n": 16959,
+    "first_five": [
+     "ENSG00000000003",
+     "ENSG00000000005",
+     "ENSG00000000419",
+     "ENSG00000000457",
+     "ENSG00000000460"
+    ],
+    "tracked_centroids": "output/phase2/scaled_35types/centroids_mouse_35.csv",
+    "columns_of_the_tracked_centroids": 16959,
+    "the_same_names_in_the_same_order": true
+   },
+   "cells": {
+    "n": 59745,
+    "n_in_the_rv4_record": 59745,
+    "types": 35,
+    "types_of_the_tracked_centroids": 35,
+    "the_same_types": true,
+    "fewest_cells_of_a_type": 516,
+    "most_cells_of_a_type": 2000,
+    "tissues": 17,
+    "donors": 43
+   },
+   "means_of_the_types_against_the_tracked_centroids": {
+    "largest_absolute_difference": 2.3742675825388915e-07,
+    "in_type": "bladder urothelial cell",
+    "tolerance": 1e-05
+   },
+   "checks": {
+    "values are not counts (brief5_common counts rule)": true,
+    "every row sums to 10,000 after expm1": true,
+    "the genes are the columns of the tracked centroids, in their order": true,
+    "the types are those of the tracked centroids": true,
+    "at most 2,000 cells per type": true,
+    "obs has tissue_general and cell_type": true,
+    "the number of cells is that of the RV4 record": true,
+    "the means of the types are the tracked centroids": true
+   },
+   "has_the_form_of_the_input_of_the_control": true,
+   "read_obs_of_rv14": {
+    "n_genes": 16959,
+    "stored_zeros": 0,
+    "min_stored_value": 0.00032065995037555695
+   },
+   "tissues_with_a_centroid": {
+    "adipose tissue": 9,
+    "bone marrow": 8,
+    "brain": 3,
+    "endocrine gland": 1,
+    "exocrine gland": 7,
+    "heart": 3,
+    "kidney": 5,
+    "large intestine": 2,
+    "liver": 5,
+    "lung": 12,
+    "musculature": 6,
+    "pancreas": 2,
+    "respiratory system": 6,
+    "spleen": 9,
+    "urinary bladder": 1,
+    "vasculature": 1
+   }
+  }
+ },
+ "gate": {
+  "tolerance_distance_relative": 1e-05,
+  "tolerance_ratio_relative": 0.0001,
+  "pairs_returned_by_the_rule_of_the_control": 24,
+  "pairs_stored": 24,
+  "returned_and_not_stored": [],
+  "stored_and_not_returned": [],
+  "in_the_order_of_the_stored_file": true,
+  "pairs_with_the_stored_number_of_types": 24,
+  "pairs_with_the_stored_number_of_components": 24,
+  "pairs_with_the_distance_within_tolerance": 24,
+  "pairs_with_the_ratio_within_tolerance": 24,
+  "largest_relative_difference_distance": 1.634702704978949e-06,
+  "largest_relative_difference_ratio": 1.7818171506710745e-06,
+  "not_part_of_the_gate": {
+   "what": "the count of draws at or below the observed distance behind the p-value of this run, against the stored one. The matrices after the PCA are float32, so the distance of one ordering differs by about 1e-7 of itself with the layout of the arrays in memory; a draw of the identity is then at or below the observed distance, or just above it, by that rounding",
+   "dtype_of_the_matrices_after_the_pca": [
+    "float32"
+   ],
+   "pairs_with_equal_counts": 16,
+   "pairs_whose_counts_differ_by_the_identity_draws": 8,
+   "pairs_whose_counts_differ_otherwise": []
+  },
+  "passed": true
+ },
+ "pairs": [
+  {
+   "pair_id": "human_adipose tissue_vs_bladder organ",
+   "species": "human",
+   "tissue_a": "adipose tissue",
+   "tissue_b": "bladder organ",
+   "index_within_species": 0,
+   "seed": 42,
+   "shared_types": [
+    "CD8-positive, alpha-beta T cell",
+    "T cell",
+    "fibroblast",
+    "macrophage",
+    "monocyte",
+    "smooth muscle cell"
+   ],
+   "recomputed": {
+    "n_types": 6,
+    "n_pca": 6,
+    "distance": 16.612200774840748,
+    "null_median": 34.910523043251885,
+    "obs_to_null_ratio": 0.475850813070297,
+    "p_value": 0.008099190080991902,
+    "count_of_draws_at_or_below_the_observed": 80
+   },
+   "dtype_of_the_matrices_after_the_pca": "float32",
+   "identity_drawn_among_the_draws_of_the_seed": 12,
+   "in_the_stored_file": true,
+   "stored": {
+    "n_types": 6,
+    "n_pca": 6,
+    "distance": 16.612218839120775,
+    "null_median": 34.910513410742986,
+    "obs_to_null_ratio": 0.4758514618123235,
+    "p_value": 0.009299070092990702,
+    "significant_001": true,
+    "count_of_draws_at_or_below_the_observed": 92
+   },
+   "relative_difference_distance": 1.0874092258424978e-06,
+   "relative_difference_ratio": 1.3633288507142755e-06,
+   "gate": {
+    "n_types": true,
+    "n_pca": true,
+    "distance": true,
+    "ratio": true
+   },
+   "passes_the_gate": true,
+   "recomputed_count_minus_stored_count": -12,
+   "counts": "differ by the identity draws"
+  },
+  {
+   "pair_id": "human_adipose tissue_vs_blood",
+   "species": "human",
+   "tissue_a": "adipose tissue",
+   "tissue_b": "blood",
+   "index_within_species": 1,
+   "seed": 43,
+   "shared_types": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "hematopoietic precursor cell",
+    "mature NK T cell",
+    "monocyte",
+    "natural killer cell",
+    "neutrophil"
+   ],
+   "recomputed": {
+    "n_types": 8,
+    "n_pca": 9,
+    "distance": 15.070685780461321,
+    "null_median": 39.9132470911974,
+    "obs_to_null_ratio": 0.37758606174101683,
+    "p_value": 9.999000099990002e-05,
+    "count_of_draws_at_or_below_the_observed": 0
+   },
+   "dtype_of_the_matrices_after_the_pca": "float32",
+   "identity_drawn_among_the_draws_of_the_seed": 1,
+   "in_the_stored_file": true,
+   "stored": {
+    "n_types": 8,
+    "n_pca": 9,
+    "distance": 15.070679786185872,
+    "null_median": 39.91327203122931,
+    "obs_to_null_ratio": 0.37758567562173634,
+    "p_value": 9.999000099990002e-05,
+    "significant_001": true,
+    "count_of_draws_at_or_below_the_observed": 0
+   },
+   "relative_difference_distance": 3.9774419829646036e-07,
+   "relative_difference_ratio": 1.0226004465277183e-06,
+   "gate": {
+    "n_types": true,
+    "n_pca": true,
+    "distance": true,
+    "ratio": true
+   },
+   "passes_the_gate": true,
+   "recomputed_count_minus_stored_count": 0,
+   "counts": "equal"
+  },
+  {
+   "pair_id": "human_adipose tissue_vs_endocrine gland",
+   "species": "human",
+   "tissue_a": "adipose tissue",
+   "tissue_b": "endocrine gland",
+   "index_within_species": 2,
+   "seed": 44,
+   "shared_types": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "hematopoietic precursor cell",
+    "natural killer cell",
+    "smooth muscle cell"
+   ],
+   "recomputed": {
+    "n_types": 6,
+    "n_pca": 7,
+    "distance": 10.377327916465898,
+    "null_median": 29.44517002259415,
+    "obs_to_null_ratio": 0.35242886723028144,
+    "p_value": 0.001999800019998,
+    "count_of_draws_at_or_below_the_observed": 19
+   },
+   "dtype_of_the_matrices_after_the_pca": "float32",
+   "identity_drawn_among_the_draws_of_the_seed": 19,
+   "in_the_stored_file": true,
+   "stored": {
+    "n_types": 6,
+    "n_pca": 7,
+    "distance": 10.377330419870747,
+    "null_median": 29.445188917535187,
+    "obs_to_null_ratio": 0.35242872609626363,
+    "p_value": 0.001999800019998,
+    "significant_001": true,
+    "count_of_draws_at_or_below_the_observed": 19
+   },
+   "relative_difference_distance": 2.4123784706316084e-07,
+   "relative_difference_ratio": 4.0046116379106044e-07,
+   "gate": {
+    "n_types": true,
+    "n_pca": true,
+    "distance": true,
+    "ratio": true
+   },
+   "passes_the_gate": true,
+   "recomputed_count_minus_stored_count": 0,
+   "counts": "equal"
+  },
+  {
+   "pair_id": "human_adipose tissue_vs_exocrine gland",
+   "species": "human",
+   "tissue_a": "adipose tissue",
+   "tissue_b": "exocrine gland",
+   "index_within_species": 3,
+   "seed": 45,
+   "shared_types": [
+    "B cell",
+    "CD8-positive, alpha-beta T cell",
+    "T cell",
+    "endothelial cell",
+    "fibroblast",
+    "macrophage"
+   ],
+   "recomputed": {
+    "n_types": 6,
+    "n_pca": 7,
+    "distance": 11.114440667576295,
+    "null_median": 26.263327180773334,
+    "obs_to_null_ratio": 0.42319240784209833,
+    "p_value": 0.0035996400359964,
+    "count_of_draws_at_or_below_the_observed": 35
+   },
+   "dtype_of_the_matrices_after_the_pca": "float32",
+   "identity_drawn_among_the_draws_of_the_seed": 13,
+   "in_the_stored_file": true,
+   "stored": {
+    "n_types": 6,
+    "n_pca": 7,
+    "distance": 11.114435871093686,
+    "null_median": 26.263335413102478,
+    "obs_to_null_ratio": 0.4231920925606738,
+    "p_value": 0.0022997700229977,
+    "significant_001": true,
+    "count_of_draws_at_or_below_the_observed": 22
+   },
+   "relative_difference_distance": 4.3155430145595096e-07,
+   "relative_difference_ratio": 7.450078346586864e-07,
+   "gate": {
+    "n_types": true,
+    "n_pca": true,
+    "distance": true,
+    "ratio": true
+   },
+   "passes_the_gate": true,
+   "recomputed_count_minus_stored_count": 13,
+   "counts": "differ by the identity draws"
+  },
+  {
+   "pair_id": "human_adipose tissue_vs_lymph node",
+   "species": "human",
+   "tissue_a": "adipose tissue",
+   "tissue_b": "lymph node",
+   "index_within_species": 4,
+   "seed": 46,
+   "shared_types": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "T cell",
+    "macrophage",
+    "mature NK T cell",
+    "monocyte",
+    "natural killer cell"
+   ],
+   "recomputed": {
+    "n_types": 8,
+    "n_pca": 8,
+    "distance": 17.077844882317628,
+    "null_median": 34.968949246943424,
+    "obs_to_null_ratio": 0.48837169117428864,
+    "p_value": 0.0004999500049995,
+    "count_of_draws_at_or_below_the_observed": 4
+   },
+   "dtype_of_the_matrices_after_the_pca": "float32",
+   "identity_drawn_among_the_draws_of_the_seed": 0,
+   "in_the_stored_file": true,
+   "stored": {
+    "n_types": 8,
+    "n_pca": 8,
+    "distance": 17.07787279956249,
+    "null_median": 34.968960394733756,
+    "obs_to_null_ratio": 0.4883723338293573,
+    "p_value": 0.0004999500049995,
+    "significant_001": true,
+    "count_of_draws_at_or_below_the_observed": 4
+   },
+   "relative_difference_distance": 1.634702704978949e-06,
+   "relative_difference_ratio": 1.3159121107906066e-06,
+   "gate": {
+    "n_types": true,
+    "n_pca": true,
+    "distance": true,
+    "ratio": true
+   },
+   "passes_the_gate": true,
+   "recomputed_count_minus_stored_count": 0,
+   "counts": "equal"
+  },
+  {
+   "pair_id": "human_adipose tissue_vs_spleen",
+   "species": "human",
+   "tissue_a": "adipose tissue",
+   "tissue_b": "spleen",
+   "index_within_species": 5,
+   "seed": 47,
+   "shared_types": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "T cell",
+    "endothelial cell",
+    "hematopoietic precursor cell",
+    "macrophage",
+    "mature NK T cell",
+    "monocyte",
+    "natural killer cell",
+    "neutrophil"
+   ],
+   "recomputed": {
+    "n_types": 11,
+    "n_pca": 12,
+    "distance": 20.66694738230122,
+    "null_median": 48.48700380141793,
+    "obs_to_null_ratio": 0.4262368420813176,
+    "p_value": 9.999000099990002e-05,
+    "count_of_draws_at_or_below_the_observed": 0
+   },
+   "dtype_of_the_matrices_after_the_pca": "float32",
+   "identity_drawn_among_the_draws_of_the_seed": 0,
+   "in_the_stored_file": true,
+   "stored": {
+    "n_types": 11,
+    "n_pca": 12,
+    "distance": 20.66694596181069,
+    "null_median": 48.486991482053945,
+    "obs_to_null_ratio": 0.42623692108139893,
+    "p_value": 9.999000099990002e-05,
+    "significant_001": true,
+    "count_of_draws_at_or_below_the_observed": 0
+   },
+   "relative_difference_distance": 6.87324838977022e-08,
+   "relative_difference_ratio": 1.8534312116740183e-07,
+   "gate": {
+    "n_types": true,
+    "n_pca": true,
+    "distance": true,
+    "ratio": true
+   },
+   "passes_the_gate": true,
+   "recomputed_count_minus_stored_count": 0,
+   "counts": "equal"
+  },
+  {
+   "pair_id": "human_blood_vs_bone marrow",
+   "species": "human",
+   "tissue_a": "blood",
+   "tissue_b": "bone marrow",
+   "index_within_species": 6,
+   "seed": 48,
+   "shared_types": [
+    "CD8-positive, alpha-beta T cell",
+    "hematopoietic precursor cell",
+    "hematopoietic stem cell",
+    "intermediate monocyte",
+    "monocyte",
+    "natural killer cell",
+    "neutrophil",
+    "non-classical monocyte",
+    "plasma cell"
+   ],
+   "recomputed": {
+    "n_types": 9,
+    "n_pca": 9,
+    "distance": 24.0372102478917,
+    "null_median": 46.56573338944294,
+    "obs_to_null_ratio": 0.5161995419864095,
+    "p_value": 9.999000099990002e-05,
+    "count_of_draws_at_or_below_the_observed": 0
+   },
+   "dtype_of_the_matrices_after_the_pca": "float32",
+   "identity_drawn_among_the_draws_of_the_seed": 0,
+   "in_the_stored_file": true,
+   "stored": {
+    "n_types": 9,
+    "n_pca": 9,
+    "distance": 24.037216071861607,
+    "null_median": 46.565738766037285,
+    "obs_to_null_ratio": 0.5161996074545938,
+    "p_value": 9.999000099990002e-05,
+    "significant_001": true,
+    "count_of_draws_at_or_below_the_observed": 0
+   },
+   "relative_difference_distance": 2.4228970151180045e-07,
+   "relative_difference_ratio": 1.2682726482689845e-07,
+   "gate": {
+    "n_types": true,
+    "n_pca": true,
+    "distance": true,
+    "ratio": true
+   },
+   "passes_the_gate": true,
+   "recomputed_count_minus_stored_count": 0,
+   "counts": "equal"
+  },
+  {
+   "pair_id": "human_blood_vs_endocrine gland",
+   "species": "human",
+   "tissue_a": "blood",
+   "tissue_b": "endocrine gland",
+   "index_within_species": 7,
+   "seed": 49,
+   "shared_types": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "hematopoietic precursor cell",
+    "natural killer cell",
+    "plasma cell"
+   ],
+   "recomputed": {
+    "n_types": 6,
+    "n_pca": 7,
+    "distance": 17.06043099324165,
+    "null_median": 24.021152630425334,
+    "obs_to_null_ratio": 0.7102253274737869,
+    "p_value": 0.0397960203979602,
+    "count_of_draws_at_or_below_the_observed": 397
+   },
+   "dtype_of_the_matrices_after_the_pca": "float32",
+   "identity_drawn_among_the_draws_of_the_seed": 13,
+   "in_the_stored_file": true,
+   "stored": {
+    "n_types": 6,
+    "n_pca": 7,
+    "distance": 17.06044735975048,
+    "null_median": 24.021170336316153,
+    "obs_to_null_ratio": 0.7102254853069262,
+    "p_value": 0.0410958904109589,
+    "significant_001": false,
+    "count_of_draws_at_or_below_the_observed": 410
+   },
+   "relative_difference_distance": 9.593247167403463e-07,
+   "relative_difference_ratio": 2.222296194675691e-07,
+   "gate": {
+    "n_types": true,
+    "n_pca": true,
+    "distance": true,
+    "ratio": true
+   },
+   "passes_the_gate": true,
+   "recomputed_count_minus_stored_count": -13,
+   "counts": "differ by the identity draws"
+  },
+  {
+   "pair_id": "human_blood_vs_liver",
+   "species": "human",
+   "tissue_a": "blood",
+   "tissue_b": "liver",
+   "index_within_species": 8,
+   "seed": 50,
+   "shared_types": [
+    "intermediate monocyte",
+    "mature NK T cell",
+    "monocyte",
+    "natural killer cell",
+    "non-classical monocyte",
+    "plasma cell"
+   ],
+   "recomputed": {
+    "n_types": 6,
+    "n_pca": 6,
+    "distance": 7.305929207969692,
+    "null_median": 35.415614169598435,
+    "obs_to_null_ratio": 0.2062911904614453,
+    "p_value": 0.0031996800319968005,
+    "count_of_draws_at_or_below_the_observed": 31
+   },
+   "dtype_of_the_matrices_after_the_pca": "float32",
+   "identity_drawn_among_the_draws_of_the_seed": 15,
+   "in_the_stored_file": true,
+   "stored": {
+    "n_types": 6,
+    "n_pca": 6,
+    "distance": 7.305926414479694,
+    "null_median": 35.41561079196491,
+    "obs_to_null_ratio": 0.20629113125834503,
+    "p_value": 0.0046995300469953,
+    "significant_001": true,
+    "count_of_draws_at_or_below_the_observed": 46
+   },
+   "relative_difference_distance": 3.8235944902144174e-07,
+   "relative_difference_ratio": 2.8698810231035764e-07,
+   "gate": {
+    "n_types": true,
+    "n_pca": true,
+    "distance": true,
+    "ratio": true
+   },
+   "passes_the_gate": true,
+   "recomputed_count_minus_stored_count": -15,
+   "counts": "differ by the identity draws"
+  },
+  {
+   "pair_id": "human_blood_vs_lung",
+   "species": "human",
+   "tissue_a": "blood",
+   "tissue_b": "lung",
+   "index_within_species": 9,
+   "seed": 51,
+   "shared_types": [
+    "CD8-positive, alpha-beta T cell",
+    "classical monocyte",
+    "intermediate monocyte",
+    "mature NK T cell",
+    "natural killer cell",
+    "non-classical monocyte"
+   ],
+   "recomputed": {
+    "n_types": 6,
+    "n_pca": 6,
+    "distance": 13.696604980423013,
+    "null_median": 36.18760629233846,
+    "obs_to_null_ratio": 0.37848883592288945,
+    "p_value": 0.0736926307369263,
+    "count_of_draws_at_or_below_the_observed": 736
+   },
+   "dtype_of_the_matrices_after_the_pca": "float32",
+   "identity_drawn_among_the_draws_of_the_seed": 9,
+   "in_the_stored_file": true,
+   "stored": {
+    "n_types": 6,
+    "n_pca": 6,
+    "distance": 13.696598543045472,
+    "null_median": 36.18760215445525,
+    "obs_to_null_ratio": 0.3784887013122866,
+    "p_value": 0.0736926307369263,
+    "significant_001": false,
+    "count_of_draws_at_or_below_the_observed": 736
+   },
+   "relative_difference_distance": 4.6999826424166517e-07,
+   "relative_difference_ratio": 3.5565289628018956e-07,
+   "gate": {
+    "n_types": true,
+    "n_pca": true,
+    "distance": true,
+    "ratio": true
+   },
+   "passes_the_gate": true,
+   "recomputed_count_minus_stored_count": 0,
+   "counts": "equal"
+  },
+  {
+   "pair_id": "human_blood_vs_lymph node",
+   "species": "human",
+   "tissue_a": "blood",
+   "tissue_b": "lymph node",
+   "index_within_species": 10,
+   "seed": 52,
+   "shared_types": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "classical monocyte",
+    "intermediate monocyte",
+    "mature NK T cell",
+    "monocyte",
+    "natural killer cell",
+    "non-classical monocyte",
+    "plasma cell"
+   ],
+   "recomputed": {
+    "n_types": 10,
+    "n_pca": 9,
+    "distance": 25.964650635010504,
+    "null_median": 48.24744990124904,
+    "obs_to_null_ratio": 0.5381559168029381,
+    "p_value": 0.00029997000299970003,
+    "count_of_draws_at_or_below_the_observed": 2
+   },
+   "dtype_of_the_matrices_after_the_pca": "float32",
+   "identity_drawn_among_the_draws_of_the_seed": 0,
+   "in_the_stored_file": true,
+   "stored": {
+    "n_types": 10,
+    "n_pca": 9,
+    "distance": 25.964645791636087,
+    "null_median": 48.24745908381556,
+    "obs_to_null_ratio": 0.5381557139937725,
+    "p_value": 0.00029997000299970003,
+    "significant_001": true,
+    "count_of_draws_at_or_below_the_observed": 2
+   },
+   "relative_difference_distance": 1.865372805415681e-07,
+   "relative_difference_ratio": 3.768596343008049e-07,
+   "gate": {
+    "n_types": true,
+    "n_pca": true,
+    "distance": true,
+    "ratio": true
+   },
+   "passes_the_gate": true,
+   "recomputed_count_minus_stored_count": 0,
+   "counts": "equal"
+  },
+  {
+   "pair_id": "human_blood_vs_spleen",
+   "species": "human",
+   "tissue_a": "blood",
+   "tissue_b": "spleen",
+   "index_within_species": 11,
+   "seed": 53,
+   "shared_types": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "classical monocyte",
+    "hematopoietic precursor cell",
+    "intermediate monocyte",
+    "mature NK T cell",
+    "monocyte",
+    "natural killer cell",
+    "neutrophil",
+    "non-classical monocyte",
+    "plasma cell"
+   ],
+   "recomputed": {
+    "n_types": 12,
+    "n_pca": 10,
+    "distance": 15.542756982511031,
+    "null_median": 57.85944018711132,
+    "obs_to_null_ratio": 0.2686295776842534,
+    "p_value": 9.999000099990002e-05,
+    "count_of_draws_at_or_below_the_observed": 0
+   },
+   "dtype_of_the_matrices_after_the_pca": "float32",
+   "identity_drawn_among_the_draws_of_the_seed": 0,
+   "in_the_stored_file": true,
+   "stored": {
+    "n_types": 12,
+    "n_pca": 10,
+    "distance": 15.54277000930781,
+    "null_median": 57.859467815939155,
+    "obs_to_null_ratio": 0.26862967455476805,
+    "p_value": 9.999000099990002e-05,
+    "significant_001": true,
+    "count_of_draws_at_or_below_the_observed": 0
+   },
+   "relative_difference_distance": 8.381258148488074e-07,
+   "relative_difference_ratio": 3.6060987984999077e-07,
+   "gate": {
+    "n_types": true,
+    "n_pca": true,
+    "distance": true,
+    "ratio": true
+   },
+   "passes_the_gate": true,
+   "recomputed_count_minus_stored_count": 0,
+   "counts": "equal"
+  },
+  {
+   "pair_id": "human_bone marrow_vs_liver",
+   "species": "human",
+   "tissue_a": "bone marrow",
+   "tissue_b": "liver",
+   "index_within_species": 12,
+   "seed": 54,
+   "shared_types": [
+    "intermediate monocyte",
+    "monocyte",
+    "myeloid dendritic cell",
+    "natural killer cell",
+    "non-classical monocyte",
+    "plasma cell"
+   ],
+   "recomputed": {
+    "n_types": 6,
+    "n_pca": 8,
+    "distance": 12.75618545717696,
+    "null_median": 27.61656978794184,
+    "obs_to_null_ratio": 0.46190332670303835,
+    "p_value": 0.012198780121987801,
+    "count_of_draws_at_or_below_the_observed": 121
+   },
+   "dtype_of_the_matrices_after_the_pca": "float32",
+   "identity_drawn_among_the_draws_of_the_seed": 8,
+   "in_the_stored_file": true,
+   "stored": {
+    "n_types": 6,
+    "n_pca": 8,
+    "distance": 12.756193187188913,
+    "null_median": 27.616581538820164,
+    "obs_to_null_ratio": 0.46190341006752583,
+    "p_value": 0.011398860113988602,
+    "significant_001": false,
+    "count_of_draws_at_or_below_the_observed": 113
+   },
+   "relative_difference_distance": 6.059810979472351e-07,
+   "relative_difference_ratio": 1.8048034645949435e-07,
+   "gate": {
+    "n_types": true,
+    "n_pca": true,
+    "distance": true,
+    "ratio": true
+   },
+   "passes_the_gate": true,
+   "recomputed_count_minus_stored_count": 8,
+   "counts": "differ by the identity draws"
+  },
+  {
+   "pair_id": "human_bone marrow_vs_lymph node",
+   "species": "human",
+   "tissue_a": "bone marrow",
+   "tissue_b": "lymph node",
+   "index_within_species": 13,
+   "seed": 55,
+   "shared_types": [
+    "CD8-positive, alpha-beta T cell",
+    "intermediate monocyte",
+    "monocyte",
+    "myeloid dendritic cell",
+    "natural killer cell",
+    "non-classical monocyte",
+    "plasma cell"
+   ],
+   "recomputed": {
+    "n_types": 7,
+    "n_pca": 9,
+    "distance": 13.698226025556522,
+    "null_median": 30.29674942123151,
+    "obs_to_null_ratio": 0.452135172493357,
+    "p_value": 0.0026997300269973002,
+    "count_of_draws_at_or_below_the_observed": 26
+   },
+   "dtype_of_the_matrices_after_the_pca": "float32",
+   "identity_drawn_among_the_draws_of_the_seed": 2,
+   "in_the_stored_file": true,
+   "stored": {
+    "n_types": 7,
+    "n_pca": 9,
+    "distance": 13.698220992925057,
+    "null_median": 30.29676893894868,
+    "obs_to_null_ratio": 0.45213471510867964,
+    "p_value": 0.0028997100289971,
+    "significant_001": true,
+    "count_of_draws_at_or_below_the_observed": 28
+   },
+   "relative_difference_distance": 3.6739307008842037e-07,
+   "relative_difference_ratio": 1.0116115000035929e-06,
+   "gate": {
+    "n_types": true,
+    "n_pca": true,
+    "distance": true,
+    "ratio": true
+   },
+   "passes_the_gate": true,
+   "recomputed_count_minus_stored_count": -2,
+   "counts": "differ by the identity draws"
+  },
+  {
+   "pair_id": "human_bone marrow_vs_spleen",
+   "species": "human",
+   "tissue_a": "bone marrow",
+   "tissue_b": "spleen",
+   "index_within_species": 14,
+   "seed": 56,
+   "shared_types": [
+    "CD8-positive, alpha-beta T cell",
+    "hematopoietic precursor cell",
+    "intermediate monocyte",
+    "monocyte",
+    "natural killer cell",
+    "neutrophil",
+    "non-classical monocyte",
+    "plasma cell"
+   ],
+   "recomputed": {
+    "n_types": 8,
+    "n_pca": 8,
+    "distance": 20.12228699472069,
+    "null_median": 38.703528876436735,
+    "obs_to_null_ratio": 0.519908328229249,
+    "p_value": 0.00029997000299970003,
+    "count_of_draws_at_or_below_the_observed": 2
+   },
+   "dtype_of_the_matrices_after_the_pca": "float32",
+   "identity_drawn_among_the_draws_of_the_seed": 0,
+   "in_the_stored_file": true,
+   "stored": {
+    "n_types": 8,
+    "n_pca": 8,
+    "distance": 20.122305489760404,
+    "null_median": 38.70352872237527,
+    "obs_to_null_ratio": 0.5199088081632026,
+    "p_value": 0.00029997000299970003,
+    "significant_001": true,
+    "count_of_draws_at_or_below_the_observed": 2
+   },
+   "relative_difference_distance": 9.191312458833961e-07,
+   "relative_difference_ratio": 9.231117958443218e-07,
+   "gate": {
+    "n_types": true,
+    "n_pca": true,
+    "distance": true,
+    "ratio": true
+   },
+   "passes_the_gate": true,
+   "recomputed_count_minus_stored_count": 0,
+   "counts": "equal"
+  },
+  {
+   "pair_id": "human_endocrine gland_vs_spleen",
+   "species": "human",
+   "tissue_a": "endocrine gland",
+   "tissue_b": "spleen",
+   "index_within_species": 15,
+   "seed": 57,
+   "shared_types": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "hematopoietic precursor cell",
+    "natural killer cell",
+    "plasma cell"
+   ],
+   "recomputed": {
+    "n_types": 6,
+    "n_pca": 6,
+    "distance": 17.45882940630102,
+    "null_median": 33.20800276266949,
+    "obs_to_null_ratio": 0.5257416271335422,
+    "p_value": 9.999000099990002e-05,
+    "count_of_draws_at_or_below_the_observed": 0
+   },
+   "dtype_of_the_matrices_after_the_pca": "float32",
+   "identity_drawn_among_the_draws_of_the_seed": 20,
+   "in_the_stored_file": true,
+   "stored": {
+    "n_types": 6,
+    "n_pca": 6,
+    "distance": 17.458807664125292,
+    "null_median": 33.2079997580504,
+    "obs_to_null_ratio": 0.5257410199749495,
+    "p_value": 9.999000099990002e-05,
+    "significant_001": true,
+    "count_of_draws_at_or_below_the_observed": 0
+   },
+   "relative_difference_distance": 1.2453413857018986e-06,
+   "relative_difference_ratio": 1.154862507712993e-06,
+   "gate": {
+    "n_types": true,
+    "n_pca": true,
+    "distance": true,
+    "ratio": true
+   },
+   "passes_the_gate": true,
+   "recomputed_count_minus_stored_count": 0,
+   "counts": "equal"
+  },
+  {
+   "pair_id": "human_exocrine gland_vs_spleen",
+   "species": "human",
+   "tissue_a": "exocrine gland",
+   "tissue_b": "spleen",
+   "index_within_species": 16,
+   "seed": 58,
+   "shared_types": [
+    "B cell",
+    "CD8-positive, alpha-beta T cell",
+    "T cell",
+    "endothelial cell",
+    "macrophage",
+    "plasma cell"
+   ],
+   "recomputed": {
+    "n_types": 6,
+    "n_pca": 8,
+    "distance": 16.316455388434225,
+    "null_median": 20.46486130411959,
+    "obs_to_null_ratio": 0.7972912762985455,
+    "p_value": 0.16318368163183683,
+    "count_of_draws_at_or_below_the_observed": 1631
+   },
+   "dtype_of_the_matrices_after_the_pca": "float32",
+   "identity_drawn_among_the_draws_of_the_seed": 14,
+   "in_the_stored_file": true,
+   "stored": {
+    "n_types": 6,
+    "n_pca": 8,
+    "distance": 16.316451382279883,
+    "null_median": 20.46487199291483,
+    "obs_to_null_ratio": 0.7972906641159946,
+    "p_value": 0.16318368163183683,
+    "significant_001": false,
+    "count_of_draws_at_or_below_the_observed": 1631
+   },
+   "relative_difference_distance": 2.4552853115762025e-07,
+   "relative_difference_ratio": 7.678285704662256e-07,
+   "gate": {
+    "n_types": true,
+    "n_pca": true,
+    "distance": true,
+    "ratio": true
+   },
+   "passes_the_gate": true,
+   "recomputed_count_minus_stored_count": 0,
+   "counts": "equal"
+  },
+  {
+   "pair_id": "human_liver_vs_lymph node",
+   "species": "human",
+   "tissue_a": "liver",
+   "tissue_b": "lymph node",
+   "index_within_species": 17,
+   "seed": 59,
+   "shared_types": [
+    "intermediate monocyte",
+    "macrophage",
+    "mature NK T cell",
+    "monocyte",
+    "myeloid dendritic cell",
+    "natural killer cell",
+    "non-classical monocyte",
+    "plasma cell"
+   ],
+   "recomputed": {
+    "n_types": 8,
+    "n_pca": 9,
+    "distance": 22.7702089319642,
+    "null_median": 34.96780066220545,
+    "obs_to_null_ratio": 0.6511764680863993,
+    "p_value": 0.007499250074992501,
+    "count_of_draws_at_or_below_the_observed": 74
+   },
+   "dtype_of_the_matrices_after_the_pca": "float32",
+   "identity_drawn_among_the_draws_of_the_seed": 0,
+   "in_the_stored_file": true,
+   "stored": {
+    "n_types": 8,
+    "n_pca": 9,
+    "distance": 22.770199320779305,
+    "null_median": 34.967806100217786,
+    "obs_to_null_ratio": 0.6511760919606989,
+    "p_value": 0.007499250074992501,
+    "significant_001": true,
+    "count_of_draws_at_or_below_the_observed": 74
+   },
+   "relative_difference_distance": 4.2209489508144043e-07,
+   "relative_difference_ratio": 5.776098124712201e-07,
+   "gate": {
+    "n_types": true,
+    "n_pca": true,
+    "distance": true,
+    "ratio": true
+   },
+   "passes_the_gate": true,
+   "recomputed_count_minus_stored_count": 0,
+   "counts": "equal"
+  },
+  {
+   "pair_id": "human_liver_vs_spleen",
+   "species": "human",
+   "tissue_a": "liver",
+   "tissue_b": "spleen",
+   "index_within_species": 18,
+   "seed": 60,
+   "shared_types": [
+    "endothelial cell",
+    "intermediate monocyte",
+    "macrophage",
+    "mature NK T cell",
+    "monocyte",
+    "natural killer cell",
+    "non-classical monocyte",
+    "plasma cell"
+   ],
+   "recomputed": {
+    "n_types": 8,
+    "n_pca": 8,
+    "distance": 10.467568002114927,
+    "null_median": 38.146903773811395,
+    "obs_to_null_ratio": 0.2744015101246859,
+    "p_value": 9.999000099990002e-05,
+    "count_of_draws_at_or_below_the_observed": 0
+   },
+   "dtype_of_the_matrices_after_the_pca": "float32",
+   "identity_drawn_among_the_draws_of_the_seed": 0,
+   "in_the_stored_file": true,
+   "stored": {
+    "n_types": 8,
+    "n_pca": 8,
+    "distance": 10.467572435788524,
+    "null_median": 38.146888368522326,
+    "obs_to_null_ratio": 0.274401737165699,
+    "p_value": 9.999000099990002e-05,
+    "significant_001": true,
+    "count_of_draws_at_or_below_the_observed": 0
+   },
+   "relative_difference_distance": 4.235627337996466e-07,
+   "relative_difference_ratio": 8.27403701763064e-07,
+   "gate": {
+    "n_types": true,
+    "n_pca": true,
+    "distance": true,
+    "ratio": true
+   },
+   "passes_the_gate": true,
+   "recomputed_count_minus_stored_count": 0,
+   "counts": "equal"
+  },
+  {
+   "pair_id": "human_lung_vs_lymph node",
+   "species": "human",
+   "tissue_a": "lung",
+   "tissue_b": "lymph node",
+   "index_within_species": 19,
+   "seed": 61,
+   "shared_types": [
+    "CD8-positive, alpha-beta T cell",
+    "classical monocyte",
+    "intermediate monocyte",
+    "macrophage",
+    "mature NK T cell",
+    "natural killer cell",
+    "non-classical monocyte"
+   ],
+   "recomputed": {
+    "n_types": 7,
+    "n_pca": 7,
+    "distance": 11.19085111959055,
+    "null_median": 36.355440782126536,
+    "obs_to_null_ratio": 0.3078177812959517,
+    "p_value": 0.0013998600139986002,
+    "count_of_draws_at_or_below_the_observed": 13
+   },
+   "dtype_of_the_matrices_after_the_pca": "float32",
+   "identity_drawn_among_the_draws_of_the_seed": 1,
+   "in_the_stored_file": true,
+   "stored": {
+    "n_types": 7,
+    "n_pca": 7,
+    "distance": 11.190845664514082,
+    "null_median": 36.35544065676166,
+    "obs_to_null_ratio": 0.3078176323089822,
+    "p_value": 0.0013998600139986002,
+    "significant_001": true,
+    "count_of_draws_at_or_below_the_observed": 13
+   },
+   "relative_difference_distance": 4.874588239818977e-07,
+   "relative_difference_ratio": 4.840105110992916e-07,
+   "gate": {
+    "n_types": true,
+    "n_pca": true,
+    "distance": true,
+    "ratio": true
+   },
+   "passes_the_gate": true,
+   "recomputed_count_minus_stored_count": 0,
+   "counts": "equal"
+  },
+  {
+   "pair_id": "human_lung_vs_spleen",
+   "species": "human",
+   "tissue_a": "lung",
+   "tissue_b": "spleen",
+   "index_within_species": 20,
+   "seed": 62,
+   "shared_types": [
+    "CD8-positive, alpha-beta T cell",
+    "classical monocyte",
+    "intermediate monocyte",
+    "macrophage",
+    "mature NK T cell",
+    "natural killer cell",
+    "non-classical monocyte"
+   ],
+   "recomputed": {
+    "n_types": 7,
+    "n_pca": 7,
+    "distance": 9.600209301142964,
+    "null_median": 36.172530881768544,
+    "obs_to_null_ratio": 0.2654005419892143,
+    "p_value": 0.00039996000399960006,
+    "count_of_draws_at_or_below_the_observed": 3
+   },
+   "dtype_of_the_matrices_after_the_pca": "float32",
+   "identity_drawn_among_the_draws_of_the_seed": 2,
+   "in_the_stored_file": true,
+   "stored": {
+    "n_types": 7,
+    "n_pca": 7,
+    "distance": 9.60021610068245,
+    "null_median": 36.17249204880259,
+    "obs_to_null_ratio": 0.26540101488529444,
+    "p_value": 0.00019998000199980003,
+    "significant_001": true,
+    "count_of_draws_at_or_below_the_observed": 1
+   },
+   "relative_difference_distance": 7.08269419647841e-07,
+   "relative_difference_ratio": 1.7818171506710745e-06,
+   "gate": {
+    "n_types": true,
+    "n_pca": true,
+    "distance": true,
+    "ratio": true
+   },
+   "passes_the_gate": true,
+   "recomputed_count_minus_stored_count": 2,
+   "counts": "differ by the identity draws"
+  },
+  {
+   "pair_id": "human_lymph node_vs_spleen",
+   "species": "human",
+   "tissue_a": "lymph node",
+   "tissue_b": "spleen",
+   "index_within_species": 21,
+   "seed": 63,
+   "shared_types": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "T cell",
+    "classical monocyte",
+    "intermediate monocyte",
+    "macrophage",
+    "mature NK T cell",
+    "monocyte",
+    "natural killer cell",
+    "non-classical monocyte",
+    "plasma cell"
+   ],
+   "recomputed": {
+    "n_types": 12,
+    "n_pca": 10,
+    "distance": 21.501213394677197,
+    "null_median": 50.19027606373646,
+    "obs_to_null_ratio": 0.428394005392058,
+    "p_value": 9.999000099990002e-05,
+    "count_of_draws_at_or_below_the_observed": 0
+   },
+   "dtype_of_the_matrices_after_the_pca": "float32",
+   "identity_drawn_among_the_draws_of_the_seed": 0,
+   "in_the_stored_file": true,
+   "stored": {
+    "n_types": 12,
+    "n_pca": 10,
+    "distance": 21.501213685268063,
+    "null_median": 50.19028152713321,
+    "obs_to_null_ratio": 0.4283939645495784,
+    "p_value": 9.999000099990002e-05,
+    "significant_001": true,
+    "count_of_draws_at_or_below_the_observed": 0
+   },
+   "relative_difference_distance": 1.3515091259596724e-08,
+   "relative_difference_ratio": 9.533859718003599e-08,
+   "gate": {
+    "n_types": true,
+    "n_pca": true,
+    "distance": true,
+    "ratio": true
+   },
+   "passes_the_gate": true,
+   "recomputed_count_minus_stored_count": 0,
+   "counts": "equal"
+  },
+  {
+   "pair_id": "mouse_adipose tissue_vs_spleen",
+   "species": "mouse",
+   "tissue_a": "adipose tissue",
+   "tissue_b": "spleen",
+   "index_within_species": 0,
+   "seed": 42,
+   "shared_types": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "T cell",
+    "macrophage",
+    "natural killer cell"
+   ],
+   "recomputed": {
+    "n_types": 6,
+    "n_pca": 6,
+    "distance": 15.302995814646787,
+    "null_median": 22.07547901190395,
+    "obs_to_null_ratio": 0.6932124012527574,
+    "p_value": 0.0012998700129987,
+    "count_of_draws_at_or_below_the_observed": 12
+   },
+   "dtype_of_the_matrices_after_the_pca": "float32",
+   "identity_drawn_among_the_draws_of_the_seed": 12,
+   "in_the_stored_file": true,
+   "stored": {
+    "n_types": 6,
+    "n_pca": 6,
+    "distance": 15.303008707446196,
+    "null_median": 22.07547749532845,
+    "obs_to_null_ratio": 0.693213032908782,
+    "p_value": 0.0012998700129987,
+    "significant_001": true,
+    "count_of_draws_at_or_below_the_observed": 12
+   },
+   "relative_difference_distance": 8.425009523219246e-07,
+   "relative_difference_ratio": 9.112004457651504e-07,
+   "gate": {
+    "n_types": true,
+    "n_pca": true,
+    "distance": true,
+    "ratio": true
+   },
+   "passes_the_gate": true,
+   "recomputed_count_minus_stored_count": 0,
+   "counts": "equal"
+  },
+  {
+   "pair_id": "mouse_lung_vs_spleen",
+   "species": "mouse",
+   "tissue_a": "lung",
+   "tissue_b": "spleen",
+   "index_within_species": 1,
+   "seed": 43,
+   "shared_types": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "mature NK T cell",
+    "natural killer cell",
+    "plasma cell"
+   ],
+   "recomputed": {
+    "n_types": 6,
+    "n_pca": 5,
+    "distance": 15.785904564520349,
+    "null_median": 24.71091271190049,
+    "obs_to_null_ratio": 0.6388232093474249,
+    "p_value": 0.0081991800819918,
+    "count_of_draws_at_or_below_the_observed": 81
+   },
+   "dtype_of_the_matrices_after_the_pca": "float32",
+   "identity_drawn_among_the_draws_of_the_seed": 11,
+   "in_the_stored_file": true,
+   "stored": {
+    "n_types": 6,
+    "n_pca": 5,
+    "distance": 15.78592030963628,
+    "null_median": 24.71092891368198,
+    "obs_to_null_ratio": 0.6388234276735713,
+    "p_value": 0.009299070092990702,
+    "significant_001": true,
+    "count_of_draws_at_or_below_the_observed": 92
+   },
+   "relative_difference_distance": 9.974151409748733e-07,
+   "relative_difference_ratio": 3.4176289867614663e-07,
+   "gate": {
+    "n_types": true,
+    "n_pca": true,
+    "distance": true,
+    "ratio": true
+   },
+   "passes_the_gate": true,
+   "recomputed_count_minus_stored_count": -11,
+   "counts": "differ by the identity draws"
+  }
+ ],
+ "six_type_pairs": [
+  {
+   "pair_id": "human_adipose tissue_vs_bladder organ",
+   "species": "human",
+   "tissue_a": "adipose tissue",
+   "tissue_b": "bladder organ",
+   "shared_types": [
+    "CD8-positive, alpha-beta T cell",
+    "T cell",
+    "fibroblast",
+    "macrophage",
+    "monocyte",
+    "smooth muscle cell"
+   ],
+   "n_pca": 6,
+   "seed": 42,
+   "observed_distance": 16.612200917066954,
+   "orderings": 720,
+   "other_orderings_at_or_below_the_observed_distance": 6,
+   "of_them_within_1e-9_of_it": 0,
+   "m": 7,
+   "exact_p": 0.009722222222222222,
+   "smallest_distance_among_the_other_719": 15.875234115112324,
+   "smallest_other_distance_as_a_multiple_of_the_observed": 0.9556370160923416,
+   "median_of_the_720_distances": 34.95149855211339,
+   "rounding": {
+    "what": "float32 matrices: the distance of one ordering differs with the layout of the arrays in memory",
+    "distance_returned_by_the_call_of_the_control": 16.612200774840748,
+    "largest_relative_difference_of_a_distance_between_layouts": 8.561551033103323e-09,
+    "nearest_other_ordering_to_the_observed_distance_relative": 0.0007133779139310289,
+    "m_with_the_distance_returned_by_the_control_as_observed": 7,
+    "m_with_every_matrix_contiguous": 7,
+    "m_is_the_same_in_the_three_computations": true
+   },
+   "stored_p": 0.009299070092990702,
+   "stored_count_of_draws_at_or_below_the_observed": 92,
+   "draws_of_the_stored_seed_read_on_the_720_distances": {
+    "draws": 10000,
+    "identity_drawn": 12,
+    "other_draws_at_or_below_the_observed": 80,
+    "the_stored_count_is": "the other draws at or below, and the draws of the identity",
+    "count_of_the_call_of_the_control_in_this_run": 80,
+    "the_count_of_this_run_is": "the other draws at or below, without the draws of the identity",
+    "median_of_the_draws_minus_the_null_median_of_this_run": 0.0
+   },
+   "passes_under_rule_a": true,
+   "stored_p_below_0.01": true,
+   "stored_p_below_1_over_720": false
+  },
+  {
+   "pair_id": "human_adipose tissue_vs_endocrine gland",
+   "species": "human",
+   "tissue_a": "adipose tissue",
+   "tissue_b": "endocrine gland",
+   "shared_types": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "hematopoietic precursor cell",
+    "natural killer cell",
+    "smooth muscle cell"
+   ],
+   "n_pca": 7,
+   "seed": 44,
+   "observed_distance": 10.37732799228127,
+   "orderings": 720,
+   "other_orderings_at_or_below_the_observed_distance": 1,
+   "of_them_within_1e-9_of_it": 0,
+   "m": 2,
+   "exact_p": 0.002777777777777778,
+   "smallest_distance_among_the_other_719": 9.360312915124505,
+   "smallest_other_distance_as_a_multiple_of_the_observed": 0.901996440903359,
+   "median_of_the_720_distances": 29.525084607494172,
+   "rounding": {
+    "what": "float32 matrices: the distance of one ordering differs with the layout of the arrays in memory",
+    "distance_returned_by_the_call_of_the_control": 10.377327916465898,
+    "largest_relative_difference_of_a_distance_between_layouts": 7.305866386296448e-09,
+    "nearest_other_ordering_to_the_observed_distance_relative": 0.0879007943206517,
+    "m_with_the_distance_returned_by_the_control_as_observed": 2,
+    "m_with_every_matrix_contiguous": 2,
+    "m_is_the_same_in_the_three_computations": true
+   },
+   "stored_p": 0.001999800019998,
+   "stored_count_of_draws_at_or_below_the_observed": 19,
+   "draws_of_the_stored_seed_read_on_the_720_distances": {
+    "draws": 10000,
+    "identity_drawn": 19,
+    "other_draws_at_or_below_the_observed": 19,
+    "the_stored_count_is": "the other draws at or below, without the draws of the identity",
+    "count_of_the_call_of_the_control_in_this_run": 19,
+    "the_count_of_this_run_is": "the other draws at or below, without the draws of the identity",
+    "median_of_the_draws_minus_the_null_median_of_this_run": 0.0
+   },
+   "passes_under_rule_a": true,
+   "stored_p_below_0.01": true,
+   "stored_p_below_1_over_720": false
+  },
+  {
+   "pair_id": "human_adipose tissue_vs_exocrine gland",
+   "species": "human",
+   "tissue_a": "adipose tissue",
+   "tissue_b": "exocrine gland",
+   "shared_types": [
+    "B cell",
+    "CD8-positive, alpha-beta T cell",
+    "T cell",
+    "endothelial cell",
+    "fibroblast",
+    "macrophage"
+   ],
+   "n_pca": 7,
+   "seed": 45,
+   "observed_distance": 11.114440475208214,
+   "orderings": 720,
+   "other_orderings_at_or_below_the_observed_distance": 2,
+   "of_them_within_1e-9_of_it": 0,
+   "m": 3,
+   "exact_p": 0.004166666666666667,
+   "smallest_distance_among_the_other_719": 9.356957202435712,
+   "smallest_other_distance_as_a_multiple_of_the_observed": 0.8418738867968449,
+   "median_of_the_720_distances": 26.268137471550972,
+   "rounding": {
+    "what": "float32 matrices: the distance of one ordering differs with the layout of the arrays in memory",
+    "distance_returned_by_the_call_of_the_control": 11.114440667576295,
+    "largest_relative_difference_of_a_distance_between_layouts": 1.7307941052460843e-08,
+    "nearest_other_ordering_to_the_observed_distance_relative": 0.04962803071426326,
+    "m_with_the_distance_returned_by_the_control_as_observed": 3,
+    "m_with_every_matrix_contiguous": 3,
+    "m_is_the_same_in_the_three_computations": true
+   },
+   "stored_p": 0.0022997700229977,
+   "stored_count_of_draws_at_or_below_the_observed": 22,
+   "draws_of_the_stored_seed_read_on_the_720_distances": {
+    "draws": 10000,
+    "identity_drawn": 13,
+    "other_draws_at_or_below_the_observed": 22,
+    "the_stored_count_is": "the other draws at or below, without the draws of the identity",
+    "count_of_the_call_of_the_control_in_this_run": 35,
+    "the_count_of_this_run_is": "the other draws at or below, and the draws of the identity",
+    "median_of_the_draws_minus_the_null_median_of_this_run": 0.0
+   },
+   "passes_under_rule_a": true,
+   "stored_p_below_0.01": true,
+   "stored_p_below_1_over_720": false
+  },
+  {
+   "pair_id": "human_blood_vs_endocrine gland",
+   "species": "human",
+   "tissue_a": "blood",
+   "tissue_b": "endocrine gland",
+   "shared_types": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "hematopoietic precursor cell",
+    "natural killer cell",
+    "plasma cell"
+   ],
+   "n_pca": 7,
+   "seed": 49,
+   "observed_distance": 17.0604315088532,
+   "orderings": 720,
+   "other_orderings_at_or_below_the_observed_distance": 29,
+   "of_them_within_1e-9_of_it": 0,
+   "m": 30,
+   "exact_p": 0.041666666666666664,
+   "smallest_distance_among_the_other_719": 13.521091518273504,
+   "smallest_other_distance_as_a_multiple_of_the_observed": 0.7925410040922459,
+   "median_of_the_720_distances": 24.051485119903354,
+   "rounding": {
+    "what": "float32 matrices: the distance of one ordering differs with the layout of the arrays in memory",
+    "distance_returned_by_the_call_of_the_control": 17.06043099324165,
+    "largest_relative_difference_of_a_distance_between_layouts": 3.02226558356964e-08,
+    "nearest_other_ordering_to_the_observed_distance_relative": 0.011125466196253021,
+    "m_with_the_distance_returned_by_the_control_as_observed": 30,
+    "m_with_every_matrix_contiguous": 30,
+    "m_is_the_same_in_the_three_computations": true
+   },
+   "stored_p": 0.0410958904109589,
+   "stored_count_of_draws_at_or_below_the_observed": 410,
+   "draws_of_the_stored_seed_read_on_the_720_distances": {
+    "draws": 10000,
+    "identity_drawn": 13,
+    "other_draws_at_or_below_the_observed": 397,
+    "the_stored_count_is": "the other draws at or below, and the draws of the identity",
+    "count_of_the_call_of_the_control_in_this_run": 397,
+    "the_count_of_this_run_is": "the other draws at or below, without the draws of the identity",
+    "median_of_the_draws_minus_the_null_median_of_this_run": 0.0
+   },
+   "passes_under_rule_a": false,
+   "stored_p_below_0.01": false,
+   "stored_p_below_1_over_720": false
+  },
+  {
+   "pair_id": "human_blood_vs_liver",
+   "species": "human",
+   "tissue_a": "blood",
+   "tissue_b": "liver",
+   "shared_types": [
+    "intermediate monocyte",
+    "mature NK T cell",
+    "monocyte",
+    "natural killer cell",
+    "non-classical monocyte",
+    "plasma cell"
+   ],
+   "n_pca": 6,
+   "seed": 50,
+   "observed_distance": 7.305929502768231,
+   "orderings": 720,
+   "other_orderings_at_or_below_the_observed_distance": 2,
+   "of_them_within_1e-9_of_it": 0,
+   "m": 3,
+   "exact_p": 0.004166666666666667,
+   "smallest_distance_among_the_other_719": 6.82658074048916,
+   "smallest_other_distance_as_a_multiple_of_the_observed": 0.9343890791585868,
+   "median_of_the_720_distances": 35.39903340653919,
+   "rounding": {
+    "what": "float32 matrices: the distance of one ordering differs with the layout of the arrays in memory",
+    "distance_returned_by_the_call_of_the_control": 7.305929207969692,
+    "largest_relative_difference_of_a_distance_between_layouts": 4.035058636219305e-08,
+    "nearest_other_ordering_to_the_observed_distance_relative": 0.028080840653335545,
+    "m_with_the_distance_returned_by_the_control_as_observed": 3,
+    "m_with_every_matrix_contiguous": 3,
+    "m_is_the_same_in_the_three_computations": true
+   },
+   "stored_p": 0.0046995300469953,
+   "stored_count_of_draws_at_or_below_the_observed": 46,
+   "draws_of_the_stored_seed_read_on_the_720_distances": {
+    "draws": 10000,
+    "identity_drawn": 15,
+    "other_draws_at_or_below_the_observed": 31,
+    "the_stored_count_is": "the other draws at or below, and the draws of the identity",
+    "count_of_the_call_of_the_control_in_this_run": 31,
+    "the_count_of_this_run_is": "the other draws at or below, without the draws of the identity",
+    "median_of_the_draws_minus_the_null_median_of_this_run": 0.0
+   },
+   "passes_under_rule_a": true,
+   "stored_p_below_0.01": true,
+   "stored_p_below_1_over_720": false
+  },
+  {
+   "pair_id": "human_blood_vs_lung",
+   "species": "human",
+   "tissue_a": "blood",
+   "tissue_b": "lung",
+   "shared_types": [
+    "CD8-positive, alpha-beta T cell",
+    "classical monocyte",
+    "intermediate monocyte",
+    "mature NK T cell",
+    "natural killer cell",
+    "non-classical monocyte"
+   ],
+   "n_pca": 6,
+   "seed": 51,
+   "observed_distance": 13.696604691848789,
+   "orderings": 720,
+   "other_orderings_at_or_below_the_observed_distance": 57,
+   "of_them_within_1e-9_of_it": 0,
+   "m": 58,
+   "exact_p": 0.08055555555555556,
+   "smallest_distance_among_the_other_719": 8.940952989980621,
+   "smallest_other_distance_as_a_multiple_of_the_observed": 0.6527860875842915,
+   "median_of_the_720_distances": 36.15573387562098,
+   "rounding": {
+    "what": "float32 matrices: the distance of one ordering differs with the layout of the arrays in memory",
+    "distance_returned_by_the_call_of_the_control": 13.696604980423013,
+    "largest_relative_difference_of_a_distance_between_layouts": 2.1069033571792707e-08,
+    "nearest_other_ordering_to_the_observed_distance_relative": 0.002582064596185567,
+    "m_with_the_distance_returned_by_the_control_as_observed": 58,
+    "m_with_every_matrix_contiguous": 58,
+    "m_is_the_same_in_the_three_computations": true
+   },
+   "stored_p": 0.0736926307369263,
+   "stored_count_of_draws_at_or_below_the_observed": 736,
+   "draws_of_the_stored_seed_read_on_the_720_distances": {
+    "draws": 10000,
+    "identity_drawn": 9,
+    "other_draws_at_or_below_the_observed": 727,
+    "the_stored_count_is": "the other draws at or below, and the draws of the identity",
+    "count_of_the_call_of_the_control_in_this_run": 736,
+    "the_count_of_this_run_is": "the other draws at or below, and the draws of the identity",
+    "median_of_the_draws_minus_the_null_median_of_this_run": 0.0
+   },
+   "passes_under_rule_a": false,
+   "stored_p_below_0.01": false,
+   "stored_p_below_1_over_720": false
+  },
+  {
+   "pair_id": "human_bone marrow_vs_liver",
+   "species": "human",
+   "tissue_a": "bone marrow",
+   "tissue_b": "liver",
+   "shared_types": [
+    "intermediate monocyte",
+    "monocyte",
+    "myeloid dendritic cell",
+    "natural killer cell",
+    "non-classical monocyte",
+    "plasma cell"
+   ],
+   "n_pca": 8,
+   "seed": 54,
+   "observed_distance": 12.756185269073821,
+   "orderings": 720,
+   "other_orderings_at_or_below_the_observed_distance": 8,
+   "of_them_within_1e-9_of_it": 0,
+   "m": 9,
+   "exact_p": 0.0125,
+   "smallest_distance_among_the_other_719": 9.081623683533872,
+   "smallest_other_distance_as_a_multiple_of_the_observed": 0.7119388353155562,
+   "median_of_the_720_distances": 27.58026791227862,
+   "rounding": {
+    "what": "float32 matrices: the distance of one ordering differs with the layout of the arrays in memory",
+    "distance_returned_by_the_call_of_the_control": 12.75618545717696,
+    "largest_relative_difference_of_a_distance_between_layouts": 1.4746033742142797e-08,
+    "nearest_other_ordering_to_the_observed_distance_relative": 0.007009799545337499,
+    "m_with_the_distance_returned_by_the_control_as_observed": 9,
+    "m_with_every_matrix_contiguous": 9,
+    "m_is_the_same_in_the_three_computations": true
+   },
+   "stored_p": 0.011398860113988602,
+   "stored_count_of_draws_at_or_below_the_observed": 113,
+   "draws_of_the_stored_seed_read_on_the_720_distances": {
+    "draws": 10000,
+    "identity_drawn": 8,
+    "other_draws_at_or_below_the_observed": 113,
+    "the_stored_count_is": "the other draws at or below, without the draws of the identity",
+    "count_of_the_call_of_the_control_in_this_run": 121,
+    "the_count_of_this_run_is": "the other draws at or below, and the draws of the identity",
+    "median_of_the_draws_minus_the_null_median_of_this_run": 0.0
+   },
+   "passes_under_rule_a": false,
+   "stored_p_below_0.01": false,
+   "stored_p_below_1_over_720": false
+  },
+  {
+   "pair_id": "human_endocrine gland_vs_spleen",
+   "species": "human",
+   "tissue_a": "endocrine gland",
+   "tissue_b": "spleen",
+   "shared_types": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "hematopoietic precursor cell",
+    "natural killer cell",
+    "plasma cell"
+   ],
+   "n_pca": 6,
+   "seed": 57,
+   "observed_distance": 17.458830023064216,
+   "orderings": 720,
+   "other_orderings_at_or_below_the_observed_distance": 0,
+   "of_them_within_1e-9_of_it": 0,
+   "m": 1,
+   "exact_p": 0.001388888888888889,
+   "smallest_distance_among_the_other_719": 17.66585722042176,
+   "smallest_other_distance_as_a_multiple_of_the_observed": 1.0118580223923395,
+   "median_of_the_720_distances": 33.172222900736514,
+   "rounding": {
+    "what": "float32 matrices: the distance of one ordering differs with the layout of the arrays in memory",
+    "distance_returned_by_the_call_of_the_control": 17.45882940630102,
+    "largest_relative_difference_of_a_distance_between_layouts": 3.5326719738251294e-08,
+    "nearest_other_ordering_to_the_observed_distance_relative": 0.011858022392339448,
+    "m_with_the_distance_returned_by_the_control_as_observed": 1,
+    "m_with_every_matrix_contiguous": 1,
+    "m_is_the_same_in_the_three_computations": true
+   },
+   "stored_p": 9.999000099990002e-05,
+   "stored_count_of_draws_at_or_below_the_observed": 0,
+   "draws_of_the_stored_seed_read_on_the_720_distances": {
+    "draws": 10000,
+    "identity_drawn": 20,
+    "other_draws_at_or_below_the_observed": 0,
+    "the_stored_count_is": "the other draws at or below, without the draws of the identity",
+    "count_of_the_call_of_the_control_in_this_run": 0,
+    "the_count_of_this_run_is": "the other draws at or below, without the draws of the identity",
+    "median_of_the_draws_minus_the_null_median_of_this_run": 0.0
+   },
+   "passes_under_rule_a": true,
+   "stored_p_below_0.01": true,
+   "stored_p_below_1_over_720": true
+  },
+  {
+   "pair_id": "human_exocrine gland_vs_spleen",
+   "species": "human",
+   "tissue_a": "exocrine gland",
+   "tissue_b": "spleen",
+   "shared_types": [
+    "B cell",
+    "CD8-positive, alpha-beta T cell",
+    "T cell",
+    "endothelial cell",
+    "macrophage",
+    "plasma cell"
+   ],
+   "n_pca": 8,
+   "seed": 58,
+   "observed_distance": 16.31645501356471,
+   "orderings": 720,
+   "other_orderings_at_or_below_the_observed_distance": 115,
+   "of_them_within_1e-9_of_it": 0,
+   "m": 116,
+   "exact_p": 0.16111111111111112,
+   "smallest_distance_among_the_other_719": 10.547871097346244,
+   "smallest_other_distance_as_a_multiple_of_the_observed": 0.646456052407049,
+   "median_of_the_720_distances": 20.552698695315257,
+   "rounding": {
+    "what": "float32 matrices: the distance of one ordering differs with the layout of the arrays in memory",
+    "distance_returned_by_the_call_of_the_control": 16.316455388434225,
+    "largest_relative_difference_of_a_distance_between_layouts": 2.2974936324929202e-08,
+    "nearest_other_ordering_to_the_observed_distance_relative": 0.00037069862246441344,
+    "m_with_the_distance_returned_by_the_control_as_observed": 116,
+    "m_with_every_matrix_contiguous": 116,
+    "m_is_the_same_in_the_three_computations": true
+   },
+   "stored_p": 0.16318368163183683,
+   "stored_count_of_draws_at_or_below_the_observed": 1631,
+   "draws_of_the_stored_seed_read_on_the_720_distances": {
+    "draws": 10000,
+    "identity_drawn": 14,
+    "other_draws_at_or_below_the_observed": 1617,
+    "the_stored_count_is": "the other draws at or below, and the draws of the identity",
+    "count_of_the_call_of_the_control_in_this_run": 1631,
+    "the_count_of_this_run_is": "the other draws at or below, and the draws of the identity",
+    "median_of_the_draws_minus_the_null_median_of_this_run": 0.0
+   },
+   "passes_under_rule_a": false,
+   "stored_p_below_0.01": false,
+   "stored_p_below_1_over_720": false
+  },
+  {
+   "pair_id": "mouse_adipose tissue_vs_spleen",
+   "species": "mouse",
+   "tissue_a": "adipose tissue",
+   "tissue_b": "spleen",
+   "shared_types": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "T cell",
+    "macrophage",
+    "natural killer cell"
+   ],
+   "n_pca": 6,
+   "seed": 42,
+   "observed_distance": 15.302995371398382,
+   "orderings": 720,
+   "other_orderings_at_or_below_the_observed_distance": 0,
+   "of_them_within_1e-9_of_it": 0,
+   "m": 1,
+   "exact_p": 0.001388888888888889,
+   "smallest_distance_among_the_other_719": 15.568600005695886,
+   "smallest_other_distance_as_a_multiple_of_the_observed": 1.017356382057981,
+   "median_of_the_720_distances": 22.08181260226336,
+   "rounding": {
+    "what": "float32 matrices: the distance of one ordering differs with the layout of the arrays in memory",
+    "distance_returned_by_the_call_of_the_control": 15.302995814646787,
+    "largest_relative_difference_of_a_distance_between_layouts": 2.8964813380219208e-08,
+    "nearest_other_ordering_to_the_observed_distance_relative": 0.017356382057980985,
+    "m_with_the_distance_returned_by_the_control_as_observed": 1,
+    "m_with_every_matrix_contiguous": 1,
+    "m_is_the_same_in_the_three_computations": true
+   },
+   "stored_p": 0.0012998700129987,
+   "stored_count_of_draws_at_or_below_the_observed": 12,
+   "draws_of_the_stored_seed_read_on_the_720_distances": {
+    "draws": 10000,
+    "identity_drawn": 12,
+    "other_draws_at_or_below_the_observed": 0,
+    "the_stored_count_is": "the other draws at or below, and the draws of the identity",
+    "count_of_the_call_of_the_control_in_this_run": 12,
+    "the_count_of_this_run_is": "the other draws at or below, and the draws of the identity",
+    "median_of_the_draws_minus_the_null_median_of_this_run": 0.0
+   },
+   "passes_under_rule_a": true,
+   "stored_p_below_0.01": true,
+   "stored_p_below_1_over_720": true
+  },
+  {
+   "pair_id": "mouse_lung_vs_spleen",
+   "species": "mouse",
+   "tissue_a": "lung",
+   "tissue_b": "spleen",
+   "shared_types": [
+    "B cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "mature NK T cell",
+    "natural killer cell",
+    "plasma cell"
+   ],
+   "n_pca": 5,
+   "seed": 43,
+   "observed_distance": 15.785904580561658,
+   "orderings": 720,
+   "other_orderings_at_or_below_the_observed_distance": 6,
+   "of_them_within_1e-9_of_it": 0,
+   "m": 7,
+   "exact_p": 0.009722222222222222,
+   "smallest_distance_among_the_other_719": 13.733293717667495,
+   "smallest_other_distance_as_a_multiple_of_the_observed": 0.869971920049378,
+   "median_of_the_720_distances": 24.689949976013864,
+   "rounding": {
+    "what": "float32 matrices: the distance of one ordering differs with the layout of the arrays in memory",
+    "distance_returned_by_the_call_of_the_control": 15.785904564520349,
+    "largest_relative_difference_of_a_distance_between_layouts": 1.0161792530750622e-09,
+    "nearest_other_ordering_to_the_observed_distance_relative": 0.007314460147381641,
+    "m_with_the_distance_returned_by_the_control_as_observed": 7,
+    "m_with_every_matrix_contiguous": 7,
+    "m_is_the_same_in_the_three_computations": true
+   },
+   "stored_p": 0.009299070092990702,
+   "stored_count_of_draws_at_or_below_the_observed": 92,
+   "draws_of_the_stored_seed_read_on_the_720_distances": {
+    "draws": 10000,
+    "identity_drawn": 11,
+    "other_draws_at_or_below_the_observed": 81,
+    "the_stored_count_is": "the other draws at or below, and the draws of the identity",
+    "count_of_the_call_of_the_control_in_this_run": 81,
+    "the_count_of_this_run_is": "the other draws at or below, without the draws of the identity",
+    "median_of_the_draws_minus_the_null_median_of_this_run": 0.0
+   },
+   "passes_under_rule_a": true,
+   "stored_p_below_0.01": true,
+   "stored_p_below_1_over_720": false
+  }
+ ],
+ "six_type_pairs_summary": {
+  "pairs": 11,
+  "m": [
+   7,
+   2,
+   3,
+   30,
+   3,
+   58,
+   9,
+   1,
+   116,
+   1,
+   7
+  ],
+  "m_is_the_same_in_the_three_computations_for_every_pair": true,
+  "largest_relative_difference_of_a_distance_between_layouts": 4.035058636219305e-08,
+  "smallest_relative_gap_between_the_observed_distance_and_another_ordering": 0.00037069862246441344,
+  "pairs_with_an_ordering_within_1e-9": 0,
+  "stored_counts_explained_by_the_720_distances": 11,
+  "stored_counts_with_the_draws_of_the_identity": 7,
+  "stored_counts_without_the_draws_of_the_identity": 4,
+  "pairs_with_a_stored_p_below_1_over_720": [
+   "human_endocrine gland_vs_spleen",
+   "mouse_adipose tissue_vs_spleen"
+  ]
+ },
+ "reading_rule_a": {
+  "alpha": 0.01,
+  "pairs": 24,
+  "six_type_pairs": 11,
+  "pairs_with_more_than_six_types": 13,
+  "pairs_that_pass": 20,
+  "six_type_pairs_that_pass": 7,
+  "pairs_with_more_than_six_types_that_pass": 13,
+  "pairs_with_a_stored_p_below_0.01": 20,
+  "pairs_whose_verdict_differs_from_the_stored_one": [],
+  "exact_p_smallest": 0.001388888888888889,
+  "exact_p_largest": 0.16111111111111112,
+  "verdicts": [
+   {
+    "pair_id": "human_adipose tissue_vs_bladder organ",
+    "n_types": 6,
+    "p_used": 0.009722222222222222,
+    "which_p": "exact, m/720",
+    "passes": true,
+    "stored_p_below_0.01": true
+   },
+   {
+    "pair_id": "human_adipose tissue_vs_blood",
+    "n_types": 8,
+    "p_used": 9.999000099990002e-05,
+    "which_p": "stored, 10,000 random relabelings",
+    "passes": true,
+    "stored_p_below_0.01": true
+   },
+   {
+    "pair_id": "human_adipose tissue_vs_endocrine gland",
+    "n_types": 6,
+    "p_used": 0.002777777777777778,
+    "which_p": "exact, m/720",
+    "passes": true,
+    "stored_p_below_0.01": true
+   },
+   {
+    "pair_id": "human_adipose tissue_vs_exocrine gland",
+    "n_types": 6,
+    "p_used": 0.004166666666666667,
+    "which_p": "exact, m/720",
+    "passes": true,
+    "stored_p_below_0.01": true
+   },
+   {
+    "pair_id": "human_adipose tissue_vs_lymph node",
+    "n_types": 8,
+    "p_used": 0.0004999500049995,
+    "which_p": "stored, 10,000 random relabelings",
+    "passes": true,
+    "stored_p_below_0.01": true
+   },
+   {
+    "pair_id": "human_adipose tissue_vs_spleen",
+    "n_types": 11,
+    "p_used": 9.999000099990002e-05,
+    "which_p": "stored, 10,000 random relabelings",
+    "passes": true,
+    "stored_p_below_0.01": true
+   },
+   {
+    "pair_id": "human_blood_vs_bone marrow",
+    "n_types": 9,
+    "p_used": 9.999000099990002e-05,
+    "which_p": "stored, 10,000 random relabelings",
+    "passes": true,
+    "stored_p_below_0.01": true
+   },
+   {
+    "pair_id": "human_blood_vs_endocrine gland",
+    "n_types": 6,
+    "p_used": 0.041666666666666664,
+    "which_p": "exact, m/720",
+    "passes": false,
+    "stored_p_below_0.01": false
+   },
+   {
+    "pair_id": "human_blood_vs_liver",
+    "n_types": 6,
+    "p_used": 0.004166666666666667,
+    "which_p": "exact, m/720",
+    "passes": true,
+    "stored_p_below_0.01": true
+   },
+   {
+    "pair_id": "human_blood_vs_lung",
+    "n_types": 6,
+    "p_used": 0.08055555555555556,
+    "which_p": "exact, m/720",
+    "passes": false,
+    "stored_p_below_0.01": false
+   },
+   {
+    "pair_id": "human_blood_vs_lymph node",
+    "n_types": 10,
+    "p_used": 0.00029997000299970003,
+    "which_p": "stored, 10,000 random relabelings",
+    "passes": true,
+    "stored_p_below_0.01": true
+   },
+   {
+    "pair_id": "human_blood_vs_spleen",
+    "n_types": 12,
+    "p_used": 9.999000099990002e-05,
+    "which_p": "stored, 10,000 random relabelings",
+    "passes": true,
+    "stored_p_below_0.01": true
+   },
+   {
+    "pair_id": "human_bone marrow_vs_liver",
+    "n_types": 6,
+    "p_used": 0.0125,
+    "which_p": "exact, m/720",
+    "passes": false,
+    "stored_p_below_0.01": false
+   },
+   {
+    "pair_id": "human_bone marrow_vs_lymph node",
+    "n_types": 7,
+    "p_used": 0.0028997100289971,
+    "which_p": "stored, 10,000 random relabelings",
+    "passes": true,
+    "stored_p_below_0.01": true
+   },
+   {
+    "pair_id": "human_bone marrow_vs_spleen",
+    "n_types": 8,
+    "p_used": 0.00029997000299970003,
+    "which_p": "stored, 10,000 random relabelings",
+    "passes": true,
+    "stored_p_below_0.01": true
+   },
+   {
+    "pair_id": "human_endocrine gland_vs_spleen",
+    "n_types": 6,
+    "p_used": 0.001388888888888889,
+    "which_p": "exact, m/720",
+    "passes": true,
+    "stored_p_below_0.01": true
+   },
+   {
+    "pair_id": "human_exocrine gland_vs_spleen",
+    "n_types": 6,
+    "p_used": 0.16111111111111112,
+    "which_p": "exact, m/720",
+    "passes": false,
+    "stored_p_below_0.01": false
+   },
+   {
+    "pair_id": "human_liver_vs_lymph node",
+    "n_types": 8,
+    "p_used": 0.007499250074992501,
+    "which_p": "stored, 10,000 random relabelings",
+    "passes": true,
+    "stored_p_below_0.01": true
+   },
+   {
+    "pair_id": "human_liver_vs_spleen",
+    "n_types": 8,
+    "p_used": 9.999000099990002e-05,
+    "which_p": "stored, 10,000 random relabelings",
+    "passes": true,
+    "stored_p_below_0.01": true
+   },
+   {
+    "pair_id": "human_lung_vs_lymph node",
+    "n_types": 7,
+    "p_used": 0.0013998600139986002,
+    "which_p": "stored, 10,000 random relabelings",
+    "passes": true,
+    "stored_p_below_0.01": true
+   },
+   {
+    "pair_id": "human_lung_vs_spleen",
+    "n_types": 7,
+    "p_used": 0.00019998000199980003,
+    "which_p": "stored, 10,000 random relabelings",
+    "passes": true,
+    "stored_p_below_0.01": true
+   },
+   {
+    "pair_id": "human_lymph node_vs_spleen",
+    "n_types": 12,
+    "p_used": 9.999000099990002e-05,
+    "which_p": "stored, 10,000 random relabelings",
+    "passes": true,
+    "stored_p_below_0.01": true
+   },
+   {
+    "pair_id": "mouse_adipose tissue_vs_spleen",
+    "n_types": 6,
+    "p_used": 0.001388888888888889,
+    "which_p": "exact, m/720",
+    "passes": true,
+    "stored_p_below_0.01": true
+   },
+   {
+    "pair_id": "mouse_lung_vs_spleen",
+    "n_types": 6,
+    "p_used": 0.009722222222222222,
+    "which_p": "exact, m/720",
+    "passes": true,
+    "stored_p_below_0.01": true
+   }
+  ],
+  "the_count_is_that_of_the_stored_p_values": true
+ },
+ "not_changed": "reading rules (b), (c) and (d): entry T18 stays outside the inferential family; the stored ratios, their mean and the count of pairs at or below the cross-species value are not replaced; no stored result file of the control is changed",
+ "environment": {
+  "python": "3.12.13",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "numpy": "2.4.3",
+  "scipy": "1.17.1",
+  "scikit-learn": "1.8.0",
+  "pandas": "2.3.3",
+  "anndata": "0.12.10",
+  "h5py": "3.16.0"
+ },
+ "wall_time_sec": 17.7
+}

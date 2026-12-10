@@ -2,7 +2,7 @@
 
 Paper PONE-D-26-42571, major revision. Engineer brief 10A, fourth pass: the accepted cuts, the tissue-pair control described, and exact p-values for its six-type pairs. 2026-12-10. Assembled by `analysis/redteam/revision/brief10a_pass4_results.py` from the records of the build; the numbers are read, not typed, and what the brief expects is read from the brief (sha256 `35828e7387dabbc5a3d2ac1a945e86ea89cc62fdea5d4fc496d6f4dd646d90ee`). The third build is the state of commit `7f52190`; the pass started on the tip `04b9a52`.
 
-Nothing became canonical. No submitted or deposited file, pin, check or canonical builder was changed, no package was installed, no window application was started, nothing was sent over the network, and no number of the closed inventory changed. Parts 1 to 7 ran no analysis. **No stop point of the brief was reached in Parts 1 to 7**; one reading of stop point 7 is put to the adviser in section 6. Part 8 had not been run when this file was assembled. When this file was assembled, 44 tracked files differed from the start of the pass: none outside `analysis/redteam/revision/` and `docs/submission/plosone/revision/`, and under `figures/` only the 5 that Part 5 names (`out/S2_Fig.pdf`, `out/S2_Fig.png`, `out/check_report.json`, `out/text_audit.json`, `src/negative_control_figure.py`).
+Nothing became canonical. No submitted or deposited file, pin, check or canonical builder was changed, no package was installed, no window application was started, nothing was sent over the network, and no number of the closed inventory changed. Parts 1 to 7 ran no analysis. **No stop point of the brief was reached in Parts 1 to 7**; one reading of stop point 7 is put to the adviser in section 6. Part 8 (RV27) ran one analysis, under its own plan block, which was committed first: the gate passes for all 24 pairs, the 11 six-type pairs were enumerated, and 20 of 24 pairs pass under rule (a). Stop point 8 was not reached, and no text, table or figure was changed for the result. When this file was assembled, 51 tracked files differed from the start of the pass: none outside `analysis/redteam/revision/` and `docs/submission/plosone/revision/`, and under `figures/` only the 5 that Part 5 names (`out/S2_Fig.pdf`, `out/S2_Fig.png`, `out/check_report.json`, `out/text_audit.json`, `src/negative_control_figure.py`).
 
 ## 1. The three texts: entries applied, and the lines that differ from the third build
 
@@ -238,7 +238,83 @@ The checklist of stale values, run once more over the texts and tables of this b
 
 ## 10. Part 8: RV27, exact p-values for the six-type pairs of the tissue-pair control
 
-Part 8 had not been run when this file was assembled. It is run last, after Part 7 is committed, under a plan block of its own, and this section is written then.
+**The plan first.** The block RV27 of the brief was appended to `PLAN.md` word for word (the 37 lines between the fences of the brief, compared here again), under the line "2026-12-10. Brief 10A, fourth pass, Part 8. Reading rules written by the adviser before any exact p-value of these pairs was computed.", and committed alone as `1575f42` (`Revision plan: RV27 reading rules`), after the commit of Part 7 (`5005ac3`) and before the script existed: the tree of that commit holds no file of RV27.
+
+**The inputs and the loader (step 2).** The two files of the cells of the primary analysis as Gate 1 rebuilt them. Both already hold the form the input of the control had, so nothing was normalized. They were read by two tracked loaders of this revision: obs by `rv14_layer2_primary_sensitivity.read_obs`; X by `brief5_common.backed_rows`. The matrix was inspected by `brief5_common.h5ad_matrix_check`.
+
+| | human | mouse |
+|---|---|---|
+| file | `data/redteam_gate1/ts_primary_cells.h5ad` | `data/redteam_gate1/tms/tms_primary_cells.h5ad` |
+| bytes; sha256 | 1,456,907,736; `34fb20954e61aa2ea6c7c4a5516ad4e22ee9bc7d67ff4dbd9cfe0937eaaf0606` | 926,416,098; `8ed7e4867cd852758cdfa8616115b6a7c04392c9019ff831faad6941b900a33c` |
+| X | csr_matrix, float32, 62,708 x 16,959, 181,374,973 stored values | csr_matrix, float32, 59,745 x 16,959, 115,188,340 stored values |
+| counts or normalized values | normalized, not counts: share of whole numbers among the stored values 1.7e-08, largest value 9.080 | normalized, not counts: share of whole numbers among the stored values 2.6e-08, largest value 8.835 |
+| sum of expm1 over a row, all rows | 9999.9964 to 10000.0034 | 9999.9971 to 10000.0027 |
+| other matrices | layers none; raw: False; uns: log1p | layers none; raw: False; uns: log1p |
+| genes | 16,959 (first: ENSG00000000003); the columns of `output/phase2/scaled_35types/centroids_human_35.csv`, in their order: True | 16,959 (first: ENSG00000000003); the columns of `output/phase2/scaled_35types/centroids_mouse_35.csv`, in their order: True |
+| columns of obs | `assay`, `cell_type`, `cell_type_ontology_term_id`, `dataset_id`, `disease`, `donor_id`, `is_primary_data`, `sex`, `soma_joinid`, `tissue`, `tissue_general` | `assay`, `cell_type`, `cell_type_ontology_term_id`, `dataset_id`, `disease`, `donor_id`, `is_primary_data`, `sex`, `soma_joinid`, `tissue`, `tissue_general` |
+| cells | 62,708 (the RV4 record: 62,708) | 59,745 (the RV4 record: 59,745) |
+| types; cells of a type | 35, those of the tracked centroids: True; 571 to 2,000 cells | 35, those of the tracked centroids: True; 516 to 2,000 cells |
+| tissues (`tissue_general`); of them with a type of at least 50 cells | 30; 27 | 17; 16 |
+| means of the 35 types against the tracked centroids | largest absolute difference 2.4e-07 | largest absolute difference 2.4e-07 |
+| has the form of the input of the control | True (8 checks of 8) | True (8 checks of 8) |
+
+The brief names 62,708 human and 59,745 mouse cells, 16,959 shared orthologs, 35 types and at most 2,000 cells per type, with `tissue_general` and `cell_type`: **the two files are that: True.**
+
+**The gate (step 4), as the plan block fixes it.** The rule of the control, run on these cells by its own functions (`compute_tissue_centroids`, `enumerate_tissue_pairs`, `_pca_and_procrustes`, `_procrustes_distance_silent`; its `main` was not run), returns 24 pairs, and `analysis/expanded_negative_controls/within_species_pairs.csv` stores 24: the same pairs, none more and none fewer, in the same order. Every pair has the stored number of types and of components. The largest relative difference of a recomputed distance from the stored one is 1.63e-06 (allowed 1e-05), and of a recomputed ratio, with the stored seed of each pair, 1.78e-06 (allowed 0.0001). **The gate passes for 24 of 24 pairs.**
+
+| pair | types, stored / recomputed | components, stored / recomputed | distance, stored | distance, recomputed | relative difference | ratio, stored | ratio, recomputed | relative difference | gate |
+|---|---|---|---|---|---|---|---|---|---|
+| human: adipose tissue / bladder organ | 6 / 6 | 6 / 6 | 16.612219 | 16.612201 | 1.09e-06 | 0.475851 | 0.475851 | 1.36e-06 | passes |
+| human: adipose tissue / blood | 8 / 8 | 9 / 9 | 15.070680 | 15.070686 | 3.98e-07 | 0.377586 | 0.377586 | 1.02e-06 | passes |
+| human: adipose tissue / endocrine gland | 6 / 6 | 7 / 7 | 10.377330 | 10.377328 | 2.41e-07 | 0.352429 | 0.352429 | 4.00e-07 | passes |
+| human: adipose tissue / exocrine gland | 6 / 6 | 7 / 7 | 11.114436 | 11.114441 | 4.32e-07 | 0.423192 | 0.423192 | 7.45e-07 | passes |
+| human: adipose tissue / lymph node | 8 / 8 | 8 / 8 | 17.077873 | 17.077845 | 1.63e-06 | 0.488372 | 0.488372 | 1.32e-06 | passes |
+| human: adipose tissue / spleen | 11 / 11 | 12 / 12 | 20.666946 | 20.666947 | 6.87e-08 | 0.426237 | 0.426237 | 1.85e-07 | passes |
+| human: blood / bone marrow | 9 / 9 | 9 / 9 | 24.037216 | 24.037210 | 2.42e-07 | 0.516200 | 0.516200 | 1.27e-07 | passes |
+| human: blood / endocrine gland | 6 / 6 | 7 / 7 | 17.060447 | 17.060431 | 9.59e-07 | 0.710225 | 0.710225 | 2.22e-07 | passes |
+| human: blood / liver | 6 / 6 | 6 / 6 | 7.305926 | 7.305929 | 3.82e-07 | 0.206291 | 0.206291 | 2.87e-07 | passes |
+| human: blood / lung | 6 / 6 | 6 / 6 | 13.696599 | 13.696605 | 4.70e-07 | 0.378489 | 0.378489 | 3.56e-07 | passes |
+| human: blood / lymph node | 10 / 10 | 9 / 9 | 25.964646 | 25.964651 | 1.87e-07 | 0.538156 | 0.538156 | 3.77e-07 | passes |
+| human: blood / spleen | 12 / 12 | 10 / 10 | 15.542770 | 15.542757 | 8.38e-07 | 0.268630 | 0.268630 | 3.61e-07 | passes |
+| human: bone marrow / liver | 6 / 6 | 8 / 8 | 12.756193 | 12.756185 | 6.06e-07 | 0.461903 | 0.461903 | 1.80e-07 | passes |
+| human: bone marrow / lymph node | 7 / 7 | 9 / 9 | 13.698221 | 13.698226 | 3.67e-07 | 0.452135 | 0.452135 | 1.01e-06 | passes |
+| human: bone marrow / spleen | 8 / 8 | 8 / 8 | 20.122305 | 20.122287 | 9.19e-07 | 0.519909 | 0.519908 | 9.23e-07 | passes |
+| human: endocrine gland / spleen | 6 / 6 | 6 / 6 | 17.458808 | 17.458829 | 1.25e-06 | 0.525741 | 0.525742 | 1.15e-06 | passes |
+| human: exocrine gland / spleen | 6 / 6 | 8 / 8 | 16.316451 | 16.316455 | 2.46e-07 | 0.797291 | 0.797291 | 7.68e-07 | passes |
+| human: liver / lymph node | 8 / 8 | 9 / 9 | 22.770199 | 22.770209 | 4.22e-07 | 0.651176 | 0.651176 | 5.78e-07 | passes |
+| human: liver / spleen | 8 / 8 | 8 / 8 | 10.467572 | 10.467568 | 4.24e-07 | 0.274402 | 0.274402 | 8.27e-07 | passes |
+| human: lung / lymph node | 7 / 7 | 7 / 7 | 11.190846 | 11.190851 | 4.87e-07 | 0.307818 | 0.307818 | 4.84e-07 | passes |
+| human: lung / spleen | 7 / 7 | 7 / 7 | 9.600216 | 9.600209 | 7.08e-07 | 0.265401 | 0.265401 | 1.78e-06 | passes |
+| human: lymph node / spleen | 12 / 12 | 10 / 10 | 21.501214 | 21.501213 | 1.35e-08 | 0.428394 | 0.428394 | 9.53e-08 | passes |
+| mouse: adipose tissue / spleen | 6 / 6 | 6 / 6 | 15.303009 | 15.302996 | 8.43e-07 | 0.693213 | 0.693212 | 9.11e-07 | passes |
+| mouse: lung / spleen | 6 / 6 | 5 / 5 | 15.785920 | 15.785905 | 9.97e-07 | 0.638823 | 0.638823 | 3.42e-07 | passes |
+
+The names of the shared types of each pair, which no file held, are stored in `rv27_tissue_pair_exact_p.json` (`pairs[*].shared_types`; 24 pairs, 6 to 12 names each).
+
+**The test (step 5), as the plan block fixes it**, for the 11 pairs with six types: the distance for all 720 orderings of the rows of the second matrix, after the PCA of the pair; m is 1, for the identity, plus the number of the other 719 orderings at or below the observed distance times (1 + 1e-9); the exact p-value is m/720.
+
+| pair | shared types | m | exact p | smallest distance among the other 719, as a multiple of the observed | stored p | stored count of draws at or below the observed | passes under rule (a) |
+|---|---|---|---|---|---|---|---|
+| human: adipose tissue / bladder organ | CD8-positive, alpha-beta T cell; T cell; fibroblast; macrophage; monocyte; smooth muscle cell | 7 | 7/720 = 0.00972 | 0.9556 | 0.009299 | 92 of 10,000 | yes |
+| human: adipose tissue / endocrine gland | B cell; CD4-positive, alpha-beta T cell; CD8-positive, alpha-beta T cell; hematopoietic precursor cell; natural killer cell; smooth muscle cell | 2 | 2/720 = 0.00278 | 0.9020 | 0.002000 | 19 of 10,000 | yes |
+| human: adipose tissue / exocrine gland | B cell; CD8-positive, alpha-beta T cell; T cell; endothelial cell; fibroblast; macrophage | 3 | 3/720 = 0.00417 | 0.8419 | 0.002300 | 22 of 10,000 | yes |
+| human: blood / endocrine gland | B cell; CD4-positive, alpha-beta T cell; CD8-positive, alpha-beta T cell; hematopoietic precursor cell; natural killer cell; plasma cell | 30 | 30/720 = 0.04167 | 0.7925 | 0.041096 | 410 of 10,000 | no |
+| human: blood / liver | intermediate monocyte; mature NK T cell; monocyte; natural killer cell; non-classical monocyte; plasma cell | 3 | 3/720 = 0.00417 | 0.9344 | 0.004700 | 46 of 10,000 | yes |
+| human: blood / lung | CD8-positive, alpha-beta T cell; classical monocyte; intermediate monocyte; mature NK T cell; natural killer cell; non-classical monocyte | 58 | 58/720 = 0.08056 | 0.6528 | 0.073693 | 736 of 10,000 | no |
+| human: bone marrow / liver | intermediate monocyte; monocyte; myeloid dendritic cell; natural killer cell; non-classical monocyte; plasma cell | 9 | 9/720 = 0.01250 | 0.7119 | 0.011399 | 113 of 10,000 | no |
+| human: endocrine gland / spleen | B cell; CD4-positive, alpha-beta T cell; CD8-positive, alpha-beta T cell; hematopoietic precursor cell; natural killer cell; plasma cell | 1 | 1/720 = 0.00139 | 1.0119 | 0.000100 | 0 of 10,000 | yes |
+| human: exocrine gland / spleen | B cell; CD8-positive, alpha-beta T cell; T cell; endothelial cell; macrophage; plasma cell | 116 | 116/720 = 0.16111 | 0.6465 | 0.163184 | 1631 of 10,000 | no |
+| mouse: adipose tissue / spleen | B cell; CD4-positive, alpha-beta T cell; CD8-positive, alpha-beta T cell; T cell; macrophage; natural killer cell | 1 | 1/720 = 0.00139 | 1.0174 | 0.001300 | 12 of 10,000 | yes |
+| mouse: lung / spleen | B cell; CD4-positive, alpha-beta T cell; CD8-positive, alpha-beta T cell; mature NK T cell; natural killer cell; plasma cell | 7 | 7/720 = 0.00972 | 0.8700 | 0.009299 | 92 of 10,000 | yes |
+
+- The exact p-values run from 1/720 = 0.00139 (2 pairs, where no other ordering is at or below the observed distance) to 116/720 = 0.1611. No ordering lies within 1e-9 of the observed distance in any pair (0 pairs with one).
+- Rounding. The matrices after the PCA are float32, because the centroids are means of float32 values, so the distance of one ordering differs with the layout of the arrays in memory: by at most 4.0e-08 of itself in these pairs. That is more than the 1e-9 of the plan and far less than the gap between the observed distance and the nearest other ordering, which is at least 3.7e-04 of the observed distance. m was computed three times (as the plan says; with the distance that the control's own call returned as the observed one; with every matrix laid out afresh), and the three agree in every pair: True.
+- The stored counts, read on the 720 distances. The 10,000 draws of the stored seed of a pair are orderings among the 720, so the stored count can be counted again exactly. In all 11 pairs it is the number of other draws at or below the observed distance, with the draws of the identity (7 pairs) or without them (4 pairs): by the rounding above, a draw of the identity came out at the observed distance or just above it. Over all 24 pairs the count of this run equals the stored count in 16, differs from it by exactly the draws of the identity in 8, and differs otherwise in 0. None of this is part of the gate.
+- The 2 pairs with a stored p below 1/720, which an exact test cannot give: human: endocrine gland / spleen, stored p 0.000100, a stored count of 0: 0 other draws at or below the observed distance, and its 20 draws of the identity not counted; mouse: adipose tissue / spleen, stored p 0.001300, a stored count of 12: 0 other draws at or below the observed distance, and its 12 draws of the identity counted. In both, the identity is the only ordering at or below the observed distance (m = 1, exact p = 1/720). With no other ordering at or below it, a stored p falls below 1/720 when the draws of the identity are not counted, or when the identity is drawn fewer times than the 13.9 that 10,000 draws among 720 orderings give on average.
+
+**The count under rule (a) (step 6).** A six-type pair passes when its exact p-value is below 0.01, that is when m is 7 or less: 7 of the 11 pass (m = 7, 2, 3, 3, 1, 1, 7) and 4 do not (m = 30, 58, 9, 116). The 13 pairs with more than six types keep their stored p-value, and 13 of them have it below 0.01. **20 of 24 pairs pass. The brief asks whether it is 20: it is.** The stored p-values put 20 pairs below 0.01, and the pairs are the same ones: True.
+
+**What Part 8 changed: nothing of Parts 1 to 7.** The script `rv27_tissue_pair_exact_p.py` wrote one file, `rv27_tissue_pair_exact_p.json`. No text, table or figure was changed for the result: the texts take it in the next issue. Under rules (b), (c) and (d) of the plan, entry T18 stays a pass rate outside the inferential family, the stored ratios, their mean and the count of pairs at or below the cross-species value are not replaced, and no stored result file of the control is changed: `analysis/expanded_negative_controls/within_species_pairs.csv` and the control script have the sha256 that the record took before the run, and no file under `analysis/expanded_negative_controls/`, `analysis/within_species_matched/` or `figures/` differs from the last commit. The run took 18 seconds (python 3.12.13, numpy 2.4.3, scipy 1.17.1, scikit-learn 1.8.0, pandas 2.3.3, anndata 0.12.10, h5py 3.16.0).
 
 ## 11. The two checks, before the first change and after the last
 
@@ -269,7 +345,7 @@ Every run that is reported gives what the brief expects: True.
 | `figures/src/negative_control_figure.py` | the last lines of the note of panel E | Part 5, step 1 |
 | the other 38 scripts of the five `src/` folders | none | |
 
-New scripts of the pass in `analysis/redteam/revision/`: `brief10a_pass4_results.py`, `brief10a_pass4_s2fig_check.py`, `brief10a_pass4_stale_checklist.py`, `brief10a_pass4_to_confirm.py`. The notes say what each does.
+New scripts of the pass in `analysis/redteam/revision/`: `brief10a_pass4_results.py`, `brief10a_pass4_s2fig_check.py`, `brief10a_pass4_stale_checklist.py`, `brief10a_pass4_to_confirm.py`, `rv27_tissue_pair_exact_p.py`. The notes say what each does.
 
 ## 14. Commits of this pass on `plosone-revision`
 
@@ -281,5 +357,7 @@ New scripts of the pass in `analysis/redteam/revision/`: `brief10a_pass4_results
 - `21de40c` Revision brief 10A, fourth pass, Part 4: the review copies rebuilt from the new text
 - `b65cccd` Revision brief 10A, fourth pass, Part 5: the pointer in panel E of S2 Fig
 - `437d22f` Revision brief 10A, fourth pass, Part 6: the review PDF of the revised paper rebuilt
+- `5005ac3` Revision brief 10A, fourth pass, Part 7: the points to confirm
+- `1575f42` Revision plan: RV27 reading rules
 - the commits that follow the last of this list, the closing commit among them, are named in the message sent back.
 

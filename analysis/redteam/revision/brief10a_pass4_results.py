@@ -142,13 +142,38 @@ def from_brief():
                       r"([\d,]+) more in S1 Text", text)
     checks = re.search(r"expect (\d+) passed and (\d+) of (\d+)", text)
     stale = re.search(r"beside those of the third build \((\d+), (\d+) and (\d+)\)", text)
-    if len(table) != 3 or len(sums) != 2 or not (in_main and in_s1 and fewer and checks and stale):
+    # Part 8: the plan block between its fences, the line it stands under, and the numbers of its steps
+    block = re.search(r"\n```\n(## RV27: .*?\n)```\n", text, re.S)
+    dated = re.search(r"under a line with today's date and \"([^\"]+)\"", text)
+    subject = re.search(r"Commit that file alone \(`([^`]+)`\)", text)
+    cells = re.search(r"are not the ([\d,]+) human and ([\d,]+) mouse cells", text)
+    form = re.search(r"over the ([\d,]+) shared orthologs, the (\d+) types, at most ([\d,]+) cells per type", text)
+    six = re.search(r"for the (\d+) pairs with six types", text)
+    of_pairs = re.search(r"pass under rule \(a\), of (\d+)\. Say whether it is (\d+)\.", text)
+    below = re.search(r"(\w+) of them hold a stored p below 1/(\d+)", text)
+    if len(table) != 3 or len(sums) != 2 or not (in_main and in_s1 and fewer and checks and stale and block and dated and subject
+                                                 and cells and form and six and of_pairs and below):
         fail("the brief does not hold what this script reads from it")
+    plan = block.group(1)
+    tolerances = re.search(r"within a relative (1e-\d+), and the recomputed ratio, with the stored\s+seeds, within a relative (1e-\d+)", plan)
+    rule_a = re.search(r"exact p-value is below ([\d.]+), that is when m is (\d+) or less", plan)
+    orderings = re.search(r"all (\d+) orderings", plan)
+    counted = {"Two": 2}
+    if not (tolerances and rule_a and orderings) or below.group(1) not in counted:
+        fail("the plan block of the brief does not hold what this script reads from it")
+    rv27 = {"block": plan, "dated": dated.group(1), "plan_subject": subject.group(1),
+            "cells": [int(x.replace(",", "")) for x in cells.groups()], "genes": int(form.group(1).replace(",", "")),
+            "types": int(form.group(2)), "per_type": int(form.group(3).replace(",", "")), "six_pairs": int(six.group(1)),
+            "pairs": int(of_pairs.group(1)), "twenty": int(of_pairs.group(2)), "below_720": counted[below.group(1)],
+            "tol_distance": float(tolerances.group(1)), "tol_ratio": float(tolerances.group(2)), "alpha": float(rule_a.group(1)),
+            "m_most": int(rule_a.group(2)), "orderings": int(orderings.group(1)), "six": 6}
+    if int(below.group(2)) != rv27["orderings"]:
+        fail("the brief and its plan block do not give the same number of orderings")
     return {"inputs": dict((name, (int(size.replace(",", "")), sha)) for name, size, sha in table),
             "sums": sums, "lines": {"manuscript_combined.txt": ints(in_main.group(1)), "S1_Text.txt": ints(in_s1.group(1)),
                                     "S2_Text.txt": []},
             "fewer": [int(x.replace(",", "")) for x in fewer.groups()], "checks": [int(x) for x in checks.groups()],
-            "stale": [int(x) for x in stale.groups()], "sha256": hashlib.sha256(BRIEF.read_bytes()).hexdigest()}
+            "stale": [int(x) for x in stale.groups()], "sha256": hashlib.sha256(BRIEF.read_bytes()).hexdigest(), "rv27": rv27}
 
 
 def part_8(add, expected):
@@ -160,7 +185,259 @@ def part_8(add, expected):
             "block of its own, and this section is written then.")
         add("")
         return "Part 8 had not been run when this file was assembled."
-    fail("rv27_tissue_pair_exact_p.json exists and this script does not yet report it")
+    d = json.loads(RV27_JSON.read_text(encoding="utf-8"))
+    want = expected["rv27"]
+
+    # ---- step 1: the plan block, committed alone before anything of RV27 existed
+    plan_path = "analysis/redteam/revision/PLAN.md"
+    plan = (HERE / "PLAN.md").read_text(encoding="utf-8")
+    commits = [x.split(" ", 1) for x in git("log", "--format=%h %s", "--", plan_path).strip().split("\n")]
+    plan_commit = [h for h, s in commits if s == want["plan_subject"]]
+    if len(plan_commit) != 1:
+        fail("the commit of the RV27 plan block is not found exactly once")
+    plan_commit = plan_commit[0]
+    in_commit = sorted(x for x in git("diff-tree", "--no-commit-id", "--name-only", "-r", plan_commit).split("\n") if x)
+    then_tree = git("ls-tree", "-r", "--name-only", plan_commit, "--", "analysis/redteam/revision/").split("\n")
+    at = plan.find(want["block"])
+    dated = [x for x in plan[:at].split("\n") if x.strip()][-1] if at > 0 else ""
+    part7 = [x.split(" ", 1)[0] for x in git("log", "--format=%h %s", plan_commit).strip().split("\n")
+             if "fourth pass, Part 7" in x]
+    if in_commit != [plan_path] or at < 0 or plan[at:].rstrip("\n") != want["block"].rstrip("\n") or want["dated"] not in dated \
+            or any("rv27" in x for x in then_tree) or len(part7) != 1:
+        fail("the RV27 plan block is not the block of the brief at the end of PLAN.md, committed alone after Part 7 and before any RV27 file")
+    add("**The plan first.** The block RV27 of the brief was appended to `PLAN.md` word for word (the %d lines between the "
+        "fences of the brief, compared here again), under the line \"%s\", and committed alone as `%s` (`%s`), after the "
+        "commit of Part 7 (`%s`) and before the script existed: the tree of that commit holds no file of RV27."
+        % (len(want["block"].rstrip("\n").split("\n")), dated, plan_commit, want["plan_subject"], part7[0]))
+    add("")
+
+    # ---- step 2: the inputs and the loader
+    species = ("human", "mouse")
+    if list(d["inputs"]) != list(species):
+        fail("the RV27 record does not describe the two input files")
+    add("**The inputs and the loader (step 2).** The two files of the cells of the primary analysis as Gate 1 rebuilt them. "
+        "Both already hold the form the input of the control had, so nothing was normalized. They were read by two tracked "
+        "loaders of this revision: obs by `%s`; X by `%s`. The matrix was inspected by `%s`."
+        % (d["loaders"]["obs"].split(" (")[0], d["loaders"]["X"].split(" (")[0], d["loaders"]["matrix_inspected_by"]))
+    add("")
+    add("| | human | mouse |")
+    add("|---|---|---|")
+
+    def both(label, value):
+        add("| %s | %s | %s |" % (label, value(d["inputs"]["human"]), value(d["inputs"]["mouse"])))
+    both("file", lambda i: "`%s`" % i["file"])
+    both("bytes; sha256", lambda i: "%s; `%s`" % (n(i["bytes"]), i["sha256"]))
+    both("X", lambda i: "%s, %s, %s x %s, %s stored values" % (i["X"]["storage"], i["X"]["dtype"], n(i["X"]["shape"][0]),
+                                                                n(i["X"]["shape"][1]), n(i["X"]["stored_values"])))
+    both("counts or normalized values", lambda i: "%s: share of whole numbers among the stored values %.1e, largest value %.3f"
+         % ("counts" if i["X"]["counts_check_of_brief5_common"]["is_counts_by_rule"] else "normalized, not counts",
+            i["X"]["counts_check_of_brief5_common"]["share_integer_of_stored_nonzero"], i["X"]["counts_check_of_brief5_common"]["maximum"]))
+    both("sum of expm1 over a row, all rows", lambda i: "%.4f to %.4f" % (i["X"]["sum_of_expm1_over_every_row"]["min"],
+                                                                           i["X"]["sum_of_expm1_over_every_row"]["max"]))
+    both("other matrices", lambda i: "layers %s; raw: %s; uns: %s" % (i["layers"] or "none", i["raw"], ", ".join(i["uns"])))
+    both("genes", lambda i: "%s (first: %s); the columns of `%s`, in their order: %s"
+         % (n(i["genes"]["n"]), i["genes"]["first_five"][0], i["genes"]["tracked_centroids"], i["genes"]["the_same_names_in_the_same_order"]))
+    both("columns of obs", lambda i: ", ".join("`%s`" % c for c in i["columns_of_obs"]))
+    both("cells", lambda i: "%s (the RV4 record: %s)" % (n(i["cells"]["n"]), n(i["cells"]["n_in_the_rv4_record"])))
+    both("types; cells of a type", lambda i: "%d, those of the tracked centroids: %s; %s to %s cells"
+         % (i["cells"]["types"], i["cells"]["the_same_types"], n(i["cells"]["fewest_cells_of_a_type"]), n(i["cells"]["most_cells_of_a_type"])))
+    both("tissues (`tissue_general`); of them with a type of at least %d cells" % d["control"]["constants"]["MIN_CELLS_PER_TYPE"],
+         lambda i: "%d; %d" % (i["cells"]["tissues"], len(i["tissues_with_a_centroid"])))
+    both("means of the 35 types against the tracked centroids", lambda i: "largest absolute difference %.1e"
+         % i["means_of_the_types_against_the_tracked_centroids"]["largest_absolute_difference"])
+    both("has the form of the input of the control", lambda i: "%s (%d checks of %d)" % (i["has_the_form_of_the_input_of_the_control"],
+                                                                                    sum(i["checks"].values()), len(i["checks"])))
+    add("")
+    found_form = [[d["inputs"][sp]["cells"]["n"] for sp in species],
+                  sorted({d["inputs"][sp]["genes"]["n"] for sp in species}), sorted({d["inputs"][sp]["cells"]["types"] for sp in species}),
+                  max(d["inputs"][sp]["cells"]["most_cells_of_a_type"] for sp in species)]
+    form_ok = (found_form[0] == want["cells"] and found_form[1] == [want["genes"]] and found_form[2] == [want["types"]]
+               and found_form[3] <= want["per_type"] and all(d["inputs"][sp]["has_the_form_of_the_input_of_the_control"] for sp in species)
+               and all({"tissue_general", "cell_type"} <= set(d["inputs"][sp]["columns_of_obs"]) for sp in species))
+    add("The brief names %s human and %s mouse cells, %s shared orthologs, %d types and at most %s cells per type, with "
+        "`tissue_general` and `cell_type`: **the two files are that: %s.**"
+        % (n(want["cells"][0]), n(want["cells"][1]), n(want["genes"]), want["types"], n(want["per_type"]), form_ok))
+    add("")
+    if d.get("stopped") and "gate" not in d:
+        add("**Stop point 8.** %s." % d["stopped"])
+        add("")
+        return "**Part 8 stopped at stop point 8: an input is not what step 2 names. Nothing was enumerated.**"
+    if not form_ok:
+        fail("the RV27 record does not show the inputs that the brief names, and does not say that it stopped")
+
+    # ---- step 4: the gate
+    stored_rows = rows_of(REPO / d["control"]["stored_results"])
+    stored = {r["pair_id"]: r for r in stored_rows}
+    g, pairs = d["gate"], d["pairs"]
+    for r in pairs:
+        s = stored.get(r["pair_id"])
+        if s is None or (float(s["distance"]), float(s["obs_to_null_ratio"]), float(s["p_value"]), int(s["n_types"]), int(s["n_pca"])) != \
+                (r["stored"]["distance"], r["stored"]["obs_to_null_ratio"], r["stored"]["p_value"], r["stored"]["n_types"], r["stored"]["n_pca"]):
+            fail("the stored values of %s in the RV27 record are not those of within_species_pairs.csv" % r["pair_id"])
+        rd = abs(r["recomputed"]["distance"] - r["stored"]["distance"]) / r["stored"]["distance"]
+        rr = abs(r["recomputed"]["obs_to_null_ratio"] - r["stored"]["obs_to_null_ratio"]) / r["stored"]["obs_to_null_ratio"]
+        ok = (r["recomputed"]["n_types"] == r["stored"]["n_types"] and r["recomputed"]["n_pca"] == r["stored"]["n_pca"]
+              and rd <= g["tolerance_distance_relative"] and rr <= g["tolerance_ratio_relative"])
+        if ok != r["passes_the_gate"] or abs(rd - r["relative_difference_distance"]) > 1e-15 or abs(rr - r["relative_difference_ratio"]) > 1e-15 \
+                or not r["shared_types"] or len(r["shared_types"]) != r["recomputed"]["n_types"]:
+            fail("the gate of %s is not as the RV27 record gives it" % r["pair_id"])
+    gate_passed = len(pairs) == len(stored_rows) and {r["pair_id"] for r in pairs} == set(stored) and all(r["passes_the_gate"] for r in pairs)
+    if gate_passed != g["passed"] or (g["tolerance_distance_relative"], g["tolerance_ratio_relative"]) != (want["tol_distance"], want["tol_ratio"]):
+        fail("the gate of the RV27 record is not that of the plan, or its verdict is not that of its rows")
+    add("**The gate (step 4), as the plan block fixes it.** The rule of the control, run on these cells by its own functions "
+        "(%s; its `main` was not run), returns %d pairs, and `%s` stores %d: the same pairs, none more and none fewer, in "
+        "the same order. Every pair has the stored number of types and of components. The largest relative difference of "
+        "a recomputed distance from the stored one is %.2e (allowed %g), and of a recomputed ratio, with the stored seed "
+        "of each pair, %.2e (allowed %g). **The gate %s for %d of %d pairs.**"
+        % (", ".join("`%s`" % x.split(" (")[0] for x in d["control"]["functions_imported_unchanged"][:4]), len(pairs),
+           d["control"]["stored_results"], len(stored_rows), max(r["relative_difference_distance"] for r in pairs),
+           g["tolerance_distance_relative"], max(r["relative_difference_ratio"] for r in pairs), g["tolerance_ratio_relative"],
+           "passes" if gate_passed else "FAILS", sum(1 for r in pairs if r["passes_the_gate"]), len(pairs)))
+    add("")
+    add("| pair | types, stored / recomputed | components, stored / recomputed | distance, stored | distance, recomputed | "
+        "relative difference | ratio, stored | ratio, recomputed | relative difference | gate |")
+    add("|---|---|---|---|---|---|---|---|---|---|")
+    for r in pairs:
+        add("| %s: %s / %s | %d / %d | %d / %d | %.6f | %.6f | %.2e | %.6f | %.6f | %.2e | %s |"
+            % (r["species"], r["tissue_a"], r["tissue_b"], r["stored"]["n_types"], r["recomputed"]["n_types"], r["stored"]["n_pca"],
+               r["recomputed"]["n_pca"], r["stored"]["distance"], r["recomputed"]["distance"], r["relative_difference_distance"],
+               r["stored"]["obs_to_null_ratio"], r["recomputed"]["obs_to_null_ratio"], r["relative_difference_ratio"],
+               "passes" if r["passes_the_gate"] else "FAILS"))
+    add("")
+    add("The names of the shared types of each pair, which no file held, are stored in `rv27_tissue_pair_exact_p.json` "
+        "(`pairs[*].shared_types`; %d pairs, %d to %d names each)."
+        % (len(pairs), min(len(r["shared_types"]) for r in pairs), max(len(r["shared_types"]) for r in pairs)))
+    add("")
+    if not gate_passed:
+        add("**Stop point 8.** %s." % d.get("stopped", "the gate failed; nothing was enumerated"))
+        add("")
+        if "six_type_pairs" in d:
+            fail("the gate failed and the RV27 record holds an enumeration")
+        return "**Part 8 stopped at stop point 8: the gate failed. Nothing was enumerated.**"
+
+    # ---- step 5: the test
+    six = d["six_type_pairs"]
+    six_ids = [r["pair_id"] for r in pairs if r["recomputed"]["n_types"] == want["six"]]
+    by_id = {r["pair_id"]: r for r in pairs}
+    for e in six:
+        r = by_id[e["pair_id"]]
+        count = int(round(float(stored[e["pair_id"]]["p_value"]) * (d["control"]["constants"]["N_PERMUTATIONS"] + 1))) - 1
+        if e["m"] != 1 + e["other_orderings_at_or_below_the_observed_distance"] or abs(e["exact_p"] - e["m"] / want["orderings"]) > 1e-15 \
+                or e["orderings"] != want["orderings"] or e["stored_p"] != r["stored"]["p_value"] \
+                or e["stored_count_of_draws_at_or_below_the_observed"] != count or e["passes_under_rule_a"] != (e["exact_p"] < want["alpha"]) \
+                or e["passes_under_rule_a"] != (e["m"] <= want["m_most"]):
+            fail("the test of %s is not as the plan fixes it" % e["pair_id"])
+    if [e["pair_id"] for e in six] != six_ids or len(six) != want["six_pairs"]:
+        fail("the pairs enumerated are not the six-type pairs of the gate, %d of them" % want["six_pairs"])
+    summary = d["six_type_pairs_summary"]
+    add("**The test (step 5), as the plan block fixes it**, for the %d pairs with six types: the distance for all %d "
+        "orderings of the rows of the second matrix, after the PCA of the pair; m is 1, for the identity, plus the number of "
+        "the other %d orderings at or below the observed distance times (1 + 1e-9); the exact p-value is m/%d."
+        % (len(six), want["orderings"], want["orderings"] - 1, want["orderings"]))
+    add("")
+    add("| pair | shared types | m | exact p | smallest distance among the other 719, as a multiple of the observed | "
+        "stored p | stored count of draws at or below the observed | passes under rule (a) |")
+    add("|---|---|---|---|---|---|---|---|")
+    for e in six:
+        add("| %s: %s / %s | %s | %d | %d/%d = %.5f | %.4f | %.6f | %d of %s | %s |"
+            % (e["species"], e["tissue_a"], e["tissue_b"], "; ".join(e["shared_types"]), e["m"], e["m"], want["orderings"], e["exact_p"],
+               e["smallest_other_distance_as_a_multiple_of_the_observed"], e["stored_p"],
+               e["stored_count_of_draws_at_or_below_the_observed"], n(d["control"]["constants"]["N_PERMUTATIONS"]),
+               "yes" if e["passes_under_rule_a"] else "no"))
+    add("")
+    smallest, largest = min(six, key=lambda e: e["m"]), max(six, key=lambda e: e["m"])
+    below_720 = [e for e in six if e["stored_p_below_1_over_720"]]
+    add("- The exact p-values run from %d/%d = %.5f (%d pairs, where no other ordering is at or below the observed "
+        "distance) to %d/%d = %.4f. No ordering lies within 1e-9 of the observed distance in any pair (%d pairs with one)."
+        % (smallest["m"], want["orderings"], smallest["exact_p"], sum(1 for e in six if e["m"] == smallest["m"]), largest["m"],
+           want["orderings"], largest["exact_p"], summary["pairs_with_an_ordering_within_1e-9"]))
+    add("- Rounding. The matrices after the PCA are float32, because the centroids are means of float32 values, so the "
+        "distance of one ordering differs with the layout of the arrays in memory: by at most %.1e of itself in these "
+        "pairs. That is more than the 1e-9 of the plan and far less than the gap between the observed distance and the "
+        "nearest other ordering, which is at least %.1e of the observed distance. m was computed three times (as the "
+        "plan says; with the distance that the control's own call returned as the observed one; with every matrix laid "
+        "out afresh), and the three agree in every pair: %s."
+        % (summary["largest_relative_difference_of_a_distance_between_layouts"],
+           summary["smallest_relative_gap_between_the_observed_distance_and_another_ordering"],
+           summary["m_is_the_same_in_the_three_computations_for_every_pair"]))
+    with_identity, without_identity = summary["stored_counts_with_the_draws_of_the_identity"], summary["stored_counts_without_the_draws_of_the_identity"]
+    if summary["stored_counts_explained_by_the_720_distances"] != len(six) or with_identity + without_identity != len(six) \
+            or sorted(e["pair_id"] for e in below_720) != sorted(summary["pairs_with_a_stored_p_below_1_over_720"]) \
+            or len(below_720) != want["below_720"]:
+        fail("the stored counts of the six-type pairs are not read on the 720 distances as section 10 says")
+    draws = d["control"]["constants"]["N_PERMUTATIONS"]
+
+    def stored_reading(e):
+        read = e["draws_of_the_stored_seed_read_on_the_720_distances"]
+        return ("%s: %s / %s, stored p %.6f, a stored count of %d: %d other draws at or below the observed distance, and its %d "
+                "draws of the identity %s" % (e["species"], e["tissue_a"], e["tissue_b"], e["stored_p"],
+                                              e["stored_count_of_draws_at_or_below_the_observed"], read["other_draws_at_or_below_the_observed"],
+                                              read["identity_drawn"], "counted" if read["the_stored_count_is"].endswith("and the draws of the identity")
+                                              else "not counted"))
+    if any(e["m"] != 1 or e["draws_of_the_stored_seed_read_on_the_720_distances"]["other_draws_at_or_below_the_observed"] != 0 for e in below_720):
+        fail("a pair with a stored p below 1/720 has another ordering at or below the observed distance")
+    add("- The stored counts, read on the 720 distances. The %s draws of the stored seed of a pair are orderings among the "
+        "%d, so the stored count can be counted again exactly. In all %d pairs it is the number of other draws at or below "
+        "the observed distance, with the draws of the identity (%d pairs) or without them (%d pairs): by the rounding "
+        "above, a draw of the identity came out at the observed distance or just above it. Over all 24 pairs the count of "
+        "this run equals the stored count in %d, differs from it by exactly the draws of the identity in %d, and differs "
+        "otherwise in %d. None of this is part of the gate."
+        % (n(draws), want["orderings"], len(six), with_identity, without_identity, g["not_part_of_the_gate"]["pairs_with_equal_counts"],
+           g["not_part_of_the_gate"]["pairs_whose_counts_differ_by_the_identity_draws"], len(g["not_part_of_the_gate"]["pairs_whose_counts_differ_otherwise"])))
+    add("- The %d pairs with a stored p below 1/%d, which an exact test cannot give: %s. In both, the identity is the only "
+        "ordering at or below the observed distance (m = 1, exact p = 1/%d). With no other ordering at or below it, a stored "
+        "p falls below 1/%d when the draws of the identity are not counted, or when the identity is drawn fewer times than "
+        "the %.1f that %s draws among %d orderings give on average."
+        % (len(below_720), want["orderings"], "; ".join(stored_reading(e) for e in below_720), want["orderings"], want["orderings"],
+           draws / want["orderings"], n(draws), want["orderings"]))
+    add("")
+
+    # ---- step 6: the count under rule (a)
+    passing_six = [e for e in six if e["m"] <= want["m_most"]]
+    more = [r for r in pairs if r["recomputed"]["n_types"] != want["six"]]
+    passing_more = [r for r in more if r["stored"]["p_value"] < want["alpha"]]
+    count = len(passing_six) + len(passing_more)
+    stored_below = sum(1 for r in stored_rows if float(r["p_value"]) < want["alpha"])
+    rule = d["reading_rule_a"]
+    m_of = {e["pair_id"]: e["m"] for e in six}
+
+    def passes(r):
+        return m_of[r["pair_id"]] <= want["m_most"] if r["pair_id"] in m_of else r["stored"]["p_value"] < want["alpha"]
+    changed = [r["pair_id"] for r in pairs if passes(r) != (r["stored"]["p_value"] < want["alpha"])]
+    if count != sum(1 for r in pairs if passes(r)):
+        fail("the two counts of the pairs that pass under rule (a) do not agree")
+    if count != rule["pairs_that_pass"] or len(pairs) != want["pairs"] or changed != rule["pairs_whose_verdict_differs_from_the_stored_one"]:
+        fail("the count of pairs that pass under rule (a) is not that of the RV27 record")
+    add("**The count under rule (a) (step 6).** A six-type pair passes when its exact p-value is below %g, that is when m is "
+        "%d or less: %d of the %d pass (m = %s) and %d do not (m = %s). The %d pairs with more than six types keep their "
+        "stored p-value, and %d of them have it below %g. **%d of %d pairs pass. The brief asks whether it is %d: %s.** "
+        "The stored p-values put %d pairs below %g, and the pairs are the same ones: %s."
+        % (want["alpha"], want["m_most"], len(passing_six), len(six), ", ".join(str(e["m"]) for e in passing_six),
+           len(six) - len(passing_six), ", ".join(str(e["m"]) for e in six if e["m"] > want["m_most"]), len(more),
+           len(passing_more), want["alpha"], count, len(pairs), want["twenty"], "it is" if count == want["twenty"] else "IT IS NOT",
+           stored_below, want["alpha"], not changed))
+    add("")
+    untouched = git("status", "--porcelain", "--", "analysis/expanded_negative_controls", "analysis/within_species_matched", "figures",
+                    "docs/submission/plosone/revision/text", "docs/submission/plosone/revision/tables",
+                    "docs/submission/plosone/revision/figures", "docs/submission/plosone/revision/review",
+                    "docs/submission/plosone/revision/fields").strip()
+    pycache = [str(p) for folder in ("analysis/expanded_negative_controls", "analysis/within_species_matched") for p in (REPO / folder).rglob("__pycache__")]
+    if untouched or pycache or hashlib.sha256((REPO / d["control"]["stored_results"]).read_bytes()).hexdigest() != d["control"]["stored_results_sha256"] \
+            or hashlib.sha256((REPO / d["control"]["script"]).read_bytes()).hexdigest() != d["control"]["sha256"]:
+        fail("a file that Part 8 must not change differs from the last commit, or a folder of the control holds a new file")
+    add("**What Part 8 changed: nothing of Parts 1 to 7.** The script `rv27_tissue_pair_exact_p.py` wrote one file, "
+        "`rv27_tissue_pair_exact_p.json`. No text, table or figure was changed for the result: the texts take it in the "
+        "next issue. Under rules (b), (c) and (d) of the plan, entry T18 stays a pass rate outside the inferential family, "
+        "the stored ratios, their mean and the count of pairs at or below the cross-species value are not replaced, and no "
+        "stored result file of the control is changed: `%s` and the control script have the sha256 that the record took "
+        "before the run, and no file under `analysis/expanded_negative_controls/`, `analysis/within_species_matched/` or "
+        "`figures/` differs from the last commit. The run took %.0f seconds (%s)."
+        % (d["control"]["stored_results"], d["wall_time_sec"],
+           ", ".join("%s %s" % (k, v) for k, v in d["environment"].items() if k not in ("platform",))))
+    add("")
+    return ("Part 8 (RV27) ran one analysis, under its own plan block, which was committed first: the gate passes for all %d "
+            "pairs, the %d six-type pairs were enumerated, and %d of %d pairs pass under rule (a). Stop point 8 was not "
+            "reached, and no text, table or figure was changed for the result." % (len(pairs), len(six), count, len(pairs)))
 
 
 def main():
