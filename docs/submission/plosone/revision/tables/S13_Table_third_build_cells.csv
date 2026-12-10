@@ -1,0 +1,20 @@
+sheet,row,column,cell_in_the_third_build,cell_now
+S13 Table,T03,Source file,,output/phase3/bootstrap/bootstrap_summary.json
+S13 Table,T03,Source field,,distances.cv
+S13 Table,T04,Source file,,output/phase3/loocv/loocv_summary.json
+S13 Table,T04,Source field,,per_type_summary.mean_ratio
+S13 Table,T09,Source file,,analysis/donor_split/donor_split_shared_pca_results.json
+S13 Table,T09,Source field,,within_species.median_obs_null_ratio
+S13 Table,T10,Source file,,analysis/donor_split/donor_split_shared_pca_results.json
+S13 Table,T10,Source field,,cross_species_matched.median_obs_null_ratio
+S13 Table,T18,Source file,,analysis/within_species_matched/matched_control_results.json
+S13 Table,T18,Source field,,all_pairs_stats.mean_obs_null
+S13 Table,T62,Source file,,output/phase2/sensitivity/smartseq2/sensitivity_results.json
+S13 Table,T62,Source field,,rigidity_comparison.spearman_rho_ranks
+S13 Table,T63,Source file,,analysis/simulation_study/simulation_results.json
+S13 Table,T63,Source field,,null_calibration.rejection_rate_05
+S13 Table,T64,Source file,,analysis/simulation_study/sweep_spread_results.json
+S13 Table,T64,Source field,,sweep.3.recovery.1.median_rho
+S13 Table,T65,Source file,,analysis/simulation_study/simulation_results.json
+S13 Table,T65,Source field,,stability.3.mean_rho
+Caption and footnote,line 2,,"Every test performed in this study, numbered, with its category, description, test type, sample size, statistic, value, raw p-value and Bonferroni-corrected p-value, and with a column that shows whether the entry is unchanged, corrected or new in the revision. The inventory has 219 entries. The correction is taken over the 175-member inferential family. Membership follows a single rule: a test joins the family when it yields one p-value for one hypothesis and the paper prints that p-value, states in words whether the comparison clears its null, reads its confidence interval against zero, or names the test in a reading rule fixed before the analysis was run. Of the 44 entries outside the family, which carry an em-dash in the corrected column, 22 report a pass rate over a sweep or over repeated sub-tests and 22 are descriptive or diagnostic quantities. The family counts tests performed rather than tests reported, so it includes entries whose results are not presented elsewhere in this paper, and no test left the family in revision. Tests added after submission are labelled post hoc. Throughout, 'significant' without qualification means a corrected p below 0.05. The rule's boundary cases, in both directions, are stated in the table's footnote.","Every test performed in this study, numbered, with its category, description, test type, sample size, statistic, value, raw p-value and Bonferroni-corrected p-value, and with a column that shows whether the entry is unchanged, corrected or new in the revision. The inventory has 219 entries. The correction is taken over the 175-member inferential family; the rule for membership is given in Materials and methods and its boundary cases in the table's footnote. The 44 entries outside the family carry an em-dash in the corrected column. The family counts tests performed rather than tests reported, so it includes entries whose results are not presented elsewhere in this paper. Tests added after submission are labelled post hoc. Throughout, 'significant' without qualification means a corrected p below 0.05."

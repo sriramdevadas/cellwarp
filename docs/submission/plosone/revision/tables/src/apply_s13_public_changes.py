@@ -1,6 +1,7 @@
 """apply_s13_public_changes.py: the adviser's changes to the public wording of S13 Table (brief 10A, second pass).
 
-Reads   inputs/S13_PUBLIC_CHANGES.csv      335 rows written by the adviser: number, column, old, new
+Reads   inputs/S13_PUBLIC_CHANGES.csv      rows written by the adviser (335 in the second and third issue, 353 in
+                                           the fourth): number, column, old, new
 Writes  tables/src/s13_public_text.csv              descriptions and notes
         tables/src/s13_public_text_other_cells.csv  every other cell whose words differ from the closed table, and
                                                     now also the cells Status and Figure/Table that the submitted
@@ -38,6 +39,13 @@ A check that is reported and does not stop the script (rule 2 of amendment 1 of 
 the entries added in revision, Status follows the Label of the closed table: "Post hoc" where the label is "post
 hoc", "Post hoc in part" where it begins "post hoc in part", a dash otherwise.
 
+Changed in the fourth pass of brief 10A (2026-12-10), in one place: CLOSED_NAME names two more columns of the public
+table, "Source file" and "Source field" (source_file and source_field in the closed table). The fourth issue of the
+changes file has 18 rows for them, each with an empty old: the two cells of nine entries that held no source. A new
+cell of either column is kept in s13_public_text_other_cells.csv under the closed table's column name, as every other
+cell of a column that the closed table holds; build_S13.py already reads a reworded cell of either column from that
+file. Nothing else is changed: the rules for a row, the checks and the report are those of the second pass.
+
 Usage (clone root):  .venv/bin/python -I -B docs/submission/plosone/revision/tables/src/apply_s13_public_changes.py
 """
 import csv
@@ -72,7 +80,8 @@ TEXT_COLUMNS = {"Description": ("public", "description"), "Note": ("public", "no
 PUBLIC_ONLY = ("Status", "Figure/Table")        # columns of the public table that the closed table does not hold
 CLOSED_NAME = {"Category": "category", "Test Type": "test_type", "Statistic": "statistic", "Value": "value",
                "Class": "class", "Status in revision": "status", "Label": "label",
-               "Significance status": "significance_status"}
+               "Significance status": "significance_status",
+               "Source file": "source_file", "Source field": "source_field"}     # fourth pass: the two source columns
 
 
 def fail(message):

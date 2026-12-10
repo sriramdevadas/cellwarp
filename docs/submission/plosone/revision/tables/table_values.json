@@ -4580,18 +4580,18 @@
    "sheet": "S13 Table",
    "row": "T03",
    "column": "Source file",
-   "value": "",
-   "source_file": "analysis/redteam/revision/s13_inventory_closed_v2.csv",
-   "source_field": "row[number=T03].source_file"
+   "value": "output/phase3/bootstrap/bootstrap_summary.json",
+   "source_file": "docs/submission/plosone/revision/tables/src/s13_public_text_other_cells.csv",
+   "source_field": "row[number=T03, column=source_file].text"
   },
   {
    "table": "S13 Table",
    "sheet": "S13 Table",
    "row": "T03",
    "column": "Source field",
-   "value": "",
-   "source_file": "analysis/redteam/revision/s13_inventory_closed_v2.csv",
-   "source_field": "row[number=T03].source_field"
+   "value": "distances.cv",
+   "source_file": "docs/submission/plosone/revision/tables/src/s13_public_text_other_cells.csv",
+   "source_field": "row[number=T03, column=source_field].text"
   },
   {
    "table": "S13 Table",
@@ -4706,18 +4706,18 @@
    "sheet": "S13 Table",
    "row": "T04",
    "column": "Source file",
-   "value": "",
-   "source_file": "analysis/redteam/revision/s13_inventory_closed_v2.csv",
-   "source_field": "row[number=T04].source_file"
+   "value": "output/phase3/loocv/loocv_summary.json",
+   "source_file": "docs/submission/plosone/revision/tables/src/s13_public_text_other_cells.csv",
+   "source_field": "row[number=T04, column=source_file].text"
   },
   {
    "table": "S13 Table",
    "sheet": "S13 Table",
    "row": "T04",
    "column": "Source field",
-   "value": "",
-   "source_file": "analysis/redteam/revision/s13_inventory_closed_v2.csv",
-   "source_field": "row[number=T04].source_field"
+   "value": "per_type_summary.mean_ratio",
+   "source_file": "docs/submission/plosone/revision/tables/src/s13_public_text_other_cells.csv",
+   "source_field": "row[number=T04, column=source_field].text"
   },
   {
    "table": "S13 Table",
@@ -5372,18 +5372,18 @@
    "sheet": "S13 Table",
    "row": "T09",
    "column": "Source file",
-   "value": "",
-   "source_file": "analysis/redteam/revision/s13_inventory_closed_v2.csv",
-   "source_field": "row[number=T09].source_file"
+   "value": "analysis/donor_split/donor_split_shared_pca_results.json",
+   "source_file": "docs/submission/plosone/revision/tables/src/s13_public_text_other_cells.csv",
+   "source_field": "row[number=T09, column=source_file].text"
   },
   {
    "table": "S13 Table",
    "sheet": "S13 Table",
    "row": "T09",
    "column": "Source field",
-   "value": "",
-   "source_file": "analysis/redteam/revision/s13_inventory_closed_v2.csv",
-   "source_field": "row[number=T09].source_field"
+   "value": "within_species.median_obs_null_ratio",
+   "source_file": "docs/submission/plosone/revision/tables/src/s13_public_text_other_cells.csv",
+   "source_field": "row[number=T09, column=source_field].text"
   },
   {
    "table": "S13 Table",
@@ -5498,18 +5498,18 @@
    "sheet": "S13 Table",
    "row": "T10",
    "column": "Source file",
-   "value": "",
-   "source_file": "analysis/redteam/revision/s13_inventory_closed_v2.csv",
-   "source_field": "row[number=T10].source_file"
+   "value": "analysis/donor_split/donor_split_shared_pca_results.json",
+   "source_file": "docs/submission/plosone/revision/tables/src/s13_public_text_other_cells.csv",
+   "source_field": "row[number=T10, column=source_file].text"
   },
   {
    "table": "S13 Table",
    "sheet": "S13 Table",
    "row": "T10",
    "column": "Source field",
-   "value": "",
-   "source_file": "analysis/redteam/revision/s13_inventory_closed_v2.csv",
-   "source_field": "row[number=T10].source_field"
+   "value": "cross_species_matched.median_obs_null_ratio",
+   "source_file": "docs/submission/plosone/revision/tables/src/s13_public_text_other_cells.csv",
+   "source_field": "row[number=T10, column=source_field].text"
   },
   {
    "table": "S13 Table",
@@ -6560,18 +6560,18 @@
    "sheet": "S13 Table",
    "row": "T18",
    "column": "Source file",
-   "value": "",
-   "source_file": "analysis/redteam/revision/s13_inventory_closed_v2.csv",
-   "source_field": "row[number=T18].source_file"
+   "value": "analysis/within_species_matched/matched_control_results.json",
+   "source_file": "docs/submission/plosone/revision/tables/src/s13_public_text_other_cells.csv",
+   "source_field": "row[number=T18, column=source_file].text"
   },
   {
    "table": "S13 Table",
    "sheet": "S13 Table",
    "row": "T18",
    "column": "Source field",
-   "value": "",
-   "source_file": "analysis/redteam/revision/s13_inventory_closed_v2.csv",
-   "source_field": "row[number=T18].source_field"
+   "value": "all_pairs_stats.mean_obs_null",
+   "source_file": "docs/submission/plosone/revision/tables/src/s13_public_text_other_cells.csv",
+   "source_field": "row[number=T18, column=source_field].text"
   },
   {
    "table": "S13 Table",
@@ -11816,18 +11816,18 @@
    "sheet": "S13 Table",
    "row": "T62",
    "column": "Source file",
-   "value": "",
-   "source_file": "analysis/redteam/revision/s13_inventory_closed_v2.csv",
-   "source_field": "row[number=T62].source_file"
+   "value": "output/phase2/sensitivity/smartseq2/sensitivity_results.json",
+   "source_file": "docs/submission/plosone/revision/tables/src/s13_public_text_other_cells.csv",
+   "source_field": "row[number=T62, column=source_file].text"
   },
   {
    "table": "S13 Table",
    "sheet": "S13 Table",
    "row": "T62",
    "column": "Source field",
-   "value": "",
-   "source_file": "analysis/redteam/revision/s13_inventory_closed_v2.csv",
-   "source_field": "row[number=T62].source_field"
+   "value": "rigidity_comparison.spearman_rho_ranks",
+   "source_file": "docs/submission/plosone/revision/tables/src/s13_public_text_other_cells.csv",
+   "source_field": "row[number=T62, column=source_field].text"
   },
   {
    "table": "S13 Table",
@@ -11933,18 +11933,18 @@
    "sheet": "S13 Table",
    "row": "T63",
    "column": "Source file",
-   "value": "",
-   "source_file": "analysis/redteam/revision/s13_inventory_closed_v2.csv",
-   "source_field": "row[number=T63].source_file"
+   "value": "analysis/simulation_study/simulation_results.json",
+   "source_file": "docs/submission/plosone/revision/tables/src/s13_public_text_other_cells.csv",
+   "source_field": "row[number=T63, column=source_file].text"
   },
   {
    "table": "S13 Table",
    "sheet": "S13 Table",
    "row": "T63",
    "column": "Source field",
-   "value": "",
-   "source_file": "analysis/redteam/revision/s13_inventory_closed_v2.csv",
-   "source_field": "row[number=T63].source_field"
+   "value": "null_calibration.rejection_rate_05",
+   "source_file": "docs/submission/plosone/revision/tables/src/s13_public_text_other_cells.csv",
+   "source_field": "row[number=T63, column=source_field].text"
   },
   {
    "table": "S13 Table",
@@ -12050,18 +12050,18 @@
    "sheet": "S13 Table",
    "row": "T64",
    "column": "Source file",
-   "value": "",
-   "source_file": "analysis/redteam/revision/s13_inventory_closed_v2.csv",
-   "source_field": "row[number=T64].source_file"
+   "value": "analysis/simulation_study/sweep_spread_results.json",
+   "source_file": "docs/submission/plosone/revision/tables/src/s13_public_text_other_cells.csv",
+   "source_field": "row[number=T64, column=source_file].text"
   },
   {
    "table": "S13 Table",
    "sheet": "S13 Table",
    "row": "T64",
    "column": "Source field",
-   "value": "",
-   "source_file": "analysis/redteam/revision/s13_inventory_closed_v2.csv",
-   "source_field": "row[number=T64].source_field"
+   "value": "sweep.3.recovery.1.median_rho",
+   "source_file": "docs/submission/plosone/revision/tables/src/s13_public_text_other_cells.csv",
+   "source_field": "row[number=T64, column=source_field].text"
   },
   {
    "table": "S13 Table",
@@ -12167,18 +12167,18 @@
    "sheet": "S13 Table",
    "row": "T65",
    "column": "Source file",
-   "value": "",
-   "source_file": "analysis/redteam/revision/s13_inventory_closed_v2.csv",
-   "source_field": "row[number=T65].source_file"
+   "value": "analysis/simulation_study/simulation_results.json",
+   "source_file": "docs/submission/plosone/revision/tables/src/s13_public_text_other_cells.csv",
+   "source_field": "row[number=T65, column=source_file].text"
   },
   {
    "table": "S13 Table",
    "sheet": "S13 Table",
    "row": "T65",
    "column": "Source field",
-   "value": "",
-   "source_file": "analysis/redteam/revision/s13_inventory_closed_v2.csv",
-   "source_field": "row[number=T65].source_field"
+   "value": "stability.3.mean_rho",
+   "source_file": "docs/submission/plosone/revision/tables/src/s13_public_text_other_cells.csv",
+   "source_field": "row[number=T65, column=source_field].text"
   },
   {
    "table": "S13 Table",
