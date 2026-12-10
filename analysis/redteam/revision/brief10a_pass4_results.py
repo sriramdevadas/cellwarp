@@ -1066,7 +1066,7 @@ def main():
     add("- The PDF to read, with the figures: `docs/submission/plosone/revision/review/CellWarp_PLOSONE_review_revised.pdf` "
         "(%s pages; %s)." % (pages.group(1), re.search(r"pages (\d+ Fig1.*)\.$", figure_pages[0]).group(1)))
     add("- Where an entry of the two input files now stands: `docs/submission/plosone/revision/review/line_map.csv`.")
-    add("- All three are in `~/cellwarpnext/cellwarp`, and copies are in the zip sent back, under `review/`.")
+    add("- All three are in `~/cellwarpnext/cellwarp`, and copies are in the zip sent back, under the same path.")
     add("")
 
     # ------------------------------------------------------------------------------------------ the scripts that changed

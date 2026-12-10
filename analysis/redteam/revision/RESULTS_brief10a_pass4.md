@@ -2,7 +2,7 @@
 
 Paper PONE-D-26-42571, major revision. Engineer brief 10A, fourth pass: the accepted cuts, the tissue-pair control described, and exact p-values for its six-type pairs. 2026-12-10. Assembled by `analysis/redteam/revision/brief10a_pass4_results.py` from the records of the build; the numbers are read, not typed, and what the brief expects is read from the brief (sha256 `35828e7387dabbc5a3d2ac1a945e86ea89cc62fdea5d4fc496d6f4dd646d90ee`). The third build is the state of commit `7f52190`; the pass started on the tip `04b9a52`.
 
-Nothing became canonical. No submitted or deposited file, pin, check or canonical builder was changed, no package was installed, no window application was started, nothing was sent over the network, and no number of the closed inventory changed. Parts 1 to 7 ran no analysis. **No stop point of the brief was reached in Parts 1 to 7**; one reading of stop point 7 is put to the adviser in section 6. Part 8 (RV27) ran one analysis, under its own plan block, which was committed first: the gate passes for all 24 pairs, the 11 six-type pairs were enumerated, and 20 of 24 pairs pass under rule (a). Stop point 8 was not reached, and no text, table or figure was changed for the result. When this file was assembled, 51 tracked files differed from the start of the pass: none outside `analysis/redteam/revision/` and `docs/submission/plosone/revision/`, and under `figures/` only the 5 that Part 5 names (`out/S2_Fig.pdf`, `out/S2_Fig.png`, `out/check_report.json`, `out/text_audit.json`, `src/negative_control_figure.py`).
+Nothing became canonical. No submitted or deposited file, pin, check or canonical builder was changed, no package was installed, no window application was started, nothing was sent over the network, and no number of the closed inventory changed. Parts 1 to 7 ran no analysis. **No stop point of the brief was reached in Parts 1 to 7**; one reading of stop point 7 is put to the adviser in section 6. Part 8 (RV27) ran one analysis, under its own plan block, which was committed first: the gate passes for all 24 pairs, the 11 six-type pairs were enumerated, and 20 of 24 pairs pass under rule (a). Stop point 8 was not reached, and no text, table or figure was changed for the result. When this file was assembled, 53 tracked files differed from the start of the pass: none outside `analysis/redteam/revision/` and `docs/submission/plosone/revision/`, and under `figures/` only the 5 that Part 5 names (`out/S2_Fig.pdf`, `out/S2_Fig.png`, `out/check_report.json`, `out/text_audit.json`, `src/negative_control_figure.py`).
 
 ## 1. The three texts: entries applied, and the lines that differ from the third build
 
@@ -320,10 +320,12 @@ The names of the shared types of each pair, which no file held, are stored in `r
 
 | | before | after | the brief expects |
 |---|---|---|---|
-| `.venv/bin/python -m pytest` | 195 passed in 2.38s | not run | 195 passed |
-| `.venv/bin/python reproduce/validate.py` | 232/232 passed; 0 failed; 0 errors | not run | 232 of 232 |
+| `.venv/bin/python -m pytest` | 195 passed in 2.38s | 195 passed in 2.61s | 195 passed |
+| `.venv/bin/python reproduce/validate.py` | 232/232 passed; 0 failed; 0 errors | 232/232 passed; 0 failed; 0 errors | 232 of 232 |
 
 Every run that is reported gives what the brief expects: True.
+
+'After' was run after the last change to every file of this pass but two: this file, which reports the run, and the command log, which is closed after it. The two checks are run once more on the tip after the closing commit; that result is in the message sent back.
 
 ## 12. Where the author opens the two DOCX files and the PDF
 
@@ -331,7 +333,7 @@ Every run that is reported gives what the brief expects: True.
 - The changes at a glance: `docs/submission/plosone/revision/review/CellWarp_PLOSONE_manuscript_markup.docx` (a reading aid, not the file for upload).
 - The PDF to read, with the figures: `docs/submission/plosone/revision/review/CellWarp_PLOSONE_review_revised.pdf` (38 pages; 29 Fig1; 30 Fig2; 31 Fig3; 32 Fig4; 33 Fig5; 34 S1 Fig; 35 S2 Fig; 36 S3 Fig; 37 S4 Fig; 38 S5 Fig).
 - Where an entry of the two input files now stands: `docs/submission/plosone/revision/review/line_map.csv`.
-- All three are in `~/cellwarpnext/cellwarp`, and copies are in the zip sent back, under `review/`.
+- All three are in `~/cellwarpnext/cellwarp`, and copies are in the zip sent back, under the same path.
 
 ## 13. Scripts changed in this pass, and why
 
@@ -359,5 +361,6 @@ New scripts of the pass in `analysis/redteam/revision/`: `brief10a_pass4_results
 - `437d22f` Revision brief 10A, fourth pass, Part 6: the review PDF of the revised paper rebuilt
 - `5005ac3` Revision brief 10A, fourth pass, Part 7: the points to confirm
 - `1575f42` Revision plan: RV27 reading rules
+- `4ebbb06` Brief 10A, fourth pass, Part 8: RV27
 - the commits that follow the last of this list, the closing commit among them, are named in the message sent back.
 
