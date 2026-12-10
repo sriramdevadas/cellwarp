@@ -334,3 +334,21 @@ T210,Note,,"Not presented elsewhere in this paper. Its basal-ganglia values were
 T211,Note,,"Not presented elsewhere in this paper. Its basal-ganglia values were computed on values converted from the matrix as distributed, before the counts were recovered."
 T212,Note,,"Not presented elsewhere in this paper. It checks the analysis code against the deposit on the stored values of the matrix as distributed and on values converted from them, before the counts were recovered."
 T213,Note,(whole cell),"Counts the configuration test of each pair fit, 13 pairs × 4 series; none is a family row. Not presented elsewhere in this paper; its basal-ganglia fits were computed on the stored values of the matrix as distributed and on values converted from them, before the counts were recovered."
+T03,Source file,,output/phase3/bootstrap/bootstrap_summary.json
+T03,Source field,,distances.cv
+T04,Source file,,output/phase3/loocv/loocv_summary.json
+T04,Source field,,per_type_summary.mean_ratio
+T09,Source file,,analysis/donor_split/donor_split_shared_pca_results.json
+T09,Source field,,within_species.median_obs_null_ratio
+T10,Source file,,analysis/donor_split/donor_split_shared_pca_results.json
+T10,Source field,,cross_species_matched.median_obs_null_ratio
+T18,Source file,,analysis/within_species_matched/matched_control_results.json
+T18,Source field,,all_pairs_stats.mean_obs_null
+T62,Source file,,output/phase2/sensitivity/smartseq2/sensitivity_results.json
+T62,Source field,,rigidity_comparison.spearman_rho_ranks
+T63,Source file,,analysis/simulation_study/simulation_results.json
+T63,Source field,,null_calibration.rejection_rate_05
+T64,Source file,,analysis/simulation_study/sweep_spread_results.json
+T64,Source field,,sweep.3.recovery.1.median_rho
+T65,Source file,,analysis/simulation_study/simulation_results.json
+T65,Source field,,stability.3.mean_rho
