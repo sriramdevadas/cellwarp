@@ -1045,3 +1045,43 @@ s. Panel E of S2 Fig points to S1 Text. The heading it named stands in no versio
    texts (Part C of the same lookup). No value of the panel changes.
 
 A value that the text no longer prints is not thereby removed from a table or a figure.
+
+2026-12-10. Brief 10A, fourth pass, Part 8. Reading rules written by the adviser before any exact p-value of these pairs was computed.
+
+## RV27: exact p-values for the six-type pairs of the within-species tissue-pair control (entry T18)
+
+Written by the adviser on 2026-12-09, after reading TISSUE_PAIR_LOOKUP.md (the lookup for the fourth
+issue, 2026-12-09): the control behind panel E of S2 Fig tests each of its 24 pairs of tissues with
+10,000 random relabelings; 11 pairs share exactly six types, for which only 720 relabelings exist;
+two of them hold a stored p below 1/720. The stored distances, ratios, p-values and counts of draws
+of all 24 pairs had been seen. No exact p-value of any of the 11 pairs had been computed or seen.
+
+Why. Methods and S1 Text section 23 say that the p-values of the tests on six landmarks are exact.
+That holds for the four comparisons enumerated under brief 7 and not yet for these 11 pairs.
+
+Data and code. The cells of the primary analysis as rebuilt in Gate 1 (data/redteam_gate1/),
+normalized as the primary pipeline normalizes them. The functions of
+analysis/expanded_negative_controls/expanded_negative_controls.py, imported unchanged, with its
+constants: compute_tissue_centroids, enumerate_tissue_pairs, _pca_and_procrustes,
+_procrustes_distance_silent.
+
+Gate (fixed). The rule of the control must return the 24 pairs of within_species_pairs.csv and no
+other, each with the stored number of types and of components. The recomputed distance of every
+pair must equal the stored one within a relative 1e-5, and the recomputed ratio, with the stored
+seeds, within a relative 1e-4. If any pair fails, nothing is enumerated, and the paper states that
+the 11 pairs were tested by random relabelings and that their p-values are approximate.
+
+Test. For each of the 11 pairs with six types, the distance for all 720 orderings of the rows of
+the second matrix, after the PCA of that pair. m is 1, for the identity, plus the number of the
+other 719 orderings whose distance is at or below the observed distance times (1 + 1e-9). The
+exact p-value is m/720.
+
+Reading rules (fixed).
+(a) A six-type pair passes when its exact p-value is below 0.01, that is when m is 7 or less. The
+    13 pairs with more than six types keep their stored p-value. The number of pairs that pass, of
+    24, is reported whatever it is, and the legend of S2 Fig, S1 Text sections 15 and 23 and entry
+    T18 of S13 Table take it.
+(b) Entry T18 stays a pass rate outside the inferential family. The family does not change.
+(c) The stored ratios, their mean of 0.466 and the count of 17 pairs at or below the cross-species
+    value are not replaced: the recomputed ratios serve the gate only.
+(d) No stored result file of the control is changed.
