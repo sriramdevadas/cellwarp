@@ -15,6 +15,12 @@ The panel is unchanged in content (brief 9). Changes made in this copy
      analysis/expanded_negative_controls/, the primary result file and its null draws, as in the source. The
      random sample of 500 null ratios and the jitter use the source's generator and seed (RandomState(42)), in
      the source's order of calls.
+  5. Fourth pass of brief 10A (2026-12-10, Part 5; item s of amendment 3 of the brief 10A block of PLAN.md): the
+     last lines of the note in the panel. The source prints "(see Methods," and, on a line of its own,
+     " Expanded negative controls)"; this copy prints "(see S1 Text)". No version of the PLOS ONE manuscript, of
+     S1 Text or of S2 Text has held that heading (Part C of TISSUE_PAIR_LOOKUP.md of 9 December), and the control
+     is now described in S1 Text, section 15. Nothing else of the call changes: the two lines above it, the
+     position, the size and the box of the note are those of the source, and no value of the panel changes.
 """
 from __future__ import annotations
 
@@ -99,7 +105,7 @@ def draw(ax):
                  numerator=["procrustes", "distance"],
                  denominator=["permutation_test", "null_distribution_summary", "median"], total=int(len(within)))
     ax.text(0.98, 0.97, f"Within-species: {n_as_strong}/{len(within)} pairs ({frac:.0f}%)\nmore coherent than "
-            "cross-species\n(see Methods,\n Expanded negative controls)", transform=ax.transAxes, fontsize=rc.FS_TEXT,
+            "cross-species\n(see S1 Text)", transform=ax.transAxes, fontsize=rc.FS_TEXT,
             va="top", ha="right", bbox=dict(boxstyle="round,pad=0.3", facecolor="lightyellow", alpha=0.8))
     ax.set_xticks(range(len(cat_order)))
     ax.set_xticklabels([f"{cat}\nn={len(datasets[cat])}" for cat in cat_order], fontsize=rc.FS_TICK)

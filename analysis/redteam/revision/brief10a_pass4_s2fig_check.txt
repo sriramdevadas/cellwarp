@@ -1,0 +1,74 @@
+brief10a_pass4_s2fig_check.py: the files of docs/submission/plosone/revision/figures/ against the third build (7f52190)
+
+1, 2. FILES. files of figures/ in the third build 50, now 50, the same names: True
+   files that differ from the third build: 5
+      out/S2_Fig.pdf                     md5 720a869cb112cc385041d294693202f1 -> 4eb7cad603f5d2179871045624870180; 82425 -> 82295 bytes
+      out/S2_Fig.png                     md5 64edd26be8a5fe3d9d1695d03d614a65 -> 6b8cb20de45c0dcc12168382e42ecc55; 260759 -> 257482 bytes
+      out/check_report.json              md5 e1e1ec73418a3b7bfda6ba29adbf92f8 -> 616a400cb19d97ae1c9b4955ac681ad5; 23352 -> 23352 bytes
+      out/text_audit.json                md5 a44bdcdd6966d2b323bbab1ae34b481e -> 8fd7df215b15f749571b2054696d3d53; 164573 -> 164543 bytes
+      src/negative_control_figure.py     md5 95c27f345fc35049b3e700d6a327bdc1 -> 006bdfd15111e5eb3a70b152bdc312f8; 6316 -> 6945 bytes
+   the files of S2 Fig in out/ (the formats the build writes for a supporting figure): out/S2_Fig.pdf, out/S2_Fig.png; each differs: True
+   files of out/ that belong to another figure of the paper: 23 (Fig1, Fig2, Fig3, Fig4, Fig5, S1_Fig, S3_Fig, S4_Fig, S5_Fig); byte-identical to the third build: 23
+   sheets of the build checks: 6 (compare_Fig1.png, compare_Fig2.png, compare_Fig3.png, compare_Fig4.png, compare_Fig5.png, contact_sheet.png); byte-identical: 6. None shows S2 Fig: each compares or lists main figures.
+   other files of out/: build_reports.json; byte-identical: 1 of 1
+   figure_values.json byte-identical: True; scripts of src/: 15, of which 1 differ (src/negative_control_figure.py)
+
+3. TEXT AUDIT. places where out/text_audit.json differs from the third build: 1
+      /S2_Fig/text_objects[100]/text
+         third build: 'Within-species: 17/24 pairs (71%)\nmore coherent than cross-species\n(see Methods,\n Expanded negative controls)'
+         now:         'Within-species: 17/24 pairs (71%)\nmore coherent than cross-species\n(see S1 Text)'
+   text objects of S2 Fig: third build 250, now 250 (the brief: 250)
+   lines of the note: third build 4, now 3; lines kept, in the same order: 2 (True); lines lost: ['(see Methods,', ' Expanded negative controls)']; lines new: ['(see S1 Text)']
+
+4. CHECK REPORT. all_pass: True; failures: []; places where out/check_report.json differs from the third build: 3
+      /2_text/S2_Fig/pdf/text_spans        third build 220, now 219
+      /supporting_pdfs/S2_Fig/bytes        third build 82425, now 82295
+      /supporting_pdfs/S2_Fig/sha256       third build '6120566ae82c1b9d50c1b99b52950843542e07d172e5a670669e9e0e34e6d018', now 'eb95f608c7670659e645e34c00f6e75ab8d2b1816333f47e9fdb6351cd80e93a'
+   format requirements of S2 Fig: 4, the same as in the third build: True; all met: True; S2 Fig passes: True (third build: True)
+
+5. VALUES. entries of figure_values.json: third build 326, now 326; for panel E of S2 Fig: 6 and 6; the same: True
+      obs/null of each within-species tissue pair (violin and points): 24 values, median 0.45701906258810265; as drawn: (drawn, not printed) (analysis/expanded_negative_controls/within_species_pairs.csv)
+      obs/null of each self-comparison (violin and points): 50 values, median 0.03256588451011285; as drawn: (drawn, not printed) (analysis/expanded_negative_controls/self_comparison_results.csv)
+      cross-species observed distance (numerator of the star): 61.1529953159736; as drawn: (drawn, not printed) (output/phase2/scaled_35types/procrustes_results_35.json)
+      median of the cross-species null (denominator of the star and of the null violin): 117.10549426602002; as drawn: (drawn, not printed) (output/phase2/scaled_35types/procrustes_results_35.json)
+      cross-species null draws (violin of 500 sampled ratios): 10000 values, median 117.10549426602002; as drawn: (drawn as a violin) (output/phase2/scaled_35types/null_distribution_35.npy)
+      within-species pairs at or below the cross-species ratio (annotation): 17; as drawn: 17/24 pairs (71%) (analysis/expanded_negative_controls/within_species_pairs.csv)
+
+6. TEXT LAYER of out/S2_Fig.pdf. pages: 1 (third build 1); page 533.2 x 1194.1 pt (third build 533.2 x 1194.1); words 345 (third build 347)
+   line of the note now 'Within-species: 17/24 pairs (71%)': stands 1 times in the text layer
+   line of the note now 'more coherent than cross-species': stands 1 times in the text layer
+   line of the note now '(see S1 Text)': stands 1 times in the text layer
+   line the note lost '(see Methods,': stands 0 times in the text layer now (third build: 1)
+   line the note lost ' Expanded negative controls)': stands 0 times in the text layer now (third build: 1)
+   the lines of the note stand in the text layer in their order, the last of them '(see S1 Text)': True
+
+7. THE NOTE AND THE OTHER THINGS DRAWN (vector paths of the PDF; a path meets the box when their rectangles overlap or touch)
+   third build: paths on the page 631; the box of the note: x 346.3 to 471.7, y 474.9 to 513.0 pt (125.4 x 38.2 pt); words inside: Within-species: 17/24 pairs (71%) more coherent than cross-species (see Methods, Expanded negative controls)
+      the white ground of the panel's axes: x 74.2 to 477.4, y 471.1 to 676.3 pt; the box lies inside it, 3.8 pt below its top, 5.7 pt from its right edge, 272.2 pt from its left edge and 163.3 pt above its bottom
+      other paths that meet the box, the white grounds apart: 1
+         a dashed line: x 74.2 to 477.4, y 488.4 to 488.4 pt; stroke (0.5, 0.5, 0.5), dashed [ 2.96 1.28 ] 0; fill None
+      the nearest paths that do not meet it:
+         39.2 pt away: x 356.2 to 361.7, y 430.1 to 435.6 pt; stroke (1.0, 1.0, 1.0); fill (0.78, 0.16, 0.16)
+         57.5 pt away: x 319.4 to 332.9, y 568.9 to 581.7 pt; stroke (0.0, 0.0, 0.0); fill (0.89, 0.1, 0.11)
+         61.6 pt away: x 293.4 to 298.9, y 430.1 to 435.6 pt; stroke (1.0, 1.0, 1.0); fill (0.0, 0.54, 0.48)
+         62.9 pt away: x 74.2 to 477.4, y 576.0 to 576.0 pt; stroke (0.89, 0.1, 0.11), dashed [ .8 1.32 ] 0; fill None
+         90.8 pt away: x 366.7 to 366.7, y 381.1 to 384.1 pt; stroke (0.26, 0.26, 0.26); fill (0.26, 0.26, 0.26)
+   now: paths on the page 631; the box of the note: x 346.3 to 471.7, y 474.9 to 504.3 pt (125.4 x 29.5 pt); words inside: Within-species: 17/24 pairs (71%) more coherent than cross-species (see S1 Text)
+      the white ground of the panel's axes: x 74.2 to 477.4, y 471.1 to 676.3 pt; the box lies inside it, 3.8 pt below its top, 5.7 pt from its right edge, 272.2 pt from its left edge and 172.0 pt above its bottom
+      other paths that meet the box, the white grounds apart: 1
+         a dashed line: x 74.2 to 477.4, y 488.4 to 488.4 pt; stroke (0.5, 0.5, 0.5), dashed [ 2.96 1.28 ] 0; fill None
+      the nearest paths that do not meet it:
+         39.2 pt away: x 356.2 to 361.7, y 430.1 to 435.6 pt; stroke (1.0, 1.0, 1.0); fill (0.78, 0.16, 0.16)
+         61.6 pt away: x 293.4 to 298.9, y 430.1 to 435.6 pt; stroke (1.0, 1.0, 1.0); fill (0.0, 0.54, 0.48)
+         65.9 pt away: x 319.4 to 332.9, y 568.9 to 581.7 pt; stroke (0.0, 0.0, 0.0); fill (0.89, 0.1, 0.11)
+         71.6 pt away: x 74.2 to 477.4, y 576.0 to 576.0 pt; stroke (0.89, 0.1, 0.11), dashed [ .8 1.32 ] 0; fill None
+         90.8 pt away: x 366.7 to 366.7, y 381.1 to 384.1 pt; stroke (0.26, 0.26, 0.26); fill (0.26, 0.26, 0.26)
+   now: filled shapes (a violin, a point, the star) that meet the box: 0; solid lines (an axis) that meet it: 0; dashed lines that meet it: 1
+   the paths that meet the box now are those that met it in the third build, at the same places: True
+   the box now against the box of the third build: same left, right and top edge: True; its bottom edge is 8.7 pt higher
+
+8. THE TWO PAGES RENDERED at 200 dpi: 1482 x 3318 pixels (third build 1482 x 3318)
+   rows of pixels with a pixel that differs: 53 of 3318; every pixel that differs lies in x 346.0 to 472.0, y 494.3 to 513.4 pt
+   that rectangle lies inside the box of the note as the third build drew it (x 346.3 to 471.7, y 474.9 to 513.0 pt), to within one pixel (0.36 pt): True
+
+RESULT: every expected thing holds; nothing else of figures/ changed

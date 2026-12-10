@@ -512,7 +512,7 @@
      7.4055,
      16.5852
     ],
-    "text_spans": 220,
+    "text_spans": 219,
     "smallest_pt": 8.0,
     "largest_pt": 12.0,
     "fonts_of_the_text": [
@@ -1005,8 +1005,8 @@
    "sha256": "dc4c539fd7b0e16d94271694a9b52918cc7d732291172d3d32694310fce00e4c"
   },
   "S2_Fig": {
-   "bytes": 82425,
-   "sha256": "6120566ae82c1b9d50c1b99b52950843542e07d172e5a670669e9e0e34e6d018"
+   "bytes": 82295,
+   "sha256": "eb95f608c7670659e645e34c00f6e75ab8d2b1816333f47e9fdb6351cd80e93a"
   },
   "S3_Fig": {
    "bytes": 55320,
