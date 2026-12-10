@@ -1,5 +1,5 @@
 SOURCE  /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/revision/text/manuscript_combined.txt
-  md5 of the source (no pin checked)  20d00f2719b77d696cf2e0f1e61a09cd
+  md5 of the source (no pin checked)  aec8a09d26e9f98558e26e369ddaf5ea
   structure file                      manuscript_structure.json (describes this md5)
   section banners                     9: TITLE, Abstract, Introduction, Results, Discussion, Materials and methods, Acknowledgments, References, Supporting information
   content lines                       196
@@ -16,10 +16,10 @@ SOURCE  /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/revision/te
   figure / SI captions / tables       5 / 25 / 1
   references                          38
   Methods sub-headings added          'Analyses added after submission'
-  species names italicized            Homo sapiens x1 (submitted text: 1), Macaca mulatta x3 (submitted text: 3), Macaca nemestrina x1 (submitted text: 1), Microcebus murinus x1 (submitted text: 1)
+  species names italicized            Homo sapiens x1 (submitted text: 1), Macaca mulatta x2 (submitted text: 3), Macaca nemestrina x0 (submitted text: 1), Microcebus murinus x1 (submitted text: 1)
 
 OUTPUT  /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/revision/review/CellWarp_PLOSONE_manuscript_revised.docx
-  bytes                               83458
+  bytes                               79102
   font                                Times New Roman 12pt, single column, 2 line spacing
   heading styles (pt, bold)           level 1: 18, True; level 2: 16, True; level 3: 14, True
   paragraphs, all / content           167 / 159
@@ -30,43 +30,43 @@ OUTPUT  /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/revision/re
   title-page superscripts beyond the map  '*'
 
 ROUND TRIP
-  source lines joined bare            134136 characters (table rows and markers apart)
+  source lines joined bare            121475 characters (table rows and markers apart)
   caption boundaries taking ' '       30
-  joined characters                   134166
-  joined words                        20308
+  joined characters                   121505
+  joined words                        18232
   character-identical                 True
-  joined incl. Heading 1 paragraphs   134271
+  joined incl. Heading 1 paragraphs   121610
 
 CODE POINTS in the extracted text (paragraphs and table cells)
   U+00B2 in the source / as superscript  1 / 1
-  U+00B9 in the source / as superscript  5 / 5
+  U+00B9 in the source / as superscript  3 / 3
   U+1D40 in the source / as superscript  5 / 5
-  U+2074 in the source / as superscript  35 / 35
-  U+2075 in the source / as superscript  3 / 3
-  U+2076 in the source / as superscript  9 / 9
-  U+2078 in the source / as superscript  1 / 1
-  U+2079 in the source / as superscript  1 / 1
-  U+207B in the source / as superscript  46 / 46
-  U+2212 minus, literal and substituted  84
-  U+00D7 literal                       12
+  U+2074 in the source / as superscript  23 / 23
+  U+2075 in the source / as superscript  2 / 2
+  U+2076 in the source / as superscript  7 / 7
+  U+2078 in the source / as superscript  0 / 0
+  U+2079 in the source / as superscript  0 / 0
+  U+207B in the source / as superscript  31 / 31
+  U+2212 minus, literal and substituted  58
+  U+00D7 literal                       7
   U+00F3 literal                       1
   U+00F6 literal                       1
   U+0107 literal                       1
   U+03A3 literal                       1
   U+03B1 literal                       1
-  U+03C1 literal                       54
-  U+2013 literal                       90
+  U+03C1 literal                       41
+  U+2013 literal                       74
   U+2016 literal                       2
   U+2032 literal                       1
-  U+2192 literal                       8
+  U+2192 literal                       3
   U+2208 literal                       5
   U+221A literal                       2
-  U+2248 literal                       9
-  U+2264 literal                       5
+  U+2248 literal                       8
+  U+2264 literal                       4
   U+2265 literal                       3
   U+2014 em dash (the guard)           0
-  ASCII T, content paragraphs         432
-  ASCII T, incl. Heading 1            432
+  ASCII T, content paragraphs         414
+  ASCII T, incl. Heading 1            414
 
 XML  word/document.xml
   w:sectPr children                   footerReference pgSz pgMar lnNumType cols docGrid
@@ -75,9 +75,9 @@ XML  word/document.xml
   columns                             1
   paragraphs at w:line=480 auto       197 (table cells included)
   PAGE field in footer                yes
-  w:vertAlign superscript elements    58, carrying 107 characters
+  w:vertAlign superscript elements    40, carrying 73 characters
   bold runs, total / Fig / S / Table  38 / 5 / 25 / 1
-  italic runs                         6  Macaca mulatta, Macaca nemestrina, Macaca mulatta, Microcebus murinus, Macaca mulatta, Homo sapiens
+  italic runs                         4  Macaca mulatta, Microcebus murinus, Macaca mulatta, Homo sapiens
   package parts                       17
   thumbnail parts / relationships     0 / 0
 

@@ -48,6 +48,9 @@ Every change made in this copy:
      binomial-shaped pair. Each pair was read; none is a species name. The guard itself is unchanged.
      Second pass of brief 10A: one more word, "Reactome" (the pair "Reactome pathways", which the
      second issue of the main input file brings into Methods).
+     Fourth pass of brief 10A: one more word, "Additional" (the pair "Additional columns", a sentence
+     that begins with these words in the legend of S6 Table as the fourth issue of the supporting
+     input file gives it; the pair was read and is not a species name).
  10. Second pass of brief 10A: the column widths of Table 1. In the first build each of the six columns
      was 1 in wide and the table was left to the automatic fit, so that the header "Gene-standardized
      correlation" broke inside a word. The widths are now fixed (TABLE_COLUMN_WIDTHS: 0.85, 0.90, 0.70,
@@ -299,9 +302,10 @@ NOT_A_GENUS = (
 # pairs that the revised text introduces. Each pair was read; none is a species
 # name ("Ward linkage", "Enrichr libraries", "Fisher interval", "Basal ganglia",
 # "Arm replaced" in the header of Table 1, and sentence-initial words). Second
-# pass: "Reactome" ("Reactome pathways" in Methods).
+# pass: "Reactome" ("Reactome pathways" in Methods). Fourth pass: "Additional"
+# ("Additional columns", sentence-initial in the legend of S6 Table).
 NOT_A_GENUS += (
-    "Added", "Adjusted", "Agreement", "Alternative", "Analyses", "Arm", "Bars", "Basal",
+    "Added", "Additional", "Adjusted", "Agreement", "Alternative", "Analyses", "Arm", "Bars", "Basal",
     "Before", "Between", "Composition", "Correlation", "Counts",
     "Distinctiveness", "Enrichr", "Expression", "Filled", "Fisher",
     "Harmonized", "Here", "Integer", "Intervals", "Longer", "Membership",
