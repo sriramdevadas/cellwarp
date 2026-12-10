@@ -1,0 +1,3495 @@
+{
+ "test": "RV26: the raw matrix of the basal-ganglia release against the recovered counts (a check of the source)",
+ "plan": "analysis/redteam/revision/PLAN.md, RV26 block (commit ed915c4)",
+ "script": "analysis/redteam/revision/rv26_bg_raw_counts_check.py",
+ "stages_missing": [],
+ "summary": {
+  "analysed_file_against_L1": {
+   "bytes_local": 15810211358,
+   "bytes_in_the_list": 15810211358,
+   "md5_local": "f59d4120ddd157ba0ca002c553e28d36",
+   "checksum_in_the_list": "f59d4120ddd157ba0ca002c553e28d36",
+   "same_bytes_and_md5_as_the_list": true,
+   "etag_of_the_local_bytes_equals_the_etag_served_for_L1": true,
+   "lists_that_carry_this_entry": [
+    "20250930",
+    "20251031",
+    "20260131",
+    "20260228"
+   ]
+  },
+  "versions_listed": [
+   {
+    "release_list": "20250531",
+    "HMBA-10xMultiome-BG-Aligned": [
+     "20250531"
+    ],
+    "HMBA-10xMultiome-BG-Cross-Species": null
+   },
+   {
+    "release_list": "20250930",
+    "HMBA-10xMultiome-BG-Aligned": [
+     "20250630"
+    ],
+    "HMBA-10xMultiome-BG-Cross-Species": null
+   },
+   {
+    "release_list": "20251031",
+    "HMBA-10xMultiome-BG-Aligned": [
+     "20250630"
+    ],
+    "HMBA-10xMultiome-BG-Cross-Species": null
+   },
+   {
+    "release_list": "20260131",
+    "HMBA-10xMultiome-BG-Aligned": [
+     "20250630"
+    ],
+    "HMBA-10xMultiome-BG-Cross-Species": null
+   },
+   {
+    "release_list": "20260228",
+    "HMBA-10xMultiome-BG-Aligned": [
+     "20250630"
+    ],
+    "HMBA-10xMultiome-BG-Cross-Species": null
+   },
+   {
+    "release_list": "20260331",
+    "HMBA-10xMultiome-BG-Aligned": [
+     "20260331"
+    ],
+    "HMBA-10xMultiome-BG-Cross-Species": null
+   },
+   {
+    "release_list": "20260415",
+    "HMBA-10xMultiome-BG-Aligned": [
+     "20260331"
+    ],
+    "HMBA-10xMultiome-BG-Cross-Species": null
+   },
+   {
+    "release_list": "20260711",
+    "HMBA-10xMultiome-BG-Aligned": [
+     "20260331"
+    ],
+    "HMBA-10xMultiome-BG-Cross-Species": null
+   },
+   {
+    "release_list": "20261031",
+    "HMBA-10xMultiome-BG-Aligned": null,
+    "HMBA-10xMultiome-BG-Cross-Species": [
+     "20261031"
+    ]
+   },
+   {
+    "release_list": "20261101",
+    "HMBA-10xMultiome-BG-Aligned": null,
+    "HMBA-10xMultiome-BG-Cross-Species": [
+     "20261031"
+    ]
+   },
+   {
+    "release_list": "20261130",
+    "HMBA-10xMultiome-BG-Aligned": null,
+    "HMBA-10xMultiome-BG-Cross-Species": [
+     "20261031"
+    ]
+   },
+   {
+    "release_list": "20261201",
+    "HMBA-10xMultiome-BG-Aligned": null,
+    "HMBA-10xMultiome-BG-Cross-Species": [
+     "20261031"
+    ]
+   }
+  ],
+  "name_change": {
+   "last_list_with_HMBA-10xMultiome-BG-Aligned": "20260711",
+   "first_list_with_HMBA-10xMultiome-BG-Cross-Species": "20261031"
+  },
+  "version_20250630_served": {
+   "L1": {
+    "status": 200,
+    "date_of_the_response": "Wed, 09 Dec 2026 23:01:48 GMT"
+   },
+   "R1": {
+    "status": 200,
+    "date_of_the_response": "Wed, 09 Dec 2026 23:01:49 GMT"
+   }
+  },
+  "rule": {
+   "rule_of_the_plan_block_that_applied": "c",
+   "in_words": "R1 does not hold whole numbers",
+   "R2_under_rules_a_and_b": "a",
+   "R2_in_words": "R2 holds whole numbers, has the same nuclei and genes, and equals the recovered counts in every value"
+  },
+  "R1_under_rule_c": {
+   "all_nuclei_read": true,
+   "nuclei_compared": 1896133,
+   "genes_in_both_files": 16630,
+   "stored_values_compared": 6659444242,
+   "same_positions_stored_in_both_files": true,
+   "ln(1 + CPM) of the recovered counts": {
+    "largest_absolute_error": 1.7763568394002505e-15,
+    "largest_relative_error": 2.2204459719046818e-16,
+    "values_with_relative_error_above_1e-5": 0,
+    "equal_to_a_relative_error_of_1e-5_in_every_value": true,
+    "values_not_bit_identical_as_float64": 387914906,
+    "values_not_bit_identical_as_float32": 0,
+    "equal_to_float32_precision": true
+   },
+   "transforms_it_equals_to_a_relative_error_of_1e-5": [
+    "ln(1 + CPM)"
+   ],
+   "transforms_it_equals_to_float32_precision": [
+    "ln(1 + CPM)"
+   ]
+  },
+  "R2_against_the_recovered_counts": {
+   "nuclei": {
+    "in_the_raw_file": 1896133,
+    "in_the_recovered_counts_file": 1896133,
+    "in_both": 1896133,
+    "in_the_raw_file_only": 0,
+    "in_the_recovered_counts_file_only": 0,
+    "same_order": true
+   },
+   "genes": {
+    "in_the_raw_file": 16630,
+    "in_the_recovered_counts_file": 16630,
+    "in_both": 16630,
+    "in_the_raw_file_only": 0,
+    "in_the_recovered_counts_file_only": 0,
+    "same_order": true
+   },
+   "matched_nuclei_compared": 1896133,
+   "stored_values": {
+    "of_the_raw_file_read": 6659444242,
+    "of_the_recovered_counts_file_read": 6659444242,
+    "positions_stored_in_both_and_compared": 6659444242,
+    "positions_stored_in_the_raw_file_only": 0,
+    "of_those_holding_a_nonzero_value": 0,
+    "positions_stored_in_the_recovered_counts_file_only": 0,
+    "of_those_holding_a_nonzero_count": 0,
+    "of_the_raw_file_in_nuclei_without_a_match": 0,
+    "of_the_raw_file_in_genes_without_a_match": 0,
+    "of_those_nonzero": 0,
+    "of_the_recovered_counts_file_in_genes_without_a_match": 0
+   },
+   "differences": {
+    "positions_stored_in_both_whose_values_differ": 0,
+    "positions_whose_values_differ_counting_a_position_not_stored_as_0": 0,
+    "nuclei_with_any_difference": 0,
+    "genes_with_any_difference": 0,
+    "largest_difference": null,
+    "sum_of_absolute_differences": 0.0,
+    "sum_of_raw_minus_recovered": 0.0
+   },
+   "equal_in_every_value_of_the_matched_part": true,
+   "same_nuclei_and_genes": true,
+   "equal_in_every_value_nucleus_and_gene": true
+  }
+ },
+ "selftest_first_run": {
+  "files": "~/cellwarpnext/cellwarp/data/revision/rv26/selftest",
+  "nuclei_taken_from_the_counts_file": 3000,
+  "planted": {
+   "nuclei_removed": 7,
+   "nuclei_added": 5,
+   "genes_removed": 3,
+   "genes_added": 2,
+   "values_changed": 14,
+   "positions_dropped": 4,
+   "positions_added_nonzero": 6,
+   "positions_added_as_stored_zeros": 9,
+   "rows_and_columns_reordered": true,
+   "indices_unsorted_within_rows": true
+  },
+  "checks": 108,
+  "failed": 0,
+  "failures": [],
+  "seconds": 25.7
+ },
+ "selftest": {
+  "files": "~/cellwarpnext/cellwarp/data/revision/rv26/selftest",
+  "nuclei_taken_from_the_counts_file": 3000,
+  "planted": {
+   "nuclei_removed": 7,
+   "nuclei_added": 5,
+   "genes_removed": 3,
+   "genes_added": 2,
+   "values_changed": 14,
+   "positions_dropped": 4,
+   "positions_added_nonzero": 6,
+   "positions_added_as_stored_zeros": 9,
+   "rows_and_columns_reordered": true,
+   "indices_unsorted_within_rows": true
+  },
+  "checks": 124,
+  "failed": 0,
+  "failures": [],
+  "seconds": 34.8
+ },
+ "lists": {
+  "listing_of_releases": {
+   "request": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/?list-type=2&prefix=releases/&delimiter=/",
+   "file": "~/cellwarpnext/cellwarp/data/revision/rv26/manifests/listing_releases.xml",
+   "sha256": "b5b8bbebb2ee68f6ce08bcd8920240cc7dcf636b40e852ecc6f2d943a43c9b21",
+   "response": {
+    "status_line": "HTTP/1.1 200 OK",
+    "status": 200,
+    "headers": {
+     "x-amz-id-2": "enj8GDG92ZUA9K28dSzcS47yaQXDti7FDcUxo60uJBKer2fEOS+DCPJm+n+6+JLm2uQR//iCpqPbE89BVBCtn3rsPLfKaHLJ",
+     "x-amz-request-id": "Q4J9EK3RP7W4TKPQ",
+     "server": "AmazonS3",
+     "date": "Wed, 09 Dec 2026 23:00:33 GMT",
+     "x-amz-bucket-region": "us-west-2",
+     "content-type": "application/xml",
+     "transfer-encoding": "chunked"
+    }
+   },
+   "is_truncated": "false",
+   "key_count": 21,
+   "release_folders": [
+    "20230630",
+    "20230830",
+    "20231215",
+    "20240330",
+    "20240831",
+    "20241115",
+    "20241130",
+    "20250131",
+    "20250331",
+    "20250531",
+    "20250930",
+    "20251031",
+    "20260131",
+    "20260228",
+    "20260331",
+    "20260415",
+    "20260711",
+    "20261031",
+    "20261101",
+    "20261130",
+    "20261201"
+   ],
+   "folders_from_20250531_on": [
+    "20250531",
+    "20250930",
+    "20251031",
+    "20260131",
+    "20260228",
+    "20260331",
+    "20260415",
+    "20260711",
+    "20261031",
+    "20261101",
+    "20261130",
+    "20261201"
+   ],
+   "folders_before_20250531_not_downloaded": [
+    "20230630",
+    "20230830",
+    "20231215",
+    "20240330",
+    "20240831",
+    "20241115",
+    "20241130",
+    "20250131",
+    "20250331"
+   ],
+   "file_lists_held": [
+    "20250531",
+    "20250930",
+    "20251031",
+    "20260131",
+    "20260228",
+    "20260331",
+    "20260415",
+    "20260711",
+    "20261031",
+    "20261101",
+    "20261130",
+    "20261201"
+   ],
+   "held_equals_folders_from_20250531_on": true
+  },
+  "file_lists": {
+   "20250531": {
+    "release": "20250531",
+    "request": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/releases/20250531/manifest.json",
+    "file": "~/cellwarpnext/cellwarp/data/revision/rv26/manifests/20250531/manifest.json",
+    "bytes": 253138,
+    "sha256": "12a58f42c06aff0a0cb8bdd7069b73273f64dbd144557d46a7a3242887f14478",
+    "md5": "2a7665b5ee7ce8c3013ca9c3cae85b1f",
+    "response": {
+     "status": 200,
+     "last-modified": "Mon, 12 May 2025 18:40:23 GMT",
+     "etag": "\"2a7665b5ee7ce8c3013ca9c3cae85b1f\"",
+     "content-length": "253138",
+     "date": "Wed, 09 Dec 2026 23:00:51 GMT"
+    },
+    "etag_equals_md5": true,
+    "content_length_equals_bytes": true,
+    "version_field": "20250531",
+    "resource_uri": "s3://allen-brain-cell-atlas/",
+    "datasets_of_the_basal_ganglia_multiome_named": [
+     "HMBA-10xMultiome-BG",
+     "HMBA-10xMultiome-BG-Aligned"
+    ],
+    "entries": {
+     "HMBA-10xMultiome-BG-Aligned": {
+      "matrices": {
+       "log2": {
+        "version": "20250531",
+        "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20250531/HMBA-10xMultiome-BG-Aligned-log2.h5ad",
+        "bytes": 17308829774,
+        "checksum": "15551f46a92fbcb3b9ddfd64fe255e19",
+        "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/HMBA-10xMultiome-BG-Aligned/20250531/HMBA-10xMultiome-BG-Aligned-log2.h5ad",
+        "keys": "expression_matrices > HMBA-10xMultiome-BG-Aligned > log2 > files > h5ad"
+       },
+       "raw": {
+        "version": "20250531",
+        "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20250531/HMBA-10xMultiome-BG-Aligned-raw.h5ad",
+        "bytes": 18790452467,
+        "checksum": "b67a224b1b2f45979dbc493dd3458707",
+        "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/HMBA-10xMultiome-BG-Aligned/20250531/HMBA-10xMultiome-BG-Aligned-raw.h5ad",
+        "keys": "expression_matrices > HMBA-10xMultiome-BG-Aligned > raw > files > h5ad"
+       }
+      },
+      "files_listed": 8,
+      "other_files": [
+       {
+        "version": "20250531",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20250531/donor.csv",
+        "size": 1739,
+        "file_hash": "e0046954bddd288c18c44d6626310b59"
+       },
+       {
+        "version": "20250531",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20250531/cell_metadata.csv",
+        "size": 448603019,
+        "file_hash": "e65fae49034113d871a5ce9353d10687"
+       },
+       {
+        "version": "20250531",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20250531/gene.csv",
+        "size": 1147879,
+        "file_hash": "1478153bdb1e2bb3e6bb4df11549237b"
+       },
+       {
+        "version": "20250531",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20250531/value_sets.csv",
+        "size": 4864,
+        "file_hash": "aec82dff5e944d57fc1600e9f7c2411d"
+       },
+       {
+        "version": "20250531",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20250531/library.csv",
+        "size": 58249,
+        "file_hash": "d1347a816c55dcbe83b1a36afa7843f1"
+       },
+       {
+        "version": "20250531",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20250531/views/example_gene_expression.csv",
+        "size": 135166072,
+        "file_hash": "8a89094240576273a3b935c7852780ea"
+       }
+      ],
+      "directory_listing": {
+       "expression_matrices": {
+        "version": "20250531",
+        "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20250531",
+        "total_size": 36099282241
+       },
+       "metadata": {
+        "version": "20250531",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20250531",
+        "total_size": 584981822
+       }
+      }
+     }
+    },
+    "entries_cut_to": "~/cellwarpnext/cellwarp/data/revision/rv26/manifest_entries/20250531_entries.json"
+   },
+   "20250930": {
+    "release": "20250930",
+    "request": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/releases/20250930/manifest.json",
+    "file": "~/cellwarpnext/cellwarp/data/revision/rv26/manifests/20250930/manifest.json",
+    "bytes": 348465,
+    "sha256": "c05959608c286cdcc80bc44a0182e3880eded5fb1d350a98f6e477b0f9d91ddd",
+    "md5": "1d21324ec7598cb6e19e328e11cad480",
+    "response": {
+     "status": 200,
+     "last-modified": "Wed, 05 Nov 2025 18:07:38 GMT",
+     "etag": "\"1d21324ec7598cb6e19e328e11cad480\"",
+     "content-length": "348465",
+     "date": "Wed, 09 Dec 2026 23:00:52 GMT"
+    },
+    "etag_equals_md5": true,
+    "content_length_equals_bytes": true,
+    "version_field": "20250930",
+    "resource_uri": "s3://allen-brain-cell-atlas/",
+    "datasets_of_the_basal_ganglia_multiome_named": [
+     "HMBA-10xMultiome-BG",
+     "HMBA-10xMultiome-BG-Aligned"
+    ],
+    "entries": {
+     "HMBA-10xMultiome-BG-Aligned": {
+      "matrices": {
+       "log2": {
+        "version": "20250630",
+        "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20250630/HMBA-10xMultiome-BG-Aligned-log2.h5ad",
+        "bytes": 15810211358,
+        "checksum": "f59d4120ddd157ba0ca002c553e28d36",
+        "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/HMBA-10xMultiome-BG-Aligned/20250630/HMBA-10xMultiome-BG-Aligned-log2.h5ad",
+        "keys": "expression_matrices > HMBA-10xMultiome-BG-Aligned > log2 > files > h5ad"
+       },
+       "raw": {
+        "version": "20250630",
+        "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20250630/HMBA-10xMultiome-BG-Aligned-raw.h5ad",
+        "bytes": 17163888519,
+        "checksum": "ec00a93eaf5154de3a3517c074a2080d",
+        "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/HMBA-10xMultiome-BG-Aligned/20250630/HMBA-10xMultiome-BG-Aligned-raw.h5ad",
+        "keys": "expression_matrices > HMBA-10xMultiome-BG-Aligned > raw > files > h5ad"
+       }
+      },
+      "files_listed": 8,
+      "other_files": [
+       {
+        "version": "20250630",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20250630/cell_metadata.csv",
+        "size": 424803859,
+        "file_hash": "2a23533e49a2182d3f352400431abf0b"
+       },
+       {
+        "version": "20250630",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20250630/donor.csv",
+        "size": 1968,
+        "file_hash": "ff2ab97bc654f63f41a41bbf47eeb466"
+       },
+       {
+        "version": "20250630",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20250630/gene.csv",
+        "size": 1147879,
+        "file_hash": "1478153bdb1e2bb3e6bb4df11549237b"
+       },
+       {
+        "version": "20250630",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20250630/library.csv",
+        "size": 85274,
+        "file_hash": "5882c609777f7044c98a18740a504274"
+       },
+       {
+        "version": "20250630",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20250630/value_sets.csv",
+        "size": 4161,
+        "file_hash": "da8f35327cf07915b739da176bb07ca3"
+       },
+       {
+        "version": "20250630",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20250630/views/example_gene_expression.csv",
+        "size": 135166072,
+        "file_hash": "f315bc5475b5823acd6674d6e57420ca"
+       }
+      ],
+      "directory_listing": {
+       "expression_matrices": {
+        "version": "20250630",
+        "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20250630",
+        "total_size": 32974099877
+       },
+       "metadata": {
+        "version": "20250630",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20250630",
+        "total_size": 561209213
+       }
+      }
+     }
+    },
+    "entries_cut_to": "~/cellwarpnext/cellwarp/data/revision/rv26/manifest_entries/20250930_entries.json"
+   },
+   "20251031": {
+    "release": "20251031",
+    "request": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/releases/20251031/manifest.json",
+    "file": "~/cellwarpnext/cellwarp/data/revision/rv26/manifests/20251031/manifest.json",
+    "bytes": 382286,
+    "sha256": "c62ab913b6f952861dd6e1801e9e041fe55285569625dd21fba00f2b4d53ef49",
+    "md5": "a95f9b4b3f0466f5ca4c21e5168866d5",
+    "response": {
+     "status": 200,
+     "last-modified": "Fri, 07 Nov 2025 18:47:49 GMT",
+     "etag": "\"a95f9b4b3f0466f5ca4c21e5168866d5\"",
+     "content-length": "382286",
+     "date": "Wed, 09 Dec 2026 23:00:54 GMT"
+    },
+    "etag_equals_md5": true,
+    "content_length_equals_bytes": true,
+    "version_field": "20251031",
+    "resource_uri": "s3://allen-brain-cell-atlas/",
+    "datasets_of_the_basal_ganglia_multiome_named": [
+     "HMBA-10xMultiome-BG",
+     "HMBA-10xMultiome-BG-Aligned"
+    ],
+    "entries": {
+     "HMBA-10xMultiome-BG-Aligned": {
+      "matrices": {
+       "log2": {
+        "version": "20250630",
+        "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20250630/HMBA-10xMultiome-BG-Aligned-log2.h5ad",
+        "bytes": 15810211358,
+        "checksum": "f59d4120ddd157ba0ca002c553e28d36",
+        "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/HMBA-10xMultiome-BG-Aligned/20250630/HMBA-10xMultiome-BG-Aligned-log2.h5ad",
+        "keys": "expression_matrices > HMBA-10xMultiome-BG-Aligned > log2 > files > h5ad"
+       },
+       "raw": {
+        "version": "20250630",
+        "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20250630/HMBA-10xMultiome-BG-Aligned-raw.h5ad",
+        "bytes": 17163888519,
+        "checksum": "ec00a93eaf5154de3a3517c074a2080d",
+        "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/HMBA-10xMultiome-BG-Aligned/20250630/HMBA-10xMultiome-BG-Aligned-raw.h5ad",
+        "keys": "expression_matrices > HMBA-10xMultiome-BG-Aligned > raw > files > h5ad"
+       }
+      },
+      "files_listed": 8,
+      "other_files": [
+       {
+        "version": "20250630",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20250630/cell_metadata.csv",
+        "size": 424803859,
+        "file_hash": "2a23533e49a2182d3f352400431abf0b"
+       },
+       {
+        "version": "20250630",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20250630/donor.csv",
+        "size": 1968,
+        "file_hash": "ff2ab97bc654f63f41a41bbf47eeb466"
+       },
+       {
+        "version": "20250630",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20250630/gene.csv",
+        "size": 1147879,
+        "file_hash": "1478153bdb1e2bb3e6bb4df11549237b"
+       },
+       {
+        "version": "20250630",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20250630/library.csv",
+        "size": 85274,
+        "file_hash": "5882c609777f7044c98a18740a504274"
+       },
+       {
+        "version": "20250630",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20250630/value_sets.csv",
+        "size": 4161,
+        "file_hash": "da8f35327cf07915b739da176bb07ca3"
+       },
+       {
+        "version": "20250630",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20250630/views/example_gene_expression.csv",
+        "size": 135166072,
+        "file_hash": "f315bc5475b5823acd6674d6e57420ca"
+       }
+      ],
+      "directory_listing": {
+       "expression_matrices": {
+        "version": "20250630",
+        "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20250630",
+        "total_size": 32974099877
+       },
+       "metadata": {
+        "version": "20250630",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20250630",
+        "total_size": 561209213
+       }
+      }
+     }
+    },
+    "entries_cut_to": "~/cellwarpnext/cellwarp/data/revision/rv26/manifest_entries/20251031_entries.json"
+   },
+   "20260131": {
+    "release": "20260131",
+    "request": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/releases/20260131/manifest.json",
+    "file": "~/cellwarpnext/cellwarp/data/revision/rv26/manifests/20260131/manifest.json",
+    "bytes": 394141,
+    "sha256": "9b18dd469ed2d802ecc595509f553df60812490228968c608393692517fda278",
+    "md5": "cf7c441f74804eaa48677dfd2e4aad9c",
+    "response": {
+     "status": 200,
+     "last-modified": "Tue, 10 Feb 2026 19:56:16 GMT",
+     "etag": "\"cf7c441f74804eaa48677dfd2e4aad9c\"",
+     "content-length": "394141",
+     "date": "Wed, 09 Dec 2026 23:00:57 GMT"
+    },
+    "etag_equals_md5": true,
+    "content_length_equals_bytes": true,
+    "version_field": "20260131",
+    "resource_uri": "s3://allen-brain-cell-atlas/",
+    "datasets_of_the_basal_ganglia_multiome_named": [
+     "HMBA-10xMultiome-BG",
+     "HMBA-10xMultiome-BG-Aligned"
+    ],
+    "entries": {
+     "HMBA-10xMultiome-BG-Aligned": {
+      "matrices": {
+       "log2": {
+        "version": "20250630",
+        "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20250630/HMBA-10xMultiome-BG-Aligned-log2.h5ad",
+        "bytes": 15810211358,
+        "checksum": "f59d4120ddd157ba0ca002c553e28d36",
+        "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/HMBA-10xMultiome-BG-Aligned/20250630/HMBA-10xMultiome-BG-Aligned-log2.h5ad",
+        "keys": "expression_matrices > HMBA-10xMultiome-BG-Aligned > log2 > files > h5ad"
+       },
+       "raw": {
+        "version": "20250630",
+        "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20250630/HMBA-10xMultiome-BG-Aligned-raw.h5ad",
+        "bytes": 17163888519,
+        "checksum": "ec00a93eaf5154de3a3517c074a2080d",
+        "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/HMBA-10xMultiome-BG-Aligned/20250630/HMBA-10xMultiome-BG-Aligned-raw.h5ad",
+        "keys": "expression_matrices > HMBA-10xMultiome-BG-Aligned > raw > files > h5ad"
+       }
+      },
+      "files_listed": 8,
+      "other_files": [
+       {
+        "version": "20250630",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20250630/cell_metadata.csv",
+        "size": 424803859,
+        "file_hash": "2a23533e49a2182d3f352400431abf0b"
+       },
+       {
+        "version": "20250630",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20250630/donor.csv",
+        "size": 1968,
+        "file_hash": "ff2ab97bc654f63f41a41bbf47eeb466"
+       },
+       {
+        "version": "20250630",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20250630/gene.csv",
+        "size": 1147879,
+        "file_hash": "1478153bdb1e2bb3e6bb4df11549237b"
+       },
+       {
+        "version": "20250630",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20250630/library.csv",
+        "size": 85274,
+        "file_hash": "5882c609777f7044c98a18740a504274"
+       },
+       {
+        "version": "20250630",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20250630/value_sets.csv",
+        "size": 4161,
+        "file_hash": "da8f35327cf07915b739da176bb07ca3"
+       },
+       {
+        "version": "20250630",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20250630/views/example_gene_expression.csv",
+        "size": 135166072,
+        "file_hash": "f315bc5475b5823acd6674d6e57420ca"
+       }
+      ],
+      "directory_listing": {
+       "metadata": {
+        "version": "20250630",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20250630",
+        "total_size": 561209213
+       },
+       "expression_matrices": {
+        "version": "20250630",
+        "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20250630",
+        "total_size": 32974099877
+       }
+      }
+     }
+    },
+    "entries_cut_to": "~/cellwarpnext/cellwarp/data/revision/rv26/manifest_entries/20260131_entries.json"
+   },
+   "20260228": {
+    "release": "20260228",
+    "request": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/releases/20260228/manifest.json",
+    "file": "~/cellwarpnext/cellwarp/data/revision/rv26/manifests/20260228/manifest.json",
+    "bytes": 403949,
+    "sha256": "f87449ce1728bcbbb4d1e4deb47fab9d789833b604bbf5da28ff8da4fa0faac0",
+    "md5": "4c798a964b7d1d997b448c4a4b23a288",
+    "response": {
+     "status": 200,
+     "last-modified": "Wed, 18 Feb 2026 18:11:33 GMT",
+     "etag": "\"4c798a964b7d1d997b448c4a4b23a288\"",
+     "content-length": "403949",
+     "date": "Wed, 09 Dec 2026 23:00:26 GMT"
+    },
+    "etag_equals_md5": true,
+    "content_length_equals_bytes": true,
+    "version_field": "20260228",
+    "resource_uri": "s3://allen-brain-cell-atlas/",
+    "datasets_of_the_basal_ganglia_multiome_named": [
+     "HMBA-10xMultiome-BG",
+     "HMBA-10xMultiome-BG-Aligned"
+    ],
+    "entries": {
+     "HMBA-10xMultiome-BG-Aligned": {
+      "matrices": {
+       "log2": {
+        "version": "20250630",
+        "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20250630/HMBA-10xMultiome-BG-Aligned-log2.h5ad",
+        "bytes": 15810211358,
+        "checksum": "f59d4120ddd157ba0ca002c553e28d36",
+        "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/HMBA-10xMultiome-BG-Aligned/20250630/HMBA-10xMultiome-BG-Aligned-log2.h5ad",
+        "keys": "expression_matrices > HMBA-10xMultiome-BG-Aligned > log2 > files > h5ad"
+       },
+       "raw": {
+        "version": "20250630",
+        "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20250630/HMBA-10xMultiome-BG-Aligned-raw.h5ad",
+        "bytes": 17163888519,
+        "checksum": "ec00a93eaf5154de3a3517c074a2080d",
+        "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/HMBA-10xMultiome-BG-Aligned/20250630/HMBA-10xMultiome-BG-Aligned-raw.h5ad",
+        "keys": "expression_matrices > HMBA-10xMultiome-BG-Aligned > raw > files > h5ad"
+       }
+      },
+      "files_listed": 8,
+      "other_files": [
+       {
+        "version": "20250630",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20250630/cell_metadata.csv",
+        "size": 424803859,
+        "file_hash": "2a23533e49a2182d3f352400431abf0b"
+       },
+       {
+        "version": "20250630",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20250630/donor.csv",
+        "size": 1968,
+        "file_hash": "ff2ab97bc654f63f41a41bbf47eeb466"
+       },
+       {
+        "version": "20250630",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20250630/gene.csv",
+        "size": 1147879,
+        "file_hash": "1478153bdb1e2bb3e6bb4df11549237b"
+       },
+       {
+        "version": "20250630",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20250630/library.csv",
+        "size": 85274,
+        "file_hash": "5882c609777f7044c98a18740a504274"
+       },
+       {
+        "version": "20250630",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20250630/value_sets.csv",
+        "size": 4161,
+        "file_hash": "da8f35327cf07915b739da176bb07ca3"
+       },
+       {
+        "version": "20250630",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20250630/views/example_gene_expression.csv",
+        "size": 135166072,
+        "file_hash": "f315bc5475b5823acd6674d6e57420ca"
+       }
+      ],
+      "directory_listing": {
+       "expression_matrices": {
+        "version": "20250630",
+        "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20250630",
+        "total_size": 32974099877
+       },
+       "metadata": {
+        "version": "20250630",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20250630",
+        "total_size": 561209213
+       }
+      }
+     }
+    },
+    "entries_cut_to": "~/cellwarpnext/cellwarp/data/revision/rv26/manifest_entries/20260228_entries.json"
+   },
+   "20260331": {
+    "release": "20260331",
+    "request": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/releases/20260331/manifest.json",
+    "file": "~/cellwarpnext/cellwarp/data/revision/rv26/manifests/20260331/manifest.json",
+    "bytes": 403949,
+    "sha256": "7a4936999e4ac2c8cdea95c17c64728a2e6695b9d19506077d897cc0dcdf7db7",
+    "md5": "670773c4f83817020b3e06c0b6669716",
+    "response": {
+     "status": 200,
+     "last-modified": "Tue, 07 Apr 2026 18:08:46 GMT",
+     "etag": "\"670773c4f83817020b3e06c0b6669716\"",
+     "content-length": "403949",
+     "date": "Wed, 09 Dec 2026 23:00:59 GMT"
+    },
+    "etag_equals_md5": true,
+    "content_length_equals_bytes": true,
+    "version_field": "20260331",
+    "resource_uri": "s3://allen-brain-cell-atlas/",
+    "datasets_of_the_basal_ganglia_multiome_named": [
+     "HMBA-10xMultiome-BG",
+     "HMBA-10xMultiome-BG-Aligned"
+    ],
+    "entries": {
+     "HMBA-10xMultiome-BG-Aligned": {
+      "matrices": {
+       "log2": {
+        "version": "20260331",
+        "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20260331/HMBA-10xMultiome-BG-Aligned-log2.h5ad",
+        "bytes": 15833210094,
+        "checksum": "095b9a64cfbc6c5ed1f5e20130e1d23c",
+        "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/HMBA-10xMultiome-BG-Aligned/20260331/HMBA-10xMultiome-BG-Aligned-log2.h5ad",
+        "keys": "expression_matrices > HMBA-10xMultiome-BG-Aligned > log2 > files > h5ad"
+       },
+       "raw": {
+        "version": "20260331",
+        "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20260331/HMBA-10xMultiome-BG-Aligned-raw.h5ad",
+        "bytes": 15393010459,
+        "checksum": "35dbaad0d1e30b096e8f96dcd87e719c",
+        "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/HMBA-10xMultiome-BG-Aligned/20260331/HMBA-10xMultiome-BG-Aligned-raw.h5ad",
+        "keys": "expression_matrices > HMBA-10xMultiome-BG-Aligned > raw > files > h5ad"
+       }
+      },
+      "files_listed": 8,
+      "other_files": [
+       {
+        "version": "20260331",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20260331/cell_metadata.csv",
+        "size": 424803859,
+        "file_hash": "2a23533e49a2182d3f352400431abf0b"
+       },
+       {
+        "version": "20260331",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20260331/donor.csv",
+        "size": 1968,
+        "file_hash": "ff2ab97bc654f63f41a41bbf47eeb466"
+       },
+       {
+        "version": "20260331",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20260331/views/example_gene_expression.csv",
+        "size": 114802802,
+        "file_hash": "1e4902c99cd315c4fa06d3f058ed4095"
+       },
+       {
+        "version": "20260331",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20260331/gene.csv",
+        "size": 1147879,
+        "file_hash": "1478153bdb1e2bb3e6bb4df11549237b"
+       },
+       {
+        "version": "20260331",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20260331/library.csv",
+        "size": 85274,
+        "file_hash": "5882c609777f7044c98a18740a504274"
+       },
+       {
+        "version": "20260331",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20260331/value_sets.csv",
+        "size": 4161,
+        "file_hash": "da8f35327cf07915b739da176bb07ca3"
+       }
+      ],
+      "directory_listing": {
+       "metadata": {
+        "version": "20260331",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20260331",
+        "total_size": 655648745
+       },
+       "expression_matrices": {
+        "version": "20260331",
+        "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20260331",
+        "total_size": 31226220553
+       }
+      }
+     }
+    },
+    "entries_cut_to": "~/cellwarpnext/cellwarp/data/revision/rv26/manifest_entries/20260331_entries.json"
+   },
+   "20260415": {
+    "release": "20260415",
+    "request": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/releases/20260415/manifest.json",
+    "file": "~/cellwarpnext/cellwarp/data/revision/rv26/manifests/20260415/manifest.json",
+    "bytes": 403949,
+    "sha256": "3c7bd1c5e91001dd6421f9aae27f5af4fcb9d3acb57d7973fcdba9518c19a4c4",
+    "md5": "6bc84d30ce3b908eb718e8f7dfb82c8d",
+    "response": {
+     "status": 200,
+     "last-modified": "Mon, 13 Apr 2026 21:20:20 GMT",
+     "etag": "\"6bc84d30ce3b908eb718e8f7dfb82c8d\"",
+     "content-length": "403949",
+     "date": "Wed, 09 Dec 2026 23:01:00 GMT"
+    },
+    "etag_equals_md5": true,
+    "content_length_equals_bytes": true,
+    "version_field": "20260415",
+    "resource_uri": "s3://allen-brain-cell-atlas/",
+    "datasets_of_the_basal_ganglia_multiome_named": [
+     "HMBA-10xMultiome-BG",
+     "HMBA-10xMultiome-BG-Aligned"
+    ],
+    "entries": {
+     "HMBA-10xMultiome-BG-Aligned": {
+      "matrices": {
+       "log2": {
+        "version": "20260331",
+        "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20260331/HMBA-10xMultiome-BG-Aligned-log2.h5ad",
+        "bytes": 15833210094,
+        "checksum": "095b9a64cfbc6c5ed1f5e20130e1d23c",
+        "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/HMBA-10xMultiome-BG-Aligned/20260331/HMBA-10xMultiome-BG-Aligned-log2.h5ad",
+        "keys": "expression_matrices > HMBA-10xMultiome-BG-Aligned > log2 > files > h5ad"
+       },
+       "raw": {
+        "version": "20260331",
+        "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20260331/HMBA-10xMultiome-BG-Aligned-raw.h5ad",
+        "bytes": 15393010459,
+        "checksum": "35dbaad0d1e30b096e8f96dcd87e719c",
+        "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/HMBA-10xMultiome-BG-Aligned/20260331/HMBA-10xMultiome-BG-Aligned-raw.h5ad",
+        "keys": "expression_matrices > HMBA-10xMultiome-BG-Aligned > raw > files > h5ad"
+       }
+      },
+      "files_listed": 8,
+      "other_files": [
+       {
+        "version": "20260415",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20260415/cell_metadata.csv",
+        "size": 425987899,
+        "file_hash": "4c9c155e56e32c9b9cd1c093f46f848c"
+       },
+       {
+        "version": "20260415",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20260415/donor.csv",
+        "size": 1968,
+        "file_hash": "ff2ab97bc654f63f41a41bbf47eeb466"
+       },
+       {
+        "version": "20260415",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20260415/views/example_gene_expression.csv",
+        "size": 114802802,
+        "file_hash": "1e4902c99cd315c4fa06d3f058ed4095"
+       },
+       {
+        "version": "20260415",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20260415/gene.csv",
+        "size": 1147879,
+        "file_hash": "1478153bdb1e2bb3e6bb4df11549237b"
+       },
+       {
+        "version": "20260415",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20260415/library.csv",
+        "size": 85274,
+        "file_hash": "5882c609777f7044c98a18740a504274"
+       },
+       {
+        "version": "20260415",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20260415/value_sets.csv",
+        "size": 4161,
+        "file_hash": "da8f35327cf07915b739da176bb07ca3"
+       }
+      ],
+      "directory_listing": {
+       "expression_matrices": {
+        "version": "20260331",
+        "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20260331",
+        "total_size": 31226220553
+       },
+       "metadata": {
+        "version": "20260415",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20260415",
+        "total_size": 656832785
+       }
+      }
+     }
+    },
+    "entries_cut_to": "~/cellwarpnext/cellwarp/data/revision/rv26/manifest_entries/20260415_entries.json"
+   },
+   "20260711": {
+    "release": "20260711",
+    "request": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/releases/20260711/manifest.json",
+    "file": "~/cellwarpnext/cellwarp/data/revision/rv26/manifests/20260711/manifest.json",
+    "bytes": 441132,
+    "sha256": "67a6af49af3e304e10c2550d2e00bdc6fed71c8e7db8f8b0687017db0817355f",
+    "md5": "799b5e3fd5f012ecd5295ff85d82b00d",
+    "response": {
+     "status": 200,
+     "last-modified": "Wed, 08 Jul 2026 16:11:07 GMT",
+     "etag": "\"799b5e3fd5f012ecd5295ff85d82b00d\"",
+     "content-length": "441132",
+     "date": "Wed, 09 Dec 2026 23:01:01 GMT"
+    },
+    "etag_equals_md5": true,
+    "content_length_equals_bytes": true,
+    "version_field": "20260711",
+    "resource_uri": "s3://allen-brain-cell-atlas/",
+    "datasets_of_the_basal_ganglia_multiome_named": [
+     "HMBA-10xMultiome-BG",
+     "HMBA-10xMultiome-BG-Aligned"
+    ],
+    "entries": {
+     "HMBA-10xMultiome-BG-Aligned": {
+      "matrices": {
+       "log2": {
+        "version": "20260331",
+        "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20260331/HMBA-10xMultiome-BG-Aligned-log2.h5ad",
+        "bytes": 15833210094,
+        "checksum": "095b9a64cfbc6c5ed1f5e20130e1d23c",
+        "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/HMBA-10xMultiome-BG-Aligned/20260331/HMBA-10xMultiome-BG-Aligned-log2.h5ad",
+        "keys": "expression_matrices > HMBA-10xMultiome-BG-Aligned > log2 > files > h5ad"
+       },
+       "raw": {
+        "version": "20260331",
+        "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20260331/HMBA-10xMultiome-BG-Aligned-raw.h5ad",
+        "bytes": 15393010459,
+        "checksum": "35dbaad0d1e30b096e8f96dcd87e719c",
+        "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/HMBA-10xMultiome-BG-Aligned/20260331/HMBA-10xMultiome-BG-Aligned-raw.h5ad",
+        "keys": "expression_matrices > HMBA-10xMultiome-BG-Aligned > raw > files > h5ad"
+       }
+      },
+      "files_listed": 8,
+      "other_files": [
+       {
+        "version": "20260415",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20260415/cell_metadata.csv",
+        "size": 425987899,
+        "file_hash": "4c9c155e56e32c9b9cd1c093f46f848c"
+       },
+       {
+        "version": "20260415",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20260415/donor.csv",
+        "size": 1968,
+        "file_hash": "ff2ab97bc654f63f41a41bbf47eeb466"
+       },
+       {
+        "version": "20260415",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20260415/views/example_gene_expression.csv",
+        "size": 114802802,
+        "file_hash": "1e4902c99cd315c4fa06d3f058ed4095"
+       },
+       {
+        "version": "20260415",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20260415/gene.csv",
+        "size": 1147879,
+        "file_hash": "1478153bdb1e2bb3e6bb4df11549237b"
+       },
+       {
+        "version": "20260415",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20260415/library.csv",
+        "size": 85274,
+        "file_hash": "5882c609777f7044c98a18740a504274"
+       },
+       {
+        "version": "20260415",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20260415/value_sets.csv",
+        "size": 4161,
+        "file_hash": "da8f35327cf07915b739da176bb07ca3"
+       }
+      ],
+      "directory_listing": {
+       "metadata": {
+        "version": "20260415",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Aligned/20260415",
+        "total_size": 656832785
+       },
+       "expression_matrices": {
+        "version": "20260331",
+        "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20260331",
+        "total_size": 31226220553
+       }
+      }
+     }
+    },
+    "entries_cut_to": "~/cellwarpnext/cellwarp/data/revision/rv26/manifest_entries/20260711_entries.json"
+   },
+   "20261031": {
+    "release": "20261031",
+    "request": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/releases/20261031/manifest.json",
+    "file": "~/cellwarpnext/cellwarp/data/revision/rv26/manifests/20261031/manifest.json",
+    "bytes": 443730,
+    "sha256": "e7b1aa9ef7971786e8acdb9324fa020614d8d26b56166b3f74a54b64b6322990",
+    "md5": "3a801d7a32c1974ed1400e30cb89f63e",
+    "response": {
+     "status": 200,
+     "last-modified": "Wed, 14 Oct 2026 17:38:41 GMT",
+     "etag": "\"3a801d7a32c1974ed1400e30cb89f63e\"",
+     "content-length": "443730",
+     "date": "Wed, 09 Dec 2026 23:01:03 GMT"
+    },
+    "etag_equals_md5": true,
+    "content_length_equals_bytes": true,
+    "version_field": "20261031",
+    "resource_uri": "s3://allen-brain-cell-atlas/",
+    "datasets_of_the_basal_ganglia_multiome_named": [
+     "HMBA-10xMultiome-BG",
+     "HMBA-10xMultiome-BG-Cross-Species"
+    ],
+    "entries": {
+     "HMBA-10xMultiome-BG-Cross-Species": {
+      "matrices": {
+       "log2": {
+        "version": "20261031",
+        "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Cross-Species/20261031/HMBA-10xMultiome-BG-Cross-Species-log2.h5ad",
+        "bytes": 15833210094,
+        "checksum": "095b9a64cfbc6c5ed1f5e20130e1d23c",
+        "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/HMBA-10xMultiome-BG-Cross-Species/20261031/HMBA-10xMultiome-BG-Cross-Species-log2.h5ad",
+        "keys": "expression_matrices > HMBA-10xMultiome-BG-Cross-Species > log2 > files > h5ad"
+       },
+       "raw": {
+        "version": "20261031",
+        "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Cross-Species/20261031/HMBA-10xMultiome-BG-Cross-Species-raw.h5ad",
+        "bytes": 15393010459,
+        "checksum": "35dbaad0d1e30b096e8f96dcd87e719c",
+        "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/HMBA-10xMultiome-BG-Cross-Species/20261031/HMBA-10xMultiome-BG-Cross-Species-raw.h5ad",
+        "keys": "expression_matrices > HMBA-10xMultiome-BG-Cross-Species > raw > files > h5ad"
+       }
+      },
+      "files_listed": 8,
+      "other_files": [
+       {
+        "version": "20261031",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Cross-Species/20261031/cell_metadata.csv",
+        "size": 448741495,
+        "file_hash": "d5dc817f93ebb9c3b465114e8c4eb227"
+       },
+       {
+        "version": "20261031",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Cross-Species/20261031/donor.csv",
+        "size": 2012,
+        "file_hash": "997e6bea0d8d29cf102d49e371f34a1a"
+       },
+       {
+        "version": "20261031",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Cross-Species/20261031/views/example_gene_expression.csv",
+        "size": 114802802,
+        "file_hash": "1e4902c99cd315c4fa06d3f058ed4095"
+       },
+       {
+        "version": "20261031",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Cross-Species/20261031/gene.csv",
+        "size": 1147879,
+        "file_hash": "1478153bdb1e2bb3e6bb4df11549237b"
+       },
+       {
+        "version": "20261031",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Cross-Species/20261031/library.csv",
+        "size": 108674,
+        "file_hash": "35d804ba642376f4c452237f158a8f9a"
+       },
+       {
+        "version": "20261031",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Cross-Species/20261031/value_sets.csv",
+        "size": 4161,
+        "file_hash": "da8f35327cf07915b739da176bb07ca3"
+       }
+      ],
+      "directory_listing": {
+       "expression_matrices": {
+        "version": "20261031",
+        "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Cross-Species/20261031",
+        "total_size": 31226220553
+       },
+       "metadata": {
+        "version": "20261031",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Cross-Species/20261031",
+        "total_size": 679609825
+       }
+      }
+     }
+    },
+    "entries_cut_to": "~/cellwarpnext/cellwarp/data/revision/rv26/manifest_entries/20261031_entries.json"
+   },
+   "20261101": {
+    "release": "20261101",
+    "request": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/releases/20261101/manifest.json",
+    "file": "~/cellwarpnext/cellwarp/data/revision/rv26/manifests/20261101/manifest.json",
+    "bytes": 445374,
+    "sha256": "3c5143c424c8ebd956f8f8a1de3698bf466d070fdfef2a33d7ac8253443a0a65",
+    "md5": "a5b3f3568bec3d80c4678a231821ae38",
+    "response": {
+     "status": 200,
+     "last-modified": "Tue, 03 Nov 2026 17:56:30 GMT",
+     "etag": "\"a5b3f3568bec3d80c4678a231821ae38\"",
+     "content-length": "445374",
+     "date": "Wed, 09 Dec 2026 23:01:04 GMT"
+    },
+    "etag_equals_md5": true,
+    "content_length_equals_bytes": true,
+    "version_field": "20261101",
+    "resource_uri": "s3://allen-brain-cell-atlas/",
+    "datasets_of_the_basal_ganglia_multiome_named": [
+     "HMBA-10xMultiome-BG",
+     "HMBA-10xMultiome-BG-Cross-Species"
+    ],
+    "entries": {
+     "HMBA-10xMultiome-BG-Cross-Species": {
+      "matrices": {
+       "log2": {
+        "version": "20261031",
+        "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Cross-Species/20261031/HMBA-10xMultiome-BG-Cross-Species-log2.h5ad",
+        "bytes": 15833210094,
+        "checksum": "095b9a64cfbc6c5ed1f5e20130e1d23c",
+        "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/HMBA-10xMultiome-BG-Cross-Species/20261031/HMBA-10xMultiome-BG-Cross-Species-log2.h5ad",
+        "keys": "expression_matrices > HMBA-10xMultiome-BG-Cross-Species > log2 > files > h5ad"
+       },
+       "raw": {
+        "version": "20261031",
+        "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Cross-Species/20261031/HMBA-10xMultiome-BG-Cross-Species-raw.h5ad",
+        "bytes": 15393010459,
+        "checksum": "35dbaad0d1e30b096e8f96dcd87e719c",
+        "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/HMBA-10xMultiome-BG-Cross-Species/20261031/HMBA-10xMultiome-BG-Cross-Species-raw.h5ad",
+        "keys": "expression_matrices > HMBA-10xMultiome-BG-Cross-Species > raw > files > h5ad"
+       }
+      },
+      "files_listed": 8,
+      "other_files": [
+       {
+        "version": "20261031",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Cross-Species/20261031/cell_metadata.csv",
+        "size": 448741495,
+        "file_hash": "d5dc817f93ebb9c3b465114e8c4eb227"
+       },
+       {
+        "version": "20261031",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Cross-Species/20261031/donor.csv",
+        "size": 2012,
+        "file_hash": "997e6bea0d8d29cf102d49e371f34a1a"
+       },
+       {
+        "version": "20261031",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Cross-Species/20261031/views/example_gene_expression.csv",
+        "size": 114802802,
+        "file_hash": "1e4902c99cd315c4fa06d3f058ed4095"
+       },
+       {
+        "version": "20261031",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Cross-Species/20261031/gene.csv",
+        "size": 1147879,
+        "file_hash": "1478153bdb1e2bb3e6bb4df11549237b"
+       },
+       {
+        "version": "20261031",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Cross-Species/20261031/library.csv",
+        "size": 108674,
+        "file_hash": "35d804ba642376f4c452237f158a8f9a"
+       },
+       {
+        "version": "20261031",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Cross-Species/20261031/value_sets.csv",
+        "size": 4161,
+        "file_hash": "da8f35327cf07915b739da176bb07ca3"
+       }
+      ],
+      "directory_listing": {
+       "expression_matrices": {
+        "version": "20261031",
+        "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Cross-Species/20261031",
+        "total_size": 31226220553
+       },
+       "metadata": {
+        "version": "20261031",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Cross-Species/20261031",
+        "total_size": 679609825
+       }
+      }
+     }
+    },
+    "entries_cut_to": "~/cellwarpnext/cellwarp/data/revision/rv26/manifest_entries/20261101_entries.json"
+   },
+   "20261130": {
+    "release": "20261130",
+    "request": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/releases/20261130/manifest.json",
+    "file": "~/cellwarpnext/cellwarp/data/revision/rv26/manifests/20261130/manifest.json",
+    "bytes": 507380,
+    "sha256": "e354db649b1fc2ba9ed8a3cecfec0e59dcb000afeb972d172a15b47478dac0ba",
+    "md5": "7f5f84929575330d5a81339e941515e4",
+    "response": {
+     "status": 200,
+     "last-modified": "Fri, 13 Nov 2026 02:10:18 GMT",
+     "etag": "\"7f5f84929575330d5a81339e941515e4\"",
+     "content-length": "507380",
+     "date": "Wed, 09 Dec 2026 23:01:07 GMT"
+    },
+    "etag_equals_md5": true,
+    "content_length_equals_bytes": true,
+    "version_field": "20261130",
+    "resource_uri": "s3://allen-brain-cell-atlas/",
+    "datasets_of_the_basal_ganglia_multiome_named": [
+     "HMBA-10xMultiome-BG",
+     "HMBA-10xMultiome-BG-Cross-Species"
+    ],
+    "entries": {
+     "HMBA-10xMultiome-BG-Cross-Species": {
+      "matrices": {
+       "log2": {
+        "version": "20261031",
+        "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Cross-Species/20261031/HMBA-10xMultiome-BG-Cross-Species-log2.h5ad",
+        "bytes": 15833210094,
+        "checksum": "095b9a64cfbc6c5ed1f5e20130e1d23c",
+        "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/HMBA-10xMultiome-BG-Cross-Species/20261031/HMBA-10xMultiome-BG-Cross-Species-log2.h5ad",
+        "keys": "expression_matrices > HMBA-10xMultiome-BG-Cross-Species > log2 > files > h5ad"
+       },
+       "raw": {
+        "version": "20261031",
+        "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Cross-Species/20261031/HMBA-10xMultiome-BG-Cross-Species-raw.h5ad",
+        "bytes": 15393010459,
+        "checksum": "35dbaad0d1e30b096e8f96dcd87e719c",
+        "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/HMBA-10xMultiome-BG-Cross-Species/20261031/HMBA-10xMultiome-BG-Cross-Species-raw.h5ad",
+        "keys": "expression_matrices > HMBA-10xMultiome-BG-Cross-Species > raw > files > h5ad"
+       }
+      },
+      "files_listed": 8,
+      "other_files": [
+       {
+        "version": "20261031",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Cross-Species/20261031/cell_metadata.csv",
+        "size": 448741495,
+        "file_hash": "d5dc817f93ebb9c3b465114e8c4eb227"
+       },
+       {
+        "version": "20261031",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Cross-Species/20261031/donor.csv",
+        "size": 2012,
+        "file_hash": "997e6bea0d8d29cf102d49e371f34a1a"
+       },
+       {
+        "version": "20261031",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Cross-Species/20261031/views/example_gene_expression.csv",
+        "size": 114802802,
+        "file_hash": "1e4902c99cd315c4fa06d3f058ed4095"
+       },
+       {
+        "version": "20261031",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Cross-Species/20261031/gene.csv",
+        "size": 1147879,
+        "file_hash": "1478153bdb1e2bb3e6bb4df11549237b"
+       },
+       {
+        "version": "20261031",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Cross-Species/20261031/library.csv",
+        "size": 108674,
+        "file_hash": "35d804ba642376f4c452237f158a8f9a"
+       },
+       {
+        "version": "20261031",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Cross-Species/20261031/value_sets.csv",
+        "size": 4161,
+        "file_hash": "da8f35327cf07915b739da176bb07ca3"
+       }
+      ],
+      "directory_listing": {
+       "metadata": {
+        "version": "20261031",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Cross-Species/20261031",
+        "total_size": 679609825
+       },
+       "expression_matrices": {
+        "version": "20261031",
+        "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Cross-Species/20261031",
+        "total_size": 31226220553
+       }
+      }
+     }
+    },
+    "entries_cut_to": "~/cellwarpnext/cellwarp/data/revision/rv26/manifest_entries/20261130_entries.json"
+   },
+   "20261201": {
+    "release": "20261201",
+    "request": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/releases/20261201/manifest.json",
+    "file": "~/cellwarpnext/cellwarp/data/revision/rv26/manifests/20261201/manifest.json",
+    "bytes": 515241,
+    "sha256": "06a99f49fdbba5b244b16770374f5841c86a3193c204f037a939f0b4bb830dfd",
+    "md5": "bd6618be3eb67ff7a10ac4f7859b0295",
+    "response": {
+     "status": 200,
+     "last-modified": "Tue, 01 Dec 2026 19:15:40 GMT",
+     "etag": "\"bd6618be3eb67ff7a10ac4f7859b0295\"",
+     "content-length": "515241",
+     "date": "Wed, 09 Dec 2026 23:00:29 GMT"
+    },
+    "etag_equals_md5": true,
+    "content_length_equals_bytes": true,
+    "version_field": "20261201",
+    "resource_uri": "s3://allen-brain-cell-atlas/",
+    "datasets_of_the_basal_ganglia_multiome_named": [
+     "HMBA-10xMultiome-BG",
+     "HMBA-10xMultiome-BG-Cross-Species"
+    ],
+    "entries": {
+     "HMBA-10xMultiome-BG-Cross-Species": {
+      "matrices": {
+       "log2": {
+        "version": "20261031",
+        "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Cross-Species/20261031/HMBA-10xMultiome-BG-Cross-Species-log2.h5ad",
+        "bytes": 15833210094,
+        "checksum": "095b9a64cfbc6c5ed1f5e20130e1d23c",
+        "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/HMBA-10xMultiome-BG-Cross-Species/20261031/HMBA-10xMultiome-BG-Cross-Species-log2.h5ad",
+        "keys": "expression_matrices > HMBA-10xMultiome-BG-Cross-Species > log2 > files > h5ad"
+       },
+       "raw": {
+        "version": "20261031",
+        "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Cross-Species/20261031/HMBA-10xMultiome-BG-Cross-Species-raw.h5ad",
+        "bytes": 15393010459,
+        "checksum": "35dbaad0d1e30b096e8f96dcd87e719c",
+        "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/HMBA-10xMultiome-BG-Cross-Species/20261031/HMBA-10xMultiome-BG-Cross-Species-raw.h5ad",
+        "keys": "expression_matrices > HMBA-10xMultiome-BG-Cross-Species > raw > files > h5ad"
+       }
+      },
+      "files_listed": 8,
+      "other_files": [
+       {
+        "version": "20261031",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Cross-Species/20261031/cell_metadata.csv",
+        "size": 448741495,
+        "file_hash": "d5dc817f93ebb9c3b465114e8c4eb227"
+       },
+       {
+        "version": "20261031",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Cross-Species/20261031/donor.csv",
+        "size": 2012,
+        "file_hash": "997e6bea0d8d29cf102d49e371f34a1a"
+       },
+       {
+        "version": "20261031",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Cross-Species/20261031/views/example_gene_expression.csv",
+        "size": 114802802,
+        "file_hash": "1e4902c99cd315c4fa06d3f058ed4095"
+       },
+       {
+        "version": "20261031",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Cross-Species/20261031/gene.csv",
+        "size": 1147879,
+        "file_hash": "1478153bdb1e2bb3e6bb4df11549237b"
+       },
+       {
+        "version": "20261031",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Cross-Species/20261031/library.csv",
+        "size": 108674,
+        "file_hash": "35d804ba642376f4c452237f158a8f9a"
+       },
+       {
+        "version": "20261031",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Cross-Species/20261031/value_sets.csv",
+        "size": 4161,
+        "file_hash": "da8f35327cf07915b739da176bb07ca3"
+       }
+      ],
+      "directory_listing": {
+       "expression_matrices": {
+        "version": "20261031",
+        "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Cross-Species/20261031",
+        "total_size": 31226220553
+       },
+       "metadata": {
+        "version": "20261031",
+        "relative_path": "metadata/HMBA-10xMultiome-BG-Cross-Species/20261031",
+        "total_size": 679609825
+       }
+      }
+     }
+    },
+    "entries_cut_to": "~/cellwarpnext/cellwarp/data/revision/rv26/manifest_entries/20261201_entries.json"
+   }
+  },
+  "matrix_entries": [
+   {
+    "release_list": "20250531",
+    "dataset": "HMBA-10xMultiome-BG-Aligned",
+    "kind": "log2",
+    "version": "20250531",
+    "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20250531/HMBA-10xMultiome-BG-Aligned-log2.h5ad",
+    "bytes": 17308829774,
+    "checksum": "15551f46a92fbcb3b9ddfd64fe255e19"
+   },
+   {
+    "release_list": "20250531",
+    "dataset": "HMBA-10xMultiome-BG-Aligned",
+    "kind": "raw",
+    "version": "20250531",
+    "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20250531/HMBA-10xMultiome-BG-Aligned-raw.h5ad",
+    "bytes": 18790452467,
+    "checksum": "b67a224b1b2f45979dbc493dd3458707"
+   },
+   {
+    "release_list": "20250930",
+    "dataset": "HMBA-10xMultiome-BG-Aligned",
+    "kind": "log2",
+    "version": "20250630",
+    "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20250630/HMBA-10xMultiome-BG-Aligned-log2.h5ad",
+    "bytes": 15810211358,
+    "checksum": "f59d4120ddd157ba0ca002c553e28d36"
+   },
+   {
+    "release_list": "20250930",
+    "dataset": "HMBA-10xMultiome-BG-Aligned",
+    "kind": "raw",
+    "version": "20250630",
+    "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20250630/HMBA-10xMultiome-BG-Aligned-raw.h5ad",
+    "bytes": 17163888519,
+    "checksum": "ec00a93eaf5154de3a3517c074a2080d"
+   },
+   {
+    "release_list": "20251031",
+    "dataset": "HMBA-10xMultiome-BG-Aligned",
+    "kind": "log2",
+    "version": "20250630",
+    "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20250630/HMBA-10xMultiome-BG-Aligned-log2.h5ad",
+    "bytes": 15810211358,
+    "checksum": "f59d4120ddd157ba0ca002c553e28d36"
+   },
+   {
+    "release_list": "20251031",
+    "dataset": "HMBA-10xMultiome-BG-Aligned",
+    "kind": "raw",
+    "version": "20250630",
+    "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20250630/HMBA-10xMultiome-BG-Aligned-raw.h5ad",
+    "bytes": 17163888519,
+    "checksum": "ec00a93eaf5154de3a3517c074a2080d"
+   },
+   {
+    "release_list": "20260131",
+    "dataset": "HMBA-10xMultiome-BG-Aligned",
+    "kind": "log2",
+    "version": "20250630",
+    "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20250630/HMBA-10xMultiome-BG-Aligned-log2.h5ad",
+    "bytes": 15810211358,
+    "checksum": "f59d4120ddd157ba0ca002c553e28d36"
+   },
+   {
+    "release_list": "20260131",
+    "dataset": "HMBA-10xMultiome-BG-Aligned",
+    "kind": "raw",
+    "version": "20250630",
+    "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20250630/HMBA-10xMultiome-BG-Aligned-raw.h5ad",
+    "bytes": 17163888519,
+    "checksum": "ec00a93eaf5154de3a3517c074a2080d"
+   },
+   {
+    "release_list": "20260228",
+    "dataset": "HMBA-10xMultiome-BG-Aligned",
+    "kind": "log2",
+    "version": "20250630",
+    "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20250630/HMBA-10xMultiome-BG-Aligned-log2.h5ad",
+    "bytes": 15810211358,
+    "checksum": "f59d4120ddd157ba0ca002c553e28d36"
+   },
+   {
+    "release_list": "20260228",
+    "dataset": "HMBA-10xMultiome-BG-Aligned",
+    "kind": "raw",
+    "version": "20250630",
+    "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20250630/HMBA-10xMultiome-BG-Aligned-raw.h5ad",
+    "bytes": 17163888519,
+    "checksum": "ec00a93eaf5154de3a3517c074a2080d"
+   },
+   {
+    "release_list": "20260331",
+    "dataset": "HMBA-10xMultiome-BG-Aligned",
+    "kind": "log2",
+    "version": "20260331",
+    "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20260331/HMBA-10xMultiome-BG-Aligned-log2.h5ad",
+    "bytes": 15833210094,
+    "checksum": "095b9a64cfbc6c5ed1f5e20130e1d23c"
+   },
+   {
+    "release_list": "20260331",
+    "dataset": "HMBA-10xMultiome-BG-Aligned",
+    "kind": "raw",
+    "version": "20260331",
+    "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20260331/HMBA-10xMultiome-BG-Aligned-raw.h5ad",
+    "bytes": 15393010459,
+    "checksum": "35dbaad0d1e30b096e8f96dcd87e719c"
+   },
+   {
+    "release_list": "20260415",
+    "dataset": "HMBA-10xMultiome-BG-Aligned",
+    "kind": "log2",
+    "version": "20260331",
+    "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20260331/HMBA-10xMultiome-BG-Aligned-log2.h5ad",
+    "bytes": 15833210094,
+    "checksum": "095b9a64cfbc6c5ed1f5e20130e1d23c"
+   },
+   {
+    "release_list": "20260415",
+    "dataset": "HMBA-10xMultiome-BG-Aligned",
+    "kind": "raw",
+    "version": "20260331",
+    "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20260331/HMBA-10xMultiome-BG-Aligned-raw.h5ad",
+    "bytes": 15393010459,
+    "checksum": "35dbaad0d1e30b096e8f96dcd87e719c"
+   },
+   {
+    "release_list": "20260711",
+    "dataset": "HMBA-10xMultiome-BG-Aligned",
+    "kind": "log2",
+    "version": "20260331",
+    "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20260331/HMBA-10xMultiome-BG-Aligned-log2.h5ad",
+    "bytes": 15833210094,
+    "checksum": "095b9a64cfbc6c5ed1f5e20130e1d23c"
+   },
+   {
+    "release_list": "20260711",
+    "dataset": "HMBA-10xMultiome-BG-Aligned",
+    "kind": "raw",
+    "version": "20260331",
+    "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20260331/HMBA-10xMultiome-BG-Aligned-raw.h5ad",
+    "bytes": 15393010459,
+    "checksum": "35dbaad0d1e30b096e8f96dcd87e719c"
+   },
+   {
+    "release_list": "20261031",
+    "dataset": "HMBA-10xMultiome-BG-Cross-Species",
+    "kind": "log2",
+    "version": "20261031",
+    "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Cross-Species/20261031/HMBA-10xMultiome-BG-Cross-Species-log2.h5ad",
+    "bytes": 15833210094,
+    "checksum": "095b9a64cfbc6c5ed1f5e20130e1d23c"
+   },
+   {
+    "release_list": "20261031",
+    "dataset": "HMBA-10xMultiome-BG-Cross-Species",
+    "kind": "raw",
+    "version": "20261031",
+    "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Cross-Species/20261031/HMBA-10xMultiome-BG-Cross-Species-raw.h5ad",
+    "bytes": 15393010459,
+    "checksum": "35dbaad0d1e30b096e8f96dcd87e719c"
+   },
+   {
+    "release_list": "20261101",
+    "dataset": "HMBA-10xMultiome-BG-Cross-Species",
+    "kind": "log2",
+    "version": "20261031",
+    "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Cross-Species/20261031/HMBA-10xMultiome-BG-Cross-Species-log2.h5ad",
+    "bytes": 15833210094,
+    "checksum": "095b9a64cfbc6c5ed1f5e20130e1d23c"
+   },
+   {
+    "release_list": "20261101",
+    "dataset": "HMBA-10xMultiome-BG-Cross-Species",
+    "kind": "raw",
+    "version": "20261031",
+    "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Cross-Species/20261031/HMBA-10xMultiome-BG-Cross-Species-raw.h5ad",
+    "bytes": 15393010459,
+    "checksum": "35dbaad0d1e30b096e8f96dcd87e719c"
+   },
+   {
+    "release_list": "20261130",
+    "dataset": "HMBA-10xMultiome-BG-Cross-Species",
+    "kind": "log2",
+    "version": "20261031",
+    "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Cross-Species/20261031/HMBA-10xMultiome-BG-Cross-Species-log2.h5ad",
+    "bytes": 15833210094,
+    "checksum": "095b9a64cfbc6c5ed1f5e20130e1d23c"
+   },
+   {
+    "release_list": "20261130",
+    "dataset": "HMBA-10xMultiome-BG-Cross-Species",
+    "kind": "raw",
+    "version": "20261031",
+    "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Cross-Species/20261031/HMBA-10xMultiome-BG-Cross-Species-raw.h5ad",
+    "bytes": 15393010459,
+    "checksum": "35dbaad0d1e30b096e8f96dcd87e719c"
+   },
+   {
+    "release_list": "20261201",
+    "dataset": "HMBA-10xMultiome-BG-Cross-Species",
+    "kind": "log2",
+    "version": "20261031",
+    "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Cross-Species/20261031/HMBA-10xMultiome-BG-Cross-Species-log2.h5ad",
+    "bytes": 15833210094,
+    "checksum": "095b9a64cfbc6c5ed1f5e20130e1d23c"
+   },
+   {
+    "release_list": "20261201",
+    "dataset": "HMBA-10xMultiome-BG-Cross-Species",
+    "kind": "raw",
+    "version": "20261031",
+    "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Cross-Species/20261031/HMBA-10xMultiome-BG-Cross-Species-raw.h5ad",
+    "bytes": 15393010459,
+    "checksum": "35dbaad0d1e30b096e8f96dcd87e719c"
+   }
+  ],
+  "adviser_table": [
+   {
+    "row": "L1",
+    "adviser": {
+     "release_list": "20260228",
+     "dataset": "HMBA-10xMultiome-BG-Aligned",
+     "version": "20250630",
+     "file": "HMBA-10xMultiome-BG-Aligned-log2.h5ad",
+     "bytes": 15810211358,
+     "checksum": "f59d4120ddd157ba0ca002c553e28d36"
+    },
+    "in_the_list": {
+     "version": "20250630",
+     "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20250630/HMBA-10xMultiome-BG-Aligned-log2.h5ad",
+     "bytes": 15810211358,
+     "checksum": "f59d4120ddd157ba0ca002c553e28d36",
+     "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/HMBA-10xMultiome-BG-Aligned/20250630/HMBA-10xMultiome-BG-Aligned-log2.h5ad",
+     "keys": "expression_matrices > HMBA-10xMultiome-BG-Aligned > log2 > files > h5ad"
+    },
+    "corrections": {},
+    "relative_path_is_expression_matrices_name_version_file": true,
+    "verdict": "right"
+   },
+   {
+    "row": "R1",
+    "adviser": {
+     "release_list": "20260228",
+     "dataset": "HMBA-10xMultiome-BG-Aligned",
+     "version": "20250630",
+     "file": "HMBA-10xMultiome-BG-Aligned-raw.h5ad",
+     "bytes": 17163888519,
+     "checksum": "ec00a93eaf5154de3a3517c074a2080d"
+    },
+    "in_the_list": {
+     "version": "20250630",
+     "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20250630/HMBA-10xMultiome-BG-Aligned-raw.h5ad",
+     "bytes": 17163888519,
+     "checksum": "ec00a93eaf5154de3a3517c074a2080d",
+     "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/HMBA-10xMultiome-BG-Aligned/20250630/HMBA-10xMultiome-BG-Aligned-raw.h5ad",
+     "keys": "expression_matrices > HMBA-10xMultiome-BG-Aligned > raw > files > h5ad"
+    },
+    "corrections": {},
+    "relative_path_is_expression_matrices_name_version_file": true,
+    "verdict": "right"
+   },
+   {
+    "row": "L2",
+    "adviser": {
+     "release_list": "20261201",
+     "dataset": "HMBA-10xMultiome-BG-Cross-Species",
+     "version": "20261031",
+     "file": "HMBA-10xMultiome-BG-Cross-Species-log2.h5ad",
+     "bytes": 15833210094,
+     "checksum": "095b9a64cfbc6c5ed1f5e20130e1d23c"
+    },
+    "in_the_list": {
+     "version": "20261031",
+     "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Cross-Species/20261031/HMBA-10xMultiome-BG-Cross-Species-log2.h5ad",
+     "bytes": 15833210094,
+     "checksum": "095b9a64cfbc6c5ed1f5e20130e1d23c",
+     "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/HMBA-10xMultiome-BG-Cross-Species/20261031/HMBA-10xMultiome-BG-Cross-Species-log2.h5ad",
+     "keys": "expression_matrices > HMBA-10xMultiome-BG-Cross-Species > log2 > files > h5ad"
+    },
+    "corrections": {},
+    "relative_path_is_expression_matrices_name_version_file": true,
+    "verdict": "right"
+   },
+   {
+    "row": "R2",
+    "adviser": {
+     "release_list": "20261201",
+     "dataset": "HMBA-10xMultiome-BG-Cross-Species",
+     "version": "20261031",
+     "file": "HMBA-10xMultiome-BG-Cross-Species-raw.h5ad",
+     "bytes": 15393010459,
+     "checksum": "35dbaad0d1e30b096e8f96dcd87e719c"
+    },
+    "in_the_list": {
+     "version": "20261031",
+     "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Cross-Species/20261031/HMBA-10xMultiome-BG-Cross-Species-raw.h5ad",
+     "bytes": 15393010459,
+     "checksum": "35dbaad0d1e30b096e8f96dcd87e719c",
+     "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/HMBA-10xMultiome-BG-Cross-Species/20261031/HMBA-10xMultiome-BG-Cross-Species-raw.h5ad",
+     "keys": "expression_matrices > HMBA-10xMultiome-BG-Cross-Species > raw > files > h5ad"
+    },
+    "corrections": {},
+    "relative_path_is_expression_matrices_name_version_file": true,
+    "verdict": "right"
+   }
+  ],
+  "versions_listed": {
+   "by_list": [
+    {
+     "release_list": "20250531",
+     "HMBA-10xMultiome-BG-Aligned": [
+      "20250531"
+     ],
+     "HMBA-10xMultiome-BG-Cross-Species": null
+    },
+    {
+     "release_list": "20250930",
+     "HMBA-10xMultiome-BG-Aligned": [
+      "20250630"
+     ],
+     "HMBA-10xMultiome-BG-Cross-Species": null
+    },
+    {
+     "release_list": "20251031",
+     "HMBA-10xMultiome-BG-Aligned": [
+      "20250630"
+     ],
+     "HMBA-10xMultiome-BG-Cross-Species": null
+    },
+    {
+     "release_list": "20260131",
+     "HMBA-10xMultiome-BG-Aligned": [
+      "20250630"
+     ],
+     "HMBA-10xMultiome-BG-Cross-Species": null
+    },
+    {
+     "release_list": "20260228",
+     "HMBA-10xMultiome-BG-Aligned": [
+      "20250630"
+     ],
+     "HMBA-10xMultiome-BG-Cross-Species": null
+    },
+    {
+     "release_list": "20260331",
+     "HMBA-10xMultiome-BG-Aligned": [
+      "20260331"
+     ],
+     "HMBA-10xMultiome-BG-Cross-Species": null
+    },
+    {
+     "release_list": "20260415",
+     "HMBA-10xMultiome-BG-Aligned": [
+      "20260331"
+     ],
+     "HMBA-10xMultiome-BG-Cross-Species": null
+    },
+    {
+     "release_list": "20260711",
+     "HMBA-10xMultiome-BG-Aligned": [
+      "20260331"
+     ],
+     "HMBA-10xMultiome-BG-Cross-Species": null
+    },
+    {
+     "release_list": "20261031",
+     "HMBA-10xMultiome-BG-Aligned": null,
+     "HMBA-10xMultiome-BG-Cross-Species": [
+      "20261031"
+     ]
+    },
+    {
+     "release_list": "20261101",
+     "HMBA-10xMultiome-BG-Aligned": null,
+     "HMBA-10xMultiome-BG-Cross-Species": [
+      "20261031"
+     ]
+    },
+    {
+     "release_list": "20261130",
+     "HMBA-10xMultiome-BG-Aligned": null,
+     "HMBA-10xMultiome-BG-Cross-Species": [
+      "20261031"
+     ]
+    },
+    {
+     "release_list": "20261201",
+     "HMBA-10xMultiome-BG-Aligned": null,
+     "HMBA-10xMultiome-BG-Cross-Species": [
+      "20261031"
+     ]
+    }
+   ],
+   "lists_with_HMBA-10xMultiome-BG-Aligned": [
+    "20250531",
+    "20250930",
+    "20251031",
+    "20260131",
+    "20260228",
+    "20260331",
+    "20260415",
+    "20260711"
+   ],
+   "lists_with_HMBA-10xMultiome-BG-Cross-Species": [
+    "20261031",
+    "20261101",
+    "20261130",
+    "20261201"
+   ],
+   "lists_with_both_names": [],
+   "lists_with_neither": [],
+   "last_list_with_the_first_name": "20260711",
+   "first_list_with_the_second_name": "20261031",
+   "distinct_files": [
+    {
+     "dataset": "HMBA-10xMultiome-BG-Aligned",
+     "version": "20250531",
+     "kind": "log2",
+     "lists": [
+      "20250531"
+     ],
+     "relative_path_bytes_checksum": [
+      [
+       "expression_matrices/HMBA-10xMultiome-BG-Aligned/20250531/HMBA-10xMultiome-BG-Aligned-log2.h5ad",
+       17308829774,
+       "15551f46a92fbcb3b9ddfd64fe255e19"
+      ]
+     ],
+     "same_in_every_list": true
+    },
+    {
+     "dataset": "HMBA-10xMultiome-BG-Aligned",
+     "version": "20250531",
+     "kind": "raw",
+     "lists": [
+      "20250531"
+     ],
+     "relative_path_bytes_checksum": [
+      [
+       "expression_matrices/HMBA-10xMultiome-BG-Aligned/20250531/HMBA-10xMultiome-BG-Aligned-raw.h5ad",
+       18790452467,
+       "b67a224b1b2f45979dbc493dd3458707"
+      ]
+     ],
+     "same_in_every_list": true
+    },
+    {
+     "dataset": "HMBA-10xMultiome-BG-Aligned",
+     "version": "20250630",
+     "kind": "log2",
+     "lists": [
+      "20250930",
+      "20251031",
+      "20260131",
+      "20260228"
+     ],
+     "relative_path_bytes_checksum": [
+      [
+       "expression_matrices/HMBA-10xMultiome-BG-Aligned/20250630/HMBA-10xMultiome-BG-Aligned-log2.h5ad",
+       15810211358,
+       "f59d4120ddd157ba0ca002c553e28d36"
+      ]
+     ],
+     "same_in_every_list": true
+    },
+    {
+     "dataset": "HMBA-10xMultiome-BG-Aligned",
+     "version": "20250630",
+     "kind": "raw",
+     "lists": [
+      "20250930",
+      "20251031",
+      "20260131",
+      "20260228"
+     ],
+     "relative_path_bytes_checksum": [
+      [
+       "expression_matrices/HMBA-10xMultiome-BG-Aligned/20250630/HMBA-10xMultiome-BG-Aligned-raw.h5ad",
+       17163888519,
+       "ec00a93eaf5154de3a3517c074a2080d"
+      ]
+     ],
+     "same_in_every_list": true
+    },
+    {
+     "dataset": "HMBA-10xMultiome-BG-Aligned",
+     "version": "20260331",
+     "kind": "log2",
+     "lists": [
+      "20260331",
+      "20260415",
+      "20260711"
+     ],
+     "relative_path_bytes_checksum": [
+      [
+       "expression_matrices/HMBA-10xMultiome-BG-Aligned/20260331/HMBA-10xMultiome-BG-Aligned-log2.h5ad",
+       15833210094,
+       "095b9a64cfbc6c5ed1f5e20130e1d23c"
+      ]
+     ],
+     "same_in_every_list": true
+    },
+    {
+     "dataset": "HMBA-10xMultiome-BG-Aligned",
+     "version": "20260331",
+     "kind": "raw",
+     "lists": [
+      "20260331",
+      "20260415",
+      "20260711"
+     ],
+     "relative_path_bytes_checksum": [
+      [
+       "expression_matrices/HMBA-10xMultiome-BG-Aligned/20260331/HMBA-10xMultiome-BG-Aligned-raw.h5ad",
+       15393010459,
+       "35dbaad0d1e30b096e8f96dcd87e719c"
+      ]
+     ],
+     "same_in_every_list": true
+    },
+    {
+     "dataset": "HMBA-10xMultiome-BG-Cross-Species",
+     "version": "20261031",
+     "kind": "log2",
+     "lists": [
+      "20261031",
+      "20261101",
+      "20261130",
+      "20261201"
+     ],
+     "relative_path_bytes_checksum": [
+      [
+       "expression_matrices/HMBA-10xMultiome-BG-Cross-Species/20261031/HMBA-10xMultiome-BG-Cross-Species-log2.h5ad",
+       15833210094,
+       "095b9a64cfbc6c5ed1f5e20130e1d23c"
+      ]
+     ],
+     "same_in_every_list": true
+    },
+    {
+     "dataset": "HMBA-10xMultiome-BG-Cross-Species",
+     "version": "20261031",
+     "kind": "raw",
+     "lists": [
+      "20261031",
+      "20261101",
+      "20261130",
+      "20261201"
+     ],
+     "relative_path_bytes_checksum": [
+      [
+       "expression_matrices/HMBA-10xMultiome-BG-Cross-Species/20261031/HMBA-10xMultiome-BG-Cross-Species-raw.h5ad",
+       15393010459,
+       "35dbaad0d1e30b096e8f96dcd87e719c"
+      ]
+     ],
+     "same_in_every_list": true
+    }
+   ]
+  },
+  "head_requests": {
+   "L1": {
+    "request_line": "L1  status 200  https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/HMBA-10xMultiome-BG-Aligned/20250630/HMBA-10xMultiome-BG-Aligned-log2.h5ad",
+    "status": 200,
+    "content_length": 15810211358,
+    "etag": "aa1fc4f4e50b9c83a3eadbeb70cafceb-1885",
+    "last_modified": "Wed, 22 Oct 2025 22:45:26 GMT",
+    "date_of_the_response": "Wed, 09 Dec 2026 23:01:48 GMT",
+    "x_amz_version_id": "4ihujUB1UpvBa4c1Z5ZqvUJDegGJreCX",
+    "url_requested_is_the_url_of_the_list": true,
+    "content_length_equals_bytes_of_the_list": true
+   },
+   "R1": {
+    "request_line": "R1  status 200  https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/HMBA-10xMultiome-BG-Aligned/20250630/HMBA-10xMultiome-BG-Aligned-raw.h5ad",
+    "status": 200,
+    "content_length": 17163888519,
+    "etag": "a8eb2fe71767ec9a4a8cf1b074425805-2047",
+    "last_modified": "Wed, 22 Oct 2025 22:45:26 GMT",
+    "date_of_the_response": "Wed, 09 Dec 2026 23:01:49 GMT",
+    "x_amz_version_id": "7nZk3IGUf0e91bEb3FlPi7KXSmkP_sfd",
+    "url_requested_is_the_url_of_the_list": true,
+    "content_length_equals_bytes_of_the_list": true
+   },
+   "L2": {
+    "request_line": "L2  status 200  https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/HMBA-10xMultiome-BG-Cross-Species/20261031/HMBA-10xMultiome-BG-Cross-Species-log2.h5ad",
+    "status": 200,
+    "content_length": 15833210094,
+    "etag": "839489a3b9a2d82ffffe66ee16b668fd-1888",
+    "last_modified": "Tue, 13 Oct 2026 02:00:02 GMT",
+    "date_of_the_response": "Wed, 09 Dec 2026 23:01:49 GMT",
+    "x_amz_version_id": "nckfN8IUODGR_DcdbiAe81y8eAJnyIbW",
+    "url_requested_is_the_url_of_the_list": true,
+    "content_length_equals_bytes_of_the_list": true
+   },
+   "R2": {
+    "request_line": "R2  status 200  https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/HMBA-10xMultiome-BG-Cross-Species/20261031/HMBA-10xMultiome-BG-Cross-Species-raw.h5ad",
+    "status": 200,
+    "content_length": 15393010459,
+    "etag": "24d33e89ed886aed59a42360a861bd69-1835",
+    "last_modified": "Tue, 13 Oct 2026 02:00:20 GMT",
+    "date_of_the_response": "Wed, 09 Dec 2026 23:01:50 GMT",
+    "x_amz_version_id": "A8rAyex5ebVKXwgqjdEW9BpnZfnP8lYA",
+    "url_requested_is_the_url_of_the_list": true,
+    "content_length_equals_bytes_of_the_list": true
+   }
+  }
+ },
+ "inputs": {
+  "recovered_counts": {
+   "file": "~/cellwarpnext/cellwarp/data/revision/rv5/aligned_counts_20250630.h5ad",
+   "bytes": 14117004666,
+   "md5": "56235d1d66bb629953a805a82bb6bd67",
+   "sha256": "9b952aeaff04b2688f57734aa3dc6f11988461dd8baba4b4f56a16ba00a814e6",
+   "mtime": "2026-11-19 17:39:42",
+   "bytes_equal_the_brief": true,
+   "bytes_equal_rv5_json": true,
+   "opens": true,
+   "layout": {
+    "root_keys": [
+     "X",
+     "layers",
+     "obs",
+     "obsm",
+     "obsp",
+     "uns",
+     "var",
+     "varm",
+     "varp"
+    ],
+    "root_attrs": {
+     "encoding-type": "anndata",
+     "encoding-version": "0.1.0"
+    },
+    "X": {
+     "encoding": "csr_matrix",
+     "encoding_version": "0.1.0",
+     "shape": [
+      1896133,
+      16630
+     ],
+     "datasets": {
+      "data": {
+       "shape": [
+        6659444242
+       ],
+       "dtype": "int32",
+       "chunks": [
+        65536
+       ],
+       "compression": "gzip",
+       "compression_opts": 4,
+       "shuffle": true
+      },
+      "indices": {
+       "shape": [
+        6659444242
+       ],
+       "dtype": "int64",
+       "chunks": [
+        20000
+       ],
+       "compression": "gzip",
+       "compression_opts": 4,
+       "shuffle": false
+      },
+      "indptr": {
+       "shape": [
+        1896134
+       ],
+       "dtype": "int64",
+       "chunks": [
+        3704
+       ],
+       "compression": "gzip",
+       "compression_opts": 4,
+       "shuffle": false
+      }
+     },
+     "stored_values": 6659444242
+    },
+    "layers": [],
+    "has_raw": false,
+    "uns": {
+     "rv5_note": "object []"
+    },
+    "obs": {
+     "index": "cell_label",
+     "column_order": [
+      "cell_barcode",
+      "barcoded_cell_sample_label",
+      "donor_label",
+      "library_label",
+      "alignment_job_id",
+      "total_count",
+      "n_genes_detected",
+      "cpm_of_one_count",
+      "a_times_total_count",
+      "max_abs_dev_from_integer",
+      "max_rel_dev_from_integer"
+     ],
+     "columns": {
+      "a_times_total_count": {
+       "encoding": "array",
+       "dtype": "float64",
+       "rows": 1896133
+      },
+      "alignment_job_id": {
+       "encoding": "categorical",
+       "categories": 302,
+       "codes_dtype": "int16"
+      },
+      "barcoded_cell_sample_label": {
+       "encoding": "categorical",
+       "categories": 417,
+       "codes_dtype": "int16"
+      },
+      "cell_barcode": {
+       "encoding": "categorical",
+       "categories": 680274,
+       "codes_dtype": "int32"
+      },
+      "cell_label": {
+       "encoding": "string-array",
+       "dtype": "object",
+       "rows": 1896133
+      },
+      "cpm_of_one_count": {
+       "encoding": "array",
+       "dtype": "float64",
+       "rows": 1896133
+      },
+      "donor_label": {
+       "encoding": "categorical",
+       "categories": 22,
+       "codes_dtype": "int8"
+      },
+      "library_label": {
+       "encoding": "categorical",
+       "categories": 417,
+       "codes_dtype": "int16"
+      },
+      "max_abs_dev_from_integer": {
+       "encoding": "array",
+       "dtype": "float64",
+       "rows": 1896133
+      },
+      "max_rel_dev_from_integer": {
+       "encoding": "array",
+       "dtype": "float64",
+       "rows": 1896133
+      },
+      "n_genes_detected": {
+       "encoding": "array",
+       "dtype": "int32",
+       "rows": 1896133
+      },
+      "total_count": {
+       "encoding": "array",
+       "dtype": "int64",
+       "rows": 1896133
+      }
+     }
+    },
+    "var": {
+     "index": "gene_identifier",
+     "column_order": [
+      "gene_symbol"
+     ],
+     "columns": {
+      "gene_identifier": {
+       "encoding": "string-array",
+       "dtype": "object",
+       "rows": 16630
+      },
+      "gene_symbol": {
+       "encoding": "string-array",
+       "dtype": "object",
+       "rows": 16630
+      }
+     }
+    },
+    "obsm": [],
+    "varm": [],
+    "obsp": [],
+    "varp": []
+   },
+   "uns_rv5_note": "Integer counts over the 16,630 aligned genes, recovered from aligned_log2_20250630.h5ad (HMBA-BG, release 20250630) by analysis/redteam/revision/rv5_bg_counts_recovery.py (PONE-D-26-42571 revision, brief 4, RV5). The source stores log2(1 + S*ln(1 + a*k)); k is written here. obs: total_count = sum of k, n_genes_detected = stored non-zeros, cpm_of_one_count = a (from the two lowest levels).",
+   "fewest_stored_values_in_a_nucleus": 853
+  },
+  "analysed_matrix": {
+   "file": "~/cellwarp_plans/cellwarp-basal-ganglia/analysis/hmba_data/aligned_log2_20250630.h5ad",
+   "bytes": 15810211358,
+   "md5": "f59d4120ddd157ba0ca002c553e28d36",
+   "sha256": "5345d7003a8dc8d10eef2bd47769a363599fca02b48f5ddb19674c2adb6af35e",
+   "mtime": "2025-10-22 18:45:26",
+   "mtime_utc": "2025-10-22 22:45:26",
+   "bytes_equal_the_brief": true,
+   "md5_equals_the_brief": true,
+   "sha256_equals_rv5_json": true,
+   "md5_equals_rv5_json": true,
+   "etag_of_these_bytes_by_part_size": {
+    "8 MiB": "aa1fc4f4e50b9c83a3eadbeb70cafceb-1885"
+   },
+   "etag_of_the_head_response_for_L1": "aa1fc4f4e50b9c83a3eadbeb70cafceb-1885",
+   "an_etag_of_these_bytes_equals_the_head_response": true,
+   "layout": {
+    "root_keys": [
+     "X",
+     "layers",
+     "obs",
+     "obsm",
+     "obsp",
+     "uns",
+     "var",
+     "varm",
+     "varp"
+    ],
+    "root_attrs": {
+     "encoding-type": "anndata",
+     "encoding-version": "0.1.0"
+    },
+    "X": {
+     "encoding": "csr_matrix",
+     "encoding_version": "0.1.0",
+     "shape": [
+      1896133,
+      16630
+     ],
+     "datasets": {
+      "data": {
+       "shape": [
+        6659444242
+       ],
+       "dtype": "float32",
+       "chunks": [
+        20000
+       ],
+       "compression": "gzip",
+       "compression_opts": 4,
+       "shuffle": false
+      },
+      "indices": {
+       "shape": [
+        6659444242
+       ],
+       "dtype": "int64",
+       "chunks": [
+        20000
+       ],
+       "compression": "gzip",
+       "compression_opts": 4,
+       "shuffle": false
+      },
+      "indptr": {
+       "shape": [
+        1896134
+       ],
+       "dtype": "int64",
+       "chunks": [
+        3704
+       ],
+       "compression": "gzip",
+       "compression_opts": 4,
+       "shuffle": false
+      }
+     },
+     "stored_values": 6659444242
+    },
+    "layers": [],
+    "has_raw": false,
+    "uns": {},
+    "obs": {
+     "index": "cell_label",
+     "column_order": [
+      "cell_barcode",
+      "barcoded_cell_sample_label",
+      "donor_label",
+      "library_label",
+      "alignment_job_id"
+     ],
+     "columns": {
+      "alignment_job_id": {
+       "encoding": "categorical",
+       "categories": 302,
+       "codes_dtype": "int16"
+      },
+      "barcoded_cell_sample_label": {
+       "encoding": "categorical",
+       "categories": 417,
+       "codes_dtype": "int16"
+      },
+      "cell_barcode": {
+       "encoding": "categorical",
+       "categories": 680274,
+       "codes_dtype": "int32"
+      },
+      "cell_label": {
+       "encoding": "string-array",
+       "dtype": "object",
+       "rows": 1896133
+      },
+      "donor_label": {
+       "encoding": "categorical",
+       "categories": 22,
+       "codes_dtype": "int8"
+      },
+      "library_label": {
+       "encoding": "categorical",
+       "categories": 417,
+       "codes_dtype": "int16"
+      }
+     }
+    },
+    "var": {
+     "index": "gene_identifier",
+     "column_order": [
+      "gene_symbol"
+     ],
+     "columns": {
+      "gene_identifier": {
+       "encoding": "string-array",
+       "dtype": "object",
+       "rows": 16630
+      },
+      "gene_symbol": {
+       "encoding": "string-array",
+       "dtype": "object",
+       "rows": 16630
+      }
+     }
+    },
+    "obsm": [],
+    "varm": [],
+    "obsp": [],
+    "varp": []
+   }
+  },
+  "brief_step0": {
+   "recovered_counts_bytes": 14117004666,
+   "analysed_matrix_bytes": 15810211358,
+   "analysed_matrix_md5": "f59d4120ddd157ba0ca002c553e28d36"
+  },
+  "seconds": 56.5
+ },
+ "downloads": {
+  "R1": {
+   "file": "~/cellwarpnext/cellwarp/data/revision/rv26/HMBA-10xMultiome-BG-Aligned-raw.h5ad",
+   "bytes": 17163888519,
+   "last_change_of_the_file_local": "2026-12-09 18:18:38",
+   "last_change_of_the_file_utc": "2026-12-09 23:18:38",
+   "transfers": [
+    {
+     "headers_file": "~/cellwarpnext/cellwarp/data/revision/rv26/heads/R1.get.headers.txt",
+     "status": 200,
+     "date_of_the_response": "Wed, 09 Dec 2026 23:02:05 GMT",
+     "content_length": 17163888519,
+     "content_range": null,
+     "first_byte": 0,
+     "etag": "a8eb2fe71767ec9a4a8cf1b074425805-2047",
+     "last_modified": "Wed, 22 Oct 2025 22:45:26 GMT",
+     "x_amz_version_id": "7nZk3IGUf0e91bEb3FlPi7KXSmkP_sfd",
+     "bytes_kept_from_this_transfer": 226504704,
+     "the_response_offers_the_bytes_to_the_end_of_the_file": true
+    },
+    {
+     "headers_file": "~/cellwarpnext/cellwarp/data/revision/rv26/heads/R1.get.1.headers.txt",
+     "status": 206,
+     "date_of_the_response": "Wed, 09 Dec 2026 23:05:22 GMT",
+     "content_length": 16937383815,
+     "content_range": "bytes 226504704-17163888518/17163888519",
+     "first_byte": 226504704,
+     "etag": "a8eb2fe71767ec9a4a8cf1b074425805-2047",
+     "last_modified": "Wed, 22 Oct 2025 22:45:26 GMT",
+     "x_amz_version_id": "7nZk3IGUf0e91bEb3FlPi7KXSmkP_sfd",
+     "bytes_kept_from_this_transfer": 16937383815,
+     "the_response_offers_the_bytes_to_the_end_of_the_file": true
+    }
+   ],
+   "number_of_transfers": 2,
+   "bytes_kept_sum_to_the_size": true,
+   "seconds_from_the_first_response_to_the_last_change_of_the_file": 994,
+   "seconds_of_the_last_transfer": 797,
+   "megabytes_per_second_of_the_last_transfer": 21.3,
+   "one_etag_and_one_version_id_in_every_response": true,
+   "etag_equals_that_of_the_head_response": true
+  },
+  "R2": {
+   "file": "~/cellwarpnext/cellwarp/data/revision/rv26/HMBA-10xMultiome-BG-Cross-Species-raw.h5ad",
+   "bytes": 15393010459,
+   "last_change_of_the_file_local": "2026-12-09 18:34:06",
+   "last_change_of_the_file_utc": "2026-12-09 23:34:06",
+   "transfers": [
+    {
+     "headers_file": "~/cellwarpnext/cellwarp/data/revision/rv26/heads/R2.get.1.headers.txt",
+     "status": 200,
+     "date_of_the_response": "Wed, 09 Dec 2026 23:21:33 GMT",
+     "content_length": 15393010459,
+     "content_range": null,
+     "first_byte": 0,
+     "etag": "24d33e89ed886aed59a42360a861bd69-1835",
+     "last_modified": "Tue, 13 Oct 2026 02:00:20 GMT",
+     "x_amz_version_id": "A8rAyex5ebVKXwgqjdEW9BpnZfnP8lYA",
+     "bytes_kept_from_this_transfer": 15393010459,
+     "the_response_offers_the_bytes_to_the_end_of_the_file": true
+    }
+   ],
+   "number_of_transfers": 1,
+   "bytes_kept_sum_to_the_size": true,
+   "seconds_from_the_first_response_to_the_last_change_of_the_file": 754,
+   "seconds_of_the_last_transfer": 754,
+   "megabytes_per_second_of_the_last_transfer": 20.4,
+   "one_etag_and_one_version_id_in_every_response": true,
+   "etag_equals_that_of_the_head_response": true
+  }
+ },
+ "describe_R1": {
+  "key": "R1",
+  "file": "~/cellwarpnext/cellwarp/data/revision/rv26/HMBA-10xMultiome-BG-Aligned-raw.h5ad",
+  "bytes": 17163888519,
+  "md5": "ec00a93eaf5154de3a3517c074a2080d",
+  "sha256": "202e4d417a5e0975cd8eb519ca321eed2e59caffa18549deb7ff6df8728a895e",
+  "file_list_entry": {
+   "release_list": "20260228",
+   "version": "20250630",
+   "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Aligned/20250630/HMBA-10xMultiome-BG-Aligned-raw.h5ad",
+   "bytes": 17163888519,
+   "checksum": "ec00a93eaf5154de3a3517c074a2080d"
+  },
+  "md5_equals_the_checksum_of_the_file_list": true,
+  "bytes_equal_the_file_list": true,
+  "etag_of_these_bytes_by_part_size": {
+   "8 MiB": "a8eb2fe71767ec9a4a8cf1b074425805-2047"
+  },
+  "etag_of_the_head_response": "a8eb2fe71767ec9a4a8cf1b074425805-2047",
+  "an_etag_of_these_bytes_equals_the_head_response": true,
+  "seconds_checksums": 40.1,
+  "layout": {
+   "root_keys": [
+    "X",
+    "layers",
+    "obs",
+    "obsm",
+    "obsp",
+    "uns",
+    "var",
+    "varm",
+    "varp"
+   ],
+   "root_attrs": {
+    "encoding-type": "anndata",
+    "encoding-version": "0.1.0"
+   },
+   "X": {
+    "encoding": "csr_matrix",
+    "encoding_version": "0.1.0",
+    "shape": [
+     1896133,
+     16630
+    ],
+    "datasets": {
+     "data": {
+      "shape": [
+       6659444242
+      ],
+      "dtype": "float64",
+      "chunks": [
+       20000
+      ],
+      "compression": "gzip",
+      "compression_opts": 4,
+      "shuffle": false
+     },
+     "indices": {
+      "shape": [
+       6659444242
+      ],
+      "dtype": "int64",
+      "chunks": [
+       20000
+      ],
+      "compression": "gzip",
+      "compression_opts": 4,
+      "shuffle": false
+     },
+     "indptr": {
+      "shape": [
+       1896134
+      ],
+      "dtype": "int64",
+      "chunks": [
+       3704
+      ],
+      "compression": "gzip",
+      "compression_opts": 4,
+      "shuffle": false
+     }
+    },
+    "stored_values": 6659444242
+   },
+   "layers": [],
+   "has_raw": false,
+   "uns": {},
+   "obs": {
+    "index": "cell_label",
+    "column_order": [
+     "cell_barcode",
+     "barcoded_cell_sample_label",
+     "donor_label",
+     "library_label",
+     "alignment_job_id"
+    ],
+    "columns": {
+     "alignment_job_id": {
+      "encoding": "categorical",
+      "categories": 302,
+      "codes_dtype": "int16"
+     },
+     "barcoded_cell_sample_label": {
+      "encoding": "categorical",
+      "categories": 417,
+      "codes_dtype": "int16"
+     },
+     "cell_barcode": {
+      "encoding": "categorical",
+      "categories": 680274,
+      "codes_dtype": "int32"
+     },
+     "cell_label": {
+      "encoding": "string-array",
+      "dtype": "object",
+      "rows": 1896133
+     },
+     "donor_label": {
+      "encoding": "categorical",
+      "categories": 22,
+      "codes_dtype": "int8"
+     },
+     "library_label": {
+      "encoding": "categorical",
+      "categories": 417,
+      "codes_dtype": "int16"
+     }
+    }
+   },
+   "var": {
+    "index": "gene_identifier",
+    "column_order": [
+     "gene_symbol"
+    ],
+    "columns": {
+     "gene_identifier": {
+      "encoding": "string-array",
+      "dtype": "object",
+      "rows": 16630
+     },
+     "gene_symbol": {
+      "encoding": "string-array",
+      "dtype": "object",
+      "rows": 16630
+     }
+    }
+   },
+   "obsm": [],
+   "varm": [],
+   "obsp": [],
+   "varp": []
+  },
+  "labels": {
+   "cell_labels": {
+    "in_this_file": 1896133,
+    "in_the_recovered_counts_file": 1896133,
+    "in_both": 1896133,
+    "only_in_this_file": 0,
+    "only_in_the_recovered_counts_file": 0,
+    "unique_in_this_file": true,
+    "unique_in_the_recovered_counts_file": true,
+    "same_set": true,
+    "same_order": true,
+    "first_three_in_this_file": [
+     "AAACAGCCAAATGCCC-2362_A05",
+     "AAACAGCCAATTGAGA-2362_A05",
+     "AAACAGCCAGCATGTC-2362_A05"
+    ],
+    "first_three_in_the_recovered_counts_file": [
+     "AAACAGCCAAATGCCC-2362_A05",
+     "AAACAGCCAATTGAGA-2362_A05",
+     "AAACAGCCAGCATGTC-2362_A05"
+    ]
+   },
+   "gene_identifiers": {
+    "in_this_file": 16630,
+    "in_the_recovered_counts_file": 16630,
+    "in_both": 16630,
+    "only_in_this_file": 0,
+    "only_in_the_recovered_counts_file": 0,
+    "unique_in_this_file": true,
+    "unique_in_the_recovered_counts_file": true,
+    "same_set": true,
+    "same_order": true,
+    "first_three_in_this_file": [
+     "NCBIGene:9380",
+     "NCBIGene:6603",
+     "NCBIGene:148103"
+    ],
+    "first_three_in_the_recovered_counts_file": [
+     "NCBIGene:9380",
+     "NCBIGene:6603",
+     "NCBIGene:148103"
+    ]
+   },
+   "gene_symbols_equal_those_of_the_recovered_counts_file": true
+  },
+  "values": {
+   "stored_values_read": 6659444242,
+   "smallest": 2.459735087829022,
+   "largest": 12.578157619164395,
+   "not_whole_numbers": 6659444242,
+   "stored_zeros": 0,
+   "negative": 0,
+   "not_finite": 0,
+   "sum": 33059756317.713497,
+   "holds_whole_numbers": false,
+   "dtype": "float64",
+   "stored_values_per_nucleus": {
+    "min": 853,
+    "median": 3338.0,
+    "max": 9541,
+    "nuclei_with_none": 0
+   },
+   "first_nucleus": {
+    "cell_label": "AAACAGCCAAATGCCC-2362_A05",
+    "gene_identifier": [
+     "NCBIGene:54859",
+     "NCBIGene:64121",
+     "NCBIGene:4790",
+     "NCBIGene:55176",
+     "NCBIGene:3354",
+     "NCBIGene:54584",
+     "NCBIGene:3930",
+     "NCBIGene:9236",
+     "NCBIGene:64747",
+     "NCBIGene:9201",
+     "NCBIGene:214",
+     "NCBIGene:55526"
+    ],
+    "this_file": [
+     4.378773316873693,
+     5.755617616968303,
+     5.978127977603662,
+     4.378773316873693,
+     4.378773316873693,
+     5.468989972172137,
+     4.378773316873693,
+     5.468989972172137,
+     5.065630389772407,
+     4.378773316873693,
+     4.378773316873693,
+     5.065630389772407
+    ],
+    "recovered_counts_at_the_same_genes": [
+     1,
+     4,
+     5,
+     1,
+     1,
+     3,
+     1,
+     3,
+     2,
+     1,
+     1,
+     2
+    ],
+    "recovered_total_count_of_the_nucleus": 12700
+   }
+  },
+  "nuclei_read": 1896133,
+  "seconds": 111.6
+ },
+ "compare_R1": {
+  "mode": "transform",
+  "raw_file": "~/cellwarpnext/cellwarp/data/revision/rv26/HMBA-10xMultiome-BG-Aligned-raw.h5ad",
+  "counts_file": "~/cellwarpnext/cellwarp/data/revision/rv5/aligned_counts_20250630.h5ad",
+  "rows_of_the_raw_file_read": 1896133,
+  "all_rows_read": true,
+  "nuclei": {
+   "in_the_raw_file": 1896133,
+   "in_the_recovered_counts_file": 1896133,
+   "in_both": 1896133,
+   "in_the_raw_file_only": 0,
+   "in_the_recovered_counts_file_only": 0,
+   "same_order": true
+  },
+  "genes": {
+   "in_the_raw_file": 16630,
+   "in_the_recovered_counts_file": 16630,
+   "in_both": 16630,
+   "in_the_raw_file_only": 0,
+   "in_the_recovered_counts_file_only": 0,
+   "same_order": true
+  },
+  "blocks": {
+   "nuclei_per_block": 16384,
+   "blocks": 116,
+   "compared_array_against_array": 116,
+   "compared_by_the_general_path": 0,
+   "how_the_counts_file_was_read": {
+    "consecutive rows": 116
+   }
+  },
+  "matched_nuclei_compared": 1896133,
+  "stored_values": {
+   "of_the_raw_file_read": 6659444242,
+   "of_the_recovered_counts_file_read": 6659444242,
+   "positions_stored_in_both_and_compared": 6659444242,
+   "positions_stored_in_the_raw_file_only": 0,
+   "of_those_holding_a_nonzero_value": 0,
+   "positions_stored_in_the_recovered_counts_file_only": 0,
+   "of_those_holding_a_nonzero_count": 0,
+   "of_the_raw_file_in_nuclei_without_a_match": 0,
+   "of_the_raw_file_in_genes_without_a_match": 0,
+   "of_those_nonzero": 0,
+   "of_the_recovered_counts_file_in_genes_without_a_match": 0
+  },
+  "sum_over_the_matched_nuclei_and_genes": {
+   "raw_file": 33059756317.713497,
+   "recovered_counts_file": 28111261081.0,
+   "nuclei_whose_two_sums_differ": 1896133
+  },
+  "transforms_of_the_recovered_counts": {
+   "ln(1 + CPM)": {
+    "values": 6659444242,
+    "largest_absolute_error": 1.7763568394002505e-15,
+    "largest_relative_error": 2.2204459719046818e-16,
+    "values_with_relative_error_above_1e-5": 0,
+    "values_with_relative_error_above_1e-6": 0,
+    "values_not_bit_identical_as_float64": 387914906,
+    "values_not_bit_identical_as_float32": 0,
+    "values_more_than_1_float32_spacing_away": 0,
+    "values_more_than_4_float32_spacings_away": 0,
+    "equal_to_a_relative_error_of_1e-5_in_every_value": true,
+    "equal_to_float32_precision": true
+   },
+   "CPM": {
+    "values": 6659444242,
+    "largest_absolute_error": 290137.6722597431,
+    "largest_relative_error": 0.9999566495027971,
+    "values_with_relative_error_above_1e-5": 6659444242,
+    "values_with_relative_error_above_1e-6": 6659444242,
+    "values_not_bit_identical_as_float64": 6659444242,
+    "values_not_bit_identical_as_float32": 6659444242,
+    "values_more_than_1_float32_spacing_away": 6659444242,
+    "values_more_than_4_float32_spacings_away": 6659444242,
+    "equal_to_a_relative_error_of_1e-5_in_every_value": false,
+    "equal_to_float32_precision": false
+   },
+   "log2(1 + CPM)": {
+    "values": 6659444242,
+    "largest_absolute_error": 5.568288001523809,
+    "largest_relative_error": 0.3068528194400549,
+    "values_with_relative_error_above_1e-5": 6659444242,
+    "values_with_relative_error_above_1e-6": 6659444242,
+    "values_not_bit_identical_as_float64": 6659444242,
+    "values_not_bit_identical_as_float32": 6659444242,
+    "values_more_than_1_float32_spacing_away": 6659444242,
+    "values_more_than_4_float32_spacings_away": 6659444242,
+    "equal_to_a_relative_error_of_1e-5_in_every_value": false,
+    "equal_to_float32_precision": false
+   },
+   "log1p of counts per 10,000": {
+    "values": 6659444242,
+    "largest_absolute_error": 4.604829042828338,
+    "largest_relative_error": 23.193533791031015,
+    "values_with_relative_error_above_1e-5": 6659444242,
+    "values_with_relative_error_above_1e-6": 6659444242,
+    "values_not_bit_identical_as_float64": 6659444242,
+    "values_not_bit_identical_as_float32": 6659444242,
+    "values_more_than_1_float32_spacing_away": 6659444242,
+    "values_more_than_4_float32_spacings_away": 6659444242,
+    "equal_to_a_relative_error_of_1e-5_in_every_value": false,
+    "equal_to_float32_precision": false
+   },
+   "S * ln(1 + CPM), S scaling the nucleus to 1e6 (not named by the plan)": {
+    "values": 6659444242,
+    "largest_absolute_error": 2182.6714802817796,
+    "largest_relative_error": 0.9942702837062343,
+    "values_with_relative_error_above_1e-5": 6659444242,
+    "values_with_relative_error_above_1e-6": 6659444242,
+    "values_not_bit_identical_as_float64": 6659444242,
+    "values_not_bit_identical_as_float32": 6659444242,
+    "values_more_than_1_float32_spacing_away": 6659444242,
+    "values_more_than_4_float32_spacings_away": 6659444242,
+    "equal_to_a_relative_error_of_1e-5_in_every_value": false,
+    "equal_to_float32_precision": false
+   },
+   "log2(1 + S * ln(1 + CPM)), the forward transform of RV5 (not named by the plan)": {
+    "values": 6659444242,
+    "largest_absolute_error": 4.542077326487842,
+    "largest_relative_error": 0.6246467378081073,
+    "values_with_relative_error_above_1e-5": 6659439557,
+    "values_with_relative_error_above_1e-6": 6659443751,
+    "values_not_bit_identical_as_float64": 6659444242,
+    "values_not_bit_identical_as_float32": 6659444209,
+    "values_more_than_1_float32_spacing_away": 6659444159,
+    "values_more_than_4_float32_spacings_away": 6659443989,
+    "equal_to_a_relative_error_of_1e-5_in_every_value": false,
+    "equal_to_float32_precision": false
+   }
+  },
+  "float32_precision_means": "every stored value within 4 float32 spacings of the transform computed in float64 and cast to float32",
+  "same_positions_stored": true,
+  "seconds": 772.0,
+  "peak_rss_gib": 8.7,
+  "key": "R1",
+  "mode_chosen_because": "describe_R1: values that are not whole numbers = 6659444242"
+ },
+ "describe_R2": {
+  "key": "R2",
+  "file": "~/cellwarpnext/cellwarp/data/revision/rv26/HMBA-10xMultiome-BG-Cross-Species-raw.h5ad",
+  "bytes": 15393010459,
+  "md5": "35dbaad0d1e30b096e8f96dcd87e719c",
+  "sha256": "42bd37d03f8b3ca590872eb38b9e3b7e708fa04b9137f80a514bdef3a88bd93e",
+  "file_list_entry": {
+   "release_list": "20261201",
+   "version": "20261031",
+   "relative_path": "expression_matrices/HMBA-10xMultiome-BG-Cross-Species/20261031/HMBA-10xMultiome-BG-Cross-Species-raw.h5ad",
+   "bytes": 15393010459,
+   "checksum": "35dbaad0d1e30b096e8f96dcd87e719c"
+  },
+  "md5_equals_the_checksum_of_the_file_list": true,
+  "bytes_equal_the_file_list": true,
+  "etag_of_these_bytes_by_part_size": {
+   "8 MiB": "24d33e89ed886aed59a42360a861bd69-1835"
+  },
+  "etag_of_the_head_response": "24d33e89ed886aed59a42360a861bd69-1835",
+  "an_etag_of_these_bytes_equals_the_head_response": true,
+  "seconds_checksums": 36.6,
+  "layout": {
+   "root_keys": [
+    "X",
+    "layers",
+    "obs",
+    "obsm",
+    "obsp",
+    "uns",
+    "var",
+    "varm",
+    "varp"
+   ],
+   "root_attrs": {
+    "encoding-type": "anndata",
+    "encoding-version": "0.1.0"
+   },
+   "X": {
+    "encoding": "csr_matrix",
+    "encoding_version": "0.1.0",
+    "shape": [
+     1896133,
+     16630
+    ],
+    "datasets": {
+     "data": {
+      "shape": [
+       6659444242
+      ],
+      "dtype": "int32",
+      "chunks": [
+       20000
+      ],
+      "compression": "gzip",
+      "compression_opts": 4,
+      "shuffle": false
+     },
+     "indices": {
+      "shape": [
+       6659444242
+      ],
+      "dtype": "int64",
+      "chunks": [
+       20000
+      ],
+      "compression": "gzip",
+      "compression_opts": 4,
+      "shuffle": false
+     },
+     "indptr": {
+      "shape": [
+       1896134
+      ],
+      "dtype": "int64",
+      "chunks": [
+       3704
+      ],
+      "compression": "gzip",
+      "compression_opts": 4,
+      "shuffle": false
+     }
+    },
+    "stored_values": 6659444242
+   },
+   "layers": [],
+   "has_raw": false,
+   "uns": {},
+   "obs": {
+    "index": "cell_label",
+    "column_order": [
+     "cell_barcode",
+     "barcoded_cell_sample_label",
+     "donor_label",
+     "library_label",
+     "alignment_job_id"
+    ],
+    "columns": {
+     "alignment_job_id": {
+      "encoding": "categorical",
+      "categories": 302,
+      "codes_dtype": "int16"
+     },
+     "barcoded_cell_sample_label": {
+      "encoding": "categorical",
+      "categories": 417,
+      "codes_dtype": "int16"
+     },
+     "cell_barcode": {
+      "encoding": "categorical",
+      "categories": 680274,
+      "codes_dtype": "int32"
+     },
+     "cell_label": {
+      "encoding": "string-array",
+      "dtype": "object",
+      "rows": 1896133
+     },
+     "donor_label": {
+      "encoding": "categorical",
+      "categories": 22,
+      "codes_dtype": "int8"
+     },
+     "library_label": {
+      "encoding": "categorical",
+      "categories": 417,
+      "codes_dtype": "int16"
+     }
+    }
+   },
+   "var": {
+    "index": "gene_identifier",
+    "column_order": [
+     "gene_symbol"
+    ],
+    "columns": {
+     "gene_identifier": {
+      "encoding": "string-array",
+      "dtype": "object",
+      "rows": 16630
+     },
+     "gene_symbol": {
+      "encoding": "string-array",
+      "dtype": "object",
+      "rows": 16630
+     }
+    }
+   },
+   "obsm": [],
+   "varm": [],
+   "obsp": [],
+   "varp": []
+  },
+  "labels": {
+   "cell_labels": {
+    "in_this_file": 1896133,
+    "in_the_recovered_counts_file": 1896133,
+    "in_both": 1896133,
+    "only_in_this_file": 0,
+    "only_in_the_recovered_counts_file": 0,
+    "unique_in_this_file": true,
+    "unique_in_the_recovered_counts_file": true,
+    "same_set": true,
+    "same_order": true,
+    "first_three_in_this_file": [
+     "AAACAGCCAAATGCCC-2362_A05",
+     "AAACAGCCAATTGAGA-2362_A05",
+     "AAACAGCCAGCATGTC-2362_A05"
+    ],
+    "first_three_in_the_recovered_counts_file": [
+     "AAACAGCCAAATGCCC-2362_A05",
+     "AAACAGCCAATTGAGA-2362_A05",
+     "AAACAGCCAGCATGTC-2362_A05"
+    ]
+   },
+   "gene_identifiers": {
+    "in_this_file": 16630,
+    "in_the_recovered_counts_file": 16630,
+    "in_both": 16630,
+    "only_in_this_file": 0,
+    "only_in_the_recovered_counts_file": 0,
+    "unique_in_this_file": true,
+    "unique_in_the_recovered_counts_file": true,
+    "same_set": true,
+    "same_order": true,
+    "first_three_in_this_file": [
+     "NCBIGene:9380",
+     "NCBIGene:6603",
+     "NCBIGene:148103"
+    ],
+    "first_three_in_the_recovered_counts_file": [
+     "NCBIGene:9380",
+     "NCBIGene:6603",
+     "NCBIGene:148103"
+    ]
+   },
+   "gene_symbols_equal_those_of_the_recovered_counts_file": true
+  },
+  "values": {
+   "stored_values_read": 6659444242,
+   "smallest": 1.0,
+   "largest": 5560.0,
+   "not_whole_numbers": 0,
+   "stored_zeros": 0,
+   "negative": 0,
+   "not_finite": 0,
+   "sum": 28111261081.0,
+   "holds_whole_numbers": true,
+   "dtype": "int32",
+   "stored_values_per_nucleus": {
+    "min": 853,
+    "median": 3338.0,
+    "max": 9541,
+    "nuclei_with_none": 0
+   },
+   "first_nucleus": {
+    "cell_label": "AAACAGCCAAATGCCC-2362_A05",
+    "gene_identifier": [
+     "NCBIGene:54859",
+     "NCBIGene:64121",
+     "NCBIGene:4790",
+     "NCBIGene:55176",
+     "NCBIGene:3354",
+     "NCBIGene:54584",
+     "NCBIGene:3930",
+     "NCBIGene:9236",
+     "NCBIGene:64747",
+     "NCBIGene:9201",
+     "NCBIGene:214",
+     "NCBIGene:55526"
+    ],
+    "this_file": [
+     1.0,
+     4.0,
+     5.0,
+     1.0,
+     1.0,
+     3.0,
+     1.0,
+     3.0,
+     2.0,
+     1.0,
+     1.0,
+     2.0
+    ],
+    "recovered_counts_at_the_same_genes": [
+     1,
+     4,
+     5,
+     1,
+     1,
+     3,
+     1,
+     3,
+     2,
+     1,
+     1,
+     2
+    ],
+    "recovered_total_count_of_the_nucleus": 12700
+   }
+  },
+  "nuclei_read": 1896133,
+  "seconds": 82.4
+ },
+ "compare_R2": {
+  "mode": "counts",
+  "raw_file": "~/cellwarpnext/cellwarp/data/revision/rv26/HMBA-10xMultiome-BG-Cross-Species-raw.h5ad",
+  "counts_file": "~/cellwarpnext/cellwarp/data/revision/rv5/aligned_counts_20250630.h5ad",
+  "rows_of_the_raw_file_read": 1896133,
+  "all_rows_read": true,
+  "nuclei": {
+   "in_the_raw_file": 1896133,
+   "in_the_recovered_counts_file": 1896133,
+   "in_both": 1896133,
+   "in_the_raw_file_only": 0,
+   "in_the_recovered_counts_file_only": 0,
+   "same_order": true
+  },
+  "genes": {
+   "in_the_raw_file": 16630,
+   "in_the_recovered_counts_file": 16630,
+   "in_both": 16630,
+   "in_the_raw_file_only": 0,
+   "in_the_recovered_counts_file_only": 0,
+   "same_order": true
+  },
+  "in_one_file_only": {
+   "genes_in_the_raw_file_only_first_200": [],
+   "genes_in_the_recovered_counts_file_only_first_200": [],
+   "nuclei_in_the_raw_file_only_first_20": [],
+   "nuclei_in_the_recovered_counts_file_only_first_20": []
+  },
+  "blocks": {
+   "nuclei_per_block": 16384,
+   "blocks": 116,
+   "compared_array_against_array": 116,
+   "compared_by_the_general_path": 0,
+   "how_the_counts_file_was_read": {
+    "consecutive rows": 116
+   }
+  },
+  "matched_nuclei_compared": 1896133,
+  "stored_values": {
+   "of_the_raw_file_read": 6659444242,
+   "of_the_recovered_counts_file_read": 6659444242,
+   "positions_stored_in_both_and_compared": 6659444242,
+   "positions_stored_in_the_raw_file_only": 0,
+   "of_those_holding_a_nonzero_value": 0,
+   "positions_stored_in_the_recovered_counts_file_only": 0,
+   "of_those_holding_a_nonzero_count": 0,
+   "of_the_raw_file_in_nuclei_without_a_match": 0,
+   "of_the_raw_file_in_genes_without_a_match": 0,
+   "of_those_nonzero": 0,
+   "of_the_recovered_counts_file_in_genes_without_a_match": 0
+  },
+  "sum_over_the_matched_nuclei_and_genes": {
+   "raw_file": 28111261081.0,
+   "recovered_counts_file": 28111261081.0,
+   "nuclei_whose_two_sums_differ": 0
+  },
+  "differences": {
+   "positions_stored_in_both_whose_values_differ": 0,
+   "positions_whose_values_differ_counting_a_position_not_stored_as_0": 0,
+   "nuclei_with_any_difference": 0,
+   "genes_with_any_difference": 0,
+   "largest_difference": null,
+   "sum_of_absolute_differences": 0.0,
+   "sum_of_raw_minus_recovered": 0.0
+  },
+  "equal_in_every_value_of_the_matched_part": true,
+  "same_nuclei_and_genes": true,
+  "equal_in_every_value_nucleus_and_gene": true,
+  "by_species": [
+   {
+    "species": "Human",
+    "nuclei_of_the_raw_file": 1034819,
+    "nuclei_compared": 1034819,
+    "nuclei_with_any_difference": 0,
+    "positions_that_differ": 0,
+    "sum_raw": 17589985383.0,
+    "sum_recovered": 17589985383.0
+   },
+   {
+    "species": "Macaque",
+    "nuclei_of_the_raw_file": 548281,
+    "nuclei_compared": 548281,
+    "nuclei_with_any_difference": 0,
+    "positions_that_differ": 0,
+    "sum_raw": 7129473439.0,
+    "sum_recovered": 7129473439.0
+   },
+   {
+    "species": "Marmoset",
+    "nuclei_of_the_raw_file": 313033,
+    "nuclei_compared": 313033,
+    "nuclei_with_any_difference": 0,
+    "positions_that_differ": 0,
+    "sum_raw": 3391802259.0,
+    "sum_recovered": 3391802259.0
+   }
+  ],
+  "by_donor": [
+   {
+    "species": "Human",
+    "donor": "H18.30.001",
+    "nuclei_of_the_raw_file": 56363,
+    "nuclei_compared": 56363,
+    "nuclei_with_any_difference": 0,
+    "positions_that_differ": 0,
+    "sum_raw": 1051646489.0,
+    "sum_recovered": 1051646489.0
+   },
+   {
+    "species": "Human",
+    "donor": "H19.30.004",
+    "nuclei_of_the_raw_file": 7578,
+    "nuclei_compared": 7578,
+    "nuclei_with_any_difference": 0,
+    "positions_that_differ": 0,
+    "sum_raw": 75560920.0,
+    "sum_recovered": 75560920.0
+   },
+   {
+    "species": "Human",
+    "donor": "H20.30.001",
+    "nuclei_of_the_raw_file": 77759,
+    "nuclei_compared": 77759,
+    "nuclei_with_any_difference": 0,
+    "positions_that_differ": 0,
+    "sum_raw": 1644737110.0,
+    "sum_recovered": 1644737110.0
+   },
+   {
+    "species": "Human",
+    "donor": "H20.30.002",
+    "nuclei_of_the_raw_file": 74595,
+    "nuclei_compared": 74595,
+    "nuclei_with_any_difference": 0,
+    "positions_that_differ": 0,
+    "sum_raw": 1567992475.0,
+    "sum_recovered": 1567992475.0
+   },
+   {
+    "species": "Human",
+    "donor": "H21.30.004",
+    "nuclei_of_the_raw_file": 108830,
+    "nuclei_compared": 108830,
+    "nuclei_with_any_difference": 0,
+    "positions_that_differ": 0,
+    "sum_raw": 1856102566.0,
+    "sum_recovered": 1856102566.0
+   },
+   {
+    "species": "Human",
+    "donor": "H23.30.001",
+    "nuclei_of_the_raw_file": 146672,
+    "nuclei_compared": 146672,
+    "nuclei_with_any_difference": 0,
+    "positions_that_differ": 0,
+    "sum_raw": 2001471998.0,
+    "sum_recovered": 2001471998.0
+   },
+   {
+    "species": "Human",
+    "donor": "H24.30.001",
+    "nuclei_of_the_raw_file": 151553,
+    "nuclei_compared": 151553,
+    "nuclei_with_any_difference": 0,
+    "positions_that_differ": 0,
+    "sum_raw": 2799148493.0,
+    "sum_recovered": 2799148493.0
+   },
+   {
+    "species": "Human",
+    "donor": "H24.30.003",
+    "nuclei_of_the_raw_file": 126324,
+    "nuclei_compared": 126324,
+    "nuclei_with_any_difference": 0,
+    "positions_that_differ": 0,
+    "sum_raw": 2093910517.0,
+    "sum_recovered": 2093910517.0
+   },
+   {
+    "species": "Human",
+    "donor": "H24.30.004",
+    "nuclei_of_the_raw_file": 169312,
+    "nuclei_compared": 169312,
+    "nuclei_with_any_difference": 0,
+    "positions_that_differ": 0,
+    "sum_raw": 2275994426.0,
+    "sum_recovered": 2275994426.0
+   },
+   {
+    "species": "Human",
+    "donor": "H24.30.007",
+    "nuclei_of_the_raw_file": 115833,
+    "nuclei_compared": 115833,
+    "nuclei_with_any_difference": 0,
+    "positions_that_differ": 0,
+    "sum_raw": 2223420389.0,
+    "sum_recovered": 2223420389.0
+   },
+   {
+    "species": "Macaque",
+    "donor": "Q19.26.010",
+    "nuclei_of_the_raw_file": 74031,
+    "nuclei_compared": 74031,
+    "nuclei_with_any_difference": 0,
+    "positions_that_differ": 0,
+    "sum_raw": 1076721219.0,
+    "sum_recovered": 1076721219.0
+   },
+   {
+    "species": "Macaque",
+    "donor": "Q21.26.002",
+    "nuclei_of_the_raw_file": 84111,
+    "nuclei_compared": 84111,
+    "nuclei_with_any_difference": 0,
+    "positions_that_differ": 0,
+    "sum_raw": 1117526890.0,
+    "sum_recovered": 1117526890.0
+   },
+   {
+    "species": "Macaque",
+    "donor": "Q21.26.010",
+    "nuclei_of_the_raw_file": 82091,
+    "nuclei_compared": 82091,
+    "nuclei_with_any_difference": 0,
+    "positions_that_differ": 0,
+    "sum_raw": 978442180.0,
+    "sum_recovered": 978442180.0
+   },
+   {
+    "species": "Macaque",
+    "donor": "QM21.26.001",
+    "nuclei_of_the_raw_file": 3873,
+    "nuclei_compared": 3873,
+    "nuclei_with_any_difference": 0,
+    "positions_that_differ": 0,
+    "sum_raw": 43290053.0,
+    "sum_recovered": 43290053.0
+   },
+   {
+    "species": "Macaque",
+    "donor": "QM21.26.003",
+    "nuclei_of_the_raw_file": 89486,
+    "nuclei_compared": 89486,
+    "nuclei_with_any_difference": 0,
+    "positions_that_differ": 0,
+    "sum_raw": 1219473013.0,
+    "sum_recovered": 1219473013.0
+   },
+   {
+    "species": "Macaque",
+    "donor": "QM23.50.001",
+    "nuclei_of_the_raw_file": 59420,
+    "nuclei_compared": 59420,
+    "nuclei_with_any_difference": 0,
+    "positions_that_differ": 0,
+    "sum_raw": 938141320.0,
+    "sum_recovered": 938141320.0
+   },
+   {
+    "species": "Macaque",
+    "donor": "QM23.50.002",
+    "nuclei_of_the_raw_file": 40005,
+    "nuclei_compared": 40005,
+    "nuclei_with_any_difference": 0,
+    "positions_that_differ": 0,
+    "sum_raw": 462320002.0,
+    "sum_recovered": 462320002.0
+   },
+   {
+    "species": "Macaque",
+    "donor": "QM23.50.003",
+    "nuclei_of_the_raw_file": 115264,
+    "nuclei_compared": 115264,
+    "nuclei_with_any_difference": 0,
+    "positions_that_differ": 0,
+    "sum_raw": 1293558762.0,
+    "sum_recovered": 1293558762.0
+   },
+   {
+    "species": "Marmoset",
+    "donor": "CJ23.56.002",
+    "nuclei_of_the_raw_file": 22616,
+    "nuclei_compared": 22616,
+    "nuclei_with_any_difference": 0,
+    "positions_that_differ": 0,
+    "sum_raw": 203706392.0,
+    "sum_recovered": 203706392.0
+   },
+   {
+    "species": "Marmoset",
+    "donor": "CJ23.56.003",
+    "nuclei_of_the_raw_file": 178386,
+    "nuclei_compared": 178386,
+    "nuclei_with_any_difference": 0,
+    "positions_that_differ": 0,
+    "sum_raw": 1912328593.0,
+    "sum_recovered": 1912328593.0
+   },
+   {
+    "species": "Marmoset",
+    "donor": "CJ24.56.001",
+    "nuclei_of_the_raw_file": 104591,
+    "nuclei_compared": 104591,
+    "nuclei_with_any_difference": 0,
+    "positions_that_differ": 0,
+    "sum_raw": 1196147521.0,
+    "sum_recovered": 1196147521.0
+   },
+   {
+    "species": "Marmoset",
+    "donor": "CJ24.56.004",
+    "nuclei_of_the_raw_file": 7440,
+    "nuclei_compared": 7440,
+    "nuclei_with_any_difference": 0,
+    "positions_that_differ": 0,
+    "sum_raw": 79619753.0,
+    "sum_recovered": 79619753.0
+   }
+  ],
+  "nuclei_in_the_recovered_counts_file_only_by_species": {},
+  "nuclei_in_the_recovered_counts_file_only_by_donor": [],
+  "donors_with_more_than_one_species_in_cell_labels": 0,
+  "nuclei_in_the_raw_file_only_by_donor_of_the_raw_file": [],
+  "matched_nuclei_whose_donor_in_the_raw_file_is_not_the_donor_in_cell_labels": 0,
+  "seconds": 242.2,
+  "peak_rss_gib": 6.94,
+  "key": "R2",
+  "mode_chosen_because": "describe_R2: values that are not whole numbers = 0"
+ }
+}
