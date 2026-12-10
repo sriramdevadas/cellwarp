@@ -1,5 +1,5 @@
 """build_declarations.py: the fields of the submission system for the review copy (brief 10A, Part 4; second
-pass, Part 3).
+pass, Part 3; fourth pass, Part 3).
 
 Writes, in fields/:
   declarations_submitted.txt   a byte copy of docs/declarations.txt (checked);
@@ -29,6 +29,27 @@ of row are new and are read here: a new entry "after the entry that begins" quot
 words inside a named entry "as revised", where the words must occur exactly once in that entry. The report names the
 table of each row.
 
+Fourth pass of brief 10A (2026-12-10). Two more rows are applied, after the ten of the first two tables: they are
+read from fields/src/da_entries_from_brief_pass4.md, which holds the table of Part 3 of the fourth-pass brief, cut
+from the brief by a logged command. That table has three cells in a row (Passage, Words, Become), and its form of row
+is new: quoted words inside a named passage, which must occur exactly once in that passage, become other quoted
+words, and the passage is then wrapped as the file wraps it (lines of at most WIDTH characters). Two ways of naming a
+passage are read:
+  "The sentence at the end of the Deposits block, added by row N of the first table"
+        the lines after the last entry of the Deposits block; they must be the text that row N of the first table
+        added there;
+  "Section N, the paragraph in parentheses that begins" quoted words
+        a run of lines without an empty line between them, in the section whose banner begins "SECTION N", whose
+        text begins with the quoted words and with "(" and ends with ")"; it must be found exactly once.
+If the passage or the words of a row are not found exactly once, no row of that table is applied: the file is left as
+the rows of the first two tables leave it, which is the third build, the report says so, and the script ends with
+status 1 (stop point 5 of the fourth-pass brief). For each row the report also says whether wrapping the passage as
+it stood gives its lines as they stood, which is the test that the wrapping used here is the file's.
+What changed in the code for it: TABLES has a third file; read_table reads a table of two or of three cells and
+returns the cells of each row; passage_of and apply_passage_row are new; the loop of main hands a row of three cells
+to apply_passage_row and does with a row of two cells what it did; the last line printed counts the tables read; the
+script ends with a status. Nothing changes for the rows of the first two tables.
+
 How an entry is found. In the declarations file an entry is a line that starts with "- " and the lines after it
 that start with two blanks. Its text is those lines joined by single blanks. The table names an entry either in
 full or by the words it begins and ends with. An entry must be found exactly once as the table quotes it; if it is
@@ -53,25 +74,36 @@ REVISION = FIELDS.parent
 REPO = REVISION.parents[3]
 SUBMITTED = REPO / "docs/declarations.txt"
 TABLES = [("the first brief", HERE / "da_entries_from_brief.md"),
-          ("the second pass", HERE / "da_entries_from_brief_pass2.md")]
+          ("the second pass", HERE / "da_entries_from_brief_pass2.md"),
+          ("the fourth pass", HERE / "da_entries_from_brief_pass4.md")]
+HEADERS = (["Entry", "Becomes"], ["Passage", "Words", "Become"])        # the head rows of the tables of the briefs
 MANUSCRIPT = REVISION / "text/manuscript_combined.txt"
 RV8 = REPO / "analysis/redteam/revision/rv8_andrews_rebuild.json"
 WIDTH = 76
 
 TICK = re.compile(r"`([^`]*)`")
+# the forms in which the first cell of a row of the fourth pass names a passage, and the form of the row of the first
+# table that the first of them points to
+PASSAGE_AFTER_DEPOSITS = re.compile(r"The sentence at the end of the Deposits block, added by row (\d+) of the first table$")
+PASSAGE_IN_SECTION = re.compile(r"Section (\d+), the paragraph in parentheses that begins `([^`]*)`$")
+ROW_THAT_ADDS_TO_DEPOSITS = "(new sentence, at the end of the Deposits block)"
 
 
 def read_table(path):
-    """The rows of a table of the brief as (what the first cell says, what the second cell says)."""
-    rows = []
+    """The rows of a table of a brief, each as the list of what its cells say: two cells (an entry and what it
+    becomes) in the tables of the first brief and of the second pass, three (a passage, words in it and what they
+    become) in the table of the fourth pass. A row must have as many cells as the head row of its table."""
+    rows, width = [], None
     for line in path.read_text(encoding="utf-8").splitlines():
         if not line.startswith("|") or set(line) <= set("|- "):
             continue
         cells = [c.strip() for c in line.strip().strip("|").split(" | ")]
-        if len(cells) != 2:
-            sys.exit("build_declarations: a row of the table does not have two cells: %r" % line[:80])
-        if cells == ["Entry", "Becomes"]:
+        if cells in HEADERS:
+            width = len(cells)
             continue
+        if len(cells) != width:
+            sys.exit("build_declarations: a row of the table in %s does not have the %s cells of its head row: %r"
+                     % (path.name, width, line[:80]))
         rows.append(cells)
     return rows
 
@@ -109,6 +141,89 @@ def find(lines, first_cell):
     return None, []
 
 
+def passage_of(lines, cell, rows):
+    """The passage that the first cell of a row of the fourth pass names, in the file as it stands now.
+
+    Returns (how the cell names it, the list of (first line index, index after the last line) of every run of lines
+    that it names): the passage is found exactly once when the list has one member. Returns (None, why) when the cell
+    is not in a form read here, or when what it points to is not there.
+    """
+    by_row = PASSAGE_AFTER_DEPOSITS.match(cell)
+    if by_row:
+        starts = [i for i, x in enumerate(lines) if x == "Deposits:"]
+        if len(starts) != 1:
+            return None, "the line 'Deposits:' is found %d times" % len(starts)
+        end = starts[0] + 1
+        while end < len(lines) and lines[end].strip():
+            end += 1
+        inside = [e for e in entries_of(lines) if starts[0] < e[0] < end]
+        a = inside[-1][1] if inside else starts[0] + 1
+        named = [cells for which, n, cells in rows if which == TABLES[0][0] and n == int(by_row.group(1))]
+        added = TICK.findall(named[0][1]) if len(named) == 1 and named[0][0].startswith(ROW_THAT_ADDS_TO_DEPOSITS) else []
+        if len(added) != 1:
+            return None, ("row %s of the table of %s is not a row that adds one text at the end of the Deposits block"
+                          % (by_row.group(1), TABLES[0][0]))
+        if " ".join(x.strip() for x in lines[a:end]) != added[0]:
+            return None, ("the lines after the last entry of the Deposits block are not the text that row %s of the "
+                          "table of %s added" % (by_row.group(1), TABLES[0][0]))
+        return ("the %d lines after the last entry of the Deposits block, which are the text that row %s of the table "
+                "of %s added" % (end - a, by_row.group(1), TABLES[0][0])), [(a, end)]
+    in_section = PASSAGE_IN_SECTION.match(cell)
+    if in_section:
+        rule = [len(x) > 3 and set(x) == {"="} for x in lines]
+        banners = [i for i in range(1, len(lines) - 1) if rule[i - 1] and rule[i + 1] and lines[i].startswith("SECTION ")]
+        mine = [i for i in banners if lines[i].split()[1] == in_section.group(1)]
+        if len(mine) != 1:
+            return None, "%d banner lines begin 'SECTION %s'" % (len(mine), in_section.group(1))
+        later = [i for i in banners if i > mine[0]]
+        stop = later[0] - 1 if later else len(lines)
+        found, i = [], mine[0] + 2
+        while i < stop:
+            if not lines[i].strip():
+                i += 1
+                continue
+            j = i
+            while j < stop and lines[j].strip():
+                j += 1
+            text = " ".join(x.strip() for x in lines[i:j])
+            if text.startswith(in_section.group(2)) and text.startswith("(") and text.endswith(")"):
+                found.append((i, j))
+            i = j
+        return ("a paragraph of section %s (%r), between '(' and ')', that begins %r"
+                % (in_section.group(1), lines[mine[0]], in_section.group(2))), found
+    return None, "the first cell is not in a form this script reads"
+
+
+def apply_passage_row(lines, label, cells, rows, report):
+    """A row of the fourth pass: quoted words, found exactly once in the passage that the first cell names, become
+    other quoted words, and the passage is wrapped again. Changes lines in place; returns whether it was applied."""
+    passage, words, become = cells
+    old_words, new_words = TICK.findall(words), TICK.findall(become)
+    if len(old_words) != 1 or words != "`%s`" % old_words[0] or len(new_words) != 1 or become != "`%s`" % new_words[0]:
+        report.append("NOT APPLIED  %s: the second or the third cell is not one quoted text" % label)
+        return False
+    how, hits = passage_of(lines, passage, rows)
+    if how is None:
+        report.append("NOT APPLIED  %s: %s" % (label, hits))
+        return False
+    if len(hits) != 1:
+        report.append("NOT APPLIED  %s: the passage is found %d times, not once" % (label, len(hits)))
+        return False
+    a, b = hits[0]
+    old = " ".join(x.strip() for x in lines[a:b])
+    if old.count(old_words[0]) != 1:
+        report.append("NOT APPLIED  %s: the words occur %d times in the passage, not once"
+                      % (label, old.count(old_words[0])))
+        return False
+    as_it_stood = wrap(old) == lines[a:b]
+    block = wrap(old.replace(old_words[0], new_words[0]))
+    lines[a:b] = block
+    report.append("applied      %s: the passage is %s, found once (lines %d to %d of the file as the rows before leave "
+                  "it); the words occur once in it; %d lines became %d; wrapping the passage as it stood gives its lines "
+                  "as they stood: %s" % (label, how, a + 1, b, b - a, len(block), as_it_stood))
+    return True
+
+
 def main():
     raw = SUBMITTED.read_bytes()
     shutil.copyfile(SUBMITTED, FIELDS / "declarations_submitted.txt")
@@ -118,10 +233,19 @@ def main():
     lines = text.split("\n")
     report = []
 
-    rows = [(which, n, first, second) for which, path in TABLES
-            for n, (first, second) in enumerate(read_table(path), 1)]
+    rows = [(which, n, cells) for which, path in TABLES for n, cells in enumerate(read_table(path), 1)]
     opened = json.loads(RV8.read_text(encoding="utf-8"))["environment"]["census_version"]
-    for which, n, first, second in rows:
+    before_passages, passage_reports = None, []      # fourth pass: the file before its rows, and their report lines
+    for which, n, cells in rows:
+        if len(cells) == 3:
+            # fourth pass: words inside a named passage (these rows come last, after those of the first two tables)
+            if before_passages is None:
+                before_passages = list(lines)
+            passage = cells[0]
+            label = "row %d of the table of %s (%s)" % (n, which, passage if len(passage) < 90 else passage[:87] + "...")
+            apply_passage_row(lines, label, cells, rows, passage_reports)
+            continue
+        first, second = cells
         new = TICK.findall(second)
         if "Andrews" in first and len(new) == 1:
             stated = re.findall(r"version (\d{4}-\d{2}-\d{2})", new[0])
@@ -215,6 +339,17 @@ def main():
                       % (label, how, b - a, len(block),
                          "removed" if not block else "%d entr%s" % (len(new), "y" if len(new) == 1 else "ies")))
 
+    # ---- fourth pass: if a row of its table was not applied, none is (stop point 5 of the fourth-pass brief) ----
+    stopped = any(r.startswith("NOT APPLIED") for r in passage_reports)
+    if stopped:
+        lines[:] = before_passages
+        passage_reports = [r.replace("applied     ", "TAKEN BACK  ", 1) if r.startswith("applied") else r
+                           for r in passage_reports]
+        passage_reports.append("STOP POINT 5 a row of the table of %s was not found exactly once: no row of that table "
+                               "is applied, and the file is left as the rows of the other tables leave it"
+                               % TABLES[-1][0])
+    report.extend(passage_reports)
+
     # ---- title, short title and abstract, from the revised manuscript --------------------------------------
     fields = read_title_fields()
     words = len(fields["abstract"].split())
@@ -238,10 +373,12 @@ def main():
                                                                                len(fields["short_title"]), words))
     (FIELDS / "declarations_report.txt").write_text("\n".join(report) + "\n", encoding="utf-8")
     print("\n".join(report))
-    print("rows of the two tables: %d (%s); applied %d; left as the first brief says %d; NOT APPLIED %d"
-          % (len(rows), ", ".join("%s %d" % (which, sum(1 for r in rows if r[0] == which)) for which, _ in TABLES),
+    print("rows of the %d tables: %d (%s); applied %d; left as the first brief says %d; NOT APPLIED %d"
+          % (len(TABLES), len(rows),
+             ", ".join("%s %d" % (which, sum(1 for r in rows if r[0] == which)) for which, _ in TABLES),
              sum(r.startswith("applied") for r in report), sum(r.startswith("left") for r in report),
              sum(r.startswith("NOT APPLIED") for r in report)))
+    return 1 if stopped else 0
 
 
 def read_title_fields():
@@ -275,4 +412,4 @@ def read_title_fields():
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

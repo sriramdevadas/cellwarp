@@ -1,14 +1,15 @@
 --- docs/declarations.txt (submitted)
 +++ fields/declarations_revised.txt
-@@ -27,4 +27,7 @@
+@@ -27,4 +27,8 @@
    the CellWarp method pinned as a versioned dependency: Zenodo,
    https://doi.org/10.5281/zenodo.22073208.
 +The plans, scripts and result files of the analyses added after submission
-+are in the code deposit. The per-donor aggregate files and the result files
-+of the conserved-contribution analyses are in the outputs deposit.
++are in the code deposit. The four per-donor aggregate files that the
++conserved-contribution analyses read, and their result files, are in the
++outputs deposit.
  
  CELLxGENE Census version pinning:
-@@ -59,10 +62,20 @@
+@@ -59,10 +63,20 @@
  - Qu et al. (2022), Macaca fascicularis: GEO GSE196792; author-provided
    cell-type assignments from Zenodo doi:10.5281/zenodo.5881495.
 -- Andrews et al. (2024): GEO GSE240429.
@@ -33,7 +34,7 @@
 +  recorded with the code.
  
  Reference tables and databases supporting the reported analyses:
-@@ -73,12 +86,24 @@
+@@ -73,12 +87,24 @@
    deposit and are canonical for reproduction, since BioMart returns can shift
    across releases.
 -- CellMarker 2.0 (http://bio-bigdata.hrbmu.edu.cn/CellMarker/, downloaded
@@ -66,7 +67,7 @@
 +  recorded.
  - STRING v12.0, protein-protein interaction network centrality:
    https://string-db.org/
-@@ -94,9 +119,4 @@
+@@ -94,9 +120,4 @@
    (2014) mouse bigWig: https://www.encodeproject.org/ and GEO
    GSM1441277-GSM1441283.
 -- ChEMBL and DrugBank, drug-target conservation (S1 Text, mechanistic null 10,
@@ -76,7 +77,24 @@
 -  output/t3g/primary_correlation_results.json. See DATA_SOURCES.md.
  
  Analyses this paper does not report:
-@@ -211,2 +231,21 @@
+@@ -196,10 +217,10 @@
+ 
+ (This statement appears as a dedicated subsection of the Materials and
+-Methods in the manuscript, at manuscript_combined.txt:136 under the heading
+-at :134, and the same text was entered verbatim into the Editorial Manager
+-ethics field at submission. It is reproduced below on a single unwrapped
+-line, deliberately: that makes it byte-comparable against the manuscript
+-line it came from, which is the only way this file can be shown to still
+-agree with the submitted text. Do not re-wrap it.)
++methods in the manuscript, under the heading "Ethics statement", and the
++same text was entered verbatim into the Editorial Manager ethics field at
++submission. It is reproduced below on a single unwrapped line, deliberately:
++that makes it byte-comparable against the manuscript line it came from,
++which is the only way this file can be shown to still agree with the
++submitted text. Do not re-wrap it.)
+ 
+ This study is a computational reanalysis of previously published, publicly available single-cell and single-nucleus RNA-sequencing datasets; no new human or animal data were generated. All datasets were obtained in de-identified form from public repositories, where they were deposited by the original studies under their own institutional ethical and animal-care approvals. Because only existing, publicly available, de-identified data were analyzed, no additional ethics approval was required.
+@@ -211,2 +232,21 @@
  the Human and Mammalian Brain Atlas basal-ganglia atlas, CellHint, Andrews
  et al., and the pooled pan-Census human comparison set.)
 +
