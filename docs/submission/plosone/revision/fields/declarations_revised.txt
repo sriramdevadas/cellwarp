@@ -25,11 +25,12 @@ Deposits:
 - Self-contained basal-ganglia primate-replication deposit, an independent
   reproduction of the Fig 2 two-layer decomposition from the source h5ad with
   the CellWarp method pinned as a versioned dependency: Zenodo,
-  https://doi.org/10.5281/zenodo.22073208.
+  https://doi.org/10.5281/zenodo.25124411.
 The plans, scripts and result files of the analyses added after submission
-are in the code deposit. The four per-donor aggregate files that the
-conserved-contribution analyses read, and their result files, are in the
-outputs deposit.
+are in the code deposit. The result files of the conserved-contribution
+analyses are in the outputs deposit, with the four per-donor aggregate files
+that the out-of-sample check and the build of Fig 5 read; the other
+aggregates are written by the deposited code.
 
 CELLxGENE Census version pinning:
 Census-derived data are fetched at Census release "2025-11-08", pinned
@@ -54,7 +55,9 @@ Primary atlases:
   in DATA_SOURCES.md and in data/replication/tabula_microcebus_metadata.csv.
 - Primate basal ganglia (human, macaque, marmoset; Human and Mammalian Brain
   Atlas consortium): Allen Brain Cell Atlas,
-  https://brain-map.org/consortia/hmba.
+  https://brain-map.org/consortia/hmba; the log2 matrix of dataset
+  HMBA-10xMultiome-BG-Aligned, version 20250630 (from version 20261031 the
+  dataset is named HMBA-10xMultiome-BG-Cross-Species).
 
 Replication and comparison datasets:
 - Sun et al. (2023): OMIX002605 / GSA CRA007207.
@@ -127,7 +130,7 @@ analysis requires a manual data fetch, its inputs are documented in
 DATA_SOURCES.md: DILIrank v2 (FDA NCTR) with LINCS L1000 Phase I Level 2 (GEO
 GSE92742); and the Rhesus Immune-Cell Reference Atlas (RIRA), whose
 combination with Qu et al. used asymmetric cross-atlas preprocessing and was
-deprecated in favour of the single-source Qu design reported here.
+deprecated in favor of the single-source Qu design reported here.
 
 ================================================================
 SECTION 2 — CODE AVAILABILITY STATEMENT
@@ -151,7 +154,12 @@ SECTION 3 — DECLARATION OF INTERESTS
 
 Declaration of Interests
 
-The author declares no competing interests.
+I have read the journal's policy and the authors of this manuscript have the
+following competing interests: The author is employed by Foundation
+Medicine, Inc. This work is unrelated to that employment, was conducted on
+personal time using only publicly available data, and Foundation Medicine,
+Inc. had no role in study design, data collection and analysis, decision to
+publish, or preparation of the manuscript.
 
 ================================================================
 SECTION 4 — AUTHOR CONTRIBUTIONS (CRediT FORMAT)

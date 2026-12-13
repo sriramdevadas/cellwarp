@@ -1,15 +1,27 @@
 --- docs/declarations.txt (submitted)
 +++ fields/declarations_revised.txt
-@@ -27,4 +27,8 @@
+@@ -26,5 +26,10 @@
+   reproduction of the Fig 2 two-layer decomposition from the source h5ad with
    the CellWarp method pinned as a versioned dependency: Zenodo,
-   https://doi.org/10.5281/zenodo.22073208.
+-  https://doi.org/10.5281/zenodo.22073208.
++  https://doi.org/10.5281/zenodo.25124411.
 +The plans, scripts and result files of the analyses added after submission
-+are in the code deposit. The four per-donor aggregate files that the
-+conserved-contribution analyses read, and their result files, are in the
-+outputs deposit.
++are in the code deposit. The result files of the conserved-contribution
++analyses are in the outputs deposit, with the four per-donor aggregate files
++that the out-of-sample check and the build of Fig 5 read; the other
++aggregates are written by the deposited code.
  
  CELLxGENE Census version pinning:
-@@ -59,10 +63,20 @@
+@@ -51,5 +56,7 @@
+ - Primate basal ganglia (human, macaque, marmoset; Human and Mammalian Brain
+   Atlas consortium): Allen Brain Cell Atlas,
+-  https://brain-map.org/consortia/hmba.
++  https://brain-map.org/consortia/hmba; the log2 matrix of dataset
++  HMBA-10xMultiome-BG-Aligned, version 20250630 (from version 20261031 the
++  dataset is named HMBA-10xMultiome-BG-Cross-Species).
+ 
+ Replication and comparison datasets:
+@@ -59,10 +66,20 @@
  - Qu et al. (2022), Macaca fascicularis: GEO GSE196792; author-provided
    cell-type assignments from Zenodo doi:10.5281/zenodo.5881495.
 -- Andrews et al. (2024): GEO GSE240429.
@@ -34,7 +46,7 @@
 +  recorded with the code.
  
  Reference tables and databases supporting the reported analyses:
-@@ -73,12 +87,24 @@
+@@ -73,12 +90,24 @@
    deposit and are canonical for reproduction, since BioMart returns can shift
    across releases.
 -- CellMarker 2.0 (http://bio-bigdata.hrbmu.edu.cn/CellMarker/, downloaded
@@ -67,7 +79,7 @@
 +  recorded.
  - STRING v12.0, protein-protein interaction network centrality:
    https://string-db.org/
-@@ -94,9 +120,4 @@
+@@ -94,9 +123,4 @@
    (2014) mouse bigWig: https://www.encodeproject.org/ and GEO
    GSM1441277-GSM1441283.
 -- ChEMBL and DrugBank, drug-target conservation (S1 Text, mechanistic null 10,
@@ -77,7 +89,26 @@
 -  output/t3g/primary_correlation_results.json. See DATA_SOURCES.md.
  
  Analyses this paper does not report:
-@@ -196,10 +217,10 @@
+@@ -107,5 +131,5 @@
+ GSE92742); and the Rhesus Immune-Cell Reference Atlas (RIRA), whose
+ combination with Qu et al. used asymmetric cross-atlas preprocessing and was
+-deprecated in favour of the single-source Qu design reported here.
++deprecated in favor of the single-source Qu design reported here.
+ 
+ ================================================================
+@@ -131,5 +155,10 @@
+ Declaration of Interests
+ 
+-The author declares no competing interests.
++I have read the journal's policy and the authors of this manuscript have the
++following competing interests: The author is employed by Foundation
++Medicine, Inc. This work is unrelated to that employment, was conducted on
++personal time using only publicly available data, and Foundation Medicine,
++Inc. had no role in study design, data collection and analysis, decision to
++publish, or preparation of the manuscript.
+ 
+ ================================================================
+@@ -196,10 +225,10 @@
  
  (This statement appears as a dedicated subsection of the Materials and
 -Methods in the manuscript, at manuscript_combined.txt:136 under the heading
@@ -94,7 +125,7 @@
 +submitted text. Do not re-wrap it.)
  
  This study is a computational reanalysis of previously published, publicly available single-cell and single-nucleus RNA-sequencing datasets; no new human or animal data were generated. All datasets were obtained in de-identified form from public repositories, where they were deposited by the original studies under their own institutional ethical and animal-care approvals. Because only existing, publicly available, de-identified data were analyzed, no additional ethics approval was required.
-@@ -211,2 +232,21 @@
+@@ -211,2 +240,21 @@
  the Human and Mammalian Brain Atlas basal-ganglia atlas, CellHint, Andrews
  et al., and the pooled pan-Census human comparison set.)
 +
