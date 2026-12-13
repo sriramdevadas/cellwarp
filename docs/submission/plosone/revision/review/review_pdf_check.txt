@@ -1,5 +1,5 @@
 file: docs/submission/plosone/revision/review/CellWarp_PLOSONE_review_revised.pdf
-1. PAGES AND SIZE: 38 pages; 657,021 bytes (0.66 MB)
+1. PAGES AND SIZE: 38 pages; 657,429 bytes (0.66 MB)
 
 2. THE FIGURES
   Fig1.pdf    1 page, 535 x 321 pt, 144 words: in the PDF on page 29
@@ -7,7 +7,7 @@ file: docs/submission/plosone/revision/review/CellWarp_PLOSONE_review_revised.pd
   Fig3.pdf    1 page, 519 x 238 pt, 88 words: in the PDF on page 31
   Fig4.pdf    1 page, 536 x 213 pt, 106 words: in the PDF on page 32
   Fig5.pdf    1 page, 535 x 440 pt, 172 words: in the PDF on page 33
-  S1_Fig.pdf  1 page, 527 x 629 pt, 213 words: in the PDF on page 34
+  S1_Fig.pdf  1 page, 527 x 629 pt, 210 words: in the PDF on page 34
   S2_Fig.pdf  1 page, 533 x 1194 pt, 345 words: in the PDF on page 35
   S3_Fig.pdf  1 page, 532 x 509 pt, 202 words: in the PDF on page 36
   S4_Fig.pdf  1 page, 354 x 283 pt, 48 words: in the PDF on page 37
@@ -17,7 +17,7 @@ file: docs/submission/plosone/revision/review/CellWarp_PLOSONE_review_revised.pd
   a figure page holds the figure and nothing else: no label and no legend (the legends are in the text)
 
 3. THE TEXT READ BACK
-  text pages: 28 (pages 1 to 28); words read from them outside the table: 18,420; words of the text file outside the table and its two marker lines: 18,420; words left over at the end: 0
+  text pages: 28 (pages 1 to 28); words read from them outside the table: 18,664; words of the text file outside the table and its two marker lines: 18,664; words left over at the end: 0
   paragraphs of main text: 104; read back word for word, in order: 104; missing: 0
   paragraphs of the rest of the file: 112; read back word for word, in order: 112; missing: 0
   (main text: the lines of the text file under the banners of the Introduction, the Results, the Discussion and the Methods, headings and legends included; the rest: title page, abstract, acknowledgments, references, supporting captions, and the banner and rule lines themselves)
