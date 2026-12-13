@@ -1085,3 +1085,61 @@ Reading rules (fixed).
 (c) The stored ratios, their mean of 0.466 and the count of 17 pairs at or below the cross-species
     value are not replaced: the recomputed ratios serve the gate only.
 (d) No stored result file of the control is changed.
+
+2026-12-13. Brief 10A, amendment 4. Written by the adviser on 2026-12-13, after the fourth pass (RESULTS_brief10a_pass4.md, tip c13e86f) and brief 11B (RESULTS_brief11b.md, commits ed915c4 and 04b9a52).
+
+## Brief 10A, amendment 4 (2026-12-13): fifth issue of the input files
+
+No analysis is run under this amendment and no result changes. The review copy is rebuilt from the
+fifth issue of MAIN_TEXT_PROPOSED.md, SUPPORTING_TEXT_PROPOSED.md and S13_PUBLIC_CHANGES.csv.
+Nothing becomes canonical. The rules of the brief 10A block and of amendments 1 to 3 stand.
+
+Results written into the text, each under the reading rule that was committed before it:
+t. RV26 (brief 11B), rule (c) and then rule (a) for the raw matrix of version 20261031. The text
+   names the analyzed matrix by its version (20250630, the log2 file), says what the file labeled
+   raw in that version holds (ln(1 + CPM), not counts), and states that the recovered counts equal,
+   in every value, the integer counts of the raw file of version 20261031. Places: Results 2,
+   Methods (primate replication), Data and code availability, S1 Text section 22, and the note of
+   entry T185 of S13 Table. The inventory keeps its 219 entries: the comparison is recorded under
+   the entry of the counts recovery. No value of the closed table changes.
+u. RV27 (fourth pass, Part 8), rule (a): the gate passed, the 11 six-type pairs were enumerated,
+   and 20 of 24 pairs pass, the same pairs as by the stored p-values. S1 Text sections 15 and 23,
+   the legend of S2 Fig and the note of entry T18 say which p-values are exact. By rules (b), (c)
+   and (d) entry T18 stays a pass rate outside the family, its value and its count stay, and no
+   stored file of the control changes.
+
+Sentences made exact by the adviser after the points of the fourth pass:
+v. S1 Text section 21: the single strongest gene is compared with the unadjusted run on all cells
+   (point 4).
+w. Data and code availability, and the same sentence of the declarations: the result files are in
+   the outputs deposit with the four per-donor aggregate files that the out-of-sample check and
+   the build of Fig 5 read; the other aggregates are written by the deposited code (point 1).
+x. The header of the copy of the script that builds Fig 5 says what the copy does (point 7). No
+   figure changes by it.
+
+y. The author read the review copy of 12 December and has no marks of his own.
+
+Corrections of 13 December, made by the adviser on reading that copy against its figures and
+tables. None changes a result, a value of a table or a number of the closed inventory:
+y1. Legends say what their panels show: Fig 1 (the distance as panel D prints it), Fig 5 (the two
+   reference lines of panel D), S1 Fig (panels C, D and E, and where the key to the colors of
+   panel B stands), S2 Fig (panel A), S4 Fig (the one within-human comparison that it shows).
+y2. S1 Fig, panel E: the label of the dashed line at 200 cells per type, which the source typed as
+   "real sample size (~200 cells/type)", becomes "200 cells/type". The primary analysis keeps a
+   type with at least 500 cells per species and caps it at 2,000, so the old label was not the
+   sample size of the real data. No value that the panel draws changes. S1 Fig is rebuilt from
+   its review-build script; no other figure changes.
+y3. Text: S1 Table and S9 Table are cited in the main text; the two standardization schemes are
+   defined where Methods first names them; the sentence on four rows of the family says what
+   sets them apart; the hepatocyte positions in the four replication pairs are given in words;
+   two long sentences are divided; one range of cell counts is given in numbers.
+y4. Spelling is American in the three texts, in the public wording of S13 Table and in Section 1
+   of the declarations.
+
+Decided by the author on 11 December:
+z. Section 3 of the declarations file takes the competing-interests statement that the submission
+   system of the journal has held since submission. The file said that there were none.
+
+z2. Data and code availability and the declarations cite the DOI that the author reserved on
+    12 December for version 2 of the basal-ganglia deposit, 10.5281/zenodo.25124411. It is
+    registered when that version is published; nothing is published under this amendment.
