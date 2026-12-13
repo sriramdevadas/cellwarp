@@ -352,3 +352,12 @@ T64,Source file,,analysis/simulation_study/sweep_spread_results.json
 T64,Source field,,sweep.3.recovery.1.median_rho
 T65,Source file,,analysis/simulation_study/simulation_results.json
 T65,Source field,,stability.3.mean_rho
+T185,Note,,"The recovered counts were also compared with the raw file of a later version of the atlas (20261031), which holds integer counts for the same 1,896,133 nuclei and 16,630 genes: they are equal in every one of its 6,659,444,242 stored values. The file labeled raw in the version analyzed (20250630) holds ln(1 + CPM). The plan, the script and the result file of this comparison are in the code deposit."
+T18,Note,None is a family row.,"None is a family row. For the 11 pairs on six types the p-value is exact, from all 720 relabelings (1 of 720 to 116 of 720), computed in revision; the same 20 pairs pass as with 10,000 random relabelings. The plan, the script and the result file of that computation are in the code deposit."
+T143,Description,centred,centered
+T144,Description,centred,centered
+T148,Description,centred,centered
+T151,Description,centred,centered
+T154,Description,centred,centered
+T191,Description,centred,centered
+T192,Description,centred,centered

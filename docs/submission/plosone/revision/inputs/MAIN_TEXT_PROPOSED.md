@@ -2,7 +2,7 @@
 
 Built by script on 2026-11-22 from the changes document at revision 162. Target: `docs/submission/plosone/manuscript_combined.txt` at commit `4b2d14b` (352 lines). Companion file for the supporting text and captions: `SUPPORTING_TEXT_PROPOSED.md`.
 
-**Fourth issue.** Made on 2026-12-09 by script from the third issue, which the third pass of brief 10A applied (sha256 `133243ec...819eba`). It is applied to the submitted file in the same way, entry by entry. The entries that differ from the third issue are listed under "Changed since the third issue"; every other entry is word for word that of the third issue.
+**Fifth issue.** Made on 2026-12-13 by script from the fourth issue, which the fourth pass of brief 10A applied (sha256 `76780644...0c1aa711`). It is applied to the submitted file in the same way, entry by entry. The entries that differ from the fourth issue are listed under "Changed since the fourth issue"; every other entry is word for word that of the fourth issue.
 
 ## How to read this file
 
@@ -88,7 +88,7 @@ Source: changes document, block .14901. Submitted paragraph begins: "Across 35 c
 Across 35 cell types matched between human and mouse by Cell Ontology label, the arrangement of cell-type centroids in transcriptomic space is conserved far beyond chance. Representing each type as its mean expression across 16,959 one-to-one orthologs and aligning the two species' configurations by Procrustes superimposition, the observed cross-species disparity is roughly half that of randomized configurations (observed-to-null ratio 0.52; p < 10⁻⁶, one million permutations; Fig 1A,B). Lower ratios indicate stronger conservation. The scale has no absolute interpretation, so 0.52 is read against measured anchors and not against a threshold. Chance is 1. At the other end, two halves of the human atlas drawn within tissue sit at 0.03, whereas two halves that divide its 24 donors sit at 0.39: donors and tissues are confounded in that atlas, so the donor halves differ in which tissues they contain (S1 Text). Pairs of tissues within a species average 0.47 (S2 Fig). What two samples share can therefore move the ratio a long way before any species difference enters, and the cross-species value has to be read with composition matched. When the cells of each type are reweighted so that the two species have the same tissue mixture, over the 29 types present in the 15 tissues that both atlases sample, the ratio is 0.505 (p < 10⁻⁴), against 0.489 on the same types without reweighting (S1 Text). Tissue composition thus contributes little to the cross-species value, which stands far above the tissue-matched floor. The ratio also depends on the expression transform and on the number of landmarks, so magnitudes are compared only within one transform and one landmark set (Materials and methods), and between independently built atlases it carries technical differences that can be as large as the species difference (Results section 4). The 1:1 ortholog restriction also means this magnitude characterizes the conserved orthologous portion of the transcriptome, not the transcriptome as a whole.
 ~~~
 
-### M52 (review PDF lines 94-107): replace one fragment (Fig 1 legend)
+### M52 (review PDF lines 94-107): replace two fragments (Fig 1 legend)
 Source: changes document, block .65172. Paragraph begins: "(A) Pipeline. Cell-type centroids are computed independently for human…"
 
 Fragment 1: Fig 1 legend, panel D: two values
@@ -99,7 +99,18 @@ OLD (occurs once in this paragraph):
 
 NEW:
 ~~~text
-(obs/null 0.34; p < 10⁻⁴; n = 15). This panel plots a different species pair, so its observed distance (21.3)
+(obs/null 0.34; p < 10⁻⁴; n = 15). This panel plots a different species pair, so its observed distance (21.35)
+~~~
+
+Fragment 2: Fig 1 legend, panel C: one spelling
+OLD (occurs once in this paragraph):
+~~~text
+versus the grey global null
+~~~
+
+NEW:
+~~~text
+versus the gray global null
 ~~~
 
 ### M54 (review PDF lines 108-124): replace the whole paragraph
@@ -145,9 +156,9 @@ M58 is unchanged.
 
 M61 (heading), M63 and M65 (Fig 2 title) are unchanged.
 
-### M66 (review PDF lines 169-198): replace one fragment (Fig 2 legend)
+### M66 (review PDF lines 169-198): replace two fragments (Fig 2 legend)
 Source: changes document, block .65523. Paragraph begins: "Krzanowski subspace similarity S measures the agreement between two se…"
-The OLD string runs from "(C) The decomposition replicates" to the end of the legend. Panels A and B are unchanged.
+The OLD string of fragment 1 runs from "(C) The decomposition replicates" to the end of the legend. Panel B is unchanged, and panel A apart from the spelling of one sentence (fragment 2).
 
 Fragment 1: Fig 2 legend, panel C to the end of the legend
 OLD (occurs once in this paragraph):
@@ -160,19 +171,30 @@ NEW:
 (C) The decomposition replicates on three same-protocol primate pairs from a harmonized 10x basal-ganglia atlas (Human–Macaque, Human–Marmoset, Macaque–Marmoset), computed from recovered counts under unscaled and per-gene-standardized weightings: in every pair, at every k, the centroid-optimal rotation compresses the covariance axis while it stays above its permutation null (all p < 10⁻⁴). The panel shows k = 5, and diamonds mark null means. S14 Table gives the underlying values at every k, with the retained dimension, the chance level and the observed-minus-null margin for each cell. A canonical identity marker is the top standardized covariance driver in 11 of 55, 9 of 52 and 8 of 52 types, against a fixed 95-gene marker list: a minority in every pair (1, 2 and 2 under unscaled weighting). These fractions are a coarse index and not validated per-type marker calls (Materials and methods; S1 Text). The macaque arm also pools two Macaca species at genus level (S1 Text).
 ~~~
 
+Fragment 2: Fig 2 legend, panel A: spelling
+OLD (occurs once in this paragraph):
+~~~text
+The colour scale is global; no column is normalised against its own null.
+~~~
+
+NEW:
+~~~text
+The color scale is global; no column is normalized against its own null.
+~~~
+
 ### After M66: insert a new paragraph (Results 2, paragraph 2: sensitivity to technical factors)
 Source: changes document, block .22090.
 It follows the Fig 2 legend, which stays directly after its first citing paragraph (M63).
 
 ~~~text
-Two technical factors could produce shared orientation without shared biology, and we tested both. A leading within-type axis can track how many genes or molecules a cell yields, and a type sampled from several donors or assays can carry between-donor shifts inside its covariance. We repeated the analysis after (A) regressing each cell's detection rate and log total count out of its coordinates within each type and species, (B) centring each cell on the mean of its donor-and-assay group, and (C) both (Materials and methods). The adjustments are not small: they remove a median of 21% to 58% of the within-type variance, depending on version and species. Under every version the agreement at k = 3 and k = 5 remains above its null at the permutation floor, before and after rotation, and the ratio of the post-rotation statistic to its null stays between 1.27 and 1.31 (S18 Table). Both caveats survive the adjustments. At k = 1 the post-rotation statistic lies below its null in every version; before rotation the k = 1 p-value falls under two of the adjustments but is not significant after correction, so we draw no conclusion at one dimension. A ribosomal-protein gene remains the strongest driver in 13 to 23 of the 35 types, against 25 unadjusted (S1 Text). Shared orientation at k = 3 and k = 5 is therefore not explained by library complexity or donor composition, and the k = 1 and ribosomal caveats stand.
+Two technical factors could produce shared orientation without shared biology, and we tested both. A leading within-type axis can track how many genes or molecules a cell yields, and a type sampled from several donors or assays can carry between-donor shifts inside its covariance. We repeated the analysis after (A) regressing each cell's detection rate and log total count out of its coordinates within each type and species, (B) centering each cell on the mean of its donor-and-assay group, and (C) both (Materials and methods). The adjustments are not small: they remove a median of 21% to 58% of the within-type variance, depending on version and species. Under every version the agreement at k = 3 and k = 5 remains above its null at the permutation floor, before and after rotation, and the ratio of the post-rotation statistic to its null stays between 1.27 and 1.31 (S18 Table). Both caveats survive the adjustments. At k = 1 the post-rotation statistic lies below its null in every version; before rotation the k = 1 p-value falls under two of the adjustments but is not significant after correction, so we draw no conclusion at one dimension. A ribosomal-protein gene remains the strongest driver in 13 to 23 of the 35 types, against 25 unadjusted (S1 Text). Shared orientation at k = 3 and k = 5 is therefore not explained by library complexity or donor composition, and the k = 1 and ribosomal caveats stand.
 ~~~
 
 ### M68 (review PDF lines 199-217): replace the whole paragraph
 Source: changes document, block .24128. Submitted paragraph begins: "This second layer is estimated from individual cells, which raises a q…"
 
 ~~~text
-This second layer is estimated from individual cells, which raises a question the configuration does not: is the conserved orientation a property of the biology, or of the particular atlas in which it was measured? We tested it on an independent, same-protocol atlas, the harmonized 10x basal-ganglia atlas of the Human and Mammalian Brain Atlas consortium[12], in three cross-species pairs among human, macaque, and marmoset (52 to 55 matched cell types, each above a 100-cell inclusion threshold; per-type counts run from 108 to 145,491, and in the macaque–marmoset pair from 110 to 83,269). Expression was normalized as in the primary pair, from integer counts recovered exactly from the consortium's distributed matrix (Materials and methods). The two-layer structure replicates in all three: the centroid-optimal rotation compresses the covariance agreement at every subspace dimension tested, each beyond its permutation null (all p < 10⁻⁴; Fig 2C, S14 Table). Those p-values test each post-rotation statistic against its own label-shuffle null; the pre-versus-post difference is not itself tested. The replication also holds in all three pairs after each of the adjustments for detection rate, library size and donor described above (S1 Text). The macaque arm is a genus-level pool of two Macaca species, following the source atlas; restricting it to the six Macaca mulatta donors and recomputing both affected pairs reproduces the compression at every subspace dimension under both weightings (S1 Text). The three pairs come from one atlas and are not independent of one another, but they reproduce the human–mouse finding in a second consortium, protocol, and tissue.
+This second layer is estimated from individual cells, which raises a question the configuration does not: is the conserved orientation a property of the biology, or of the particular atlas in which it was measured? We tested it on an independent, same-protocol atlas, the harmonized 10x basal-ganglia atlas of the Human and Mammalian Brain Atlas consortium[12], in three cross-species pairs among human, macaque, and marmoset (52 to 55 matched cell types, each above a 100-cell inclusion threshold; per-type counts run from 108 to 145,491, and in the macaque–marmoset pair from 110 to 83,269). Expression was normalized as in the primary pair, from integer counts that were recovered exactly from the analyzed matrix and equal the raw counts of a later version of the atlas (Materials and methods). The two-layer structure replicates in all three: the centroid-optimal rotation compresses the covariance agreement at every subspace dimension tested, each beyond its permutation null (all p < 10⁻⁴; Fig 2C, S14 Table). Those p-values test each post-rotation statistic against its own label-shuffle null; the pre-versus-post difference is not itself tested. The replication also holds in all three pairs after each of the adjustments for detection rate, library size and donor described above (S1 Text). The macaque arm is a genus-level pool of two Macaca species, following the source atlas; restricting it to the six Macaca mulatta donors and recomputing both affected pairs reproduces the compression at every subspace dimension under both weightings (S1 Text). The three pairs come from one atlas and are not independent of one another, but they reproduce the human–mouse finding in a second consortium, protocol, and tissue.
 ~~~
 
 ### M70 (review PDF lines 218-232): replace the whole paragraph
@@ -182,7 +204,21 @@ Source: changes document, block .26269. Submitted paragraph begins: "The conserv
 The conserved orientation does not depend on expression magnitude, and it survives removal of the transcript-length direction. Per-gene standardization removes the dominance of high-mean housekeeping genes: the ribosomal-protein driver that tops the axis in 25 of 35 human–mouse types unscaled drops to 1 of 35. Projecting the transcript-length axis out of the standardized expression leaves the compression essentially unchanged in every pair: post-rotation S shifts by at most 0.07 in absolute terms and still clears its null wherever it did before. A weaker association, of loading size with gene length, is not removed by the projection (Materials and methods). Under standardization the axis moves off housekeeping structure toward cell-identity markers, though a canonical marker is the single strongest driver for only a minority of types: 11 of 55 in Human–Macaque, 9 of 52 in Human–Marmoset and 8 of 52 in Macaque–Marmoset, against 1, 2 and 2 under unscaled weighting. These fractions are a coarse index and are reported descriptively (S1 Text).
 ~~~
 
-M72 and M74 are unchanged.
+### M72 (review PDF lines 233-237): replace one fragment
+Source: corrections of 13 December. Paragraph begins: "Same protocol is the point: a whole-cell to single-nucleus comparison …"
+
+Fragment 1: the first sentence becomes two
+OLD (occurs once in this paragraph):
+~~~text
+Same protocol is the point: a whole-cell to single-nucleus comparison would confound assay with biology, in nuclear data the leading covariance axis tracks transcript length, not identity (S2 Text), so the primate replication, not a cross-protocol pair, is the informative test of Layer 2.
+~~~
+
+NEW:
+~~~text
+Same protocol is the point. A whole-cell to single-nucleus comparison would confound assay with biology, because in nuclear data the leading covariance axis tracks transcript length, not identity (S2 Text); the primate replication, not a cross-protocol pair, is therefore the informative test of Layer 2.
+~~~
+
+M74 is unchanged.
 
 ## Results 3
 
@@ -230,7 +266,7 @@ Source: changes document, block .3949. Submitted: "4. Per-type divergence rankin
 Source: changes document, block .4084. Submitted paragraph begins: "The same alignment that yields the conserved configuration also yields…"
 
 ~~~text
-The same alignment that yields the conserved configuration also yields the single most-requested output of a cross-species comparison, a ranking of cell types by how far each has moved. Here that ranking is the per-type Procrustes residual, and it behaves nothing like the global signal. Within one atlas it is stable when cells are resampled: every one of the 35 types holds its rank, with a median 95% confidence interval of three ranks (Fig 4A; S3 Fig), and rankings from two halves of the cells drawn within tissue agree at ρ = 0.99. That interval excludes donor-level variation. When the 24 human donors are instead split into two halves of 12, with the mouse arm held fixed, the two rankings agree at ρ = 0.73 (range over 20 splits, 0.63 to 0.81), against 0.88 and 0.94 for raw and gene-standardized correlation distance on the same halves (S1 Text). No single pre-specified factor we tested explains the ranking (network centrality, sequence conservation, expression-level confounds, and others; S1 Text), although at 35 types those tests have roughly 37% power against a correlation of 0.30 and so rule out strong rather than moderate associations. Across atlases the ranking does not reproduce. Recomputed on the cell types each pair shares, it is not demonstrably correlated between the primary pair and four further atlas pairs (Table 1): Spearman ρ = +0.19, +0.14, −0.14 and −0.30, each with a 95% confidence interval that includes zero. Three of the four replace one arm of the primary comparison and so are not independent of it; the fourth, pan-Census, replaces both. With atlas treated as a factor, cell type accounts for none of the variance in rank (intraclass correlation 0.00, 95% CI 0.00 to 0.09; S1 Text). The types ranked most precisely within an atlas tend, if anything, to shift most across them, though the trend is only suggestive (ρ = −0.40, 95% CI −0.73 to +0.08, p = 0.080, n = 20; Fig 4B).
+The same alignment that yields the conserved configuration also yields the single most-requested output of a cross-species comparison, a ranking of cell types by how far each has moved. Here that ranking is the per-type Procrustes residual, and it behaves nothing like the global signal. Within one atlas it is stable when cells are resampled: every one of the 35 types holds its rank, with a median 95% confidence interval of three ranks (Fig 4A; S3 Fig), and rankings from two halves of the cells drawn within tissue agree at ρ = 0.99. That interval excludes donor-level variation. When the 24 human donors are instead split into two halves of 12, with the mouse arm held fixed, the two rankings agree at ρ = 0.73 (range over 20 splits, 0.63 to 0.81), against 0.88 and 0.94 for raw and gene-standardized correlation distance on the same halves (S1 Text). No single pre-specified factor we tested explains the ranking (network centrality, sequence conservation, expression-level confounds, and others; S1 Table, S1 Text), although at 35 types those tests have roughly 37% power against a correlation of 0.30 and so rule out strong rather than moderate associations. Across atlases the ranking does not reproduce. Recomputed on the cell types each pair shares, it is not demonstrably correlated between the primary pair and four further atlas pairs (Table 1): Spearman ρ = +0.19, +0.14, −0.14 and −0.30, each with a 95% confidence interval that includes zero. Three of the four replace one arm of the primary comparison and so are not independent of it; the fourth, pan-Census, replaces both. With atlas treated as a factor, cell type accounts for none of the variance in rank (intraclass correlation 0.00, 95% CI 0.00 to 0.09; S1 Text). The types ranked most precisely within an atlas tend, if anything, to shift most across them, though the trend is only suggestive (ρ = −0.40, 95% CI −0.73 to +0.08, p = 0.080, n = 20; Fig 4B).
 ~~~
 
 ### M93 (review PDF lines 314-315): replace the Fig 4 title
@@ -281,14 +317,14 @@ Agreement across atlases is not the same as ordering by divergence. The gene-sta
 Source: changes document, block .8893. Submitted paragraph begins: "Reproducible is not the same as accurate, and a plant-and-recover simu…"
 
 ~~~text
-Why the Procrustes residual fails can be studied by planting a known ranking and trying to recover it. In a simulation of the pipeline (500 genes, Gaussian expression, one true ranking, and a signal calibrated to one summary statistic of the real data), re-sampling the same data recovers the same ranking almost perfectly (test-retest ρ = 0.994), which is the within-atlas stability reproduced in silico. But recovery of the planted order peaks at ρ ≈ 0.45 and does not rise as more cells are sampled, from 50 to 2,000 per type (Fig 4C). Across 100 replicates the median is 0.44 to 0.46 at the calibrated signal, and the largest decline with cell number (0.025 to 0.045) lies well inside the spread between replicates (interquartile range at least 0.18). The ceiling is a property of this model and its calibration, not a universal constant: recovery is not monotone in signal strength (0.42 and 0.43 at the two bracketing strengths), and sweeping the assumed spread of true divergences over a six-fold range moves it between 0.45 and 0.50 (sweep_spread_results.json, deposited with the code). The same behaviour appears with real cells. When a ranking is planted in the Tabula Sapiens cells themselves, as a displacement of each type in a random direction, along its own identity axis, or as a change in the direction of that axis, the Procrustes residual recovers it at ρ = +0.24, −0.39 and +0.29, where a rank-correlation distance recovers it at +0.91, +0.78 and +0.59 (S1 Text). Part of the cause is the joint principal-component step, which retains a median 14% of a displacement in a random direction, so most of that movement never reaches the residual. It is not the whole cause: a displacement along the identity axis is retained almost entirely (97%), yet the residual orders it inversely. Recovery is flat from 100 cells per type to all cells under the first two designs, so sampling depth is not the binding constraint for this measure. What the ceiling implies for agreement between two atlases cannot be read off it directly. Two estimates of one truth share most of their recovery error (0.994), two atlases do not share a truth, and nothing here fixes where the cross-atlas case lies between those extremes. What can be said is that the observed agreement is unresolved in either direction: all four intervals in Table 1 contain zero, and three of them extend past +0.20.
+Why the Procrustes residual fails can be studied by planting a known ranking and trying to recover it. In a simulation of the pipeline (500 genes, Gaussian expression, one true ranking, and a signal calibrated to one summary statistic of the real data), re-sampling the same data recovers the same ranking almost perfectly (test-retest ρ = 0.994), which is the within-atlas stability reproduced in silico. But recovery of the planted order peaks at ρ ≈ 0.45 and does not rise as more cells are sampled, from 50 to 2,000 per type (Fig 4C). Across 100 replicates the median is 0.44 to 0.46 at the calibrated signal, and the largest decline with cell number (0.025 to 0.045) lies well inside the spread between replicates (interquartile range at least 0.18). The ceiling is a property of this model and its calibration, not a universal constant: recovery is not monotone in signal strength (0.42 and 0.43 at the two bracketing strengths), and sweeping the assumed spread of true divergences over a six-fold range moves it between 0.45 and 0.50 (sweep_spread_results.json, deposited with the code). The same behavior appears with real cells. When a ranking is planted in the Tabula Sapiens cells themselves, as a displacement of each type in a random direction, along its own identity axis, or as a change in the direction of that axis, the Procrustes residual recovers it at ρ = +0.24, −0.39 and +0.29, where a rank-correlation distance recovers it at +0.91, +0.78 and +0.59 (S1 Text). Part of the cause is the joint principal-component step, which retains a median 14% of a displacement in a random direction, so most of that movement never reaches the residual. It is not the whole cause: a displacement along the identity axis is retained almost entirely (97%), yet the residual orders it inversely. Recovery is flat from 100 cells per type to all cells under the first two designs, so sampling depth is not the binding constraint for this measure. What the ceiling implies for agreement between two atlases cannot be read off it directly. Two estimates of one truth share most of their recovery error (0.994), two atlases do not share a truth, and nothing here fixes where the cross-atlas case lies between those extremes. What can be said is that the observed agreement is unresolved in either direction: all four intervals in Table 1 contain zero, and three of them extend past +0.20.
 ~~~
 
 ### M98 (review PDF lines 358-371): replace the whole paragraph
 Source: changes document, block .11058. Submitted paragraph begins: "One cell type makes the boundary concrete. Hepatocytes sit near the co…"
 
 ~~~text
-One cell type makes the boundary concrete. In the primary pair, hepatocytes have the smallest or second-smallest residual in every matched set of types, and the within-atlas bootstrap places their rank within two positions. In the replication pairs the position does not hold: hepatocytes rank first of 15 in Sun 2023 and in CellHint, 15th of 16 in PanSci, and ninth of 22 in pan-Census. A reader taking the primary ranking at face value would conclude that hepatocytes are among the most conserved types between human and mouse; two of the four replications place them at the opposite extreme. We do not read the disagreement as evidence about hepatocyte biology: annotation granularity and tissue composition differ across these atlases (S3 Table, S4 Table), and nothing here separates those differences from a real one.
+One cell type makes the boundary concrete. In the primary pair, hepatocytes have the smallest or second-smallest residual in every matched set of types, and the within-atlas bootstrap places their rank within two positions. In the replication pairs the position does not hold: hepatocytes have the largest residual of 15 types in Sun 2023 and in CellHint, the second-smallest of 16 in PanSci, and the ninth-largest of 22 in pan-Census. A reader taking the primary ranking at face value would conclude that hepatocytes are among the most conserved types between human and mouse; two of the four replications place them at the opposite extreme. We do not read the disagreement as evidence about hepatocyte biology: annotation granularity and tissue composition differ across these atlases (S3 Table, S4 Table), and nothing here separates those differences from a real one.
 ~~~
 
 ### M100 (review PDF lines 372-390): replace the whole paragraph
@@ -310,7 +346,7 @@ The paragraph is given whole in the fourth issue. It holds the two changes of th
 Having drawn that boundary, we can say what its measurable side rests on: the conserved configuration is carried by the genes whose expression is most conserved across species. Restricting the configuration to the top conservation quartile preserves the signal. Because the conservation score is estimated on the same centroids that produce the geometry, the selection was tested out of sample: with the quartile selected on one half of the donors and the configuration evaluated on the other, the selected set retains a median 90% of the advantage that in-sample selection obtains (S1 Text). The substantive result is independent of that check: these conserved genes are enriched for canonical master and identity transcription factors, above backgrounds matched for both expression level and cell-type specificity (median conservation percentile 0.94, versus 0.54 for an expression-matched and 0.76 for a jointly matched background; Fig 5, S11 Table). The enrichment is a property of this curated set of lineage-defining regulators for these cell types, not of transcription factors as a class: a full human transcription-factor census[ref A] shows no enrichment against the same expression-matched background (median percentile 0.53 against 0.54), and canonical markers that are not transcription factors[ref B] sit at the same jointly matched background (0.75 against 0.76). Because the set was assembled against the same matched types that define the conservation score, we read this as a quantification of the identity interpretation rather than a discovery about regulation.
 ~~~
 
-### M108 (review PDF lines 413-430): replace one fragment (Fig 5 legend)
+### M108 (review PDF lines 413-430): replace two fragments (Fig 5 legend)
 Source: cut list for Results, item 8e. Paragraph begins: "C is the cross-species conservation of a gene: the Pearson correlation…"
 
 Fragment 1: the last sentence, deleted
@@ -320,6 +356,17 @@ OLD (occurs once in this paragraph):
 ~~~
 
 NEW: nothing. The old string is deleted.
+
+Fragment 2: Fig 5 legend, panel D: the two reference lines
+OLD (occurs once in this paragraph):
+~~~text
+these are resamples of one atlas, not independent replications.
+~~~
+
+NEW:
+~~~text
+these are resamples of one atlas, not independent replications. The dashed line marks the cell-sampling ceiling (0.94) and the dotted line the 95th percentile of a gene-shuffle null (0.015; S1 Text).
+~~~
 
 ### M110 (review PDF lines 431-438): replace the whole paragraph
 Source: changes document, block .37171. Submitted paragraph begins: "Taken together, the results draw a clean line through what current dat…"
@@ -346,7 +393,7 @@ For the second layer, the alignment that best matches the centroids compresses t
 Source: changes document, block .40494. Submitted paragraph begins: "The more consequential result is a boundary. The per-type divergence r…"
 
 ~~~text
-The second result is a boundary, and it belongs to a measure. Which cell types have diverged most between species is among the most natural quantities to extract from a cross-species comparison, and such rankings are widely reported. The ranking this framework yields, by Procrustes residual, is stable when cells are resampled within an atlas, less stable when donors are (ρ = 0.73 between rankings from two halves of the human donors), and not demonstrably correlated across four atlas pairs: every confidence interval contains zero, and three of the four extend past +0.20. The limit is not a property of the atlases. On the same four pairs a ranking by gene-standardized correlation agrees at ρ = +0.63 to +0.93, with every interval excluding zero and one of the four significant after correction for multiple testing, and in a harmonized single-protocol atlas it agrees across species arms at 0.96 where the Procrustes residual reaches 0.37. Rankings from different measures agree only weakly with one another on identical data (ρ = 0.08 to 0.16), so a divergence ranking is not one quantity and has to be named by its measure. Nor is the limit one of sampling depth. In a simulation of the pipeline, under a 500-gene Gaussian model calibrated to one summary statistic of the data, recovery of a planted ranking peaks at ρ ≈ 0.45 and does not rise as more cells are sampled; that value is a property of the model and its calibration, not a constant of the data. The same behaviour appears when orderings are planted in real cells: the residual recovers them poorly where a rank-correlation distance recovers them well, in part because the joint projection retains little of a displacement in a random direction. Agreement, however, is not validity. The gene-standardized ranking tracks how distinctive a type's expression profile is, keeps an interval that excludes zero on only two of the four pairs once distinctiveness is adjusted for, neither significant after correction, and inverts one kind of planted ordering, and whether it orders types by divergence is not settled here. In practical terms, a Procrustes-residual ranking from a single atlas pair should be read as atlas-specific rather than as a resolved biological ordering. This does not mean cross-species divergence is unmeasurable in principle; it means that measuring it will require harmonized, within-protocol designs, since matching tissue composition alone does not remove the difference between atlases, and a measure shown to recover a planted ordering. What is needed is a change of design and of measure, not deeper sequencing.
+The second result is a boundary, and it belongs to a measure. Which cell types have diverged most between species is among the most natural quantities to extract from a cross-species comparison, and such rankings are widely reported. The ranking this framework yields, by Procrustes residual, is stable when cells are resampled within an atlas, less stable when donors are (ρ = 0.73 between rankings from two halves of the human donors), and not demonstrably correlated across four atlas pairs: every confidence interval contains zero, and three of the four extend past +0.20. The limit is not a property of the atlases. On the same four pairs a ranking by gene-standardized correlation agrees at ρ = +0.63 to +0.93, with every interval excluding zero and one of the four significant after correction for multiple testing, and in a harmonized single-protocol atlas it agrees across species arms at 0.96 where the Procrustes residual reaches 0.37. Rankings from different measures agree only weakly with one another on identical data (ρ = 0.08 to 0.16), so a divergence ranking is not one quantity and has to be named by its measure. Nor is the limit one of sampling depth. In a simulation of the pipeline, under a 500-gene Gaussian model calibrated to one summary statistic of the data, recovery of a planted ranking peaks at ρ ≈ 0.45 and does not rise as more cells are sampled; that value is a property of the model and its calibration, not a constant of the data. The same behavior appears when orderings are planted in real cells: the residual recovers them poorly where a rank-correlation distance recovers them well, in part because the joint projection retains little of a displacement in a random direction. Agreement, however, is not validity. The gene-standardized ranking tracks how distinctive a type's expression profile is, keeps an interval that excludes zero on only two of the four pairs once distinctiveness is adjusted for, neither significant after correction, and inverts one kind of planted ordering. Whether it orders types by divergence is not settled here. In practical terms, a Procrustes-residual ranking from a single atlas pair should be read as atlas-specific rather than as a resolved biological ordering. This does not mean cross-species divergence is unmeasurable in principle; it means that measuring it will require harmonized, within-protocol designs, since matching tissue composition alone does not remove the difference between atlases, and a measure shown to recover a planted ordering. What is needed is a change of design and of measure, not deeper sequencing.
 ~~~
 
 ### M122 (review PDF lines 466-476): replace the whole paragraph
@@ -380,7 +427,7 @@ Primary human data were from Tabula Sapiens[17] (v1.0; 483,152 cells, 24 donors,
 
 NEW:
 ~~~text
-Primary human data were from Tabula Sapiens[17] (Census dataset 'Tabula Sapiens - All Cells', 1,136,218 cells, of which the 62,708 analysed come from 24 donors; 10x Chromium, Smart-seq2 and Smart-seq3) and primary mouse data from Tabula Muris Senis[18] (two Census datasets, 356,213 cells, of which 59,745 were analysed; whole-organism, multiple ages, 10x Chromium and Smart-seq2), both accessed via CZ CELLxGENE Census[14] (version 2025-11-08), which is the reproducibility anchor for these datasets.
+Primary human data were from Tabula Sapiens[17] (Census dataset 'Tabula Sapiens - All Cells', 1,136,218 cells, of which the 62,708 analyzed come from 24 donors; 10x Chromium, Smart-seq2 and Smart-seq3) and primary mouse data from Tabula Muris Senis[18] (two Census datasets, 356,213 cells, of which 59,745 were analyzed; whole-organism, multiple ages, 10x Chromium and Smart-seq2), both accessed via CZ CELLxGENE Census[14] (version 2025-11-08), which is the reproducibility anchor for these datasets.
 ~~~
 
 Fragment 2: mouse lemur: centroids from raw counts
@@ -431,15 +478,15 @@ M146 is unchanged.
 ### M150 (review PDF lines 558-577): replace one fragment
 Source: changes document, the file-naming entry of the supporting section (block .79068) and block .137605. Paragraph begins: "Cell-type centroids were computed as the mean of log1p-transformed, li…"
 
-Fragment 1: the section name as the heading now reads, and the standardization summary is now S8 Table
+Fragment 1: the two schemes are defined where they are first named, and the standardization summary is now S8 Table
 OLD (occurs once in this paragraph):
 ~~~text
-the two standardizations defined in Materials and Methods; S9 Table, S1 Text)
+(0.606 under Scheme A and 0.487 under Scheme B, the two standardizations defined in Materials and Methods; S9 Table, S1 Text)
 ~~~
 
 NEW:
 ~~~text
-the two standardizations defined in Materials and methods; S8 Table, S1 Text)
+(0.606 under Scheme A, which z-scores each gene across the 70 centroids of the two species, and 0.487 under Scheme B, which standardizes each gene across the cells of each species; S8 Table, S1 Text)
 ~~~
 
 M152 is unchanged.
@@ -491,17 +538,29 @@ Per-cell detection rate and library complexity are not controlled for in this la
 
 NEW:
 ~~~text
-Per-cell detection rate and library complexity are not controlled for in the primary Layer 2 statistic: a leading within-type eigenvector can carry a complexity axis, and a label shuffle does not remove one that varies by type. A sensitivity analysis, added after submission, repeated the Layer 2 analysis on adjusted coordinates in three versions. In version A, within each type and species, each of the 33 coordinates was regressed on the cell's detection rate (the fraction of the 16,959 genes with a non-zero count) and the log10 of its total count, and the residuals were kept. In version B, each cell's coordinates were centred on the mean of its donor-by-assay group, over groups of at least 50 cells of the type; cells in smaller groups were dropped (5,169 of 62,708 human and 9,246 of 59,745 mouse cells), and all 35 types were retained. Mouse donor labels were first mapped to the 32 animals or pools they denote. Version C applied B and then A. The joint PCA space, the centroid-optimal rotation, the nulls and the permutation counts were those of the primary analysis. The same three versions were applied to the basal-ganglia pairs, where 47, 46 and 47 types are retained under B and C.
+Per-cell detection rate and library complexity are not controlled for in the primary Layer 2 statistic: a leading within-type eigenvector can carry a complexity axis, and a label shuffle does not remove one that varies by type. A sensitivity analysis, added after submission, repeated the Layer 2 analysis on adjusted coordinates in three versions. In version A, within each type and species, each of the 33 coordinates was regressed on the cell's detection rate (the fraction of the 16,959 genes with a non-zero count) and the log10 of its total count, and the residuals were kept. In version B, each cell's coordinates were centered on the mean of its donor-by-assay group, over groups of at least 50 cells of the type; cells in smaller groups were dropped (5,169 of 62,708 human and 9,246 of 59,745 mouse cells), and all 35 types were retained. Mouse donor labels were first mapped to the 32 animals or pools they denote. Version C applied B and then A. The joint PCA space, the centroid-optimal rotation, the nulls and the permutation counts were those of the primary analysis. The same three versions were applied to the basal-ganglia pairs, where 47, 46 and 47 types are retained under B and C.
 ~~~
 
-M160 is unchanged.
+### M160 (review PDF lines 645-658): replace one fragment
+Source: corrections of 13 December. Paragraph begins: "The leading conserved axis per type (CPC1; the top eigenvector of the …"
+
+Fragment 1: S8 Table and S9 Table are cited
+OLD (occurs once in this paragraph):
+~~~text
+which per-gene standardization under Scheme B removes (1 of 35 ribosomal);
+~~~
+
+NEW:
+~~~text
+which per-gene standardization under Scheme B removes (1 of 35 ribosomal; S8 Table, S9 Table);
+~~~
 
 ### M164 (review PDF lines 660-693): replace the whole paragraph
 Source: changes document, blocks .52833, .53318 and .53679. Paragraph begins: "The Layer 2 decomposition was replicated on the harmonized 10x basal-g…"
-The paragraph is given whole in the fourth issue. It holds the changes of the third issue and the three changes of the cut list for the captions and Methods, item M1.
+The paragraph is given whole in the fourth issue. It holds the changes of the third issue and the three changes of the cut list for the captions and Methods, item M1. In the fifth issue three of its sentences change and one is added, after the check of the source of 9 December, and the range of cells per type is given in numbers.
 
 ~~~text
-The Layer 2 decomposition was replicated on the harmonized 10x basal-ganglia atlas of the Human and Mammalian Brain Atlas consortium across three same-protocol cross-species pairs (Human–Macaque, Human–Marmoset, Macaque–Marmoset; 52 to 55 matched cell types, a few hundred to over 100,000 cells per type). The atlas is distributed as a matrix of transformed values, log2(1 + v), where v is ln(1 + counts per million) rescaled to sum to one million in each nucleus. Integer counts were recovered from it exactly: for all 1,896,133 nuclei, applying the forward transform to the recovered counts reproduces every stored value bit for bit. Counts were then normalized as in the primary analysis, and every basal-ganglia value in this paper is computed from them. The three pairs are drawn from this one atlas and are not mutually independent, but the atlas is independent of the human–mouse primary in consortium, protocol, and tissue. For each pair, centroids and per-type covariances were computed on the shared ortholog space, joint PCA was fit per pair at the 95% variance threshold, and the two-layer statistics S(k) were computed pre- and post-centroid-rotation at k ∈ {1, 3, 5} against a 10,000-permutation label-shuffle null, as in the primary analysis, under two weightings, unscaled and per-gene standardized. The macaque arm of this atlas pools two Macaca species at genus level; the analysis was repeated with the arm restricted to the six Macaca mulatta donors, and the restricted run's producers and outputs are deposited with the basal-ganglia record (S1 Text). The rank-1 driver of the leading axis counts as a canonical identity marker by membership in a fixed brain-marker list, applied without checking that the marker is specific to the type it drives; the fractions reported in Results are therefore a coarse index of proximity to identity structure rather than a validated per-type marker rate (S1 Text). Cross-species type correspondence in this atlas is inherited from the consortium's own consensus taxonomy, which was constructed by cross-species integration, so the safeguard that centroids are computed with no cross-species alignment holds for the centroids here but not for the matching between them; integration optimizes centroid correspondence rather than within-type covariance orientation, which is the quantity Layer 2 measures. Restricting each pair to the types whose labels an independent cell-ontology lookup corroborates, which discards more than half of them, leaves the covariance agreement above a permutation null built on the restricted subset at every subspace dimension in every pair (S1 Text).
+The Layer 2 decomposition was replicated on the harmonized 10x basal-ganglia atlas of the Human and Mammalian Brain Atlas consortium across three same-protocol cross-species pairs (Human–Macaque, Human–Marmoset, Macaque–Marmoset; 52 to 55 matched cell types, 108 to 145,491 cells per type). The matrix analyzed is the log2 file of version 20250630 of the atlas. It holds transformed values, log2(1 + v), where v is ln(1 + counts per million) rescaled to sum to one million in each nucleus; the file labeled raw in that version holds ln(1 + counts per million) and not counts. Integer counts were recovered from the analyzed matrix exactly: for all 1,896,133 nuclei, applying the forward transform to the recovered counts reproduces every stored value bit for bit. The recovered counts equal, in every value, the integer counts in the raw file of a later version of the atlas (20261031), for the same nuclei and genes. Counts were then normalized as in the primary analysis, and every basal-ganglia value in this paper is computed from them. The three pairs are drawn from this one atlas and are not mutually independent, but the atlas is independent of the human–mouse primary in consortium, protocol, and tissue. For each pair, centroids and per-type covariances were computed on the shared ortholog space, joint PCA was fit per pair at the 95% variance threshold, and the two-layer statistics S(k) were computed pre- and post-centroid-rotation at k ∈ {1, 3, 5} against a 10,000-permutation label-shuffle null, as in the primary analysis, under two weightings, unscaled and per-gene standardized. The macaque arm of this atlas pools two Macaca species at genus level; the analysis was repeated with the arm restricted to the six Macaca mulatta donors, and the restricted run's producers and outputs are deposited with the basal-ganglia record (S1 Text). The rank-1 driver of the leading axis counts as a canonical identity marker by membership in a fixed brain-marker list, applied without checking that the marker is specific to the type it drives; the fractions reported in Results are therefore a coarse index of proximity to identity structure rather than a validated per-type marker rate (S1 Text). Cross-species type correspondence in this atlas is inherited from the consortium's own consensus taxonomy, which was constructed by cross-species integration, so the safeguard that centroids are computed with no cross-species alignment holds for the centroids here but not for the matching between them; integration optimizes centroid correspondence rather than within-type covariance orientation, which is the quantity Layer 2 measures. Restricting each pair to the types whose labels an independent cell-ontology lookup corroborates, which discards more than half of them, leaves the covariance agreement above a permutation null built on the restricted subset at every subspace dimension in every pair (S1 Text).
 ~~~
 
 ### M166 (review PDF lines 694-710): replace one fragment
@@ -621,7 +680,7 @@ Source: changes document, block .59827. Submitted paragraph begins: "Sixty-four 
 The last sentence, on false-discovery-rate correction, is the submitted one and stays.
 
 ~~~text
-The inventory in S13 Table has 219 entries. Of these, 175 are tests that form the inferential family and carry Bonferroni-corrected p-values taken over that family. A test joins the family when it yields a single p-value for a single hypothesis and the paper prints that p-value in the text, a table or a figure panel, states in words whether the comparison clears its null, reads the test's confidence interval against zero, or names the test in a reading rule fixed before the analysis was run; a correlation whose interval is read against zero enters with its two-sided p-value. The 44 entries outside the family do not meet this rule: 22 report a pass rate over a sweep or over repeated sub-tests, whose p-values are uncorrected, and 22 are descriptive or diagnostic quantities, among them values that the paper uses for their magnitude and not for their difference from a null. No test left the family in revision: a test whose computation was corrected keeps its entry, and two tests that are no longer reported remain counted. Tests added after submission are labelled post hoc. Throughout, 'significant' without qualification means a corrected p below 0.05, and a raw p below 0.05 that does not meet this is called significant before correction only. Four in-family rows are exceptions in the other direction and are named in S13 Table, whose footnote also states how the family would change under wider readings of the rule. The full inventory, with each test's raw and corrected p-value and its family membership, is given in S13 Table. Two analyses in S1 Text instead apply false-discovery-rate correction within their own sets of sub-tests, and are identified as such there[31].
+The inventory in S13 Table has 219 entries. Of these, 175 are tests that form the inferential family and carry Bonferroni-corrected p-values taken over that family. A test joins the family when it yields a single p-value for a single hypothesis and the paper prints that p-value in the text, a table or a figure panel, states in words whether the comparison clears its null, reads the test's confidence interval against zero, or names the test in a reading rule fixed before the analysis was run; a correlation whose interval is read against zero enters with its two-sided p-value. The 44 entries outside the family do not meet this rule: 22 report a pass rate over a sweep or over repeated sub-tests, whose p-values are uncorrected, and 22 are descriptive or diagnostic quantities, among them values that the paper uses for their magnitude and not for their difference from a null. No test left the family in revision: a test whose computation was corrected keeps its entry, and two tests that are no longer reported remain counted. Tests added after submission are labeled post hoc. Throughout, 'significant' without qualification means a corrected p below 0.05, and a raw p below 0.05 that does not meet this is called significant before correction only. Four rows are in the family although they do not yield a single p-value for a single hypothesis: one has no p-value, and three each stand for a set of sub-tests. They are named in the footnote of S13 Table, which also states how the family would change under wider readings of the rule. The full inventory, with each test's raw and corrected p-value and its family membership, is given in S13 Table. Two analyses in S1 Text instead apply false-discovery-rate correction within their own sets of sub-tests, and are identified as such there[31].
 ~~~
 
 ### M180 (review PDF lines 764-773): replace one fragment
@@ -682,9 +741,9 @@ NEW:
 92.9% are 10x and 7.1% are Smart-seq2 or Smart-seq3
 ~~~
 
-### M196 (review PDF lines 836-865): replace eight fragments (Data and code availability)
+### M196 (review PDF lines 836-865): replace nine fragments (Data and code availability)
 Source: changes document, list .60677 (items .60678, .60816, .60885, .137186, .60994, .61148, .109035, .113103). Paragraph begins: "All analysis code, the archived Ensembl/BioMart ortholog tables, and t…"
-The three DOIs in this paragraph (code, outputs, basal-ganglia deposit) become those of the new versions when the deposits exist. Until then they stay as submitted.
+The DOIs of the code and of the outputs in this paragraph are those of all versions of each record and stay as submitted. The DOI of the basal-ganglia deposit becomes the one reserved for its version 2 (fragment 9).
 
 Fragment 1: the count of classes
 OLD (occurs once in this paragraph):
@@ -735,7 +794,7 @@ are run outside the automated reproduction script and must be invoked directly.
 
 NEW:
 ~~~text
-are run outside the automated reproduction script and must be invoked directly. The four per-donor aggregate files they read and their result files are in the outputs deposit.
+are run outside the automated reproduction script and must be invoked directly. Their result files are in the outputs deposit, with the four per-donor aggregate files that the out-of-sample check and the build of Fig 5 read; the other aggregates are written by the deposited code.
 ~~~
 
 Fragment 6: Andrews read through the Census
@@ -749,7 +808,7 @@ NEW:
 Andrews et al.[34] (GEO GSE240429; read through the Census)
 ~~~
 
-Fragment 7: one sentence added: where the cortex series came from
+Fragment 7: the basal-ganglia source is named by dataset and version, and one sentence is added: where the cortex series came from
 OLD (occurs once in this paragraph):
 ~~~text
 (https://brain-map.org/consortia/hmba).
@@ -757,7 +816,7 @@ OLD (occurs once in this paragraph):
 
 NEW:
 ~~~text
-(https://brain-map.org/consortia/hmba). The primate cortex series[2] was obtained from the authors' release at the Neuroscience Multi-omic Archive (https://data.nemoarchive.org/publication_release/Great_Ape_MTG_Analysis/).
+(https://brain-map.org/consortia/hmba): the log2 matrix of dataset HMBA-10xMultiome-BG-Aligned, version 20250630; from version 20261031 the dataset is named HMBA-10xMultiome-BG-Cross-Species. The primate cortex series[2] was obtained from the authors' release at the Neuroscience Multi-omic Archive (https://data.nemoarchive.org/publication_release/Great_Ape_MTG_Analysis/).
 ~~~
 
 Fragment 8: the last sentence is replaced and three sentences are added
@@ -769,6 +828,17 @@ The 15-dataset pan-Census UUID manifest is archived with the code.
 NEW:
 ~~~text
 The fifteen pan-Census datasets, six human and nine mouse, are listed in S17 Table with their identifiers and file checksums. The human transcription-factor census is Human TFs v1.01[ref A] (http://humantfs.ccbr.utoronto.ca/download/v_1.01/; file DatabaseExtract_v_1.01.csv), and the code deposit records its checksum. The marker list is a subset of the first release of CellMarker[ref B] (http://xteam.xbio.top/CellMarker/, file Human_cell_markers.txt, downloaded 2026-03-16) and is deposited with the code. The plans, scripts and result files for the analyses added after submission are in the code deposit, and the corrected values in this revision are reproduced by them.
+~~~
+
+Fragment 9: the DOI of the basal-ganglia deposit is that of its version 2
+OLD (occurs once in this paragraph):
+~~~text
+(https://doi.org/10.5281/zenodo.22073208)
+~~~
+
+NEW:
+~~~text
+(https://doi.org/10.5281/zenodo.25124411)
 ~~~
 
 ### M198 and M200 (Use of generative AI): unchanged
@@ -802,28 +872,27 @@ Milacic M, Beavers D, Conley P, Gong C, Gillespie M, Griss J, et al. The Reactom
 
 Every caption that changes is in `SUPPORTING_TEXT_PROPOSED.md`, with the new captions for S15 to S18 Table.
 
-## Changed since the third issue
+## Changed since the fourth issue
 
-The author accepted two cut lists on 8 December (15 items in Results; one paragraph of Methods and 13 supporting captions, which are in the supporting file). Three corrections of 7 December and two sentences made exact are applied with them. Nothing else changes in this file. The changes that follow the lookup of 9 December (S1 Text section 15, the legend of S2 Fig) are in the supporting file.
+Three groups of changes. (1) Two results of 9 and 10 December are written into the text: the check of the source of the basal-ganglia atlas (M68, M164, M196), and the exact p-values of the six-type pairs of the tissue-pair control, which change the supporting file only. (2) In Data and code availability one sentence is made exact and the DOI of the basal-ganglia deposit is that of its version 2 (M196). (3) Corrections of 13 December, from a reading of the review copy of 12 December against its figures and tables: legends say what their panels show, S1 Table and S9 Table are cited in the text, two pointers are replaced by what they pointed to, two sentences are divided, and the spelling is American throughout. Two entries are new (M72, M160); the statements that named those two lines as unchanged are withdrawn. Nothing else changes in this file.
 
-1. After M54: Results 1, the stricter null (cut list for Results, item 1).
-2. After M66: Results 2, the two technical factors (item 2).
-3. M68: Results 2, the macaque pool and the k = 5 values (items 8b and 8h).
-4. M70: Results 2, transcript length (item 4).
-5. M79: Results 3, one sentence on the matched baselines (item 8f).
-6. M82: Fig 3 legend (item 5).
-7. M84: Results 3, the count behind the exact p (item 8g).
-8. M94: Fig 4 legend (item 6).
-9. After M94: Results 4, the same-species baseline (item 8c).
-10. M98: Results 4, the hepatocyte example (item 7).
-11. M56: Results 1, the last sentence of the paragraph on the second species pair is deleted (item 8a).
-12. M66: Fig 2 legend, from "S14 Table gives" to the end (item 3).
-13. M105: Results 5: the out-of-sample clause is shortened (item 8d); the entry now gives the paragraph whole.
-14. M164: Methods, primate replication: results repeated from Results leave (item M1); the entry now gives the paragraph whole.
-15. M108: Fig 5 legend: the last sentence is deleted (item 8e); a new entry.
-16. M166: Methods, length control: "0.15 to 0.25 before"; "0.05 or less" in the human-mouse pair; the raw-base-pair sentence ends "wherever the un-residualized statistic did".
-17. M180: Methods, pre-specification: the sentence on the order of plans and results is made exact.
-18. M196: Data and code availability: "The four per-donor aggregate files they read and their result files".
+1. M52: Fig 1 legend: the observed distance of panel D is given as the panel prints it (21.35); one American spelling in panel C (fragment 2, new).
+2. M66: Fig 2 legend, panel A: American spelling in one sentence (fragment 2, new).
+3. After M66: Results 2, the paragraph on technical factors: one American spelling.
+4. M68: Results 2: the counts are described as recovered from the analyzed matrix and equal to the raw counts of a later version of the atlas (check of the source, 9 December).
+5. M72: Results 2, the paragraph on the same protocol: the first sentence, which joined three clauses with commas, becomes two sentences (new entry).
+6. M91: Results 4: S1 Table is cited where the tests of single factors are summarized.
+7. M96: Results 4, the paragraph on planted rankings: one American spelling.
+8. M98: Results 4, the hepatocyte paragraph: the positions in the four replication pairs are given in words (largest, second-smallest, ninth-largest), so that no rank number is read without its direction.
+9. M108: Fig 5 legend, panel D: one sentence names the two reference lines of the panel (fragment 2, new).
+10. M120: Discussion, second paragraph: one long sentence is divided; one American spelling.
+11. M142: Methods, data sources: American spelling in two places.
+12. M150: Methods, centroids: the two standardization schemes are defined where they are first named, in place of a pointer to Materials and methods from inside it.
+13. M158: Methods, Layer 2: one American spelling.
+14. M160: Methods, the leading conserved axis: S8 Table (the count of ribosomal-dominated types) and S9 Table (the driver genes under Scheme B) are cited (new entry).
+15. M164: Methods, primate replication: the analyzed matrix is named by its version; what the raw file of that version holds; the recovered counts equal the raw counts of version 20261031 (check of the source, 9 December); the range of cells per type is given as in Results 2.
+16. M178: Methods, the family of tests: the sentence on the four rows says what sets them apart; one American spelling.
+17. M196: Data and code availability: the sentence on the aggregate files is made exact (fragment 5); the basal-ganglia source is named by dataset and version (fragment 7); the DOI of the basal-ganglia deposit is the one reserved for its version 2 (fragment 9, new).
 
 ## Added while assembling this file
 
