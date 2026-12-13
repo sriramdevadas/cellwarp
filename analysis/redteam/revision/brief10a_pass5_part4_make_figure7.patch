@@ -1,0 +1,14 @@
+diff --git a/docs/submission/plosone/revision/figures/src/make_figure7.py b/docs/submission/plosone/revision/figures/src/make_figure7.py
+index 1f533c6..21e8491 100644
+--- a/docs/submission/plosone/revision/figures/src/make_figure7.py
++++ b/docs/submission/plosone/revision/figures/src/make_figure7.py
+@@ -40,7 +40,8 @@ Content of the four panels is unchanged (brief 9). Changes made in this copy
+   7. Panel D needs the per-donor aggregates agg_{human,mouse}_cap10000.npz and their _groups.csv, which git
+      ignores. They are read from analysis/conserved_contribution/donor_stability/ of this clone if they are
+      there, otherwise in place from the same folder of the other clone (~/cellwarp), read-only. The check of the
+-     ceiling against the cell-split aggregates is kept and, as in the source, is skipped when those are absent.
++     ceiling against the cell-split aggregates, which the source runs when those are on disk, is not in this
++     copy: the copy draws the ceiling from the stored result.
+ 
+ Second pass of brief 9 (2026-11-22; PLAN.md, "Brief 9, amendment 1")
+   8. The italic definition of C under the panels is removed; the legend of the figure carries it. With it goes
