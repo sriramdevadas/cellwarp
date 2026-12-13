@@ -1,11 +1,11 @@
 apply_main_text.log
 Engineer brief 10A, Part 1. Written by docs/submission/plosone/revision/text/src/apply_main_text.py.
 Submitted file: docs/submission/plosone/manuscript_combined.txt, 352 lines, md5 a225aff3ac1a40fc5a0898da9bf11c25
-Input file: docs/submission/plosone/revision/inputs/MAIN_TEXT_PROPOSED.md, sha256 767806440606fd7ca69e59a9ccc76911862909d88d44ff1e9b94faa80c1aa711
-Input file: docs/submission/plosone/revision/inputs/SUPPORTING_TEXT_PROPOSED.md, sha256 af8edb931314c9e034d773c526bb767cfcc1164fdaac68353331311f803619ed
+Input file: docs/submission/plosone/revision/inputs/MAIN_TEXT_PROPOSED.md, sha256 4f3cd96e4aa57c32336a3778706d541b796ccd8119682c99fa625f79d41dd575
+Input file: docs/submission/plosone/revision/inputs/SUPPORTING_TEXT_PROPOSED.md, sha256 f38a9ccaf040f5fd78d38ce342a8a4e43ff8de49a0952814022152c11d4a61e8
 
-RESULT: 69 entries, 69 passed, 0 failed. Revised file: docs/submission/plosone/revision/text/manuscript_combined.txt, 409 lines, 124200 bytes, md5 aec8a09d26e9f98558e26e369ddaf5ea
-  main file: 52 entries = 23 whole paragraphs, 4 lines, 17 with fragments (33 OLD strings, 3 of them deleted), 6 inserts, 1 title page, 1 named as unchanged
+RESULT: 71 entries, 71 passed, 0 failed. Revised file: docs/submission/plosone/revision/text/manuscript_combined.txt, 409 lines, 125611 bytes, md5 7c7e5b4e91e95b582e9859c642e62216
+  main file: 54 entries = 23 whole paragraphs, 4 lines, 19 with fragments (39 OLD strings, 3 of them deleted), 6 inserts, 1 title page, 1 named as unchanged
   captions part of the supporting file: 17 entries = 13 rewritten, 2 with quoted changes (4 strings in all), 1 with no change, 1 with the new captions
 
 ENTRIES (one row per entry: key | input line | submitted line(s) | action | strings | characters before -> after | result)
@@ -24,161 +24,171 @@ M06 |   73 | 39 | replace the whole paragraph by 1 paragraph | 0 | 1289 -> 1693 
       heading: M39 (review PDF lines 65-79): replace the whole paragraph
 M07 |   84 | 49 | replace the whole paragraph by 1 paragraph | 0 | 921 -> 2008 | pass
       heading: M49 (review PDF lines 82-92): replace the whole paragraph
-M08 |   91 | 52 | replace 1 OLD string in the line | 1 | 1125 -> 1125 | pass
-      heading: M52 (review PDF lines 94-107): replace one fragment (Fig 1 legend)
-      fragment 1 (Fig 1 legend, panel D: two values): occurrences in the submitted line 1; 109 -> 109 characters
-M09 |  105 | 54 | replace the whole paragraph by 1 paragraph | 0 | 1415 -> 952 | pass
+M08 |   91 | 52 | replace 2 OLD strings in the line | 2 | 1125 -> 1126 | pass
+      heading: M52 (review PDF lines 94-107): replace two fragments (Fig 1 legend)
+      fragment 1 (Fig 1 legend, panel D: two values): occurrences in the submitted line 1; 109 -> 110 characters
+      fragment 2 (Fig 1 legend, panel C: one spelling): occurrences in the submitted line 1; 27 -> 27 characters
+M09 |  116 | 54 | replace the whole paragraph by 1 paragraph | 0 | 1415 -> 952 | pass
       heading: M54 (review PDF lines 108-124): replace the whole paragraph
-M10 |  113 | 54 | insert after the line: 1 paragraph | 0 | 0 -> 1372 | pass
+M10 |  124 | 54 | insert after the line: 1 paragraph | 0 | 0 -> 1372 | pass
       heading: After M54: insert a new paragraph (Results 1, paragraph 3: the marker-similarity null)
-M11 |  120 | 56 | replace 2 OLD strings in the line | 2 | 811 -> 572 | pass
+M11 |  131 | 56 | replace 2 OLD strings in the line | 2 | 811 -> 572 | pass
       heading: M56 (review PDF lines 125-134): replace two fragments
       fragment 1 (mouse lemur value): occurrences in the submitted line 1; 33 -> 33 characters
       fragment 2 (the last sentence, deleted (cut list for Results, item 8a)): occurrences in the submitted line 1; 239 -> 0 characters; the old string is deleted
-M12 |  148 | 66 | replace 1 OLD string in the line | 1 | 2576 -> 2173 | pass
-      heading: M66 (review PDF lines 169-198): replace one fragment (Fig 2 legend)
+M12 |  159 | 66 | replace 2 OLD strings in the line | 2 | 2576 -> 2172 | pass
+      heading: M66 (review PDF lines 169-198): replace two fragments (Fig 2 legend)
       fragment 1 (Fig 2 legend, panel C to the end of the legend): occurrences in the submitted line 1; 1386 -> 983 characters
-M13 |  163 | 66 | insert after the line: 1 paragraph | 0 | 0 -> 1420 | pass
+      fragment 2 (Fig 2 legend, panel A: spelling): occurrences in the submitted line 1; 73 -> 72 characters
+M13 |  185 | 66 | insert after the line: 1 paragraph | 0 | 0 -> 1421 | pass
       heading: After M66: insert a new paragraph (Results 2, paragraph 2: sensitivity to technical factors)
-M14 |  171 | 68 | replace the whole paragraph by 1 paragraph | 0 | 1594 -> 1676 | pass
+M14 |  193 | 68 | replace the whole paragraph by 1 paragraph | 0 | 1594 -> 1727 | pass
       heading: M68 (review PDF lines 199-217): replace the whole paragraph
-M15 |  178 | 70 | replace the whole paragraph by 1 paragraph | 0 | 1269 -> 1054 | pass
+M15 |  200 | 70 | replace the whole paragraph by 1 paragraph | 0 | 1269 -> 1054 | pass
       heading: M70 (review PDF lines 218-232): replace the whole paragraph
-M16 |  191 | 79 | replace the whole paragraph by 1 paragraph | 0 | 1488 -> 1724 | pass
+M16 |  207 | 72 | replace 1 OLD string in the line | 1 | 426 -> 441 | pass
+      heading: M72 (review PDF lines 233-237): replace one fragment
+      fragment 1 (the first sentence becomes two): occurrences in the submitted line 1; 289 -> 304 characters
+M17 |  227 | 79 | replace the whole paragraph by 1 paragraph | 0 | 1488 -> 1724 | pass
       heading: M79 (review PDF lines 243-259): replace the whole paragraph
-M17 |  198 | 82 | replace the whole paragraph by 1 paragraph | 0 | 1681 -> 1216 | pass
+M18 |  234 | 82 | replace the whole paragraph by 1 paragraph | 0 | 1681 -> 1216 | pass
       heading: M82 (review PDF lines 260-279): replace the whole paragraph
-M18 |  206 | 84 | replace the whole paragraph by 1 paragraph | 0 | 996 -> 881 | pass
+M19 |  242 | 84 | replace the whole paragraph by 1 paragraph | 0 | 996 -> 881 | pass
       heading: M84 (review PDF lines 280-291): replace the whole paragraph
-M19 |  213 | 86 | replace the whole paragraph by 1 paragraph | 0 | 358 -> 319 | pass
+M20 |  249 | 86 | replace the whole paragraph by 1 paragraph | 0 | 358 -> 319 | pass
       heading: M86 (review PDF lines 292-295): replace the whole paragraph
-M20 |  222 | 89 | replace the line (heading) | 0 | 93 -> 97 | pass
+M21 |  258 | 89 | replace the line (heading) | 0 | 93 -> 97 | pass
       heading: M89 (review PDF lines 296-297): replace the heading
-M21 |  229 | 91 | replace the whole paragraph by 1 paragraph | 0 | 1397 -> 1920 | pass
+M22 |  265 | 91 | replace the whole paragraph by 1 paragraph | 0 | 1397 -> 1930 | pass
       heading: M91 (review PDF lines 298-313): replace the whole paragraph
-M22 |  236 | 93 | replace the line (Fig 4 title) | 0 | 98 -> 102 | pass
+M23 |  272 | 93 | replace the line (Fig 4 title) | 0 | 98 -> 102 | pass
       heading: M93 (review PDF lines 314-315): replace the Fig 4 title
-M23 |  243 | 94 | replace the whole paragraph by 1 paragraph | 0 | 1358 -> 937 | pass
+M24 |  279 | 94 | replace the whole paragraph by 1 paragraph | 0 | 1358 -> 937 | pass
       heading: M94 (review PDF lines 315-330): replace the whole paragraph
-M24 |  251 | 94 | insert after the line: a table of 6 columns and 4 rows with its title and legend | 0 | 0 -> 900 | pass
+M25 |  287 | 94 | insert after the line: a table of 6 columns and 4 rows with its title and legend | 0 | 0 -> 900 | pass
       heading: After M94: insert Table 1
-M25 |  269 | 94 | insert after the line: 2 paragraphs | 0 | 0 -> 2390 | pass
+M26 |  305 | 94 | insert after the line: 2 paragraphs | 0 | 0 -> 2390 | pass
       heading: After M94: insert two new paragraphs after Table 1 (Results 4, paragraphs 2 and 3)
-M26 |  280 | 96 | replace the whole paragraph by 1 paragraph | 0 | 2284 -> 2388 | pass
+M27 |  316 | 96 | replace the whole paragraph by 1 paragraph | 0 | 2284 -> 2387 | pass
       heading: M96 (review PDF lines 331-357): replace the whole paragraph
-M27 |  287 | 98 | replace the whole paragraph by 1 paragraph | 0 | 1197 -> 822 | pass
+M28 |  323 | 98 | replace the whole paragraph by 1 paragraph | 0 | 1197 -> 870 | pass
       heading: M98 (review PDF lines 358-371): replace the whole paragraph
-M28 |  294 | 100 | replace the whole paragraph by 1 paragraph | 0 | 1573 -> 2020 | pass
+M29 |  330 | 100 | replace the whole paragraph by 1 paragraph | 0 | 1573 -> 2020 | pass
       heading: M100 (review PDF lines 372-390): replace the whole paragraph
-M29 |  305 | 105 | replace the whole paragraph by 1 paragraph | 0 | 1703 -> 1581 | pass
+M30 |  341 | 105 | replace the whole paragraph by 1 paragraph | 0 | 1703 -> 1581 | pass
       heading: M105 (review PDF lines 392-411): replace the whole paragraph
-M30 |  313 | 108 | replace 1 OLD string in the line | 1 | 1467 -> 1297 | pass
-      heading: M108 (review PDF lines 413-430): replace one fragment (Fig 5 legend)
+M31 |  349 | 108 | replace 2 OLD strings in the line | 2 | 1467 -> 1433 | pass
+      heading: M108 (review PDF lines 413-430): replace two fragments (Fig 5 legend)
       fragment 1 (the last sentence, deleted): occurrences in the submitted line 1; 170 -> 0 characters; the old string is deleted
-M31 |  324 | 110 | replace the whole paragraph by 1 paragraph | 0 | 689 -> 819 | pass
+      fragment 2 (Fig 5 legend, panel D: the two reference lines): occurrences in the submitted line 1; 63 -> 199 characters
+M32 |  371 | 110 | replace the whole paragraph by 1 paragraph | 0 | 689 -> 819 | pass
       heading: M110 (review PDF lines 431-438): replace the whole paragraph
-M32 |  333 | 118 | replace the whole paragraph by 2 paragraphs | 0 | 937 -> 2311 | pass
+M33 |  380 | 118 | replace the whole paragraph by 2 paragraphs | 0 | 937 -> 2311 | pass
       heading: M118 (review PDF lines 440-450): replace the whole paragraph
-M33 |  345 | 120 | replace the whole paragraph by 1 paragraph | 0 | 1331 -> 2607 | pass
+M34 |  392 | 120 | replace the whole paragraph by 1 paragraph | 0 | 1331 -> 2602 | pass
       heading: M120 (review PDF lines 451-465): replace the whole paragraph
-M34 |  352 | 122 | replace the whole paragraph by 1 paragraph | 0 | 921 -> 967 | pass
+M35 |  399 | 122 | replace the whole paragraph by 1 paragraph | 0 | 921 -> 967 | pass
       heading: M122 (review PDF lines 466-476): replace the whole paragraph
-M35 |  361 | 126 | replace the whole paragraph by 1 paragraph | 0 | 464 -> 473 | pass
+M36 |  408 | 126 | replace the whole paragraph by 1 paragraph | 0 | 464 -> 473 | pass
       heading: M126 (review PDF lines 485-490): replace the whole paragraph
-M36 |  372 | 142 | replace 3 OLD strings in the line | 3 | 1852 -> 2053 | pass
+M37 |  419 | 142 | replace 3 OLD strings in the line | 3 | 1852 -> 2053 | pass
       heading: M142 (review PDF lines 503-524): replace three fragments
       fragment 1 (the first sentence): occurrences in the submitted line 1; 342 -> 501 characters
       fragment 2 (mouse lemur: centroids from raw counts): occurrences in the submitted line 1; 86 -> 128 characters
       fragment 3 (mouse lemur: retained components): occurrences in the submitted line 1; 27 -> 27 characters
-M37 |  408 | 142 | insert after the line: 1 paragraph | 0 | 0 -> 2341 | pass
+M38 |  455 | 142 | insert after the line: 1 paragraph | 0 | 0 -> 2341 | pass
       heading: After M142: insert a new paragraph (which arm each replication replaces)
-M38 |  415 | 144 | replace 1 OLD string in the line | 1 | 1322 -> 1298 | pass
+M39 |  462 | 144 | replace 1 OLD string in the line | 1 | 1322 -> 1298 | pass
       heading: M144 (review PDF lines 525-540): replace one fragment
       fragment 1 (no quality filter in the 35-type path): occurrences in the submitted line 1; 62 -> 38 characters
-M39 |  431 | 150 | replace 1 OLD string in the line | 1 | 1651 -> 1651 | pass
+M40 |  478 | 150 | replace 1 OLD string in the line | 1 | 1651 -> 1725 | pass
       heading: M150 (review PDF lines 558-577): replace one fragment
-      fragment 1 (the section name as the heading now reads, and the standardization summary is now S8 Table): occurrences in the submitted line 1; 77 -> 77 characters
-M40 |  447 | 154 | replace 3 OLD strings in the line | 3 | 2019 -> 2869 | pass
+      fragment 1 (the two schemes are defined where they are first named, and the standardization summary is now S8 Table): occurrences in the submitted line 1; 125 -> 199 characters
+M41 |  494 | 154 | replace 3 OLD strings in the line | 3 | 2019 -> 2869 | pass
       heading: M154 (review PDF lines 595-618): replace three fragments
       fragment 1 (one sentence added: exact p-values on six landmarks): occurrences in the submitted line 1; 69 -> 264 characters
       fragment 2 (two sentences added: the marker-similarity null): occurrences in the submitted line 1; 52 -> 523 characters
       fragment 3 (the sentence on the mechanistic tests): occurrences in the submitted line 1; 346 -> 530 characters
-M41 |  483 | 158 | replace 1 OLD string in the line | 1 | 2090 -> 3081 | pass
+M42 |  530 | 158 | replace 1 OLD string in the line | 1 | 2090 -> 3082 | pass
       heading: M158 (review PDF lines 620-644): replace one fragment
-      fragment 1 (the sentence on library complexity becomes the description of the sensitivity analysis): occurrences in the submitted line 1; 208 -> 1199 characters
-M42 |  499 | 164 | replace the whole paragraph by 1 paragraph | 0 | 2911 -> 2638 | pass
+      fragment 1 (the sentence on library complexity becomes the description of the sensitivity analysis): occurrences in the submitted line 1; 208 -> 1200 characters
+M43 |  544 | 160 | replace 1 OLD string in the line | 1 | 1121 -> 1141 | pass
+      heading: M160 (review PDF lines 645-658): replace one fragment
+      fragment 1 (S8 Table and S9 Table are cited): occurrences in the submitted line 1; 74 -> 94 characters
+M44 |  558 | 164 | replace the whole paragraph by 1 paragraph | 0 | 2911 -> 2920 | pass
       heading: M164 (review PDF lines 660-693): replace the whole paragraph
-M43 |  507 | 166 | replace 1 OLD string in the line | 1 | 1473 -> 2188 | pass
+M45 |  566 | 166 | replace 1 OLD string in the line | 1 | 1473 -> 2188 | pass
       heading: M166 (review PDF lines 694-710): replace one fragment
       fragment 1 (the results sentences, to the end of the paragraph): occurrences in the submitted line 1; 712 -> 1427 characters
-M44 |  524 | 172 | replace 5 OLD strings in the line | 5 | 2620 -> 3433 | pass
+M46 |  583 | 172 | replace 5 OLD strings in the line | 5 | 2620 -> 3433 | pass
       heading: M172 (review PDF lines 719-748): replace five fragments
       fragment 1 (one sentence added: the five assumptions): occurrences in the submitted line 1; 117 -> 467 characters
       fragment 2 (one phrase brought into line with Results 4): occurrences in the submitted line 1; 77 -> 97 characters
       fragment 3 (the sentence on detection power is made exact): occurrences in the submitted line 1; 78 -> 134 characters
       fragment 4 (the parenthesis on spread becomes three sentences): occurrences in the submitted line 1; 202 -> 564 characters
       fragment 5 (the last sentence is made exact): occurrences in the submitted line 1; 36 -> 61 characters
-M45 |  582 | 172 | insert after the line: 8 paragraphs, the first of them a subsection heading | 0 | 0 -> 4484 | pass
+M47 |  641 | 172 | insert after the line: 8 paragraphs, the first of them a subsection heading | 0 | 0 -> 4484 | pass
       heading: After M172: insert a new subsection, before M174 (Statistical analysis)
-M46 |  619 | 178 | replace the whole paragraph by 1 paragraph | 0 | 741 -> 1690 | pass
+M48 |  678 | 178 | replace the whole paragraph by 1 paragraph | 0 | 741 -> 1801 | pass
       heading: M178 (review PDF lines 755-763): replace the whole paragraph
-M47 |  627 | 180 | replace 1 OLD string in the line | 1 | 874 -> 1174 | pass
+M49 |  686 | 180 | replace 1 OLD string in the line | 1 | 874 -> 1174 | pass
       heading: M180 (review PDF lines 764-773): replace one fragment
       fragment 1 (one sentence added: the order of plan and result for the added analyses): occurrences in the submitted line 1; 90 -> 390 characters
-M48 |  643 | 188 | replace 1 OLD string in the line | 1 | 913 -> 1196 | pass
+M50 |  702 | 188 | replace 1 OLD string in the line | 1 | 913 -> 1196 | pass
       heading: M188 (review PDF lines 794-804): replace one fragment
       fragment 1 (the last clause becomes two sentences): occurrences in the submitted line 1; 189 -> 472 characters
-M49 |  657 | 190 | replace 1 OLD string in the line | 1 | 1444 -> 2096 | pass
+M51 |  716 | 190 | replace 1 OLD string in the line | 1 | 1444 -> 2096 | pass
       heading: M190 (review PDF lines 805-821): replace one fragment
       fragment 1 (the sentence on the census and the markers): occurrences in the submitted line 1; 291 -> 943 characters
-M50 |  671 | 192 | replace 1 OLD string in the line | 1 | 1081 -> 1081 | pass
+M52 |  730 | 192 | replace 1 OLD string in the line | 1 | 1081 -> 1081 | pass
       heading: M192 (review PDF lines 822-834): replace one fragment
       fragment 1 (two percentages): occurrences in the submitted line 1; 51 -> 51 characters
-M51 |  685 | 196 | replace 8 OLD strings in the line | 8 | 2395 -> 3104 | pass
-      heading: M196 (review PDF lines 836-865): replace eight fragments (Data and code availability)
+M53 |  744 | 196 | replace 9 OLD strings in the line | 9 | 2395 -> 3361 | pass
+      heading: M196 (review PDF lines 836-865): replace nine fragments (Data and code availability)
       fragment 1 (the count of classes): occurrences in the submitted line 1; 42 -> 43 characters
       fragment 2 (Enrichr joins the second class): occurrences in the submitted line 1; 49 -> 81 characters
       fragment 3 (the sentence on the ChEMBL and DrugBank tables goes): occurrences in the submitted line 1; 236 -> 0 characters; the old string is deleted
       fragment 4 (renumbered class): occurrences in the submitted line 1; 46 -> 45 characters
-      fragment 5 (one sentence added): occurrences in the submitted line 1; 79 -> 175 characters
+      fragment 5 (one sentence added): occurrences in the submitted line 1; 79 -> 280 characters
       fragment 6 (Andrews read through the Census): occurrences in the submitted line 1; 34 -> 59 characters
-      fragment 7 (one sentence added: where the cortex series came from): occurrences in the submitted line 1; 39 -> 222 characters
+      fragment 7 (the basal-ganglia source is named by dataset and version, and one sentence is added: where the cortex series came from): occurrences in the submitted line 1; 39 -> 374 characters
       fragment 8 (the last sentence is replaced and three sentences are added): occurrences in the submitted line 1; 66 -> 675 characters
-M52 |  774 | 198,200 | none: the file says these lines stay as submitted | 0 | 991 -> 991 | pass
+      fragment 9 (the DOI of the basal-ganglia deposit is that of its version 2): occurrences in the submitted line 1; 41 -> 41 characters
+M54 |  844 | 198,200 | none: the file says these lines stay as submitted | 0 | 991 -> 991 | pass
       heading: M198 and M200 (Use of generative AI): unchanged
-C01 |  244 | 295 | replace the legend at line 295 | 0 | 1729 -> 1045 | pass
+C01 |  246 | 295 | replace the legend at line 295 | 0 | 1729 -> 1316 | pass
       heading: S1 Fig (line 295): rewritten
-C02 |  248 | 298 | replace the legend at line 298 | 0 | 3360 -> 2692 | pass
+C02 |  250 | 298 | replace the legend at line 298 | 0 | 3360 -> 2786 | pass
       heading: S2 Fig (line 298): rewritten
-C03 |  252 | 300,301 | replace the caption at lines 300 and 301 by 1 caption (title and legend each) | 0 | 679 -> 477 | pass
+C03 |  254 | 300,301 | replace the caption at lines 300 and 301 by 1 caption (title and legend each) | 0 | 679 -> 477 | pass
       heading: S3 Fig (lines 300 and 301): rewritten
-C04 |  258 | 304 | replace the legend at line 304 | 0 | 487 -> 525 | pass
+C04 |  260 | 304 | replace the legend at line 304 | 0 | 487 -> 571 | pass
       heading: S4 Fig (line 304): rewritten
-C05 |  262 | 307 | replace the legend at line 307 | 0 | 736 -> 628 | pass
+C05 |  264 | 307 | replace the legend at line 307 | 0 | 736 -> 628 | pass
       heading: S5 Fig (line 307): rewritten
-C06 |  266 | 310 | none: No change to the caption. The file changes: sheet 2 is regenerated with the corrected pan-Census and mouse lemur columns, and sheet 3 takes the corrected mouse lemur value. | 0 | 347 -> 347 | pass
+C06 |  268 | 310 | none: No change to the caption. The file changes: sheet 2 is regenerated with the corrected pan-Census and mouse lemur columns, and sheet 3 takes the corrected mouse lemur value. | 0 | 347 -> 347 | pass
       heading: S1 Table (line 310)
-C07 |  270 | 315,316 | replace the caption at lines 315 and 316 by 1 caption (title and legend each) | 0 | 1914 -> 1410 | pass
+C07 |  272 | 315,316 | replace the caption at lines 315 and 316 by 1 caption (title and legend each) | 0 | 1914 -> 1410 | pass
       heading: S3 Table (lines 315 and 316): rewritten
-C08 |  276 | 319 | replace the legend at line 319 | 0 | 904 -> 648 | pass
+C08 |  278 | 319 | replace the legend at line 319 | 0 | 904 -> 648 | pass
       heading: S4 Table (line 319): rewritten
-C09 |  280 | 322 | replace 2 strings in line 322 | 2 | 998 -> 1051 | pass
+C09 |  282 | 322 | replace 2 strings in line 322 | 2 | 998 -> 1051 | pass
       heading: S5 Table (line 322)
       Submitted: occurrences in the submitted line 1; 47 -> 40 characters
       Submitted: occurrences in the submitted line 1; 64 -> 124 characters
-C10 |  286 | 325 | replace the legend at line 325 | 0 | 3262 -> 1562 | pass
+C10 |  288 | 325 | replace the legend at line 325 | 0 | 3262 -> 1562 | pass
       heading: S6 Table (line 325): rewritten
-C11 |  290 | 330,331 | replace the caption at lines 330 and 331 by 2 captions (title and legend each) | 0 | 1381 -> 1082 | pass
+C11 |  292 | 330,331 | replace the caption at lines 330 and 331 by 2 captions (title and legend each) | 0 | 1381 -> 1082 | pass
       heading: S8 Table and S9 Table (lines 330 and 331): the former S9 caption, split in two
-C12 |  300 | 334 | replace the legend at line 334 | 0 | 1189 -> 762 | pass
+C12 |  302 | 334 | replace the legend at line 334 | 0 | 1189 -> 762 | pass
       heading: S10 Table (line 334): rewritten
-C13 |  304 | 337 | replace the legend at line 337 | 0 | 1134 -> 922 | pass
+C13 |  306 | 337 | replace the legend at line 337 | 0 | 1134 -> 922 | pass
       heading: S11 Table (line 337): rewritten
-C14 |  308 | 343 | replace the legend at line 343 | 0 | 643 -> 811 | pass
+C14 |  310 | 343 | replace the legend at line 343 | 0 | 643 -> 810 | pass
       heading: S13 Table (line 343): rewritten
-C15 |  324 | 346 | replace the legend at line 346 | 0 | 1091 -> 753 | pass
+C15 |  326 | 346 | replace the legend at line 346 | 0 | 1091 -> 753 | pass
       heading: S14 Table (line 346): rewritten
-C16 |  328 | 346 | insert after line 346 (the legend of the caption that starts 'S14 Table.'): 4 captions, each split into its title (the label and the first sentence) and its legend | 0 | 0 -> 2116 | pass
+C16 |  330 | 346 | insert after line 346 (the legend of the caption that starts 'S14 Table.'): 4 captions, each split into its title (the label and the first sentence) and its legend | 0 | 0 -> 2116 | pass
       heading: New supporting tables
       title: S15 Table. Agreement of per-type rankings between the primary pair and four further atlas pairs, for the Procrustes residual and five alignment-free measures.
       legend begins: For each measure and pair: the arm of the primary comparison
@@ -188,7 +198,7 @@ C16 |  328 | 346 | insert after line 346 (the legend of the caption that starts 
       legend begins: For each: species, CZ CELLxGENE dataset identifier and colle
       title: S18 Table. Layer 2 under three adjustments.
       legend begins: Subspace similarity S before and after the centroid-optimal 
-C17 |  338 | 349 | replace 2 strings in line 349 | 2 | 468 -> 532 | pass
+C17 |  340 | 349 | replace 2 strings in line 349 | 2 | 468 -> 532 | pass
       heading: S1 Text (line 349)
       Submitted: occurrences in the submitted line 1; 55 -> 57 characters
       append one sentence: occurrences in the submitted line 1; 0 -> 62 characters
@@ -209,43 +219,45 @@ WHERE EACH ENTRY STANDS IN THE REVISED FILE (key: revised line(s))
   M13: 70
   M14: 72
   M15: 74
-  M16: 83
-  M17: 86
-  M18: 88
-  M19: 90
-  M20: 93
-  M21: 95
-  M22: 97
-  M23: 98
-  M24: 100,101,102,103,104,105,106,107,108
-  M25: 110,112
-  M26: 114
-  M27: 116
-  M28: 118
-  M29: 123
-  M30: 126
-  M31: 128
-  M32: 136,138
-  M33: 140
-  M34: 142
-  M35: 146
-  M36: 162
-  M37: 164
-  M38: 166
-  M39: 172
-  M40: 176
-  M41: 180
-  M42: 186
-  M43: 188
-  M44: 194
-  M45: 196,198,200,202,204,206,208,210
-  M46: 216
-  M47: 218
-  M48: 226
-  M49: 228
-  M50: 230
-  M51: 234
-  M52: 236,238
+  M16: 76
+  M17: 83
+  M18: 86
+  M19: 88
+  M20: 90
+  M21: 93
+  M22: 95
+  M23: 97
+  M24: 98
+  M25: 100,101,102,103,104,105,106,107,108
+  M26: 110,112
+  M27: 114
+  M28: 116
+  M29: 118
+  M30: 123
+  M31: 126
+  M32: 128
+  M33: 136,138
+  M34: 140
+  M35: 142
+  M36: 146
+  M37: 162
+  M38: 164
+  M39: 166
+  M40: 172
+  M41: 176
+  M42: 180
+  M43: 182
+  M44: 186
+  M45: 188
+  M46: 194
+  M47: 196,198,200,202,204,206,208,210
+  M48: 216
+  M49: 218
+  M50: 226
+  M51: 228
+  M52: 230
+  M53: 234
+  M54: 236,238
   C01: 337
   C02: 340
   C03: 342,343
