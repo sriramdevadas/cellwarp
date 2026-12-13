@@ -468,7 +468,7 @@
      7.3256,
      8.7325
     ],
-    "text_spans": 136,
+    "text_spans": 135,
     "smallest_pt": 8.0,
     "largest_pt": 12.0,
     "fonts_of_the_text": [
@@ -1001,8 +1001,8 @@
  },
  "supporting_pdfs": {
   "S1_Fig": {
-   "bytes": 61466,
-   "sha256": "dc4c539fd7b0e16d94271694a9b52918cc7d732291172d3d32694310fce00e4c"
+   "bytes": 60900,
+   "sha256": "c11a99b395d57f47009a5194d5b1b2814aee4a193624094ab617c6d4c44c8de0"
   },
   "S2_Fig": {
    "bytes": 82295,
