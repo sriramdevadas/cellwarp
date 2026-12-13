@@ -1,5 +1,5 @@
 SOURCE  /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/revision/text/manuscript_combined.txt
-  md5 of the source (no pin checked)  aec8a09d26e9f98558e26e369ddaf5ea
+  md5 of the source (no pin checked)  7c7e5b4e91e95b582e9859c642e62216
   structure file                      manuscript_structure.json (describes this md5)
   section banners                     9: TITLE, Abstract, Introduction, Results, Discussion, Materials and methods, Acknowledgments, References, Supporting information
   content lines                       196
@@ -19,7 +19,7 @@ SOURCE  /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/revision/te
   species names italicized            Homo sapiens x1 (submitted text: 1), Macaca mulatta x2 (submitted text: 3), Macaca nemestrina x0 (submitted text: 1), Microcebus murinus x1 (submitted text: 1)
 
 OUTPUT  /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/revision/review/CellWarp_PLOSONE_manuscript_revised.docx
-  bytes                               79102
+  bytes                               79566
   font                                Times New Roman 12pt, single column, 2 line spacing
   heading styles (pt, bold)           level 1: 18, True; level 2: 16, True; level 3: 14, True
   paragraphs, all / content           167 / 159
@@ -30,12 +30,12 @@ OUTPUT  /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/revision/re
   title-page superscripts beyond the map  '*'
 
 ROUND TRIP
-  source lines joined bare            121475 characters (table rows and markers apart)
+  source lines joined bare            122885 characters (table rows and markers apart)
   caption boundaries taking ' '       30
-  joined characters                   121505
-  joined words                        18232
+  joined characters                   122915
+  joined words                        18476
   character-identical                 True
-  joined incl. Heading 1 paragraphs   121610
+  joined incl. Heading 1 paragraphs   123020
 
 CODE POINTS in the extracted text (paragraphs and table cells)
   U+00B2 in the source / as superscript  1 / 1
@@ -54,7 +54,7 @@ CODE POINTS in the extracted text (paragraphs and table cells)
   U+0107 literal                       1
   U+03A3 literal                       1
   U+03B1 literal                       1
-  U+03C1 literal                       41
+  U+03C1 literal                       42
   U+2013 literal                       74
   U+2016 literal                       2
   U+2032 literal                       1
@@ -65,8 +65,8 @@ CODE POINTS in the extracted text (paragraphs and table cells)
   U+2264 literal                       4
   U+2265 literal                       3
   U+2014 em dash (the guard)           0
-  ASCII T, content paragraphs         414
-  ASCII T, incl. Heading 1            414
+  ASCII T, content paragraphs         421
+  ASCII T, incl. Heading 1            421
 
 XML  word/document.xml
   w:sectPr children                   footerReference pgSz pgMar lnNumType cols docGrid
