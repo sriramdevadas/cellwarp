@@ -1,9 +1,44 @@
-partition,obs_null,p_100k,n_nonsingleton_groups,note
-Unrestricted (K=1 anchor),0.522,1.0e-05,1,recovers primary 0.522
-"Lineage (5 blocks, anchor)",0.668,<1e-4,3,recovers 0.668
-Marker-similarity K=5 (Ward),0.721,1.0e-05,5,beats null
-Marker-similarity K=8 (Ward),0.807,1.0e-05,6,beats null
-Marker-similarity K=10 (Ward),0.903,1.4e-03,8,beats null
-Marker-similarity K=15 (Ward),0.963,8.6e-02,9,n.s.
-Marker-similarity K=15 (correlation linkage),0.902,5.6e-04,-,robustness: beats null even at K=15
-Monotonicity: residual vs marker-distinctness (Spearman),-0.136,0.44,-,"independent (|rho|<=0.15, n.s.)"
+partition,linkage,K,obs_null,p,n_permutations,group_sizes,n_groups,n_singleton_groups,n_nonsingleton_groups,n_within_group_relabelings,log10_n_within_group_relabelings
+Unrestricted (K=1 anchor),-,1,0.522,1.0e-05,100000,35,1,0,1,10333147966386144929666651337523200000000,40.014
+"Lineage (5 blocks, anchor)",-,-,0.668,1.0e-04,10000,"18, 8, 7, 1, 1",5,2,3,1301044287387362918400000,24.114
+Marker-similarity K=1 (Ward),ward,1,0.522,1.0e-05,100000,35,1,0,1,10333147966386144929666651337523200000000,40.014
+Marker-similarity K=2 (Ward),ward,2,0.592,1.0e-05,100000,"18, 17",2,0,2,2277243837099849063333888000000,30.357
+Marker-similarity K=3 (Ward),ward,3,0.647,1.0e-05,100000,"18, 9, 8",3,0,3,93675188691890130124800000,25.972
+Marker-similarity K=4 (Ward),ward,4,0.697,1.0e-05,100000,"9, 9, 9, 8",4,0,4,1926680145863639040000,21.285
+Marker-similarity K=5 (Ward),ward,5,0.721,1.0e-05,100000,"9, 9, 8, 7, 2",5,0,5,53518892940656640000,19.729
+Marker-similarity K=6 (Ward),ward,6,0.782,1.0e-05,100000,"9, 8, 7, 7, 2, 2",6,0,6,1486635915018240000,18.172
+Marker-similarity K=7 (Ward),ward,7,0.782,1.0e-05,100000,"9, 8, 7, 7, 2, 1, 1",7,2,5,743317957509120000,17.871
+Marker-similarity K=8 (Ward),ward,8,0.807,1.0e-05,100000,"9, 8, 7, 4, 3, 2, 1, 1",8,2,6,21237655928832000,16.327
+Marker-similarity K=9 (Ward),ward,9,0.852,2.0e-05,100000,"9, 7, 6, 4, 3, 2, 2, 1, 1",9,2,7,758487711744000,14.88
+Marker-similarity K=10 (Ward),ward,10,0.903,1.4e-03,100000,"7, 6, 5, 4, 4, 3, 2, 2, 1, 1",10,2,8,6019743744000,12.78
+Marker-similarity K=11 (Ward),ward,11,0.923,5.0e-03,100000,"7, 6, 5, 4, 3, 3, 2, 2, 1, 1, 1",11,3,8,1504935936000,12.178
+Marker-similarity K=12 (Ward),ward,12,0.922,2.5e-03,100000,"7, 6, 5, 3, 3, 2, 2, 2, 2, 1, 1, 1",12,3,9,250822656000,11.399
+Marker-similarity K=13 (Ward),ward,13,0.932,6.4e-03,100000,"7, 6, 5, 3, 2, 2, 2, 2, 2, 1, 1, 1, 1",13,4,9,83607552000,10.922
+Marker-similarity K=14 (Ward),ward,14,0.934,8.0e-03,100000,"7, 6, 5, 3, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1",14,6,8,41803776000,10.621
+Marker-similarity K=15 (Ward),ward,15,0.963,8.6e-02,100000,"6, 5, 4, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1",15,6,9,1194393600,9.077
+Marker-similarity K=16 (Ward),ward,16,0.972,1.5e-01,100000,"6, 5, 4, 3, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1",16,7,9,398131200,8.6
+Marker-similarity K=17 (Ward),ward,17,0.976,1.8e-01,100000,"6, 5, 4, 3, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1",17,9,8,199065600,8.299
+Marker-similarity K=18 (Ward),ward,18,0.984,2.7e-01,100000,"6, 5, 4, 3, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1",18,11,7,99532800,7.998
+Marker-similarity K=19 (Ward),ward,19,0.991,3.7e-01,100000,"5, 5, 4, 3, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1",19,12,7,16588800,7.22
+Marker-similarity K=20 (Ward),ward,20,0.989,3.3e-01,100000,"5, 5, 4, 3, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1",20,14,6,8294400,6.919
+Marker-similarity K=1 (correlation linkage),correlation,1,0.522,1.0e-05,100000,35,1,0,1,10333147966386144929666651337523200000000,40.014
+Marker-similarity K=2 (correlation linkage),correlation,2,0.531,1.0e-05,100000,"34, 1",2,1,1,295232799039604140847618609643520000000,38.47
+Marker-similarity K=3 (correlation linkage),correlation,3,0.535,1.0e-05,100000,"33, 1, 1",3,2,1,8683317618811886495518194401280000000,36.939
+Marker-similarity K=4 (correlation linkage),correlation,4,0.549,1.0e-05,100000,"31, 2, 1, 1",4,2,2,16445677308355845635451125760000000,34.216
+Marker-similarity K=5 (correlation linkage),correlation,5,0.607,1.0e-05,100000,"23, 8, 2, 1, 1",5,2,3,2084706629823684516249600000,27.319
+Marker-similarity K=6 (correlation linkage),correlation,6,0.705,1.0e-05,100000,"16, 8, 7, 2, 1, 1",6,2,4,8503557433904332800000,21.93
+Marker-similarity K=7 (correlation linkage),correlation,7,0.721,1.0e-05,100000,"16, 8, 5, 2, 2, 1, 1",7,2,5,404931306376396800000,20.607
+Marker-similarity K=8 (correlation linkage),correlation,8,0.73,1.0e-05,100000,"16, 8, 4, 2, 2, 1, 1, 1",8,3,5,80986261275279360000,19.908
+Marker-similarity K=9 (correlation linkage),correlation,9,0.739,1.0e-05,100000,"15, 8, 4, 2, 2, 1, 1, 1, 1",9,4,5,5061641329704960000,18.704
+Marker-similarity K=10 (correlation linkage),correlation,10,0.771,1.0e-05,100000,"15, 6, 4, 2, 2, 2, 1, 1, 1, 1",10,4,6,180772904632320000,17.257
+Marker-similarity K=11 (correlation linkage),correlation,11,0.879,4.0e-05,100000,"8, 7, 6, 4, 2, 2, 2, 1, 1, 1, 1",11,4,7,28092137472000,13.449
+Marker-similarity K=12 (correlation linkage),correlation,12,0.88,4.0e-05,100000,"8, 7, 6, 4, 2, 2, 1, 1, 1, 1, 1, 1",12,6,6,14046068736000,13.148
+Marker-similarity K=13 (correlation linkage),correlation,13,0.897,2.5e-04,100000,"7, 7, 6, 4, 2, 2, 1, 1, 1, 1, 1, 1, 1",13,7,6,1755758592000,12.244
+Marker-similarity K=14 (correlation linkage),correlation,14,0.896,1.3e-04,100000,"7, 7, 6, 4, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1",14,9,5,877879296000,11.943
+Marker-similarity K=15 (correlation linkage),correlation,15,0.902,5.6e-04,100000,"7, 7, 6, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1",15,9,6,146313216000,11.165
+Marker-similarity K=16 (correlation linkage),correlation,16,0.915,1.0e-03,100000,"7, 7, 6, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1",16,11,5,73156608000,10.864
+Marker-similarity K=17 (correlation linkage),correlation,17,0.931,4.6e-03,100000,"7, 6, 6, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1",17,12,5,10450944000,10.019
+Marker-similarity K=18 (correlation linkage),correlation,18,0.939,8.4e-03,100000,"7, 6, 6, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1",18,14,4,5225472000,9.718
+Marker-similarity K=19 (correlation linkage),correlation,19,0.96,4.4e-02,100000,"7, 6, 5, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1",19,15,4,870912000,8.94
+Marker-similarity K=20 (correlation linkage),correlation,20,0.967,7.4e-02,100000,"7, 5, 5, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1",20,16,4,145152000,8.162
+Monotonicity: residual vs marker-distinctness (Spearman),-,-,-0.136,0.44,-,-,-,-,-,-,-
