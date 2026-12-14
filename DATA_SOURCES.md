@@ -155,14 +155,14 @@ Note: This dataset is not exercised by reproduce/run_all.sh; analysis is
 optional and the pipeline skips gracefully if files are absent.
 
 ## CellMarker (retained derived subset: data/validation/cellmarker/cellmarker_human_filtered.csv)
-The repository retains only a small derived subset, cellmarker_human_filtered.csv (columns: gene_symbol, cell_type). It contains the experimentally-validated human marker entries (flow cytometry, immunohistochemistry, in-situ hybridization) drawn from CellMarker 2.0; those three evidence classes are the filter. The current manuscript and S1 Text do not name CellMarker, so this paragraph, not the Methods, is the record of the criteria. The consumer is analysis/conserved_contribution/gate_lib.py (CELLMARKER_H).
+The repository retains only a small derived subset, cellmarker_human_filtered.csv. It has five columns, as the header of the file has them: cell_type, gene_symbol, cell_category, tissue, marker_source. It is a subset of the first release of CellMarker (Zhang et al., 2019): the human entries whose marker source is experimental and which name a gene (2,218 entries). The paper names CellMarker: in Materials and methods, where the criteria are, in the data availability statement, and in S1 Text. The consumer is analysis/conserved_contribution/gate_lib.py (CELLMARKER_H).
 
 This subset is an input to the conserved-contribution gate reported in Results section 5 (Fig 5), where it supplies the marker reference set for the enrichment test. It is additionally read by retained validation tooling for analyses the current paper does not report; SCOPE.md records that boundary.
 
-The raw CellMarker database is not redistributed here; obtain it from CellMarker 2.0 (http://bio-bigdata.hrbmu.edu.cn/CellMarker/, downloaded 2026-03-16) and apply the same filter to regenerate. Reference: Hu et al., CellMarker 2.0, Nucleic Acids Research, 2023.
+The raw CellMarker database is not redistributed here; obtain the first release of CellMarker (http://xteam.xbio.top/CellMarker/, file Human_cell_markers.txt, downloaded 2026-03-16) and apply the same criteria to regenerate. Reference: Zhang et al., CellMarker: a manually curated resource of cell markers in human and mouse, Nucleic Acids Research, 2019.
 
 ## ChEMBL / DrugBank drug-target annotations (not retained, not reconstructible)
-Mechanistic null 10 in S1 Text — drug-target conservation against per-type divergence, reported as an exploratory and non-significant test — used drug-target and mechanism tables derived from ChEMBL and DrugBank. Those derived tables were removed from the tree and are not redistributed, and no database release, version, accession or download date was recorded anywhere in the repository, so this input cannot be reconstructed from the deposit. The reported statistic is available as output/t3g/primary_correlation_results.json, which retains the derived counts (446 drug-target genes, 420 of them inside the 16,959-gene ortholog set); those counts are not sufficient to identify a release. Re-running the test requires a fresh derivation against a newly recorded ChEMBL and DrugBank release. Literature references: Mendez et al., ChEMBL, Nucleic Acids Research, 2019; Wishart et al., DrugBank 5.0, Nucleic Acids Research, 2018 — these are the database papers, not the releases used.
+The test that this input served is no longer reported in the paper: the revised S1 Text has nine mechanistic nulls, and S13 Table keeps the two drug-target rows (T51, T52) as performed and not reported. The rest of this entry is history and describes the paper as submitted in August 2026. Mechanistic null 10 in S1 Text — drug-target conservation against per-type divergence, reported as an exploratory and non-significant test — used drug-target and mechanism tables derived from ChEMBL and DrugBank. Those derived tables were removed from the tree and are not redistributed, and no database release, version, accession or download date was recorded anywhere in the repository, so this input cannot be reconstructed from the deposit. The reported statistic is available as output/t3g/primary_correlation_results.json, which retains the derived counts (446 drug-target genes, 420 of them inside the 16,959-gene ortholog set); those counts are not sufficient to identify a release. Re-running the test requires a fresh derivation against a newly recorded ChEMBL and DrugBank release. Literature references: Mendez et al., ChEMBL, Nucleic Acids Research, 2019; Wishart et al., DrugBank 5.0, Nucleic Acids Research, 2018 — these are the database papers, not the releases used.
 
 The DILI analysis under data/dilirank/ separately uses DrugBank-sourced CYP450 substrate annotations obtained from a curated Figshare dataset; that is a different input, it is recorded in the analysis output, and it is unaffected by the gap above.
 
@@ -171,11 +171,14 @@ Source: DoRothEA, accessed through the OmniPath web service. scripts/13_tf_compl
 
 Release note: the decoupler client is pinned to v2.1.4 in environment.yml, requirements.txt and the [lock] extra of pyproject.toml (the [reproduce] extra gives a >=2.1 floor). The client pin does not pin the data: decoupler 2.1.4's accessor accepts organism, levels, dict_weights, license and verbose, and exposes no release, version or date parameter, so a re-run returns whatever OmniPath serves at that time. The call also leaves the accessor's license parameter at its default of academic, which is itself a query parameter affecting the returned set. The deposited output/phase2/mechanistic/tf_complexity/tf_complexity_results.json records the query levels (A, B, C) and the resulting counts (32,286 TF-target pairs across 429 TFs; 30,635 pairs across 419 TFs after restriction to the ortholog space); those are a fingerprint of the run, not a release identifier. Mechanistic null 2 (S1 Text) is therefore reproducible in kind but not byte-for-byte.
 
-## Mouse Cell Atlas (MCA) cell assignments
-Source: figshare 5435866 (MCA_CellAssignments.csv). Used only by the T1a Mouse-Cell-Atlas
-feasibility check (scripts/t1a_mca_feasibility.py), which is not a manuscript figure.
-Reconstitute by running scripts/12_t1a_mca_download.py, which downloads the file into
-data/replication/.
+## Mouse Cell Atlas (MCA): expression data and cell assignments
+Source: Mouse Cell Atlas (Han et al., 2018): GEO GSE108097; the cell assignments come from figshare 5435866
+(MCA_CellAssignments.csv). Reconstitute by running scripts/12_t1a_mca_download.py, which downloads the
+batch-removed matrix of the GEO series (GSE108097_MCA_Figure2_BatchRemoved_dge.txt.tar.gz) and joins it with the
+cell assignments, under data/replication/.
+Used by the T1a Mouse-Cell-Atlas feasibility check (scripts/t1a_mca_feasibility.py), which is not a manuscript
+figure, and by the replication of the paper that pairs the Mouse Cell Atlas with the pooled human comparison set
+(S13 Table, T24), which analysis/redteam/revision/rv9_hca_mca_rebuild.py rebuilt with that script as written.
 
 ## MSigDB gene-set catalogs (data/phase3/catalogs/*.gmt)
 Source: MSigDB via the R package msigdbr 26.1.0 (MSigDB release 2026.1.Hs). The .gmt catalogs (c2_reactome, c5_gobp, hallmark) are not redistributed here; regenerate them by running phase3_extract_catalogs.R with msigdbr 26.1.0 installed, which produces deterministic output for that pinned version. The fgsea step these catalogs were written for is not implemented in this repository and no GSEA result is deposited; the figure build in reproduce/run_all.sh reads the deposited phase3 outputs and requires no .gmt.
@@ -192,3 +195,60 @@ tables are third-party material and are not redistributed here; obtain them from
 record. They are not used by any analysis in this repository; the macaque comparison
 uses single-source Qu et al. 2022 (GEO GSE196792) expression data and the BioMart
 macaque-human orthologs under data/macaque/ (the RIRA combination was deprecated).
+## Basal-ganglia atlas (Human and Mammalian Brain Atlas consortium; not redistributed)
+Source: Primate basal ganglia (human, macaque, marmoset; Human and Mammalian Brain Atlas consortium): Allen Brain
+Cell Atlas, https://brain-map.org/consortia/hmba; the log2 matrix of dataset HMBA-10xMultiome-BG-Aligned, version
+20250630 (from version 20261031 the dataset is named HMBA-10xMultiome-BG-Cross-Species).
+The record of what follows is analysis/redteam/revision/rv26_bg_raw_counts_check.json.
+- The dataset and the version analysed: HMBA-10xMultiome-BG-Aligned, version 20250630. Its log2 file
+  (15,810,211,358 bytes; md5 `f59d4120ddd157ba0ca002c553e28d36`) is the matrix analysed. It holds log2(1 + v), v being
+  ln(1 + counts per million) rescaled to sum to one million in each nucleus.
+- The file labelled raw in that version (17,163,888,519 bytes; md5 `ec00a93eaf5154de3a3517c074a2080d`) holds
+  ln(1 + counts per million) and not counts.
+- The source has listed the dataset since its file list 20261031 under the name HMBA-10xMultiome-BG-Cross-Species,
+  version 20261031, whose two files have the bytes and checksums of version 20260331.
+- The raw file of that version (15,393,010,459 bytes; md5 `35dbaad0d1e30b096e8f96dcd87e719c`) holds integer counts for
+  the same 1,896,133 nuclei and 16,630 genes, and the counts recovered from the analysed matrix equal them in every
+  one of its 6,659,444,242 stored values.
+- The log2 file of the later version was not read.
+
+## Primate cortex series (Jorstad et al., 2023; not redistributed)
+Source: Primate cortex series (middle temporal gyrus; human, chimpanzee, gorilla, rhesus macaque and marmoset;
+Jorstad et al., 2023): the authors' release at the Neuroscience Multi-omic Archive,
+https://data.nemoarchive.org/publication_release/Great_Ape_MTG_Analysis/ (raw reads: NeMO dat-net1412). The
+checksums of the files read are recorded with the code.
+
+## Human transcription-factor census (Human TFs v1.01; not redistributed)
+Source: Human TFs v1.01 (Lambert et al., 2018; http://humantfs.ccbr.utoronto.ca/download/v_1.01/, file
+DatabaseExtract_v_1.01.csv). The code deposit records its checksum. It supplies the census of the comparison in
+Results section 5.
+
+## Gene-set libraries (Enrichr; the housekeeping set of MSigDB)
+The niche-adaptation gene sets and their control sets were taken from two Enrichr libraries, MSigDB_Hallmark_2020
+and Reactome_Pathways_2024 (https://maayanlab.cloud/Enrichr/), fetched by name with gseapy; no release date of
+either library was recorded. The housekeeping gene set is HOUNKPE_HOUSEKEEPING_GENES of MSigDB (collection C2:CGP;
+https://www.gsea-msigdb.org/gsea/msigdb/); it is written into the analysis code as a list of gene symbols, and no
+MSigDB release was recorded.
+
+## Single Cell Portal study SCP3480 (cell labels: analysis/redteam/gate3/r1t_scp3480_labels.csv.gz)
+The file holds the labels of 163,991 retinal cells of Broad Single Cell Portal study SCP3480, "Retinal orthotypes
+(BC, AC, RGC)" (Hahn et al. 2023; Tommasini et al. 2026): for each cell its class, orthotype, donor, biosample and
+species. The labels were read on 2026-09-18 from the portal's public plotting endpoint, with no login and no
+account (analysis/redteam/gate3/RESULTS_gate3.md, line 37; analysis/redteam/gate3/IMPLEMENTATION_NOTES.md gives the
+address of the endpoint), and analysis/redteam/gate3/r1t_labels.py rebuilt the file from the saved answers. It is
+the input of a test that was not run: the retina test of that gate ended "not run: no subset reaches ≥ 4 distinct
+times and ≥ 20 shared types" (RESULTS_gate3.md, "Verdicts"). The paper does not use it.
+
+## Terms of the sources
+
+| Source | Terms as its page states them | Page |
+| --- | --- | --- |
+| Basal-ganglia atlas (HMBA) | CC BY-NC 4.0 | `https://alleninstitute.github.io/abc_atlas_access/descriptions/HMBA-10XMultiome-BG-Aligned.html`; `https://alleninstitute.org/terms-of-use/` |
+| Primate cortex series | The archive's page of the collection lists no licence; the network's terms release data generally under CC BY 4.0 | `https://assets.nemoarchive.org/dat-d72459a`; `https://biccn.org/terms-of-use` |
+| Human TFs v1.01 | No licence stated | `https://humantfs.ccbr.utoronto.ca/download.php` |
+| CellMarker, first release | No licence stated for the database; its article is under CC BY-NC | `https://academic.oup.com/nar/article/47/D1/D721/5115823` |
+| Single Cell Portal | Public studies are open to redistribution and reuse, for research | `https://singlecell.broadinstitute.org/single_cell/terms_of_service` |
+| Ensembl | No restriction on the use of its data | `https://mart.ensembl.org/info/about/legal/disclaimer.html` |
+| CZ CELLxGENE Census | CC BY 4.0 | `https://registry.opendata.aws/biohub-cellxgene-census/` |
+
+Read on the sources' own pages on 8 December 2026. `LICENSE-DATA.md` says how material derived from them is offered here.
