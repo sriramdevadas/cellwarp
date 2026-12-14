@@ -43,8 +43,8 @@ Fifth pass of brief 10A (2026-12-13)
      "real sample size" over "(~200 cells/type)", which item 4 above lists; the words are not the sample size of
      the real data, and the label now follows the legend of S1 Fig, which says what the line marks. Only the text
      of the annotation changes: nothing else of the call does, and the dashed line at 200 stays. Items 4 and 6
-     above describe the label as it was. The comment over the line in panel_stability() ("kept as typed") is of
-     the earlier passes and is left as it is: this pass changes the label and this header and no other line.
+     above describe the label as it was. The comment over the line in panel_stability() was brought into line
+     with the label in the closing step of the pass (PLAN.md, amendment 5).
 """
 from __future__ import annotations
 
@@ -187,7 +187,7 @@ def panel_stability(ax, panel="E"):
     ax.fill_between(nc_vals, ci_lo, ci_hi, alpha=0.20, color=C_BLUE)
     ax.plot(nc_vals, m_rhos, "o-", color=C_BLUE, markersize=5, linewidth=1.5)
 
-    # the line at 200 cells and its label are typed in the source and kept as typed
+    # the line at 200 cells is typed in the source and kept; its label is that of the fifth pass (item 7 of the header)
     ax.axvline(200, color="0.45", ls="--", lw=1, alpha=0.7)
     ax.annotate("200 cells/type", xy=(200 * 1.1, 0.5), fontsize=rc.FS_TEXT, color="0.35", ha="left",
                 va="center")

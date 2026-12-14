@@ -1,0 +1,88 @@
+Closing step of the fifth pass of brief 10A, Step 2: the comment over the label of panel E in docs/submission/plosone/revision/figures/src/polish_figS7.py, and the sentence of item 7 of its header on that comment
+Written by analysis/redteam/revision/brief10a_pass5_close_step2_check.py. 'before' is the file of the fifth build (fff6f32); 'after' is the working file.
+
+1. The edit
+   Lines of the file before: 232; after: 232. The header is the docstring of the module, lines 2 to 48 before and 2 to 48 after; item 7 of its list stands on lines 42 to 47 before and 42 to 47 after.
+   Lines that the edit takes out: 46, 47, 190; lines that it puts in: 46, 47, 190. Of them outside item 7: 190 before and 190 after. That one line is a comment (it begins with #) inside panel_stability() (lines 181 to 210 before, 181 to 210 after), before and after: True. So every changed line is a line of item 7 of the header or that one comment line: True.
+   Item 7 before:
+       42|   7. Panel E: the label beside the dashed line at 200 cells per type reads "200 cells/type". The source typed
+       43|      "real sample size" over "(~200 cells/type)", which item 4 above lists; the words are not the sample size of
+       44|      the real data, and the label now follows the legend of S1 Fig, which says what the line marks. Only the text
+       45|      of the annotation changes: nothing else of the call does, and the dashed line at 200 stays. Items 4 and 6
+       46|      above describe the label as it was. The comment over the line in panel_stability() ("kept as typed") is of
+       47|      the earlier passes and is left as it is: this pass changes the label and this header and no other line.
+   Item 7 after:
+       42|   7. Panel E: the label beside the dashed line at 200 cells per type reads "200 cells/type". The source typed
+       43|      "real sample size" over "(~200 cells/type)", which item 4 above lists; the words are not the sample size of
+       44|      the real data, and the label now follows the legend of S1 Fig, which says what the line marks. Only the text
+       45|      of the annotation changes: nothing else of the call does, and the dashed line at 200 stays. Items 4 and 6
+       46|      above describe the label as it was. The comment over the line in panel_stability() was brought into line
+       47|      with the label in the closing step of the pass (PLAN.md, amendment 5).
+   The longest line of the item after: 113 characters; the longest line of the items of the header before: 113.
+   The comment line before:
+      190|     # the line at 200 cells and its label are typed in the source and kept as typed
+   The comment line after, with the two statements under it (the line at 200 and its label):
+      190|     # the line at 200 cells is typed in the source and kept; its label is that of the fifth pass (item 7 of the header)
+      191|     ax.axvline(200, color="0.45", ls="--", lw=1, alpha=0.7)
+      192|     ax.annotate("200 cells/type", xy=(200 * 1.1, 0.5), fontsize=rc.FS_TEXT, color="0.35", ha="left",
+      193|                 va="center")
+
+2. The syntax trees (ast.dump) and the tokens
+   ast.dump of the whole tree, before against after: NOT the same. Nodes of the tree before: 1853; after: 1853. Places at which the two trees differ: 1 (Module.body[0].value.value, a string of 4198 characters before and 4163 after). The one place is the docstring: True.
+   ast.dump of the tree without its first statement (the docstring), that is of every statement of the code: the same (1851 nodes). With the positions of the nodes included (line and column of each): the same. A comment is not a node of the tree.
+   Tokens before: 2169; after: 2169. Tokens that differ: 2 (token 3, a STRING, line 2 before and line 2 after) (token 1631, a COMMENT, line 190 before and line 190 after).
+   Of them the string of the module docstring: 1; the comment of the one comment line, the whole of that line but its indent: 1; any other token: 0. So the tokens that differ are the docstring and that one comment, and no other: True.
+
+3. git diff against the fifth build
+   Hunks: 2; lines taken out: 3; lines put in: 3. The lines that git diff takes out and puts in are the changed lines of part 1, in their order: True. So git diff shows the lines of item 7 and the one comment line, and no other: True.
+   git diff as it prints:
+      diff --git a/docs/submission/plosone/revision/figures/src/polish_figS7.py b/docs/submission/plosone/revision/figures/src/polish_figS7.py
+      index f0014e6..5c9ac90 100644
+      --- a/docs/submission/plosone/revision/figures/src/polish_figS7.py
+      +++ b/docs/submission/plosone/revision/figures/src/polish_figS7.py
+      @@ -43,8 +43,8 @@ Fifth pass of brief 10A (2026-12-13)
+            "real sample size" over "(~200 cells/type)", which item 4 above lists; the words are not the sample size of
+            the real data, and the label now follows the legend of S1 Fig, which says what the line marks. Only the text
+            of the annotation changes: nothing else of the call does, and the dashed line at 200 stays. Items 4 and 6
+      -     above describe the label as it was. The comment over the line in panel_stability() ("kept as typed") is of
+      -     the earlier passes and is left as it is: this pass changes the label and this header and no other line.
+      +     above describe the label as it was. The comment over the line in panel_stability() was brought into line
+      +     with the label in the closing step of the pass (PLAN.md, amendment 5).
+       """
+       from __future__ import annotations
+       
+      @@ -187,7 +187,7 @@ def panel_stability(ax, panel="E"):
+           ax.fill_between(nc_vals, ci_lo, ci_hi, alpha=0.20, color=C_BLUE)
+           ax.plot(nc_vals, m_rhos, "o-", color=C_BLUE, markersize=5, linewidth=1.5)
+       
+      -    # the line at 200 cells and its label are typed in the source and kept as typed
+      +    # the line at 200 cells is typed in the source and kept; its label is that of the fifth pass (item 7 of the header)
+           ax.axvline(200, color="0.45", ls="--", lw=1, alpha=0.7)
+           ax.annotate("200 cells/type", xy=(200 * 1.1, 0.5), fontsize=rc.FS_TEXT, color="0.35", ha="left",
+                       va="center")
+
+4. The files of docs/submission/plosone/revision/figures/ against the fifth build
+   Files of the folder in the fifth build: 50, of them in out/: 34. Files that differ from the fifth build now: 2 (src/make_figure7.py, src/polish_figS7.py). They are the script of Step 1 and this script, and no other: True. Files of out/ that differ: 0. Files in the folder that git does not track and does not ignore: 0. S1 Fig was not rebuilt: its files in out/ (S1_Fig.pdf, S1_Fig.png) are among those that do not differ.
+   Neither a comment nor the docstring reaches the figure: the code of the script is the same (part 2), and in the code of the 15 scripts of docs/submission/plosone/revision/figures/src/ the names and strings that would read a docstring or the text of a script (__doc__, inspect, getsource, linecache, tokenize) number 0.
+
+5. Tracked files that hold a checksum of the script
+   Checksums of the script as it stood (before): md5 c54fdcb98c71f64892c1b71c04cac586; sha1 dd344eb35f98bd02d4a76d9f440a3d69ce418f22; sha256 e2bd8e48afad7ba13fd4b95a3d32a622b48404d7649a5e412760b9fd08ffc367; git blob f0014e695c60d7cd5500dbf686781558fddd1bc5. After: md5 e56f90b72542ff5b054fe11b29f7cb1f; sha1 1c3bec7b4050d21df38cd68f352dc7126e82e662; sha256 725435bd773563716ecf41d6577d9dddf4421e1491e7a153a014c749583fe23d; git blob 5c9ac90eb3c34260ad4e129c76b95b123c1f5ff5.
+   Searched in every tracked text file of the clone (git grep), each checksum whole and its first 16, 12, 10 and 8 characters: files found: 2, lines found: 2. This record itself is left out of the search.
+      analysis/redteam/revision/RESULTS_brief10a_pass5.md, line 268: md5 of the script before. The line: src/polish_figS7.py                md5 2e40f7c10ed05232f937bbf3c104d3ef -> c54fdcb98c71f64892c1b71c04cac586; 13999 -> 14685 bytes
+      analysis/redteam/revision/brief10a_pass5_s1fig_check.txt, line 9: md5 of the script before. The line: src/polish_figS7.py                md5 2e40f7c10ed05232f937bbf3c104d3ef -> c54fdcb98c71f64892c1b71c04cac586; 13999 -> 14685 bytes
+   Of the files found, 2 are files of the fifth pass in analysis/redteam/revision/ (its reports, its records, its scripts and its command log), which quote the checksum from Part 5 of the pass. Files found outside them: 0. Each line found is left as it is: it says what the script was when the fifth pass ended.
+   So no tracked file outside the files of the fifth pass holds a checksum of this script: True.
+
+6. The md5 of the script
+   Before: md5 c54fdcb98c71f64892c1b71c04cac586, 14685 bytes; it is the md5 that the record of Part 5 (brief10a_pass5_s1fig_check.txt) gives for the script of the fifth build: True. After: md5 e56f90b72542ff5b054fe11b29f7cb1f, 14686 bytes.
+
+Result
+   the syntax tree without the module docstring is the same before and after (ast.dump): True.
+   the whole tree differs in the docstring and in no other place: True.
+   the tokens that differ are the docstring and that one comment, and no other: True.
+   every changed line is a line of item 7 of the header or the one comment line: True.
+   git diff shows those lines and no other: True.
+   no file of docs/submission/plosone/revision/figures/out/ differs from the fifth build: True.
+   of the files of docs/submission/plosone/revision/figures/ the two scripts of the closing step alone differ from the fifth build: True.
+   the script before is the script of the fifth build, by the md5 of the record of Part 5: True.
+   RESULT: every one of these holds; stop point 3 of the closing step is not reached.
