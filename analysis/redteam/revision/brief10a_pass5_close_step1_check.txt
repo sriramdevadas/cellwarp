@@ -1,0 +1,77 @@
+Closing step of the fifth pass of brief 10A, Step 1: the sentence of item 7 in the header of docs/submission/plosone/revision/figures/src/make_figure7.py
+Written by analysis/redteam/revision/brief10a_pass5_close_step1_check.py. 'before' is the file of the fifth build (fff6f32), which is the file of the fourth build (c13e86f): True (git blob 1f533c6847a3e942bd36022c0f09c2e5aebaeeb7). 'after' is the working file, to which the stored edit (brief10a_pass5_part4_make_figure7.patch) was applied with git apply.
+
+1. The two facts that the new sentence states (read from the working file)
+   The source (analysis/conserved_contribution/make_figure7.py) holds the check: the statement of lines 154 to 176, 'if all((p.is_file() for p in CS_AGGREGATES)):', reads the files named in line 153 (agg_human_cs.npz, agg_mouse_cs.npz), computes the ceiling again and stops with SystemExit when it differs from the stored value by more than the tolerance; its 'else' (line 175) prints that the check is skipped. It runs when those files are on disk.
+   Constants that the source sets for the check and reads nowhere else (2: CEILING_TOLERANCE (line 152), CS_AGGREGATES (line 153)): found among the names of the code of the copy: 0. The file names of the check in a string of the copy: 0.
+   Strings of the copy that name an aggregate file (6): agg_; agg_dir; agg_human_cap10000.npz; agg_human_cap10000_groups.csv; agg_mouse_cap10000.npz; agg_mouse_cap10000_groups.csv.
+   Statements of the copy that stop the build (raise): 5, at lines 119, 123, 144, 169, 265; of them with the word 'ceiling' in their message: 0.
+   The copy draws the stored value: lines 204 to 205 assign (D['ceil'], D['t_ceil']) from the call rc.read_json(...), whose arguments name the key 'ceiling_cellsplit_spearman_median' of analysis/conserved_contribution/donor_stability/donor_stability_results.json. The subscript ['ceil'] stands in the code of the copy 2 times (line 204, written; line 360, read); the place where it is read is an argument of the call axD.axvline(...) of line 360, which draws the line.
+   So: the copy holds no check of the ceiling against the cell-split aggregates: True; it draws the ceiling from the stored result and from nothing else: True.
+
+2. What the header is (read from the working file)
+   The first statement of the module is a string, lines 1 to 50, and it is the docstring of the module: True. Item 7 of its list stands on lines 40 to 44, inside that string. Comments (lines that begin with #) among those lines: 0. So the header is not a comment: it is a node of the syntax tree.
+   Lines of the scripts of docs/submission/plosone/revision/figures/src/ that read a docstring (__doc__): 0.
+
+3. The edit
+   Lines of the file before: 371; after: 372. Lines that the edit takes out: 43; lines that it puts in: 43, 44. Item 7 stands on lines 40 to 43 before and 40 to 44 after. Every changed line is a line of item 7: True.
+   Item 7 before:
+       40|   7. Panel D needs the per-donor aggregates agg_{human,mouse}_cap10000.npz and their _groups.csv, which git
+       41|      ignores. They are read from analysis/conserved_contribution/donor_stability/ of this clone if they are
+       42|      there, otherwise in place from the same folder of the other clone (~/cellwarp), read-only. The check of the
+       43|      ceiling against the cell-split aggregates is kept and, as in the source, is skipped when those are absent.
+   Item 7 after:
+       40|   7. Panel D needs the per-donor aggregates agg_{human,mouse}_cap10000.npz and their _groups.csv, which git
+       41|      ignores. They are read from analysis/conserved_contribution/donor_stability/ of this clone if they are
+       42|      there, otherwise in place from the same folder of the other clone (~/cellwarp), read-only. The check of the
+       43|      ceiling against the cell-split aggregates, which the source runs when those are on disk, is not in this
+       44|      copy: the copy draws the ceiling from the stored result.
+   The working file is, byte for byte, what the stored edit makes of the file before (worked out here, line by line, apart from git apply): True.
+   git diff of the working file against the fifth build (fff6f32): 1 hunk, 1 line taken out and 2 put in; it is the stored edit byte for byte: True. So git diff shows the lines of item 7 and no other: True.
+   git diff as it prints:
+      diff --git a/docs/submission/plosone/revision/figures/src/make_figure7.py b/docs/submission/plosone/revision/figures/src/make_figure7.py
+      index 1f533c6..21e8491 100644
+      --- a/docs/submission/plosone/revision/figures/src/make_figure7.py
+      +++ b/docs/submission/plosone/revision/figures/src/make_figure7.py
+      @@ -40,7 +40,8 @@ Content of the four panels is unchanged (brief 9). Changes made in this copy
+         7. Panel D needs the per-donor aggregates agg_{human,mouse}_cap10000.npz and their _groups.csv, which git
+            ignores. They are read from analysis/conserved_contribution/donor_stability/ of this clone if they are
+            there, otherwise in place from the same folder of the other clone (~/cellwarp), read-only. The check of the
+      -     ceiling against the cell-split aggregates is kept and, as in the source, is skipped when those are absent.
+      +     ceiling against the cell-split aggregates, which the source runs when those are on disk, is not in this
+      +     copy: the copy draws the ceiling from the stored result.
+       
+       Second pass of brief 9 (2026-11-22; PLAN.md, "Brief 9, amendment 1")
+         8. The italic definition of C under the panels is removed; the legend of the figure carries it. With it goes
+
+4. The syntax trees (ast.dump) and the tokens
+   ast.dump of the whole tree, before against after: NOT the same. Nodes of the tree before: 3879; after: 3879. Places at which the two trees differ: 1 (Module.body[0].value.value, a string of 4652 characters before and 4711 after).
+   The one place is the docstring: True. ast.dump of the tree without its first statement (the docstring), that is of every statement of the code: the same (3877 nodes). With the positions of the nodes included, each node of the code stands 1 line later and at the same column: True.
+   Tokens before: 4346; after: 4346. Tokens that differ: 1 (token 1, a STRING).
+   That one token is the string of the module docstring, before and after, and no other token differs: True.
+
+5. The files of docs/submission/plosone/revision/figures/ against the fifth build
+   Files of the folder in the fifth build: 50, of them in out/: 34. Files that differ from the fifth build now: 1 (src/make_figure7.py). Files of out/ that differ: 0. Files in the folder that git does not track and does not ignore: 0. Fig 5 was not rebuilt: its files in out/ (Fig5.pdf, Fig5.png, Fig5.tif) are among those that do not differ.
+
+6. Tracked files that hold a checksum of the copy
+   Checksums of the file before: md5 47d63619dd260dd0715047560fa9effb; sha1 a3de9cb7d50244f1c9f4db8c5937425836bed108; sha256 9add305ecdde5f5e8c68ed5950747df28bff6a89e84a3aa3204c0a9edb0d7526; git blob 1f533c6847a3e942bd36022c0f09c2e5aebaeeb7. After: md5 6992149fa71d3ff0e143879c0be1d077; sha1 2e3c4e43a02a1994a12eeb25faad462c90ff2ba8; sha256 c0e5154951983a22333b28175126fcfee648a6885a717df7de8c3fa1dfd083c4; git blob 21e8491916d67be6bb8e14b907223ba183d51de8.
+   Searched in every tracked text file of the clone (git grep), each checksum whole and its first 16, 12, 10 and 8 characters: files found: 3. This record itself is left out of the search.
+      analysis/redteam/revision/COMMANDS_brief10a_pass5.log: md5 of the file before
+      analysis/redteam/revision/RESULTS_brief10a_pass5.md: git blob of the file after; md5 of the file after; sha1 of the file after; sha256 of the file after; git blob of the file before; md5 of the file before; sha1 of the file before; sha256 of the file before
+      analysis/redteam/revision/brief10a_pass5_part4_check.txt: git blob of the file after; md5 of the file after; sha1 of the file after; sha256 of the file after; git blob of the file before; md5 of the file before; sha1 of the file before; sha256 of the file before
+   Of these, 3 are files of the fifth pass in analysis/redteam/revision/ (its reports, its records, its scripts and its command log), which quote the checksum from Part 4. Files found outside them: 0.
+   So no tracked file outside the files of the fifth pass holds a checksum of this script: True.
+
+7. The working file
+   docs/submission/plosone/revision/figures/src/make_figure7.py as it stands (its bytes on disk) has md5 6992149fa71d3ff0e143879c0be1d077. The record of Part 4 (brief10a_pass5_part4_check.txt) gives md5 47d63619dd260dd0715047560fa9effb for the file before and md5 6992149fa71d3ff0e143879c0be1d077 for the edited file. The working file has the md5 that the record gives for the edited file: True; the file of the fifth build has the md5 that it gives for the file before: True.
+
+Result
+   the stored edit is applied: the working file is what it makes of the file of the fifth build: True.
+   the syntax tree without the module docstring is the same before and after (ast.dump): True.
+   the whole tree differs in the docstring and in no other place: True.
+   the tokens differ in that one string and in no other: True.
+   git diff shows the lines of item 7 and no other: True.
+   the md5 of the script is the one that the record of Part 4 gives for the edited file: True.
+   no file of docs/submission/plosone/revision/figures/out/ differs from the fifth build: True.
+   of the files of docs/submission/plosone/revision/figures/ the copy alone differs from the fifth build: True.
+   RESULT: every one of these holds; stop point 2 of the closing step is not reached.
