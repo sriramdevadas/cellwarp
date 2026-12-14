@@ -1,0 +1,43 @@
+Brief 10B, Step 0, items 3 and 4. Written by analysis/redteam/revision/brief10b_step0_check.py.
+Tip of the clone when the check ran: b83d580.
+
+Item 3. The review texts and the signed-off review DOCX (paths under docs/submission/plosone/revision/).
+  text/manuscript_combined.txt        125611 bytes  md5 ee8684e72ff9a921ac9267548789e913  as the brief gives it
+  text/S1_Text.txt                     60499 bytes  md5 4b9bb5dc2df279e01ba32a94949afd0d  as the brief gives it
+  text/S2_Text.txt                      6794 bytes  md5 9d5da1fe9b2ac8e74d5548990ac3ae83  as the brief gives it
+  review/..._manuscript_revised.docx     79566 bytes  md5 46d70bb704051d70058cacf77c20aae7  as the brief gives it
+  its part word/document.xml          154309 bytes  md5 063d25589c7d1c1aed55210ebe310c69  as the brief gives it (md5 and bytes)
+  the DOCX holds 17 parts.
+
+Item 4. promotion_file_map.csv against the review copy as it is now: 48 rows.
+  review files that exist: 48 of 48; tracked: 48 of 48.
+  review files whose bytes are those of the lookup: 40; changed since the lookup: 8.
+    text/manuscript_combined.txt (text, manuscript)
+      at the lookup    137013 bytes  md5 20d00f2719b77d696cf2e0f1e61a09cd
+      now              125611 bytes  md5 ee8684e72ff9a921ac9267548789e913  (last commit of the file: d161de0 2026-12-13)
+    text/S1_Text.txt (text, S1 Text)
+      at the lookup     58571 bytes  md5 0becfc178f796eb38a50ea12cada862a
+      now               60499 bytes  md5 4b9bb5dc2df279e01ba32a94949afd0d  (last commit of the file: 9b172cc 2026-12-13)
+    tables/S13_Table.xlsx (table, S13 Table)
+      at the lookup     45130 bytes  md5 9a1be5f06b515754aacfe04247b8d15b
+      now               45362 bytes  md5 4401839dcb0ca033b416f92929034953  (last commit of the file: a03c0a6 2026-12-13)
+    figures/out/S1_Fig.pdf (figure, S1 Fig)
+      at the lookup     61466 bytes  md5 91c0e067fab35d7a37f432a65a6ccf29
+      now               60900 bytes  md5 1dd069805f7c8039f37e3cbf128c4849  (last commit of the file: 3d4bc90 2026-12-13)
+    figures/out/S1_Fig.png (figure, S1 Fig)
+      at the lookup    205219 bytes  md5 f616ecae4ac636ebcdc03f7a24c7ce95
+      now              203323 bytes  md5 5158638a15658942843c32a8bfb6be1b  (last commit of the file: 3d4bc90 2026-12-13)
+    figures/out/S2_Fig.pdf (figure, S2 Fig)
+      at the lookup     82425 bytes  md5 720a869cb112cc385041d294693202f1
+      now               82295 bytes  md5 4eb7cad603f5d2179871045624870180  (last commit of the file: b65cccd 2026-12-10)
+    figures/out/S2_Fig.png (figure, S2 Fig)
+      at the lookup    260759 bytes  md5 64edd26be8a5fe3d9d1695d03d614a65
+      now              257482 bytes  md5 6b8cb20de45c0dcc12168382e42ecc55  (last commit of the file: b65cccd 2026-12-10)
+    fields/declarations_revised.txt (field, declarations)
+      at the lookup     15459 bytes  md5 73a8b40ad86fd6adfae97e58cf1e26d1
+      now               16085 bytes  md5 4aa1f86429e1299f52e82e36e1ba077a  (last commit of the file: 61944a1 2026-12-13)
+  rows with a canonical file: 39; rows marked new: 9.
+  canonical files whose bytes are no longer those of the lookup: 0.
+  by kind (rows, of them changed since the lookup): field 2, 1; figure 25, 4; table 18, 1; text 3, 2
+
+RESULT: Step 0, items 3 and 4, hold. The files that changed since the lookup are taken as they are now.

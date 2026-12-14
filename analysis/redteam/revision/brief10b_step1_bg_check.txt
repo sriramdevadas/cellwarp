@@ -1,0 +1,51 @@
+Brief 10B, Step 1, item 1: the sources of the vendored basal-ganglia files.
+Written by analysis/redteam/revision/brief10b_step1_bg_check.py.
+
+Rows of promotion_map.csv whose source is not tracked: 11.
+The safety list: ~/Downloads/revision_bg_recomputed_results.sha256.txt, 40 sums (the archive and its members).
+The basal-ganglia repository: ~/cellwarp_plans/cellwarp-basal-ganglia
+  commit b62df80 2026-12-07 12:16:53 -0500 Version 2: report prose and documents corrected
+  branch line of git status: ## main; lines of changes: 0
+  it is no longer at the commit of the lookups (bf562d2).
+
+For each vendored file: the source in the mirror (under data/revision/bg_mirror_counts_log1p/), its bytes and md5, whether its sha256 is the
+one of the safety list, whether the file of the same path in the basal-ganglia repository is tracked there
+and has the same bytes, and whether the vendored file as it stands now already has those bytes.
+
+  layer2_cpc1_drivers_Human_Macaque_W2_schemeB.csv
+    source analysis/bg/results/layer2_cpc1_drivers_Human_Macaque_W2_schemeB.csv   12142 bytes  md5 2d0d050f5e50117cbb8cf44a89d54582
+    sha256 d33ab77ba756fd305fafcf4e1bed7195acddf355e56e0be49f38f70416220767  safety list: equal; repository: tracked, same bytes; vendored file now: other bytes
+  layer2_cpc1_drivers_Human_Macaque_mulatta_W2_schemeB.csv
+    source analysis/bg/results_mulatta/layer2_cpc1_drivers_Human_Macaque_W2_schemeB.csv   12466 bytes  md5 894a52776c5ef486ea031a9e904cdf95
+    sha256 8e4c9c56a6cd027d8d76ba290afdf4c327e0aa2e02e0eafed68522d17f4564dc  safety list: equal; repository: tracked, same bytes; vendored file now: other bytes
+  layer2_cpc1_drivers_Human_Marmoset_W2_schemeB.csv
+    source analysis/bg/results/layer2_cpc1_drivers_Human_Marmoset_W2_schemeB.csv   11459 bytes  md5 d6dd18418dccbf2911dc6a570d6f7673
+    sha256 628332eed5aab82e49bb822a9fb236b534052880cccec48eec12d66f18436f11  safety list: equal; repository: tracked, same bytes; vendored file now: other bytes
+  layer2_cpc1_drivers_Macaque_Marmoset_W2_schemeB.csv
+    source analysis/bg/results/layer2_cpc1_drivers_Macaque_Marmoset_W2_schemeB.csv   11490 bytes  md5 3d7855807ac5df518e78b975aded4c5f
+    sha256 cc27081f764a797db0366dc2b0630573ee76f3c3bf84615c83fbb771094a61d7  safety list: equal; repository: tracked, same bytes; vendored file now: other bytes
+  layer2_cpc1_drivers_Macaque_Marmoset_mulatta_W2_schemeB.csv
+    source analysis/bg/results_mulatta/layer2_cpc1_drivers_Macaque_Marmoset_W2_schemeB.csv   11357 bytes  md5 25a8b1aba4e7e3de1a029be2345e9423
+    sha256 7715b3476b4384599f58037cb2a8870d54033eef2d2102988dfcd6f8e8ffd439  safety list: equal; repository: tracked, same bytes; vendored file now: other bytes
+  layer2_results_Human_Macaque.json
+    source analysis/bg/results/layer2_results_Human_Macaque.json             7481 bytes  md5 04ba67c8b27c14626ffa7851af6bac64
+    sha256 3027c5ca61437257d2367820e34480124f1ff69d5bc8f54c243256f7e439267d  safety list: equal; repository: tracked, same bytes; vendored file now: other bytes
+  layer2_results_Human_Macaque_mulatta.json
+    source analysis/bg/results_mulatta/layer2_results_Human_Macaque.json     7382 bytes  md5 e5b3a7705e66f71d94d8d191546937ef
+    sha256 86a89f93f163a499a74b44cd51c3dc97ba1be37cca339f51d2e33c1d6a9a1c7a  safety list: equal; repository: tracked, same bytes; vendored file now: other bytes
+  layer2_results_Human_Marmoset.json
+    source analysis/bg/results/layer2_results_Human_Marmoset.json            7219 bytes  md5 c4af9aab310a7c9a02bd0797a2b16988
+    sha256 2eeda005397fbad8d565a31a47d7fcb2f582c2df61da7846c5f2f06dd277d041  safety list: equal; repository: tracked, same bytes; vendored file now: other bytes
+  layer2_results_Macaque_Marmoset.json
+    source analysis/bg/results/layer2_results_Macaque_Marmoset.json          7227 bytes  md5 07baed5c3aeff9d664d5b1762c41f760
+    sha256 2b0940d31a5d5efb240c4b3cac19acfeb34dd66867e84bd57852a3bbd7241177  safety list: equal; repository: tracked, same bytes; vendored file now: other bytes
+  layer2_results_Macaque_Marmoset_mulatta.json
+    source analysis/bg/results_mulatta/layer2_results_Macaque_Marmoset.json    7131 bytes  md5 d53a6e54b127dd2c39e46bceef8c8ea7
+    sha256 b7c6e81f98f51b81602049959b7fcdb6d56e8fc3f8ca48173f8f9f411f618b82  safety list: equal; repository: tracked, same bytes; vendored file now: other bytes
+  ontology_restriction_results.json
+    source analysis/bg/results/ontology_restriction_results.json            28331 bytes  md5 2b0971fa8364839375c0a398ea4aee41
+    sha256 b1012521db8896a3006e0d4153a2b1d23479dea43ce276dd44c48041f5737722  safety list: equal; repository: tracked, same bytes; vendored file now: other bytes
+
+Vendored files that already have the bytes of their source: 0 of 11.
+RESULT: each of the 11 sources has the sha256 of the safety list and the bytes of the file of the same
+path in the basal-ganglia repository at b62df80, where all 11 are tracked and the tree is clean.

@@ -1,0 +1,25 @@
+measure,atlas_pair,arm_replaced,n_types,rho,fisher_ci95_low,fisher_ci95_high,bootstrap_ci95_low,bootstrap_ci95_high,raw_p,bonferroni_p,adjusted_rho,s13_entry,s13_entry_adjusted
+Procrustes residual,Sun 2023,mouse,15,0.189,-0.387,0.659,-,-,0.499263,1,-,T25,-
+Procrustes residual,PanSci,mouse,16,0.141,-0.409,0.616,-,-,0.602003,1,-,T26,-
+Procrustes residual,CellHint,human,15,-0.139,-0.629,0.430,-,-,0.620546,1,-,T27,-
+Procrustes residual,pan-Census,both,22,-0.304,-0.659,0.161,-,-,0.168475,1,-,T28,-
+gene-standardized correlation distance,Sun 2023,mouse,15,0.657,0.186,0.883,0.090,0.989,0.00777025,1,0.668,T115,T131
+gene-standardized correlation distance,PanSci,mouse,16,0.753,0.383,0.915,0.418,0.886,0.000761081,0.133189,0.038,T116,T132
+gene-standardized correlation distance,CellHint,human,15,0.932,0.791,0.979,0.711,0.989,4.24122e-07,7.42213e-05,0.761,T117,T133
+gene-standardized correlation distance,pan-Census,both,22,0.631,0.260,0.839,0.240,0.838,0.0016494,0.288645,0.327,T118,T134
+raw correlation distance,Sun 2023,mouse,15,0.925,0.771,0.977,0.718,0.996,7.98746e-07,0.000139781,-,T111,-
+raw correlation distance,PanSci,mouse,16,-0.859,-0.953,-0.612,-0.973,-0.559,2.0296e-05,0.00355179,-,T112,-
+raw correlation distance,CellHint,human,15,0.118,-0.447,0.616,-0.550,0.709,0.675338,1,-,T113,-
+raw correlation distance,pan-Census,both,22,0.404,-0.049,0.719,-0.034,0.752,0.0622217,1,-,T114,-
+rank-correlation distance,Sun 2023,mouse,15,0.775,0.408,0.926,0.390,0.974,0.000689645,0.120688,-,T119,-
+rank-correlation distance,PanSci,mouse,16,-0.065,-0.566,0.471,-0.613,0.497,0.81098,1,-,T120,-
+rank-correlation distance,CellHint,human,15,0.346,-0.234,0.745,-0.268,0.758,0.206495,1,-,T121,-
+rank-correlation distance,pan-Census,both,22,0.631,0.260,0.839,0.245,0.870,0.00163905,0.286833,-,T122,-
+Euclidean distance,Sun 2023,mouse,15,0.868,0.620,0.958,0.619,0.966,2.73351e-05,0.00478364,-,T123,-
+Euclidean distance,PanSci,mouse,16,-0.550,-0.832,-0.042,-0.890,0.056,0.027294,1,-,T124,-
+Euclidean distance,CellHint,human,15,-0.011,-0.544,0.529,-0.724,0.596,0.968964,1,-,T125,-
+Euclidean distance,pan-Census,both,22,0.144,-0.320,0.552,-0.332,0.556,0.522602,1,-,T126,-
+specificity distance,Sun 2023,mouse,15,0.496,-0.055,0.816,-0.090,0.917,0.0600529,1,-,T127,-
+specificity distance,PanSci,mouse,16,0.497,-0.031,0.808,-0.065,0.810,0.050165,1,-,T128,-
+specificity distance,CellHint,human,15,0.386,-0.191,0.764,-0.206,0.826,0.155299,1,-,T129,-
+specificity distance,pan-Census,both,22,0.394,-0.061,0.713,-0.053,0.726,0.0696235,1,-,T130,-

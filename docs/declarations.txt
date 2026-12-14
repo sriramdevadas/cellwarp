@@ -25,7 +25,12 @@ Deposits:
 - Self-contained basal-ganglia primate-replication deposit, an independent
   reproduction of the Fig 2 two-layer decomposition from the source h5ad with
   the CellWarp method pinned as a versioned dependency: Zenodo,
-  https://doi.org/10.5281/zenodo.22073208.
+  https://doi.org/10.5281/zenodo.25124411.
+The plans, scripts and result files of the analyses added after submission
+are in the code deposit. The result files of the conserved-contribution
+analyses are in the outputs deposit, with the four per-donor aggregate files
+that the out-of-sample check and the build of Fig 5 read; the other
+aggregates are written by the deposited code.
 
 CELLxGENE Census version pinning:
 Census-derived data are fetched at Census release "2025-11-08", pinned
@@ -50,7 +55,9 @@ Primary atlases:
   in DATA_SOURCES.md and in data/replication/tabula_microcebus_metadata.csv.
 - Primate basal ganglia (human, macaque, marmoset; Human and Mammalian Brain
   Atlas consortium): Allen Brain Cell Atlas,
-  https://brain-map.org/consortia/hmba.
+  https://brain-map.org/consortia/hmba; the log2 matrix of dataset
+  HMBA-10xMultiome-BG-Aligned, version 20250630 (from version 20261031 the
+  dataset is named HMBA-10xMultiome-BG-Cross-Species).
 
 Replication and comparison datasets:
 - Sun et al. (2023): OMIX002605 / GSA CRA007207.
@@ -58,12 +65,22 @@ Replication and comparison datasets:
 - CellHint Human (Xu et al., 2023): CZ CELLxGENE Census (version 2025-11-08).
 - Qu et al. (2022), Macaca fascicularis: GEO GSE196792; author-provided
   cell-type assignments from Zenodo doi:10.5281/zenodo.5881495.
-- Andrews et al. (2024): GEO GSE240429.
+- Andrews et al. (2024): CZ CELLxGENE Census (version 2025-11-08); original
+  deposit GEO GSE240429.
 - Mouse Cell Atlas (Han et al., 2018): GEO GSE108097.
-- Pooled human comparison set: CZ CELLxGENE Census query (version 2025-11-08;
-  adult, normal, primary Homo sapiens, excluding Tabula Sapiens). The
-  15-dataset UUID manifest is archived with the code as
+- Pooled human comparison set: CZ CELLxGENE Census query (version
+  2025-11-08; adult, normal, primary Homo sapiens, excluding Tabula
+  Sapiens).
+- Pan-Census replication: fifteen CZ CELLxGENE Census datasets (version
+  2025-11-08), six human and nine mouse, listed in S17 Table with their
+  identifiers and file checksums. The manifest is archived with the code as
   data/replication/pan_census_manifest.csv.
+- Primate cortex series (middle temporal gyrus; human, chimpanzee, gorilla,
+  rhesus macaque and marmoset; Jorstad et al., 2023): the authors' release
+  at the Neuroscience Multi-omic Archive,
+  https://data.nemoarchive.org/publication_release/Great_Ape_MTG_Analysis/
+  (raw reads: NeMO dat-net1412). The checksums of the files read are
+  recorded with the code.
 
 Reference tables and databases supporting the reported analyses:
 - Ensembl BioMart. Human-mouse 1:1 orthologs, release 115, accessed
@@ -72,14 +89,26 @@ Reference tables and databases supporting the reported analyses:
   in code (commit-dated 2026-04-05). All three tables are archived in the code
   deposit and are canonical for reproduction, since BioMart returns can shift
   across releases.
-- CellMarker 2.0 (http://bio-bigdata.hrbmu.edu.cn/CellMarker/, downloaded
-  2026-03-16). The raw database is not redistributed; the derived subset of
-  experimentally-validated human marker entries used here is archived in the
-  code deposit as data/validation/cellmarker/cellmarker_human_filtered.csv,
-  and the filtering criteria are in Materials and Methods. It is an input to
-  the conserved-contribution gate reported in Results section 5 (Fig 5).
-- MSigDB, supplying the niche-adaptation gene sets and the housekeeping gene
-  set: https://www.gsea-msigdb.org/gsea/msigdb/
+- CellMarker, first release (Zhang et al., 2019;
+  http://xteam.xbio.top/CellMarker/, file Human_cell_markers.txt, downloaded
+  2026-03-16). The raw database is not redistributed. The subset used here,
+  the human entries whose marker source is experimental and which name a
+  gene (2,218 entries), is archived in the code deposit as
+  data/validation/cellmarker/cellmarker_human_filtered.csv, and the criteria
+  are in Materials and methods. It supplies the marker genes of the
+  comparison in Results section 5 and of two tests listed in S13 Table.
+- Human transcription-factor census: Human TFs v1.01 (Lambert et al., 2018;
+  http://humantfs.ccbr.utoronto.ca/download/v_1.01/, file
+  DatabaseExtract_v_1.01.csv). The code deposit records its checksum. It
+  supplies the census of the comparison in Results section 5.
+- Gene-set libraries. The niche-adaptation gene sets and their control sets
+  were taken from two Enrichr libraries, MSigDB_Hallmark_2020 and
+  Reactome_Pathways_2024 (https://maayanlab.cloud/Enrichr/), fetched by name
+  with gseapy; no release date of either library was recorded. The
+  housekeeping gene set is HOUNKPE_HOUSEKEEPING_GENES of MSigDB (collection
+  C2:CGP; https://www.gsea-msigdb.org/gsea/msigdb/); it is written into the
+  analysis code as a list of gene symbols, and no MSigDB release was
+  recorded.
 - STRING v12.0, protein-protein interaction network centrality:
   https://string-db.org/
 - DoRothEA (confidence levels A-C), transcription-factor network complexity:
@@ -93,11 +122,6 @@ Reference tables and databases supporting the reported analyses:
 - ENCODE H3K27ac ChIP-seq for six immune cell types, and Lara-Astiaso et al.
   (2014) mouse bigWig: https://www.encodeproject.org/ and GEO
   GSM1441277-GSM1441283.
-- ChEMBL and DrugBank, drug-target conservation (S1 Text, mechanistic null 10,
-  an exploratory and non-significant test). The database releases were not
-  recorded and the derived tables are not retained, so this input is not
-  reconstructible from the deposit; the reported statistic is available as
-  output/t3g/primary_correlation_results.json. See DATA_SOURCES.md.
 
 Analyses this paper does not report:
 The repository holds analyses and code beyond those reported here; SCOPE.md
@@ -106,7 +130,7 @@ analysis requires a manual data fetch, its inputs are documented in
 DATA_SOURCES.md: DILIrank v2 (FDA NCTR) with LINCS L1000 Phase I Level 2 (GEO
 GSE92742); and the Rhesus Immune-Cell Reference Atlas (RIRA), whose
 combination with Qu et al. used asymmetric cross-atlas preprocessing and was
-deprecated in favour of the single-source Qu design reported here.
+deprecated in favor of the single-source Qu design reported here.
 
 ================================================================
 SECTION 2 — CODE AVAILABILITY STATEMENT
@@ -130,7 +154,12 @@ SECTION 3 — DECLARATION OF INTERESTS
 
 Declaration of Interests
 
-The author declares no competing interests.
+I have read the journal's policy and the authors of this manuscript have the
+following competing interests: The author is employed by Foundation
+Medicine, Inc. This work is unrelated to that employment, was conducted on
+personal time using only publicly available data, and Foundation Medicine,
+Inc. had no role in study design, data collection and analysis, decision to
+publish, or preparation of the manuscript.
 
 ================================================================
 SECTION 4 — AUTHOR CONTRIBUTIONS (CRediT FORMAT)
@@ -195,12 +224,12 @@ SECTION 7 — ETHICS STATEMENT
 Ethics statement
 
 (This statement appears as a dedicated subsection of the Materials and
-Methods in the manuscript, at manuscript_combined.txt:136 under the heading
-at :134, and the same text was entered verbatim into the Editorial Manager
-ethics field at submission. It is reproduced below on a single unwrapped
-line, deliberately: that makes it byte-comparable against the manuscript
-line it came from, which is the only way this file can be shown to still
-agree with the submitted text. Do not re-wrap it.)
+methods in the manuscript, under the heading "Ethics statement", and the
+same text was entered verbatim into the Editorial Manager ethics field at
+submission. It is reproduced below on a single unwrapped line, deliberately:
+that makes it byte-comparable against the manuscript line it came from,
+which is the only way this file can be shown to still agree with the
+submitted text. Do not re-wrap it.)
 
 This study is a computational reanalysis of previously published, publicly available single-cell and single-nucleus RNA-sequencing datasets; no new human or animal data were generated. All datasets were obtained in de-identified form from public repositories, where they were deposited by the original studies under their own institutional ethical and animal-care approvals. Because only existing, publicly available, de-identified data were analyzed, no additional ethics approval was required.
 
@@ -210,3 +239,22 @@ Human Participants Research Checklist was required or attached. The datasets
 analysed are listed in Section 1; the human-derived ones are Tabula Sapiens,
 the Human and Mammalian Brain Atlas basal-ganglia atlas, CellHint, Andrews
 et al., and the pooled pan-Census human comparison set.)
+
+================================================================
+SECTION 8 — TITLE, SHORT TITLE AND ABSTRACT (as the revised manuscript has them)
+================================================================
+
+(Read by script from docs/submission/plosone/revision/text/manuscript_combined.txt. The submitted
+declarations file has no such section. Each field is on one unwrapped line.)
+
+Full title
+
+Conserved geometry of cell-type identity across mammals, and a limit on ranking cell types by Procrustes residual
+
+Short title
+
+Conserved cell-type geometry across mammals and the limits of Procrustes residual rankings
+
+Abstract (300 words)
+
+The relative positions of cell types in transcriptomic space (the geometry of cell-type identity) are widely assumed conserved across species, and comparative studies rank cell types by how far each has diverged. These are different claims, and they fare differently. We treat each type as a landmark (its mean expression across orthologous genes) and use Procrustes superimposition to separate the configuration of types from the orientation of each type's internal spread. In human and mouse, the configuration is conserved far beyond chance: cross-species disparity is 0.52 times the null median (1 = chance; p < 10⁻⁶). Much of that margin reflects coarse marker structure, though a smaller residual persists when labels are permuted only within marker-similarity groups. The conservation is carried disproportionately by the genes whose own expression is most conserved, themselves enriched for identity transcription factors. Within-type covariance orientation is also shared: matched types agree more closely than mismatched ones, before and after the centroid-optimal rotation and after adjusting for library size, detection rate and donor. After rotation it is absent at one dimension, and its leading axis is ribosomal in most types. The rotation compresses statistic and null together, so the agreement does not show that the two layers carry independent information. The decomposition replicates across three primate pairs from a harmonized basal-ganglia atlas (p < 10⁻⁴). Rankings of cell types by Procrustes residual behave differently: stable when cells are resampled, less so across donors, and not demonstrably correlated across four atlas pairs. The limit belongs to the measure. In a calibrated simulation of the pipeline, rank recovery peaks at ρ ≈ 0.45 and does not rise with more cells. Rankings by gene-standardized correlation, however, agree more closely (ρ = 0.63–0.93). A Procrustes-residual ranking from a single atlas pair is an atlas-specific observation, not a resolved biological ordering.
