@@ -1,0 +1,178 @@
+{
+  "n_draws": 50000,
+  "n_valid": 15940,
+  "obs_median_73TF": 0.9377038895859473,
+  "gate": {
+    "passed": true,
+    "expr": {
+      "n_draws": 50000,
+      "obs_median": 0.9377038895859473,
+      "null_median": 0.5399623588456712,
+      "null_mean": 0.5393071593475534,
+      "null_sd": 0.05341041371544724,
+      "exceedances": 0,
+      "p_empirical": 1.999960000799984e-05,
+      "z": 7.459158290009099,
+      "p_normal_approx": 4.35384733071318e-14
+    },
+    "joint": {
+      "n_draws": 50000,
+      "obs_median": 0.9377038895859473,
+      "null_median": 0.7606649937264742,
+      "null_mean": 0.7580652120451694,
+      "null_sd": 0.059738999734668126,
+      "exceedances": 0,
+      "p_empirical": 1.999960000799984e-05,
+      "z": 3.0070586775581516,
+      "p_normal_approx": 0.0013189441975034089
+    },
+    "deposited_expr_median": 0.5399623588456712,
+    "deposited_joint_median": 0.7611041405269762
+  },
+  "sets": {
+    "master_tf": 73,
+    "tf_census": 1217,
+    "master_in_census": 70,
+    "symbol_join_would_find": 1212,
+    "cellmarker_in_space": 256,
+    "marker_nontf": 232,
+    "lambert_rows": 2765,
+    "lambert_is_tf_yes": 1639
+  },
+  "bins": {
+    "73 master TFs": {
+      "expr": {
+        "n_bins": 19,
+        "max_ratio": 0.010037641154328732,
+        "median_ratio": 0.005018820577164366,
+        "n_gt_half": 0,
+        "n_exhausted": 0,
+        "min_avail": 797
+      },
+      "joint": {
+        "n_bins": 29,
+        "max_ratio": 0.06666666666666667,
+        "median_ratio": 0.0136986301369863,
+        "n_gt_half": 0,
+        "n_exhausted": 0,
+        "min_avail": 30
+      }
+    },
+    "TF census": {
+      "expr": {
+        "n_bins": 20,
+        "max_ratio": 0.11417816813048934,
+        "median_ratio": 0.07402760351317442,
+        "n_gt_half": 0,
+        "n_exhausted": 0,
+        "min_avail": 797
+      },
+      "joint": {
+        "n_bins": 86,
+        "max_ratio": 0.5,
+        "median_ratio": 0.07070344544708777,
+        "n_gt_half": 0,
+        "n_exhausted": 0,
+        "min_avail": 4
+      }
+    },
+    "non-TF markers": {
+      "expr": {
+        "n_bins": 20,
+        "max_ratio": 0.02132998745294856,
+        "median_ratio": 0.013801756587202008,
+        "n_gt_half": 0,
+        "n_exhausted": 0,
+        "min_avail": 797
+      },
+      "joint": {
+        "n_bins": 66,
+        "max_ratio": 0.2,
+        "median_ratio": 0.016226514255682563,
+        "n_gt_half": 0,
+        "n_exhausted": 0,
+        "min_avail": 9
+      }
+    }
+  },
+  "results": {
+    "73 master TFs": {
+      "n_genes": 73,
+      "obs_median": 0.9377038895859473,
+      "expr": {
+        "n_draws": 50000,
+        "obs_median": 0.9377038895859473,
+        "null_median": 0.5399623588456712,
+        "null_mean": 0.5393071593475534,
+        "null_sd": 0.05341041371544724,
+        "exceedances": 0,
+        "p_empirical": 1.999960000799984e-05,
+        "z": 7.459158290009099,
+        "p_normal_approx": 4.35384733071318e-14
+      },
+      "joint": {
+        "n_draws": 50000,
+        "obs_median": 0.9377038895859473,
+        "null_median": 0.7606649937264742,
+        "null_mean": 0.7580652120451694,
+        "null_sd": 0.059738999734668126,
+        "exceedances": 0,
+        "p_empirical": 1.999960000799984e-05,
+        "z": 3.0070586775581516,
+        "p_normal_approx": 0.0013189441975034089
+      }
+    },
+    "full TF census (Lambert v_1.01)": {
+      "n_genes": 1217,
+      "obs_median": 0.5323713927227102,
+      "expr": {
+        "n_draws": 50000,
+        "obs_median": 0.5323713927227102,
+        "null_median": 0.5404642409033877,
+        "null_mean": 0.5395223776662484,
+        "null_sd": 0.053276087094787726,
+        "exceedances": 27992,
+        "p_empirical": 0.5598488030239395,
+        "z": -0.13422504041663924,
+        "p_normal_approx": 0.5533876871565049
+      },
+      "joint": {
+        "n_draws": 50000,
+        "obs_median": 0.5323713927227102,
+        "null_median": 0.760288582183187,
+        "null_mean": 0.7575828243412798,
+        "null_sd": 0.05941778169293754,
+        "exceedances": 49928,
+        "p_empirical": 0.998560028799424,
+        "z": -3.7903035960250007,
+        "p_normal_approx": 0.9999247683668997
+      }
+    },
+    "marker-matched non-TF background": {
+      "n_genes": 232,
+      "obs_median": 0.7433500627352572,
+      "expr": {
+        "n_draws": 50000,
+        "obs_median": 0.7433500627352572,
+        "null_median": 0.5397114178168131,
+        "null_mean": 0.5395703375156838,
+        "null_sd": 0.053465885408293314,
+        "exceedances": 2,
+        "p_empirical": 5.999880002399952e-05,
+        "z": 3.8113971865125835,
+        "p_normal_approx": 6.909176419410012e-05
+      },
+      "joint": {
+        "n_draws": 50000,
+        "obs_median": 0.7433500627352572,
+        "null_median": 0.760288582183187,
+        "null_mean": 0.7577526047678795,
+        "null_sd": 0.05917785206261883,
+        "exceedances": 31430,
+        "p_empirical": 0.628607427851443,
+        "z": -0.24337723541203168,
+        "p_normal_approx": 0.5961434113874822
+      }
+    }
+  }
+}
