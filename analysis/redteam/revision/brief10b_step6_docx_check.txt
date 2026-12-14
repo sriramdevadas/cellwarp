@@ -1,0 +1,32 @@
+Brief 10B, Step 6.4: the clean DOCX against the review DOCX that the author signed off
+
+canonical manuscript: docs/submission/plosone/manuscript_combined.txt, md5 ee8684e72ff9a921ac9267548789e913
+    the md5 that reproduce/MANUSCRIPT_MD5 pins for it: ee8684e72ff9a921ac9267548789e913: yes
+    the bytes of docs/submission/plosone/revision/text/manuscript_combined.txt, which the builder reads: yes
+review DOCX: docs/submission/plosone/revision/review/CellWarp_PLOSONE_manuscript_revised.docx, 79,566 bytes, md5 46d70bb704051d70058cacf77c20aae7
+    the md5 that the brief gives, 46d70bb704051d70058cacf77c20aae7: yes
+clean DOCX: docs/submission/plosone/upload/CellWarp_PLOSONE_manuscript.docx (not tracked; its md5 as a file changes with every build and is not written here)
+
+parts: 17 in the review DOCX, 17 in the clean DOCX; the same names in the same order: yes
+part | bytes, review | bytes, clean | md5, review | md5, clean | equal
+[Content_Types].xml | 1814 | 1814 | 2656e2fba602d16c673391c9b1b4525c | 2656e2fba602d16c673391c9b1b4525c | yes
+_rels/.rels | 589 | 589 | 9b5e6912d89e18d74c0ec83956eab396 | 9b5e6912d89e18d74c0ec83956eab396 | yes
+docProps/core.xml | 721 | 721 | ac95d23155d76de631c0893342bf48bb | ac95d23155d76de631c0893342bf48bb | yes
+docProps/app.xml | 1132 | 1132 | 21013601e7ca223b0830364191f5b3d1 | 21013601e7ca223b0830364191f5b3d1 | yes
+word/document.xml | 154309 | 154309 | 063d25589c7d1c1aed55210ebe310c69 | 063d25589c7d1c1aed55210ebe310c69 | yes
+word/_rels/document.xml.rels | 1355 | 1355 | 8b5ccc5246a95370a267448a97a41822 | 8b5ccc5246a95370a267448a97a41822 | yes
+word/styles.xml | 349556 | 349556 | a18b628c7a0884f58db69a59f5948de7 | a18b628c7a0884f58db69a59f5948de7 | yes
+word/stylesWithEffects.xml | 438131 | 438131 | b9995733b7a37f0e1a5216336831f6ed | b9995733b7a37f0e1a5216336831f6ed | yes
+word/settings.xml | 2535 | 2535 | 6658a12fe1c08347fa66c7bebb27ab79 | 6658a12fe1c08347fa66c7bebb27ab79 | yes
+word/webSettings.xml | 438 | 438 | c142b74d05461791937abd2b03ebabd7 | c142b74d05461791937abd2b03ebabd7 | yes
+word/fontTable.xml | 2811 | 2811 | db0e047c2dabd069b2c06fe0ebcbac49 | db0e047c2dabd069b2c06fe0ebcbac49 | yes
+word/theme/theme1.xml | 10939 | 10939 | 0c862203d983c0ebfa49d98ca8ad4440 | 0c862203d983c0ebfa49d98ca8ad4440 | yes
+customXml/item1.xml | 262 | 262 | 7a6d204755ed95b600feb13cdc2019f0 | 7a6d204755ed95b600feb13cdc2019f0 | yes
+customXml/_rels/item1.xml.rels | 295 | 295 | b0268a759896dbad12b02406fd34edbf | b0268a759896dbad12b02406fd34edbf | yes
+customXml/itemProps1.xml | 354 | 354 | e2c3e8bff1739c2241c2e1735b53aff0 | e2c3e8bff1739c2241c2e1735b53aff0 | yes
+word/numbering.xml | 5513 | 5513 | 2de46202629cbc170c7a34a6eaff12ac | 2de46202629cbc170c7a34a6eaff12ac | yes
+word/footer1.xml | 1468 | 1468 | bbb07c27a42021116d9eb59f0507dd9f | bbb07c27a42021116d9eb59f0507dd9f | yes
+
+parts equal: 17 of 17
+word/document.xml: 154,309 bytes and md5 063d25589c7d1c1aed55210ebe310c69 in the review DOCX (the brief gives 063d25589c7d1c1aed55210ebe310c69 and 154,309 bytes: yes); 154,309 bytes and md5 063d25589c7d1c1aed55210ebe310c69 in the clean DOCX
+the document part of the clean DOCX is that of the review DOCX: EQUAL

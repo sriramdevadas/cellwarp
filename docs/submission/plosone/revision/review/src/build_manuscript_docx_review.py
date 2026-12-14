@@ -4,8 +4,8 @@ Build the REVIEW COPY of the revised PLOS ONE manuscript as a DOCX (engineer bri
 
 COPY. Source: docs/submission/plosone/build_manuscript_docx.py, copied at commit c355b35 of the branch
 plosone-revision (blob c376cec; the same file as at 2eaa517, the tip before brief 10A). The source file,
-the submitted text it builds and the md5 pin of that text are not changed. Nothing built here is canonical,
-and the DOCX it writes is not the file for upload.
+the submitted text it builds and the md5 pin of that text were not changed by brief 10A. Since the promotion
+(brief 10B) the file at that path runs this builder with --output; that DOCX is the file for upload.
 
 Every change made in this copy:
 

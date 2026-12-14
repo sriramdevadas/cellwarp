@@ -203,6 +203,11 @@ suggested_reviewers*.txt
 # A DOCX carries creation timestamps, so it cannot be pinned to a stable hash.
 docs/submission/plosone/*.docx
 
+# PLOS ONE upload folder (revision, brief 10B): the files for upload under the journal's
+# names, the two DOCX among them. Built files and byte copies, written on demand by the
+# scripts of docs/submission/plosone/; the folder is not tracked.
+docs/submission/plosone/upload/
+
 # Internal-review PDF: a build artifact of
 # docs/submission/plosone/build_review_pdf.py, regenerated on demand. It is a
 # third rendering of manuscript_combined.txt plus the five figure PDFs, all of
