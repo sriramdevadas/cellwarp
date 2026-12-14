@@ -1,5 +1,5 @@
 {
-  "table": "docs/supplementary_materials/table_S14_layer2_dimension.csv",
+  "table": "docs/submission/plosone/revision/tables/S14_Table.csv",
   "note": "read back from the written CSV; validate.py cannot read a .csv directly",
   "n_rows": 18,
   "columns": [
@@ -18,34 +18,34 @@
     "p_post"
   ],
   "retained_dimension": {
-    "Human-Macaque|W0_unscaled": 37,
-    "Human-Macaque|W2_schemeB": 48,
-    "Human-Marmoset|W0_unscaled": 40,
-    "Human-Marmoset|W2_schemeB": 49,
-    "Macaque-Marmoset|W0_unscaled": 39,
-    "Macaque-Marmoset|W2_schemeB": 47
+    "Human-Macaque|W0_unscaled": 46,
+    "Human-Macaque|W2_schemeB": 49,
+    "Human-Marmoset|W0_unscaled": 49,
+    "Human-Marmoset|W2_schemeB": 51,
+    "Macaque-Marmoset|W0_unscaled": 48,
+    "Macaque-Marmoset|W2_schemeB": 49
   },
   "chance_level": {
-    "Human-Macaque|W0_unscaled|k1": 0.027,
-    "Human-Macaque|W0_unscaled|k3": 0.0811,
-    "Human-Macaque|W0_unscaled|k5": 0.1351,
-    "Human-Macaque|W2_schemeB|k1": 0.0208,
-    "Human-Macaque|W2_schemeB|k3": 0.0625,
-    "Human-Macaque|W2_schemeB|k5": 0.1042,
-    "Human-Marmoset|W0_unscaled|k1": 0.025,
-    "Human-Marmoset|W0_unscaled|k3": 0.075,
-    "Human-Marmoset|W0_unscaled|k5": 0.125,
-    "Human-Marmoset|W2_schemeB|k1": 0.0204,
-    "Human-Marmoset|W2_schemeB|k3": 0.0612,
-    "Human-Marmoset|W2_schemeB|k5": 0.102,
-    "Macaque-Marmoset|W0_unscaled|k1": 0.0256,
-    "Macaque-Marmoset|W0_unscaled|k3": 0.0769,
-    "Macaque-Marmoset|W0_unscaled|k5": 0.1282,
-    "Macaque-Marmoset|W2_schemeB|k1": 0.0213,
-    "Macaque-Marmoset|W2_schemeB|k3": 0.0638,
-    "Macaque-Marmoset|W2_schemeB|k5": 0.1064
+    "Human-Macaque|W0_unscaled|k1": 0.0217,
+    "Human-Macaque|W0_unscaled|k3": 0.0652,
+    "Human-Macaque|W0_unscaled|k5": 0.1087,
+    "Human-Macaque|W2_schemeB|k1": 0.0204,
+    "Human-Macaque|W2_schemeB|k3": 0.0612,
+    "Human-Macaque|W2_schemeB|k5": 0.102,
+    "Human-Marmoset|W0_unscaled|k1": 0.0204,
+    "Human-Marmoset|W0_unscaled|k3": 0.0612,
+    "Human-Marmoset|W0_unscaled|k5": 0.102,
+    "Human-Marmoset|W2_schemeB|k1": 0.0196,
+    "Human-Marmoset|W2_schemeB|k3": 0.0588,
+    "Human-Marmoset|W2_schemeB|k5": 0.098,
+    "Macaque-Marmoset|W0_unscaled|k1": 0.0208,
+    "Macaque-Marmoset|W0_unscaled|k3": 0.0625,
+    "Macaque-Marmoset|W0_unscaled|k5": 0.1042,
+    "Macaque-Marmoset|W2_schemeB|k1": 0.0204,
+    "Macaque-Marmoset|W2_schemeB|k3": 0.0612,
+    "Macaque-Marmoset|W2_schemeB|k5": 0.102
   },
-  "min_margin_pre": 0.04468713154640336,
-  "min_margin_post": 0.013654315206525047,
+  "min_margin_pre": 0.17909359848151507,
+  "min_margin_post": 0.08910490654292133,
   "n_rows_k1": 6
 }

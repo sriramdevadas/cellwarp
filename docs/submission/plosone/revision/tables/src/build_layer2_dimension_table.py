@@ -12,8 +12,13 @@ branch plosone-revision (blob 7874b13; the file was last changed in 515c314, 202
      analysis/redteam/revision/rv6_bg_quoted_numbers.json, field s14_rows.recovered_counts: one stored row for
      each pair, weighting, k and rotation arm (36 rows), computed on the recovered counts.
   2. Output. tables/S14_Table.csv in place of docs/supplementary_materials/table_S14_layer2_dimension.csv.
-  3. The summary file table_S14_summary.json is not written. The source writes it beside itself, where
-     reproduce/validate.py reads it; that file belongs to the submitted table and stays as it is.
+  3. The summary. Until brief 10B this copy wrote none: the source writes table_S14_summary.json beside itself,
+     where reproduce/validate.py reads it, and that file belonged to the submitted table. Since brief 10B
+     (Step 4.6) this copy writes tables/S14_Table_summary.json beside the table, in the form of the source's
+     summary (the same keys, built by reading the written CSV back), and the promotion
+     (docs/submission/plosone/promotion_map.csv) copies it over
+     analysis/layer2_dimension_table/table_S14_summary.json, so that the checks of gate 1 on S14 Table read a
+     file that the build of the revised table wrote.
   4. chance_level_k_over_p is the stored chance_k_over_p rounded to four decimals (the source computed
      round(k / p, 4) from the retained dimension; the stored value is k / p unrounded). margin_pre and
      margin_post are the stored margins (the source computed S minus the null mean); each is checked against
@@ -24,15 +29,27 @@ branch plosone-revision (blob 7874b13; the file was last changed in 515c314, 202
   6. The reproduce-before-writing loop of the source compared each row with the vendored file it had just been
      read from. Here the written CSV is read back and every cell is compared with the stored row.
   7. Every value written is recorded in tables/table_values.json with its file and field.
+  8. Where the submitted table is read from (brief 10B, Step 4.6). The gate of change 5 and the count of changed
+     cells need the table as submitted. Until the promotion of brief 10B that was the canonical file,
+     docs/supplementary_materials/table_S14_layer2_dimension.csv, and it is still the default. The promotion
+     wrote the revised table over that file, so after it the submitted table has to be given with
+     --submitted PATH: it is the canonical file at commit 62ab6f2, the last before the promotion (md5
+     a7b2c5ba50293f6a6863f1bd1deda394, the "md5 of the canonical file before" of promotion_record.csv). The
+     md5 of the file used is printed. Without the argument, in a promoted clone, the gate fails and nothing is
+     written.
 
 Unchanged from the source: the eighteen rows (three pairs x two weightings x k in {1, 3, 5}) in the same order,
 the thirteen columns with the same names in the same order, and the way a row is written.
 
 Usage (clone root):  .venv/bin/python -I -B docs/submission/plosone/revision/tables/src/build_layer2_dimension_table.py
+                     [--submitted PATH]
 """
 from __future__ import annotations
 
+import argparse
 import csv
+import hashlib
+import json
 import sys
 
 sys.dont_write_bytecode = True
@@ -44,6 +61,7 @@ from common import SUPP, TABLES, Values, jget, rel
 RV6 = "analysis/redteam/revision/rv6_bg_quoted_numbers.json"
 SUBMITTED = SUPP / "table_S14_layer2_dimension.csv"
 OUT = TABLES / "S14_Table.csv"
+SUMMARY = TABLES / "S14_Table_summary.json"
 
 PAIRS = ("Human_Macaque", "Human_Marmoset", "Macaque_Marmoset")
 SCHEMES = ("W0_unscaled", "W2_schemeB")
@@ -117,7 +135,16 @@ def write_csv(path, rows):
 
 
 def main() -> None:
-    with SUBMITTED.open(newline="") as fh:
+    parser = argparse.ArgumentParser(description="S14 Table of the review copy and its summary.")
+    parser.add_argument("--submitted", default=None, metavar="PATH",
+                        help="the table as submitted (change 8); default: the canonical file, which holds the "
+                             "submitted table only until the promotion of brief 10B")
+    args = parser.parse_args()
+    submitted_path = Path(args.submitted) if args.submitted else SUBMITTED
+    submitted_md5 = hashlib.md5(submitted_path.read_bytes()).hexdigest()
+    print(f"the submitted table is read from {'the path given with --submitted' if args.submitted else rel(SUBMITTED)}"
+          f" (md5 {submitted_md5})")
+    with submitted_path.open(newline="") as fh:
         submitted = list(csv.DictReader(fh))
     if list(submitted[0]) != COLUMNS or len(submitted) != 18:
         raise SystemExit("the submitted table does not have the eighteen rows and thirteen columns expected")
@@ -128,7 +155,9 @@ def main() -> None:
     differing = [(i + 2, c) for i, (a, b) in enumerate(zip(gate, submitted)) for c in COLUMNS if a[c] != b[c]]
     if differing:
         raise SystemExit(f"gate failed: {len(differing)} cells of the as-distributed rows differ from the "
-                         f"submitted table, first {differing[:5]}; nothing written")
+                         f"submitted table, first {differing[:5]}; nothing written"
+                         + ("" if args.submitted else " (after the promotion of brief 10B the canonical file "
+                            "holds the revised table: give the submitted one with --submitted, change 8)"))
     print(f"gate: the as-distributed rows of {RV6} give the submitted table, "
           f"{len(gate) * len(COLUMNS)} cells of {len(gate) * len(COLUMNS)} equal as written")
 
@@ -153,6 +182,23 @@ def main() -> None:
     n_changed = sum(1 for b, s in zip(back, submitted) for c in COLUMNS if b[c] != s[c])
     n_values, _ = values.save()
 
+    # The summary for gate 1 (change 3), in the form of the source's summary: built from the CSV as read back,
+    # so that what reproduce/validate.py checks is the file on disk.
+    summary = {
+        "table": rel(OUT),
+        "note": "read back from the written CSV; validate.py cannot read a .csv directly",
+        "n_rows": len(back),
+        "columns": COLUMNS,
+        "retained_dimension": {f"{r['pair']}|{r['weighting']}": int(r["retained_dimension_p"])
+                               for r in back},
+        "chance_level": {f"{r['pair']}|{r['weighting']}|k{r['k']}":
+                         float(r["chance_level_k_over_p"]) for r in back},
+        "min_margin_pre": min(float(r["margin_pre"]) for r in back),
+        "min_margin_post": min(float(r["margin_post"]) for r in back),
+        "n_rows_k1": sum(1 for r in back if r["k"] == "1"),
+    }
+    SUMMARY.write_text(json.dumps(summary, indent=2) + "\n")
+
     print(f"read back: {compared} cells equal to the stored rows; {n_values} values recorded "
           f"(the three key columns of each row are not values)")
     print(f"cells that differ from the submitted table: {n_changed} of {len(back) * len(COLUMNS)}")
@@ -163,6 +209,8 @@ def main() -> None:
               f"{r['chance_level_k_over_p']:>8.4f}{r['S_pre']:>9.4f}{r['S_post']:>9.4f}"
               f"{r['margin_pre']:>12.6f}{r['margin_post']:>13.6f}{r['p_post']:>11.3g}")
     print(f"wrote {rel(OUT)}")
+    print(f"wrote {rel(SUMMARY)} (n_rows {summary['n_rows']}, smallest margin after rotation "
+          f"{summary['min_margin_post']!r})")
 
 
 if __name__ == "__main__":

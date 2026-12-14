@@ -100,33 +100,43 @@ CHECKS = [
     },
 
     # ── CellMarker (validation tooling; old Fig S6, cut) ──
+    # Since the promotion of the revised paper (brief 10B) the three checks read the two
+    # tests as S13 Table reports them (rows T34 and T35), from
+    # analysis/redteam/revision/rv25_marker_split_t34_t35.json, where the marker list is
+    # split into its gene symbols; the file of the rerun holds the submitted values.
     {
         "name": "CellMarker enrichment fold",
-        "file": "output/validation/cellmarker_35type_rerun/cellmarker_35type_results.json",
-        "key": "global_enrichment.enrichment",
-        "expected": 4.49,
+        "file": "analysis/redteam/revision/rv25_marker_split_t34_t35.json",
+        "key": "before_and_after_the_split.T34.split_on.fold",
+        "expected": 4.164,
         "tolerance": 0.1,
-        "paper_ref": "not in current paper (CellMarker validation tooling; old Fig S6, cut)",
+        "paper_ref": "S13 Table T34 (fold 4.164, with the marker list split into its gene "
+                     "symbols); CellMarker validation tooling, old Fig S6, cut",
     },
     {
         "name": "CellMarker enrichment p-value",
-        "file": "output/validation/cellmarker_35type_rerun/cellmarker_35type_results.json",
-        "key": "global_enrichment.p_value",
-        # Tightened to a two-sided range that catches order-of-magnitude
-        # drift in either direction. Pipeline value is ~2.10e-13.
-        "expected_in_range": [1e-14, 1e-12],
-        "paper_ref": "not in current paper (CellMarker validation tooling; old Fig S6, cut)",
+        "file": "analysis/redteam/revision/rv25_marker_split_t34_t35.json",
+        "key": "before_and_after_the_split.T34.split_on.p",
+        # The range is the value that S13 Table prints for the revised test, 8.89235e-27,
+        # at its last digit: the value of the file has to round to it. The submitted check
+        # was a range of two orders of magnitude around 2.10e-13.
+        "expected_in_range": [8.892345e-27, 8.892355e-27],
+        "paper_ref": "S13 Table T34 (raw p 8.89235e-27, with the marker list split into "
+                     "its gene symbols); CellMarker validation tooling, old Fig S6, cut",
     },
     {
         "name": "CellMarker expression-matched p-value",
-        "file": "output/validation/cellmarker_35type_rerun/cellmarker_35type_results.json",
-        "key": "expression_matched.p_value",
-        # Pipeline value is ~1.15e-12 (V2 selection).
-        "expected_in_range": [1e-13, 1e-11],
-        "paper_ref": "not in current paper (CellMarker validation tooling; old Fig S6, cut)",
+        "file": "analysis/redteam/revision/rv25_marker_split_t34_t35.json",
+        "key": "before_and_after_the_split.T35.split_on.p",
+        # The range is the value that S13 Table prints for the revised test, 6.98328e-26,
+        # at its last digit. The submitted check was a range around 1.15e-12 (V2 selection).
+        "expected_in_range": [6.983275e-26, 6.983285e-26],
+        "paper_ref": "S13 Table T35 (raw p 6.98328e-26 against the expression-matched "
+                     "background, with the marker list split into its gene symbols); "
+                     "CellMarker validation tooling, old Fig S6, cut",
     },
 
-    # ── Mechanistic null tests — housekeeping (Methods §Mechanistic null tests, row 1) ──
+    # ── Mechanistic null tests — housekeeping (S1 Text §8, null 1) ──
     {
         "name": "Housekeeping ratio vs residual Spearman rho (human)",
         "file": "output/phase2/mechanistic/housekeeping/hk_ratio_results.json",
@@ -147,13 +157,14 @@ CHECKS = [
         "paper_ref": "S2 Fig A-B",
     },
 
-    # ── L1000 random baseline (validation tooling; old Fig 7A, cut) ──
+    # ── L1000 random baseline (validation tooling; S13 Table T38 and T39) ──
     {
         "name": "L1000 random baseline empirical p-value",
         "file": "output/figures/l1000_random_baseline_results.json",
         "key": "primary.empirical_p_value",
         "expected_below": 0.05,
-        "paper_ref": "not in current paper (L1000 validation tooling; old Fig 7A, cut)",
+        "paper_ref": "S13 Table T39 (L1000 validation tooling; no figure of the paper "
+                     "shows it)",
     },
     {
         "name": "L1000 observed rho",
@@ -161,7 +172,8 @@ CHECKS = [
         "key": "primary.observed_l1000_rho",
         "expected": 0.852,
         "tolerance": 0.02,
-        "paper_ref": "not in current paper (L1000 validation tooling; old Fig 7A, cut)",
+        "paper_ref": "S13 Table T38 (L1000 validation tooling; no figure of the paper "
+                     "shows it)",
     },
 
     # ── Ellipsoid alignment (two-layer covariance; Results section 2, Figure 2) ──
@@ -422,9 +434,9 @@ CHECKS = [
         "name": "BG Human-Macaque: identity-marker driver count (W2)",
         "file": "docs/submission/plosone/figures/bg_results/layer2_results_Human_Macaque.json",
         "key": "W2_schemeB.rank1_class_counts.canonical identity marker",
-        "expected": 18,
+        "expected": 11,
         "tolerance": 0,
-        "paper_ref": "Results section 2, Figure 2C (18/55)",
+        "paper_ref": "Results section 2, Figure 2C (11/55)",
     },
     {
         "name": "BG Human-Macaque: n_types",
@@ -432,21 +444,22 @@ CHECKS = [
         "key": "n_types",
         "expected": 55,
         "tolerance": 0,
-        "paper_ref": "Results section 2, Figure 2C (18/55)",
+        "paper_ref": "Results section 2, Figure 2C (11/55)",
     },
     # ── The Macaca-restricted arms of the same replication (Methods; S1 Text) ──
     # The macaque arm pools two Macaca species at genus level. Restricting it to the
     # six M. mulatta donors and recomputing raises these fractions; both are stated in
-    # Methods and S1 Text, so both are gated as the pooled ones are, numerator and
-    # denominator. The producers and the full outputs live in the basal-ganglia record;
+    # S1 Text (the revised Methods names the restricted run and points there), so both
+    # are gated as the pooled ones are, numerator and denominator. The producers and
+    # the full outputs live in the basal-ganglia record;
     # these two results files are vendored here exactly as the pooled three are.
     {
         "name": "BG Human-Macaque (M. mulatta restricted): identity-marker driver count (W2)",
         "file": "docs/submission/plosone/figures/bg_results/layer2_results_Human_Macaque_mulatta.json",
         "key": "W2_schemeB.rank1_class_counts.canonical identity marker",
-        "expected": 25,
+        "expected": 24,
         "tolerance": 0,
-        "paper_ref": "Methods and S1 Text (25 of 54)",
+        "paper_ref": "S1 Text (24 of 54)",
     },
     {
         "name": "BG Human-Macaque (M. mulatta restricted): n_types",
@@ -454,17 +467,17 @@ CHECKS = [
         "key": "n_types",
         "expected": 54,
         "tolerance": 0,
-        "paper_ref": "Methods and S1 Text (25 of 54; one sparsely sampled type falls "
-                     "below the 100-cell inclusion threshold under restriction, so the "
-                     "denominator is 54 against the pooled 55)",
+        "paper_ref": "S1 Text (24 of 54; one sparsely sampled type falls below the "
+                     "100-cell inclusion threshold under restriction, so the denominator "
+                     "is 54 against the pooled 55)",
     },
     {
         "name": "BG Macaque-Marmoset (M. mulatta restricted): identity-marker driver count (W2)",
         "file": "docs/submission/plosone/figures/bg_results/layer2_results_Macaque_Marmoset_mulatta.json",
         "key": "W2_schemeB.rank1_class_counts.canonical identity marker",
-        "expected": 8,
+        "expected": 10,
         "tolerance": 0,
-        "paper_ref": "Methods and S1 Text (8 of 51)",
+        "paper_ref": "S1 Text (10 of 51)",
     },
     {
         "name": "BG Macaque-Marmoset (M. mulatta restricted): n_types",
@@ -472,8 +485,7 @@ CHECKS = [
         "key": "n_types",
         "expected": 51,
         "tolerance": 0,
-        "paper_ref": "Methods and S1 Text (8 of 51; same threshold effect, 51 against "
-                     "the pooled 52)",
+        "paper_ref": "S1 Text (10 of 51; same threshold effect, 51 against the pooled 52)",
     },
 
     {
@@ -494,9 +506,9 @@ CHECKS = [
         "name": "BG Human-Marmoset: identity-marker driver count (W2)",
         "file": "docs/submission/plosone/figures/bg_results/layer2_results_Human_Marmoset.json",
         "key": "W2_schemeB.rank1_class_counts.canonical identity marker",
-        "expected": 7,
+        "expected": 9,
         "tolerance": 0,
-        "paper_ref": "Results section 2, Figure 2C (7/52)",
+        "paper_ref": "Results section 2, Figure 2C (9/52)",
     },
     {
         "name": "BG Human-Marmoset: n_types",
@@ -504,7 +516,7 @@ CHECKS = [
         "key": "n_types",
         "expected": 52,
         "tolerance": 0,
-        "paper_ref": "Results section 2, Figure 2C (7/52)",
+        "paper_ref": "Results section 2, Figure 2C (9/52)",
     },
     {
         "name": "BG Macaque-Marmoset: post-rotation compression (k=5, W2)",
@@ -524,9 +536,9 @@ CHECKS = [
         "name": "BG Macaque-Marmoset: identity-marker driver count (W2)",
         "file": "docs/submission/plosone/figures/bg_results/layer2_results_Macaque_Marmoset.json",
         "key": "W2_schemeB.rank1_class_counts.canonical identity marker",
-        "expected": 5,
+        "expected": 8,
         "tolerance": 0,
-        "paper_ref": "Results section 2, Figure 2C (5/52)",
+        "paper_ref": "Results section 2, Figure 2C (8/52)",
     },
     {
         "name": "BG Macaque-Marmoset: n_types",
@@ -534,7 +546,7 @@ CHECKS = [
         "key": "n_types",
         "expected": 52,
         "tolerance": 0,
-        "paper_ref": "Results section 2, Figure 2C (5/52)",
+        "paper_ref": "Results section 2, Figure 2C (8/52)",
     },
 
     # ── Simulation study: rank-recovery ceiling (Fig 4C, Methods) ──
@@ -571,7 +583,7 @@ CHECKS = [
         "key": "sweep.3.recovery.1.median_rho",
         "expected": 0.4494,
         "tolerance": 0.001,
-        "paper_ref": "Results section 8 and Methods, Simulation study: rank-recovery "
+        "paper_ref": "Results section 4 and Methods, Simulation study: rank-recovery "
                      "ceiling at the calibrated signal (deposited spread, sigma = 1.0)",
     },
     {
@@ -580,8 +592,9 @@ CHECKS = [
         "key": "sweep.2.recovery.1.median_rho",
         "expected": 0.4955,
         "tolerance": 0.001,
-        "paper_ref": "Results section 8 and Methods, Simulation study: upper endpoint of the "
-                     "planted-spread ceiling range (lower endpoint is the calibrated-signal check above)",
+        "paper_ref": "Results section 4 and Methods, Simulation study: upper endpoint of "
+                     "the planted-spread ceiling range (lower endpoint is the "
+                     "calibrated-signal check above)",
     },
     {
         "name": "Simulation sweep: zero-spread negative control near zero",
@@ -597,14 +610,20 @@ CHECKS = [
     # landmarks. Both reduced sets clear the permutation floor. n_types is gated
     # beside each ratio because obs/null is not comparable across landmark counts,
     # so the ratio alone would gate half a claim.
+    #
+    # Since the promotion of the revised paper (brief 10B) the two ratios are read from
+    # analysis/redteam/revision/rv21_nested_labels_ratio.json, which holds them as ratios
+    # to the null median, as the revised paper prints them (S13 Table T80 and T81). The
+    # file of the sensitivity run holds the ratios to the mean of the null, which the
+    # submitted text printed; the other six checks still read it.
     {
         "name": "Parent-child variant A (drop parents): obs/null at 30 types",
-        "file": "analysis/sensitivity/parent_child/results.json",
-        "key": "variant_A_drop_parents.obs_null_ratio",
-        "expected": 0.5210,
+        "file": "analysis/redteam/revision/rv21_nested_labels_ratio.json",
+        "key": "runs.T80.obs_over_null_median",
+        "expected": 0.520098,
         "tolerance": 0.001,
-        "paper_ref": "S1 Text §2 (obs/null = 0.521 on the remaining 30 types); "
-                     "Results §1 (0.52 at 30 types)",
+        "paper_ref": "S1 Text §2 (obs/null = 0.520 on the remaining 30 types); Results §1 "
+                     "(0.52 at 30 types); S13 Table T80",
     },
     {
         "name": "Parent-child variant A: landmark count",
@@ -632,11 +651,12 @@ CHECKS = [
     },
     {
         "name": "Parent-child variant B (drop children): obs/null at 26 types",
-        "file": "analysis/sensitivity/parent_child/results.json",
-        "key": "variant_B_drop_children.obs_null_ratio",
-        "expected": 0.5441,
+        "file": "analysis/redteam/revision/rv21_nested_labels_ratio.json",
+        "key": "runs.T81.obs_over_null_median",
+        "expected": 0.543062,
         "tolerance": 0.001,
-        "paper_ref": "S1 Text §2 (obs/null = 0.544 on 26 types); Results §1 (0.54 at 26)",
+        "paper_ref": "S1 Text §2 (obs/null = 0.543 on 26 types); Results §1 (0.54 at 26); "
+                     "S13 Table T81",
     },
     {
         "name": "Parent-child variant B: landmark count",
@@ -935,8 +955,8 @@ CHECKS = [
         "key": "stratified_null.obs_null_ratio",
         "expected": 0.6683,
         "tolerance": 0.001,
-        "paper_ref": "Results §1 and Methods (obs/null 0.668); Fig 1C caption (0.67); "
-                     "S1 Text §2; Table 1 T02",
+        "paper_ref": "Results §1 and Methods (obs/null 0.668); Fig 1C caption (0.67); S1 "
+                     "Text §2; S13 Table T02",
     },
     {
         "name": "Lineage-stratified null: permutation p at the floor",
@@ -975,18 +995,23 @@ CHECKS = [
                      "0.5222043484, 2.6e-8 away, and must NOT be used for the 35-type value",
     },
 
-    # ── Mouse-lemur replication (Results §1, Fig 1D; Table 1 T13) ──
+    # ── Mouse-lemur replication (Results §1, Fig 1D; S13 Table T13) ──
     # Fig 1D is drawn by docs/submission/plosone/figures/build_main_figures.py,
     # which reads only null_distribution.npy from this directory and states the
     # rest as text. These four checks put the stated values under Gate 1 so the
     # panel can read them instead.
+    #
+    # Since the promotion of the revised paper (brief 10B) the ratio is read from the
+    # rebuild of the comparison, analysis/redteam/revision/rv11_mouse_lemur_rebuild.json,
+    # which holds the value that the revised paper prints. The other three checks are
+    # as they were and read the file of the submitted run.
     {
         "name": "Mouse lemur: obs/null",
-        "file": "analysis/mouse_lemur/procrustes_results.json",
-        "key": "permutation_test.obs_null_ratio",
-        "expected": 0.3463,
+        "file": "analysis/redteam/revision/rv11_mouse_lemur_rebuild.json",
+        "key": "corrected.obs_null_ratio",
+        "expected": 0.344477,
         "tolerance": 0.001,
-        "paper_ref": "Results §1 and Fig 1D caption (obs/null 0.35); Table 1 T13",
+        "paper_ref": "Results §1 and Fig 1D caption (obs/null 0.34); S13 Table T13",
     },
     {
         "name": "Mouse lemur: permutation p below the stated bound",
@@ -1039,9 +1064,14 @@ CHECKS = [
                      "percentiles)",
     },
 
-    # ── Matched-scale 6-type controls (Results §4, S4 Fig; Table 1 T16/T17) ──
+    # ── Matched-scale 6-type controls (Results §4, S4 Fig; S13 Table T16/T17) ──
     # The two arms live in separate files with identical structure. The 35-type
     # value in t1a_results.json is deliberately not used; see the anchor above.
+    #
+    # Since the promotion of the revised paper (brief 10B) the two p-values are the
+    # exact ones over the 720 relabelings of the six landmarks and are read from
+    # analysis/redteam/revision/rv19_exact_p_six_landmarks.json; the two ratios are
+    # read as before.
     {
         "name": "Matched-scale: human-mouse 6-type obs/null",
         "file": "output/phase2/procrustes_results.json",
@@ -1054,11 +1084,11 @@ CHECKS = [
     },
     {
         "name": "Matched-scale: human-mouse 6-type permutation p",
-        "file": "output/phase2/procrustes_results.json",
-        "key": "permutation_test.p_value",
-        "expected": 0.0035,
+        "file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+        "key": "tests.c_scripts09.exact.exact_p",
+        "expected": 0.00277778,
         "tolerance": 0.001,
-        "paper_ref": "S4 Fig caption (p = 0.0035); S13 Table T17",
+        "paper_ref": "S1 Text §6 (exact p = 0.0028) and §23 (2 of 720); S13 Table T17",
     },
     {
         "name": "Matched-scale: human-human 6-type obs/null",
@@ -1068,16 +1098,16 @@ CHECKS = [
         "key_null_median": "permutation_test.null_distribution_summary.median",
         "expected": 0.6066,
         "tolerance": 0.001,
-        "paper_ref": "Results §4, S4 Fig caption and S1 Text §9 (obs/null = 0.607); "
-                     "Table 1 T16",
+        "paper_ref": "Results §4, S4 Fig caption and S1 Text §9 (obs/null = 0.607); S13 "
+                     "Table T16",
     },
     {
         "name": "Matched-scale: human-human 6-type permutation p",
-        "file": "output/phase2/negative_control_v2/negctrl_v2_results.json",
-        "key": "permutation_test.p_value",
-        "expected": 0.0088,
+        "file": "analysis/redteam/revision/rv19_exact_p_six_landmarks.json",
+        "key": "tests.d_s4_control.exact.exact_p",
+        "expected": 0.00833333,
         "tolerance": 0.001,
-        "paper_ref": "S4 Fig caption (p = 0.0088); S13 Table T16",
+        "paper_ref": "S1 Text §6 (exact p = 0.0083) and §23 (6 of 720); S13 Table T16",
     },
 
     # ── Lineage blocks: the strata the lineage-stratified null permutes within ──
@@ -1165,7 +1195,7 @@ CHECKS = [
         "key": "krzanowski_pre_rotation.5.observed_S",
         "expected": 0.4455,
         "tolerance": 0.001,
-        "paper_ref": "S1 Text §4 (after ribosomal exclusion, pre-rotation S = 0.446)",
+        "paper_ref": "S1 Text §4 (after ribosomal exclusion, pre-rotation S = 0.445)",
     },
     {
         "name": "Ribosomal-excluded Layer 2: pre-rotation null mean, k=5",
@@ -1290,6 +1320,17 @@ CHECKS = [
     # ARE the claim, plus rho and n, so an upstream artifact cannot drift beneath
     # an interval that still reads as correct.
     #
+    # Since the promotion of the revised paper (brief 10B) the correlations of Sun 2023,
+    # PanSci and pan-Census are those of the revised Table 1 and are read from the files
+    # that hold them: the closed inventory of S13 Table for the first two (rows T25 and
+    # T26, addressed by their position in its list, rows.24 and rows.25) and the rebuild
+    # of pan-Census for the third. n and the two booleans of these three pairs are still
+    # read from the producer's file, which holds the intervals of the submitted
+    # correlations. The revised intervals are those of Table 1: all four contain zero and
+    # three extend past +0.20, that of pan-Census ending at 0.161. The boolean for 0.20
+    # of pan-Census below is therefore that of the submitted interval; the check is listed
+    # as not settled in analysis/redteam/revision/RESULTS_brief10b.md.
+    #
     # The booleans are stored as JSON booleans and load_value() coerces with
     # float(), so true arrives as 1.0 and false as 0.0; expected 1 / tolerance 0
     # therefore fails loudly the moment an interval stops spanning its target.
@@ -1297,11 +1338,12 @@ CHECKS = [
     # likewise stored as booleans and gated numerically.
     {
         "name": "Cross-atlas CI (Sun2023): rho as read from the source artifact",
-        "file": "analysis/ranking_replication/cross_atlas_ci_results.json",
-        "key": "pairs.sun2023.rho",
-        "expected": 0.1464,
+        "file": "analysis/redteam/revision/s13_inventory_closed_v2.json",
+        "key": "rows.24.value",
+        "expected": 0.189286,
         "tolerance": 0.0001,
-        "paper_ref": "Results §4 and S1 Text §6 (+0.15 Sun2023); input to the interval below",
+        "paper_ref": "Results §4 and S1 Text §6 (+0.19 Sun2023); Table 1 (+0.189); S13 "
+                     "Table T25 (0.189286)",
     },
     {
         "name": "Cross-atlas CI (Sun2023): n as read from the source artifact",
@@ -1331,11 +1373,12 @@ CHECKS = [
     },
     {
         "name": "Cross-atlas CI (PanSci): rho as read from the source artifact",
-        "file": "analysis/ranking_replication/cross_atlas_ci_results.json",
-        "key": "pairs.pansci.rho",
-        "expected": 0.1941,
+        "file": "analysis/redteam/revision/s13_inventory_closed_v2.json",
+        "key": "rows.25.value",
+        "expected": 0.141176,
         "tolerance": 0.0001,
-        "paper_ref": "Results §4 and S1 Text §6 (+0.19 PanSci); input to the interval below",
+        "paper_ref": "Results §4 and S1 Text §6 (+0.14 PanSci); Table 1 (+0.141); S13 "
+                     "Table T26 (0.141176)",
     },
     {
         "name": "Cross-atlas CI (PanSci): n as read from the source artifact",
@@ -1360,17 +1403,16 @@ CHECKS = [
         "key": "pairs.pansci.ci_contains_0_20",
         "expected": 1,
         "tolerance": 0,
-        "paper_ref": "Results §4: the same interval also spans 0.20. This is the largest "
-                     "of the four correlations, so it is the pair most likely to lose the "
-                     "zero end if the estimate moved",
+        "paper_ref": "Results §4: the same interval also spans 0.20",
     },
     {
         "name": "Cross-atlas CI (pan-Census): rho as read from the source artifact",
-        "file": "analysis/ranking_replication/cross_atlas_ci_results.json",
-        "key": "pairs.pan_census.rho",
-        "expected": -0.0525,
+        "file": "analysis/redteam/revision/rv10_pan_census_rebuild.json",
+        "key": "step4_ranking_at_matched_n_as_V8.corrected.matched_n_rho",
+        "expected": -0.304348,
         "tolerance": 0.0001,
-        "paper_ref": "Results §4 and S1 Text §6 (-0.05 pan-Census); input to the interval below",
+        "paper_ref": "Results §4 and S1 Text §6 (-0.30 pan-Census); Table 1 (-0.304); S13 "
+                     "Table T28 (-0.304348)",
     },
     {
         "name": "Cross-atlas CI (pan-Census): n as read from the source artifact",
@@ -1592,29 +1634,30 @@ CHECKS = [
         "name": "Ontology restriction: restricted margin wider than full-set margin",
         "file": "docs/submission/plosone/figures/bg_results/ontology_restriction_results.json",
         "key": "summary.n_restricted_margin_wider_than_full",
-        "expected": 34,
+        "expected": 17,
         "tolerance": 0,
-        "paper_ref": "S1 Text: 34 of 36. The two exceptions narrow by 0.003 and 0.004, so "
-                     "the count and not an average is what carries the claim",
+        "paper_ref": "S1 Text: the margin is wider under restriction than in the full set "
+                     "in 17 of the 36 cells and narrower in 19, by at most 0.035",
     },
     {
         "name": "Ontology restriction: k=1 direction, non-corroborated higher",
         "file": "docs/submission/plosone/figures/bg_results/ontology_restriction_results.json",
         "key": "summary.direction_counts_by_k.1.non_corroborated_higher",
-        "expected": 11,
+        "expected": 3,
         "tolerance": 0,
-        "paper_ref": "S1 Text: at k = 1 the non-corroborated stratum carries higher S in 11 "
-                     "of 12 pair-weighting-arm combinations",
+        "paper_ref": "S1 Text: at k = 1 the corroborated stratum carries the higher S in "
+                     "9 of 12 pair-weighting-arm combinations, which leaves 3 for the "
+                     "non-corroborated stratum, the count this field holds",
     },
     {
         "name": "Ontology restriction: k=5 direction, corroborated higher",
         "file": "docs/submission/plosone/figures/bg_results/ontology_restriction_results.json",
         "key": "summary.direction_counts_by_k.5.corroborated_higher",
-        "expected": 11,
+        "expected": 7,
         "tolerance": 0,
-        "paper_ref": "S1 Text: at k = 5 the corroborated stratum carries higher S in 11 of "
-                     "12. Gated alongside the k=1 count because the reversal between them "
-                     "is the finding, and one count alone does not show it",
+        "paper_ref": "S1 Text: at k = 5 the corroborated stratum carries the higher S in "
+                     "7 of 12. Gated alongside the k=1 count because the text reports the "
+                     "two counts together, as a movement without a consistent direction",
     },
     {
         "name": "Ontology restriction: Human-Macaque strict strata (corroborated)",
@@ -1670,7 +1713,7 @@ CHECKS = [
     # Producer: analysis/sensitivity_analyses/genestd_standardization.py. Its JSON
     # already carried all four; only the checks were missing. Scheme A is a z-score
     # across the 70 centroids, Scheme B a z-score across cells per species
-    # (pp.scale-style) -- the S9 Table caption defines both, and the attribution
+    # (pp.scale-style) -- the S8 Table caption defines both, and the attribution
     # matters because the abstract's "moves off housekeeping structure toward
     # cell-identity markers" is a Scheme B claim, the 1-of-35 arm, not Scheme A's 0.
     {
@@ -1679,8 +1722,8 @@ CHECKS = [
         "key": "layer1.A.obs_null",
         "expected": 0.606,
         "tolerance": 0.001,
-        "paper_ref": "S9 Table caption (obs/null 0.522 -> 0.606 [A]); Scheme A is the "
-                     "z-score across the 70 centroids",
+        "paper_ref": "S8 Table (obs/null 0.522 -> 0.606 [A]); Scheme A is the z-score "
+                     "across the 70 centroids",
     },
     {
         "name": "Per-gene standardization Scheme B: Layer-1 obs/null",
@@ -1688,8 +1731,8 @@ CHECKS = [
         "key": "layer1.B.obs_null",
         "expected": 0.487,
         "tolerance": 0.001,
-        "paper_ref": "S9 Table caption (0.487 [B]); Scheme B is the per-species z-score "
-                     "across cells",
+        "paper_ref": "S8 Table (0.487 [B]); Scheme B is the per-species z-score across "
+                     "cells",
     },
     {
         "name": "Per-gene standardization Scheme A: ribosomal-dominated CPC1 types",
@@ -1697,8 +1740,8 @@ CHECKS = [
         "key": "cpc1.A.n_ribosomal_dominated",
         "expected": 0,
         "tolerance": 0,
-        "paper_ref": "S9 Table caption (25/35 -> 0/35 [A]). Gated with the Scheme B count "
-                     "because the pair is the claim; either alone is uninterpretable",
+        "paper_ref": "S8 Table (25/35 -> 0/35 [A]). Gated with the Scheme B count because "
+                     "the pair is the claim; either alone is uninterpretable",
     },
     {
         "name": "Per-gene standardization Scheme B: ribosomal-dominated CPC1 types",
@@ -1706,8 +1749,8 @@ CHECKS = [
         "key": "cpc1.B.n_ribosomal_dominated",
         "expected": 1,
         "tolerance": 0,
-        "paper_ref": "S9 Table caption (1/35 [B]). This is the arm the abstract's "
-                     "identity-marker claim rests on",
+        "paper_ref": "S8 Table (1/35 [B]). This is the arm the abstract's identity-marker "
+                     "claim rests on",
     },
 
     # ── Reported parameters that no artifact carried as a gateable scalar ──
@@ -1721,9 +1764,10 @@ CHECKS = [
         "key": "primate_replication.pairs.Human_Macaque.min_cells_either_arm",
         "expected": 108,
         "tolerance": 0,
-        "paper_ref": "Results §2 says '52 to 55 matched cell types, a few hundred to over "
-                     "100,000 cells each'. This is the actual floor, and the producer "
-                     "additionally asserts no type falls below the declared threshold of 100",
+        "paper_ref": "Results §2 says '52 to 55 matched cell types, each above a 100-cell "
+                     "inclusion threshold; per-type counts run from 108 to 145,491'. This "
+                     "is the actual floor, and the producer additionally asserts no type "
+                     "falls below the declared threshold of 100",
     },
     {
         "name": "Primate replication: minimum per-type cells, Human-Marmoset",
@@ -1747,7 +1791,8 @@ CHECKS = [
         "key": "primate_replication.pairs.Human_Macaque.max_cells_either_arm",
         "expected": 145491,
         "tolerance": 0,
-        "paper_ref": "Results §2, the 'over 100,000' end of the range",
+        "paper_ref": "Results §2, the upper end of the range ('per-type counts run from "
+                     "108 to 145,491')",
     },
     {
         "name": "Primate replication: maximum per-type cells, Macaque-Marmoset",
@@ -1755,8 +1800,8 @@ CHECKS = [
         "key": "primate_replication.pairs.Macaque_Marmoset.max_cells_either_arm",
         "expected": 83269,
         "tolerance": 0,
-        "paper_ref": "Results §2. This pair's maximum is BELOW 100,000, so the range "
-                     "sentence does not hold pair by pair",
+        "paper_ref": "Results §2, the upper end of this pair's own range ('in the "
+                     "macaque–marmoset pair from 110 to 83,269')",
     },
     {
         "name": "Mouse-lemur: ortholog pairs from BioMart",
@@ -1764,8 +1809,8 @@ CHECKS = [
         "key": "mouse_lemur.n_ortholog_pairs",
         "expected": 16655,
         "tolerance": 0,
-        "paper_ref": "Methods (mouse-lemur extension), about to be expanded. 16,655 pairs "
-                     "map to the 13,796-gene space gated separately",
+        "paper_ref": "Methods (Data and cell-type matching). 16,655 pairs map to the "
+                     "13,796-gene space gated separately",
     },
     {
         "name": "Mouse-lemur: per-type cell threshold",
@@ -1773,8 +1818,8 @@ CHECKS = [
         "key": "mouse_lemur.min_cells_per_type",
         "expected": 500,
         "tolerance": 0,
-        "paper_ref": "Methods (mouse-lemur extension). Read from the producer's module "
-                     "constant, not transcribed",
+        "paper_ref": "Methods (Data and cell-type matching). Read from the producer's "
+                     "module constant, not transcribed",
     },
     {
         "name": "Mouse-lemur: per-type cell cap",
@@ -1782,17 +1827,19 @@ CHECKS = [
         "key": "mouse_lemur.max_cells_per_type",
         "expected": 2000,
         "tolerance": 0,
-        "paper_ref": "Methods (mouse-lemur extension); the same 2,000 cap the primary uses",
+        "paper_ref": "Methods (Data and cell-type matching); the same 2,000 cap the "
+                     "primary uses",
     },
     {
         "name": "Mouse-lemur: retained PCA components",
-        "file": "analysis/mouse_lemur/procrustes_results.json",
-        "key": "pca.n_components",
-        "expected": 15,
+        "file": "analysis/redteam/revision/rv11_mouse_lemur_rebuild.json",
+        "key": "corrected.pca_components",
+        "expected": 16,
         "tolerance": 0,
-        "paper_ref": "Methods (mouse-lemur extension). Equal to the matched-type count, "
-                     "which is why it is gated: 15 centred points span at most 14 "
-                     "dimensions, so this is the saturated end of the design",
+        "paper_ref": "Methods (Data and cell-type matching): the joint PCA over the "
+                     "thirty stacked centroids retained sixteen components; S1 Text §6 "
+                     "(mouse lemur 16 of 15, one of the six arms that retain more "
+                     "components than they have matched types)",
     },
     {
         "name": "Mouse-lemur: shared ortholog gene space",
@@ -1800,8 +1847,8 @@ CHECKS = [
         "key": "gene_space",
         "expected": 13796,
         "tolerance": 0,
-        "paper_ref": "Methods (mouse-lemur extension); the 16,655 BioMart pairs reduce to "
-                     "this many genes present in both matrices",
+        "paper_ref": "Methods (Data and cell-type matching); the 16,655 BioMart pairs "
+                     "reduce to this many genes present in both matrices",
     },
     {
         "name": "Bootstrap rank stability: types meeting the CI-width criterion",
@@ -1809,8 +1856,8 @@ CHECKS = [
         "key": "bootstrap_rank_stability.n_stable",
         "expected": 35,
         "tolerance": 0,
-        "paper_ref": "S1 Text and Fig 4A: 'All 35 types classified stable (95% CI width "
-                     "<= 10)'. The criterion is 10 of 35 ranks",
+        "paper_ref": "S1 Text and Fig 4A: 'All 35 types classified stable (95% CI width ≤ "
+                     "10; median width 3, maximum 7)'. The criterion is 10 of 35 ranks",
     },
     {
         "name": "Bootstrap rank stability: maximum CI width",
@@ -1832,10 +1879,14 @@ CHECKS = [
     },
 
     # ── S14 Table: Layer-2 statistic against retained dimension ──
-    # Producer: analysis/layer2_dimension_table/build_layer2_dimension_table.py, which
-    # reads the three vendored bg_results files and regenerates none of them. Every S
-    # and null in the table is the deposited value copied through, asserted against the
-    # source before the CSV is written.
+    # Producer of the submitted table: analysis/layer2_dimension_table/
+    # build_layer2_dimension_table.py, which read the three vendored bg_results files.
+    # Since the promotion of the revised paper (brief 10B) the table and the summary read
+    # here are byte copies of the files written by the builder of the review copy,
+    # docs/submission/plosone/revision/tables/src/build_layer2_dimension_table.py, which
+    # takes the rows computed on the recovered counts from
+    # analysis/redteam/revision/rv6_bg_quoted_numbers.json;
+    # docs/submission/plosone/promotion_map.csv names both files.
     #
     # These gate the TABLE's own content, not its inputs: the summary JSON is built by
     # reading the written CSV back off disk, because validate.py's .csv branch is
@@ -1853,7 +1904,7 @@ CHECKS = [
         "name": "S14 Table: retained dimension, Human-Macaque W0",
         "file": "analysis/layer2_dimension_table/table_S14_summary.json",
         "key": "retained_dimension.Human-Macaque|W0_unscaled",
-        "expected": 37,
+        "expected": 46,
         "tolerance": 0,
         "paper_ref": "S14 Table and S1 Text §6: joint PCA at 95% cumulative variance on "
                      "the 2n stacked centroids",
@@ -1862,7 +1913,7 @@ CHECKS = [
         "name": "S14 Table: retained dimension, Human-Macaque W2",
         "file": "analysis/layer2_dimension_table/table_S14_summary.json",
         "key": "retained_dimension.Human-Macaque|W2_schemeB",
-        "expected": 48,
+        "expected": 49,
         "tolerance": 0,
         "paper_ref": "S14 Table. The z-scored basis retains more components than the "
                      "unscaled one in every pair, which is why chance level differs by "
@@ -1872,7 +1923,7 @@ CHECKS = [
         "name": "S14 Table: retained dimension, Human-Marmoset W0",
         "file": "analysis/layer2_dimension_table/table_S14_summary.json",
         "key": "retained_dimension.Human-Marmoset|W0_unscaled",
-        "expected": 40,
+        "expected": 49,
         "tolerance": 0,
         "paper_ref": "S14 Table",
     },
@@ -1880,7 +1931,7 @@ CHECKS = [
         "name": "S14 Table: retained dimension, Human-Marmoset W2",
         "file": "analysis/layer2_dimension_table/table_S14_summary.json",
         "key": "retained_dimension.Human-Marmoset|W2_schemeB",
-        "expected": 49,
+        "expected": 51,
         "tolerance": 0,
         "paper_ref": "S14 Table",
     },
@@ -1888,7 +1939,7 @@ CHECKS = [
         "name": "S14 Table: retained dimension, Macaque-Marmoset W0",
         "file": "analysis/layer2_dimension_table/table_S14_summary.json",
         "key": "retained_dimension.Macaque-Marmoset|W0_unscaled",
-        "expected": 39,
+        "expected": 48,
         "tolerance": 0,
         "paper_ref": "S14 Table",
     },
@@ -1896,7 +1947,7 @@ CHECKS = [
         "name": "S14 Table: retained dimension, Macaque-Marmoset W2",
         "file": "analysis/layer2_dimension_table/table_S14_summary.json",
         "key": "retained_dimension.Macaque-Marmoset|W2_schemeB",
-        "expected": 47,
+        "expected": 49,
         "tolerance": 0,
         "paper_ref": "S14 Table",
     },
@@ -1904,60 +1955,60 @@ CHECKS = [
         "name": "S14 Table: chance level at k=1, Human-Macaque W0",
         "file": "analysis/layer2_dimension_table/table_S14_summary.json",
         "key": "chance_level.Human-Macaque|W0_unscaled|k1",
-        "expected": 0.0270,
+        "expected": 0.0217,
         "tolerance": 0.0001,
-        "paper_ref": "S14 Table: k/p = 1/37. Gated at k = 1 because that is where the "
+        "paper_ref": "S14 Table: k/p = 1/46. Gated at k = 1 because that is where the "
                      "statistic has least margin and the chance level matters most",
     },
     {
         "name": "S14 Table: chance level at k=1, Human-Macaque W2",
         "file": "analysis/layer2_dimension_table/table_S14_summary.json",
         "key": "chance_level.Human-Macaque|W2_schemeB|k1",
-        "expected": 0.0208,
-        "tolerance": 0.0001,
-        "paper_ref": "S14 Table: k/p = 1/48",
-    },
-    {
-        "name": "S14 Table: chance level at k=1, Human-Marmoset W0",
-        "file": "analysis/layer2_dimension_table/table_S14_summary.json",
-        "key": "chance_level.Human-Marmoset|W0_unscaled|k1",
-        "expected": 0.0250,
-        "tolerance": 0.0001,
-        "paper_ref": "S14 Table: k/p = 1/40",
-    },
-    {
-        "name": "S14 Table: chance level at k=1, Human-Marmoset W2",
-        "file": "analysis/layer2_dimension_table/table_S14_summary.json",
-        "key": "chance_level.Human-Marmoset|W2_schemeB|k1",
         "expected": 0.0204,
         "tolerance": 0.0001,
         "paper_ref": "S14 Table: k/p = 1/49",
     },
     {
+        "name": "S14 Table: chance level at k=1, Human-Marmoset W0",
+        "file": "analysis/layer2_dimension_table/table_S14_summary.json",
+        "key": "chance_level.Human-Marmoset|W0_unscaled|k1",
+        "expected": 0.0204,
+        "tolerance": 0.0001,
+        "paper_ref": "S14 Table: k/p = 1/49",
+    },
+    {
+        "name": "S14 Table: chance level at k=1, Human-Marmoset W2",
+        "file": "analysis/layer2_dimension_table/table_S14_summary.json",
+        "key": "chance_level.Human-Marmoset|W2_schemeB|k1",
+        "expected": 0.0196,
+        "tolerance": 0.0001,
+        "paper_ref": "S14 Table: k/p = 1/51",
+    },
+    {
         "name": "S14 Table: chance level at k=1, Macaque-Marmoset W0",
         "file": "analysis/layer2_dimension_table/table_S14_summary.json",
         "key": "chance_level.Macaque-Marmoset|W0_unscaled|k1",
-        "expected": 0.0256,
+        "expected": 0.0208,
         "tolerance": 0.0001,
-        "paper_ref": "S14 Table: k/p = 1/39",
+        "paper_ref": "S14 Table: k/p = 1/48",
     },
     {
         "name": "S14 Table: chance level at k=1, Macaque-Marmoset W2",
         "file": "analysis/layer2_dimension_table/table_S14_summary.json",
         "key": "chance_level.Macaque-Marmoset|W2_schemeB|k1",
-        "expected": 0.0213,
+        "expected": 0.0204,
         "tolerance": 0.0001,
-        "paper_ref": "S14 Table: k/p = 1/47",
+        "paper_ref": "S14 Table: k/p = 1/49",
     },
     {
         "name": "S14 Table: smallest post-rotation margin in the table",
         "file": "analysis/layer2_dimension_table/table_S14_summary.json",
         "key": "min_margin_post",
-        "expected": 0.0137,
+        "expected": 0.08910490654292133,
         "tolerance": 0.0001,
-        "paper_ref": "S14 Table, Human-Marmoset W0 at k = 1. This is the reason the margin "
-                     "columns are in the table: the smallest cell is an order below the "
-                     "largest, and it is at k = 1",
+        "paper_ref": "S14 Table, Macaque-Marmoset W2 at k = 1. This is the reason the "
+                     "margin columns are in the table: the smallest cell of the column, "
+                     "and it is at k = 1",
     },
 
     # ── Matched-n baselines behind Fig 3's segments (S1 Text §6; Results §3) ──
@@ -1969,11 +2020,18 @@ CHECKS = [
     #
     # Twelve checks, two per replication, because S1 Text §6 makes TWO claims and the
     # second is not derivable from gating the first. It states the six baselines, and
-    # it groups the six DEFICITS: "the three single-source replications sit 0.017 to
-    # 0.118 above their baselines; the pooled replication and the two non-replications
-    # sit 0.382 to 0.474 above theirs." Both endpoints of both ranges are a bar's
-    # deficit, so gating the baselines alone would leave the sentence free to drift
-    # from the panel drawing it.
+    # it gives the six DEFICITS: "The three single-source replications sit 0.017 to
+    # 0.118 above their baselines; MCA × HCA sits 0.190 above its baseline, Andrews
+    # 0.332 and the pooled replication 0.383." Both endpoints of the range and each of
+    # the three single values are a bar's deficit, so gating the baselines alone would
+    # leave the sentence free to drift from the panel drawing it.
+    #
+    # Since the promotion of the revised paper (brief 10B) the deficits of pan-Census,
+    # Andrews and MCA x HCA are read by name from
+    # analysis/redteam/revision/l5d_matched_baselines.json (differences_now), which holds
+    # them after the rebuilds of the three comparisons; the producer's file holds the
+    # submitted ones. The six baselines and the three single-source deficits are as they
+    # were and are still read from the producer's file.
     #
     # Addressed by list index, which is safe here without a separate identity anchor:
     # the six baselines are pairwise separated by at least 0.00149 and the six deficits
@@ -2067,12 +2125,12 @@ CHECKS = [
     },
     {
         "name": "Matched-n deficit: pan-Census above its baseline",
-        "file": "analysis/ranking_replication/block2_matched_n_results.json",
-        "key": "bars.4.deficit",
-        "expected": 0.3825,
+        "file": "analysis/redteam/revision/l5d_matched_baselines.json",
+        "key": "differences_now.pan-Census",
+        "expected": 0.383,
         "tolerance": 0.0005,
-        "paper_ref": "S1 Text §6: the lower endpoint of 'the pooled replication and the "
-                     "two non-replications sit 0.382 to 0.474 above theirs'",
+        "paper_ref": "S1 Text §6: 'MCA × HCA sits 0.190 above its baseline, Andrews 0.332 "
+                     "and the pooled replication 0.383'; this is the pooled replication",
     },
     {
         "name": "Matched-n baseline: Andrews (n = 6)",
@@ -2086,12 +2144,12 @@ CHECKS = [
     },
     {
         "name": "Matched-n deficit: Andrews above its baseline",
-        "file": "analysis/ranking_replication/block2_matched_n_results.json",
-        "key": "bars.5.deficit",
-        "expected": 0.4736,
+        "file": "analysis/redteam/revision/l5d_matched_baselines.json",
+        "key": "differences_now.Andrews",
+        "expected": 0.332,
         "tolerance": 0.0005,
-        "paper_ref": "S1 Text §6: the upper endpoint of 'the pooled replication and the "
-                     "two non-replications sit 0.382 to 0.474 above theirs'",
+        "paper_ref": "S1 Text §6: 'MCA × HCA sits 0.190 above its baseline, Andrews 0.332 "
+                     "and the pooled replication 0.383'; this is Andrews",
     },
     {
         "name": "Matched-n baseline: MCA x HCA (n = 17)",
@@ -2106,12 +2164,12 @@ CHECKS = [
     },
     {
         "name": "Matched-n deficit: MCA x HCA above its baseline",
-        "file": "analysis/ranking_replication/block2_matched_n_results.json",
-        "key": "bars.6.deficit",
-        "expected": 0.4605,
+        "file": "analysis/redteam/revision/l5d_matched_baselines.json",
+        "key": "differences_now.MCA x HCA",
+        "expected": 0.190,
         "tolerance": 0.0005,
-        "paper_ref": "S1 Text §6: interior to the range 0.382 to 0.474 for the pooled "
-                     "replication and the two non-replications",
+        "paper_ref": "S1 Text §6: 'MCA × HCA sits 0.190 above its baseline, Andrews 0.332 "
+                     "and the pooled replication 0.383'; this is MCA x HCA",
     },
 
     # ── Worked example: the one type Results section 4 carries through ──
@@ -2125,6 +2183,14 @@ CHECKS = [
     # primary_rank, ci_width == bootstrap_CI_width, and the two S column means equal to
     # the deposited summary_stats.json aggregate that is already gated above. So these
     # checks stand on a join that has been proved, not assumed.
+    #
+    # Since the promotion of the revised paper (brief 10B) the pan-Census rank is read
+    # from analysis/redteam/revision/rv13_precision_vs_shift_corrected.json, which holds
+    # it with the rebuilt pan-Census column; the worked-example file holds the submitted
+    # rank. The revised Results section 4 gives the type's position in the four
+    # replication pairs of Table 1, in words. The checks below on the counts of the
+    # submitted paragraph, on S after rotation and on the mean rank shift are as they
+    # were and are listed as not settled in analysis/redteam/revision/RESULTS_brief10b.md.
     {
         "name": "Worked example: matched type count",
         "file": "analysis/worked_example/worked_example_hepatocyte.json",
@@ -2139,9 +2205,10 @@ CHECKS = [
         "key": "layer1.divergence_rank",
         "expected": 32,
         "tolerance": 0,
-        "paper_ref": "Results section 4: hepatocyte is 32nd of 35 by Layer-1 residual, "
-                     "1 = most divergent, so it sits at the conserved end of the primary "
-                     "ranking. The whole example turns on this rank",
+        "paper_ref": "S1 Table (Primary_rank 32) and S2 Table (Median_rank 32): "
+                     "hepatocyte is 32nd of the 35 types by Layer-1 residual, 1 = most "
+                     "divergent, so it sits at the conserved end of the primary ranking. "
+                     "The whole example turns on this rank",
     },
     {
         "name": "Worked example: Layer-1 residual magnitude",
@@ -2166,7 +2233,7 @@ CHECKS = [
         "key": "layer2.S_pre",
         "expected": 0.5238,
         "tolerance": 0.0005,
-        "paper_ref": "Results section 4; Fig 2A's k=5 column, the row for this type",
+        "paper_ref": "Fig 2A's k=5 column, the row for this type",
     },
     {
         "name": "Worked example: Layer-2 S at k=5, post-rotation",
@@ -2258,18 +2325,20 @@ CHECKS = [
         "key": "cross_atlas.ranks_by_column.PanSci_rank",
         "expected": 15,
         "tolerance": 0,
-        "paper_ref": "Results section 4. The one replication that does not move this type "
-                     "to the divergent end, and the reason the example is a boundary case "
-                     "rather than a clean reversal",
+        "paper_ref": "Results section 4 ('the second-smallest of 16 in PanSci'). A "
+                     "replication that does not move this type to the divergent end, and "
+                     "a reason the example is a boundary case rather than a clean "
+                     "reversal",
     },
     {
         "name": "Worked example: the arm-independent replication (pan-Census)",
-        "file": "analysis/worked_example/worked_example_hepatocyte.json",
-        "key": "cross_atlas.ranks_by_column.Pan_Census_rank",
-        "expected": 5,
+        "file": "analysis/redteam/revision/rv13_precision_vs_shift_corrected.json",
+        "key": "columns_replaced.Pan_Census.per_type.hepatocyte.replication_rank_corrected",
+        "expected": 9,
         "tolerance": 0,
-        "paper_ref": "Results section 4. The only comparison sharing neither arm ranks it "
-                     "5th, not 1st",
+        "paper_ref": "Results section 4 ('the ninth-largest of 22 in pan-Census') and S1 "
+                     "Table (PanCensus_rank 9). The only comparison sharing neither arm "
+                     "ranks it 9th, not 1st",
     },
 ]
 
