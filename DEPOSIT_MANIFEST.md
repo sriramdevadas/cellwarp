@@ -133,6 +133,7 @@ Per-source regeneration (accessions from DATA_SOURCES.md):
 - CellMarker, first release (Zhang et al. 2019): http://xteam.xbio.top/CellMarker/, file Human_cell_markers.txt, downloaded 2026-03-16
 - Enrichr gene-set libraries: MSigDB_Hallmark_2020 and Reactome_Pathways_2024 (https://maayanlab.cloud/Enrichr/), fetched by name with gseapy; no release date was recorded
 - Ortholog tables: Ensembl BioMart. Human-mouse and human-macaque are pinned to release 115 (accessed 2026-03-12 / 2026-03-15; see DATA_SOURCES.md). Human-mouse lemur is a live pybiomart query (generator analysis/mouse_lemur/00_feasibility_check.py), release NOT pinned, commit-dated 2026-04-05; archived CSV is canonical (see DATA_SOURCES.md note).
+
 ## Deposited artifacts with no producing script
 
 The paper says that a third class of intermediate files "consists of deposited artifacts with no producing script in the repository, listed in the deposit manifest" (Data and code availability). This is the list. The rule: a file of the paper (a figure, a table, or a file that one of its texts names, the column "Source file" of S13 Table and the data availability statement included) that no tracked script writes. Scripts, documents and configuration files that a text names are written by hand by their nature and are not listed. One line each: the file, and where its content comes from.
@@ -181,9 +182,9 @@ Corroborating:
   retired from the repository. Retrievable via `git show`. Its Tabula Microcebus deposit
   anchors are carried by DATA_SOURCES.md, which is the primary source above.)
 
-## Snapshot procedure -- executed for v2 and for CODE v3, and the template for the next one
+## Snapshot procedure -- executed for v2, for CODE v3 and for the release of December 2026, and the template for the next one
 
-**This procedure has been run twice.** v2 of both records was built and published on 2026-08-24 from commit 5e77414; **CODE v3 alone** was built and published on 2026-08-26 from commit `98e67a7`. The steps below are the record of what was done, in past tense where they describe it and generic where they are the template for a next version.
+**This procedure has been run three times.** v2 of both records was built and published on 2026-08-24 from commit 5e77414; **CODE v3 alone** was built and published on 2026-08-26 from commit `98e67a7`; CODE v4 and DATA v3 were built in December 2026 from one release commit by `scripts/build_deposit_archives.py` (see "The release of December 2026" at the end of this section). The steps below are the record of what was done, in past tense where they describe it and generic where they are the template for a next version.
 
 ### Why CODE went to v3 and DATA did not
 
@@ -229,7 +230,7 @@ packaging error:
 Route C -- a reviewer arriving from the concept DOI and running the gates -- was measured against the
 v3 archive in a clean container before it was uploaded: 232/232, 195 passed, 30/30 pairs, 3 of 3.
 
-As built, both versions side by side:
+As built, the versions before December 2026 side by side:
 
 ```
                      v1                        v2                        v3  (CODE only)
@@ -254,7 +255,7 @@ Steps:
    `git archive --format=zip -9 --prefix=cellwarp-code-<commit>/ -o cellwarp-code-<commit>.zip HEAD`.
    That is not an approximation of `git ls-files`: there is no `.gitattributes`, so `git archive` and
    `git ls-files` were verified to yield the same 1,097 paths with zero differences before the build,
-   and the zip's path list with the prefix stripped `diff`s clean against `git ls-files`. DATA archive: the selection above - all tracked files under output/ except the .gitkeep placeholders; all files under figures/; and the data-type result files under analysis/ (.csv, .json, .npy, .png, .tsv, .npz), except the ortholog reference table and except everything under analysis/redteam/, which holds the analyses added after submission and is in the code record. Record both counts at build time; the table above is the v1 and v2 record, not a target to copy.
+   and the zip's path list with the prefix stripped `diff`s clean against `git ls-files`. v4 was built with the same command by `scripts/build_deposit_archives.py`, which names the release commit in the place of `HEAD`. DATA archive: the selection above - all tracked files under output/ except the .gitkeep placeholders; all files under figures/; and the data-type result files under analysis/ (.csv, .json, .npy, .png, .tsv, .npz), except the ortholog reference table and except everything under analysis/redteam/, which holds the analyses added after submission and is in the code record. Record both counts at build time; the table above is the v1 and v2 record, not a target to copy.
    - `docs/submission/plosone/coverletter.txt` stays out of the CODE archive: a cover letter is
      correspondence with the editor, not part of the public archived record. Building the archive
      from `git ls-files` drops it, and it is also ignored - `.gitignore:196` is `cover*letter*.txt`,
@@ -274,3 +275,13 @@ Steps:
    following the concept DOI during review would land on an archive that cannot substantiate
    the submitted text. Version 1 of each record stays published and remains the deposit for the
    earlier PLOS Computational Biology submission.
+
+### The release of December 2026: CODE v4 and DATA v3
+
+Both archives were built from one release commit by `scripts/build_deposit_archives.py`. The script reads the committed blobs of the commit it is given and not the work tree. It writes a listing of every tracked file of that commit with its bytes, its sha256 and whether each selection takes it (`deposit_listing_<commit>.csv`); it builds the CODE archive with the command of step 1 and the DATA archive with the same command, the prefix `cellwarp-data-<commit>/` and the paths of the DATA selection; and it reads each archive back: the list of paths without the prefix is the selection, every entry has the bytes and the sha256 of its blob, and the checksums that the archive stores for its entries hold.
+
+The rule was checked against the published versions before it was used, as it was for v3. With the option that leaves out the exclusion of `analysis/redteam/`, the script gives at `5e77414` the 717 files of DATA v2 (output/ 435, figures/ 162, analysis/ 120) and at `4fca942` the 761 files of DATA v1 (491, 165, 105). Its CODE selection is 1,094 files at `5e77414`, 1,097 at `98e67a7` and 1,100 at `4fca942`, the counts of the three published versions. Run at `98e67a7`, it builds the CODE archive of v3 again with the bytes of the published file (101,528,695 bytes, md5 `98efed5492ace31e776670f74f1a66bd`); that was with git 2.50.1, and the bytes of an archive depend on the version of git that writes it.
+
+Both archives unpack into one folder, `cellwarp-code-<commit>/` and `cellwarp-data-<commit>/`. The DATA archives of v1 and v2 had no wrapper.
+
+A commit cannot hold its own name, and both archives are built from this one. The commit, the names of the two archives, their entries, bytes and checksums, and the day of publication are therefore entered in the table of versions above by a later commit, after publication. The archive of the basal-ganglia record is built in that record's own repository.

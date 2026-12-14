@@ -195,6 +195,7 @@ tables are third-party material and are not redistributed here; obtain them from
 record. They are not used by any analysis in this repository; the macaque comparison
 uses single-source Qu et al. 2022 (GEO GSE196792) expression data and the BioMart
 macaque-human orthologs under data/macaque/ (the RIRA combination was deprecated).
+
 ## Basal-ganglia atlas (Human and Mammalian Brain Atlas consortium; not redistributed)
 Source: Primate basal ganglia (human, macaque, marmoset; Human and Mammalian Brain Atlas consortium): Allen Brain
 Cell Atlas, https://brain-map.org/consortia/hmba; the log2 matrix of dataset HMBA-10xMultiome-BG-Aligned, version

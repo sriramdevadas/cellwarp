@@ -155,6 +155,7 @@ the revised paper to the script that builds it.
 | `12_progenitor_deep_dive.py` | Sole producer of `output/phase2/progenitor_analysis/progenitor_specificity_scores.csv`, read by `12_niche_hypothesis.py` (mechanistic null 3, S1 Text §8); not invoked by `reproduce/run_all.sh`, so the tracked CSV is the deposited copy of that input |
 | `check_doc_links.py` | Checks that every internal anchor link of `README.md` and `reproduce/README.md` points to a heading of the same file; run by the workflow `.github/workflows/readme-install.yml`, not by a gate |
 | `run-gates.sh` | The four gates, defined once: `reproduce/validate.py`, the tests, `build_submission_packet.py --verify` and the check of `reproduce/MANUSCRIPT_MD5`. `sh scripts/run-gates.sh all` runs the four and fails if any fails; the two workflows and the Dockerfile call it |
+| `build_deposit_archives.py` | Builds the two deposit archives from a commit by the rules of `DEPOSIT_MANIFEST.md`: the code archive, every tracked file of the commit, and the outputs archive, the selection of the manifest. It reads the committed blobs and not the work tree, writes a listing of every tracked file with its bytes and sha256, and reads each archive back. Written for the release of December 2026; no gate runs it |
 
 ### OTHER PROJECT
 
