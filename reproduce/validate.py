@@ -1003,8 +1003,10 @@ CHECKS = [
     #
     # Since the promotion of the revised paper (brief 10B) the ratio is read from the
     # rebuild of the comparison, analysis/redteam/revision/rv11_mouse_lemur_rebuild.json,
-    # which holds the value that the revised paper prints. The other three checks are
-    # as they were and read the file of the submitted run.
+    # which holds the value that the revised paper prints. Since the closing step of
+    # brief 10B (the adviser's rulings of 2026-12-14) the bound on p and the count of
+    # types are read from the same file. The check on the divergence time is as it was
+    # and reads the file of the submitted run.
     {
         "name": "Mouse lemur: obs/null",
         "file": "analysis/redteam/revision/rv11_mouse_lemur_rebuild.json",
@@ -1015,21 +1017,22 @@ CHECKS = [
     },
     {
         "name": "Mouse lemur: permutation p below the stated bound",
-        "file": "analysis/mouse_lemur/procrustes_results.json",
-        "key": "permutation_test.p_value",
+        "file": "analysis/redteam/revision/rv11_mouse_lemur_rebuild.json",
+        "key": "corrected.p_value",
         "expected_below": 0.0001,
-        "paper_ref": "Results §1 and Fig 1D caption (p < 10^-4). Phrased as a bound "
-                     "rather than a value because the stored p is the (0+1)/(n+1) "
-                     "permutation floor, which is strictly below 1e-4, and the "
-                     "claim the paper makes is the bound",
+        "paper_ref": "Results §1 and Fig 1D caption (p < 10^-4), read from the rebuild of "
+                     "the comparison (rv11_mouse_lemur_rebuild.json, corrected.p_value); "
+                     "a bound and not a value, because the stored p is the permutation "
+                     "floor (0+1)/(n+1), which is strictly below 1e-4",
     },
     {
         "name": "Mouse lemur: matched cell types",
-        "file": "analysis/mouse_lemur/procrustes_results.json",
-        "key": "n_types",
+        "file": "analysis/redteam/revision/rv11_mouse_lemur_rebuild.json",
+        "key": "corrected.n_types",
         "expected": 15,
         "tolerance": 0,
-        "paper_ref": "Fig 1D caption (n = 15)",
+        "paper_ref": "Fig 1D caption (n = 15), read from the rebuild of the comparison "
+                     "(rv11_mouse_lemur_rebuild.json, corrected.n_types)",
     },
     {
         "name": "Mouse lemur: divergence time",
@@ -1324,12 +1327,16 @@ CHECKS = [
     # PanSci and pan-Census are those of the revised Table 1 and are read from the files
     # that hold them: the closed inventory of S13 Table for the first two (rows T25 and
     # T26, addressed by their position in its list, rows.24 and rows.25) and the rebuild
-    # of pan-Census for the third. n and the two booleans of these three pairs are still
-    # read from the producer's file, which holds the intervals of the submitted
-    # correlations. The revised intervals are those of Table 1: all four contain zero and
-    # three extend past +0.20, that of pan-Census ending at 0.161. The boolean for 0.20
-    # of pan-Census below is therefore that of the submitted interval; the check is listed
-    # as not settled in analysis/redteam/revision/RESULTS_brief10b.md.
+    # of pan-Census for the third. Since the closing step of brief 10B (the adviser's
+    # rulings of 2026-12-14) n and the interval of these three pairs are read from the
+    # files of the recomputation as well: the matched-n reruns for Sun 2023 and PanSci
+    # (analysis/redteam/gate1/followup/v8_matched_n_reruns.json) and the rebuild of
+    # pan-Census. The reruns store the statement on zero as ci_excludes_zero = false, so
+    # those two checks expect 0; the rebuild stores ci_includes_zero = true, expected 1.
+    # No file stores a flag for 0.20 on a revised interval, only its two ends. The check
+    # on 0.20 of each of the three pairs therefore reads the upper end and expects it as
+    # Table 1 prints it: 0.659 and 0.616, past +0.20, and 0.161, short of it. The four
+    # checks of CellHint are as they were and read the producer's file.
     #
     # The booleans are stored as JSON booleans and load_value() coerces with
     # float(), so true arrives as 1.0 and false as 0.0; expected 1 / tolerance 0
@@ -1347,29 +1354,36 @@ CHECKS = [
     },
     {
         "name": "Cross-atlas CI (Sun2023): n as read from the source artifact",
-        "file": "analysis/ranking_replication/cross_atlas_ci_results.json",
-        "key": "pairs.sun2023.n",
+        "file": "analysis/redteam/gate1/followup/v8_matched_n_reruns.json",
+        "key": "rows.Sun2023.n",
         "expected": 15,
         "tolerance": 0,
-        "paper_ref": "Results §4 (n = 15 to 22 across the four pairs); the SE is a "
-                     "function of n, so n is gated alongside rho",
+        "paper_ref": "Table 1, row Sun 2023 (n = 15), read from the row of the matched-n "
+                     "reruns, the file of the revised interval (v8_matched_n_reruns.json, "
+                     "rows.Sun2023.n); the interval depends on n, so n is gated beside it",
     },
     {
         "name": "Cross-atlas CI (Sun2023): interval contains zero",
-        "file": "analysis/ranking_replication/cross_atlas_ci_results.json",
-        "key": "pairs.sun2023.ci_contains_zero",
-        "expected": 1,
+        "file": "analysis/redteam/gate1/followup/v8_matched_n_reruns.json",
+        "key": "rows.Sun2023.ci_excludes_zero",
+        "expected": 0,
         "tolerance": 0,
-        "paper_ref": "Results §4: the 95% interval spans zero (computed [-0.424, +0.633])",
+        "paper_ref": "Results §4 and Table 1: the 95% interval of Sun 2023, (−0.387, "
+                     "0.659), includes zero; read from the row of the matched-n reruns "
+                     "(v8_matched_n_reruns.json), which stores the statement as "
+                     "ci_excludes_zero = false, so the check expects 0",
     },
     {
-        "name": "Cross-atlas CI (Sun2023): interval contains 0.20",
-        "file": "analysis/ranking_replication/cross_atlas_ci_results.json",
-        "key": "pairs.sun2023.ci_contains_0_20",
-        "expected": 1,
-        "tolerance": 0,
-        "paper_ref": "Results §4: the same interval also spans a moderate correlation "
-                     "of 0.20, which is what makes the pair uninformative rather than negative",
+        "name": "Cross-atlas CI (Sun2023): upper end of the interval, past 0.20",
+        "file": "analysis/redteam/gate1/followup/v8_matched_n_reruns.json",
+        "key": "rows.Sun2023.matched_n_ci95.1",
+        "expected": 0.659,
+        "tolerance": 0.0005,
+        "paper_ref": "Table 1 prints the interval of Sun 2023 as (−0.387, 0.659), and "
+                     "Results §4 says that three of the four intervals extend past +0.20, "
+                     "of which this is one; the file of the revised interval stores its "
+                     "two ends and no flag (v8_matched_n_reruns.json, "
+                     "rows.Sun2023.matched_n_ci95), so the check reads the upper end",
     },
     {
         "name": "Cross-atlas CI (PanSci): rho as read from the source artifact",
@@ -1382,28 +1396,36 @@ CHECKS = [
     },
     {
         "name": "Cross-atlas CI (PanSci): n as read from the source artifact",
-        "file": "analysis/ranking_replication/cross_atlas_ci_results.json",
-        "key": "pairs.pansci.n",
+        "file": "analysis/redteam/gate1/followup/v8_matched_n_reruns.json",
+        "key": "rows.PanSci.n",
         "expected": 16,
         "tolerance": 0,
-        "paper_ref": "Results §4. PanSci's matched-type count is 16, not 15; it is the "
-                     "one pair whose n differs from the 15 the other two 15-type arms carry",
+        "paper_ref": "Table 1, row PanSci (n = 16), read from the row of the matched-n "
+                     "reruns, the file of the revised interval (v8_matched_n_reruns.json, "
+                     "rows.PanSci.n)",
     },
     {
         "name": "Cross-atlas CI (PanSci): interval contains zero",
-        "file": "analysis/ranking_replication/cross_atlas_ci_results.json",
-        "key": "pairs.pansci.ci_contains_zero",
-        "expected": 1,
+        "file": "analysis/redteam/gate1/followup/v8_matched_n_reruns.json",
+        "key": "rows.PanSci.ci_excludes_zero",
+        "expected": 0,
         "tolerance": 0,
-        "paper_ref": "Results §4: the 95% interval spans zero (computed [-0.362, +0.649])",
+        "paper_ref": "Results §4 and Table 1: the 95% interval of PanSci, (−0.409, "
+                     "0.616), includes zero; read from the row of the matched-n reruns "
+                     "(v8_matched_n_reruns.json), which stores the statement as "
+                     "ci_excludes_zero = false, so the check expects 0",
     },
     {
-        "name": "Cross-atlas CI (PanSci): interval contains 0.20",
-        "file": "analysis/ranking_replication/cross_atlas_ci_results.json",
-        "key": "pairs.pansci.ci_contains_0_20",
-        "expected": 1,
-        "tolerance": 0,
-        "paper_ref": "Results §4: the same interval also spans 0.20",
+        "name": "Cross-atlas CI (PanSci): upper end of the interval, past 0.20",
+        "file": "analysis/redteam/gate1/followup/v8_matched_n_reruns.json",
+        "key": "rows.PanSci.matched_n_ci95.1",
+        "expected": 0.616,
+        "tolerance": 0.0005,
+        "paper_ref": "Table 1 prints the interval of PanSci as (−0.409, 0.616), and "
+                     "Results §4 says that three of the four intervals extend past +0.20, "
+                     "of which this is one; the file of the revised interval stores its "
+                     "two ends and no flag (v8_matched_n_reruns.json, "
+                     "rows.PanSci.matched_n_ci95), so the check reads the upper end",
     },
     {
         "name": "Cross-atlas CI (pan-Census): rho as read from the source artifact",
@@ -1416,30 +1438,37 @@ CHECKS = [
     },
     {
         "name": "Cross-atlas CI (pan-Census): n as read from the source artifact",
-        "file": "analysis/ranking_replication/cross_atlas_ci_results.json",
-        "key": "pairs.pan_census.n",
+        "file": "analysis/redteam/revision/rv10_pan_census_rebuild.json",
+        "key": "step4_ranking_at_matched_n_as_V8.corrected.n",
         "expected": 22,
         "tolerance": 0,
-        "paper_ref": "Results §4: the upper end of the n = 15 to 22 range, so the "
-                     "narrowest of the four intervals",
+        "paper_ref": "Table 1, row pan-Census (n = 22), read from the rebuild of "
+                     "pan-Census (rv10_pan_census_rebuild.json, "
+                     "step4_ranking_at_matched_n_as_V8.corrected.n)",
     },
     {
         "name": "Cross-atlas CI (pan-Census): interval contains zero",
-        "file": "analysis/ranking_replication/cross_atlas_ci_results.json",
-        "key": "pairs.pan_census.ci_contains_zero",
+        "file": "analysis/redteam/revision/rv10_pan_census_rebuild.json",
+        "key": "step4_ranking_at_matched_n_as_V8.corrected.ci_includes_zero",
         "expected": 1,
         "tolerance": 0,
-        "paper_ref": "Results §4: the 95% interval spans zero (computed [-0.485, +0.400])",
+        "paper_ref": "Results §4 and Table 1: the 95% interval of pan-Census, (−0.659, "
+                     "0.161), includes zero; read from the rebuild of pan-Census "
+                     "(rv10_pan_census_rebuild.json), which stores the statement as "
+                     "ci_includes_zero = true",
     },
     {
-        "name": "Cross-atlas CI (pan-Census): interval contains 0.20",
-        "file": "analysis/ranking_replication/cross_atlas_ci_results.json",
-        "key": "pairs.pan_census.ci_contains_0_20",
-        "expected": 1,
-        "tolerance": 0,
-        "paper_ref": "Results §4: the same interval also spans 0.20. This is the "
-                     "narrowest interval of the four, so it is the binding case for the "
-                     "sentence: if any pair fails to reach 0.20 it is this one",
+        "name": "Cross-atlas CI (pan-Census): upper end of the interval, short of 0.20",
+        "file": "analysis/redteam/revision/rv10_pan_census_rebuild.json",
+        "key": "step4_ranking_at_matched_n_as_V8.corrected.matched_n_ci95_fisher.1",
+        "expected": 0.161,
+        "tolerance": 0.0005,
+        "paper_ref": "Table 1 prints the interval of pan-Census as (−0.659, 0.161): of "
+                     "the four intervals it is the one that does not reach +0.20, and "
+                     "Results §4 says that three of them extend past it; the rebuild "
+                     "stores the two ends and no flag (rv10_pan_census_rebuild.json, "
+                     "step4_ranking_at_matched_n_as_V8.corrected.matched_n_ci95_fisher), "
+                     "so the check reads the upper end",
     },
     {
         "name": "Cross-atlas CI (CellHint): rho is the matched 15-type baseline, not the artifact",
@@ -1843,12 +1872,14 @@ CHECKS = [
     },
     {
         "name": "Mouse-lemur: shared ortholog gene space",
-        "file": "analysis/mouse_lemur/procrustes_results.json",
-        "key": "gene_space",
+        "file": "analysis/redteam/revision/rv11_mouse_lemur_rebuild.json",
+        "key": "corrected.genes",
         "expected": 13796,
         "tolerance": 0,
-        "paper_ref": "Methods (Data and cell-type matching); the 16,655 BioMart pairs "
-                     "reduce to this many genes present in both matrices",
+        "paper_ref": "Methods (Data and cell-type matching): the 16,655 BioMart pairs "
+                     "reduce to this many genes present in both matrices, read from the "
+                     "rebuild of the comparison (rv11_mouse_lemur_rebuild.json, "
+                     "corrected.genes)",
     },
     {
         "name": "Bootstrap rank stability: types meeting the CI-width criterion",
@@ -2188,9 +2219,11 @@ CHECKS = [
     # from analysis/redteam/revision/rv13_precision_vs_shift_corrected.json, which holds
     # it with the rebuilt pan-Census column; the worked-example file holds the submitted
     # rank. The revised Results section 4 gives the type's position in the four
-    # replication pairs of Table 1, in words. The checks below on the counts of the
-    # submitted paragraph, on S after rotation and on the mean rank shift are as they
-    # were and are listed as not settled in analysis/redteam/revision/RESULTS_brief10b.md.
+    # replication pairs of Table 1, in words. Since the closing step of brief 10B (the
+    # adviser's rulings of 2026-12-14) the mean rank shift is read from the same file, as
+    # the value that Fig 4B draws. The checks on the counts of the submitted paragraph
+    # and on S after rotation keep file, field and expected value: the revised paper no
+    # longer reports these quantities, and their file was not superseded.
     {
         "name": "Worked example: matched type count",
         "file": "analysis/worked_example/worked_example_hepatocyte.json",
@@ -2241,8 +2274,11 @@ CHECKS = [
         "key": "layer2.S_post",
         "expected": 0.2383,
         "tolerance": 0.0005,
-        "paper_ref": "Results section 4. The rotation compresses this type as it does the "
-                     "aggregate",
+        "paper_ref": "No longer reported: the revised paper neither prints nor draws this "
+                     "type's S after rotation; it is one of the 35 values behind the mean "
+                     "after rotation at k = 5 (check 224), and its file was not "
+                     "superseded. As submitted: Results section 4. The rotation "
+                     "compresses this type as it does the aggregate",
     },
     {
         "name": "Worked example: 35-type mean S at k=5, pre-rotation",
@@ -2277,9 +2313,12 @@ CHECKS = [
         "key": "cross_atlas.n_distinct_comparisons",
         "expected": 5,
         "tolerance": 0,
-        "paper_ref": "Results section 4. Six columns are five comparisons: CellHint_rank "
-                     "and CellHint_harmonized_rank are one source atlas at two "
-                     "harmonization levels. Gated so the text cannot say six",
+        "paper_ref": "No longer reported: the revised Results section 4 gives this type's "
+                     "position in the four replication pairs of Table 1 and counts "
+                     "neither columns nor comparisons. As submitted: Results section 4. "
+                     "Six columns are five comparisons: CellHint_rank and "
+                     "CellHint_harmonized_rank are one source atlas at two harmonization "
+                     "levels. Gated so the text cannot say six",
     },
     {
         "name": "Worked example: columns ranking it most divergent",
@@ -2287,9 +2326,12 @@ CHECKS = [
         "key": "cross_atlas.n_columns_ranking_first",
         "expected": 4,
         "tolerance": 0,
-        "paper_ref": "Results section 4: Sun2023, CellHint, CellHint harmonized and "
-                     "Macaque each rank this type 1st, against 32nd of 35 in the primary. "
-                     "This is the disagreement the example is built on",
+        "paper_ref": "No longer reported: the revised Results section 4 gives this type's "
+                     "position in the four replication pairs of Table 1 and counts "
+                     "neither columns nor comparisons. As submitted: Results section 4: "
+                     "Sun2023, CellHint, CellHint harmonized and Macaque each rank this "
+                     "type 1st, against 32nd of 35 in the primary. This is the "
+                     "disagreement the example is built on",
     },
     {
         "name": "Worked example: distinct comparisons ranking it most divergent",
@@ -2297,8 +2339,11 @@ CHECKS = [
         "key": "cross_atlas.n_distinct_comparisons_ranking_first",
         "expected": 3,
         "tolerance": 0,
-        "paper_ref": "Results section 4. The four columns above are three comparisons, "
-                     "for the same reason the six are five",
+        "paper_ref": "No longer reported: the revised Results section 4 gives this type's "
+                     "position in the four replication pairs of Table 1 and counts "
+                     "neither columns nor comparisons. As submitted: Results section 4. "
+                     "The four columns above are three comparisons, for the same reason "
+                     "the six are five",
     },
     {
         "name": "Worked example: comparisons sharing neither arm with the primary",
@@ -2306,18 +2351,25 @@ CHECKS = [
         "key": "cross_atlas.n_comparisons_sharing_no_arm_with_primary",
         "expected": 1,
         "tolerance": 0,
-        "paper_ref": "Results section 4. Only pan-Census rebuilds both arms; the other "
-                     "four hold one arm of the primary fixed, which bounds how "
-                     "independent the disagreement can be",
+        "paper_ref": "No longer reported: the revised Results section 4 gives this type's "
+                     "position in the four replication pairs of Table 1 and counts "
+                     "neither columns nor comparisons. As submitted: Results section 4. "
+                     "Only pan-Census rebuilds both arms; the other four hold one arm of "
+                     "the primary fixed, which bounds how independent the disagreement "
+                     "can be",
     },
     {
         "name": "Worked example: cross-atlas mean rank shift",
-        "file": "analysis/worked_example/worked_example_hepatocyte.json",
-        "key": "cross_atlas.mean_rank_shift",
-        "expected": 9.8333,
+        "file": "analysis/redteam/revision/rv13_precision_vs_shift_corrected.json",
+        "key": "per_type_mean_rank_shift.hepatocyte.mean_rank_shift_rv13",
+        "expected": 10.0,
         "tolerance": 0.001,
-        "paper_ref": "Fig 4B's y-axis for this type; mean |primary_subset_rank - "
-                     "replication_rank| over its six columns",
+        "paper_ref": "Fig 4B draws this type's mean cross-atlas rank shift and the paper "
+                     "prints no number for it; read from the file that the figure draws "
+                     "from (rv13_precision_vs_shift_corrected.json, "
+                     "per_type_mean_rank_shift.hepatocyte.mean_rank_shift_rv13), the mean "
+                     "with the rebuilt pan-Census column; the worked-example file holds "
+                     "the submitted mean, 9.8333",
     },
     {
         "name": "Worked example: the dissenting replication (PanSci)",

@@ -25,6 +25,20 @@ a value that a tracked result file holds and that the revised paper prints). Whe
 does not, the check is left as it was and listed. One check takes the whole number of
 the file instead, because the paper prints its complement (check 164).
 
+Since the closing step of brief 10B (2026-12-14) the readings of 18 checks follow the
+adviser's rulings on gate 1, the amendment to the plan block of brief 10B. Such a reading
+names the point of the amendment (ruling). For a check that is pointed at the file of a
+recomputation, the reading gives the expectation in the words of the table of the brief
+of the closing step and the value that the field must hold (to.ruled, both taken from
+the brief by a pattern and not typed). The script holds the field against that value. An
+expectation marked "as now" stands only if it is the one the check has; otherwise the
+ruled expected value and tolerance are written. Where the reading also names a place of
+the paper (to.as_printed), the ruled value has to be the number printed there, to which
+the field rounds, and where it names a figure (to.drawn), the record of the figure has to
+name the file and field. A label is changed by to.name. A check that the revised paper
+no longer reports and whose file was not superseded keeps file, field and expected
+value and gets a sentence in front of its reference text (ref_prefix).
+
   --report   build everything in memory, print what would be done; write nothing
   --apply    write reproduce/validate.py and the table
   --check    build everything again and compare it with reproduce/validate.py and the
@@ -60,6 +74,10 @@ PROMOTION_MAP = "docs/submission/plosone/promotion_map.csv"
 FIGURE_VALUES = "docs/submission/plosone/revision/figures/figure_values.json"
 
 CLASSES = ("stands", "value changed", "superseded", "not settled")
+# The closing step of brief 10B: the classes that a ruling gives, and the words in which
+# the table of its brief gives an expectation.
+RULED_CLASSES = ("value changed", "no longer reported")
+RULED = re.compile(r"(?:below (?P<below>\d+(?:\.\d+)?)|(?P<exp>-?\d+(?:\.\d+)?), tolerance (?P<tol>\d+(?:\.\d+)?))(?P<now>, as now)?")
 
 # Part C of the lookup (PROMOTION_LOOKUP.md, the table after line 367): the pointers of
 # validate.py into the paper that do not stand as written. Those corrected must be gone
@@ -229,10 +247,12 @@ def lines_with(tag, p, anchor=None):
     return out
 
 
-def token_of(p):
-    m = NUM.search(p)
-    if not m:
+def token_of(p, nth=1):
+    """The nth number of a printed string, and whether a percent sign follows it."""
+    found = list(NUM.finditer(p))
+    if len(found) < nth:
         return None, False
+    m = found[nth - 1]
     tok = m.group(0).rstrip(",")
     pct = p[m.start() + len(tok):m.start() + len(tok) + 1] == "%"
     return tok, pct
@@ -348,6 +368,8 @@ def place(w, v, check, strict):
             err(f"check {check['_i']}: the place {w} prints no number and gives no 'num'")
             return "no number", False, None
         if rounds_to(v, tok, pct):
+            if w.get("nth", 1) != 1:
+                return f"the value of the file rounds to number {w['nth']} of those printed there", True, tok
             return "the value of the file rounds to the printed number", True, tok
         if not strict and condition(check, as_float(tok)):
             return "the printed number meets the condition of the check", True, None
@@ -360,7 +382,7 @@ def place(w, v, check, strict):
             err(f"check {check['_i']}: «{w['p']}» with «{w.get('a')}» stands on no line of {t}"
                 f" (the words alone: lines {cand[:8]})")
             return f"{t}: not found", w["p"], "not found", False, None
-        tok, pct = token_of(w["p"])
+        tok, pct = token_of(w["p"], w.get("nth", 1))
         how, ok, number = judge(tok, pct)
         return f"{t}:{hits[0]}", w["p"], how, ok, number
     if t == "S13":
@@ -493,7 +515,26 @@ def new_expected(i, spec, places, raw, old):
     """The expected value of a changed check: (as source text, as value), by item of the
     dict. Called only when every place agrees with the value of the file."""
     src = {}
-    if spec.get("int"):
+    if "ruled" in spec:
+        # the closing step of brief 10B: the expectation that the adviser's ruling gives
+        m = RULED.fullmatch(spec["ruled"]["expectation"])
+        if spec.get("int") or "form" in spec or (m.group("now") and "as_printed" in spec):
+            sys.exit(f"check {i}: a ruled expectation goes with no other rule for the expected value")
+        if m.group("now"):
+            if spec["ruled"]["expectation"] != expects(old) + ", as now":
+                sys.exit(f"check {i}: the expectation is ruled to stay as it is, and the check expects {expects(old)}")
+        else:
+            if "expected" not in old or m.group("exp") is None:
+                sys.exit(f"check {i}: the form of the check would change")
+            src["expected"] = m.group("exp")
+            if ast.literal_eval(m.group("tol")) != old["tolerance"]:
+                src["tolerance"] = m.group("tol")
+            if "as_printed" in spec:
+                number = places[spec["as_printed"]][4]
+                if number is None or as_literal(number) != m.group("exp"):
+                    sys.exit(f"check {i}: the ruled expected value is not the number that the place"
+                             f" {spec['as_printed']} prints and the file rounds to")
+    elif spec.get("int"):
         if "as_printed" in spec or "expected" not in old:
             sys.exit(f"check {i}: 'int' goes with a check of the form expected and tolerance, alone")
         if isinstance(raw, bool) or float(raw) != int(float(raw)):
@@ -547,19 +588,23 @@ def build():
         rd = readings.get(i)
         lookup_class = lk["class"]
         if lookup_class == "not settled":
-            if rd is None or rd.get("class") not in CLASSES:
+            ruling = (rd or {}).get("ruling")
+            if rd is None or rd.get("class") not in (RULED_CLASSES if ruling else CLASSES):
                 err(f"check {i}: the lookup gives no class and the readings give none")
-                rd = rd or {"class": "not settled"}
-            cls, by = rd["class"], "by hand (Step 4.5)"
+                rd = dict(rd or {}, **{"class": "not settled"})
+            cls = rd["class"]
+            by = f"the adviser's ruling (closing step of brief 10B): {ruling}" if ruling else "by hand (Step 4.5)"
         else:
             cls = lookup_class
+            if rd is not None and "ruling" in rd:
+                err(f"check {i}: a ruling of the closing step on a check that the lookup classes")
             if rd is not None and rd.get("class", cls) != cls:
                 err(f"check {i}: the reading gives the class {rd.get('class')!r}, the lookup {cls!r}")
             by = {"stands": "the lookup (Step 4.4)", "value changed": "the lookup (Step 4.1 and 4.2)",
                   "no longer reported": "the lookup (Step 4.3)"}[cls] + ": " + lk["decided_by"]
         rd = rd or {}
         unknown = set(rd) - {"i", "class", "basis", "where", "to", "departs_from_lookup", "ref", "explained",
-                             "note", "settle", "inline_comment"}
+                             "note", "settle", "inline_comment", "ruling", "ref_prefix"}
         if unknown:
             sys.exit(f"check {i}: the reading has items that the script does not know: {sorted(unknown)}")
         raw_old, v_old = value_of(old)
@@ -574,8 +619,10 @@ def build():
             err(f"check {i}: class 'value changed' without a new file or value")
         if cls == "not settled" and not rd.get("settle"):
             err(f"check {i}: not settled, and the reading does not say what would settle it")
+        ruled = m_ruled = None
         if spec is not None:
-            if set(spec) - {"file", "key", "as_printed", "form", "int", "assert"} or ("file" in spec) != ("key" in spec):
+            if (set(spec) - {"file", "key", "as_printed", "form", "int", "assert", "ruled", "name", "drawn"}
+                    or ("file" in spec) != ("key" in spec)):
                 sys.exit(f"check {i}: the reading's 'to' is not understood: {spec}")
             for k in ("file", "key"):
                 if k in spec:
@@ -587,11 +634,47 @@ def build():
                 held = resolve(load_json(new["file"]), field)
                 if str(held) != text:
                     err(f"check {i}: {new['file']}, {field} holds {held!r}, not {text!r}")
-        raw_new, v_new = value_of(new)
+            ruled = spec.get("ruled")
+            if (ruled is not None) != ("ruling" in rd) or (ruled is None and ("name" in spec or "drawn" in spec)):
+                sys.exit(f"check {i}: a ruled expectation goes with a ruling, and a new label or a figure's record with a ruled expectation")
+            if ruled is not None:
+                m_ruled = RULED.fullmatch(ruled.get("expectation", "")) if set(ruled) == {"expectation", "holds"} else None
+                if m_ruled is None or "file" not in spec:
+                    sys.exit(f"check {i}: the ruled expectation is not understood, or no file and field go with it: {spec}")
+            if "name" in spec:
+                new["name"] = spec["name"]
+                item_src["name"] = str_literal(spec["name"])
+        elif "ruling" in rd and cls != "no longer reported":
+            sys.exit(f"check {i}: a ruling without a file and field, on a check that is not classed as no longer reported")
+        try:
+            raw_new, v_new = value_of(new)
+        except (OSError, KeyError, IndexError, TypeError, ValueError):
+            if ruled is None:
+                raise
+            # stop point 1 of the closing step: the field is missing
+            sys.exit(f"check {i}: {new['file']} is not there or has no field {new['key']} that holds a number or a"
+                     " statement; the brief of the closing step names this file and field")
+        if ruled is not None:
+            # stop point 1 of the closing step: the field has to hold the value that the table of its brief gives
+            if json.dumps(raw_new) != ruled["holds"]:
+                err(f"check {i}: {new['file']}, {new['key']} holds {json.dumps(raw_new)}; the brief of the closing step gives {ruled['holds']}")
+            if "drawn" in spec:
+                # Step 1.2 of the closing step: the record of the figure names this file and field
+                w_fig = rd["where"][spec["drawn"]]
+                es = [e for e in figure_entries() if e["figure"] == w_fig.get("fig") and e["panel"] == w_fig.get("panel")
+                      and e["what"].startswith(w_fig.get("what", "\0"))]
+                parts = new["key"].split(".")
+                named = (len(es) == 1 and es[0]["file"] == new["file"] and es[0].get("kind") == "json_table"
+                         and es[0].get("path") == parts[:-2] and es[0].get("table_field") == parts[-1]
+                         and all(resolve(load_json(new["file"]), ".".join(parts[:-1])).get(k) == val
+                                 for k, val in (es[0].get("where") or {}).items()))
+                if not named:
+                    err(f"check {i}: the record of the figure does not name {new['file']}, {new['key']} as the source of what it draws")
 
         # the places of the revised paper, held against the value of the file that the
-        # check reads from now on
-        strict = spec is not None
+        # check reads from now on; a ruled expectation that stays "as now" is held as the
+        # expectation of a standing check is
+        strict = spec is not None and not (m_ruled is not None and m_ruled.group("now"))
         places = [place(w, v_new, dict(new, _i=i), strict) for w in rd.get("where", [])]
         if not rd.get("where"):
             if cls == "stands" and lookup_class == "stands":
@@ -612,6 +695,17 @@ def build():
                 s, val = new_expected(i, spec, places, raw_new, old)
                 item_src.update(s)
                 new.update(val)
+                if ruled is not None and expects(new) + (", as now" if m_ruled.group("now") else "") != ruled["expectation"]:
+                    err(f"check {i}: the check would expect {expects(new)}; the brief of the closing step gives {ruled['expectation']}")
+        if left_47 and "name" in item_src:
+            new["name"] = old["name"]
+            del item_src["name"]
+        if "ref_prefix" in rd:
+            # Step 2 of the closing step: a sentence in front of the reference text that the check has
+            if "ref" in rd or cls != "no longer reported" or "ruling" not in rd:
+                sys.exit(f"check {i}: a sentence in front of the reference text goes with a ruled check that is no longer"
+                         " reported, and with no other reference text")
+            rd = dict(rd, ref=rd["ref_prefix"] + old["paper_ref"])
         if "ref" in rd and not left_47:
             new["paper_ref"] = rd["ref"]
             item_src["paper_ref"] = wrapped_literal("paper_ref", rd["ref"])
