@@ -1,0 +1,599 @@
+{
+ "what": "Brief 11, Part 0: the remote and the three Zenodo records as found, before any change of this brief",
+ "read_on": "2026-12-14",
+ "sources": [
+  "https://zenodo.org/api/records/<id> and https://zenodo.org/api/records/<id>/versions",
+  "https://api.datacite.org/dois/<doi>",
+  "git ls-remote origin"
+ ],
+ "note": "Nothing was fetched when this file was written: it is formed from the answers saved in Part 0. A DOI that does not resolve at DataCite is recorded with the answer of the API. The three reserved DOIs belong to drafts that are not published; that they do not resolve was expected.",
+ "remote_refs": [
+  {
+   "ref": "HEAD",
+   "commit": "adc9e095b8bef17cad6c9a705323a9a22c4f40e7"
+  },
+  {
+   "ref": "refs/heads/main",
+   "commit": "adc9e095b8bef17cad6c9a705323a9a22c4f40e7"
+  },
+  {
+   "ref": "refs/heads/plosone",
+   "commit": "adc9e095b8bef17cad6c9a705323a9a22c4f40e7"
+  },
+  {
+   "ref": "refs/tags/pcompbiol-submission-2026-06",
+   "commit": "4db20be26789ef96e1e6dd88bd0b255fce751ae1"
+  },
+  {
+   "ref": "refs/tags/pcompbiol-submission-2026-06^{}",
+   "commit": "4fca9428dc1b5aae34029572cf3e1920bafb7847"
+  },
+  {
+   "ref": "refs/tags/zenodo-v2-2026-08",
+   "commit": "b0e1b9e564e2c496b39bb5494c8ad1cd2a5cf9cb"
+  },
+  {
+   "ref": "refs/tags/zenodo-v2-2026-08^{}",
+   "commit": "5e7741444609bec21916ab848a3aa3719359192a"
+  },
+  {
+   "ref": "refs/tags/zenodo-v3-2026-08",
+   "commit": "f9fa7216effde49e1f65ed1ddce75425764d6fa0"
+  },
+  {
+   "ref": "refs/tags/zenodo-v3-2026-08^{}",
+   "commit": "98e67a7fa7a7d940c1af3d99fdfcd2b2ce857a36"
+  }
+ ],
+ "records": {
+  "code": {
+   "all_versions_doi_shown_by_zenodo": "10.5281/zenodo.20735611",
+   "reserved_doi_of_the_new_version": "10.5281/zenodo.25196279",
+   "published_versions": [
+    {
+     "doi": "10.5281/zenodo.20735612",
+     "record_id": "20735612",
+     "all_versions_doi_shown_by_zenodo": "10.5281/zenodo.20735611",
+     "created": "2026-06-18T20:36:34.933872+00:00",
+     "files": [
+      {
+       "name": "cellwarp-code-4fca942.zip",
+       "bytes": 98994438,
+       "checksum": "md5:145801dfa1b13cd207c9933ff3254b6d"
+      }
+     ],
+     "title": "CellWarp: analysis code for \"Quantifying the conserved geometry of cell-type identity across mammalian species\"",
+     "version": null,
+     "publication_date": "2026-06-17",
+     "license": "mit-license",
+     "resource_type": "software",
+     "creators": [
+      {
+       "name": "Devadas, Sriram",
+       "orcid": "0009-0002-9180-1390",
+       "affiliation": null
+      }
+     ],
+     "keywords": null,
+     "related_identifiers": [
+      {
+       "relation": "isDerivedFrom",
+       "identifier": "https://github.com/sriramdevadas/cellwarp",
+       "scheme": "url",
+       "resource_type": "software"
+      },
+      {
+       "relation": "references",
+       "identifier": "10.5281/zenodo.20735640",
+       "scheme": "doi",
+       "resource_type": "dataset"
+      }
+     ],
+     "description": "<p>Analysis code accompanying the paper \"Quantifying the conserved geometry of cell-type identity across mammalian species\"</p>",
+     "version_number": 1
+    },
+    {
+     "doi": "10.5281/zenodo.22083132",
+     "record_id": "22083132",
+     "all_versions_doi_shown_by_zenodo": "10.5281/zenodo.20735611",
+     "created": "2026-08-24T15:15:59.278201+00:00",
+     "files": [
+      {
+       "name": "cellwarp-code-5e77414.zip",
+       "bytes": 101906462,
+       "checksum": "md5:2db39f949f43baf0ed84f68cf6b106d3"
+      }
+     ],
+     "title": "CellWarp: analysis code for the cross-species transcriptomic-geometry study",
+     "version": "5e77414",
+     "publication_date": "2026-08-24",
+     "license": "mit-license",
+     "resource_type": "software",
+     "creators": [
+      {
+       "name": "Devadas, Sriram",
+       "orcid": "0009-0002-9180-1390",
+       "affiliation": null
+      }
+     ],
+     "keywords": null,
+     "related_identifiers": [
+      {
+       "relation": "isSupplementTo",
+       "identifier": "https://github.com/sriramdevadas/cellwarp",
+       "scheme": "url",
+       "resource_type": "software"
+      },
+      {
+       "relation": "references",
+       "identifier": "10.5281/zenodo.20735639",
+       "scheme": "doi",
+       "resource_type": "dataset"
+      }
+     ],
+     "description": "<p>CellWarp: a Procrustes-based geometric framework for quantifying cross-species transcriptomic coherence at the cell-type level.</p>",
+     "version_number": 2
+    },
+    {
+     "doi": "10.5281/zenodo.22104908",
+     "record_id": "22104908",
+     "all_versions_doi_shown_by_zenodo": "10.5281/zenodo.20735611",
+     "created": "2026-08-26T02:53:06.908625+00:00",
+     "files": [
+      {
+       "name": "cellwarp-code-98e67a7.zip",
+       "bytes": 101528695,
+       "checksum": "md5:98efed5492ace31e776670f74f1a66bd"
+      }
+     ],
+     "title": "CellWarp: analysis code for the cross-species transcriptomic-geometry study",
+     "version": "98e67a7",
+     "publication_date": "2026-08-26",
+     "license": "mit-license",
+     "resource_type": "software",
+     "creators": [
+      {
+       "name": "Devadas, Sriram",
+       "orcid": "0009-0002-9180-1390",
+       "affiliation": null
+      }
+     ],
+     "keywords": null,
+     "related_identifiers": [
+      {
+       "relation": "isSupplementTo",
+       "identifier": "https://github.com/sriramdevadas/cellwarp",
+       "scheme": "url",
+       "resource_type": "software"
+      },
+      {
+       "relation": "references",
+       "identifier": "10.5281/zenodo.20735639",
+       "scheme": "doi",
+       "resource_type": "dataset"
+      }
+     ],
+     "description": "<p>CellWarp: a Procrustes-based geometric framework for quantifying cross-species transcriptomic coherence at the cell-type level.</p>",
+     "version_number": 3
+    }
+   ],
+   "datacite": [
+    {
+     "doi": "10.5281/zenodo.20735612",
+     "resolves_at_datacite": true,
+     "state": "findable",
+     "version": null,
+     "related_identifiers": [
+      {
+       "relation": "IsDerivedFrom",
+       "identifier": "https://github.com/sriramdevadas/cellwarp"
+      },
+      {
+       "relation": "IsVersionOf",
+       "identifier": "10.5281/zenodo.20735611"
+      },
+      {
+       "relation": "References",
+       "identifier": "10.5281/zenodo.20735640"
+      }
+     ],
+     "rights": [
+      "mit"
+     ],
+     "creators": [
+      {
+       "name": "Devadas, Sriram",
+       "affiliation": []
+      }
+     ]
+    },
+    {
+     "doi": "10.5281/zenodo.22083132",
+     "resolves_at_datacite": true,
+     "state": "findable",
+     "version": "5e77414",
+     "related_identifiers": [
+      {
+       "relation": "IsSupplementTo",
+       "identifier": "https://github.com/sriramdevadas/cellwarp"
+      },
+      {
+       "relation": "IsVersionOf",
+       "identifier": "10.5281/zenodo.20735611"
+      },
+      {
+       "relation": "References",
+       "identifier": "10.5281/zenodo.20735639"
+      }
+     ],
+     "rights": [
+      "mit"
+     ],
+     "creators": [
+      {
+       "name": "Devadas, Sriram",
+       "affiliation": []
+      }
+     ]
+    },
+    {
+     "doi": "10.5281/zenodo.22104908",
+     "resolves_at_datacite": true,
+     "state": "findable",
+     "version": "98e67a7",
+     "related_identifiers": [
+      {
+       "relation": "IsSupplementTo",
+       "identifier": "https://github.com/sriramdevadas/cellwarp"
+      },
+      {
+       "relation": "IsVersionOf",
+       "identifier": "10.5281/zenodo.20735611"
+      },
+      {
+       "relation": "References",
+       "identifier": "10.5281/zenodo.20735639"
+      }
+     ],
+     "rights": [
+      "mit"
+     ],
+     "creators": [
+      {
+       "name": "Devadas, Sriram",
+       "affiliation": []
+      }
+     ]
+    },
+    {
+     "doi": "10.5281/zenodo.20735611",
+     "resolves_at_datacite": true,
+     "state": "findable",
+     "version": "98e67a7",
+     "related_identifiers": [
+      {
+       "relation": "HasVersion",
+       "identifier": "10.5281/zenodo.20735612"
+      },
+      {
+       "relation": "HasVersion",
+       "identifier": "10.5281/zenodo.22083132"
+      },
+      {
+       "relation": "HasVersion",
+       "identifier": "10.5281/zenodo.22104908"
+      },
+      {
+       "relation": "IsSupplementTo",
+       "identifier": "https://github.com/sriramdevadas/cellwarp"
+      },
+      {
+       "relation": "References",
+       "identifier": "10.5281/zenodo.20735639"
+      }
+     ],
+     "rights": [
+      "mit"
+     ],
+     "creators": [
+      {
+       "name": "Devadas, Sriram",
+       "affiliation": []
+      }
+     ]
+    },
+    {
+     "doi": "10.5281/zenodo.25196279",
+     "resolves_at_datacite": false,
+     "answer": "The resource you are looking for doesn't exist."
+    }
+   ]
+  },
+  "outputs": {
+   "all_versions_doi_shown_by_zenodo": "10.5281/zenodo.20735639",
+   "reserved_doi_of_the_new_version": "10.5281/zenodo.25196340",
+   "published_versions": [
+    {
+     "doi": "10.5281/zenodo.20735640",
+     "record_id": "20735640",
+     "all_versions_doi_shown_by_zenodo": "10.5281/zenodo.20735639",
+     "created": "2026-06-18T20:38:25.987640+00:00",
+     "files": [
+      {
+       "name": "cellwarp-data-4fca942.zip",
+       "bytes": 85517820,
+       "checksum": "md5:847b4dd2caa7fb64975571de3a49ea92"
+      }
+     ],
+     "title": "CellWarp: analysis outputs for \"Quantifying the conserved geometry of cell-type identity across mammalian species\"",
+     "version": null,
+     "publication_date": "2026-06-17",
+     "license": "cc-zero",
+     "resource_type": "dataset",
+     "creators": [
+      {
+       "name": "Devadas, Sriram",
+       "orcid": "0009-0002-9180-1390",
+       "affiliation": "Independent Researcher"
+      }
+     ],
+     "keywords": null,
+     "related_identifiers": [
+      {
+       "relation": "references",
+       "identifier": "10.5281/zenodo.20735612",
+       "scheme": "doi",
+       "resource_type": "software"
+      }
+     ],
+     "description": "<p>Analysis outputs accompanying the paper \"Quantifying the conserved geometry of cell-type identity across mammalian species\"</p>",
+     "version_number": 1
+    },
+    {
+     "doi": "10.5281/zenodo.22083465",
+     "record_id": "22083465",
+     "all_versions_doi_shown_by_zenodo": "10.5281/zenodo.20735639",
+     "created": "2026-08-24T15:34:34.856625+00:00",
+     "files": [
+      {
+       "name": "cellwarp-data-5e77414.zip",
+       "bytes": 84852061,
+       "checksum": "md5:6a1c646bdfcf24cad728365816ca1b29"
+      }
+     ],
+     "title": "CellWarp: original analysis outputs (Class-O)",
+     "version": "5e77414",
+     "publication_date": "2026-08-24",
+     "license": "cc-zero",
+     "resource_type": "dataset",
+     "creators": [
+      {
+       "name": "Devadas, Sriram",
+       "orcid": "0009-0002-9180-1390",
+       "affiliation": "Independent Researcher"
+      }
+     ],
+     "keywords": null,
+     "related_identifiers": [
+      {
+       "relation": "references",
+       "identifier": "10.5281/zenodo.20735611",
+       "scheme": "doi",
+       "resource_type": "software"
+      },
+      {
+       "relation": "isSupplementTo",
+       "identifier": "https://github.com/sriramdevadas/cellwarp",
+       "scheme": "url",
+       "resource_type": "software"
+      }
+     ],
+     "description": "<p>Original analysis outputs from the CellWarp cross-species transcriptomic-geometry study. Contains computed outputs only: all tracked files under output/, all figures under figures/, and the data-type result files under analysis/ (.csv/.json/.npy/.png/.tsv/.npz). Raw third-party atlases (Class-R) and derived intermediates (Class-D centroids) are not included and are regenerable -- see the dropped-classes regeneration map in DEPOSIT_MANIFEST.md and DATA_SOURCES.md. The code that produced these outputs, plus the input reference tables, is deposited separately under DOI 10.5281/zenodo.20735611 (MIT).</p>",
+     "version_number": 2
+    }
+   ],
+   "datacite": [
+    {
+     "doi": "10.5281/zenodo.20735640",
+     "resolves_at_datacite": true,
+     "state": "findable",
+     "version": null,
+     "related_identifiers": [
+      {
+       "relation": "IsVersionOf",
+       "identifier": "10.5281/zenodo.20735639"
+      },
+      {
+       "relation": "References",
+       "identifier": "10.5281/zenodo.20735612"
+      }
+     ],
+     "rights": [
+      "cc0-1.0"
+     ],
+     "creators": [
+      {
+       "name": "Devadas, Sriram",
+       "affiliation": [
+        "Independent Researcher"
+       ]
+      }
+     ]
+    },
+    {
+     "doi": "10.5281/zenodo.22083465",
+     "resolves_at_datacite": true,
+     "state": "findable",
+     "version": "5e77414",
+     "related_identifiers": [
+      {
+       "relation": "IsSupplementTo",
+       "identifier": "https://github.com/sriramdevadas/cellwarp"
+      },
+      {
+       "relation": "IsVersionOf",
+       "identifier": "10.5281/zenodo.20735639"
+      },
+      {
+       "relation": "References",
+       "identifier": "10.5281/zenodo.20735611"
+      }
+     ],
+     "rights": [
+      "cc0-1.0"
+     ],
+     "creators": [
+      {
+       "name": "Devadas, Sriram",
+       "affiliation": [
+        "Independent Researcher"
+       ]
+      }
+     ]
+    },
+    {
+     "doi": "10.5281/zenodo.20735639",
+     "resolves_at_datacite": true,
+     "state": "findable",
+     "version": "5e77414",
+     "related_identifiers": [
+      {
+       "relation": "HasVersion",
+       "identifier": "10.5281/zenodo.20735640"
+      },
+      {
+       "relation": "HasVersion",
+       "identifier": "10.5281/zenodo.22083465"
+      },
+      {
+       "relation": "IsSupplementTo",
+       "identifier": "https://github.com/sriramdevadas/cellwarp"
+      },
+      {
+       "relation": "References",
+       "identifier": "10.5281/zenodo.20735611"
+      }
+     ],
+     "rights": [
+      "cc0-1.0"
+     ],
+     "creators": [
+      {
+       "name": "Devadas, Sriram",
+       "affiliation": [
+        "Independent Researcher"
+       ]
+      }
+     ]
+    },
+    {
+     "doi": "10.5281/zenodo.25196340",
+     "resolves_at_datacite": false,
+     "answer": "The resource you are looking for doesn't exist."
+    }
+   ]
+  },
+  "basal_ganglia": {
+   "all_versions_doi_shown_by_zenodo": "10.5281/zenodo.22073207",
+   "reserved_doi_of_the_new_version": "10.5281/zenodo.25124411",
+   "published_versions": [
+    {
+     "doi": "10.5281/zenodo.22073208",
+     "record_id": "22073208",
+     "all_versions_doi_shown_by_zenodo": "10.5281/zenodo.22073207",
+     "created": "2026-08-24T00:16:49.845009+00:00",
+     "files": [
+      {
+       "name": "cellwarp-basal-ganglia-bf562d2.zip",
+       "bytes": 94440461,
+       "checksum": "md5:ab2f678defe0e5b61d086ea3e5e9083e"
+      }
+     ],
+     "title": "CellWarp: basal-ganglia primate replication of the two-layer decomposition",
+     "version": "bf562d2",
+     "publication_date": "2026-08-24",
+     "license": "cc-by-nc-4.0",
+     "resource_type": "dataset",
+     "creators": [
+      {
+       "name": "Devadas, Sriram",
+       "orcid": "0009-0002-9180-1390",
+       "affiliation": "Independent Researcher, Acton, MA, USA"
+      }
+     ],
+     "keywords": null,
+     "related_identifiers": [
+      {
+       "relation": "isDerivedFrom",
+       "identifier": "10.64898/2025.12.15.694496",
+       "scheme": "doi",
+       "resource_type": "dataset"
+      },
+      {
+       "relation": "references",
+       "identifier": "10.5281/zenodo.20735612",
+       "scheme": "doi",
+       "resource_type": "software"
+      },
+      {
+       "relation": "isSupplementedBy",
+       "identifier": "https://github.com/sriramdevadas/cellwarp",
+       "scheme": "url",
+       "resource_type": "software"
+      }
+     ],
+     "description": "<p>Independent primate replication of the CellWarp two-layer decomposition, containing both the analysis code and the derived data it runs on. On a harmonized 10x basal-ganglia atlas it reproduces the finding that the configuration-optimal Procrustes alignment compresses the within-type covariance axis while it remains above its permutation null, across three same-protocol cross-species pairs (Human&ndash;Macaque, Human&ndash;Marmoset, Macaque&ndash;Marmoset) under both unscaled and per-gene-standardized weightings. The CellWarp method is pinned as a versioned dependency rather than vendored. The source atlas is not redistributed; see doi:10.64898/2025.12.15.694496. Licensed CC BY-NC 4.0 as a whole, following the source atlas; the Python sources under analysis/bg/ are additionally offered under MIT.</p>",
+     "version_number": 1
+    }
+   ],
+   "datacite": [
+    {
+     "doi": "10.5281/zenodo.22073208",
+     "resolves_at_datacite": true,
+     "state": "findable",
+     "version": "bf562d2",
+     "related_identifiers": [
+      {
+       "relation": "IsDerivedFrom",
+       "identifier": "10.64898/2025.12.15.694496"
+      },
+      {
+       "relation": "IsSupplementedBy",
+       "identifier": "https://github.com/sriramdevadas/cellwarp"
+      },
+      {
+       "relation": "IsVersionOf",
+       "identifier": "10.5281/zenodo.22073207"
+      },
+      {
+       "relation": "References",
+       "identifier": "10.5281/zenodo.20735612"
+      }
+     ],
+     "rights": [
+      "cc-by-nc-4.0",
+      "Copyright (c) 2026 Sriram Devadas"
+     ],
+     "creators": [
+      {
+       "name": "Devadas, Sriram",
+       "affiliation": [
+        "Independent Researcher, Acton, MA, USA"
+       ]
+      }
+     ]
+    },
+    {
+     "doi": "10.5281/zenodo.22073207",
+     "resolves_at_datacite": false,
+     "answer": "The resource you are looking for doesn't exist."
+    },
+    {
+     "doi": "10.5281/zenodo.25124411",
+     "resolves_at_datacite": false,
+     "answer": "The resource you are looking for doesn't exist."
+    }
+   ]
+  }
+ }
+}
