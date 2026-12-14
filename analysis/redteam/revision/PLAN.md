@@ -1143,3 +1143,28 @@ z. Section 3 of the declarations file takes the competing-interests statement th
 z2. Data and code availability and the declarations cite the DOI that the author reserved on
     12 December for version 2 of the basal-ganglia deposit, 10.5281/zenodo.25124411. It is
     registered when that version is published; nothing is published under this amendment.
+
+2026-12-13. Brief 10A, amendment 5. Written by the adviser on 2026-12-13, after the send-back of the fifth pass (RESULTS_brief10a_pass5.md, tip fff6f32).
+
+## Brief 10A, amendment 5 (2026-12-13): closing step of the fifth pass
+
+No analysis is run under this amendment and no result changes. Nothing becomes canonical.
+
+a. Ruling on stop point 7 of the fifth pass. The header of figures/src/make_figure7.py is the
+   docstring of the module, so the test of Part 4, step 3, as the brief worded it, could not be
+   met by any correction of the header. The test is read by its purpose, that no code changed:
+   the syntax tree of the script with the module docstring left out is the same before and
+   after, and the diff shows the lines of item 7 and no other. The record of the fifth pass
+   shows both. The stored patch is applied, and item x of amendment 4 is thereby carried out.
+b. Point 10, row 2, of the fifth pass. The legend of S2 Fig gives the smallest correlation of
+   panel A as 0.755: the stored value, 0.7554621848739497, at three decimals. The legend
+   printed 0.756, as the submitted legend did, the rounding of a value already rounded to
+   0.7555. No other place of the paper prints the number. This is the sixth issue of
+   SUPPORTING_TEXT_PROPOSED.md; MAIN_TEXT_PROPOSED.md and S13_PUBLIC_CHANGES.csv are not
+   reissued.
+c. Point 17, row 2, of the fifth pass: no change. The sentence of line 95 cites S1 Table and
+   S1 Text together, and the two hold every factor that it names.
+d. Point 19 of the fifth pass. The comment over the label of panel E in
+   figures/src/polish_figS7.py is brought into line with the label. A comment is not in the
+   syntax tree, and no figure changes by it. The word "analysed" in a note of Section 7 of
+   the declarations is left: the note is not text of the journal's form.
