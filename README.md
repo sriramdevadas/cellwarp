@@ -10,8 +10,9 @@ Cross-species geometric morphometrics in transcriptomic space, inspired by D'Arc
 > reader-path fixes land there first and reach a snapshot only at the next deposit.
 >
 > Two things that bite only on the archive route. **Versions 1 and 2 of the zip have no wrapper
-> directory**, so all 1,094 files land wherever you unpack them: unpack those into an empty
-> directory rather than into `~/Downloads`; version 3 onward carries a wrapper and does not have
+> directory**, so all their files (1,100 in version 1, 1,094 in version 2) land wherever you unpack
+> them: unpack those into an empty directory rather than into `~/Downloads`; version 3 onward
+> carries a wrapper and does not have
 > this problem. And extracting needs `unzip`, which a minimal Linux image (including stock
 > `ubuntu:24.04`) does not ship: `sudo apt-get install -y unzip` first, or use
 > `python3 -m zipfile -e <file>.zip .`, which needs nothing beyond the Python you already have.
@@ -97,9 +98,11 @@ pip install -e ".[dev]"
 ```
 
 **Which install?** `.[dev]` is enough for the four reproduction gates, the test suite and the
-library snippet below; it is what the Docker image installs. **Measured, not assumed**: in a clean
-Python 3.12 environment carrying nothing but `pip install -e ".[dev]"`: Gate 1 232/232, Gate 2 195
-passed, Gate 3 30/30 pairs, Gate 4 3 of 3. That sentence was false until 2026-08-25, when the first
+library snippet below; it is what the Docker image installs. On the revised paper the four gates
+give, as measured in December 2026 with `sh scripts/run-gates.sh all`: Gate 1 232/232, Gate 2 506 passed,
+Gate 3 30/30 pairs, Gate 4 3 of 3. **Measured, not assumed**, in August 2026 on the paper as
+submitted, in a clean Python 3.12 environment carrying nothing but `pip install -e ".[dev]"`:
+Gate 1 232/232, Gate 2 195 passed, Gate 3 30/30 pairs, Gate 4 3 of 3. That sentence was false until 2026-08-25, when the first
 `docker build` ever executed failed on a missing `openpyxl`; the fix was to add it to `[dev]`, where
 a test dependency belongs, rather than to the image. Reproducing the paper end to end
 additionally needs `[lock]`, which pins the exact versions that produced the published numbers:
@@ -202,6 +205,13 @@ which is why the gates are green *before* you reproduce anything.
 [reproduce/README.md](reproduce/README.md#after-a-full-run-rebuild-the-packet-before-the-gates-mean-anything)
 gives the full stage-by-stage account of which pairs drift and why.
 
+**December 2026, the revised paper.** The paragraph above was measured on the paper as submitted. By
+the stage list, a full run now also leaves two canonical files of the revised paper, S1 Table and
+S3 Fig, as the producers of the paper as submitted write them; `python
+docs/submission/plosone/promote_review_copy.py` writes the files of the revised paper back, and it
+goes before the `--rebuild`. The same section of `reproduce/README.md` has the detail. This is a
+reading of the stage list: no full run has been made on the revised paper.
+
 `build-essential` and `python3.12-dev` are needed because `[lock]` installs SAMap, whose dependency `hnswlib` is built from source. This bites on Linux only. Neither the fast path nor the `.[dev]` gate install needs them. It fails two different ways and the message tells you which package is missing:
 
 - **No compiler at all** (`build-essential` missing):
@@ -230,7 +240,7 @@ The pin is two-sided, so a **newer** Python fails too, with a different message:
 
 **Tested on.** Fast path: macOS 15 on Apple silicon, and Ubuntu 24.04 on x86-64. Full pipeline: Ubuntu 24.04 on x86-64 only, three times, end to end with four green gates, most recently 2026-08-26 on AWS `r6i.4xlarge`, AMI `ami-052355af2a014bd2c` (`ubuntu-noble-24.04-amd64-server-20260714`, booting as Ubuntu 24.04.4), 3 h 09 m 10 s, exit 0. The full pipeline on macOS is untested. Windows is untested throughout, natively and in Docker alike. Nothing is known to be wrong with either; nothing has been checked.
 
-The pipeline downloads human/mouse atlas data from CELLxGENE Census, runs QC, executes the 35-type Procrustes analysis with permutation testing, and validates all supplementary analyses. After completion, `reproduce/validate.py` checks key statistics against the manuscript values, and the frozen submission text is pinned by `reproduce/MANUSCRIPT_MD5`: the manuscript (`docs/submission/plosone/manuscript_combined.txt`) and both supporting-information texts (`S1_Text.txt`, `S2_Text.txt`), verified with `md5sum -c reproduce/MANUSCRIPT_MD5`, Gate 4.
+The pipeline downloads human/mouse atlas data from CELLxGENE Census, runs QC, executes the 35-type Procrustes analysis with permutation testing, and validates all supplementary analyses. After completion, `reproduce/validate.py` checks key statistics against the manuscript values, and the frozen text of the paper, since December 2026 the revised text, is pinned by `reproduce/MANUSCRIPT_MD5`: the manuscript (`docs/submission/plosone/manuscript_combined.txt`) and both supporting-information texts (`S1_Text.txt`, `S2_Text.txt`), verified with `md5sum -c reproduce/MANUSCRIPT_MD5`, Gate 4.
 
 ## Reproduce in Docker
 
@@ -265,7 +275,7 @@ scripts/            Pipeline scripts (01-08 core, numbered analysis scripts)
 analysis/           Supplementary analysis directories
 reproduce/          Reproduction pipeline (run_all.sh, validate.py, config.py)
 tests/              Unit and integration tests
-docs/               Manuscript materials (current PLOS ONE submission: docs/submission/plosone/)
+docs/               Manuscript materials (the revised PLOS ONE paper: docs/submission/plosone/; its build scripts: docs/submission/plosone/revision/)
 figures/            Paper figures
 data/               Downloaded data (gitignored)
 output/             Analysis outputs (gitignored)
@@ -279,6 +289,12 @@ output/             Analysis outputs (gitignored)
 | Tabula Sapiens (human) | Census v2025-11-08; figshare 10.6084/m9.figshare.14267219 |
 | Tabula Muris Senis (mouse) | Census v2025-11-08; figshare 10.6084/m9.figshare.12654728 |
 | Ensembl BioMart | Release 115 (GRCh38.p14) |
+| Basal-ganglia atlas (Human and Mammalian Brain Atlas consortium) | Allen Brain Cell Atlas, dataset HMBA-10xMultiome-BG-Aligned, version 20250630 |
+| Primate cortex series (Jorstad et al. 2023) | Neuroscience Multi-omic Archive, release `Great_Ape_MTG_Analysis` (raw reads: NeMO dat-net1412) |
+| Human transcription-factor census (Lambert et al. 2018) | Human TFs v1.01, file `DatabaseExtract_v_1.01.csv` |
+| Gene-set libraries | Enrichr `MSigDB_Hallmark_2020` and `Reactome_Pathways_2024`; MSigDB set `HOUNKPE_HOUSEKEEPING_GENES` (no release recorded for any of the three) |
+| Mouse Cell Atlas (Han et al. 2018) | GEO GSE108097; cell assignments: figshare 5435866 |
+| CellMarker, first release (Zhang et al. 2019) | file `Human_cell_markers.txt`, downloaded 2026-03-16 |
 
 Primary atlas data (Tabula Sapiens, Tabula Muris Senis, CellHint Human) is
 downloaded programmatically from CELLxGENE Census on first run. Optional
@@ -286,6 +302,11 @@ replication and validation datasets (Sun2023, PanSci, T3-E phastCons +
 H3K27ac, DILIrank) require manual fetch from external sources; see
 [DATA_SOURCES.md](DATA_SOURCES.md) for instructions. The pipeline
 gracefully skips analyses whose optional data is absent.
+
+The last six rows of the table are sources that the revised paper names and that this table did
+not list. [DATA_SOURCES.md](DATA_SOURCES.md) has an entry for each and a closing section on the
+terms of the sources; [LICENSE-DATA.md](LICENSE-DATA.md) says how material derived from them is
+offered here.
 
 ## Deposit Artifacts
 
@@ -303,8 +324,10 @@ This table will grow as additional manifest CSVs are deposited.
 
 ## Figure-to-Script Mapping
 
-See [reproduce/figure_script_map.md](reproduce/figure_script_map.md) for a complete
-table mapping every figure and table in the paper to its generating script.
+See [reproduce/figure_script_map.md](reproduce/figure_script_map.md). Its first section maps
+every display item of the revised paper (Fig 1 to 5, Table 1, S1 to S5 Fig, S1 to S18 Table) to the
+script that builds it now and to its deposited file; the sections after it keep the producers of
+the paper as submitted.
 
 ## Running Tests
 
@@ -313,14 +336,15 @@ pip install -e ".[dev]"     # already present if you installed ".[lock,dev]" abo
 pytest tests/ -v
 ```
 
-195 tests covering Procrustes alignment, permutation calibration, end-to-end
-integration, manifest sync, and the submission packet. The count is larger than
+506 tests covering Procrustes alignment, permutation calibration, end-to-end
+integration, manifest sync, the submission packet, and the promotion of the review
+copy to the canonical paths. The count is larger than
 the number of test functions because `tests/test_table1_callouts.py`
-parametrizes two checks over all 64 numbered S13 Table rows.
+parametrizes two checks over all 219 entries of S13 Table.
 
 ## Citation
 
-If you use this work, please cite it according to the metadata in `CITATION.cff` (machine-readable Citation File Format) at the repository root. The analysis code is archived at Zenodo: https://doi.org/10.5281/zenodo.20735611 (MIT License). The analysis outputs are archived at Zenodo: https://doi.org/10.5281/zenodo.20735639 (CC0 1.0). A formal manuscript citation will be added to this section after journal acceptance.
+If you use this work, please cite it according to the metadata in `CITATION.cff` (machine-readable Citation File Format) at the repository root. The analysis code is archived at Zenodo: https://doi.org/10.5281/zenodo.20735611 (MIT License). The analysis outputs are archived at Zenodo: https://doi.org/10.5281/zenodo.20735639 (CC0 1.0). The basal-ganglia primate replication is archived at Zenodo as a record of its own, built from its own repository: https://doi.org/10.5281/zenodo.25124411 (CC BY-NC 4.0). A formal manuscript citation will be added to this section after journal acceptance.
 
 ## Key References
 
@@ -329,8 +353,12 @@ If you use this work, please cite it according to the metadata in `CITATION.cff`
 
 ## Notes for Reviewers and Reproducers
 
-**Reviewer entry-point:** [`CROSSWALK.md`](CROSSWALK.md) maps every Methods subsection,
-figure, and numerical claim to its generating code and output file.
+**Reviewer entry-point:** [`CROSSWALK.md`](CROSSWALK.md) maps every Methods subsection and
+every display item of the revised paper to its generating code, and the numerical claims of the
+paper as submitted, each with the value the revised paper gives it, to the output file that
+holds it. For the tests that the revision added, the closed inventory behind S13 Table
+(`analysis/redteam/revision/s13_inventory_closed_v2.csv`) names the source file and the field of
+each of its 219 entries.
 
 **AI use disclosure:** Generative AI tools (Claude, Anthropic) were used to assist with code development, literature search, and manuscript drafting. All AI-generated content was reviewed, verified, and revised by the author. The author takes full responsibility for the accuracy and integrity of the work. See `docs/declarations.txt` for the full disclosure statement and `docs/REPRODUCIBILITY_AUDIT_v2.md` for a reproducibility audit of an earlier state of this repository (historical snapshot, 2026-04-06; the current reproduction path is the four gates described above).
 
@@ -338,4 +366,8 @@ figure, and numerical claim to its generating code and output file.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT for the software. See [LICENSE](LICENSE).
+
+Result files computed from third-party resources, and tables that are parts of third-party
+resources, are offered as [LICENSE-DATA.md](LICENSE-DATA.md) says; `LICENSE-DATA.files.csv`
+lists them file by file.

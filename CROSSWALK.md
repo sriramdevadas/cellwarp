@@ -1,9 +1,18 @@
 # CROSSWALK: Manuscript → Code
 
-This document maps every Methods subsection and every figure and table in the
-current CellWarp manuscript (PLOS ONE), together with the numerical values behind
-its reportable claims, to the code that produces them and the output file that
+This document maps every Methods subsection and every figure and table of the revised
+CellWarp manuscript (PLOS ONE, revision of December 2026), together with numerical values
+behind its reportable claims, to the code that produces them and the output file that
 contains each value.
+
+It was written for the paper as submitted in August 2026 and is brought to the revised
+paper in these respects. Section 2 maps every display item of the revised paper to the
+script that builds it now. In Sections 1 and 3 every row whose value the revision changed
+gives the value of the revised paper and the file that holds it, and names the submitted
+value as such. The claims that the revision added have no row of their own in Section 3:
+for each of the 219 entries of S13 Table, `analysis/redteam/revision/s13_inventory_closed_v2.csv`
+names the source file and the field (columns `source_file` and `source_field`), and
+`SCOPE.md` lists the tests of `analysis/redteam/` with their scripts and result files.
 
 This is a reproducibility deposit artifact: a reviewer can use this document to
 walk from any specific manuscript claim to the script that generates it and the
@@ -11,7 +20,7 @@ persisted output that contains the value.
 
 Three sections:
 
-1. **Methods → code** -- one entry per current Methods subsection (10 total),
+1. **Methods → code** -- one entry per current Methods subsection (11 total),
    with the primary generating script(s) and output.
 2. **Figures and tables → code** -- one entry per current main- and
    supplementary-figure panel and supplementary table, with generating script
@@ -21,11 +30,11 @@ Three sections:
    script, output file, key or column, and a Status showing how far each is
    established.
 
-Coverage: every Methods subsection; every main- and supporting-figure panel and
-every supplementary table (the 5 main figures, 5 supporting figures and 13
-supplementary tables the manuscript lists, which is where those three counts
-should be checked); and the numerical claims in the manuscript and Supporting
-Information.
+Coverage: every Methods subsection; every display item of the revised paper (the 5 main
+figures, Table 1, the 5 supporting figures and the 18 supporting tables the manuscript
+lists, which is where those counts should be checked); and the numerical claims that the
+manuscript and Supporting Information made as submitted, each with the value the revised
+paper gives it.
 
 Row and status counts are deliberately not stated here. A count in prose that no
 gate reads goes stale the next time a row is added, silently, which is what
@@ -45,8 +54,9 @@ independently value-re-verified here.
 
 Every output file referenced in this CROSSWALK is present in the deposit repository
 at the path shown, with three declared exceptions, each named as absent on the row
-that cites it: the two basal-ganglia length files behind the Status = external rows,
-and `item2_assay_results.json`, whose producer is tracked but whose output is not.
+that cites it: the two basal-ganglia length files, `gene_lengths.csv` behind the
+Status = external rows and `layer2_length_regression*.json`, and
+`item2_assay_results.json`, whose producer is tracked but whose output is not.
 
 For automated regression-checking of the load-bearing statistics, run
 `python reproduce/validate.py` after a full pipeline execution.
@@ -77,7 +87,7 @@ Mantel artifact-ruling controls, bootstrap, leave-one-out cross-validation,
 per-gene-standardized CPC1) are folded into that subsection's script list. Content
 that survives only in Supporting Information rather than as a standalone Methods
 subsection (macaque extension, cross-atlas replications, donor-split and expanded
-negative controls, the ten mechanistic nulls, bootstrap-ranking stability,
+negative controls, the nine mechanistic nulls, bootstrap-ranking stability,
 biological predictors) is not given its own Methods row here; it is indexed in
 Section 3. The former SAMap, CellMarker, and L1000 analyses are cut from the
 current paper and are omitted.
@@ -88,9 +98,10 @@ current paper and are omitted.
 | Data and cell-type matching | `scripts/02_qc_and_normalize.py` (Census fetch, QC, CP10K normalization, centroids); `scripts/08_cell_type_inventory.py` (35-type Cell-Ontology matching, S5 Table); Ensembl BioMart query (1:1 orthologs, archived CSV); `analysis/mouse_lemur/01_run_pipeline.py` (Tabula Microcebus data) | `02_qc_and_normalize.main`, `procrustes.compute_centroids`; `08_cell_type_inventory.main` | `output/phase2/scaled_35types/centroids_*.csv`; `data/phase1/orthologs_human_mouse.csv`; `output/phase2/cell_type_inventory.csv` |
 | The Procrustes framework | `src/cellwarp/procrustes.py` + `scripts/08_scaled_procrustes.py` (joint PCA, superimposition, per-type residuals); `scripts/permutation_1M.py`, `scripts/test_lineage_stratified_permutation.py` (permutation + lineage-stratified nulls); `scripts/07_bootstrap.py`, `scripts/08_loocv.py` (bootstrap, LOOCV robustness); `analysis/independent_pca_sensitivity/run_independent_pca.py`, `analysis/mantel_test/` (artifact-ruling controls, S1 Text §1) | `procrustes.procrustes_align`, `procrustes.pca_reduce_centroids`, `procrustes.permutation_test`, `08_scaled_procrustes.stage4_procrustes` | `output/phase2/scaled_35types/procrustes_results_35.json`; `analysis/permutation_1M/results_1M.json`; `output/validation/lineage_stratified/lineage_stratified_results.json`; `output/phase3/bootstrap/bootstrap_summary.json`, `output/validation/v2_loocv/v2_loocv_results.json`; `analysis/independent_pca_sensitivity/independent_pca_results.json`; `analysis/mantel_test/mantel_results.json` |
 | The two-layer decomposition | `scripts/t3b_ellipsoid_alignment.py` (Layer-2 Krzanowski S, CPC1 drivers) + `scripts/layer3_permutation_test.py` (eigenvalue-conservation null); `analysis/sensitivity_analyses/genestd_standardization.py` (per-gene-standardized CPC1, S1 Text §3) | `t3b.compute_covariance_eigen`, `t3b.compute_alignment_scores`, `t3b.perm_test_label_shuffle`, `t3b.eigenvalue_conservation` | `output/mechanistic/ellipsoid_alignment/summary_stats.json`, `permutation_results.json`; `output/layer3_permutation/layer3_permutation_results.json`; `analysis/sensitivity_analyses/genestd_results.json` |
-| Primate replication (basal ganglia) | `docs/submission/plosone/figures/build_fig2c_bg.py` reproduces the Fig 2C panel here from the vendored `docs/submission/plosone/figures/bg_results/`; the upstream two-layer statistics come from the self-contained basal-ganglia deposit declared in the manuscript's Data and code availability subsection, archived at Zenodo (https://doi.org/10.5281/zenodo.22073208) | n/a (vendored result JSONs; the upstream BG deposit -- length-residualization and low-N robustness -- is an external repository) | `docs/submission/plosone/figures/bg_results/layer2_results_{pair}.json`, `layer2_cpc1_drivers_{pair}_W2_schemeB.csv`; `docs/submission/plosone/figures/Fig2C_bg_replication.{tiff,pdf,png}` |
+| Primate replication (basal ganglia) | Fig 2C of the revised paper is drawn by the review build, `docs/submission/plosone/revision/figures/src/build_main_figures.py` (`build_fig2`, with its copy of `build_fig2c_bg.py`), from `analysis/redteam/revision/rv6_bg_quoted_numbers.json`, which collects the quoted basal-ganglia numbers on the recovered counts; the two-layer statistics themselves come from the self-contained basal-ganglia deposit declared in the manuscript's Data and code availability subsection, archived at Zenodo (https://doi.org/10.5281/zenodo.25124411; version 1 of that record, https://doi.org/10.5281/zenodo.22073208, holds the results of the paper as submitted). `docs/submission/plosone/figures/build_fig2c_bg.py` drew the panel as submitted from the vendored `docs/submission/plosone/figures/bg_results/` | n/a (vendored result JSONs; the upstream BG deposit -- length-residualization and low-N robustness -- is an external repository) | `docs/submission/plosone/figures/bg_results/layer2_results_{pair}.json`, `layer2_cpc1_drivers_{pair}_W2_schemeB.csv` (since December 2026 the recomputed results of version 2 of that record); `docs/submission/plosone/figures/Fig2_two_layers_bg.{pdf,png}` and `Fig2.tif` (panel C); `docs/submission/plosone/figures/Fig2C_bg_replication.{tiff,pdf,png}` (the panel as submitted) |
 | Simulation | `analysis/simulation_study/simulation_study.py` | `generate_centroids`, `calibrate`, `run_power_curve`, `run_ranking_recovery`, `run_null_calibration` | `analysis/simulation_study/simulation_results.json` |
-| Statistical analysis | `scripts/table1_formatting.py` (S13 Table integrity pass, applied in place to the tracked inventory); the family membership rule and per-test corrected p-values are carried by S13 Table itself, not recomputed by a pipeline step | `table1_formatting.main` | `docs/supplementary_materials/table_S13_test_inventory.xlsx`; `pyproject.toml` (Python, seed and library pins named in this subsection) |
+| Analyses added after submission | the scripts of `analysis/redteam/` (its folders `gate1/`, `gate2/`, `gate3/` and `revision/`); `SCOPE.md`, section "`analysis/redteam/` classification (by test)", names the script of each test | n/a (one script for each test) | the result file of each test, which `analysis/redteam/revision/s13_inventory_closed_v2.csv` names in its column `source_file`; S13 Table |
+| Statistical analysis | `docs/submission/plosone/revision/tables/src/build_S13.py` builds S13 Table as the public form of the closed inventory `analysis/redteam/revision/s13_inventory_closed_v2.csv`; the family membership and the per-test corrected p-values are carried by that inventory and by S13 Table, not recomputed by a pipeline step. `scripts/table1_formatting.py` was the integrity pass on the table as submitted (64 rows) | `build_S13.main` | `docs/supplementary_materials/table_S13_test_inventory.xlsx`; `pyproject.toml` (Python, seed and library pins named in this subsection) |
 | Conserved-contribution and identity-gene analysis | `analysis/conserved_contribution/run_gate.py` (conservation score C, geometry attribution, master-TF enrichment gate); `run_robustness.py` (Hartigan dip, Tau); `highN_tf_pvalues.py` (matched-null empirical p-values); `make_table_s11.py` (S11 Table); `make_figure7.py` (Fig 5) | `run_gate.main`, `gate_lib.build_gene_table`, `run_robustness.main` | `analysis/conserved_contribution/gate_results.json`, `robustness_results.json`, `highN_tf_pvalues.json`, `gene_conservation_core.csv`, `donor_stability/donor_stability_results.json` |
 | Data and code availability | n/a (deposit metadata + version-pinned manifest) | n/a | `pyproject.toml`, `requirements.txt`; `data/replication/pan_census_manifest.csv`, `data/replication/tabula_microcebus_metadata.csv`; `docs/supplementary_materials/table_S12_software_environment.csv` |
 | Use of generative AI | n/a (no code) | n/a | n/a |
@@ -99,8 +110,8 @@ current paper and are omitted.
 
 ## 2. Figures and tables → code
 
-Every display item in the current CellWarp paper, mapped to the script that
-generates it and its dependencies. Figure and panel numbers follow the current
+Every display item of the revised CellWarp paper, mapped to the script that builds it now
+and to its deposited (canonical) file. Figure and table numbers follow the revised
 manuscript (`docs/submission/plosone/manuscript_combined.txt`).
 `reproduce/figure_script_map.md` is the authority for how each display item is
 produced; this section covers the same ground from the manuscript's side and does
@@ -108,7 +119,50 @@ not undertake to track it line for line. Old-to-new renumbering (this paper
 descends from a 7-figure PCOMPBIOL draft) is recorded in
 `docs/submission/plosone/NUMBER_DIFF.md` and is out of scope here.
 
+### Display items of the revised paper
+
+Since the promotion of December 2026 the deposited file of every display item is a byte copy of
+the file that the review build writes under `docs/submission/plosone/revision/`
+(`docs/submission/plosone/promotion_map.csv` pairs the two; `tests/test_promotion_sync.py` checks
+them). `reproduce/figure_script_map.md` gives, for each item, the review file as well, the copies
+that draw the panels, and the four scripts that need the submitted file of their item from the
+history.
+
+| Display item | Built by (review build) | Deposited (canonical) file |
+|---|---|---|
+| Fig 1 | `docs/submission/plosone/revision/figures/src/build_main_figures.py` (`build_fig1`) | `docs/submission/plosone/figures/Fig1_configuration_conserved.{pdf,png}`, `docs/submission/plosone/figures/Fig1.tif` |
+| Fig 2 | `docs/submission/plosone/revision/figures/src/build_main_figures.py` (`build_fig2`) | `docs/submission/plosone/figures/Fig2_two_layers_bg.{pdf,png}`, `docs/submission/plosone/figures/Fig2.tif` |
+| Fig 3 | `docs/submission/plosone/revision/figures/src/build_main_figures.py` (`build_fig3`) | `docs/submission/plosone/figures/Fig3_configuration_robust.{pdf,png}`, `docs/submission/plosone/figures/Fig3.tif` |
+| Fig 4 | `docs/submission/plosone/revision/figures/src/build_main_figures.py` (`build_fig4`) | `docs/submission/plosone/figures/Fig4_pertype_not_resolvable.{pdf,png}`, `docs/submission/plosone/figures/Fig4.tif` |
+| Fig 5 | `docs/submission/plosone/revision/figures/src/build_main_figures.py` (`build_fig5`) | `docs/submission/plosone/figures/Fig5_conserved_identity_genes.{pdf,png}`, `docs/submission/plosone/figures/Fig5.tif` |
+| Table 1 | `docs/submission/plosone/revision/text/src/apply_main_text.py` (part of the manuscript text) | `docs/submission/plosone/manuscript_combined.txt` |
+| S1 Fig | `docs/submission/plosone/revision/figures/src/build_submission_figures.py` (`build_s1`) | `figures/submission/supplementary/figS1_pipeline_validation.{pdf,png}` |
+| S2 Fig | `docs/submission/plosone/revision/figures/src/build_submission_figures.py` (`build_s2`) | `figures/submission/supplementary/figS2_parameter_protocol_sensitivity.{pdf,png}` |
+| S3 Fig | `docs/submission/plosone/revision/figures/src/build_submission_figures.py` (`build_s3`) | `figures/submission/supplementary/figS3_bootstrap_rankings.{pdf,png}` |
+| S4 Fig | `docs/submission/plosone/revision/figures/src/build_submission_figures.py` (`build_s4`) | `figures/submission/supplementary/figS4_matched_scale_control.{pdf,png}` |
+| S5 Fig | `docs/submission/plosone/revision/figures/src/build_submission_figures.py` (`build_s5`) | `figures/submission/supplementary/figS5_markernull.{pdf,png}` |
+| S1 Table | `docs/submission/plosone/revision/tables/src/build_S1.py` | `docs/supplementary_materials/table_S1.xlsx` |
+| S2 Table | `docs/submission/plosone/revision/tables/src/copy_tables.py` (byte copy of the table as submitted) | `docs/supplementary_materials/table_S2.xlsx` |
+| S3 Table | `docs/submission/plosone/revision/tables/src/copy_tables.py` (byte copy of the table as submitted) | `docs/supplementary_materials/table_S3.csv` |
+| S4 Table | `docs/submission/plosone/revision/tables/src/copy_tables.py` (byte copy of the table as submitted) | `docs/supplementary_materials/table_S4.csv` |
+| S5 Table | `docs/submission/plosone/revision/tables/src/copy_tables.py` (byte copy of the table as submitted) | `docs/supplementary_materials/table_S5.csv` |
+| S6 Table | `docs/submission/plosone/revision/tables/src/copy_tables.py` (byte copy of the table as submitted) | `docs/supplementary_materials/Table_S6_CPC1_driver_genes.xlsx` |
+| S7 Table | `docs/submission/plosone/revision/tables/src/copy_tables.py` (byte copy of the table as submitted) | `docs/supplementary_materials/table_S7_layer1_housekeeping_exclusion.csv` |
+| S8 Table | `docs/submission/plosone/revision/tables/src/copy_tables.py` (byte copy of the table as submitted) | `docs/supplementary_materials/table_S9_genestd_standardization.csv` |
+| S9 Table | `docs/submission/plosone/revision/tables/src/copy_tables.py` (byte copy of the table as submitted) | `docs/supplementary_materials/table_S9_schemeB_CPC1_markers.csv` |
+| S10 Table | `docs/submission/plosone/revision/tables/src/build_S10.py` | `docs/supplementary_materials/table_S10_markernull.csv` |
+| S11 Table | `docs/submission/plosone/revision/tables/src/copy_tables.py` (byte copy of the table as submitted) | `docs/supplementary_materials/table_S11_gene_conservation.csv` |
+| S12 Table | `docs/submission/plosone/revision/tables/src/copy_tables.py` (byte copy of the table as submitted) | `docs/supplementary_materials/table_S12_software_environment.csv` |
+| S13 Table | `docs/submission/plosone/revision/tables/src/build_S13.py` | `docs/supplementary_materials/table_S13_test_inventory.xlsx` |
+| S14 Table | `docs/submission/plosone/revision/tables/src/build_layer2_dimension_table.py` | `docs/supplementary_materials/table_S14_layer2_dimension.csv` |
+| S15 Table | `docs/submission/plosone/revision/tables/src/build_S15.py` | `docs/supplementary_materials/table_S15_ranking_agreement.csv` |
+| S16 Table | `docs/submission/plosone/revision/tables/src/build_S16.py` | `docs/supplementary_materials/table_S16_harmonized_concordance.csv` |
+| S17 Table | `docs/submission/plosone/revision/tables/src/build_S17.py` | `docs/supplementary_materials/table_S17_pan_census_datasets.csv` |
+| S18 Table | `docs/submission/plosone/revision/tables/src/build_S18.py` | `docs/supplementary_materials/table_S18_layer2_adjustments.csv` |
+
 ### Main figures
+
+**History (December 2026).** This table maps the panels of the main figures as submitted in August 2026 to the scripts that drew them and to the data behind them. Those scripts no longer build the deposited files, which are those of the review build (table above); `docs/submission/plosone/revision/figures/figure_values.json` names the file that each value of a revised panel is read from.
 
 The five main composites are assembled by
 `docs/submission/plosone/figures/build_main_figures.py` (PDF + PNG) into
@@ -129,7 +183,7 @@ file" column names the backing data artifact, as elsewhere in this section.
 | Fig 2C (basal-ganglia three-pair Layer-2 replication) | `docs/submission/plosone/figures/build_fig2c_bg.py` | vendored basal-ganglia results | `docs/submission/plosone/figures/bg_results/layer2_results_{pair}.json`, `layer2_cpc1_drivers_{pair}_W2_schemeB.csv` (standalone deposit `Fig2C_bg_replication.tiff`) |
 | Fig 3 (replication summary bar chart) | `scripts/generate_phase1_figures.py` (panel) | All replication scripts | All replication JSONs (Sun2023, PanSci, CellHint, Andrews, MCA × HCA, pan-Census) |
 | Fig 4A (within-atlas precision, bootstrap CI forest) | built fresh in `docs/submission/plosone/figures/build_main_figures.py` | `analysis/bootstrap_rankings/bootstrap_ranking_analysis.py` | `analysis/bootstrap_rankings/bootstrap_summary.csv` |
-| Fig 4B (within-atlas precision vs cross-atlas rank shift, rho = -0.41) | built fresh in `docs/submission/plosone/figures/build_main_figures.py` | `analysis/cross_reference/cross_reference_analysis.py` | `analysis/cross_reference/master_ranking_table.csv` |
+| Fig 4B (within-atlas precision vs cross-atlas rank shift; rho = -0.40 in the revised figure, from `analysis/redteam/revision/rv13_precision_vs_shift_corrected.json`, and -0.41 in the figure as submitted) | built fresh in `docs/submission/plosone/figures/build_main_figures.py` | `analysis/cross_reference/cross_reference_analysis.py` | `analysis/cross_reference/master_ranking_table.csv` |
 | Fig 4C (simulation recovery ceiling, rho ~ 0.45 at the calibrated signal) | built fresh in `docs/submission/plosone/figures/build_main_figures.py` | `analysis/simulation_study/simulation_study.py` (deposited grid); `analysis/simulation_study/sweep_spread.py` (calibrated curve) | `analysis/simulation_study/simulation_results.json` for the grid medians the panel plots, and `analysis/simulation_study/sweep_spread_results.json` for the calibrated ceiling line (median rho 0.4494 at calibrated signal 3.683). The grid does not evaluate at the calibrated signal -- it brackets it at rho ~ 0.42 (signal 3.0) and ~ 0.43 (signal 5.0), both of which understate the ceiling; Methods says so explicitly |
 | Fig 5A (per-gene conservation C distribution; Hartigan dip) | `analysis/conserved_contribution/make_figure7.py` | `analysis/conserved_contribution/run_gate.py`, `make_table_s11.py` | `analysis/conserved_contribution/gate_results.json`, `gene_conservation_core.csv` |
 | Fig 5B (C vs expression and Tau specificity) | `analysis/conserved_contribution/make_figure7.py` | `analysis/conserved_contribution/run_gate.py`, `run_robustness.py` | `analysis/conserved_contribution/gate_results.json`, `robustness_results.json` |
@@ -137,6 +191,8 @@ file" column names the backing data artifact, as elsewhere in this section.
 | Fig 5D (per-gene C donor-split reproducibility) | `analysis/conserved_contribution/make_figure7.py` | (donor-stability run) | `analysis/conserved_contribution/donor_stability/donor_stability_results.json` |
 
 ### Supplementary figures
+
+**History (December 2026).** As for the main figures: the scripts of this table built S1 to S5 Fig of the paper as submitted and no longer build the deposited files (table above).
 
 Deposited in `figures/submission/supplementary/`.
 
@@ -154,8 +210,9 @@ Deposited in `figures/submission/supplementary/`.
 
 ### Supplementary tables
 
-The current paper has no S8 Table (the former ortholog-retention table was cut).
-For S1-S5 Table the deposited canonical file is written or edited in place by the
+**History (December 2026).** This table maps the supporting tables of the paper as submitted to their producers. S1, S10, S13 and S14 Table are no longer built by the scripts named here but by the review scripts of the table above; the other files are deposited as byte copies of the tables as submitted, so the producers named here still are the producers of their content. The paper as submitted had no S8 Table (the former ortholog-retention table was cut), and this table keeps the numbering of that paper: the two files of its S9 Table row are S8 Table and S9 Table of the revised paper, and S15 to S18 Table, new in the revision, have no row here.
+
+For S1-S5 Table the canonical file of the paper as submitted was written or edited in place by the
 materializer `scripts/46_synthesis_pass_supplementary_table_edits.py`; both the
 content producer and the canonical file are listed. Item names follow the
 manuscript's PLOS style, "S1 Table", throughout.
@@ -199,6 +256,12 @@ sub-headers mark rows that spill to a different location than their block's prim
 destination. Old-to-new figure/section renumbering history is in
 `docs/submission/plosone/NUMBER_DIFF.md`.
 
+**December 2026.** The rows of this section are the claims of the paper as submitted in
+August 2026. A row whose value the revision changed gives the value that the revised paper
+prints, the script and the file that hold it, and the submitted value, marked as such; a row
+whose test the revised paper no longer reports says so. Claims that the revision added have
+no row here (see the head of this document).
+
 Status legend:
 - **validate.py (<check name>)** -- value asserted by `reproduce/validate.py` (the named check).
 - **mapped** -- value present in the deposit and reproducible from the cited output; not one of validate.py's automated checks.
@@ -240,10 +303,10 @@ Status legend:
 
 | Claim (excerpt) | Value | Script | Output file | Output key | Function entry-point | Status |
 |---|---|---|---|---|---|---|
-| mouse lemur divergence | ~75 Mya | (manuscript anchor; ref 15) | n/a | n/a |  | anchor |
+| mouse lemur divergence | ~75 Mya | (manuscript anchor; ref 10) | n/a | n/a |  | anchor |
 | mouse lemur type count | n=15 | `analysis/mouse_lemur/01_run_pipeline.py` | `analysis/mouse_lemur/procrustes_results.json` | `n_types` |  | mapped |
-| mouse lemur obs/null | 0.346 | same | same | `permutation_test.obs_null_ratio` |  | mapped |
-| mouse lemur p | 0.0001 | same | same | `permutation_test.p_value` |  | mapped |
+| mouse lemur obs/null | 0.34 (stored 0.3445; 0.346 as submitted) | `analysis/redteam/revision/rv11_mouse_lemur_rebuild.py` | `analysis/redteam/revision/rv11_mouse_lemur_rebuild.json` | `corrected.obs_null_ratio`; the run as submitted is `analysis/mouse_lemur/procrustes_results.json`, written by `analysis/mouse_lemur/01_run_pipeline.py` (`permutation_test.obs_null_ratio`) |  | validate.py (Mouse lemur: obs/null) |
+| mouse lemur p | 9.999 × 10⁻⁵ (printed as p < 10⁻⁴) | same | same | `corrected.p_value` |  | validate.py (Mouse lemur: permutation p below the stated bound) |
 
 #### Bootstrap and leave-one-out cross-validation (→ S1 Text §11)
 
@@ -387,7 +450,7 @@ repository, and carry Status = external.
 | primary human cells entering the centroids | 62,708 | `analysis/sensitivity_analyses/pseudobulk_centroids.py` | `analysis/sensitivity_analyses/pseudobulk_centroids_results.md` | "Cells: 62,708 human / 59,745 mouse, 0 zero-library cells" |  | mapped |
 | primary mouse cells entering the centroids | 59,745 | `scripts/14_smartseq2_sensitivity.py` | `output/phase2/sensitivity/smartseq2/sensitivity_results.json` | `mouse_cells.total` |  | mapped |
 | mouse protocol split (10x / Smart-seq2) | 67.0% / 33.0% | same | same | `mouse_cells.10x_only` = 40,019 and `mouse_cells.smartseq2` = 19,726 of 59,745; `mouse_cells.smartseq2_fraction` = 0.33017 |  | mapped |
-| human protocol split (10x / Smart-seq2 or -seq3) | 93.0% / 7.0% | `analysis/census_replication/item2_assay_composition.py` | n/a -- the script's `item2_assay_results.json` is deliberately not tracked (it needs the optional `cellxgene-census` extra and reaches the network); the deposited `protocol_breakdown.csv` is mouse-only, which is why the script exists |  |  | intermediate |
+| human protocol split (10x / Smart-seq2 or -seq3) | 92.9% / 7.1% (93.0% / 7.0% as submitted) | no script: written by a command of revision brief 3 kept in `analysis/redteam/revision/COMMANDS_brief3.log` (`analysis/redteam/revision/LOOKUPS_brief3.md` describes it) | `analysis/redteam/revision/l3a_primary_cells_per_type.csv` | column `assays`, summed over the 35 human rows: 58,280 cells on 10x and 4,428 on Smart-seq2 or Smart-seq3, of 62,708. The split as submitted came from `analysis/census_replication/item2_assay_composition.py`, whose `item2_assay_results.json` is deliberately not tracked (it needs the optional `cellxgene-census` extra and reaches the network) |  | mapped |
 | PanSci obs-to-null ratio, pre- then post-rotation | 1.31 → 1.12 | `scripts/t3b_ellipsoid_alignment_pansci.py` | `output/twolayer_pansci_replication/pansci_layer2_summary.json` | computed: `layer2_pre_rotation.k5.S` / `.null_mean` = 1.3132, and `layer2_post_rotation.k5.S` / `.null_mean` = 1.1159 |  | computed |
 | PanSci types ribosomal-dominated on rank-1 CPC1 | 0 of 16 | same | same | `cpc1_classification.ribosomal_dominated_count` = 0; the denominator is `per_type_correlation.n` = 16 |  | mapped |
 | nuclear rank-1 CPC1 drivers (the seven S2 Text names as examples) | ARHGAP15, DOCK2, MBNL1, DPYD, KCNIP4, CALCRL, SPTBN1 | same | `output/twolayer_pansci_replication/cpc1_drivers_pansci.csv` | `rank1_driver_symbol`; all seven occur, among 12 distinct symbols across the 16 types, so the list is illustrative rather than exhaustive, as "for example" states |  | mapped |
@@ -395,8 +458,8 @@ repository, and carry Status = external.
 | within-species CPC1 variance asymmetry, whole-cell analysis | up to ≈8× | `scripts/generate_table_S6.py` | `docs/supplementary_materials/Table_S6_CPC1_driver_genes.xlsx` | sheet `CPC1_summary`, max of `human_CPC1_var_explained` / `mouse_CPC1_var_explained` over the 35 types = 8.71× (fibroblast, 7.94 vs 69.17) |  | mapped |
 | PanSci rank-1 driver median genomic span vs ribosomal-protein genes | 334,401 bp vs 11,898 bp (≈28×) | (basal-ganglia deposit) | `gene_lengths.csv` in that deposit; not tracked here | n/a |  | external |
 | the same comparison on canonical transcript length | 4,392 bp vs 994 bp (≈4.4×) | (basal-ganglia deposit) | same | n/a |  | external |
-| primate CPC1 loading vs gene length, pooled Spearman ρ | ≈0.34 (transcript), ≈0.44 (genomic span) | (basal-ganglia deposit) | `layer2_length_regression*.json` in that deposit; not tracked here | n/a |  | external |
-| the same correlation under per-gene standardization | ≈0.24 | (basal-ganglia deposit) | same | n/a |  | external |
+| primate CPC1 loading vs gene length, pooled Spearman ρ | ≈0.41 (transcript), ≈0.58 (genomic span); ≈0.34 and ≈0.44 as submitted | (basal-ganglia deposit); the quoted values are collected here by `analysis/redteam/revision/rv6_bg_quoted_numbers.py` | `analysis/redteam/revision/rv6_bg_quoted_numbers.json`; the regression itself is `layer2_length_regression*.json` in that deposit, not tracked here | `table`, statement 18a, `recovered_counts.value`: Human–Macaque 0.413 and 0.584 (Human–Marmoset 0.399 and 0.564, Macaque–Marmoset 0.408 and 0.563); `as_distributed.value` holds the values as submitted |  | mapped |
+| the same correlation under per-gene standardization | ≈0.19 (≈0.24 as submitted) | same | same | `table`, statement 18c, `recovered_counts.value` = 0.189 (`as_distributed.value` = 0.243) |  | mapped |
 
 The 44-fold length disparity from an earlier internal analysis is not indexed: S2 Text itself
 records that it does not reproduce from the tracked table and that no argument depends on it.
@@ -414,17 +477,17 @@ records that it does not reproduce from the tracked table and that no argument d
 
 | Claim (excerpt) | Value | Script | Output file | Output key | Function entry-point | Status |
 |---|---|---|---|---|---|---|
-| BG Human–Macaque: post-rotation compression (k=5, W2) | 0.628 (< 1, compresses) | (vendored: basal-ganglia deposit) | `docs/submission/plosone/figures/bg_results/layer2_results_Human_Macaque.json` | `W2_schemeB.layer2.k5.compression_ratio_post_over_pre` |  | validate.py (BG Human-Macaque: post-rotation compression (k=5, W2)) |
+| BG Human–Macaque: post-rotation compression (k=5, W2) | 0.682 (< 1, compresses; 0.628 as submitted) | (vendored: basal-ganglia deposit) | `docs/submission/plosone/figures/bg_results/layer2_results_Human_Macaque.json` | `W2_schemeB.layer2.k5.compression_ratio_post_over_pre` |  | validate.py (BG Human-Macaque: post-rotation compression (k=5, W2)) |
 | BG Human–Macaque: post-rotation permutation p (k=5, W2) | 9.999 × 10⁻⁵ | (vendored: basal-ganglia deposit) | `docs/submission/plosone/figures/bg_results/layer2_results_Human_Macaque.json` | `W2_schemeB.layer2.k5.p_post` |  | validate.py (BG Human-Macaque: post-rotation permutation p (k=5, W2)) |
-| BG Human–Macaque: identity-marker rank-1 drivers (W2) | 18 (of 55) | (vendored: basal-ganglia deposit) | `docs/submission/plosone/figures/bg_results/layer2_results_Human_Macaque.json` | `W2_schemeB.rank1_class_counts.canonical identity marker` |  | validate.py (BG Human-Macaque: identity-marker driver count (W2)) |
+| BG Human–Macaque: identity-marker rank-1 drivers (W2) | 11 (of 55; 18 as submitted) | (vendored: basal-ganglia deposit) | `docs/submission/plosone/figures/bg_results/layer2_results_Human_Macaque.json` | `W2_schemeB.rank1_class_counts.canonical identity marker` |  | validate.py (BG Human-Macaque: identity-marker driver count (W2)) |
 | BG Human–Macaque: matched cell types | 55 | (vendored: basal-ganglia deposit) | `docs/submission/plosone/figures/bg_results/layer2_results_Human_Macaque.json` | `n_types` |  | validate.py (BG Human-Macaque: n_types) |
-| BG Human–Marmoset: post-rotation compression (k=5, W2) | 0.594 (< 1, compresses) | (vendored: basal-ganglia deposit) | `docs/submission/plosone/figures/bg_results/layer2_results_Human_Marmoset.json` | `W2_schemeB.layer2.k5.compression_ratio_post_over_pre` |  | validate.py (BG Human-Marmoset: post-rotation compression (k=5, W2)) |
+| BG Human–Marmoset: post-rotation compression (k=5, W2) | 0.577 (< 1, compresses; 0.594 as submitted) | (vendored: basal-ganglia deposit) | `docs/submission/plosone/figures/bg_results/layer2_results_Human_Marmoset.json` | `W2_schemeB.layer2.k5.compression_ratio_post_over_pre` |  | validate.py (BG Human-Marmoset: post-rotation compression (k=5, W2)) |
 | BG Human–Marmoset: post-rotation permutation p (k=5, W2) | 9.999 × 10⁻⁵ | (vendored: basal-ganglia deposit) | `docs/submission/plosone/figures/bg_results/layer2_results_Human_Marmoset.json` | `W2_schemeB.layer2.k5.p_post` |  | validate.py (BG Human-Marmoset: post-rotation permutation p (k=5, W2)) |
-| BG Human–Marmoset: identity-marker rank-1 drivers (W2) | 7 (of 52) | (vendored: basal-ganglia deposit) | `docs/submission/plosone/figures/bg_results/layer2_results_Human_Marmoset.json` | `W2_schemeB.rank1_class_counts.canonical identity marker` |  | validate.py (BG Human-Marmoset: identity-marker driver count (W2)) |
+| BG Human–Marmoset: identity-marker rank-1 drivers (W2) | 9 (of 52; 7 as submitted) | (vendored: basal-ganglia deposit) | `docs/submission/plosone/figures/bg_results/layer2_results_Human_Marmoset.json` | `W2_schemeB.rank1_class_counts.canonical identity marker` |  | validate.py (BG Human-Marmoset: identity-marker driver count (W2)) |
 | BG Human–Marmoset: matched cell types | 52 | (vendored: basal-ganglia deposit) | `docs/submission/plosone/figures/bg_results/layer2_results_Human_Marmoset.json` | `n_types` |  | validate.py (BG Human-Marmoset: n_types) |
-| BG Macaque–Marmoset: post-rotation compression (k=5, W2) | 0.704 (< 1, compresses) | (vendored: basal-ganglia deposit) | `docs/submission/plosone/figures/bg_results/layer2_results_Macaque_Marmoset.json` | `W2_schemeB.layer2.k5.compression_ratio_post_over_pre` |  | validate.py (BG Macaque-Marmoset: post-rotation compression (k=5, W2)) |
+| BG Macaque–Marmoset: post-rotation compression (k=5, W2) | 0.690 (< 1, compresses; 0.704 as submitted) | (vendored: basal-ganglia deposit) | `docs/submission/plosone/figures/bg_results/layer2_results_Macaque_Marmoset.json` | `W2_schemeB.layer2.k5.compression_ratio_post_over_pre` |  | validate.py (BG Macaque-Marmoset: post-rotation compression (k=5, W2)) |
 | BG Macaque–Marmoset: post-rotation permutation p (k=5, W2) | 9.999 × 10⁻⁵ | (vendored: basal-ganglia deposit) | `docs/submission/plosone/figures/bg_results/layer2_results_Macaque_Marmoset.json` | `W2_schemeB.layer2.k5.p_post` |  | validate.py (BG Macaque-Marmoset: post-rotation permutation p (k=5, W2)) |
-| BG Macaque–Marmoset: identity-marker rank-1 drivers (W2) | 5 (of 52) | (vendored: basal-ganglia deposit) | `docs/submission/plosone/figures/bg_results/layer2_results_Macaque_Marmoset.json` | `W2_schemeB.rank1_class_counts.canonical identity marker` |  | validate.py (BG Macaque-Marmoset: identity-marker driver count (W2)) |
+| BG Macaque–Marmoset: identity-marker rank-1 drivers (W2) | 8 (of 52; 5 as submitted) | (vendored: basal-ganglia deposit) | `docs/submission/plosone/figures/bg_results/layer2_results_Macaque_Marmoset.json` | `W2_schemeB.rank1_class_counts.canonical identity marker` |  | validate.py (BG Macaque-Marmoset: identity-marker driver count (W2)) |
 | BG Macaque–Marmoset: matched cell types | 52 | (vendored: basal-ganglia deposit) | `docs/submission/plosone/figures/bg_results/layer2_results_Macaque_Marmoset.json` | `n_types` |  | validate.py (BG Macaque-Marmoset: n_types) |
 
 ### Cross-atlas replications of the configuration -- Results §3 (Fig 3); inventory in S1 Text §6 / S2 Fig(F)
@@ -446,31 +509,31 @@ records that it does not reproduce from the tracked table and that no argument d
 | CellHint p | 0.0001 | same | same | `procrustes.p_value` |  | validate.py (CellHint p-value) |
 | pan-Census type count | n=22 | `analysis/census_replication/02_run_replication.py` | `analysis/census_replication/replication_results.json` | `n_cell_types` |  | mapped |
 | pan-Census datasets | 15 | `data/replication/pan_census_manifest.csv` | same CSV | `df.shape[0]` |  | mapped |
-| pan-Census obs/null | 0.811 | same | `analysis/census_replication/replication_results.json` | `permutation_test.obs_null_ratio` |  | mapped |
-| pan-Census p | 0.0001 | same | same | `permutation_test.p_value` |  | mapped |
-| Andrews obs/null | 0.797 | `scripts/31_andrews_replication.py` | `output/validation/andrews_replication/andrews_replication_results.json` | `obs_null_ratio` | `31_andrews_replication.main` | mapped |
-| Andrews p | 0.1159 | same | same | `p_value` | `31_andrews_replication.main` | mapped |
-| Andrews n | 6 | same | same | `n_types` | `31_andrews_replication.main` | mapped |
-| MCA × HCA obs/null | 1.003 | `scripts/14_t1a_replication.py` | `output/validation/t1a_replication/t1a_results.json` | `t1a_procrustes.obs_null_ratio` | `14_t1a_replication.main` | mapped |
-| MCA × HCA p | 0.542 | same | same | `t1a_procrustes.p_value` | `14_t1a_replication.main` | mapped |
-| MCA × HCA n | 17 | same | same | `t1a_procrustes.n_types` | `14_t1a_replication.main` | mapped |
-| HCA × Tabula obs/null | 0.728 | `scripts/15_hca_centroid_comparison.py` | `output/validation/hca_centroid_comparison/hca_centroid_comparison.json` | `comparison_a.obs_null_ratio` | `15_hca_centroid_comparison.main` | mapped |
-| HCA × Tabula p | 0.003 | same | same | `comparison_a.p_value` | `15_hca_centroid_comparison.main` | mapped |
-| HCA × Tabula n | 6 | same | same | `comparison_a.n_types` | `15_hca_centroid_comparison.main` | mapped |
-| Andrews scaling | 0.229 | `scripts/31_andrews_replication.py` | `output/validation/andrews_replication/andrews_replication_results.json` | `scaling` | `31_andrews_replication.main` | mapped |
-| MCA scaling | 0.267 | `scripts/14_t1a_replication.py` | `output/validation/t1a_replication/t1a_results.json` | `t1a_procrustes.scaling` | `14_t1a_replication.main` | mapped |
+| pan-Census obs/null | 0.812 (0.811 as submitted) | `analysis/redteam/revision/rv10_pan_census_rebuild.py` | `analysis/redteam/revision/rv10_pan_census_rebuild.json` | `step3_corrected.permutation_test.obs_null_ratio`; the run as submitted is `analysis/census_replication/replication_results.json`, written by `analysis/census_replication/02_run_replication.py` (`permutation_test.obs_null_ratio`) |  | mapped |
+| pan-Census p | 9.999 × 10⁻⁵ (printed as p < 10⁻⁴) | same | same | `step3_corrected.permutation_test.p_value` |  | mapped |
+| Andrews obs/null | 0.656 (0.797 as submitted) | `analysis/redteam/revision/rv8_andrews_rebuild.py` | `analysis/redteam/revision/rv8_andrews_rebuild.json` | `corrected.obs_null_ratio`; the run as submitted is `output/validation/andrews_replication/andrews_replication_results.json` (`obs_null_ratio`), written by `scripts/31_andrews_replication.py` |  | mapped |
+| Andrews p | 0.022, exact (16 of the 720 relabelings; 0.1159 from sampled permutations as submitted) | `analysis/redteam/revision/rv19_exact_p_six_landmarks.py` | `analysis/redteam/revision/rv19_exact_p_six_landmarks.json` | `tests.a_andrews.exact.exact_p` |  | mapped |
+| Andrews n | 6 | same | same | `tests.a_andrews.n_types` |  | mapped |
+| MCA × HCA obs/null | 0.733 (1.003 as submitted) | `analysis/redteam/revision/rv9_hca_mca_rebuild.py` | `analysis/redteam/revision/rv9_hca_mca_rebuild.json` | `step4.mca_x_hca.corrected.obs_null_ratio`; the run as submitted is `output/validation/t1a_replication/t1a_results.json` (`t1a_procrustes.obs_null_ratio`), written by `scripts/14_t1a_replication.py` |  | mapped |
+| MCA × HCA p | 9.999 × 10⁻⁵ (printed as p < 10⁻⁴; 0.542 as submitted) | same | same | `step4.mca_x_hca.corrected.p_value` |  | mapped |
+| MCA × HCA n | 17 | same | same | `step4.mca_x_hca.corrected.n_types` |  | mapped |
+| HCA × Tabula obs/null | 0.275 (0.728 as submitted) | `analysis/redteam/revision/rv9_hca_mca_rebuild.py` | `analysis/redteam/revision/rv9_hca_mca_rebuild.json` | `step4.within_human_control_hca_vs_tabula_sapiens.corrected.obs_null_ratio`; the run as submitted is `output/validation/hca_centroid_comparison/hca_centroid_comparison.json` (`comparison_a.obs_null_ratio`), written by `scripts/15_hca_centroid_comparison.py` |  | mapped |
+| HCA × Tabula p | 0.0014, exact (1 of the 720 relabelings; 0.003 from sampled permutations as submitted) | `analysis/redteam/revision/rv19_exact_p_six_landmarks.py` | `analysis/redteam/revision/rv19_exact_p_six_landmarks.json` | `tests.b_within_human_control.exact.exact_p` |  | mapped |
+| HCA × Tabula n | 6 | same | same | `tests.b_within_human_control.n_types` |  | mapped |
+| Andrews scaling | 0.601 in the corrected run (0.229 in the run as submitted; the texts print neither) | `analysis/redteam/revision/rv8_andrews_rebuild.py` | `analysis/redteam/revision/rv8_andrews_rebuild.json` | `corrected.scaling`; as submitted, `scaling` of `output/validation/andrews_replication/andrews_replication_results.json` |  | mapped |
+| MCA scaling | 1.142 in the corrected run (0.267 in the run as submitted; the texts print neither) | `analysis/redteam/revision/rv9_hca_mca_rebuild.py` | `analysis/redteam/revision/rv9_hca_mca_rebuild.json` | `step4.mca_x_hca.corrected.scaling`; as submitted, `t1a_procrustes.scaling` of `output/validation/t1a_replication/t1a_results.json` |  | mapped |
 
 #### Per-replication cross-atlas ranking (→ Results §4 / S3 Fig B)
 
 | Claim (excerpt) | Value | Script | Output file | Output key | Function entry-point | Status |
 |---|---|---|---|---|---|---|
-| Sun ranking ρ | +0.15 | same Sun2023 file | same | `rigidity_ranking.rho` |  | mapped |
-| Sun ranking p | 0.60 | same | same | `rigidity_ranking.p_value` |  | mapped |
-| PanSci ranking ρ | +0.19 | `output/validation/pansci_replication/pansci_replication.json` | same | `rigidity_ranking.rho` |  | mapped |
-| PanSci ranking p | 0.47 | same | same | `rigidity_ranking.p_value` |  | mapped |
+| Sun ranking ρ | +0.19 (+0.15 as submitted) | `analysis/redteam/gate1/followup/v8_matched_n_reruns.py` | `analysis/redteam/gate1/followup/v8_matched_n_reruns.json` | `rows.Sun2023.matched_n_rho` = 0.189, the correlation on the 15 cell types the pair shares; to six decimals in `analysis/redteam/revision/s13_inventory_closed_v2.json`, `rows.24.value`. As submitted: `rigidity_ranking.rho` of `output/validation/sun2023_replication_expanded/sun2023_expanded.json` |  | validate.py (Cross-atlas CI (Sun2023): rho as read from the source artifact) |
+| Sun ranking p | 0.50 (0.60 as submitted) | `docs/submission/plosone/revision/tables/src/build_S15.py` (it takes the p-value from the closed inventory) | `docs/supplementary_materials/table_S15_ranking_agreement.csv` | row `Procrustes residual`, `Sun 2023`, column `raw_p`; entry T25 of the closed inventory |  | mapped |
+| PanSci ranking ρ | +0.14 (+0.19 as submitted) | `analysis/redteam/gate1/followup/v8_matched_n_reruns.py` | `analysis/redteam/gate1/followup/v8_matched_n_reruns.json` | `rows.PanSci.matched_n_rho` = 0.141, on the 16 cell types the pair shares; to six decimals in `analysis/redteam/revision/s13_inventory_closed_v2.json`, `rows.25.value`. As submitted: `rigidity_ranking.rho` of `output/validation/pansci_replication/pansci_replication.json` |  | validate.py (Cross-atlas CI (PanSci): rho as read from the source artifact) |
+| PanSci ranking p | 0.60 (0.47 as submitted) | `docs/submission/plosone/revision/tables/src/build_S15.py` (it takes the p-value from the closed inventory) | `docs/supplementary_materials/table_S15_ranking_agreement.csv` | row `Procrustes residual`, `PanSci`, column `raw_p`; entry T26 of the closed inventory |  | mapped |
 | CellHint ranking ρ | −0.39 | `output/validation/cellhint_replication/cellhint_replication.json` | same | `rigidity_ranking.rho` |  | mapped |
 | CellHint ranking p | 0.16 | same | same | `rigidity_ranking.p_value` |  | mapped |
-| pan-Census ranking ρ | −0.05 | `analysis/census_replication/replication_results.json` | same | `ranking_correlation.spearman_rho` |  | mapped |
+| pan-Census ranking ρ | −0.30 (−0.05 as submitted) | `analysis/redteam/revision/rv10_pan_census_rebuild.py` | `analysis/redteam/revision/rv10_pan_census_rebuild.json` | `step4_ranking_at_matched_n_as_V8.corrected.matched_n_rho`; as submitted, `ranking_correlation.spearman_rho` of `analysis/census_replication/replication_results.json` |  | validate.py (Cross-atlas CI (pan-Census): rho as read from the source artifact) |
 | CellHint harmonized ρ | −0.04 | `analysis/harmonized_replication/correlation_results.json` | same | `rho` |  | mapped |
 | harmonized n | 12 | same | same | `n_types` |  | mapped |
 
@@ -485,7 +548,7 @@ records that it does not reproduce from the tracked table and that no argument d
 | matched-n HM p | 0.0001 | same | same | `control_16959.permutation_test.p_value` |  | mapped |
 | no-immune subset n | 7 | same | `output/macaque_pipeline/reconstruction_qu7_D1_results.json` | `n_types_analyzed` |  | mapped |
 | no-immune subset obs/null | 0.733 | same | same | `permutation_test.obs_null_ratio_median` |  | mapped |
-| no-immune p | 0.013 | same | same | `permutation_test.p_value` |  | mapped |
+| no-immune p | 0.013 | same | `output/macaque_pipeline/m1_close_table1_summary.json` | `no_immune_sensitivity_n7_D1.p_value` = 0.0128, which the text and S13 Table print; its `p_value_note` says why it supersedes the 0.0125 of `permutation_test.p_value` in `reconstruction_qu7_D1_results.json`, which this row named |  | mapped |
 | matched-n HM 7-type obs/null | 0.485 | same | `output/macaque_pipeline/human_mouse_7type_control.json` | `permutation_test.obs_null_ratio_median` |  | mapped |
 | matched-n HM 7-type p | 0.0006 | same | same | `permutation_test.p_value` |  | mapped |
 | divergence ranking ρ | 0.147 | same | `output/macaque_pipeline/m1_close_table1_summary.json` | `spearman_ranking_correlation.rho` |  | mapped |
@@ -495,8 +558,8 @@ records that it does not reproduce from the tracked table and that no argument d
 
 | Claim (excerpt) | Value | Script | Output file | Output key | Function entry-point | Status |
 |---|---|---|---|---|---|---|
-| mouse lemur ρ vs primary | 0.157 | `analysis/mouse_lemur/01_run_pipeline.py` | `analysis/mouse_lemur/ranking_correlation.json` | `vs_primary.rho` |  | mapped |
-| mouse lemur p | 0.576 | same | same | `vs_primary.p` |  | mapped |
+| mouse lemur ρ vs primary | 0.318 in the corrected run (p = 0.248); 0.157 (p = 0.576) in the run as submitted; the texts print neither | `analysis/redteam/revision/rv11_mouse_lemur_rebuild.py` | `analysis/redteam/revision/rv11_mouse_lemur_rebuild.json` | `corrected.ranking_vs_primary.rho`; the run as submitted is `analysis/mouse_lemur/ranking_correlation.json` (`vs_primary.rho`), written by `analysis/mouse_lemur/01_run_pipeline.py` |  | mapped |
+| mouse lemur p | 0.248 in the corrected run (0.576 in the run as submitted) | same | same | `corrected.ranking_vs_primary.p` |  | mapped |
 
 #### Hepatocyte rank/SSR reversal (S1 Text §7)
 
@@ -533,7 +596,7 @@ records that it does not reproduce from the tracked table and that no argument d
 | ranking ceiling (at the calibrated signal; the value Fig 4C plots) | ρ ≈ 0.45 | `analysis/simulation_study/sweep_spread.py` | `analysis/simulation_study/sweep_spread_results.json` | `sweep` entry at the deposited spread, `recovery` median_rho = 0.4494 at calibrated signal 3.683 |  | mapped |
 | ranking ceiling (deposited grid, which does not evaluate at the calibrated signal) | ρ ≈ 0.42 at signal 3.0, ≈ 0.43 at signal 5.0 | `analysis/simulation_study/simulation_study.py` | `analysis/simulation_study/simulation_results.json` | `ranking_recovery` at 200 cells/type; Methods states both bracket and understate the calibrated ceiling |  | mapped |
 | test-retest ρ | 0.994 | same | same | `stability` |  | mapped |
-| cross-atlas ranking ρ across the four independent atlas pairs | +0.15, +0.19, −0.05, −0.14; mean +0.04, median +0.05 | (descriptive; the four are Sun2023, PanSci and pan-Census in the per-replication ranking block above, plus CellHint at the matched 15 types, −0.139, in the CellHint-diagnostics block below. The −0.39 in the per-replication block is `cellhint_replication.json` `rigidity_ranking.rho`, a different quantity that the manuscript does not print) | n/a | n/a |  | computed |
+| cross-atlas ranking ρ across the four independent atlas pairs | +0.19, +0.14, −0.14, −0.30; mean −0.03, median 0.00 (as submitted: +0.15, +0.19, −0.05, −0.14; mean +0.04, median +0.05) | (descriptive; the four are Sun2023, PanSci and pan-Census in the per-replication ranking block above, plus CellHint at the matched 15 types, −0.139, in the CellHint-diagnostics block below; Table 1 and S15 Table hold all four. The −0.39 in the per-replication block is `cellhint_replication.json` `rigidity_ranking.rho`, a different quantity that the manuscript does not print) | n/a | n/a |  | computed |
 
 #### Bootstrap ranking stability (→ Results §4 / S3 Fig A)
 
@@ -549,23 +612,23 @@ records that it does not reproduce from the tracked table and that no argument d
 
 | Claim (excerpt) | Value | Script | Output file | Output key | Function entry-point | Status |
 |---|---|---|---|---|---|---|
-| CI-width vs cross-atlas rank-shift ρ (reported in Fig 4B / S3 Fig B) | −0.410 (p = 0.073, n = 20) | `analysis/cross_reference/cross_reference_analysis.py` | `analysis/cross_reference/convergent_types_summary.md` | "Spearman ρ (CI width vs mean rank shift)" = −0.410; "Spearman p-value" = 0.0727 | `cross_reference_analysis.main` | mapped |
-| CI vs cross-atlas p | 0.073 | same | same | "Spearman p-value" | `cross_reference_analysis.main` | mapped |
-| n in ≥2 replications | 20 | same | same | "Types in ≥2 replications" | `cross_reference_analysis.main` | mapped |
+| CI-width vs cross-atlas rank-shift ρ (reported in Fig 4B / S3 Fig B) | −0.40 (95% CI −0.73 to +0.08, p = 0.080, n = 20); −0.410 (p = 0.073) as submitted | `analysis/redteam/revision/rv13_precision_vs_shift_corrected.py` | `analysis/redteam/revision/rv13_precision_vs_shift_corrected.json` | `rv13.rho` = −0.4006, `rv13.fisher_ci95`, `rv13.p` = 0.0801. As submitted: `analysis/cross_reference/convergent_types_summary.md`, "Spearman ρ (CI width vs mean rank shift)" = −0.410 and "Spearman p-value" = 0.0727, written by `analysis/cross_reference/cross_reference_analysis.py` |  | mapped |
+| CI vs cross-atlas p | 0.080 (0.073 as submitted) | same | same | `rv13.p` |  | mapped |
+| n in ≥2 replications | 20 | same | same | `rv13.n` |  | mapped |
 
-### Ten mechanistic null tests for the per-type ranking -- summary claims (S1 Text §8)
+### Nine mechanistic null tests for the per-type ranking -- summary claims (S1 Text §8)
 
 
 #### Mechanistic nulls (S1 Text §8)
 
 | Claim (excerpt) | Value | Script | Output file | Output key | Function entry-point | Status |
 |---|---|---|---|---|---|---|
-| tests run | 10 | (this section: per-test table below) | (see per-test mechanistic-null table below) | n/a |  | computed |
+| tests run | 9 (10 as submitted; the drug-target test, Row 10 of the table below, is no longer reported) | (this section: per-test table below) | (see per-test mechanistic-null table below) | n/a |  | computed |
 | n=35 (most tests) | 35 | various mechanistic-null scripts | various | various |  | computed |
-| power at ρ≈0.30 | ~37% | n/a -- analytic approximation, not a deposited computation | n/a | Stated in `docs/submission/plosone/manuscript_combined.txt:91` and `S1_Text.txt:62`, both hedged ("roughly", "~"), as the power of a Spearman correlation at n = 35, α = 0.05 two-sided. No artifact holds it. `simulation_results.json`'s `power_curve` is **not** this quantity: it is the detection rate of the global coherence permutation test against signal strength, and at the signal where recovery reaches ρ ≈ 0.30 it reads 1.0 |  | computed |
+| power at ρ≈0.30 | ~37% | n/a -- analytic approximation, not a deposited computation | n/a | Stated in `docs/submission/plosone/manuscript_combined.txt:95` and `S1_Text.txt:62`, both hedged ("roughly", "~"), as the power of a Spearman correlation at n = 35, α = 0.05 two-sided. No artifact holds it. `simulation_results.json`'s `power_curve` is **not** this quantity: it is the detection rate of the global coherence permutation test against signal strength, and at the signal where recovery reaches ρ ≈ 0.30 it reads 1.0 |  | computed |
 | TF complexity ρ | −0.229 | `scripts/13_tf_complexity.py` | `output/phase2/mechanistic/tf_complexity/tf_complexity_vs_residual.csv` | aggregated |  | mapped |
 | PPI best ρ | 0.291 | `scripts/19_ppi_centrality.py` | `output/mechanistic/ppi_centrality/ppi_centrality_results.json` | `correlation_results[*].spearman_rho` (max) |  | mapped |
-| enhancer ρ | −0.429 | `scripts/t3e_step3b_enhancer.py` | `output/validation/t3e_enhancer/t3e_step3b_summary.md` | "Spearman ρ" |  | mapped |
+| enhancer ρ | +0.429 against the Procrustes residual (−0.429 as submitted, against the rigidity score, which is minus the residual) | `scripts/t3e_step3b_enhancer.py` | `output/validation/t3e_enhancer/t3e_step3b_summary.md` | "Spearman ρ"; the stored value is −0.429 (`spearman_rho` of `output/validation/t3e_enhancer/spearman_primary_result.json`), the correlation with the rigidity score |  | mapped |
 | enhancer n | 6 | same | same | "n (cell types)" |  | mapped |
 
 #### CellHint replication diagnostics (→ S1 Text §6 / S3–S4 Table)
@@ -584,9 +647,9 @@ records that it does not reproduce from the tracked table and that no argument d
 
 | Claim (excerpt) | Value | Script | Output file | Output key | Function entry-point | Status |
 |---|---|---|---|---|---|---|
-| Tabula Sapiens cells | 483,152 | (Tabula Sapiens v1.0 paper) | n/a | n/a |  | anchor |
+| Tabula Sapiens cells | 1,136,218, the Census dataset 'Tabula Sapiens - All Cells' (483,152 as submitted, from the Tabula Sapiens paper) | `analysis/census_replication/01_explore_census.py` | `analysis/census_replication/census_datasets_full.csv` | `dataset_total_cell_count` of the row whose `dataset_title` is 'Tabula Sapiens - All Cells' |  | mapped |
 | Tabula Sapiens donors | 24 | (Tabula Sapiens v1.0 paper) | n/a | n/a |  | anchor |
-| Tabula Muris Senis cells | ~350,000 | (TMS paper) | n/a | n/a |  | anchor |
+| Tabula Muris Senis cells | 356,213, two Census datasets (~350,000 as submitted, from the Tabula Muris Senis paper) | `analysis/census_replication/01_explore_census.py` | `analysis/census_replication/census_datasets_full.csv` | sum of `dataset_total_cell_count` over the rows 'All - A single-cell transcriptomic atlas characterizes ageing tissues in the mouse - 10x' (245,389) and 'All - A single-cell transcriptomic atlas characterizes ageing tissues in the mouse - Smart-seq2' (110,824) |  | computed |
 | unique CL labels in TS | 180 | (data acquisition pipeline) | n/a | n/a |  | intermediate |
 | unique CL labels in TMS | 151 | (data acquisition pipeline) | n/a | n/a |  | intermediate |
 | shared CL labels | 66 | (data acquisition pipeline) | n/a | n/a |  | intermediate |
@@ -595,7 +658,7 @@ records that it does not reproduce from the tracked table and that no argument d
 | 10x-only ranking ρ | 0.754 | `scripts/14_smartseq2_sensitivity.py` | `output/phase2/sensitivity/smartseq2/sensitivity_results.json` | `rigidity_comparison.spearman_rho_ranks` | `14_smartseq2_sensitivity.main` | mapped |
 | progenitor full p | 0.0099 | (biological_predictors progenitor sub-analysis) | (multiple sources) | n/a |  | computed |
 | progenitor 10x-only p | 0.119 | same | same | n/a |  | computed |
-| mouse SS2 fraction ρ (S2 Fig panel C: SS2 fraction against per-type divergence rank) | −0.042 | `scripts/14_smartseq2_sensitivity.py` | `output/phase2/sensitivity/smartseq2/protocol_breakdown.csv` joined to `rigidity_comparison.csv` on `cell_type` | Spearman(`fraction_smartseq2`, `rank`) = −0.0417, p = 0.8118, n = 35. Not persisted as a scalar. Do **not** read `sensitivity_results.json` `rigidity_comparison.ss2_fraction_vs_rank_change_rho` for this: that key is +0.137 (p = 0.4325), the different S2 Fig panel D statistic, SS2 fraction against absolute rank change | `14_smartseq2_sensitivity.main` | mapped |
+| mouse SS2 fraction ρ (S2 Fig panel C: SS2 fraction against the per-type Procrustes residual) | +0.042 against the residual (−0.042 as submitted, against the divergence rank, where rank 1 is the largest residual) | `scripts/14_smartseq2_sensitivity.py` | `output/phase2/sensitivity/smartseq2/protocol_breakdown.csv` joined to `rigidity_comparison.csv` on `cell_type` | Spearman(`fraction_smartseq2`, `rank`) = −0.0417, p = 0.8118, n = 35; against the residual the sign turns, +0.0417, which the revised legend prints (entry T60 of the closed inventory). Not persisted as a scalar. Do **not** read `sensitivity_results.json` `rigidity_comparison.ss2_fraction_vs_rank_change_rho` for this: that key is +0.137 (p = 0.4325), the different S2 Fig panel D statistic, SS2 fraction against absolute rank change | `14_smartseq2_sensitivity.main` | mapped |
 | total 1:1 orthologs | 17,187 | (BioMart query) | `data/phase1/orthologs_human_mouse.csv` | shape[0] |  | mapped |
 | operating gene space | 16,959 | `scripts/02_qc_and_normalize.py` | `output/phase2/scaled_35types/centroids_human_35.csv` | shape[1] |  | mapped |
 | gene-set sensitivity range | 0.496–0.511 | `scripts/test_hvg_robustness.py` | `output/validation/hvg_robustness/hvg_robustness.json` | `hvg_results.{2000,3000,5000}.obs_null_ratio` (median denominator) |  | mapped |
@@ -611,7 +674,7 @@ records that it does not reproduce from the tracked table and that no argument d
 | within-species v2 cells (second human arm, after the 2,000-per-type cap) | 11,640 | `scripts/09_negative_control_v2.py` | `output/phase2/negative_control_v2/source_datasets.json` | Σ over the six types of min(per-type count in the **selected** source datasets, `MAX_CELLS_PER_TYPE` = 2,000): five types cap at 2,000 and macrophage is under it at 1,640. `cell_availability.json` is the candidate pool the set-cover chooses from, not the chosen datasets, and sums to 12,000 |  | mapped |
 | v2 within-species obs/null | 0.607 | same | `output/phase2/negative_control_v2/negctrl_v2_results.json` | (within-species comparison) |  | mapped |
 | v2 cross-species obs/null | 0.317 | same | `output/phase2/negative_control_v2/comparison_3way.csv` | row `Human vs Mouse`, `obs_to_null_ratio` (0.3165582196086514). NOT in `negctrl_v2_results.json`, which this row previously named: that file holds the within-species arm only (distance 24.0087 / null median 39.5763 = 0.607) and the string 0.317 does not occur in it. The same computation appears as `comparison_b` in `output/validation/hca_centroid_comparison/hca_centroid_comparison.json` and as the primary in `output/phase2/procrustes_results.json`, all three carrying distance 12.4273 |  | mapped |
-| v2 within-species p | 0.0088 | same | same | `permutation_test.p_value` |  | mapped |
+| v2 within-species p | 0.0083, exact (6 of the 720 relabelings; 0.0088 from sampled permutations as submitted) | `analysis/redteam/revision/rv19_exact_p_six_landmarks.py` | `analysis/redteam/revision/rv19_exact_p_six_landmarks.json` | `tests.d_s4_control.exact.exact_p`; as submitted, `permutation_test.p_value` of `output/phase2/negative_control_v2/negctrl_v2_results.json` |  | validate.py (Matched-scale: human-human 6-type permutation p) |
 | Sun2023 lung-restricted obs/null | 0.490 | `scripts/18_sun2023_issue092_diagnosis.py` | `output/validation/sun2023_issue092_diagnosis/issue092_diagnosis.json` | `task_3_revised_procrustes.obs_null_ratio` | `18_sun2023_issue092_diagnosis.main` | mapped |
 | Sun2023 lung-restricted p | 0.0001 | same | same | `task_3_revised_procrustes.p_value` | `18_sun2023_issue092_diagnosis.main` | mapped |
 
@@ -643,7 +706,7 @@ records that it does not reproduce from the tracked table and that no argument d
 | partial ρ | 0.061 | same | same | `partial_rho` |  | mapped |
 | partial p | 0.732 | same | same | `partial_p` |  | mapped |
 
-### Ten mechanistic null tests -- per-test table (S1 Text §8)
+### Nine mechanistic null tests -- per-test table (S1 Text §8)
 
 | Manuscript row | Test | Value | Script | Output file | Output key | Function entry-point | Status |
 |---|---|---|---|---|---|---|---|
@@ -655,12 +718,12 @@ records that it does not reproduce from the tracked table and that no argument d
 | Row 6 | Expression-level all ρ < 0.21 | max abs ρ = 0.209 | `scripts/diagnostic_expression_vs_rigidity.py` | `output/phase2/diagnostics/expression_level_vs_rigidity/correlations.csv` | max(abs(rho)) |  | mapped |
 | Row 7 | PPI best ρ | 0.291 | `scripts/19_ppi_centrality.py` | `output/mechanistic/ppi_centrality/ppi_centrality_results.json` | `correlation_results[*].spearman_rho` (best by abs) |  | mapped |
 | Row 7 | PPI 0/27 sig after FDR | 0/27 | same | same | `n_significant_fdr / len(correlation_results)` |  | mapped |
-| Row 8 | phastCons ρ | −0.058 | `scripts/t3e_step2_compute.py` | `output/validation/t3e_chromatin/t3e_step2_summary.md` | "Spearman ρ" (placental_20way primary, Option A, ±2kb) |  | mapped |
+| Row 8 | phastCons ρ | +0.058 against the Procrustes residual (−0.058 as submitted, against the rigidity score, which is minus the residual) | `scripts/t3e_step2_compute.py` | `output/validation/t3e_chromatin/t3e_step2_summary.md` | "Spearman ρ" (placental_20way primary, Option A, ±2kb); the stored value is −0.058 (`rho` of `output/validation/t3e_chromatin/spearman_primary_result.json`), the correlation with the rigidity score |  | mapped |
 | Row 8 | phastCons n | 35 | same | same | "n (cell types)" |  | mapped |
-| Row 9 | enhancer ρ | −0.429 | `scripts/t3e_step3b_enhancer.py` | `output/validation/t3e_enhancer/t3e_step3b_summary.md` | "Spearman ρ" |  | mapped |
+| Row 9 | enhancer ρ | +0.429 against the Procrustes residual (−0.429 as submitted, against the rigidity score, which is minus the residual) | `scripts/t3e_step3b_enhancer.py` | `output/validation/t3e_enhancer/t3e_step3b_summary.md` | "Spearman ρ"; the stored value is −0.429 (`spearman_rho` of `output/validation/t3e_enhancer/spearman_primary_result.json`) |  | mapped |
 | Row 9 | enhancer n | 6 | same | same | "n (cell types)" |  | mapped |
-| Row 10 | drug target ρ | −0.176 | (output canonical) | `output/t3g/primary_correlation_results.json` | `primary_correlation.rho` |  | mapped |
-| Row 10 | drug target n | 34 | (output canonical) | same | `primary_correlation.n` |  | mapped |
+| Row 10 of the paper as submitted; the test was performed and the revised paper no longer reports it | drug target ρ | −0.176 | (output canonical) | `output/t3g/primary_correlation_results.json` | `primary_correlation.rho` |  | mapped |
+| Row 10 of the paper as submitted | drug target n | 34 | (output canonical) | same | `primary_correlation.n` |  | mapped |
 
 ### Replication and macaque parameters -- Methods (macaque → S1 Text §7)
 
@@ -677,11 +740,11 @@ records that it does not reproduce from the tracked table and that no argument d
 | lemur passing types | 15 | `analysis/mouse_lemur/01_run_pipeline.py` | `analysis/mouse_lemur/procrustes_results.json` | `n_types` |  | mapped |
 | lemur cell range (cells realized per centroid, post-QC and post-cap) | 546–2,000 | same | `analysis/mouse_lemur/centroid_cell_counts.csv` | `lemur_cells` column: min 546 (mesenchymal stem cell), max 2,000, ten of fifteen types at the cap. This is not raw availability: `lemur_cell_type_counts.csv` holds raw atlas totals, against which the ≥500 inclusion gate is applied and the fifteen passing types run 802–58,814 |  | mapped |
 | lemur 1:1 ortholog count | 13,796 | same | `analysis/mouse_lemur/procrustes_results.json` | `gene_space` |  | mapped |
-| lemur PCA components | 15 | same | same | `pca.n_components` |  | mapped |
-| lemur cumulative variance | 95.5% | same | same | `pca.cumulative_variance` |  | mapped |
-| lemur obs/null | 0.346 | same | same | `permutation_test.obs_null_ratio` |  | mapped |
-| lemur permutations | 10,000 | same | same | `permutation_test.n_permutations` |  | mapped |
-| lemur ranking ρ | 0.157 | same | `analysis/mouse_lemur/ranking_correlation.json` | `vs_primary.rho` |  | mapped |
+| lemur PCA components | 16 (15 as submitted) | `analysis/redteam/revision/rv11_mouse_lemur_rebuild.py` | `analysis/redteam/revision/rv11_mouse_lemur_rebuild.json` | `corrected.pca_components`; the run as submitted is `analysis/mouse_lemur/procrustes_results.json`, written by `analysis/mouse_lemur/01_run_pipeline.py` (`pca.n_components`) |  | validate.py (Mouse-lemur: retained PCA components) |
+| lemur cumulative variance | 95.8% (95.5% as submitted) | same | same | `corrected.pca_cumulative_variance` |  | mapped |
+| lemur obs/null | 0.34 (stored 0.3445; 0.346 as submitted) | same | same | `corrected.obs_null_ratio` |  | validate.py (Mouse lemur: obs/null) |
+| lemur permutations | 10,000 | same | same | `corrected.n_permutations` |  | mapped |
+| lemur ranking ρ | 0.318 in the corrected run (p = 0.248); 0.157 (p = 0.576) in the run as submitted; the texts print neither | same | same | `corrected.ranking_vs_primary.rho`; as submitted, `vs_primary.rho` of `analysis/mouse_lemur/ranking_correlation.json` |  | mapped |
 
 ### Pan-Census replication parameters -- Methods names the 15-dataset manifest; the composition detail is S1 Text §6 (result → Results §3)
 
@@ -692,8 +755,8 @@ records that it does not reproduce from the tracked table and that no argument d
 | pan-Census mouse datasets | 9 | same | same | `df.species.value_counts()` |  | mapped |
 | pan-Census human datasets | 6 | same | same | `df.species.value_counts()` |  | mapped |
 | pan-Census shared types | 22 | same | `analysis/census_replication/replication_results.json` | `n_cell_types` |  | mapped |
-| pan-Census obs/null | 0.811 | same | same | `permutation_test.obs_null_ratio` |  | mapped |
-| pan-Census p | 0.0001 | same | same | `permutation_test.p_value` |  | mapped |
+| pan-Census obs/null | 0.812 (0.811 as submitted) | `analysis/redteam/revision/rv10_pan_census_rebuild.py` | `analysis/redteam/revision/rv10_pan_census_rebuild.json` | `step3_corrected.permutation_test.obs_null_ratio`; the run as submitted is `analysis/census_replication/replication_results.json`, written by `analysis/census_replication/02_run_replication.py` (`permutation_test.obs_null_ratio`) |  | mapped |
+| pan-Census p | 9.999 × 10⁻⁵ (printed as p < 10⁻⁴) | same | same | `step3_corrected.permutation_test.p_value` |  | mapped |
 
 ### Software environment and reproducibility -- Methods / S12 Table (S1 Text §14)
 

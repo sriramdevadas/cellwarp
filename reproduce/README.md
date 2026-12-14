@@ -277,6 +277,29 @@ the artifacts it reads are ones this machine produced.
 
 ## After a full run: rebuild the packet before the gates mean anything
 
+**December 2026, the revised paper. A reading of the stage list, not a measurement.** Since the
+promotion the canonical files of the display items are byte copies of the review build under
+`docs/submission/plosone/revision/` (`reproduce/figure_script_map.md`, first section), and
+`tests/test_promotion_sync.py`, which is part of Gate 2, checks each of them against its review file.
+`run_all.sh` is as it was when the paper was submitted. Its stages `[S28]`, `[S29]` with `[S29b]`,
+and `[S31]` write to canonical paths of the revised paper what the producers of the paper as
+submitted give. For S2 Table (`[S29]` with `[S29b]`) that is the deposited file, since the
+deposited S2 Table is a byte copy of the table as submitted and the two stages regenerate that
+table byte for byte (below). For the other two it is not: `[S28]` writes `docs/supplementary_materials/table_S1.xlsx` (S1 Table) and `[S31]` writes
+`figures/submission/supplementary/figS3_bootstrap_rankings.pdf` (S3 Fig). So after a full run those
+two files are no longer the files of the revised paper, and by the same reading
+`tests/test_promotion_sync.py` fails on them until they are restored. This restores them, and it
+goes before the `--rebuild` below:
+
+```bash
+python docs/submission/plosone/promote_review_copy.py --check   # names every canonical file that differs from its review file
+python docs/submission/plosone/promote_review_copy.py           # writes the review files over them again
+```
+
+No full run has been made since the promotion, so the list of two is what the stage list says and
+no more; the second command leaves a canonical file alone that already has the bytes of its
+review file. Everything else in this section was measured in August 2026 on the paper as submitted.
+
 `run_all.sh` rewrites tracked canonical artifacts. Six of them have byte-copies in the
 submission packet (`docs/submission/figures_for_review/` and one panel mirror), and nothing
 but `scripts/build_submission_packet.py --rebuild` writes those copies. So a **successful**
@@ -455,8 +478,13 @@ python analysis/conserved_contribution/make_table_s11.py      # S11 Table
 python analysis/conserved_contribution/make_figure7.py        # Fig 5
 ```
 
-The last two need `donor_stability/agg_{human,mouse}_cap10000.npz`, which are gitignored
-and not redistributed, and they stop cleanly when the files are absent. `run_all.sh`
+The last two need `donor_stability/agg_{human,mouse}_cap10000.npz`, and they stop cleanly where
+the files are absent. When the paper was submitted these files were gitignored and not
+redistributed. Since December 2026 they and their `_groups.csv` are tracked, and the outputs
+record holds the four from its version 3 (`DEPOSIT_MANIFEST.md`). The two scripts are the
+producers of the paper as submitted: the deposited S11 Table is a byte copy of the table as
+submitted, and the deposited Fig 5 is written by the review build
+(`reproduce/figure_script_map.md`, first section). `run_all.sh`
 rebuilds no deposited figure at all; `reproduce/figure_script_map.md` (Known gaps) lists
 the eight producers that write one and the order the S2 Fig chain requires.
 
@@ -479,6 +507,8 @@ that is not deposited. They record when a choice was made and point at nothing i
 this repository, and no step in the reproduction path reads them.
 
 ## Rebuilding a deposited figure: which matplotlib, and the five that never match
+
+**History (December 2026).** This section was measured in August 2026 on the figures of the paper as submitted and on their producers; "deposited figure" means the figure as submitted. The deposited figures are now those of the review build (`reproduce/figure_script_map.md`, first section), and nothing in this section was measured on them.
 
 Figure metadata records the matplotlib version: PNGs carry it in a `Software` chunk, PDFs in
 `/Producer`. That much is only metadata. The **rendering** is version-dependent too, so
@@ -587,8 +617,10 @@ code before submitting.
 
 ## Figure-to-script mapping
 
-See `reproduce/figure_script_map.md` for a complete table showing which
-script generates each figure and table in the paper.
+See `reproduce/figure_script_map.md`. Its first section maps every display item of the
+revised paper (Fig 1 to 5, Table 1, S1 to S5 Fig, S1 to S18 Table) to the script that builds
+it now and to its deposited file; the sections after it keep the producers of the paper as
+submitted.
 
 ## SAMap validation
 
