@@ -1,0 +1,46 @@
+Closing step of the fifth pass of brief 10A, Step 5: the two things to confirm
+Written by analysis/redteam/revision/brief10a_pass5_close_step5_confirm.py. The fifth build is commit fff6f32. No analysis is run: stored files are read.
+
+1. The range of the legend of S2 Fig against the stored result, and the number that the legend printed before
+   The legend (line 340 of manuscript_combined.txt, the one line that differs from the fifth build) prints the range as '0.755–0.901).': 0.755 to 0.901. In the fifth build the smaller number read 0.756.
+   output/validation/pca_sensitivity/pca_sensitivity_results.json (tracked: True) holds 5 runs with the field spearman_rho_vs_reference:
+      run 'ref' (ref (95% var → 33); 33 components): 1.0, which is 1.000 at three decimals; the ranking of this run is the reference itself
+      run '10' (k=10; 10 components): 0.7554621848739497, which is 0.755 at three decimals
+      run '20' (k=20; 20 components): 0.8490196078431372, which is 0.849 at three decimals
+      run '33' (k=33; 33 components): 1.0, which is 1.000 at three decimals; the ranking of this run is the reference itself
+      run '50' (k=50; 50 components): 0.900560224089636, which is 0.901 at three decimals
+   The reference apart (the runs 'ref' and '33', whose correlation with the reference is 1): the smallest stored value is that of the run '10', 0.7554621848739497, which is 0.755 at three decimals; the largest is that of the run '50', 0.900560224089636, which is 0.901 at three decimals.
+   A second stored file of the sensitivity to k, output/phase2/diagnostics/pca_sensitivity/pca_sensitivity_results.json (tracked: True), holds the correlation under the field spearman_rho_vs_baseline for 4 of these runs ('10', '20', '33', '50'); the value is the same number in both files for 4 of them.
+   So 0.755 is the stored value at k = 10 at three decimals: True; and 0.901 is the largest stored value at three decimals: True. The number that the legend printed before, 0.756, is not the stored value at three decimals: True.
+
+   Where 0.756 stands as a number of its own (not as a part of a longer number):
+      text/manuscript_combined.txt (409 lines): 0
+      text/S1_Text.txt (148 lines): 0
+      text/S2_Text.txt (17 lines): 0
+      fields/ (10 files, all read as text: True; the declarations, declarations_revised.txt, among them: True): 0
+      tables/ (49 files): in the 4 workbooks (16103 cells that hold something), cells that hold it: 1; in the 45 other files, all read as text (True), lines that hold it: 6. Each place:
+         S13_Table.xlsx, sheet 'S13 Table', cell P48 (a text cell): '... of metric and threshold is shown. Its false-discovery q is 0.756....'. Row T48 of S13 Table, 'Null 7: PPI network centrality (best of 27)' (statistic: best ρ; class: family). The inventory that the builder reads, s13_inventory_closed_v2.csv, gives its source as output/mechanistic/ppi_centrality/ppi_centrality_results.json; stored numbers of that file that are 0.756 at three decimals: 10; correlation_results[*].fdr_q = 0.7561147998119533 (9 fields); sensitivity.best_fdr_q = 0.7561147998119533.
+         tables/S16_Table.csv, line 19: the row 'Basal ganglia, 3 pairings, human-marmoset vs macaque-marmoset, specificity distance', column bootstrap_ci95_low. Its record in table_values.json gives the source as analysis/redteam/revision/rv7_bg_harmonized_concordance.json, field recovered_counts.g2_comparisons[2].concordance.pearson_dist_specificity.ci95_bootstrap[0], stored value 0.756, written with three decimals.
+         tables/S16_Table.csv, line 31: the row 'Cortex, rhesus trio, human-rhesus vs chimp-rhesus, specificity distance', column adjusted_fisher_ci95_low. Its record in table_values.json gives the source as analysis/redteam/gate2/c3_distinctiveness_control.json, field designs.rhesus_trio.comparisons[0].metrics.pearson_dist_specificity.adjusted_ci95_fisher[0], stored value 0.7560499366253677, written with three decimals.
+         tables/src/s13_public_text.csv, line 48: '... of metric and threshold is shown. Its false-discovery q is 0.756....'. The file holds the wording of S13 Table for readers, from which the builder writes the cell. Row T48 of S13 Table, 'Null 7: PPI network centrality (best of 27)' (statistic: best ρ; class: family). The inventory that the builder reads, s13_inventory_closed_v2.csv, gives its source as output/mechanistic/ppi_centrality/ppi_centrality_results.json; stored numbers of that file that are 0.756 at three decimals: 10; correlation_results[*].fdr_q = 0.7561147998119533 (9 fields); sensitivity.best_fdr_q = 0.7561147998119533.
+         tables/table_values.json, the record of the values of the tables: 3 lines (39163, 39166, 40042). They are 3 fields of 2 records: S16 Table, 'Basal ganglia, 3 pairings, human-marmoset vs macaque-marmoset, specificity distance', column bootstrap_ci95_low (fields value and source_value); S16 Table, 'Cortex, rhesus trio, human-rhesus vs chimp-rhesus, specificity distance', column adjusted_fisher_ci95_low (field value). Each is the record of a cell named above: True.
+   Places in all: 7; in the three texts 0, in fields/ 0, in tables/ 7. Of those in tables/, tied to a record whose source is not a stored result of the sensitivity to k and holds a value that is 0.756 at three decimals: 7; not tied: 0. They are 3 values, each of another quantity: S13 Table, T48; S16 Table, Basal ganglia, 3 pairings, human-marmoset vs macaque-marmoset, specificity distance | bootstrap_ci95_low; S16 Table, Cortex, rhesus trio, human-rhesus vs chimp-rhesus, specificity distance | adjusted_fisher_ci95_low.
+   The stored quantity itself in tables/: number cells of a workbook within 0.0005 of 0.7554621848739497: 0. Records of table_values.json whose source is one of the two stored files of the sensitivity to k: 0. Rows of the inventory of S13 Table whose source is one of them: 1 (T219, field <10|20|33|50>.p_value); of them rows whose field is the correlation: 0.
+   For comparison, the number that the legend prints now, 0.755, as a number of its own: in the three texts 1 (manuscript_combined.txt, line 340); in fields/ 0; in tables/ 0 cells of workbooks and 0 lines of other files.
+   For comparison, the larger number of the range, 0.901, as a number of its own: in the three texts 1 (manuscript_combined.txt, line 340); in fields/ 0; in tables/ 0 cells of workbooks and 3 lines of other files (S16_Table.csv line 58; table_values.json line 42706; table_values.json line 42709).
+   The figure itself as built, figures/out/S2_Fig.pdf (read, not rebuilt): 345 words; words that hold 0.756: 0; that hold 0.755: 0.
+   So for the quantity of the legend, 0.756 stands nowhere in the three revised texts, in the files of tables/ or in the files of fields/: True. As a number it stands nowhere at all in the three texts and in fields/ (True); in tables/ it stands as the value of 3 other quantities, each with a stored source of its own, and as nothing else (True).
+
+2. The words of the texts, and the checklist of stale values
+   manuscript_combined.txt, split on blanks: 18726 words in the fifth build, 18726 now (the brief: 18726).
+   S1_Text.txt, split on blanks: 9424 words in the fifth build, 9424 now.
+   S2_Text.txt, split on blanks: 990 words in the fifth build, 990 now.
+   The abstract (the lines of the abstract section of the manuscript file, the line of keywords apart): 300 words (the brief: 300). The first line of fields/ABSTRACT.txt, which is not built again: 'Abstract of the revised manuscript: 300 words (counted as blank-separated words).'.
+   The checklist of stale values over this build (stale_checklist_brief10a_pass5_close.csv, written by brief10a_pass5_close_stale_checklist.py, which runs the script of the first pass unchanged): 90 lines; gone 75; not in a file of this build 14; still present 1. The brief: gone 75; not in a file of this build 14; still present 1. Against the record of the fifth pass (stale_checklist_brief10a_pass5.csv): 90 lines there; cells that differ: 0; the two files are byte-identical: True.
+
+Result
+   0.755 is the stored value at k = 10 at three decimals, and 0.901 the largest stored value at three decimals: True.
+   for that quantity 0.756 stands nowhere in the three revised texts, in the files of tables/ or in the files of fields/, the declarations among them: True.
+   the words of the texts are as many as in the fifth build, 18726 in the manuscript file, and the abstract has 300: True.
+   the checklist of stale values gives the counts of the fifth pass, 75, 1, 14: True.
+   RESULT: both things hold.
