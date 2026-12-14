@@ -1168,3 +1168,7 @@ d. Point 19 of the fifth pass. The comment over the label of panel E in
    figures/src/polish_figS7.py is brought into line with the label. A comment is not in the
    syntax tree, and no figure changes by it. The word "analysed" in a note of Section 7 of
    the declarations is left: the note is not text of the journal's form.
+
+2026-12-14. Brief 10B. Written by the adviser after PROMOTION_LOOKUP.md and DEPOSIT_LOOKUP.md had been read, and before any canonical file was changed.
+
+Promotion runs no analysis and computes no new value. (1) A canonical file of the paper is replaced only by a byte copy of the file of the review copy that the author signed off; the md5 of every pair is recorded. (2) An expected value of reproduce/validate.py is changed only to a value that a tracked result file holds and that the revised paper prints for the same quantity; where the file and the paper disagree at the digits printed, neither is changed and the check is reported. (3) A check is removed only if the revised paper no longer reports its quantity and the check reads a result file that the revision superseded; every removal is listed with its reason. (4) A constant of a test is changed only to the value of the promoted file it pins. (5) The DOCX built from the canonical text must hold the same document part as the review DOCX that the author signed off; if it does not, promotion stops.
