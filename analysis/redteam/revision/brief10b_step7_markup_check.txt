@@ -1,0 +1,37 @@
+Brief 10B, Step 7.4: the marked-up DOCX checked on its runs
+
+marked-up DOCX: docs/submission/plosone/upload/CellWarp_PLOSONE_manuscript_tracked_changes.docx (not tracked); 18 parts; word/document.xml 278,957 bytes, md5 aa5e6ff5cbe2e041c930c9fd187d8fcc
+clean DOCX: docs/submission/plosone/upload/CellWarp_PLOSONE_manuscript.docx (not tracked); word/document.xml 154,309 bytes, md5 063d25589c7d1c1aed55210ebe310c69
+manuscript as submitted: docs/submission/plosone/manuscript_combined.txt at commit 4b2d14b, 104,756 bytes, md5 a225aff3ac1a40fc5a0898da9bf11c25
+
+first paragraph: the line of Step 7.2, word for word: yes; neither struck nor underlined: yes; it is left out below
+paragraphs after it: 200 of the body and 30 of table cells
+runs: 557 unchanged, 414 struck through and red, 477 underlined and blue, 0 of any other kind
+words: 11218 unchanged, 3917 struck, 7487 added
+
+Comparison 1: the unchanged and the added runs, in order, against the text of the clean DOCX
+    clean DOCX: 167 paragraphs and 30 table cells, 123,432 characters
+    marked-up DOCX, unchanged and added runs: 197 paragraphs and 30 table cells with text, 123,402 characters; 3 paragraphs hold struck runs only
+    paragraphs of the clean DOCX equal to one paragraph of the marked-up DOCX, character for character: 137
+    paragraphs of the clean DOCX equal to two paragraphs joined by one blank, the title and the legend of a caption: 30
+    table cells equal, character for character: 30; Table 1 counts as added: yes
+    superscript characters of the text file that the clean DOCX writes as superscript runs: 72 in 7 code points (U+00B2 x1, U+00B9 x3, U+1D40 x5, U+2074 x23, U+2075 x2, U+2076 x7, U+207B x31)
+    RESULT: EQUAL
+
+Comparison 2: the unchanged and the struck runs, in order, against the manuscript as submitted
+    manuscript as submitted: 352 lines, of them 169 lines of text (92 up to the heading of the reference list, 36 references, 41 from the next heading on), 15,135 words
+    marked-up DOCX, unchanged and struck runs: 15,135 words; as many of each word as the submitted text has: yes
+    the whole text, in order: NOT EQUAL; the first 11,403 words agree, and the first difference falls in line 256 of the submitted text, which is in the reference list: yes
+    the text up to the heading of the reference list, in order: EQUAL (10,904 words)
+    the text from the next heading on, in order: EQUAL (3,258 words)
+    the reference list: 36 paragraphs with unchanged or struck text; each of the 36 submitted references given back exactly, once: yes
+    their submitted numbers in the order of the marked-up DOCX: 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 32 33 36 34 21 22 23 24 25 26 27 28 31 35 29 30
+    30 of them stand in rising order; 6 would have to be moved to give the order of the submitted list. The marked-up DOCX lists the references in the order of the revised list, and the references that the revision removes after it.
+    RESULT: EQUAL in order outside the reference list; inside it every submitted reference is there once, in the order of the revised list
+
+The page style, read from the two files (Step 7.1)
+    marked-up DOCX: text 12 pt; headings 18, 16, 14 pt, bold: yes, yes, yes; 231 of 231 paragraphs double spaced (30 of them in table cells); w:lnNumType countBy 1, restart continuous, child 4 of w:sectPr (footerReference pgSz pgMar lnNumType cols docGrid); a PAGE field in the footer; sections: 1
+    clean DOCX:     text 12 pt; headings 18, 16, 14 pt, bold: yes, yes, yes; 197 of 197 paragraphs double spaced (30 of them in table cells); w:lnNumType countBy 1, restart continuous, child 4 of w:sectPr (footerReference pgSz pgMar lnNumType cols docGrid); a PAGE field in the footer; sections: 1
+    the same sizes, every paragraph double spaced, the same line numbering and footer in both: yes
+    copied from the review builder and the same text in both scripts: 4 of 4 (LNNUMTYPE_SUCCESSORS, COLS_SUCCESSORS, add_page_field, configure_section)
+    The number of lines that Word numbers is fixed only when the file is laid out on pages. Nothing here lays it out, and no window application was started, so that number was not read.

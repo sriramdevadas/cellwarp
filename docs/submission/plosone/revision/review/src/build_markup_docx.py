@@ -1,21 +1,29 @@
 #!/usr/bin/env python3
 """
-build_markup_docx.py -- the marked-up review copy of the manuscript (engineer brief 10A, Part 5).
+build_markup_docx.py -- the marked-up copy of the manuscript (engineer brief 10A, Part 5; since engineer brief
+10B, Step 7, the file for upload that shows the changes).
 
 Paper PONE-D-26-42571, major revision, 2026-11-22. Reads the submitted and the revised manuscript text and writes
-docs/submission/plosone/revision/review/CellWarp_PLOSONE_manuscript_markup.docx: the whole revised paper, with
-the words that the revision deletes struck through in red and the words it inserts underlined in blue. It is a
-reading aid for the review. It is not the file for upload: that file will be made with Word's own comparison of
-the two builds.
+docs/submission/plosone/upload/CellWarp_PLOSONE_manuscript_tracked_changes.docx: the whole revised paper, with
+the words that the revision deletes struck through in red and the words it inserts underlined in blue, in the
+page style of the clean DOCX. Until brief 10B this script wrote the reading aid of the review copy,
+docs/submission/plosone/revision/review/CellWarp_PLOSONE_manuscript_markup.docx; that file stays as it was built.
 
 Reads
-    docs/submission/plosone/manuscript_combined.txt                          the submitted text
+    the submitted text (see "The submitted text" below)
     docs/submission/plosone/revision/text/manuscript_combined.txt            the revised text
     docs/submission/plosone/revision/text/apply_main_text.entries.json       the log of Part 1 in machine form:
                                                                              which submitted lines each entry
                                                                              changed and where they stand now
     docs/submission/plosone/revision/text/manuscript_structure.json          banners, headings, table markers
     docs/submission/plosone/revision/text/reference_map.csv                  old and new reference numbers
+    docs/submission/plosone/revision/text/apply_main_text.log                the md5 of the submitted text
+
+The submitted text
+    Since the promotion (brief 10B, Step 1) docs/submission/plosone/manuscript_combined.txt holds the revised
+    text. The submitted text is therefore taken from the history of the repository, as that file stood at commit
+    4b2d14b (git show), or from a file given with --submitted. Either way it must have the md5 that the log of
+    Part 1 records for the submitted file it was written with; the build stops if it does not.
 
 How paragraphs are aligned
     By the log of Part 1. An entry that replaces or changes text pairs its submitted line or lines with its
@@ -37,18 +45,25 @@ How a pair is marked
     the change (once struck through, once underlined). The number of such stretches is printed. Both sides
     still come back exactly, which is checked for every pair.
 
-What the file is not
-    It is set plainly: no line numbers, no double spacing, superscripts as the characters of the text file,
-    the title and the legend of a caption as two paragraphs. The line of the text file that only marks the
-    title page is not printed, as in the manuscript itself.
+How the file is set
+    In the page style of the clean DOCX (brief 10B, Step 7): Times New Roman, the text at 12 pt, the headings at
+    18, 16 and 14 pt in bold, double spacing on every paragraph, those of the table cells among them, continuous
+    line numbers and a page number in the footer. The last two are the work of configure_section and
+    add_page_field, copied as they stand from build_manuscript_docx_review.py (same folder) with the two lists
+    they need. The lines are numbered as they fall in this file, which holds the struck text as well: they are
+    not the line numbers of the clean DOCX.
+    Otherwise it is set plainly: superscripts as the characters of the text file, the title and the legend of a
+    caption as two paragraphs, no bold or italic type inside the text. The line of the text file that only marks
+    the title page is not printed, as in the manuscript itself.
 
 Checks before the file is written (the build stops if one fails): every line of text of the revised file and
 every line of text of the submitted file is in exactly one pair; for every pair the plain and inserted words
 give the revised text exactly, and the plain and deleted words give the submitted text exactly. After writing,
-the file is opened again and the text of every paragraph is compared with what was built.
+the file is opened again and the text of every paragraph is compared with what was built; so are the sizes of
+the styles, the spacing of every paragraph, the line numbering and the footer.
 
-No word of the paper is typed here. The first line of the file and the key under it are the two sentences of
-explanation that the brief asks for.
+No word of the paper is typed here. The first line of the file is the sentence that brief 10B gives for it; it
+takes the place of the two sentences of the review copy, a banner and a key.
 
 Changed in the third pass of brief 10A (2026-11-22), in one place: the column widths of Table 1. Until then the
 table was left with equal columns and the automatic fit, so that a word of its header could break inside. It now
@@ -58,19 +73,28 @@ they are read from the line TABLE_COLUMN_WIDTHS of build_manuscript_docx_review.
 copies cannot come apart; the build stops if they do not add up to the width of the text block of this file, and
 the written file is opened again and its widths and layout are compared with them.
 
-Usage:  .venv/bin/python -I -B docs/submission/plosone/revision/review/src/build_markup_docx.py
+Changed for the promotion (brief 10B, Step 7; 2026-12-14), in four places: the page style (see "How the file is
+set"); the first line; the output, now in docs/submission/plosone/upload/, a folder that is not tracked; and the
+source of the submitted text (see "The submitted text"). The pairing and the marking are as they were.
+
+Usage:  .venv/bin/python -I -B docs/submission/plosone/revision/review/src/build_markup_docx.py [--submitted FILE]
 """
 
+import argparse
 import ast
 import csv
 import difflib
+import hashlib
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
 try:
     from docx import Document
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
+    from docx.oxml import OxmlElement
     from docx.oxml.ns import qn
     from docx.shared import Pt, RGBColor, Twips
 except ImportError as exc:      # pragma: no cover
@@ -81,26 +105,85 @@ REVIEW = HERE.parent
 REVISION = REVIEW.parent
 PLOS = REVISION.parent
 REPO = PLOS.parent.parent.parent
-SUBMITTED = PLOS / "manuscript_combined.txt"
+SUBMITTED_PATH = "docs/submission/plosone/manuscript_combined.txt"   # where the submitted text stood
+SUBMITTED_COMMIT = "4b2d14b"    # the commit of the submitted text; the file stood so until the promotion
+PART1_LOG = REVISION / "text" / "apply_main_text.log"                # holds the md5 of the submitted text
 REVISED = REVISION / "text" / "manuscript_combined.txt"
 ENTRIES = REVISION / "text" / "apply_main_text.entries.json"
 STRUCTURE = REVISION / "text" / "manuscript_structure.json"
 REFMAP = REVISION / "text" / "reference_map.csv"
-OUT = REVIEW / "CellWarp_PLOSONE_manuscript_markup.docx"
+OUT = PLOS / "upload" / "CellWarp_PLOSONE_manuscript_tracked_changes.docx"
 BUILDER_COPY = HERE / "build_manuscript_docx_review.py"     # holds the column widths of Table 1 (third pass)
 
-FIRST_LINE = "Review markup of the changes. Not the file for upload."
-KEY_LINE = ("Words deleted from the submitted text are struck through in red; words inserted in the revised "
-            "text are underlined in blue. Everything else is as submitted.")
+FIRST_LINE = ("Changes from the submitted manuscript: deleted text is struck through in red; added text is "
+              "underlined in blue.")
 RED = RGBColor(0xC0, 0x00, 0x00)
 BLUE = RGBColor(0x00, 0x32, 0xC8)
 FONT = "Times New Roman"
+# The page style of the clean DOCX (brief 10B, Step 7), as build_manuscript_docx_review.py sets it.
+TEXT_SIZE = Pt(12)
+HEADING_SIZES = (("Heading 1", Pt(18)), ("Heading 2", Pt(16)), ("Heading 3", Pt(14)))
+LINE_SPACING = 2.0
 BREAK = object()        # a paragraph boundary inside one side of a pair
 NUMBERED = re.compile(r"^(\d+)\. (.*)$")
 
 
 def fail(message):
     sys.exit("build_markup_docx: STOPPED: " + message)
+
+
+# --- Copied from build_manuscript_docx_review.py, same folder (brief 10B, Step 7): the two lists and the two
+# --- functions that give the clean DOCX its continuous line numbers and the page number in its footer. They
+# --- stand here as they stand there.
+
+# w:lnNumType must precede w:cols and w:docGrid: CT_SectPr's schema fixes the
+# child order, and sectPr.append() would place it after both, where Word drops
+# it. python-docx 1.2.0 exposes no _tag_seq for CT_SectPr, so the successor
+# list is spelled out here from the CT_SectPr sequence in the OOXML schema.
+LNNUMTYPE_SUCCESSORS = (
+    "w:pgNumType", "w:cols", "w:formProt", "w:vAlign", "w:noEndnote",
+    "w:titlePg", "w:textDirection", "w:bidi", "w:rtlGutter", "w:docGrid",
+    "w:printerSettings", "w:sectPrChange",
+)
+COLS_SUCCESSORS = LNNUMTYPE_SUCCESSORS[2:]
+
+
+def add_page_field(paragraph):
+    """PAGE field, as the begin / instruction / end run triple Word expects."""
+    begin = OxmlElement("w:fldChar")
+    begin.set(qn("w:fldCharType"), "begin")
+    instruction = OxmlElement("w:instrText")
+    instruction.set(qn("xml:space"), "preserve")
+    instruction.text = " PAGE "
+    end = OxmlElement("w:fldChar")
+    end.set(qn("w:fldCharType"), "end")
+    for element in (begin, instruction, end):
+        paragraph.add_run()._r.append(element)
+
+
+def configure_section(section):
+    """Single column, page-number footer, continuous line numbers."""
+    sect_pr = section._sectPr
+
+    section.footer.is_linked_to_previous = False
+    footer_paragraph = section.footer.paragraphs[0]
+    footer_paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    add_page_field(footer_paragraph)
+
+    cols = sect_pr.find(qn("w:cols"))
+    if cols is None:
+        cols = OxmlElement("w:cols")
+        sect_pr.insert_element_before(cols, *COLS_SUCCESSORS)
+    cols.set(qn("w:num"), "1")
+    cols.set(qn("w:space"), "720")
+
+    line_numbers = OxmlElement("w:lnNumType")
+    line_numbers.set(qn("w:countBy"), "1")
+    line_numbers.set(qn("w:restart"), "continuous")
+    sect_pr.insert_element_before(line_numbers, *LNNUMTYPE_SUCCESSORS)
+
+
+# --- End of the copy.
 
 
 def table_column_widths(n_columns, section):
@@ -125,6 +208,37 @@ def read_lines(path):
     if lines and lines[-1] == "":
         lines.pop()
     return [None] + lines       # 1-based
+
+
+def read_submitted(path):
+    """The submitted text as lines, 1-based, with where it was taken from and its md5 (brief 10B, Step 7).
+
+    Since the promotion the canonical path holds the revised text. The submitted text comes from the file given
+    with --submitted or, without it, from the history of the repository. It must be the text that the log of
+    Part 1 was written with.
+    """
+    if path is not None:
+        raw, where = Path(path).read_bytes(), str(path)
+    else:
+        done = subprocess.run(["git", "-C", str(REPO), "show", "%s:%s" % (SUBMITTED_COMMIT, SUBMITTED_PATH)],
+                              capture_output=True)
+        if done.returncode != 0:
+            fail("the submitted text could not be taken from the history (git show %s:%s): %s. Give it as a "
+                 "file with --submitted."
+                 % (SUBMITTED_COMMIT, SUBMITTED_PATH, done.stderr.decode("utf-8", "replace").strip()))
+        raw, where = done.stdout, "%s at commit %s" % (SUBMITTED_PATH, SUBMITTED_COMMIT)
+    recorded = re.findall(r"^Submitted file: .* md5 ([0-9a-f]{32})$", PART1_LOG.read_text(encoding="utf-8"),
+                          flags=re.M)
+    if len(recorded) != 1:
+        fail("the log of Part 1 does not hold exactly one line with the md5 of the submitted file")
+    digest = hashlib.md5(raw).hexdigest()
+    if digest != recorded[0]:
+        fail("the submitted text (%s) has md5 %s; the log of Part 1 was written with a text of md5 %s"
+             % (where, digest, recorded[0]))
+    lines = raw.decode("utf-8").split("\n")
+    if lines and lines[-1] == "":
+        lines.pop()
+    return [None] + lines, where, digest
 
 
 def tokens(paragraphs):
@@ -255,8 +369,13 @@ def add_marked(paragraph, words):
     return paragraph
 
 
-def main():
-    sub = read_lines(SUBMITTED)
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Build the marked-up DOCX of the revised manuscript.")
+    parser.add_argument("--submitted", type=Path, default=None,
+                        help="the submitted text as a file (default: %s as it stood at commit %s, from the "
+                             "history of the repository)" % (SUBMITTED_PATH, SUBMITTED_COMMIT))
+    args = parser.parse_args(argv)
+    sub, submitted_from, submitted_md5 = read_submitted(args.submitted)
     rev = read_lines(REVISED)
     log = json.loads(ENTRIES.read_text(encoding="utf-8"))
     structure = json.loads(STRUCTURE.read_text(encoding="utf-8"))
@@ -355,7 +474,7 @@ def main():
 
     # ---- the document ---------------------------------------------------------------------------------------
     document = Document()
-    for name in ("Normal", "Heading 1", "Heading 2"):
+    for name in ("Normal",) + tuple(name for name, _ in HEADING_SIZES):
         style = document.styles[name]
         style.font.name = FONT
         style.font.color.rgb = RGBColor(0, 0, 0)
@@ -365,14 +484,14 @@ def main():
                 del fonts.attrib[qn(attr)]
         for attr in ("w:ascii", "w:hAnsi", "w:cs", "w:eastAsia"):
             fonts.set(qn(attr), FONT)
-    document.styles["Normal"].font.size = Pt(11)
-    document.styles["Heading 1"].font.size = Pt(16)
-    document.styles["Heading 2"].font.size = Pt(13)
-    first = document.add_paragraph()
-    first.add_run(FIRST_LINE).bold = True
-    document.add_paragraph().add_run(KEY_LINE).italic = True
+    document.styles["Normal"].font.size = TEXT_SIZE
+    for name, size in HEADING_SIZES:
+        document.styles[name].font.size = size
+        document.styles[name].font.bold = True
+    configure_section(document.sections[0])     # the page number in the footer, continuous line numbers
+    document.add_paragraph().add_run(FIRST_LINE).italic = True
 
-    built = [FIRST_LINE, KEY_LINE]      # the text of every paragraph, to compare after writing
+    built = [FIRST_LINE]                # the text of every paragraph, to compare after writing
     table_widths = []                   # the column widths given to each table, to compare after writing
     stats = {"paragraphs_unchanged": 0, "paragraphs_changed": 0, "paragraphs_inserted": 0,
              "paragraphs_deleted": 0, "words_deleted": 0, "words_inserted": 0, "words_same": 0,
@@ -444,6 +563,12 @@ def main():
             add_marked(paragraph, paragraph_words)
             built.append(" ".join(word for word, _ in paragraph_words))
 
+    # double spacing on every paragraph, those of the table cells among them (brief 10B, Step 7)
+    cell_paragraphs = [p for table in document.tables for row in table.rows for cell in row.cells
+                       for p in cell.paragraphs]
+    for paragraph in document.paragraphs + cell_paragraphs:
+        paragraph.paragraph_format.line_spacing = LINE_SPACING
+
     OUT.parent.mkdir(parents=True, exist_ok=True)
     document.save(str(OUT))
 
@@ -462,11 +587,34 @@ def main():
             fail("a table of the written file does not have the fixed layout")
         print("table column widths (in): %s; together %.2f; fixed layout"
               % (", ".join("%.2f" % (w / 1440.0) for w in widths), sum(widths) / 1440.0))
+    # the page style, the line numbering and the footer of the written file (brief 10B, Step 7)
+    sizes = [back.styles[name].font.size for name in ("Normal",) + tuple(name for name, _ in HEADING_SIZES)]
+    if sizes != [TEXT_SIZE] + [size for _, size in HEADING_SIZES]:
+        fail("the styles of the written file do not have the sizes that were set: %s" % [s.pt for s in sizes])
+    spaced = list(back.paragraphs) + [p for table in back.tables for row in table.rows for cell in row.cells
+                                      for p in cell.paragraphs]
+    not_double = [p for p in spaced if p.paragraph_format.line_spacing != LINE_SPACING]
+    if not_double:
+        fail("%d paragraphs of the written file are not double spaced" % len(not_double))
+    sect_pr = back.sections[0]._sectPr
+    children = [child.tag.rpartition("}")[2] for child in sect_pr]
+    numbering = sect_pr.find(qn("w:lnNumType"))
+    if numbering is None or (numbering.get(qn("w:countBy")), numbering.get(qn("w:restart"))) != ("1", "continuous") \
+            or children.index("lnNumType") > children.index("cols"):
+        fail("the section of the written file does not number its lines continuously: %s" % children)
+    footer = back.sections[0].footer._element
+    if [e.get(qn("w:fldCharType")) for e in footer.iter(qn("w:fldChar"))] != ["begin", "end"] \
+            or [e.text for e in footer.iter(qn("w:instrText"))] != [" PAGE "]:
+        fail("the footer of the written file does not hold the PAGE field")
+    print("page style: text %g pt; headings %s pt; %d paragraphs double spaced, %d of them in table cells"
+          % (sizes[0].pt, ", ".join("%g" % s.pt for s in sizes[1:]), len(spaced), len(spaced) - len(back.paragraphs)))
+    print("line numbers: w:lnNumType, countBy 1, restart continuous; children of w:sectPr: %s" % " ".join(children))
+    print("page number: a PAGE field in the footer")
     struck = sum(1 for p in back.paragraphs for r in p.runs if r.font.strike)
     underlined = sum(1 for p in back.paragraphs for r in p.runs if r.font.underline)
     print("pairs: %d (every revised line of text, %d, and every submitted line of text, %d, in exactly one)"
           % (len(pairs), len(want_new), len(want_old)))
-    print("paragraphs written: %d (first line and key included); unchanged %d, changed %d, inserted %d, "
+    print("paragraphs written: %d (first line included); unchanged %d, changed %d, inserted %d, "
           "deleted %d; tables %d" % (len(texts), stats["paragraphs_unchanged"], stats["paragraphs_changed"],
                                     stats["paragraphs_inserted"], stats["paragraphs_deleted"], stats["tables"]))
     print("words: same %d, deleted %d, inserted %d; unchanged stretches of at most %d words shown inside a "
@@ -477,6 +625,7 @@ def main():
         print("entry %s, lines paired by likeness (submitted -> revised): %s"
               % (key, "; ".join("%s -> %s" % (a or "none", b or "none") for a, b in group)))
     print("runs struck through: %d; runs underlined: %d (table cells apart)" % (struck, underlined))
+    print("submitted text: %s, md5 %s, the md5 of the log of Part 1" % (submitted_from, submitted_md5))
     print("first line: %r" % texts[0])
     print("wrote %s (%d bytes)" % (OUT.relative_to(REPO), OUT.stat().st_size))
     return 0
