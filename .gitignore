@@ -198,8 +198,10 @@ cover*letter*.txt
 # Suggested-reviewers list: editor correspondence and third-party names; kept local for the PLOS form, never tracked or shipped
 suggested_reviewers*.txt
 
-# PLOS ONE submission DOCX: a build artifact of
-# docs/submission/plosone/build_manuscript_docx.py, regenerated on demand.
+# PLOS ONE submission DOCX: a build artifact, regenerated on demand. The submitted DOCX
+# was built into this folder by docs/submission/plosone/build_manuscript_docx.py as it
+# stood at 4b2d14b; the script now builds the manuscript of the revision, into
+# docs/submission/plosone/upload/ (below).
 # A DOCX carries creation timestamps, so it cannot be pinned to a stable hash.
 docs/submission/plosone/*.docx
 

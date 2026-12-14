@@ -15,6 +15,7 @@
 # produced the results -- but do not read this file as saying every tracked
 # script runs under this interpreter. See "Two interpreters" in
 # reproduce/README.md.
+# 2026-12-14: this file is a record of a past run and keeps its text. The script named above now builds the manuscript of the revision; the submitted DOCX was built by the script as it stood at 4b2d14b.
 
 ## Python
 Python 3.12.12

@@ -61,6 +61,8 @@ dev = [
     # Not a test dependency. The Dockerfile installs -e ".[dev]" and nothing
     # else, so this extra is what the container actually gets; without it
     # docs/submission/plosone/build_manuscript_docx.py cannot run there.
+    # (December 2026: that script now builds the manuscript of the revision; the
+    # submitted DOCX was built by the script as it stood at 4b2d14b.)
     "python-docx>=1.1",
     # Same reason as python-docx above, found the hard way at dispatch 78: the
     # first time `docker build` was ever executed it failed here. This is a real

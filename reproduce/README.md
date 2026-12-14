@@ -583,7 +583,10 @@ the final submission sequence touches both.
 | Gate 4 `md5sum -c reproduce/MANUSCRIPT_MD5` | no interpreter | — |
 | `docs/submission/plosone/build_manuscript_docx.py` | **whichever one can `import docx`** | `python-docx` |
 
-`build_manuscript_docx.py` imports `python-docx`. The rule is a condition, not a
+`build_manuscript_docx.py` runs the builder of the review copy,
+`docs/submission/plosone/revision/review/src/build_manuscript_docx_review.py`, which imports
+`python-docx`. Since December 2026 it builds the manuscript of the revision; the submitted DOCX
+was built by the script as it stood at `4b2d14b`. The rule is a condition, not a
 named interpreter: **check that `import docx` succeeds in the interpreter you
 are about to use**, and run the builder there. Stated that way it stays true
 however the environments on a particular machine drift. On the reference machine
@@ -662,6 +665,8 @@ In all cases, analyzed cell-type membership, every headline result, and all
 scientific conclusions are unaffected.
 
 ## Counting words in the submitted texts
+
+**History (December 2026).** This section is a record of the texts as submitted and keeps its text: its figures were measured at `manuscript_combined.txt` md5 `a225aff3`, the manuscript as submitted. `EXPECTED_JOINED_WORDS` and `LITERAL_EXPECTED` are constants of `docs/submission/plosone/build_manuscript_docx.py` as it stood at `4b2d14b`, the script that built the submitted DOCX; the script at that path now builds the manuscript of the revision and holds neither.
 
 There are three different word counts of the manuscript in circulation, and
 only one of them is asserted by anything. Post-Tier-1 values:

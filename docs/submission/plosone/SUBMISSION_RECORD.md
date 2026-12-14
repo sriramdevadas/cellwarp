@@ -4,6 +4,8 @@ What was sent to PLOS ONE, as built and as compiled. Companion to `DEPOSIT_MANIF
 records the Zenodo side; this file records the journal side. Every value below was measured from
 the artifact named beside it, not carried forward from a plan.
 
+**14 December 2026.** This file is a record of the submission and keeps its text. `build_manuscript_docx.py`, which it names as the builder of the submitted DOCX, now builds the manuscript of the revision; the submitted DOCX was built by the script as it stood at `4b2d14b`.
+
 Source commit: `5e77414`. `git ls-files` at that commit: 1094 (this file is added after it).
 
 ## Identifiers
