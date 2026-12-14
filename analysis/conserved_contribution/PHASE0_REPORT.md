@@ -16,8 +16,10 @@ cell types, normalized per cell (`normalize_total(target_sum=1e4)` + `log1p`),
 and aggregated to mean centroids — matching the deposit pipeline exactly. The
 per-(type, donor, protocol) aggregates and within-donor cell-split half-centroids
 are regenerable from Census via `donor_stability/pull_aggregate.py` (the metadata
-map is produced by `donor_stability/phase0_metadata.py`); these aggregate files
-are large and are not redistributed (see `.gitignore`).
+map is produced by `donor_stability/phase0_metadata.py`). Four of these aggregate files, those of
+cap 10000 (`donor_stability/agg_{human,mouse}_cap10000.npz` and their `_groups.csv`), are tracked
+and deposited since December 2026; the others are large and are not redistributed (see
+`.gitignore`).
 
 ## Cell and donor structure (per `phase0_summary.json`)
 
