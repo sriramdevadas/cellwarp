@@ -1,0 +1,12 @@
+Brief 10B, Step 5: the four gates (sh scripts/run-gates.sh all)
+commit: 0eaccf1
+tracked files that differ from the commit: none
+exit status of the run: 0
+gate 1, reproduce/validate.py: exit status 0; 232/232 passed | 0 failed | 0 errors; lines that mark a passed check: 232
+gate 2, pytest -q: exit status 0; 506 passed
+gate 3, scripts/build_submission_packet.py --verify: exit status 0; VERIFY OK: 30 / 30 pairs match
+gate 4, md5sum -c reproduce/MANUSCRIPT_MD5: exit status 0; 3 of 3 OK
+    docs/submission/plosone/manuscript_combined.txt: OK
+    docs/submission/plosone/S1_Text.txt: OK
+    docs/submission/plosone/S2_Text.txt: OK
+### RESULT: all four gates ran and passed ###
