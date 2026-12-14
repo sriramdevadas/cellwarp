@@ -44,8 +44,12 @@ ID_COL = 1
 
 # A caption line opens with the display item's name and a full stop, e.g.
 # "Fig 1." or "S4 Table." or "S1 Text.". Anchored, so a mid-sentence mention
-# cannot masquerade as a caption.
-CAPTION_RE = re.compile(r"^(Fig \d+|S\d+ (?:Fig|Table|Text))\.")
+# cannot masquerade as a caption. Since the revision the paper also has a table
+# in the main text, captioned "Table 1."; the pattern finds that form too, so
+# the rows of S13 Table that name "Table 1" resolve to it. (In the names and
+# docstrings of this file "Table 1" is still the earlier name of the test
+# inventory, which is S13 Table; the table of the main text is another thing.)
+CAPTION_RE = re.compile(r"^(Fig \d+|Table \d+|S\d+ (?:Fig|Table|Text))\.")
 
 # One difference between how the sheet writes a reference and how the manuscript
 # captions it, and it is not an error:
@@ -109,15 +113,17 @@ def test_manuscript_captions_parse() -> None:
     names = _caption_names()
     assert names, "no caption lines parsed from the manuscript"
     figs = {n for n in names if n.startswith("Fig ")}
-    sis = names - figs
+    tables = {n for n in names if n.startswith("Table ")}
+    sis = names - figs - tables
     assert len(figs) == 5, f"expected 5 main-figure captions, parsed {len(figs)}: {sorted(figs)}"
-    assert len(sis) == 20, f"expected 20 supporting-information captions, parsed {len(sis)}"
+    assert len(tables) == 1, f"expected 1 caption of a table of the main text, parsed {len(tables)}: {sorted(tables)}"
+    assert len(sis) == 25, f"expected 25 supporting-information captions, parsed {len(sis)}"
 
 
 def test_table_1_has_rows() -> None:
     """Guard the guard: an empty sheet would pass every per-row check."""
     rows = _sheet_rows()
-    assert len(rows) == 64, f"expected 64 numbered test rows, found {len(rows)}"
+    assert len(rows) == 219, f"expected 219 numbered test rows, found {len(rows)}"
 
 
 @pytest.mark.parametrize("tid,cell", _sheet_rows(), ids=lambda v: v if isinstance(v, str) else str(v))
