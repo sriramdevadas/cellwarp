@@ -20,6 +20,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.20735639"
     description: "Archived dataset (Zenodo)"
+  - type: doi
+    value: "10.5281/zenodo.25124411"
+    description: "Archived basal-ganglia primate replication (Zenodo)"
 keywords:
   - "Procrustes analysis"
   - "cross-species transcriptomics"
