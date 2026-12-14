@@ -1,0 +1,60 @@
+Closing step of the fifth pass of brief 10A, Step 4: the review copies and the review PDF of docs/submission/plosone/revision/review/ against the fifth build
+Written by analysis/redteam/revision/brief10a_pass5_close_step4_check.py. The fifth build is commit fff6f32; its files are read from the repository. Nothing is built here.
+
+The text of Step 3: manuscript_combined.txt differs from the fifth build in line 340 alone, in one character; the number that holds it reads 0.756 in the fifth build and 0.755 now. The line is the legend of the caption whose title is line 339, which begins 'S2 Fig.'.
+
+1. The files of docs/submission/plosone/revision/review/ against the fifth build
+   Files of the folder in the fifth build: 14; on disk now: 14, the same names: True. Files that differ from the fifth build: 5.
+      CellWarp_PLOSONE_manuscript_markup.docx          md5 b3542775038da7f3ff776c0134c715f2 -> 6d4581582271470abcab5e05049f0585; 95032 -> 95047 bytes
+      CellWarp_PLOSONE_manuscript_revised.docx         md5 593fecaf7e0a393b6a48814fa97c0c9b -> 46d70bb704051d70058cacf77c20aae7; 79566 -> 79566 bytes
+      CellWarp_PLOSONE_review_revised.pdf              md5 ebb279d0001f415f129f666f65609c48 -> 508ef8e2a133148161fbb61b1074a2cc; 657429 -> 657429 bytes
+      build_manuscript_docx_review.report.txt          md5 5edf55cfb2523d30c50eeac774df46b2 -> 908f306e59807c954217612bd94562cf; 4779 -> 4779 bytes
+      line_map.csv                                     md5 3b259a4419da8778be4b4724697fdc0c -> f5df1c73eb4c8b6713755d3318253830; 26731 -> 26729 bytes
+   Byte-identical to the fifth build: 9 (review_pdf_check.txt, src/build_line_map.py, src/build_manuscript_docx_review.diff, src/build_manuscript_docx_review.py, src/build_markup_docx.py, src/build_review_pdf_review.py, src/check_review_pdf.py, src/check_table_widths.py, table1_widths_check.txt).
+   The files that differ are the two DOCX files, the PDF, the line map and the report of the builder, and no other: True.
+   The report of the builder differs in line 2 of its 84 lines: the line with the md5 of the source and no other: True. Its counts are those of the fifth build (paragraphs, all / content 167 / 159; joined characters 122915; joined words 18476; character-identical True).
+
+2. CellWarp_PLOSONE_manuscript_revised.docx
+   Parts of the package: 17 in the fifth build, 17 now, the same names: True. Parts whose bytes differ: 1 (word/document.xml).
+   word/document.xml: 153935 characters in the fifth build, 153935 now; cut before every paragraph it has 198 pieces in the fifth build and 198 now; pieces that differ: 1.
+   Paragraphs, those of the cells of Table 1 in their place: 197 in the fifth build, 197 now. Paragraphs whose text differs: 1. Paragraphs of which anything differs (style, text, the cut into runs, or the formatting of a run: bold, italic, underline, strike, superscript, subscript, color, size, font): 1.
+      paragraph 174 (body; style 'Normal'): 2858 characters in the fifth build, 2858 now; 2 runs in the fifth build, 2 now.
+         characters of its text that differ: 1 (character 275: the number that holds it reads 0.756 in the fifth build and 0.755 now). Runs that differ: 1; that run differs in its text alone, its formatting being the same: True.
+         the paragraph is line 339 of the text file (the title of the caption), a blank and line 340 (its legend), in the fifth build and now: True.
+   So CellWarp_PLOSONE_manuscript_revised.docx differs from the fifth build in the one number of the legend of that caption and in nothing else of its text or its formatting: True.
+
+3. CellWarp_PLOSONE_manuscript_markup.docx
+   Parts of the package: 17 in the fifth build, 17 now, the same names: True. Parts whose bytes differ: 1 (word/document.xml).
+   word/document.xml: 265046 characters in the fifth build, 265301 now; cut before every paragraph it has 233 pieces in the fifth build and 233 now; pieces that differ: 1.
+   Paragraphs, those of the cells of Table 1 in their place: 232 in the fifth build, 232 now. Paragraphs whose text differs: 1. Paragraphs of which anything differs (style, text, the cut into runs, or the formatting of a run: bold, italic, underline, strike, superscript, subscript, color, size, font): 1.
+      paragraph 186 (body; style 'Normal'): 4446 characters in the fifth build, 4460 now; 69 runs in the fifth build, 72 now.
+         its submitted reading (the runs that are not underlined) is the same in both builds: True (3361 characters). Its revised reading (the runs that are not struck through): 2786 characters in the fifth build, 2786 now; characters that differ: 1 (the number that holds it reads 0.756 in the fifth build and 0.755 now).
+         its revised reading is line 340 of the text file (the legend), in the fifth build and now: True; the paragraph before it is line 339 (the title of the caption): True.
+         runs of the fifth build that are not runs now: 1 ('= 0.756–0.901). (B) Observed-to-null ratio plotted as a function of the number of retained PCA components (k = 10 to k = 50). The coherence signal is significant across the full range tested. (C) ', not marked); runs now that the fifth build did not have: 4 ('= ', not marked; '0.756–0.901). ', struck through; '0.755–0.901). ', underlined; '(B) Observed-to-null ratio plotted as a function of the number of retained PCA components (k = 10 to k = 50). The coherence signal is significant across the full range tested. (C) ', not marked). The text of the runs that are gone, joined, is the text of the new runs that are not underlined, joined: True; the new run that is underlined is the new run that is struck through with the one character changed: True.
+   Over all paragraphs: the submitted reading is the same in both builds: True; paragraphs whose revised reading differs: 1. Runs struck through: 413 in the fifth build, 414 now; runs underlined: 476 and 477.
+   So CellWarp_PLOSONE_manuscript_markup.docx differs from the fifth build in the one number of the legend of that caption and in nothing else of its text or its formatting: True.
+
+4. line_map.csv
+   Rows: 117 in the fifth build, 117 now; the same 11 columns: True. Cells that differ: 57, by column: input_line 57.
+   The cells that differ are the line in the input file of the 57 rows of SUPPORTING_TEXT_PROPOSED.md, each 12 lower than in the fifth build (the head of the sixth issue is that much shorter); they are all the rows of that file: True. No other cell differs, the lines of the revised and of the submitted text among them: True.
+
+5. CellWarp_PLOSONE_review_revised.pdf
+   Pages: 38 in the fifth build, 38 now (the brief: 38). Bytes: 657429 and 657429. md5: ebb279d0001f415f129f666f65609c48 and 508ef8e2a133148161fbb61b1074a2cc.
+   The ten figure pages, pages 29 to 38: rendered at 150 dpi, pages whose every pixel is that of the fifth build, and whose words are too: 10 of 10.
+   The text pages, pages 1 to 28: pages whose words differ from the fifth build: 1 (page 24); pages with a pixel that differs at 150 dpi: 1 (page 24).
+      page 24: 667 words in the fifth build, 667 now; words that differ: 1 ('0.756–0.901).' in the fifth build, '0.755–0.901).' now).
+      page 24: 75 of 2103750 pixels differ, all of them in x 88.3 to 92.2, y 343.7 to 349.9 pt (3.8 x 6.2 pt); the words of the page that touch that rectangle: '0.755–0.901).'.
+   review_pdf_check.txt, written again by the unchanged check, is byte-identical to the fifth build: True; its last line: 'PASSED: the five main figures are each on a page, and the text is read back in full.'.
+   So the PDF has 38 pages, its ten figure pages are those of the fifth build pixel for pixel, and its text pages differ in the one number on one page and in nothing else: True.
+
+6. The scripts of docs/submission/plosone/revision/review/src/, and the list NOT_A_GENUS
+   Files of src/: 7; byte-identical to the fifth build: 7. NOT_A_GENUS of src/build_manuscript_docx_review.py: 207 words in the fifth build, 207 now, the same words: True. So no word is added to NOT_A_GENUS, and no script of review/src/ is changed: True.
+
+Result
+   of the files of review/ the two DOCX files, the PDF, the line map and the report of the builder differ from the fifth build, and no other: True.
+   CellWarp_PLOSONE_manuscript_revised.docx differs in the one number of the legend and in nothing else of its text or formatting: True.
+   CellWarp_PLOSONE_manuscript_markup.docx differs in the one number of the legend and in nothing else of its text or formatting: True.
+   line_map.csv differs in the line of each entry of the supporting input file and in no other cell: True.
+   the PDF has 38 pages, its ten figure pages are those of the fifth build pixel for pixel, and its text differs in the one number: True.
+   no word is added to NOT_A_GENUS and no script of review/src/ is changed: True.
+   RESULT: every one of these holds: the review copies are those of the fifth build with the one number of the legend of S2 Fig changed, 0.756 to 0.755.

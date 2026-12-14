@@ -1,5 +1,5 @@
 SOURCE  /Users/raxraja/cellwarpnext/cellwarp/docs/submission/plosone/revision/text/manuscript_combined.txt
-  md5 of the source (no pin checked)  7c7e5b4e91e95b582e9859c642e62216
+  md5 of the source (no pin checked)  ee8684e72ff9a921ac9267548789e913
   structure file                      manuscript_structure.json (describes this md5)
   section banners                     9: TITLE, Abstract, Introduction, Results, Discussion, Materials and methods, Acknowledgments, References, Supporting information
   content lines                       196
