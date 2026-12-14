@@ -1,0 +1,56 @@
+path,bytes,source,terms
+analysis/redteam/gate2/c1_displacement_confirmation.json,1102002,Basal-ganglia atlas of the Human and Mammalian Brain Atlas consortium; Primate cortex series (Jorstad et al. 2023),CC BY-NC 4.0
+analysis/redteam/gate2/c2_span_noise_control.json,433650,Basal-ganglia atlas of the Human and Mammalian Brain Atlas consortium; Primate cortex series (Jorstad et al. 2023),CC BY-NC 4.0
+analysis/redteam/gate2/c3_distinctiveness_control.json,357017,Basal-ganglia atlas of the Human and Mammalian Brain Atlas consortium; Primate cortex series (Jorstad et al. 2023),CC BY-NC 4.0
+analysis/redteam/gate2/g1_benchmark_transfer.json,4406619,Basal-ganglia atlas of the Human and Mammalian Brain Atlas consortium; Primate cortex series (Jorstad et al. 2023),CC BY-NC 4.0
+analysis/redteam/gate2/g2_cross_arm_concordance.json,254183,Basal-ganglia atlas of the Human and Mammalian Brain Atlas consortium; Primate cortex series (Jorstad et al. 2023),CC BY-NC 4.0
+analysis/redteam/gate2/g4_phylogenetic_validity.json,266771,Basal-ganglia atlas of the Human and Mammalian Brain Atlas consortium; Primate cortex series (Jorstad et al. 2023),CC BY-NC 4.0
+analysis/redteam/gate2/g5_type_count_comparability.json,487370,Basal-ganglia atlas of the Human and Mammalian Brain Atlas consortium,CC BY-NC 4.0
+analysis/redteam/gate2/g6_real_divergence.json,121612,Basal-ganglia atlas of the Human and Mammalian Brain Atlas consortium; Primate cortex series (Jorstad et al. 2023),CC BY-NC 4.0
+analysis/redteam/gate2/prep0_feasibility.json,22202,Basal-ganglia atlas of the Human and Mammalian Brain Atlas consortium; Primate cortex series (Jorstad et al. 2023),CC BY-NC 4.0
+analysis/redteam/gate2/prep1_hmba.json,8799,Basal-ganglia atlas of the Human and Mammalian Brain Atlas consortium,CC BY-NC 4.0
+analysis/redteam/gate2/prep2_jorstad_nemo.json,9077,Primate cortex series (Jorstad et al. 2023),CC BY 4.0
+analysis/redteam/gate2/prep3_typesets.json,84101,Basal-ganglia atlas of the Human and Mammalian Brain Atlas consortium; Primate cortex series (Jorstad et al. 2023),CC BY-NC 4.0
+analysis/redteam/gate3/prep0_regates.json,3928,Basal-ganglia atlas of the Human and Mammalian Brain Atlas consortium; Primate cortex series (Jorstad et al. 2023),CC BY-NC 4.0
+analysis/redteam/gate3/prep2_jorstad_cache.json,1603,Primate cortex series (Jorstad et al. 2023),CC BY 4.0
+analysis/redteam/gate3/prep3_hmba_pass.json,12437,Basal-ganglia atlas of the Human and Mammalian Brain Atlas consortium,CC BY-NC 4.0
+analysis/redteam/gate3/r2_hmba_offset.json,26121,Basal-ganglia atlas of the Human and Mammalian Brain Atlas consortium,CC BY-NC 4.0
+analysis/redteam/gate3/r3_transform_policy.json,168122,Basal-ganglia atlas of the Human and Mammalian Brain Atlas consortium,CC BY-NC 4.0
+analysis/redteam/gate3/r4_two_clocks.json,77634,Primate cortex series (Jorstad et al. 2023),CC BY 4.0
+analysis/redteam/gate3/r5_rate.json,218731,Basal-ganglia atlas of the Human and Mammalian Brain Atlas consortium; Primate cortex series (Jorstad et al. 2023),CC BY-NC 4.0
+analysis/redteam/gate3/r6_lineage_acceleration.json,80536,Primate cortex series (Jorstad et al. 2023),CC BY 4.0
+analysis/redteam/gate3/r7_direction.json,162343,Basal-ganglia atlas of the Human and Mammalian Brain Atlas consortium; Primate cortex series (Jorstad et al. 2023),CC BY-NC 4.0
+analysis/redteam/revision/l5c_loading_length_definition.json,45074,Basal-ganglia atlas of the Human and Mammalian Brain Atlas consortium,CC BY-NC 4.0
+analysis/redteam/revision/rv15_layer2_bg_sensitivity.json,1576437,Basal-ganglia atlas of the Human and Mammalian Brain Atlas consortium,CC BY-NC 4.0
+analysis/redteam/revision/rv26_bg_raw_counts_check.json,114223,Basal-ganglia atlas of the Human and Mammalian Brain Atlas consortium,CC BY-NC 4.0
+analysis/redteam/revision/rv5_bg_counts_recovery.json,60384,Basal-ganglia atlas of the Human and Mammalian Brain Atlas consortium,CC BY-NC 4.0
+analysis/redteam/revision/rv6_bg_quoted_numbers.json,500781,Basal-ganglia atlas of the Human and Mammalian Brain Atlas consortium,CC BY-NC 4.0
+analysis/redteam/revision/rv7_bg_harmonized_concordance.json,247777,Basal-ganglia atlas of the Human and Mammalian Brain Atlas consortium; Primate cortex series (Jorstad et al. 2023),CC BY-NC 4.0
+docs/submission/plosone/figures/bg_results/layer2_cpc1_drivers_Human_Macaque_W2_schemeB.csv,12142,Basal-ganglia atlas of the Human and Mammalian Brain Atlas consortium,CC BY-NC 4.0
+docs/submission/plosone/figures/bg_results/layer2_cpc1_drivers_Human_Macaque_mulatta_W2_schemeB.csv,12466,Basal-ganglia atlas of the Human and Mammalian Brain Atlas consortium,CC BY-NC 4.0
+docs/submission/plosone/figures/bg_results/layer2_cpc1_drivers_Human_Marmoset_W2_schemeB.csv,11459,Basal-ganglia atlas of the Human and Mammalian Brain Atlas consortium,CC BY-NC 4.0
+docs/submission/plosone/figures/bg_results/layer2_cpc1_drivers_Macaque_Marmoset_W2_schemeB.csv,11490,Basal-ganglia atlas of the Human and Mammalian Brain Atlas consortium,CC BY-NC 4.0
+docs/submission/plosone/figures/bg_results/layer2_cpc1_drivers_Macaque_Marmoset_mulatta_W2_schemeB.csv,11357,Basal-ganglia atlas of the Human and Mammalian Brain Atlas consortium,CC BY-NC 4.0
+docs/submission/plosone/figures/bg_results/layer2_results_Human_Macaque.json,7481,Basal-ganglia atlas of the Human and Mammalian Brain Atlas consortium,CC BY-NC 4.0
+docs/submission/plosone/figures/bg_results/layer2_results_Human_Macaque_mulatta.json,7382,Basal-ganglia atlas of the Human and Mammalian Brain Atlas consortium,CC BY-NC 4.0
+docs/submission/plosone/figures/bg_results/layer2_results_Human_Marmoset.json,7219,Basal-ganglia atlas of the Human and Mammalian Brain Atlas consortium,CC BY-NC 4.0
+docs/submission/plosone/figures/bg_results/layer2_results_Macaque_Marmoset.json,7227,Basal-ganglia atlas of the Human and Mammalian Brain Atlas consortium,CC BY-NC 4.0
+docs/submission/plosone/figures/bg_results/layer2_results_Macaque_Marmoset_mulatta.json,7131,Basal-ganglia atlas of the Human and Mammalian Brain Atlas consortium,CC BY-NC 4.0
+docs/submission/plosone/figures/bg_results/ontology_restriction_results.json,28331,Basal-ganglia atlas of the Human and Mammalian Brain Atlas consortium,CC BY-NC 4.0
+data/validation/cellmarker/cellmarker_human_filtered.csv,145408,"CellMarker, first release (Zhang et al. 2019), a subset",Third-party table; it stays under the terms of its source: no licence stated for the database; its article is under CC BY-NC
+analysis/redteam/gate3/r5c_tf_list_lambert2018.csv,88372,"The Human Transcription Factors, version 1.01 (Lambert et al. 2018), a gene list derived from it",Third-party table; it stays under the terms of its source: no licence stated
+analysis/redteam/gate3/r5c_tf_genes_by_dataset.json,32189,"The Human Transcription Factors, version 1.01 (Lambert et al. 2018), the same list by dataset",Third-party table; it stays under the terms of its source: no licence stated
+analysis/redteam/gate3/r1t_scp3480_labels.csv.gz,1397047,"Single Cell Portal study SCP3480 (Hahn et al. 2023; Tommasini et al. 2026), cell labels","Third-party table; it stays under the terms of its source: public studies are open to redistribution and reuse, for research"
+analysis/redteam/gate2/orthologs/five_primate_one2one_ens115.csv.gz,262163,"Ensembl BioMart, ortholog table",Third-party table; it stays under the terms of its source: no restriction on the use of its data
+analysis/redteam/gate2/orthologs/human_chimp_biomart_raw_ens115.tsv.gz,719864,"Ensembl BioMart, ortholog table",Third-party table; it stays under the terms of its source: no restriction on the use of its data
+analysis/redteam/gate2/orthologs/human_chimp_one2one_ens115.csv.gz,266226,"Ensembl BioMart, ortholog table",Third-party table; it stays under the terms of its source: no restriction on the use of its data
+analysis/redteam/gate2/orthologs/human_gorilla_biomart_raw_ens115.tsv.gz,701195,"Ensembl BioMart, ortholog table",Third-party table; it stays under the terms of its source: no restriction on the use of its data
+analysis/redteam/gate2/orthologs/human_gorilla_one2one_ens115.csv.gz,270220,"Ensembl BioMart, ortholog table",Third-party table; it stays under the terms of its source: no restriction on the use of its data
+analysis/redteam/gate2/orthologs/human_macaque_biomart_raw_ens115.tsv.gz,705002,"Ensembl BioMart, ortholog table",Third-party table; it stays under the terms of its source: no restriction on the use of its data
+analysis/redteam/gate2/orthologs/human_macaque_one2one_ens115.csv.gz,250564,"Ensembl BioMart, ortholog table",Third-party table; it stays under the terms of its source: no restriction on the use of its data
+analysis/redteam/gate2/orthologs/human_marmoset_biomart_raw_ens115.tsv.gz,708400,"Ensembl BioMart, ortholog table",Third-party table; it stays under the terms of its source: no restriction on the use of its data
+analysis/redteam/gate2/orthologs/human_marmoset_one2one_ens115.csv.gz,236791,"Ensembl BioMart, ortholog table",Third-party table; it stays under the terms of its source: no restriction on the use of its data
+analysis/redteam/gate2/orthologs/human_mouse_biomart_raw_ens115.tsv.gz,784026,"Ensembl BioMart, ortholog table",Third-party table; it stays under the terms of its source: no restriction on the use of its data
+analysis/redteam/gate2/orthologs/human_mouse_one2one_ens115.csv.gz,270832,"Ensembl BioMart, ortholog table",Third-party table; it stays under the terms of its source: no restriction on the use of its data
+analysis/redteam/gate2/orthologs/macaque_marmoset_biomart_raw_ens115.tsv.gz,425900,"Ensembl BioMart, ortholog table",Third-party table; it stays under the terms of its source: no restriction on the use of its data
+analysis/redteam/gate2/orthologs/macaque_marmoset_one2one_ens115.csv.gz,231112,"Ensembl BioMart, ortholog table",Third-party table; it stays under the terms of its source: no restriction on the use of its data
