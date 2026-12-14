@@ -2,9 +2,9 @@ apply_main_text.log
 Engineer brief 10A, Part 1. Written by docs/submission/plosone/revision/text/src/apply_main_text.py.
 Submitted file: docs/submission/plosone/manuscript_combined.txt, 352 lines, md5 a225aff3ac1a40fc5a0898da9bf11c25
 Input file: docs/submission/plosone/revision/inputs/MAIN_TEXT_PROPOSED.md, sha256 4f3cd96e4aa57c32336a3778706d541b796ccd8119682c99fa625f79d41dd575
-Input file: docs/submission/plosone/revision/inputs/SUPPORTING_TEXT_PROPOSED.md, sha256 f38a9ccaf040f5fd78d38ce342a8a4e43ff8de49a0952814022152c11d4a61e8
+Input file: docs/submission/plosone/revision/inputs/SUPPORTING_TEXT_PROPOSED.md, sha256 f62c721cc8b958bfbd9fbcc620ef6c07b7cd6ac8dc64f1d927abfd4a74317427
 
-RESULT: 71 entries, 71 passed, 0 failed. Revised file: docs/submission/plosone/revision/text/manuscript_combined.txt, 409 lines, 125611 bytes, md5 7c7e5b4e91e95b582e9859c642e62216
+RESULT: 71 entries, 71 passed, 0 failed. Revised file: docs/submission/plosone/revision/text/manuscript_combined.txt, 409 lines, 125611 bytes, md5 ee8684e72ff9a921ac9267548789e913
   main file: 54 entries = 23 whole paragraphs, 4 lines, 19 with fragments (39 OLD strings, 3 of them deleted), 6 inserts, 1 title page, 1 named as unchanged
   captions part of the supporting file: 17 entries = 13 rewritten, 2 with quoted changes (4 strings in all), 1 with no change, 1 with the new captions
 
@@ -156,39 +156,39 @@ M53 |  744 | 196 | replace 9 OLD strings in the line | 9 | 2395 -> 3361 | pass
       fragment 9 (the DOI of the basal-ganglia deposit is that of its version 2): occurrences in the submitted line 1; 41 -> 41 characters
 M54 |  844 | 198,200 | none: the file says these lines stay as submitted | 0 | 991 -> 991 | pass
       heading: M198 and M200 (Use of generative AI): unchanged
-C01 |  246 | 295 | replace the legend at line 295 | 0 | 1729 -> 1316 | pass
+C01 |  234 | 295 | replace the legend at line 295 | 0 | 1729 -> 1316 | pass
       heading: S1 Fig (line 295): rewritten
-C02 |  250 | 298 | replace the legend at line 298 | 0 | 3360 -> 2786 | pass
+C02 |  238 | 298 | replace the legend at line 298 | 0 | 3360 -> 2786 | pass
       heading: S2 Fig (line 298): rewritten
-C03 |  254 | 300,301 | replace the caption at lines 300 and 301 by 1 caption (title and legend each) | 0 | 679 -> 477 | pass
+C03 |  242 | 300,301 | replace the caption at lines 300 and 301 by 1 caption (title and legend each) | 0 | 679 -> 477 | pass
       heading: S3 Fig (lines 300 and 301): rewritten
-C04 |  260 | 304 | replace the legend at line 304 | 0 | 487 -> 571 | pass
+C04 |  248 | 304 | replace the legend at line 304 | 0 | 487 -> 571 | pass
       heading: S4 Fig (line 304): rewritten
-C05 |  264 | 307 | replace the legend at line 307 | 0 | 736 -> 628 | pass
+C05 |  252 | 307 | replace the legend at line 307 | 0 | 736 -> 628 | pass
       heading: S5 Fig (line 307): rewritten
-C06 |  268 | 310 | none: No change to the caption. The file changes: sheet 2 is regenerated with the corrected pan-Census and mouse lemur columns, and sheet 3 takes the corrected mouse lemur value. | 0 | 347 -> 347 | pass
+C06 |  256 | 310 | none: No change to the caption. The file changes: sheet 2 is regenerated with the corrected pan-Census and mouse lemur columns, and sheet 3 takes the corrected mouse lemur value. | 0 | 347 -> 347 | pass
       heading: S1 Table (line 310)
-C07 |  272 | 315,316 | replace the caption at lines 315 and 316 by 1 caption (title and legend each) | 0 | 1914 -> 1410 | pass
+C07 |  260 | 315,316 | replace the caption at lines 315 and 316 by 1 caption (title and legend each) | 0 | 1914 -> 1410 | pass
       heading: S3 Table (lines 315 and 316): rewritten
-C08 |  278 | 319 | replace the legend at line 319 | 0 | 904 -> 648 | pass
+C08 |  266 | 319 | replace the legend at line 319 | 0 | 904 -> 648 | pass
       heading: S4 Table (line 319): rewritten
-C09 |  282 | 322 | replace 2 strings in line 322 | 2 | 998 -> 1051 | pass
+C09 |  270 | 322 | replace 2 strings in line 322 | 2 | 998 -> 1051 | pass
       heading: S5 Table (line 322)
       Submitted: occurrences in the submitted line 1; 47 -> 40 characters
       Submitted: occurrences in the submitted line 1; 64 -> 124 characters
-C10 |  288 | 325 | replace the legend at line 325 | 0 | 3262 -> 1562 | pass
+C10 |  276 | 325 | replace the legend at line 325 | 0 | 3262 -> 1562 | pass
       heading: S6 Table (line 325): rewritten
-C11 |  292 | 330,331 | replace the caption at lines 330 and 331 by 2 captions (title and legend each) | 0 | 1381 -> 1082 | pass
+C11 |  280 | 330,331 | replace the caption at lines 330 and 331 by 2 captions (title and legend each) | 0 | 1381 -> 1082 | pass
       heading: S8 Table and S9 Table (lines 330 and 331): the former S9 caption, split in two
-C12 |  302 | 334 | replace the legend at line 334 | 0 | 1189 -> 762 | pass
+C12 |  290 | 334 | replace the legend at line 334 | 0 | 1189 -> 762 | pass
       heading: S10 Table (line 334): rewritten
-C13 |  306 | 337 | replace the legend at line 337 | 0 | 1134 -> 922 | pass
+C13 |  294 | 337 | replace the legend at line 337 | 0 | 1134 -> 922 | pass
       heading: S11 Table (line 337): rewritten
-C14 |  310 | 343 | replace the legend at line 343 | 0 | 643 -> 810 | pass
+C14 |  298 | 343 | replace the legend at line 343 | 0 | 643 -> 810 | pass
       heading: S13 Table (line 343): rewritten
-C15 |  326 | 346 | replace the legend at line 346 | 0 | 1091 -> 753 | pass
+C15 |  314 | 346 | replace the legend at line 346 | 0 | 1091 -> 753 | pass
       heading: S14 Table (line 346): rewritten
-C16 |  330 | 346 | insert after line 346 (the legend of the caption that starts 'S14 Table.'): 4 captions, each split into its title (the label and the first sentence) and its legend | 0 | 0 -> 2116 | pass
+C16 |  318 | 346 | insert after line 346 (the legend of the caption that starts 'S14 Table.'): 4 captions, each split into its title (the label and the first sentence) and its legend | 0 | 0 -> 2116 | pass
       heading: New supporting tables
       title: S15 Table. Agreement of per-type rankings between the primary pair and four further atlas pairs, for the Procrustes residual and five alignment-free measures.
       legend begins: For each measure and pair: the arm of the primary comparison
@@ -198,7 +198,7 @@ C16 |  330 | 346 | insert after line 346 (the legend of the caption that starts 
       legend begins: For each: species, CZ CELLxGENE dataset identifier and colle
       title: S18 Table. Layer 2 under three adjustments.
       legend begins: Subspace similarity S before and after the centroid-optimal 
-C17 |  340 | 349 | replace 2 strings in line 349 | 2 | 468 -> 532 | pass
+C17 |  328 | 349 | replace 2 strings in line 349 | 2 | 468 -> 532 | pass
       heading: S1 Text (line 349)
       Submitted: occurrences in the submitted line 1; 55 -> 57 characters
       append one sentence: occurrences in the submitted line 1; 0 -> 62 characters

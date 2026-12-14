@@ -1,0 +1,117 @@
+Closing step of the fifth pass of brief 10A, Step 3, item 4: the scripts outside docs/submission/plosone/revision/text/src/ that read the supporting input file, and what each reads in the fifth and in the sixth issue
+Written by analysis/redteam/revision/brief10a_pass5_close_step3_readers.py. The fifth issue is the file of commit fff6f32; the sixth is the file of the working tree. No builder is run or imported.
+
+1. The two issues of the file, parsed (parse_supporting of text/src/proposed_inputs.py)
+   Lines of the file: 352 in the fifth issue, 340 in the sixth. Keys of the parsed file: caption_entries, caption_rule, n_lines, new_sections, new_sections_intro, parts, path, s13_footnote, s1_entries, s2_entries, to_confirm.
+   Places of the parsed file at which the two issues differ: 73. Of them 71 say where a thing stands in the input file (input_line, first, last, n_lines, path): the name of the file read, the number of its lines, and 69 line numbers, each of which is 12 lower in the sixth issue (the head of the sixth issue is that much shorter).
+   The other places, which hold text: 2.
+      parsed.caption_entries[1].body_blocks[0][0] (the entry 'S2 Fig (line 298): rewritten'): 2786 characters in each issue; they differ at 1 place: character 203, '6' in the fifth issue and '5' in the sixth
+      parsed.caption_entries[1].paragraph_blocks[0][0] (the entry 'S2 Fig (line 298): rewritten'): 2786 characters in each issue; they differ at 1 place: character 203, '6' in the fifth issue and '5' in the sixth
+   So the text of the parsed file differs in one entry and in no other: True (caption_entries[1]).
+   Key by key, the line numbers left aside: caption_entries DIFFERS; caption_rule the same; new_sections the same; new_sections_intro the same; parts the same; s13_footnote the same; s1_entries the same; s2_entries the same; to_confirm the same.
+
+2. The scripts that read the file
+   Tracked .py and .sh files of the clone: 388; outside docs/submission/plosone/revision/text/src/, this script apart (it reads both issues to compare them): 379. Searched in each of those: the name of the file (SUPPORTING_TEXT_PROPOSED), a call of parse_supporting, and a path into the folder inputs/ whose last part the script does not type (a variable, or a listing of the folder). Scripts found: 15.
+   analysis/redteam/revision/brief10a_pass2_results.py
+      names the file at lines 144, 146, 396; calls parse_supporting at line 396; forms a path into inputs/ from a name it does not type at lines 150, 178, 179
+      keys of the parsed file that its code takes: s13_footnote
+   analysis/redteam/revision/brief10a_pass2_to_confirm.py
+      names the file at lines 9, 140, 732, 856, 860, 954, 1045, 1076; calls parse_supporting at line 140
+      keys of the parsed file that its code takes: s13_footnote, to_confirm; it also reads the file itself at line 856
+   analysis/redteam/revision/brief10a_pass3_results.py
+      names the file at line 118; does not call parse_supporting; forms a path into inputs/ from a name it does not type at lines 126, 153, 154
+      keys of the parsed file that its code takes: none
+   analysis/redteam/revision/brief10a_pass3_to_confirm.py
+      names the file at lines 107, 354; calls parse_supporting at line 107
+      keys of the parsed file that its code takes: s13_footnote
+   analysis/redteam/revision/brief10a_pass4_results.py
+      does not name the file; does not call parse_supporting; forms a path into inputs/ from a name it does not type at lines 465, 468, 469
+      keys of the parsed file that its code takes: none
+   analysis/redteam/revision/brief10a_pass5_results.py
+      does not name the file; does not call parse_supporting; forms a path into inputs/ from a name it does not type at lines 200, 203, 204
+      keys of the parsed file that its code takes: none
+   analysis/redteam/revision/brief10a_results.py
+      names the file at line 432; does not call parse_supporting
+      keys of the parsed file that its code takes: none
+   analysis/redteam/revision/brief10a_to_confirm.py
+      names the file at lines 7, 1059, 1081, 1091, 1095; calls parse_supporting at line 1059
+      keys of the parsed file that its code takes: to_confirm
+   docs/submission/plosone/revision/review/src/build_line_map.py
+      names the file at lines 6, 61; calls parse_supporting at line 118; forms a path into inputs/ from a name it does not type at lines 117, 118, 135, 139
+      keys of the parsed file that its code takes: caption_entries, caption_rule, new_sections, s1_entries, s2_entries
+   docs/submission/plosone/revision/tables/src/build_S13.py
+      names the file at lines 19, 222; calls parse_supporting at line 222
+      keys of the parsed file that its code takes: caption_entries, s13_footnote
+   docs/submission/plosone/revision/tables/src/build_S15.py
+      names the file at line 125; calls parse_supporting at line 125
+      keys of the parsed file that its code takes: new_sections; through measure_labels() of build_S15.py: new_sections
+   docs/submission/plosone/revision/tables/src/build_S16.py
+      names the file at line 105; calls parse_supporting at line 105
+      keys of the parsed file that its code takes: caption_entries; through measure_labels() of build_S15.py: new_sections
+   docs/submission/plosone/revision/tables/src/compare_with_fourth_build.py
+      names the file at lines 105, 132; calls parse_supporting at line 107
+      keys of the parsed file that its code takes: s13_footnote
+   docs/submission/plosone/revision/tables/src/compare_with_second_build.py
+      names the file at lines 24, 76, 86; calls parse_supporting at line 78
+      keys of the parsed file that its code takes: s13_footnote
+   docs/submission/plosone/revision/tables/src/compare_with_third_build.py
+      names the file at lines 82, 96; calls parse_supporting at line 84
+      keys of the parsed file that its code takes: s13_footnote
+
+3. The builders of docs/submission/plosone/revision/tables/ that read the file, and the values that each takes
+   docs/submission/plosone/revision/tables/src/build_S13.py takes the footnote of S13 Table and the caption of S13 Table. Its lines:
+          223| footnote = supp["s13_footnote"]
+          224| entry = [e for e in supp["caption_entries"] if e.get("item") == "S13 Table"]
+          225| if len(entry) != 1 or entry[0]["paragraph_blocks"][0][0] != caption:
+      the footnote: 9 items in the fifth issue, 9 in the sixth; the same, item by item: True. The caption (of caption_entries[13], the entry with the item 'S13 Table'): 810 characters in the fifth issue, 810 in the sixth; the same: True. The entry whose text differs is another one (caption_entries[1]): True.
+   docs/submission/plosone/revision/tables/src/build_S15.py takes, in measure_labels(), one new section of S1 Text. Its lines:
+          106| section = [s for s in supp["new_sections"] if "Alternative per-type measures" in s["title"]]
+          109| sentence = re.search(r"are: (.*?)\. By the Fisher interval", section[0]["paragraph"])
+          111| fail("the sentence that lists the correlations was not found in section %d" % section[0]["number"])
+      the section chosen by the words of its title that the script holds: section 16 in the fifth issue and 16 in the sixth; its title, its number and its paragraph (2276 characters) the same: True. The key new_sections as a whole, the line numbers aside: the same.
+   docs/submission/plosone/revision/tables/src/build_S16.py takes the caption of S16 Table from the entry with the new captions, and the names of the measures through measure_labels() of build_S15.py. Its lines:
+          106| caption = [p for e in supp["caption_entries"] if e["action"] == "new_captions" for p in e["paragraphs"]
+          107| if p.startswith("S16 Table.")]
+          115| labels = measure_labels(supp)
+      entries with the new captions: caption_entries[15]; their paragraphs, of which the caption of S16 Table is one: 4 in the fifth issue, 4 in the sixth; the same, paragraph by paragraph: True. None of these entries is the one whose text differs: True.
+   Builders of tables/ that read the file: 3 (build_S13.py, build_S15.py, build_S16.py). Each takes the same values from the fifth and from the sixth issue: True. None of them takes a line number of the input file: True.
+
+4. The other scripts found
+   1: the builder of the line map, whose file Step 4 of the closing step builds again (it takes the line of each entry in the input file, and those lines moved).
+      docs/submission/plosone/revision/review/src/build_line_map.py: keys taken: caption_entries, caption_rule, new_sections, s1_entries, s2_entries; each the same in both issues, the line numbers aside: False; it also reads the file itself, or a file of inputs/ by a name it does not type
+   3: comparison scripts of earlier passes in tables/src/, which hold the footnote of S13 Table of an earlier build against the one of their own; none is run in this step.
+      docs/submission/plosone/revision/tables/src/compare_with_fourth_build.py: keys taken: s13_footnote; each the same in both issues, the line numbers aside: True
+      docs/submission/plosone/revision/tables/src/compare_with_second_build.py: keys taken: s13_footnote; each the same in both issues, the line numbers aside: True
+      docs/submission/plosone/revision/tables/src/compare_with_third_build.py: keys taken: s13_footnote; each the same in both issues, the line numbers aside: True
+   8: scripts that wrote the results and the points to confirm of the five passes of brief 10A in analysis/redteam/revision/; each reported on the issue of its own pass, builds no file of the review copy, and is not run in this step.
+      analysis/redteam/revision/brief10a_pass2_results.py: keys taken: s13_footnote; each the same in both issues, the line numbers aside: True; it also reads the file itself, or a file of inputs/ by a name it does not type
+      analysis/redteam/revision/brief10a_pass2_to_confirm.py: keys taken: s13_footnote, to_confirm; each the same in both issues, the line numbers aside: True; it also reads the file itself, or a file of inputs/ by a name it does not type
+      analysis/redteam/revision/brief10a_pass3_results.py: it takes no key of the parsed file; it also reads the file itself, or a file of inputs/ by a name it does not type
+      analysis/redteam/revision/brief10a_pass3_to_confirm.py: keys taken: s13_footnote; each the same in both issues, the line numbers aside: True
+      analysis/redteam/revision/brief10a_pass4_results.py: it takes no key of the parsed file; it also reads the file itself, or a file of inputs/ by a name it does not type
+      analysis/redteam/revision/brief10a_pass5_results.py: it takes no key of the parsed file; it also reads the file itself, or a file of inputs/ by a name it does not type
+      analysis/redteam/revision/brief10a_results.py: it takes no key of the parsed file
+      analysis/redteam/revision/brief10a_to_confirm.py: keys taken: to_confirm; each the same in both issues, the line numbers aside: True
+   Scripts found that are of none of these kinds: 0. Scripts of docs/submission/plosone/revision/fields/ and of docs/submission/plosone/revision/figures/ among those found: 0.
+
+5. Beside the input file: the builders of tables/ and of fields/ that read the rebuilt text
+   Lines of the files of text/ that differ from the fifth build: manuscript_combined.txt 340; S1_Text.txt none; S2_Text.txt none; reference_map.csv none.
+   Scripts of tables/src/ and fields/src/ that name one of these files: 4 (build_declarations.py, build_S13.py, compare_with_fourth_build.py, compare_with_third_build.py); of them builders: 2 (build_declarations.py, build_S13.py); the others are the comparison scripts of earlier passes of part 4.
+   The sections of the manuscript file, by its banner lines (a name between two lines of '='): TITLE, lines 2 to 16; Abstract, lines 18 to 27; Introduction, lines 29 to 41; Results, lines 43 to 130; Discussion, lines 132 to 148; Materials and methods, lines 150 to 240; Acknowledgments, lines 242 to 248; References, lines 250 to 330; Supporting information, lines 332 to 409. The line that differs lies in: Supporting information.
+   build_S13.py takes the line that begins 'S13 Table. ' and the line after it. Its lines:
+          218| title = [i for i, line in enumerate(lines) if line.startswith("S13 Table. ")]
+          221| caption_title, caption = lines[title[0]], lines[title[0] + 1]
+      they are lines 387 and 388 of the manuscript file in both builds, and the same in both: True.
+   build_declarations.py takes, in read_title_fields(), the lines of the title section and of the abstract section. Its lines:
+          601| title_lines = body("title")
+          605| abstract = [x for x in body("abstract") if not x.startswith("Keywords:")]
+      the lines of the two sections that are not empty: 6 and 2; the same in both builds: True.
+   So the two builders that read the rebuilt text take lines that are the same in both builds: True.
+
+Result
+   the text of the supporting input file, as parsed, differs between the two issues in one entry, the legend of S2 Fig, and in no other: True.
+   the 3 builders of tables/ that read the file take the same values from both issues: True.
+   no script of fields/ or of figures/ reads the file: True.
+   every other script found is the builder of the line map, a comparison script of an earlier pass or a script that wrote the report of an earlier pass: True.
+   the two builders of tables/ and fields/ that read the rebuilt text take lines that are the same in both builds: True.
+   RESULT: no table and no field file has to be built again for the sixth issue.
