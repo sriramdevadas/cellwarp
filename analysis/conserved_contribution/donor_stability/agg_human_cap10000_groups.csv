@@ -1,0 +1,603 @@
+type_idx,type,donor,proto,count
+0,B cell,TSP1,10x,61
+0,B cell,TSP1,SS,6
+0,B cell,TSP10,10x,86
+0,B cell,TSP10,SS,1
+0,B cell,TSP11,10x,8
+0,B cell,TSP11,SS,1
+0,B cell,TSP13,SS,1
+0,B cell,TSP14,10x,1117
+0,B cell,TSP14,SS,32
+0,B cell,TSP15,10x,6
+0,B cell,TSP17,10x,3
+0,B cell,TSP19,10x,9
+0,B cell,TSP2,10x,1032
+0,B cell,TSP2,SS,79
+0,B cell,TSP20,10x,179
+0,B cell,TSP20,SS,11
+0,B cell,TSP21,10x,2413
+0,B cell,TSP25,10x,2470
+0,B cell,TSP26,10x,6
+0,B cell,TSP27,10x,1084
+0,B cell,TSP3,SS,2
+0,B cell,TSP30,10x,1
+0,B cell,TSP4,10x,5
+0,B cell,TSP4,SS,1
+0,B cell,TSP5,10x,4
+0,B cell,TSP5,SS,1
+0,B cell,TSP6,10x,40
+0,B cell,TSP7,10x,1254
+0,B cell,TSP7,SS,77
+0,B cell,TSP8,10x,7
+0,B cell,TSP8,SS,1
+0,B cell,TSP9,10x,2
+1,"CD4-positive, alpha-beta T cell",TSP1,10x,189
+1,"CD4-positive, alpha-beta T cell",TSP1,SS,28
+1,"CD4-positive, alpha-beta T cell",TSP10,10x,79
+1,"CD4-positive, alpha-beta T cell",TSP10,SS,11
+1,"CD4-positive, alpha-beta T cell",TSP11,10x,38
+1,"CD4-positive, alpha-beta T cell",TSP11,SS,9
+1,"CD4-positive, alpha-beta T cell",TSP12,10x,2
+1,"CD4-positive, alpha-beta T cell",TSP13,SS,4
+1,"CD4-positive, alpha-beta T cell",TSP14,10x,2571
+1,"CD4-positive, alpha-beta T cell",TSP14,SS,82
+1,"CD4-positive, alpha-beta T cell",TSP15,10x,4
+1,"CD4-positive, alpha-beta T cell",TSP15,SS,2
+1,"CD4-positive, alpha-beta T cell",TSP17,10x,1
+1,"CD4-positive, alpha-beta T cell",TSP19,10x,18
+1,"CD4-positive, alpha-beta T cell",TSP2,10x,976
+1,"CD4-positive, alpha-beta T cell",TSP2,SS,89
+1,"CD4-positive, alpha-beta T cell",TSP20,10x,576
+1,"CD4-positive, alpha-beta T cell",TSP20,SS,8
+1,"CD4-positive, alpha-beta T cell",TSP21,10x,1645
+1,"CD4-positive, alpha-beta T cell",TSP25,10x,1829
+1,"CD4-positive, alpha-beta T cell",TSP26,10x,67
+1,"CD4-positive, alpha-beta T cell",TSP27,10x,1022
+1,"CD4-positive, alpha-beta T cell",TSP3,SS,3
+1,"CD4-positive, alpha-beta T cell",TSP4,10x,89
+1,"CD4-positive, alpha-beta T cell",TSP4,SS,13
+1,"CD4-positive, alpha-beta T cell",TSP5,10x,6
+1,"CD4-positive, alpha-beta T cell",TSP5,SS,3
+1,"CD4-positive, alpha-beta T cell",TSP6,10x,15
+1,"CD4-positive, alpha-beta T cell",TSP7,10x,541
+1,"CD4-positive, alpha-beta T cell",TSP7,SS,65
+1,"CD4-positive, alpha-beta T cell",TSP8,10x,12
+1,"CD4-positive, alpha-beta T cell",TSP9,10x,3
+2,"CD8-positive, alpha-beta T cell",TSP1,10x,289
+2,"CD8-positive, alpha-beta T cell",TSP1,SS,7
+2,"CD8-positive, alpha-beta T cell",TSP10,10x,239
+2,"CD8-positive, alpha-beta T cell",TSP10,SS,8
+2,"CD8-positive, alpha-beta T cell",TSP11,10x,73
+2,"CD8-positive, alpha-beta T cell",TSP11,SS,21
+2,"CD8-positive, alpha-beta T cell",TSP13,SS,3
+2,"CD8-positive, alpha-beta T cell",TSP14,10x,2819
+2,"CD8-positive, alpha-beta T cell",TSP14,SS,70
+2,"CD8-positive, alpha-beta T cell",TSP15,10x,18
+2,"CD8-positive, alpha-beta T cell",TSP17,10x,13
+2,"CD8-positive, alpha-beta T cell",TSP19,10x,85
+2,"CD8-positive, alpha-beta T cell",TSP2,10x,977
+2,"CD8-positive, alpha-beta T cell",TSP2,SS,114
+2,"CD8-positive, alpha-beta T cell",TSP20,10x,97
+2,"CD8-positive, alpha-beta T cell",TSP21,10x,1471
+2,"CD8-positive, alpha-beta T cell",TSP25,10x,1166
+2,"CD8-positive, alpha-beta T cell",TSP26,10x,86
+2,"CD8-positive, alpha-beta T cell",TSP27,10x,942
+2,"CD8-positive, alpha-beta T cell",TSP28,10x,7
+2,"CD8-positive, alpha-beta T cell",TSP3,SS,4
+2,"CD8-positive, alpha-beta T cell",TSP30,10x,1
+2,"CD8-positive, alpha-beta T cell",TSP4,10x,384
+2,"CD8-positive, alpha-beta T cell",TSP4,SS,47
+2,"CD8-positive, alpha-beta T cell",TSP5,10x,8
+2,"CD8-positive, alpha-beta T cell",TSP5,SS,4
+2,"CD8-positive, alpha-beta T cell",TSP6,10x,101
+2,"CD8-positive, alpha-beta T cell",TSP6,SS,1
+2,"CD8-positive, alpha-beta T cell",TSP7,10x,625
+2,"CD8-positive, alpha-beta T cell",TSP7,SS,35
+2,"CD8-positive, alpha-beta T cell",TSP8,10x,183
+2,"CD8-positive, alpha-beta T cell",TSP8,SS,24
+2,"CD8-positive, alpha-beta T cell",TSP9,10x,78
+3,T cell,TSP1,10x,102
+3,T cell,TSP1,SS,1
+3,T cell,TSP10,10x,895
+3,T cell,TSP10,SS,15
+3,T cell,TSP11,10x,2
+3,T cell,TSP14,10x,733
+3,T cell,TSP14,SS,69
+3,T cell,TSP15,10x,5
+3,T cell,TSP15,SS,13
+3,T cell,TSP17,10x,5
+3,T cell,TSP19,10x,17
+3,T cell,TSP2,10x,721
+3,T cell,TSP2,SS,83
+3,T cell,TSP20,10x,14
+3,T cell,TSP20,SS,3
+3,T cell,TSP21,10x,1387
+3,T cell,TSP25,10x,1065
+3,T cell,TSP27,10x,227
+3,T cell,TSP28,10x,1
+3,T cell,TSP3,SS,3
+3,T cell,TSP30,10x,1
+3,T cell,TSP4,10x,75
+3,T cell,TSP4,SS,27
+3,T cell,TSP5,10x,1
+3,T cell,TSP5,SS,4
+3,T cell,TSP6,10x,13
+3,T cell,TSP6,SS,2
+3,T cell,TSP7,10x,792
+3,T cell,TSP8,10x,2
+3,T cell,TSP8,SS,11
+3,T cell,TSP9,10x,1
+4,adventitial cell,TSP1,10x,38
+4,adventitial cell,TSP1,SS,44
+4,adventitial cell,TSP14,10x,190
+4,adventitial cell,TSP14,SS,30
+4,adventitial cell,TSP2,10x,11
+4,adventitial cell,TSP2,SS,258
+4,adventitial cell,TSP25,10x,141
+4,adventitial cell,TSP4,SS,4
+4,adventitial cell,TSP7,10x,215
+4,adventitial cell,TSP7,SS,114
+5,basal cell,TSP1,10x,15
+5,basal cell,TSP1,SS,1
+5,basal cell,TSP14,10x,1545
+5,basal cell,TSP14,SS,124
+5,basal cell,TSP2,10x,3269
+5,basal cell,TSP2,SS,62
+5,basal cell,TSP21,10x,117
+5,basal cell,TSP25,10x,1551
+5,basal cell,TSP27,10x,2036
+5,basal cell,TSP4,10x,171
+5,basal cell,TSP4,SS,49
+5,basal cell,TSP6,10x,193
+5,basal cell,TSP6,SS,11
+5,basal cell,TSP7,10x,689
+5,basal cell,TSP7,SS,167
+6,bladder urothelial cell,TSP1,10x,947
+6,bladder urothelial cell,TSP1,SS,55
+6,bladder urothelial cell,TSP14,10x,388
+6,bladder urothelial cell,TSP14,SS,111
+6,bladder urothelial cell,TSP2,10x,378
+6,bladder urothelial cell,TSP2,SS,39
+6,bladder urothelial cell,TSP21,10x,3747
+6,bladder urothelial cell,TSP25,10x,1345
+6,bladder urothelial cell,TSP27,10x,2990
+7,classical monocyte,TSP1,10x,298
+7,classical monocyte,TSP1,SS,39
+7,classical monocyte,TSP10,10x,806
+7,classical monocyte,TSP11,10x,3
+7,classical monocyte,TSP14,10x,1984
+7,classical monocyte,TSP14,SS,198
+7,classical monocyte,TSP15,10x,1
+7,classical monocyte,TSP17,10x,23
+7,classical monocyte,TSP19,10x,112
+7,classical monocyte,TSP2,10x,1442
+7,classical monocyte,TSP2,SS,119
+7,classical monocyte,TSP21,10x,2232
+7,classical monocyte,TSP25,10x,213
+7,classical monocyte,TSP27,10x,259
+7,classical monocyte,TSP6,10x,55
+7,classical monocyte,TSP7,10x,1647
+7,classical monocyte,TSP7,SS,212
+7,classical monocyte,TSP8,10x,137
+7,classical monocyte,TSP9,10x,220
+8,endothelial cell,TSP1,10x,197
+8,endothelial cell,TSP1,SS,5
+8,endothelial cell,TSP10,10x,902
+8,endothelial cell,TSP10,SS,59
+8,endothelial cell,TSP14,10x,1265
+8,endothelial cell,TSP14,SS,136
+8,endothelial cell,TSP15,SS,5
+8,endothelial cell,TSP17,10x,62
+8,endothelial cell,TSP19,10x,190
+8,endothelial cell,TSP2,10x,1315
+8,endothelial cell,TSP2,SS,91
+8,endothelial cell,TSP21,10x,1332
+8,endothelial cell,TSP25,10x,994
+8,endothelial cell,TSP27,10x,666
+8,endothelial cell,TSP28,10x,125
+8,endothelial cell,TSP28,SS,4
+8,endothelial cell,TSP3,SS,1
+8,endothelial cell,TSP30,10x,289
+8,endothelial cell,TSP30,SS,9
+8,endothelial cell,TSP4,10x,1033
+8,endothelial cell,TSP4,SS,8
+8,endothelial cell,TSP6,10x,250
+8,endothelial cell,TSP6,SS,15
+8,endothelial cell,TSP7,10x,213
+8,endothelial cell,TSP7,SS,6
+8,endothelial cell,TSP8,10x,235
+8,endothelial cell,TSP8,SS,2
+8,endothelial cell,TSP9,10x,591
+9,enterocyte of epithelium of large intestine,TSP14,SS,522
+9,enterocyte of epithelium of large intestine,TSP2,10x,2244
+9,enterocyte of epithelium of large intestine,TSP2,SS,376
+9,enterocyte of epithelium of large intestine,TSP25,10x,570
+9,enterocyte of epithelium of large intestine,TSP26,10x,3
+9,enterocyte of epithelium of large intestine,TSP27,10x,852
+10,epithelial cell,TSP1,10x,6
+10,epithelial cell,TSP14,10x,18
+10,epithelial cell,TSP2,10x,31
+10,epithelial cell,TSP2,SS,2
+10,epithelial cell,TSP20,10x,14
+10,epithelial cell,TSP20,SS,5
+10,epithelial cell,TSP21,10x,5
+10,epithelial cell,TSP25,10x,693
+10,epithelial cell,TSP27,10x,892
+10,epithelial cell,TSP28,SS,9
+11,fibroblast,TSP1,10x,404
+11,fibroblast,TSP1,SS,17
+11,fibroblast,TSP10,10x,978
+11,fibroblast,TSP10,SS,13
+11,fibroblast,TSP14,10x,1362
+11,fibroblast,TSP14,SS,146
+11,fibroblast,TSP15,10x,10
+11,fibroblast,TSP15,SS,1
+11,fibroblast,TSP2,10x,661
+11,fibroblast,TSP2,SS,50
+11,fibroblast,TSP20,SS,2
+11,fibroblast,TSP21,10x,1980
+11,fibroblast,TSP25,10x,2574
+11,fibroblast,TSP26,10x,41
+11,fibroblast,TSP27,10x,1070
+11,fibroblast,TSP3,10x,2
+11,fibroblast,TSP4,10x,283
+11,fibroblast,TSP4,SS,29
+11,fibroblast,TSP5,10x,8
+11,fibroblast,TSP6,10x,179
+11,fibroblast,TSP6,SS,12
+11,fibroblast,TSP7,10x,107
+11,fibroblast,TSP7,SS,21
+11,fibroblast,TSP8,10x,28
+11,fibroblast,TSP8,SS,1
+11,fibroblast,TSP9,10x,21
+12,fibroblast of cardiac tissue,TSP12,10x,249
+12,fibroblast of cardiac tissue,TSP12,SS,48
+12,fibroblast of cardiac tissue,TSP14,SS,1
+12,fibroblast of cardiac tissue,TSP2,10x,10
+12,fibroblast of cardiac tissue,TSP21,10x,238
+12,fibroblast of cardiac tissue,TSP25,10x,227
+12,fibroblast of cardiac tissue,TSP27,10x,1174
+13,granulocyte,TSP11,10x,1
+13,granulocyte,TSP11,SS,38
+13,granulocyte,TSP13,SS,17
+13,granulocyte,TSP14,SS,93
+13,granulocyte,TSP2,SS,14
+13,granulocyte,TSP21,10x,5
+13,granulocyte,TSP25,10x,487
+13,granulocyte,TSP27,10x,97
+13,granulocyte,TSP4,10x,1
+13,granulocyte,TSP6,10x,16
+14,hematopoietic precursor cell,TSP10,10x,13
+14,hematopoietic precursor cell,TSP11,10x,58
+14,hematopoietic precursor cell,TSP14,10x,865
+14,hematopoietic precursor cell,TSP17,10x,18
+14,hematopoietic precursor cell,TSP19,10x,19
+14,hematopoietic precursor cell,TSP2,10x,210
+14,hematopoietic precursor cell,TSP21,10x,241
+14,hematopoietic precursor cell,TSP25,10x,491
+14,hematopoietic precursor cell,TSP27,10x,174
+14,hematopoietic precursor cell,TSP28,10x,1
+14,hematopoietic precursor cell,TSP6,10x,1
+14,hematopoietic precursor cell,TSP7,10x,45
+14,hematopoietic precursor cell,TSP8,10x,4
+15,hematopoietic stem cell,TSP1,10x,2
+15,hematopoietic stem cell,TSP10,10x,10
+15,hematopoietic stem cell,TSP11,10x,40
+15,hematopoietic stem cell,TSP11,SS,51
+15,hematopoietic stem cell,TSP13,SS,71
+15,hematopoietic stem cell,TSP14,10x,194
+15,hematopoietic stem cell,TSP14,SS,87
+15,hematopoietic stem cell,TSP2,10x,209
+15,hematopoietic stem cell,TSP2,SS,62
+15,hematopoietic stem cell,TSP21,10x,28
+15,hematopoietic stem cell,TSP25,10x,76
+15,hematopoietic stem cell,TSP27,10x,10
+15,hematopoietic stem cell,TSP7,10x,18
+16,hepatocyte,TSP14,10x,5393
+16,hepatocyte,TSP14,SS,4
+16,hepatocyte,TSP17,10x,23
+16,hepatocyte,TSP19,10x,1094
+16,hepatocyte,TSP6,10x,890
+16,hepatocyte,TSP6,SS,10
+17,intermediate monocyte,TSP1,10x,248
+17,intermediate monocyte,TSP1,SS,2
+17,intermediate monocyte,TSP10,10x,20
+17,intermediate monocyte,TSP11,10x,36
+17,intermediate monocyte,TSP14,10x,1011
+17,intermediate monocyte,TSP14,SS,1
+17,intermediate monocyte,TSP15,10x,2
+17,intermediate monocyte,TSP17,10x,26
+17,intermediate monocyte,TSP19,10x,178
+17,intermediate monocyte,TSP2,10x,1934
+17,intermediate monocyte,TSP2,SS,8
+17,intermediate monocyte,TSP21,10x,1138
+17,intermediate monocyte,TSP25,10x,393
+17,intermediate monocyte,TSP27,10x,34
+17,intermediate monocyte,TSP4,10x,3
+17,intermediate monocyte,TSP5,10x,3
+17,intermediate monocyte,TSP6,10x,319
+17,intermediate monocyte,TSP7,10x,73
+17,intermediate monocyte,TSP7,SS,6
+17,intermediate monocyte,TSP8,10x,1
+17,intermediate monocyte,TSP9,10x,42
+18,large intestine goblet cell,TSP14,10x,595
+18,large intestine goblet cell,TSP14,SS,1
+18,large intestine goblet cell,TSP2,10x,354
+18,large intestine goblet cell,TSP25,10x,206
+18,large intestine goblet cell,TSP27,10x,401
+19,luminal epithelial cell of mammary gland,TSP27,10x,6782
+19,luminal epithelial cell of mammary gland,TSP4,10x,3156
+19,luminal epithelial cell of mammary gland,TSP4,SS,62
+20,macrophage,TSP1,10x,1607
+20,macrophage,TSP1,SS,26
+20,macrophage,TSP10,10x,447
+20,macrophage,TSP10,SS,38
+20,macrophage,TSP11,10x,3
+20,macrophage,TSP12,10x,7
+20,macrophage,TSP12,SS,1
+20,macrophage,TSP14,10x,1051
+20,macrophage,TSP14,SS,135
+20,macrophage,TSP15,10x,9
+20,macrophage,TSP17,10x,51
+20,macrophage,TSP19,10x,265
+20,macrophage,TSP2,10x,1420
+20,macrophage,TSP2,SS,112
+20,macrophage,TSP20,10x,20
+20,macrophage,TSP20,SS,1
+20,macrophage,TSP21,10x,1198
+20,macrophage,TSP25,10x,2230
+20,macrophage,TSP26,10x,3
+20,macrophage,TSP27,10x,511
+20,macrophage,TSP28,10x,11
+20,macrophage,TSP3,SS,2
+20,macrophage,TSP30,10x,36
+20,macrophage,TSP4,10x,139
+20,macrophage,TSP4,SS,35
+20,macrophage,TSP5,10x,2
+20,macrophage,TSP6,10x,187
+20,macrophage,TSP6,SS,2
+20,macrophage,TSP7,10x,155
+20,macrophage,TSP7,SS,1
+20,macrophage,TSP8,10x,51
+20,macrophage,TSP9,10x,244
+21,mature NK T cell,TSP1,10x,131
+21,mature NK T cell,TSP1,SS,72
+21,mature NK T cell,TSP10,10x,120
+21,mature NK T cell,TSP10,SS,4
+21,mature NK T cell,TSP11,10x,12
+21,mature NK T cell,TSP14,10x,403
+21,mature NK T cell,TSP14,SS,23
+21,mature NK T cell,TSP15,10x,17
+21,mature NK T cell,TSP17,10x,422
+21,mature NK T cell,TSP19,10x,199
+21,mature NK T cell,TSP2,10x,572
+21,mature NK T cell,TSP2,SS,82
+21,mature NK T cell,TSP20,10x,6
+21,mature NK T cell,TSP21,10x,463
+21,mature NK T cell,TSP25,10x,936
+21,mature NK T cell,TSP26,10x,8
+21,mature NK T cell,TSP27,10x,337
+21,mature NK T cell,TSP30,10x,2
+21,mature NK T cell,TSP4,10x,151
+21,mature NK T cell,TSP5,10x,13
+21,mature NK T cell,TSP6,10x,176
+21,mature NK T cell,TSP7,10x,721
+21,mature NK T cell,TSP7,SS,77
+21,mature NK T cell,TSP8,10x,447
+22,mesenchymal stem cell,TSP1,10x,325
+22,mesenchymal stem cell,TSP1,SS,138
+22,mesenchymal stem cell,TSP14,10x,2140
+22,mesenchymal stem cell,TSP14,SS,9
+22,mesenchymal stem cell,TSP2,10x,3270
+22,mesenchymal stem cell,TSP2,SS,135
+22,mesenchymal stem cell,TSP25,10x,724
+22,mesenchymal stem cell,TSP27,10x,2944
+22,mesenchymal stem cell,TSP4,SS,315
+23,mesenchymal stem cell of adipose tissue,TSP10,10x,60
+23,mesenchymal stem cell of adipose tissue,TSP10,SS,1
+23,mesenchymal stem cell of adipose tissue,TSP14,10x,185
+23,mesenchymal stem cell of adipose tissue,TSP14,SS,37
+23,mesenchymal stem cell of adipose tissue,TSP2,10x,2
+23,mesenchymal stem cell of adipose tissue,TSP21,10x,524
+23,mesenchymal stem cell of adipose tissue,TSP25,10x,2876
+23,mesenchymal stem cell of adipose tissue,TSP27,10x,92
+24,monocyte,TSP1,10x,1109
+24,monocyte,TSP1,SS,32
+24,monocyte,TSP10,10x,24
+24,monocyte,TSP11,10x,56
+24,monocyte,TSP11,SS,47
+24,monocyte,TSP12,10x,5
+24,monocyte,TSP13,SS,32
+24,monocyte,TSP14,10x,825
+24,monocyte,TSP14,SS,111
+24,monocyte,TSP15,10x,4
+24,monocyte,TSP17,10x,45
+24,monocyte,TSP19,10x,212
+24,monocyte,TSP2,10x,3644
+24,monocyte,TSP2,SS,297
+24,monocyte,TSP21,10x,900
+24,monocyte,TSP25,10x,1417
+24,monocyte,TSP26,10x,16
+24,monocyte,TSP27,10x,621
+24,monocyte,TSP28,10x,1
+24,monocyte,TSP3,10x,1
+24,monocyte,TSP3,SS,2
+24,monocyte,TSP4,10x,7
+24,monocyte,TSP5,10x,6
+24,monocyte,TSP6,10x,389
+24,monocyte,TSP6,SS,4
+24,monocyte,TSP7,10x,186
+24,monocyte,TSP7,SS,3
+24,monocyte,TSP8,10x,1
+24,monocyte,TSP9,10x,3
+25,myeloid dendritic cell,TSP1,10x,4
+25,myeloid dendritic cell,TSP1,SS,33
+25,myeloid dendritic cell,TSP10,10x,1
+25,myeloid dendritic cell,TSP10,SS,41
+25,myeloid dendritic cell,TSP11,10x,6
+25,myeloid dendritic cell,TSP14,10x,32
+25,myeloid dendritic cell,TSP14,SS,20
+25,myeloid dendritic cell,TSP15,SS,1
+25,myeloid dendritic cell,TSP17,10x,5
+25,myeloid dendritic cell,TSP2,10x,83
+25,myeloid dendritic cell,TSP2,SS,78
+25,myeloid dendritic cell,TSP21,10x,41
+25,myeloid dendritic cell,TSP25,10x,21
+25,myeloid dendritic cell,TSP26,10x,8
+25,myeloid dendritic cell,TSP27,10x,73
+25,myeloid dendritic cell,TSP28,10x,1
+25,myeloid dendritic cell,TSP3,SS,18
+25,myeloid dendritic cell,TSP4,SS,4
+25,myeloid dendritic cell,TSP5,SS,9
+25,myeloid dendritic cell,TSP6,10x,48
+25,myeloid dendritic cell,TSP6,SS,3
+25,myeloid dendritic cell,TSP7,10x,35
+25,myeloid dendritic cell,TSP7,SS,6
+26,myeloid leukocyte,TSP14,10x,13
+26,myeloid leukocyte,TSP2,10x,2
+26,myeloid leukocyte,TSP21,10x,634
+26,myeloid leukocyte,TSP25,10x,3
+26,myeloid leukocyte,TSP26,10x,111
+26,myeloid leukocyte,TSP27,10x,225
+26,myeloid leukocyte,TSP3,10x,10
+26,myeloid leukocyte,TSP5,10x,4
+27,natural killer cell,TSP1,10x,159
+27,natural killer cell,TSP1,SS,5
+27,natural killer cell,TSP10,10x,356
+27,natural killer cell,TSP10,SS,78
+27,natural killer cell,TSP11,10x,52
+27,natural killer cell,TSP11,SS,23
+27,natural killer cell,TSP12,10x,5
+27,natural killer cell,TSP13,SS,1
+27,natural killer cell,TSP14,10x,1615
+27,natural killer cell,TSP14,SS,89
+27,natural killer cell,TSP15,10x,4
+27,natural killer cell,TSP17,10x,59
+27,natural killer cell,TSP19,10x,132
+27,natural killer cell,TSP2,10x,1852
+27,natural killer cell,TSP2,SS,244
+27,natural killer cell,TSP20,10x,52
+27,natural killer cell,TSP20,SS,1
+27,natural killer cell,TSP21,10x,1197
+27,natural killer cell,TSP25,10x,1333
+27,natural killer cell,TSP26,10x,3
+27,natural killer cell,TSP27,10x,738
+27,natural killer cell,TSP4,10x,7
+27,natural killer cell,TSP4,SS,21
+27,natural killer cell,TSP5,10x,4
+27,natural killer cell,TSP6,10x,268
+27,natural killer cell,TSP6,SS,12
+27,natural killer cell,TSP7,10x,1580
+27,natural killer cell,TSP7,SS,62
+27,natural killer cell,TSP8,10x,11
+27,natural killer cell,TSP9,10x,37
+28,neutrophil,TSP1,10x,86
+28,neutrophil,TSP1,SS,7
+28,neutrophil,TSP10,10x,40
+28,neutrophil,TSP11,10x,8
+28,neutrophil,TSP11,SS,17
+28,neutrophil,TSP13,SS,8
+28,neutrophil,TSP14,10x,4304
+28,neutrophil,TSP14,SS,89
+28,neutrophil,TSP15,10x,3
+28,neutrophil,TSP17,10x,33
+28,neutrophil,TSP19,10x,6
+28,neutrophil,TSP2,10x,33
+28,neutrophil,TSP2,SS,64
+28,neutrophil,TSP21,10x,1758
+28,neutrophil,TSP25,10x,1221
+28,neutrophil,TSP26,10x,2
+28,neutrophil,TSP27,10x,607
+28,neutrophil,TSP28,10x,1
+28,neutrophil,TSP4,10x,16
+28,neutrophil,TSP6,10x,228
+28,neutrophil,TSP6,SS,45
+28,neutrophil,TSP7,10x,743
+28,neutrophil,TSP7,SS,22
+28,neutrophil,TSP8,10x,659
+29,non-classical monocyte,TSP1,10x,216
+29,non-classical monocyte,TSP1,SS,36
+29,non-classical monocyte,TSP10,10x,5
+29,non-classical monocyte,TSP11,10x,5
+29,non-classical monocyte,TSP14,10x,67
+29,non-classical monocyte,TSP14,SS,26
+29,non-classical monocyte,TSP15,10x,1
+29,non-classical monocyte,TSP17,10x,46
+29,non-classical monocyte,TSP2,10x,630
+29,non-classical monocyte,TSP2,SS,12
+29,non-classical monocyte,TSP21,10x,98
+29,non-classical monocyte,TSP25,10x,32
+29,non-classical monocyte,TSP27,10x,10
+29,non-classical monocyte,TSP6,10x,71
+29,non-classical monocyte,TSP7,10x,25
+29,non-classical monocyte,TSP7,SS,3
+29,non-classical monocyte,TSP9,10x,1
+30,pancreatic acinar cell,TSP1,10x,4757
+30,pancreatic acinar cell,TSP9,10x,725
+31,pancreatic ductal cell,TSP1,10x,1722
+31,pancreatic ductal cell,TSP27,10x,17
+31,pancreatic ductal cell,TSP9,10x,982
+32,plasma cell,TSP1,10x,247
+32,plasma cell,TSP1,SS,32
+32,plasma cell,TSP10,10x,19
+32,plasma cell,TSP10,SS,2
+32,plasma cell,TSP11,10x,55
+32,plasma cell,TSP11,SS,89
+32,plasma cell,TSP13,SS,36
+32,plasma cell,TSP14,10x,2390
+32,plasma cell,TSP14,SS,230
+32,plasma cell,TSP15,10x,12
+32,plasma cell,TSP17,10x,114
+32,plasma cell,TSP19,10x,153
+32,plasma cell,TSP2,10x,512
+32,plasma cell,TSP2,SS,65
+32,plasma cell,TSP20,10x,224
+32,plasma cell,TSP20,SS,18
+32,plasma cell,TSP21,10x,904
+32,plasma cell,TSP25,10x,1293
+32,plasma cell,TSP26,10x,403
+32,plasma cell,TSP27,10x,2545
+32,plasma cell,TSP28,10x,4
+32,plasma cell,TSP30,10x,2
+32,plasma cell,TSP4,10x,79
+32,plasma cell,TSP4,SS,1
+32,plasma cell,TSP5,10x,1
+32,plasma cell,TSP5,SS,1
+32,plasma cell,TSP6,10x,101
+32,plasma cell,TSP6,SS,8
+32,plasma cell,TSP7,10x,395
+32,plasma cell,TSP7,SS,58
+32,plasma cell,TSP8,10x,4
+32,plasma cell,TSP9,10x,3
+33,smooth muscle cell,TSP1,10x,279
+33,smooth muscle cell,TSP1,SS,3
+33,smooth muscle cell,TSP10,10x,91
+33,smooth muscle cell,TSP10,SS,22
+33,smooth muscle cell,TSP12,10x,209
+33,smooth muscle cell,TSP12,SS,19
+33,smooth muscle cell,TSP14,10x,1873
+33,smooth muscle cell,TSP14,SS,100
+33,smooth muscle cell,TSP15,10x,54
+33,smooth muscle cell,TSP2,10x,1155
+33,smooth muscle cell,TSP2,SS,21
+33,smooth muscle cell,TSP21,10x,3468
+33,smooth muscle cell,TSP25,10x,1464
+33,smooth muscle cell,TSP27,10x,325
+33,smooth muscle cell,TSP28,SS,131
+33,smooth muscle cell,TSP30,SS,525
+33,smooth muscle cell,TSP4,SS,4
+33,smooth muscle cell,TSP5,10x,1
+33,smooth muscle cell,TSP6,10x,56
+33,smooth muscle cell,TSP6,SS,6
+33,smooth muscle cell,TSP8,10x,193
+33,smooth muscle cell,TSP8,SS,1
+34,stromal cell,TSP10,SS,4
+34,stromal cell,TSP14,10x,103
+34,stromal cell,TSP14,SS,3
+34,stromal cell,TSP15,SS,1
+34,stromal cell,TSP21,10x,28
+34,stromal cell,TSP25,10x,1153
+34,stromal cell,TSP28,SS,1964
+34,stromal cell,TSP30,SS,195
+34,stromal cell,TSP5,SS,2
+34,stromal cell,TSP7,10x,5

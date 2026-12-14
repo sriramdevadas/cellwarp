@@ -1,0 +1,895 @@
+type_idx,type,donor,proto,count
+0,B cell,1-M-62,10x,61
+0,B cell,1-M-63,10x,535
+0,B cell,18-F-50,10x,750
+0,B cell,18-F-51,10x,745
+0,B cell,18-M-52,10x,68
+0,B cell,18-M-53,10x,28
+0,B cell,18_45_M,SS,137
+0,B cell,18_46_F,SS,85
+0,B cell,18_47_F,SS,138
+0,B cell,18_53_M,SS,124
+0,B cell,21-F-54,10x,765
+0,B cell,21-F-55,10x,853
+0,B cell,24-M-58,10x,881
+0,B cell,24-M-59,10x,543
+0,B cell,24-M-60,10x,51
+0,B cell,24-M-61,10x,26
+0,B cell,24_58_M,SS,135
+0,B cell,24_59_M,SS,95
+0,B cell,24_60_M,SS,121
+0,B cell,24_61_M,SS,126
+0,B cell,3-F-56,10x,946
+0,B cell,3-F-57,10x,239
+0,B cell,3-M-5/6,10x,3
+0,B cell,3-M-7/8,10x,3
+0,B cell,3-M-8,10x,464
+0,B cell,30-M-2,10x,12
+0,B cell,30-M-3,10x,122
+0,B cell,30-M-4,10x,704
+0,B cell,30-M-5,10x,665
+0,B cell,3_10_M,SS,64
+0,B cell,3_11_M,SS,100
+0,B cell,3_38_F,SS,107
+0,B cell,3_39_F,SS,99
+0,B cell,3_56_F,SS,23
+0,B cell,3_8_M,SS,94
+0,B cell,3_9_M,SS,88
+1,"CD4-positive, alpha-beta T cell",1-M-62,10x,48
+1,"CD4-positive, alpha-beta T cell",1-M-63,10x,95
+1,"CD4-positive, alpha-beta T cell",18-F-50,10x,5
+1,"CD4-positive, alpha-beta T cell",18-F-51,10x,33
+1,"CD4-positive, alpha-beta T cell",18-M-52,10x,11
+1,"CD4-positive, alpha-beta T cell",18-M-53,10x,23
+1,"CD4-positive, alpha-beta T cell",18_45_M,SS,81
+1,"CD4-positive, alpha-beta T cell",18_46_F,SS,95
+1,"CD4-positive, alpha-beta T cell",18_47_F,SS,152
+1,"CD4-positive, alpha-beta T cell",18_53_M,SS,59
+1,"CD4-positive, alpha-beta T cell",21-F-54,10x,50
+1,"CD4-positive, alpha-beta T cell",21-F-55,10x,57
+1,"CD4-positive, alpha-beta T cell",24_58_M,SS,147
+1,"CD4-positive, alpha-beta T cell",24_59_M,SS,152
+1,"CD4-positive, alpha-beta T cell",24_60_M,SS,87
+1,"CD4-positive, alpha-beta T cell",24_61_M,SS,34
+1,"CD4-positive, alpha-beta T cell",3-F-56,10x,14
+1,"CD4-positive, alpha-beta T cell",3-F-57,10x,108
+1,"CD4-positive, alpha-beta T cell",3-M-7/8,10x,1
+1,"CD4-positive, alpha-beta T cell",30-M-2,10x,1
+1,"CD4-positive, alpha-beta T cell",30-M-3,10x,76
+1,"CD4-positive, alpha-beta T cell",30-M-4,10x,22
+1,"CD4-positive, alpha-beta T cell",30-M-5,10x,7
+1,"CD4-positive, alpha-beta T cell",3_10_M,SS,38
+1,"CD4-positive, alpha-beta T cell",3_11_M,SS,61
+1,"CD4-positive, alpha-beta T cell",3_38_F,SS,57
+1,"CD4-positive, alpha-beta T cell",3_39_F,SS,54
+1,"CD4-positive, alpha-beta T cell",3_56_F,SS,20
+1,"CD4-positive, alpha-beta T cell",3_8_M,SS,57
+1,"CD4-positive, alpha-beta T cell",3_9_M,SS,76
+2,"CD8-positive, alpha-beta T cell",1-M-62,10x,16
+2,"CD8-positive, alpha-beta T cell",1-M-63,10x,22
+2,"CD8-positive, alpha-beta T cell",18-F-50,10x,12
+2,"CD8-positive, alpha-beta T cell",18-F-51,10x,57
+2,"CD8-positive, alpha-beta T cell",18-M-52,10x,79
+2,"CD8-positive, alpha-beta T cell",18-M-53,10x,86
+2,"CD8-positive, alpha-beta T cell",18_45_M,SS,67
+2,"CD8-positive, alpha-beta T cell",18_46_F,SS,134
+2,"CD8-positive, alpha-beta T cell",18_47_F,SS,143
+2,"CD8-positive, alpha-beta T cell",18_53_M,SS,79
+2,"CD8-positive, alpha-beta T cell",21-F-54,10x,198
+2,"CD8-positive, alpha-beta T cell",21-F-55,10x,137
+2,"CD8-positive, alpha-beta T cell",24_58_M,SS,74
+2,"CD8-positive, alpha-beta T cell",24_59_M,SS,125
+2,"CD8-positive, alpha-beta T cell",24_60_M,SS,112
+2,"CD8-positive, alpha-beta T cell",24_61_M,SS,85
+2,"CD8-positive, alpha-beta T cell",3-F-56,10x,9
+2,"CD8-positive, alpha-beta T cell",3-F-57,10x,61
+2,"CD8-positive, alpha-beta T cell",30-M-2,10x,2
+2,"CD8-positive, alpha-beta T cell",30-M-3,10x,76
+2,"CD8-positive, alpha-beta T cell",30-M-4,10x,77
+2,"CD8-positive, alpha-beta T cell",30-M-5,10x,38
+2,"CD8-positive, alpha-beta T cell",3_10_M,SS,21
+2,"CD8-positive, alpha-beta T cell",3_11_M,SS,37
+2,"CD8-positive, alpha-beta T cell",3_38_F,SS,50
+2,"CD8-positive, alpha-beta T cell",3_39_F,SS,45
+2,"CD8-positive, alpha-beta T cell",3_56_F,SS,20
+2,"CD8-positive, alpha-beta T cell",3_8_M,SS,36
+2,"CD8-positive, alpha-beta T cell",3_9_M,SS,42
+3,T cell,1-M-62,10x,143
+3,T cell,1-M-63,10x,739
+3,T cell,18-F-50,10x,573
+3,T cell,18-F-51,10x,557
+3,T cell,18-M-52,10x,94
+3,T cell,18-M-53,10x,43
+3,T cell,18_45_M,SS,54
+3,T cell,18_46_F,SS,90
+3,T cell,18_47_F,SS,87
+3,T cell,18_53_M,SS,91
+3,T cell,21-F-54,10x,722
+3,T cell,21-F-55,10x,847
+3,T cell,24-M-58,10x,660
+3,T cell,24-M-59,10x,455
+3,T cell,24-M-60,10x,139
+3,T cell,24-M-61,10x,60
+3,T cell,24_58_M,SS,101
+3,T cell,24_59_M,SS,104
+3,T cell,24_60_M,SS,120
+3,T cell,24_61_M,SS,87
+3,T cell,3-F-56,10x,1604
+3,T cell,3-F-57,10x,945
+3,T cell,3-M-7/8,10x,2
+3,T cell,3-M-8,10x,327
+3,T cell,3-M-9,10x,1
+3,T cell,30-M-2,10x,33
+3,T cell,30-M-3,10x,225
+3,T cell,30-M-4,10x,414
+3,T cell,30-M-5,10x,375
+3,T cell,3_10_M,SS,44
+3,T cell,3_11_M,SS,31
+3,T cell,3_38_F,SS,50
+3,T cell,3_39_F,SS,48
+3,T cell,3_56_F,SS,24
+3,T cell,3_8_M,SS,63
+3,T cell,3_9_M,SS,48
+4,adventitial cell,1-M-62,10x,20
+4,adventitial cell,1-M-63,10x,9
+4,adventitial cell,18-F-50,10x,2
+4,adventitial cell,18-F-51,10x,23
+4,adventitial cell,18-M-52,10x,16
+4,adventitial cell,18-M-53,10x,15
+4,adventitial cell,18_45_M,SS,54
+4,adventitial cell,18_46_F,SS,19
+4,adventitial cell,18_47_F,SS,7
+4,adventitial cell,18_53_M,SS,18
+4,adventitial cell,21-F-54,10x,14
+4,adventitial cell,21-F-55,10x,29
+4,adventitial cell,24_58_M,SS,8
+4,adventitial cell,24_59_M,SS,19
+4,adventitial cell,24_60_M,SS,15
+4,adventitial cell,24_61_M,SS,9
+4,adventitial cell,3-F-56,10x,8
+4,adventitial cell,3-F-57,10x,9
+4,adventitial cell,3-M-5/6,10x,95
+4,adventitial cell,3-M-7/8,10x,263
+4,adventitial cell,30-M-2,10x,3
+4,adventitial cell,30-M-3,10x,6
+4,adventitial cell,30-M-4,10x,10
+4,adventitial cell,30-M-5,10x,4
+4,adventitial cell,3_10_M,SS,21
+4,adventitial cell,3_11_M,SS,23
+4,adventitial cell,3_38_F,SS,2
+4,adventitial cell,3_39_F,SS,5
+4,adventitial cell,3_8_M,SS,45
+4,adventitial cell,3_9_M,SS,44
+5,basal cell,18-F-50,10x,317
+5,basal cell,18-F-51,10x,156
+5,basal cell,18_46_F,SS,208
+5,basal cell,18_47_F,SS,218
+5,basal cell,21-F-54,10x,289
+5,basal cell,21-F-55,10x,427
+5,basal cell,21_48_F,SS,159
+5,basal cell,21_54_F,SS,194
+5,basal cell,21_55_F,SS,174
+5,basal cell,3-F-56,10x,276
+5,basal cell,3-F-57,10x,122
+5,basal cell,3_38_F,SS,388
+5,basal cell,3_39_F,SS,344
+5,basal cell,3_56_F,SS,228
+5,basal cell,3_57_F,SS,226
+6,bladder urothelial cell,1-M-63,10x,188
+6,bladder urothelial cell,18-M-52,10x,1385
+6,bladder urothelial cell,18_45_M,SS,138
+6,bladder urothelial cell,18_47_F,SS,132
+6,bladder urothelial cell,18_53_M,SS,145
+6,bladder urothelial cell,24-M-58,10x,929
+6,bladder urothelial cell,24-M-59,10x,847
+6,bladder urothelial cell,24-M-60,10x,746
+6,bladder urothelial cell,24_58_M,SS,179
+6,bladder urothelial cell,24_59_M,SS,135
+6,bladder urothelial cell,24_60_M,SS,5
+6,bladder urothelial cell,24_61_M,SS,30
+6,bladder urothelial cell,3-F-56,10x,260
+6,bladder urothelial cell,3-M-8,10x,40
+6,bladder urothelial cell,3-M-9,10x,836
+6,bladder urothelial cell,3_10_M,SS,221
+6,bladder urothelial cell,3_38_F,SS,49
+6,bladder urothelial cell,3_39_F,SS,56
+6,bladder urothelial cell,3_56_F,SS,94
+6,bladder urothelial cell,3_8_M,SS,113
+6,bladder urothelial cell,3_9_M,SS,123
+7,classical monocyte,1-M-62,10x,202
+7,classical monocyte,1-M-63,10x,284
+7,classical monocyte,18-F-50,10x,39
+7,classical monocyte,18-F-51,10x,123
+7,classical monocyte,18-M-52,10x,474
+7,classical monocyte,18-M-53,10x,345
+7,classical monocyte,18_45_M,SS,35
+7,classical monocyte,18_46_F,SS,13
+7,classical monocyte,18_47_F,SS,12
+7,classical monocyte,18_53_M,SS,20
+7,classical monocyte,21-F-54,10x,104
+7,classical monocyte,21-F-55,10x,138
+7,classical monocyte,24_58_M,SS,15
+7,classical monocyte,24_59_M,SS,24
+7,classical monocyte,24_60_M,SS,11
+7,classical monocyte,24_61_M,SS,4
+7,classical monocyte,3-F-56,10x,51
+7,classical monocyte,3-F-57,10x,60
+7,classical monocyte,3-M-5/6,10x,1
+7,classical monocyte,3-M-7/8,10x,13
+7,classical monocyte,30-M-2,10x,5383
+7,classical monocyte,30-M-3,10x,547
+7,classical monocyte,30-M-4,10x,96
+7,classical monocyte,30-M-5,10x,62
+7,classical monocyte,3_10_M,SS,22
+7,classical monocyte,3_11_M,SS,5
+7,classical monocyte,3_38_F,SS,15
+7,classical monocyte,3_39_F,SS,12
+7,classical monocyte,3_8_M,SS,8
+7,classical monocyte,3_9_M,SS,6
+8,endothelial cell,1-M-62,10x,559
+8,endothelial cell,1-M-63,10x,541
+8,endothelial cell,18-F-50,10x,395
+8,endothelial cell,18-F-51,10x,140
+8,endothelial cell,18-M-52,10x,503
+8,endothelial cell,18-M-53,10x,291
+8,endothelial cell,18_45_M,SS,347
+8,endothelial cell,18_46_F,SS,497
+8,endothelial cell,18_47_F,SS,431
+8,endothelial cell,18_53_M,SS,192
+8,endothelial cell,21-F-54,10x,350
+8,endothelial cell,21-F-55,10x,452
+8,endothelial cell,21_48_F,SS,2
+8,endothelial cell,21_55_F,SS,3
+8,endothelial cell,24-M-58,10x,286
+8,endothelial cell,24-M-59,10x,273
+8,endothelial cell,24-M-60,10x,246
+8,endothelial cell,24-M-61,10x,408
+8,endothelial cell,24_58_M,SS,118
+8,endothelial cell,24_59_M,SS,144
+8,endothelial cell,24_60_M,SS,240
+8,endothelial cell,24_61_M,SS,108
+8,endothelial cell,3-F-56,10x,290
+8,endothelial cell,3-F-57,10x,365
+8,endothelial cell,3-M-5/6,10x,218
+8,endothelial cell,3-M-7/8,10x,71
+8,endothelial cell,3-M-8,10x,2
+8,endothelial cell,3-M-9,10x,18
+8,endothelial cell,30-M-2,10x,9
+8,endothelial cell,30-M-4,10x,239
+8,endothelial cell,30-M-5,10x,981
+8,endothelial cell,3_10_M,SS,222
+8,endothelial cell,3_11_M,SS,241
+8,endothelial cell,3_38_F,SS,272
+8,endothelial cell,3_39_F,SS,119
+8,endothelial cell,3_56_F,SS,63
+8,endothelial cell,3_57_F,SS,2
+8,endothelial cell,3_8_M,SS,165
+8,endothelial cell,3_9_M,SS,197
+9,enterocyte of epithelium of large intestine,18_45_M,SS,204
+9,enterocyte of epithelium of large intestine,18_46_F,SS,239
+9,enterocyte of epithelium of large intestine,18_47_F,SS,182
+9,enterocyte of epithelium of large intestine,18_53_M,SS,189
+9,enterocyte of epithelium of large intestine,24_58_M,SS,147
+9,enterocyte of epithelium of large intestine,24_59_M,SS,145
+9,enterocyte of epithelium of large intestine,24_60_M,SS,155
+9,enterocyte of epithelium of large intestine,24_61_M,SS,105
+9,enterocyte of epithelium of large intestine,30-M-2,10x,488
+9,enterocyte of epithelium of large intestine,30-M-4,10x,208
+9,enterocyte of epithelium of large intestine,30-M-5,10x,429
+9,enterocyte of epithelium of large intestine,3_10_M,SS,166
+9,enterocyte of epithelium of large intestine,3_11_M,SS,96
+9,enterocyte of epithelium of large intestine,3_38_F,SS,141
+9,enterocyte of epithelium of large intestine,3_39_F,SS,241
+9,enterocyte of epithelium of large intestine,3_56_F,SS,173
+9,enterocyte of epithelium of large intestine,3_8_M,SS,164
+9,enterocyte of epithelium of large intestine,3_9_M,SS,195
+10,epithelial cell,18-F-50,10x,71
+10,epithelial cell,18-M-52,10x,18
+10,epithelial cell,18-M-53,10x,1
+10,epithelial cell,18_45_M,SS,2
+10,epithelial cell,18_46_F,SS,17
+10,epithelial cell,18_47_F,SS,51
+10,epithelial cell,18_53_M,SS,6
+10,epithelial cell,21-F-54,10x,34
+10,epithelial cell,21-F-55,10x,16
+10,epithelial cell,24_58_M,SS,138
+10,epithelial cell,24_59_M,SS,101
+10,epithelial cell,24_60_M,SS,3
+10,epithelial cell,24_61_M,SS,30
+10,epithelial cell,3-M-5/6,10x,193
+10,epithelial cell,30-M-5,10x,5
+10,epithelial cell,3_10_M,SS,18
+10,epithelial cell,3_11_M,SS,4
+10,epithelial cell,3_38_F,SS,34
+10,epithelial cell,3_39_F,SS,2
+10,epithelial cell,3_56_F,SS,4
+10,epithelial cell,3_8_M,SS,5
+10,epithelial cell,3_9_M,SS,11
+11,fibroblast,1-M-62,10x,7
+11,fibroblast,1-M-63,10x,7
+11,fibroblast,18-F-50,10x,1
+11,fibroblast,18-F-51,10x,4
+11,fibroblast,18-M-52,10x,31
+11,fibroblast,18_45_M,SS,141
+11,fibroblast,18_46_F,SS,75
+11,fibroblast,18_47_F,SS,114
+11,fibroblast,18_53_M,SS,13
+11,fibroblast,21-F-54,10x,8
+11,fibroblast,21-F-55,10x,5
+11,fibroblast,24_58_M,SS,113
+11,fibroblast,24_59_M,SS,116
+11,fibroblast,24_60_M,SS,88
+11,fibroblast,24_61_M,SS,104
+11,fibroblast,3-F-57,10x,7
+11,fibroblast,3-M-5/6,10x,778
+11,fibroblast,3-M-7/8,10x,874
+11,fibroblast,3-M-8,10x,3
+11,fibroblast,3-M-9,10x,4
+11,fibroblast,30-M-2,10x,56
+11,fibroblast,30-M-3,10x,16
+11,fibroblast,30-M-4,10x,8
+11,fibroblast,30-M-5,10x,4
+11,fibroblast,3_10_M,SS,99
+11,fibroblast,3_38_F,SS,111
+11,fibroblast,3_39_F,SS,122
+11,fibroblast,3_8_M,SS,103
+11,fibroblast,3_9_M,SS,131
+12,fibroblast of cardiac tissue,1-M-63,10x,266
+12,fibroblast of cardiac tissue,18-F-50,10x,313
+12,fibroblast of cardiac tissue,18-M-52,10x,30
+12,fibroblast of cardiac tissue,18-M-53,10x,74
+12,fibroblast of cardiac tissue,18_45_M,SS,109
+12,fibroblast of cardiac tissue,18_46_F,SS,309
+12,fibroblast of cardiac tissue,18_47_F,SS,313
+12,fibroblast of cardiac tissue,18_53_M,SS,180
+12,fibroblast of cardiac tissue,21-F-54,10x,133
+12,fibroblast of cardiac tissue,21-F-55,10x,161
+12,fibroblast of cardiac tissue,24-M-58,10x,120
+12,fibroblast of cardiac tissue,24-M-59,10x,97
+12,fibroblast of cardiac tissue,24_58_M,SS,294
+12,fibroblast of cardiac tissue,24_59_M,SS,186
+12,fibroblast of cardiac tissue,24_60_M,SS,167
+12,fibroblast of cardiac tissue,24_61_M,SS,184
+12,fibroblast of cardiac tissue,3-F-56,10x,210
+12,fibroblast of cardiac tissue,30-M-2,10x,964
+12,fibroblast of cardiac tissue,30-M-3,10x,41
+12,fibroblast of cardiac tissue,3_10_M,SS,126
+12,fibroblast of cardiac tissue,3_10_M/3_11_M,SS,1
+12,fibroblast of cardiac tissue,3_11_M,SS,154
+12,fibroblast of cardiac tissue,3_38_F,SS,466
+12,fibroblast of cardiac tissue,3_39_F,SS,595
+12,fibroblast of cardiac tissue,3_56_F,SS,293
+12,fibroblast of cardiac tissue,3_8_M,SS,319
+12,fibroblast of cardiac tissue,3_9_M,SS,230
+13,granulocyte,1-M-62,10x,218
+13,granulocyte,1-M-63,10x,238
+13,granulocyte,18-F-50,10x,153
+13,granulocyte,18-F-51,10x,173
+13,granulocyte,18-M-52,10x,527
+13,granulocyte,18-M-53,10x,178
+13,granulocyte,18_45_M,SS,181
+13,granulocyte,18_46_F,SS,162
+13,granulocyte,18_47_F,SS,187
+13,granulocyte,18_53_M,SS,236
+13,granulocyte,21-F-54,10x,478
+13,granulocyte,21-F-55,10x,529
+13,granulocyte,24-M-58,10x,468
+13,granulocyte,24-M-59,10x,360
+13,granulocyte,24-M-60,10x,483
+13,granulocyte,24-M-61,10x,442
+13,granulocyte,24_58_M,SS,197
+13,granulocyte,24_59_M,SS,174
+13,granulocyte,24_60_M,SS,146
+13,granulocyte,24_61_M,SS,143
+13,granulocyte,3-F-56,10x,218
+13,granulocyte,3-F-57,10x,248
+13,granulocyte,3-M-5/6,10x,172
+13,granulocyte,3-M-7/8,10x,83
+13,granulocyte,30-M-2,10x,1714
+13,granulocyte,30-M-3,10x,809
+13,granulocyte,30-M-4,10x,25
+13,granulocyte,30-M-5,10x,554
+13,granulocyte,3_10_M,SS,150
+13,granulocyte,3_11_M,SS,2
+13,granulocyte,3_38_F,SS,102
+13,granulocyte,3_39_F,SS,49
+13,granulocyte,3_8_M,SS,84
+13,granulocyte,3_9_M,SS,117
+14,hematopoietic precursor cell,1-M-62,10x,67
+14,hematopoietic precursor cell,1-M-63,10x,100
+14,hematopoietic precursor cell,18-F-50,10x,104
+14,hematopoietic precursor cell,18-F-51,10x,105
+14,hematopoietic precursor cell,18-M-52,10x,103
+14,hematopoietic precursor cell,18-M-53,10x,22
+14,hematopoietic precursor cell,21-F-54,10x,170
+14,hematopoietic precursor cell,21-F-55,10x,178
+14,hematopoietic precursor cell,24-M-58,10x,161
+14,hematopoietic precursor cell,24-M-59,10x,156
+14,hematopoietic precursor cell,24-M-60,10x,107
+14,hematopoietic precursor cell,24-M-61,10x,62
+14,hematopoietic precursor cell,3-F-56,10x,161
+14,hematopoietic precursor cell,3-F-57,10x,124
+14,hematopoietic precursor cell,30-M-2,10x,146
+14,hematopoietic precursor cell,30-M-3,10x,182
+14,hematopoietic precursor cell,30-M-5,10x,196
+15,hematopoietic stem cell,18_45_M,SS,3
+15,hematopoietic stem cell,18_46_F,SS,270
+15,hematopoietic stem cell,18_47_F,SS,217
+15,hematopoietic stem cell,18_53_M,SS,279
+15,hematopoietic stem cell,24_58_M,SS,235
+15,hematopoietic stem cell,24_59_M,SS,280
+15,hematopoietic stem cell,24_60_M,SS,346
+15,hematopoietic stem cell,24_61_M,SS,313
+15,hematopoietic stem cell,30-M-2,10x,28
+15,hematopoietic stem cell,30-M-4,10x,4
+15,hematopoietic stem cell,30-M-5,10x,4
+15,hematopoietic stem cell,3_10_M,SS,329
+15,hematopoietic stem cell,3_38_F,SS,198
+15,hematopoietic stem cell,3_39_F,SS,209
+15,hematopoietic stem cell,3_8_M,SS,338
+15,hematopoietic stem cell,3_9_M,SS,289
+16,hepatocyte,1-M-62,10x,434
+16,hepatocyte,1-M-63,10x,881
+16,hepatocyte,18-F-51,10x,267
+16,hepatocyte,18_45_M,SS,94
+16,hepatocyte,18_46_F,SS,63
+16,hepatocyte,18_53_M,SS,226
+16,hepatocyte,21-F-54,10x,250
+16,hepatocyte,24-M-58,10x,74
+16,hepatocyte,24-M-59,10x,4
+16,hepatocyte,24_58_M,SS,258
+16,hepatocyte,24_59_M,SS,120
+16,hepatocyte,3-F-56,10x,363
+16,hepatocyte,3-F-57,10x,173
+16,hepatocyte,3-M-8/9,10x,453
+16,hepatocyte,30-M-3,10x,1
+16,hepatocyte,30-M-5,10x,29
+16,hepatocyte,3_11_M,SS,148
+16,hepatocyte,3_56_F,SS,82
+16,hepatocyte,3_57_F,SS,79
+16,hepatocyte,3_9_M,SS,92
+17,intermediate monocyte,1-M-62,10x,50
+17,intermediate monocyte,1-M-63,10x,61
+17,intermediate monocyte,18-F-50,10x,5
+17,intermediate monocyte,18-F-51,10x,37
+17,intermediate monocyte,18-M-52,10x,23
+17,intermediate monocyte,18-M-53,10x,30
+17,intermediate monocyte,18_46_F,SS,1
+17,intermediate monocyte,21-F-54,10x,5
+17,intermediate monocyte,21-F-55,10x,14
+17,intermediate monocyte,3-F-56,10x,10
+17,intermediate monocyte,3-F-57,10x,19
+17,intermediate monocyte,30-M-2,10x,1346
+17,intermediate monocyte,30-M-3,10x,104
+17,intermediate monocyte,30-M-4,10x,28
+17,intermediate monocyte,30-M-5,10x,17
+17,intermediate monocyte,3_10_M,SS,2
+17,intermediate monocyte,3_39_F,SS,2
+17,intermediate monocyte,3_8_M,SS,4
+17,intermediate monocyte,3_9_M,SS,3
+18,large intestine goblet cell,18_45_M,SS,72
+18,large intestine goblet cell,18_46_F,SS,127
+18,large intestine goblet cell,18_47_F,SS,83
+18,large intestine goblet cell,18_53_M,SS,109
+18,large intestine goblet cell,24_58_M,SS,209
+18,large intestine goblet cell,24_59_M,SS,136
+18,large intestine goblet cell,24_60_M,SS,87
+18,large intestine goblet cell,24_61_M,SS,72
+18,large intestine goblet cell,30-M-2,10x,1
+18,large intestine goblet cell,30-M-4,10x,19
+18,large intestine goblet cell,30-M-5,10x,138
+18,large intestine goblet cell,3_10_M,SS,63
+18,large intestine goblet cell,3_11_M,SS,34
+18,large intestine goblet cell,3_38_F,SS,208
+18,large intestine goblet cell,3_39_F,SS,89
+18,large intestine goblet cell,3_56_F,SS,212
+18,large intestine goblet cell,3_8_M,SS,46
+18,large intestine goblet cell,3_9_M,SS,40
+19,luminal epithelial cell of mammary gland,18-F-50,10x,543
+19,luminal epithelial cell of mammary gland,18-F-51,10x,405
+19,luminal epithelial cell of mammary gland,18_46_F,SS,76
+19,luminal epithelial cell of mammary gland,18_47_F,SS,72
+19,luminal epithelial cell of mammary gland,21-F-54,10x,231
+19,luminal epithelial cell of mammary gland,21-F-55,10x,249
+19,luminal epithelial cell of mammary gland,21_48_F,SS,51
+19,luminal epithelial cell of mammary gland,21_54_F,SS,62
+19,luminal epithelial cell of mammary gland,21_55_F,SS,55
+19,luminal epithelial cell of mammary gland,3-F-56,10x,242
+19,luminal epithelial cell of mammary gland,3-F-57,10x,233
+19,luminal epithelial cell of mammary gland,3_38_F,SS,147
+19,luminal epithelial cell of mammary gland,3_39_F,SS,133
+19,luminal epithelial cell of mammary gland,3_56_F,SS,99
+19,luminal epithelial cell of mammary gland,3_57_F,SS,73
+20,macrophage,1-M-62,10x,216
+20,macrophage,1-M-63,10x,347
+20,macrophage,18-F-50,10x,278
+20,macrophage,18-F-51,10x,371
+20,macrophage,18-M-52,10x,505
+20,macrophage,18-M-53,10x,367
+20,macrophage,18_45_M,SS,208
+20,macrophage,18_46_F,SS,358
+20,macrophage,18_47_F,SS,143
+20,macrophage,18_53_M,SS,188
+20,macrophage,21-F-54,10x,517
+20,macrophage,21-F-55,10x,416
+20,macrophage,24-M-58,10x,405
+20,macrophage,24-M-59,10x,746
+20,macrophage,24-M-60,10x,130
+20,macrophage,24-M-61,10x,139
+20,macrophage,24_58_M,SS,168
+20,macrophage,24_59_M,SS,159
+20,macrophage,24_60_M,SS,347
+20,macrophage,24_61_M,SS,217
+20,macrophage,3-F-56,10x,419
+20,macrophage,3-F-57,10x,346
+20,macrophage,3-M-5/6,10x,246
+20,macrophage,3-M-7/8,10x,111
+20,macrophage,3-M-8,10x,117
+20,macrophage,3-M-9,10x,51
+20,macrophage,30-M-2,10x,448
+20,macrophage,30-M-3,10x,405
+20,macrophage,30-M-4,10x,315
+20,macrophage,30-M-5,10x,289
+20,macrophage,3_10_M,SS,109
+20,macrophage,3_11_M,SS,48
+20,macrophage,3_38_F,SS,142
+20,macrophage,3_39_F,SS,121
+20,macrophage,3_56_F,SS,44
+20,macrophage,3_8_M,SS,95
+20,macrophage,3_9_M,SS,100
+21,mature NK T cell,1-M-62,10x,10
+21,mature NK T cell,1-M-63,10x,142
+21,mature NK T cell,18-F-50,10x,206
+21,mature NK T cell,18-F-51,10x,315
+21,mature NK T cell,18-M-52,10x,3
+21,mature NK T cell,18-M-53,10x,41
+21,mature NK T cell,18_45_M,SS,9
+21,mature NK T cell,18_46_F,SS,67
+21,mature NK T cell,18_47_F,SS,1
+21,mature NK T cell,18_53_M,SS,9
+21,mature NK T cell,21-F-54,10x,256
+21,mature NK T cell,21-F-55,10x,287
+21,mature NK T cell,24-M-58,10x,139
+21,mature NK T cell,24-M-59,10x,136
+21,mature NK T cell,24_58_M,SS,49
+21,mature NK T cell,24_59_M,SS,20
+21,mature NK T cell,24_60_M,SS,7
+21,mature NK T cell,3-F-56,10x,257
+21,mature NK T cell,3-F-57,10x,6
+21,mature NK T cell,3-M-8,10x,82
+21,mature NK T cell,30-M-2,10x,9
+21,mature NK T cell,30-M-3,10x,284
+21,mature NK T cell,30-M-4,10x,453
+21,mature NK T cell,30-M-5,10x,336
+21,mature NK T cell,3_11_M,SS,28
+21,mature NK T cell,3_38_F,SS,5
+21,mature NK T cell,3_9_M,SS,4
+22,mesenchymal stem cell,1-M-62,10x,744
+22,mesenchymal stem cell,1-M-63,10x,706
+22,mesenchymal stem cell,18-F-50,10x,261
+22,mesenchymal stem cell,18-F-51,10x,175
+22,mesenchymal stem cell,18-M-52,10x,828
+22,mesenchymal stem cell,18-M-53,10x,592
+22,mesenchymal stem cell,18_45_M,SS,40
+22,mesenchymal stem cell,18_46_F,SS,95
+22,mesenchymal stem cell,18_47_F,SS,77
+22,mesenchymal stem cell,18_53_M,SS,29
+22,mesenchymal stem cell,21-F-54,10x,577
+22,mesenchymal stem cell,21-F-55,10x,673
+22,mesenchymal stem cell,24-M-58,10x,572
+22,mesenchymal stem cell,24-M-59,10x,577
+22,mesenchymal stem cell,24-M-60,10x,466
+22,mesenchymal stem cell,24-M-61,10x,363
+22,mesenchymal stem cell,24_58_M,SS,101
+22,mesenchymal stem cell,24_59_M,SS,83
+22,mesenchymal stem cell,24_60_M,SS,90
+22,mesenchymal stem cell,24_61_M,SS,56
+22,mesenchymal stem cell,3-F-56,10x,444
+22,mesenchymal stem cell,3-F-57,10x,462
+22,mesenchymal stem cell,3-M-5/6,10x,618
+22,mesenchymal stem cell,3-M-7/8,10x,431
+22,mesenchymal stem cell,30-M-4,10x,381
+22,mesenchymal stem cell,30-M-5,10x,245
+22,mesenchymal stem cell,3_10_M,SS,50
+22,mesenchymal stem cell,3_11_M,SS,51
+22,mesenchymal stem cell,3_38_F,SS,84
+22,mesenchymal stem cell,3_39_F,SS,72
+22,mesenchymal stem cell,3_8_M,SS,46
+22,mesenchymal stem cell,3_9_M,SS,11
+23,mesenchymal stem cell of adipose tissue,18-F-50,10x,320
+23,mesenchymal stem cell of adipose tissue,18-M-52,10x,513
+23,mesenchymal stem cell of adipose tissue,18-M-53,10x,149
+23,mesenchymal stem cell of adipose tissue,18_45_M,SS,365
+23,mesenchymal stem cell of adipose tissue,18_46_F,SS,402
+23,mesenchymal stem cell of adipose tissue,18_47_F,SS,361
+23,mesenchymal stem cell of adipose tissue,18_53_M,SS,243
+23,mesenchymal stem cell of adipose tissue,21-F-54,10x,126
+23,mesenchymal stem cell of adipose tissue,21-F-55,10x,126
+23,mesenchymal stem cell of adipose tissue,24_58_M,SS,265
+23,mesenchymal stem cell of adipose tissue,24_59_M,SS,310
+23,mesenchymal stem cell of adipose tissue,24_60_M,SS,416
+23,mesenchymal stem cell of adipose tissue,24_61_M,SS,262
+23,mesenchymal stem cell of adipose tissue,30-M-5,10x,659
+23,mesenchymal stem cell of adipose tissue,3_10_M,SS,133
+23,mesenchymal stem cell of adipose tissue,3_11_M,SS,367
+23,mesenchymal stem cell of adipose tissue,3_38_F,SS,279
+23,mesenchymal stem cell of adipose tissue,3_39_F,SS,322
+23,mesenchymal stem cell of adipose tissue,3_56_F,SS,283
+23,mesenchymal stem cell of adipose tissue,3_8_M,SS,332
+23,mesenchymal stem cell of adipose tissue,3_9_M,SS,393
+24,monocyte,1-M-62,10x,140
+24,monocyte,1-M-63,10x,150
+24,monocyte,18-F-50,10x,150
+24,monocyte,18-F-51,10x,180
+24,monocyte,18-M-52,10x,68
+24,monocyte,18-M-53,10x,14
+24,monocyte,18_46_F,SS,141
+24,monocyte,18_47_F,SS,78
+24,monocyte,18_53_M,SS,125
+24,monocyte,21-F-54,10x,221
+24,monocyte,21-F-55,10x,171
+24,monocyte,24-M-58,10x,154
+24,monocyte,24-M-59,10x,132
+24,monocyte,24-M-60,10x,67
+24,monocyte,24-M-61,10x,84
+24,monocyte,24_58_M,SS,142
+24,monocyte,24_59_M,SS,117
+24,monocyte,24_60_M,SS,90
+24,monocyte,24_61_M,SS,98
+24,monocyte,3-F-56,10x,238
+24,monocyte,3-F-57,10x,250
+24,monocyte,30-M-2,10x,52
+24,monocyte,30-M-3,10x,50
+24,monocyte,30-M-5,10x,272
+24,monocyte,3_10_M,SS,58
+24,monocyte,3_10_M/3_11_M,SS,4
+24,monocyte,3_11_M,SS,63
+24,monocyte,3_38_F,SS,29
+24,monocyte,3_38_F/3_39_F,SS,2
+24,monocyte,3_39_F,SS,101
+24,monocyte,3_56_F,SS,43
+24,monocyte,3_8_M,SS,83
+24,monocyte,3_9_M,SS,107
+25,myeloid dendritic cell,1-M-62,10x,21
+25,myeloid dendritic cell,1-M-63,10x,25
+25,myeloid dendritic cell,18-F-50,10x,5
+25,myeloid dendritic cell,18-F-51,10x,17
+25,myeloid dendritic cell,18-M-52,10x,10
+25,myeloid dendritic cell,18-M-53,10x,16
+25,myeloid dendritic cell,18_45_M,SS,47
+25,myeloid dendritic cell,18_46_F,SS,23
+25,myeloid dendritic cell,18_47_F,SS,22
+25,myeloid dendritic cell,18_53_M,SS,16
+25,myeloid dendritic cell,21-F-54,10x,15
+25,myeloid dendritic cell,21-F-55,10x,27
+25,myeloid dendritic cell,24_58_M,SS,37
+25,myeloid dendritic cell,24_59_M,SS,54
+25,myeloid dendritic cell,24_60_M,SS,40
+25,myeloid dendritic cell,24_61_M,SS,82
+25,myeloid dendritic cell,3-F-56,10x,11
+25,myeloid dendritic cell,3-F-57,10x,19
+25,myeloid dendritic cell,3-M-5/6,10x,1
+25,myeloid dendritic cell,3-M-7/8,10x,8
+25,myeloid dendritic cell,30-M-2,10x,1
+25,myeloid dendritic cell,30-M-3,10x,35
+25,myeloid dendritic cell,30-M-4,10x,27
+25,myeloid dendritic cell,30-M-5,10x,7
+25,myeloid dendritic cell,3_38_F,SS,24
+25,myeloid dendritic cell,3_39_F,SS,26
+25,myeloid dendritic cell,3_8_M,SS,1
+25,myeloid dendritic cell,3_9_M,SS,1
+26,myeloid leukocyte,1-M-62,10x,1
+26,myeloid leukocyte,1-M-63,10x,34
+26,myeloid leukocyte,18-F-51,10x,40
+26,myeloid leukocyte,18_45_M,SS,13
+26,myeloid leukocyte,18_46_F,SS,53
+26,myeloid leukocyte,18_53_M,SS,10
+26,myeloid leukocyte,21-F-54,10x,4
+26,myeloid leukocyte,24-M-59,10x,5
+26,myeloid leukocyte,24_58_M,SS,22
+26,myeloid leukocyte,24_59_M,SS,94
+26,myeloid leukocyte,30-M-3,10x,177
+26,myeloid leukocyte,30-M-4,10x,12
+26,myeloid leukocyte,30-M-5,10x,34
+26,myeloid leukocyte,3_11_M,SS,12
+26,myeloid leukocyte,3_9_M,SS,5
+27,natural killer cell,1-M-62,10x,62
+27,natural killer cell,1-M-63,10x,399
+27,natural killer cell,18-F-50,10x,82
+27,natural killer cell,18-F-51,10x,209
+27,natural killer cell,18-M-52,10x,45
+27,natural killer cell,18-M-53,10x,41
+27,natural killer cell,18_45_M,SS,80
+27,natural killer cell,18_46_F,SS,116
+27,natural killer cell,18_47_F,SS,51
+27,natural killer cell,18_53_M,SS,47
+27,natural killer cell,21-F-54,10x,217
+27,natural killer cell,21-F-55,10x,174
+27,natural killer cell,24-M-58,10x,59
+27,natural killer cell,24-M-59,10x,61
+27,natural killer cell,24-M-60,10x,1
+27,natural killer cell,24-M-61,10x,2
+27,natural killer cell,24_58_M,SS,129
+27,natural killer cell,24_59_M,SS,46
+27,natural killer cell,24_60_M,SS,57
+27,natural killer cell,24_61_M,SS,14
+27,natural killer cell,3-F-56,10x,143
+27,natural killer cell,3-F-57,10x,188
+27,natural killer cell,3-M-5/6,10x,68
+27,natural killer cell,3-M-7/8,10x,263
+27,natural killer cell,3-M-8,10x,54
+27,natural killer cell,3-M-9,10x,1
+27,natural killer cell,30-M-2,10x,34
+27,natural killer cell,30-M-3,10x,179
+27,natural killer cell,30-M-4,10x,63
+27,natural killer cell,30-M-5,10x,140
+27,natural killer cell,3_10_M,SS,54
+27,natural killer cell,3_11_M,SS,15
+27,natural killer cell,3_38_F,SS,32
+27,natural killer cell,3_39_F,SS,88
+27,natural killer cell,3_56_F,SS,25
+27,natural killer cell,3_8_M,SS,71
+27,natural killer cell,3_9_M,SS,52
+28,neutrophil,1-M-62,10x,13
+28,neutrophil,1-M-63,10x,51
+28,neutrophil,18-F-50,10x,3
+28,neutrophil,18-F-51,10x,7
+28,neutrophil,18-M-52,10x,307
+28,neutrophil,18-M-53,10x,96
+28,neutrophil,18_45_M,SS,11
+28,neutrophil,18_46_F,SS,20
+28,neutrophil,18_47_F,SS,12
+28,neutrophil,18_53_M,SS,32
+28,neutrophil,21-F-54,10x,12
+28,neutrophil,21-F-55,10x,17
+28,neutrophil,24_58_M,SS,22
+28,neutrophil,24_59_M,SS,5
+28,neutrophil,24_60_M,SS,17
+28,neutrophil,24_61_M,SS,1
+28,neutrophil,3-F-56,10x,3
+28,neutrophil,3-F-57,10x,19
+28,neutrophil,3-M-5/6,10x,2
+28,neutrophil,30-M-3,10x,12
+28,neutrophil,30-M-4,10x,2
+28,neutrophil,30-M-5,10x,8
+28,neutrophil,3_10_M,SS,5
+28,neutrophil,3_11_M,SS,5
+28,neutrophil,3_38_F,SS,8
+28,neutrophil,3_39_F,SS,10
+28,neutrophil,3_8_M,SS,1
+28,neutrophil,3_9_M,SS,4
+29,non-classical monocyte,1-M-62,10x,80
+29,non-classical monocyte,1-M-63,10x,77
+29,non-classical monocyte,18-F-50,10x,41
+29,non-classical monocyte,18-F-51,10x,62
+29,non-classical monocyte,18-M-52,10x,45
+29,non-classical monocyte,18-M-53,10x,39
+29,non-classical monocyte,18_45_M,SS,7
+29,non-classical monocyte,18_46_F,SS,11
+29,non-classical monocyte,18_47_F,SS,12
+29,non-classical monocyte,18_53_M,SS,6
+29,non-classical monocyte,21-F-54,10x,74
+29,non-classical monocyte,21-F-55,10x,120
+29,non-classical monocyte,24_58_M,SS,4
+29,non-classical monocyte,24_59_M,SS,22
+29,non-classical monocyte,24_60_M,SS,6
+29,non-classical monocyte,24_61_M,SS,25
+29,non-classical monocyte,3-F-56,10x,47
+29,non-classical monocyte,3-F-57,10x,113
+29,non-classical monocyte,3-M-5/6,10x,9
+29,non-classical monocyte,3-M-7/8,10x,16
+29,non-classical monocyte,30-M-3,10x,155
+29,non-classical monocyte,30-M-4,10x,67
+29,non-classical monocyte,30-M-5,10x,65
+29,non-classical monocyte,3_10_M,SS,13
+29,non-classical monocyte,3_11_M,SS,2
+29,non-classical monocyte,3_38_F,SS,6
+29,non-classical monocyte,3_39_F,SS,4
+29,non-classical monocyte,3_8_M,SS,18
+29,non-classical monocyte,3_9_M,SS,13
+30,pancreatic acinar cell,18-F-50,10x,13
+30,pancreatic acinar cell,18-M-52,10x,6
+30,pancreatic acinar cell,18_45_M,SS,53
+30,pancreatic acinar cell,18_47_F,SS,118
+30,pancreatic acinar cell,21-F-54,10x,119
+30,pancreatic acinar cell,21-F-55,10x,32
+30,pancreatic acinar cell,24-M-60,10x,18
+30,pancreatic acinar cell,24_60_M,SS,110
+30,pancreatic acinar cell,24_61_M,SS,104
+30,pancreatic acinar cell,30-M-2,10x,1871
+30,pancreatic acinar cell,30-M-4,10x,8
+30,pancreatic acinar cell,30-M-5,10x,74
+30,pancreatic acinar cell,3_10_M,SS,40
+30,pancreatic acinar cell,3_38_F,SS,66
+30,pancreatic acinar cell,3_39_F,SS,34
+30,pancreatic acinar cell,3_8_M,SS,51
+31,pancreatic ductal cell,18-F-50,10x,13
+31,pancreatic ductal cell,18-M-52,10x,38
+31,pancreatic ductal cell,18_45_M,SS,35
+31,pancreatic ductal cell,18_47_F,SS,43
+31,pancreatic ductal cell,21-F-54,10x,12
+31,pancreatic ductal cell,21-F-55,10x,4
+31,pancreatic ductal cell,24-M-60,10x,23
+31,pancreatic ductal cell,24_60_M,SS,53
+31,pancreatic ductal cell,24_61_M,SS,19
+31,pancreatic ductal cell,30-M-2,10x,208
+31,pancreatic ductal cell,30-M-4,10x,29
+31,pancreatic ductal cell,30-M-5,10x,11
+31,pancreatic ductal cell,3_10_M,SS,58
+31,pancreatic ductal cell,3_38_F,SS,28
+31,pancreatic ductal cell,3_39_F,SS,29
+31,pancreatic ductal cell,3_8_M,SS,48
+32,plasma cell,1-M-62,10x,12
+32,plasma cell,1-M-63,10x,16
+32,plasma cell,18-F-50,10x,66
+32,plasma cell,18-F-51,10x,90
+32,plasma cell,18-M-52,10x,2
+32,plasma cell,18-M-53,10x,6
+32,plasma cell,18_45_M,SS,2
+32,plasma cell,18_46_F,SS,7
+32,plasma cell,18_47_F,SS,5
+32,plasma cell,18_53_M,SS,2
+32,plasma cell,21-F-54,10x,91
+32,plasma cell,21-F-55,10x,131
+32,plasma cell,24-M-58,10x,173
+32,plasma cell,24-M-59,10x,254
+32,plasma cell,24-M-60,10x,44
+32,plasma cell,24-M-61,10x,9
+32,plasma cell,24_58_M,SS,4
+32,plasma cell,24_59_M,SS,5
+32,plasma cell,3-F-56,10x,28
+32,plasma cell,3-F-57,10x,28
+32,plasma cell,3-M-7/8,10x,1
+32,plasma cell,3-M-8,10x,10
+32,plasma cell,30-M-2,10x,162
+32,plasma cell,30-M-3,10x,162
+32,plasma cell,30-M-4,10x,193
+32,plasma cell,30-M-5,10x,143
+33,smooth muscle cell,1-M-62,10x,181
+33,smooth muscle cell,1-M-63,10x,293
+33,smooth muscle cell,18-F-50,10x,81
+33,smooth muscle cell,18-F-51,10x,38
+33,smooth muscle cell,18-M-52,10x,91
+33,smooth muscle cell,18-M-53,10x,67
+33,smooth muscle cell,18_46_F,SS,2
+33,smooth muscle cell,18_47_F,SS,3
+33,smooth muscle cell,18_53_M,SS,3
+33,smooth muscle cell,21-F-54,10x,46
+33,smooth muscle cell,21-F-55,10x,68
+33,smooth muscle cell,24-M-58,10x,66
+33,smooth muscle cell,24-M-59,10x,53
+33,smooth muscle cell,24-M-60,10x,57
+33,smooth muscle cell,24-M-61,10x,75
+33,smooth muscle cell,24_58_M,SS,14
+33,smooth muscle cell,24_59_M,SS,5
+33,smooth muscle cell,24_60_M,SS,3
+33,smooth muscle cell,24_61_M,SS,8
+33,smooth muscle cell,3-F-56,10x,72
+33,smooth muscle cell,3-F-57,10x,53
+33,smooth muscle cell,30-M-2,10x,215
+33,smooth muscle cell,30-M-3,10x,1
+33,smooth muscle cell,30-M-4,10x,63
+33,smooth muscle cell,30-M-5,10x,81
+33,smooth muscle cell,3_10_M,SS,3
+33,smooth muscle cell,3_10_M/3_11_M,SS,1
+33,smooth muscle cell,3_11_M,SS,6
+33,smooth muscle cell,3_38_F,SS,10
+33,smooth muscle cell,3_39_F,SS,15
+33,smooth muscle cell,3_56_F,SS,11
+33,smooth muscle cell,3_8_M,SS,4
+33,smooth muscle cell,3_9_M,SS,15
+34,stromal cell,18-F-50,10x,283
+34,stromal cell,18-F-51,10x,270
+34,stromal cell,18_46_F,SS,27
+34,stromal cell,18_47_F,SS,26
+34,stromal cell,21-F-54,10x,1007
+34,stromal cell,21-F-55,10x,590
+34,stromal cell,21_48_F,SS,9
+34,stromal cell,21_54_F,SS,11
+34,stromal cell,21_55_F,SS,5
+34,stromal cell,3-F-56,10x,274
+34,stromal cell,3-F-57,10x,359
+34,stromal cell,3_38_F,SS,122
+34,stromal cell,3_39_F,SS,98
+34,stromal cell,3_56_F,SS,24
+34,stromal cell,3_57_F,SS,18
