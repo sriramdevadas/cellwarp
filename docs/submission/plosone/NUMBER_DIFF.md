@@ -1,5 +1,7 @@
 # NUMBER_DIFF — PCOMPBIOL submission → PLOS ONE draft
 
+**14 December 2026.** This file is a record of the submission. It is kept as it was written, and nothing in it has been brought to the revised paper.
+
 Every headline/validated number in the manuscript, checked against the code for
 this re-assembly. The underlying analyses are unchanged: `reproduce/validate.py`
 stays green and the values below trace to tracked artifacts. This file
