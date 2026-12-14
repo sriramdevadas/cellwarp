@@ -13,10 +13,18 @@ An entry of the log is cited by its number together with words that its command 
 
 It runs two things, both of which write nothing: git (log, show, diff, grep, ls-files) and
 docs/submission/plosone/promote_review_copy.py --check.
+
+Since the closing step of brief 10B (2026-12-14, the adviser's rulings on gate 1) the file describes the state
+at the closing commit of brief 10B, CLOSE below, and no longer the tip: the history is read up to that commit,
+and the five files that the closing step changed (AS_AT_CLOSE) are read as they stood there. Without that the
+results file would no longer come out of this script, because the table of checks that it describes has
+changed. One sentence of section B2 was corrected in that step, where it is written below, with its date; the
+results of the closing step itself are in RESULTS_brief10b_close.md.
 """
 import ast
 import csv
 import hashlib
+import io
 import json
 import re
 import subprocess
@@ -32,6 +40,11 @@ REV = PLOS + "/revision"
 START = "b83d580"
 OUT = ROOT / A / "RESULTS_brief10b.md"
 LOG = A + "/COMMANDS_brief10b.log"
+CLOSE = "76d5391"            # the closing commit of brief 10B: the state that the results file describes
+# The files that the closing step of brief 10B changed; they are read as they stood at CLOSE.
+AS_AT_CLOSE = {A + "/PLAN.md", A + "/brief10b_step4_readings.json", A + "/brief10b_step4_apply.py",
+               A + "/validate_checks_after_promotion.csv", "reproduce/validate.py"}
+CORRECTED = "2026-12-14"     # the day on which one sentence of section B2 was corrected
 problems = []
 
 
@@ -45,16 +58,27 @@ def git(*args):
     return subprocess.run(["git", "-C", str(ROOT)] + list(args), capture_output=True, text=True, check=True).stdout
 
 
+def at_close(path):
+    """The bytes of a file as it stood at the closing commit of brief 10B."""
+    return subprocess.run(["git", "-C", str(ROOT), "show", CLOSE + ":" + path], capture_output=True, check=True).stdout
+
+
 def read(path):
+    if path in AS_AT_CLOSE:
+        return at_close(path).decode("utf-8")
     return (ROOT / path).read_text(encoding="utf-8")
 
 
 def table(path):
+    if path in AS_AT_CLOSE:
+        return list(csv.DictReader(io.StringIO(at_close(path).decode("utf-8"), newline="")))
     with open(ROOT / path, newline="", encoding="utf-8") as fh:
         return list(csv.DictReader(fh))
 
 
 def md5(path):
+    if path in AS_AT_CLOSE:
+        return hashlib.md5(at_close(path)).hexdigest()
     return hashlib.md5((ROOT / path).read_bytes()).hexdigest()
 
 
@@ -138,7 +162,7 @@ def entry(n, command=(), output=()):
 
 # ---- the commits --------------------------------------------------------------------------------------------
 history = [ln.split("\t") for ln in git("log", "--reverse", "--format=%h%x09%ad%x09%s", "--date=format:%Y-%m-%d %H:%M",
-                                        START + "..HEAD").split("\n") if ln]
+                                        START + ".." + CLOSE).split("\n") if ln]
 commits = [c for c in history if re.match(r"Revision (plan: brief 10B|brief 10B, Step \d)", c[2])]
 need(len(commits) == 9, "the commits of the brief: %d" % len(commits))
 need([c[0] for c in history[:9]] == [c[0] for c in commits], "the nine commits are not the first nine after the start")
@@ -339,10 +363,10 @@ s42 = [int(x) for x in find(r"\*\*The 7 checks whose result file promotion does 
 need(all(k in elsewhere for k in s42), "a check of Step 4.2 is not pointed elsewhere")
 need(unsettled == [147, 222, 226, 227, 228, 229, 230], "the checks that are not settled are not those that the recommendation names")
 need("12 less 9" in V[163]["note"] and "range" in V[9]["note"] and V[10]["note"].startswith("As check 10"), "the notes of checks 164, 10 and 11")
-validate_stat = numstat(START, "HEAD", "reproduce/validate.py")
+validate_stat = numstat(START, CLOSE, "reproduce/validate.py")
 validate_text = read("reproduce/validate.py")
 B14 = REV + "/tables/src/build_layer2_dimension_table.py"
-b14_stat = numstat(START, "HEAD", B14)
+b14_stat = numstat(START, CLOSE, B14)
 need("--submitted" in read(B14) and "--submitted" not in git("show", START + ":" + B14), "the builder of S14 Table and --submitted")
 s14 = REV + "/tables/S14_Table.csv"
 need(md5(s14) == md5_at(START, s14), "S14_Table.csv is not byte for byte as it was")
@@ -385,8 +409,8 @@ REVIEW_BUILDER = REV + "/review/src/build_manuscript_docx_review.py"
 builder_before = git("show", H[5] + ":" + BUILDER)
 builder_last = git("log", "-1", "--format=%h %ad", "--date=short", H[5], "--", BUILDER).split()
 need(builder_last[0] in read(BUILDER) and H[5] in read(BUILDER), "the header of the entry point does not name the commits")
-rb_stat = numstat(START, "HEAD", REVIEW_BUILDER)
-ignore_stat = numstat(START, "HEAD", ".gitignore")
+rb_stat = numstat(START, CLOSE, REVIEW_BUILDER)
+ignore_stat = numstat(START, CLOSE, ".gitignore")
 need(PLOS + "/upload/" in read(".gitignore").split("\n"), ".gitignore does not hold the upload folder")
 need(not git("ls-files", "--", PLOS + "/upload").strip(), "a file of the upload folder is tracked")
 with zipfile.ZipFile(ROOT / PLOS / "upload" / "CellWarp_PLOSONE_manuscript.docx") as z1, \
@@ -401,18 +425,18 @@ named = sorted(p for p in git("grep", "-l", "-F", "build_manuscript_docx.py", "-
 named_new = [BUILDER, PLOS + "/build_upload_set.py", PLOS + "/upload_manifest.csv"]
 need(all(p in named for p in named_new), "the files of this brief that name the builder")
 named_old = [p for p in named if p not in named_new]
-need(all(git("diff", "--numstat", START, "HEAD", "--", p).strip() == "" for p in named_old if p != ".gitignore"), "a document that names the builder was changed")
+need(all(git("diff", "--numstat", START, CLOSE, "--", p).strip() == "" for p in named_old if p != ".gitignore"), "a document that names the builder was changed")
 REPORT = REV + "/review/build_manuscript_docx_review.report.txt"
 home = str(Path.home())
 report_lines = [k for k, ln in enumerate(read(REPORT).split("\n"), 1) if home in ln]
-need(git("diff", "--numstat", START, "HEAD", "--", REPORT).strip() == "", "the report of the review builder was changed")
+need(git("diff", "--numstat", START, CLOSE, "--", REPORT).strip() == "", "the report of the review builder was changed")
 DIFF = REV + "/review/src/build_manuscript_docx_review.diff"
-need((ROOT / DIFF).is_file() and git("diff", "--numstat", START, "HEAD", "--", DIFF).strip() == "", "the tracked diff of the review builder")
+need((ROOT / DIFF).is_file() and git("diff", "--numstat", START, CLOSE, "--", DIFF).strip() == "", "the tracked diff of the review builder")
 
 # ---- Step 7 -------------------------------------------------------------------------------------------------
 r7 = read(A + "/brief10b_step7_markup_check.txt")
 MARKUP = REV + "/review/src/build_markup_docx.py"
-mk_stat = numstat(START, "HEAD", MARKUP)
+mk_stat = numstat(START, CLOSE, MARKUP)
 m7 = OrderedDict()
 m7["parts"] = find(r"tracked_changes\.docx \(not tracked\); (\d+) parts", r7, "Step 7 record").group(1)
 m7["first"] = "first paragraph: the line of Step 7.2, word for word: yes; neither struck nor underlined: yes" in r7
@@ -444,7 +468,7 @@ need(str(len(markup_parts)) == m7["parts"], "the parts of the marked-up DOCX")
 need("strip_package_thumbnail(document)" in read(REVIEW_BUILDER) and "thumbnail" not in markup_text.lower(), "which builder takes the picture part out")
 extra_parts = [p for p in markup_parts if p not in clean_parts]
 REVIEW_MARKUP = REV + "/review/CellWarp_PLOSONE_manuscript_markup.docx"
-need(git("diff", "--numstat", START, "HEAD", "--", REVIEW_MARKUP).strip() == "" and git("ls-files", "--", REVIEW_MARKUP).strip(), "the review markup")
+need(git("diff", "--numstat", START, CLOSE, "--", REVIEW_MARKUP).strip() == "" and git("ls-files", "--", REVIEW_MARKUP).strip(), "the review markup")
 E139 = entry(139, command=["Step 7: the build of the marked-up DOCX"])
 E140 = entry(140, command=["Step 7.4: the check by script"])
 E142 = entry(142, command=["Step 7: the option --submitted tried twice"])
@@ -603,13 +627,22 @@ if other_digits:
     ref72 = V[71]["reference_text_after"]
     need(len(other_digits) == 3 and 72 in other_digits and "10,000 permutations" in ref72 and "the 100k value (0.5222677)" in ref72
          and "%.6f" % 0.5222677 == printed[0], "the three checks with other digits and the reference text of check 72")
+    # The source of row T01, read for the correction of 2026-12-14: the closed inventory from which S13 Table was written.
+    t01 = [x for x in json.loads(read(A + "/s13_inventory_closed_v2.json"))["rows"] if x.get("number") == "T01"]
+    run_1m = json.loads(read("analysis/permutation_1M/results_1M.json"))
+    need(len(t01) == 1 and t01[0]["source_file"] == "analysis/permutation_1M/results_1M.json" and "The 1,000,000-permutation run." in t01[0]["note"]
+         and run_1m["n_permutations"] == 1000000 and run_1m["obs_null_ratio"] == t01[0]["value"] and "%.6f" % t01[0]["value"] == printed[0],
+         "row T01 of the closed inventory and the run with 1,000,000 permutations")
     w("**B2. %d standing checks hold the headline ratio at more digits than the manuscript prints, and S13 Table prints other digits there** "
       "(checks %s). The lookup lets them stand, and Step 4.4 says that the %d that stand stay as they are, so nothing was changed and Step 4.7, "
       "which speaks of the changed checks, does not reach them. The table records it all the same: each expects %s, the value of the run "
       "with 10,000 permutations, which its file holds; the manuscript prints %s (line 172), to which that value rounds; row T01 of the "
-      "revised S13 Table prints %s, which is the value of the run with 100,000 permutations as the reference text of check 72 gives it "
-      "(0.5222677), at six digits. A ruling would settle whether these three follow S13 Table at its six digits or stay as anchors of "
-      "the stored run." % (len(other_digits), span(other_digits), by_class_who[("stands", "the lookup")], r["expected_after"], printed[1], printed[0]))
+      "revised S13 Table prints %s, which is the ratio of the run with 1,000,000 permutations (%r in row T01 of the closed inventory, from "
+      "`%s`); the value of the run with 100,000 permutations, as the reference text of check 72 gives it (0.5222677), rounds to the same "
+      "six digits. (Corrected on %s, in the closing step of brief 10B: this sentence said that the row prints the value of the run with "
+      "100,000 permutations.) A ruling would settle whether these three follow S13 Table at its six digits or stay as anchors of "
+      "the stored run." % (len(other_digits), span(other_digits), by_class_who[("stands", "the lookup")], r["expected_after"], printed[1], printed[0],
+                           t01[0]["value"], t01[0]["source_file"], CORRECTED))
     w("")
 w("**B3. The marked-up DOCX.** (a) The second comparison of Step 7.4 does not hold over the whole text in order: the first %s words agree and "
   "the first difference falls in line %s of the submitted text, inside the reference list. Up to the heading of the list (%s words) and from "
