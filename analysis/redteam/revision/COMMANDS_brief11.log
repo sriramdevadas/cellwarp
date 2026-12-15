@@ -13485,3 +13485,842 @@ line of the block:
 Revision brief 11, Parts 0 to 7: the records of the brief, after the release commit 0ed4547 and in neither archive (RESULTS_brief11.md, written by a generator in the scratch folder from the stored records of the steps, both repositories, the archives and the copy of the brief, 1,022 checks of its own, and reviewed by a second script that takes the counts again by other routes, 21 checks, 0 findings; at its head: no stop point reached; one rule broken, rule 2, by 6 requests to doi.org in Part 0, on which nothing committed rests; 8 items not settled, A to H, of which A, files that spell out the home folder of this machine, B and D bear on what becomes public; the departures from the letter of the brief; deposit_listing_0ed4547.csv, the 1,729 tracked files of the release commit with bytes, sha256 and the two selections; deposit_statements_at_release.csv, 72 rows, 66 borne out by the three archives, 6 that imply no file, 0 not borne out; brief11_note_for_part9.md, the values that Part 9 enters in the table of versions of the manifest; COMMANDS_brief11.log, 616 entries with its closing block; nothing is pushed, tagged, uploaded or published, and Parts 8 and 9 wait for the go of the author; the four gates after the last local part: 232 of 232, 506, 30 of 30, 3 of 3)
 [616 19:59:47] S=<S>
 git add -f analysis/redteam/revision/COMMANDS_brief11.log analysis/redteam/revision/RESULTS_brief11.md analysis/redteam/revision/deposit_listing_0ed4547.csv analysis/redteam/revision/deposit_statements_at_release.csv analysis/redteam/revision/brief11_note_for_part9.md && git commit -q -F $S/close/b11_commit_message.txt
+[617 20:03:26] S=<S>; R=analysis/redteam/revision
+cp $S/facts/b11_audit.json $S/facts/b11_audit_613.json; cp $S/close/b11_audit.out $S/close/b11_audit_613.out
+echo "--- the composer of the message, lines 1 to 75:"; awk 'NR>=1 && NR<=75 {print NR": "$0}' $S/close/b11_message.py | cut -c1-260
+echo "--- the composer: lines that depend on the mode or on the tip:"; grep -n -E "TRIAL|REV\b|tip|HEAD|rev-list|porcelain" $S/close/b11_message.py | awk -F: '$1>75' | cut -c1-260
+[618 20:03:38] S=<S>; R=analysis/redteam/revision
+echo "--- the composer, lines 128 to 140 and 176 to 192:"; awk '(NR>=128 && NR<=140) || (NR>=176 && NR<=192) {print NR": "$0}' $S/close/b11_message.py | cut -c1-330
+echo "--- ctx.py: the names that the composer takes from it:"; grep -n -E "^(REL|BASE|BGNEW|BGBASE|REV|DL|EXPECTED_GATES)\b|^def (gates|n)\(" $S/res/ctx.py | cut -c1-200; awk '/^def gates\(/{f=1} f{print NR": "$0} f && /^    return/{exit}' $S/res/ctx.py | cut -c1-240
+echo "--- the zip script: lines that depend on the mode or on the tip:"; grep -n -E "trial|TRIAL|HEAD|porcelain|rev-list|REV\b|exists\(\)" $S/close/b11_zip.py | cut -c1-300
+echo "--- the results file on the commits after the release commit and on what runs after the closing commit:"; grep -n -o -E "[^.|]{0,200}(closing commit|post-commit|after the last commit)[^.|]{0,200}" $R/RESULTS_brief11.md | cut -c1-520
+[619 20:04:13] S=<S>
+echo "--- the zip script, lines 10 to 62:"; awk 'NR>=10 && NR<=62 {print NR": "$0}' $S/close/b11_zip.py | cut -c1-250
+echo "--- the post-commit script:"; cat -n $S/close/b11_post_commit.sh | cut -c1-260
+echo "--- the composer, lines 142 to 176 (the items and the zip):"; awk 'NR>=142 && NR<=176 {print NR": "$0}' $S/close/b11_message.py | cut -c1-200
+[620 20:05:12] S=<S>
+.venv/bin/python -I -B $S/close/b11_audit.py > $S/close/b11_audit_trial.out 2>&1; echo "status of the audit: $?"; wc -l $S/close/b11_audit_trial.out | awk '{print $1 " lines"}'; diff $S/close/b11_audit_613.out $S/close/b11_audit_trial.out | cut -c1-420 | head -n 70
+.venv/bin/python -I -B - $S <<'PY'
+import json, sys
+from pathlib import Path
+S = Path(sys.argv[1])
+A = json.loads((S / "facts/b11_audit.json").read_text())
+print("--- the keys of the record of the audit:")
+for k, v in A.items():
+    print("   %-22s %s  %s" % (k, type(v).__name__, (str(len(v)) + " items") if isinstance(v, (list, dict)) else repr(v)[:80]))
+PY
+[621 20:07:13] S=<S>
+.venv/bin/python -I -B - $S <<'PY'
+import sys
+from pathlib import Path
+S = Path(sys.argv[1])
+ok = True
+def patch(path, todo):
+    global ok
+    t = path.read_text()
+    counts = [t.count(a) for a, _ in todo]
+    if not all(c == 1 for c in counts):
+        ok = False; print("%s is left as it was: the places were found this many times: %r" % (path.name, counts)); return None
+    for a, b in todo:
+        t = t.replace(a, b)
+    return t
+# ---- the composer of the message: the fault of line 52, and a mode for the addendum
+a53 = r'''    closing = "%s, the records of this brief (%d files under %s/; after the release commit, so in neither archive)" % (post[0][0] if post else "?", len(changed), REV)
+'''
+a57 = r'''A('Commit in the basal-ganglia repository (main, on %s; no remote, no tag): %s, %s, "%s". It was made after the release commit, because its README names that commit.' % (BGBASE, bh, bd, bs))
+'''
+a134 = r'''tip = "and the same again on the tip, after the closing commit"
+'''
+msg = patch(S / "close/b11_message.py", [
+    (r'''trial = "--trial" in sys.argv[6:]
+''', r'''trial = "--trial" in sys.argv[6:]
+addendum = "--addendum" in sys.argv[6:]; rehearsal = "--rehearsal" in sys.argv[6:]
+'''),
+    (r'''all(p.startswith(REV + "/") for p in changed)''', r'''all(p.startswith(str(REV) + "/") for p in changed)'''),
+    (r'''else:
+    ck(len(post) == 1 and git("log", "-1", "--format=%p", "--abbrev=7").strip() == REL''', r'''elif not addendum:
+    ck(len(post) == 1 and git("log", "-1", "--format=%p", "--abbrev=7").strip() == REL'''),
+    (a53, a53 + r'''else:
+    # the addendum: a second commit, of the log alone, stands on the closing commit (in a rehearsal it is not yet made, and the log is changed in the work tree)
+    st_ = git("status", "--porcelain").splitlines()
+    LOGP = str(REV) + "/COMMANDS_brief11.log"
+    hs_ = [h for h, _ in post]
+    c1 = hs_[0] if hs_ else "?"
+    if rehearsal:
+        ck(len(post) == 1 and st_ == [" M " + LOGP], "rehearsal: the tip is not the closing commit with the log changed in the work tree: %r %r" % (hs_, st_))
+        c2, changed2 = "(REHEARSAL: the addendum is not yet committed)", [l[3:] for l in st_]
+        logtext = Path(LOGP).read_text()
+    else:
+        ck(len(post) == 2 and st_ == [], "the tip is not two clean commits on the release commit: %r %r" % (hs_, st_))
+        c2, changed2 = hs_[-1], git("diff", "--name-only", c1, "HEAD").splitlines()
+        logtext = blob("HEAD:" + LOGP).decode()
+    changed = git("diff", "--name-only", REL, c1).splitlines()
+    ck(len(changed) == 5 and all(p.startswith(str(REV) + "/") for p in changed), "the closing commit does not change five files under %s" % REV)
+    ck(changed2 == [LOGP], "the addendum changes more than the log: %r" % (changed2,))
+    closing = "%s, the records of this brief (%d files under %s/; after the release commit, so in neither archive); %s, an addendum to the command log alone, explained two lines below" % (c1, len(changed), REV, c2)
+    heads_ = [(int(m.group(1)), m.start()) for m in re.finditer(r"(?m)^\[(\d+) \d\d:\d\d:\d\d\] ", logtext)]
+    cb_ = re.search(r"(?m)^NOTE \(\d\d:\d\d\) CLOSING BLOCK of the command log of brief 11", logtext)
+    ck(cb_ is not None and (rehearsal or re.search(r"(?m)^NOTE \(\d\d:\d\d\) ADDENDUM to the command log of brief 11", logtext) is not None), "the log does not hold the closing block and the note of the addendum")
+    e_closing = min(k for k, pos in heads_ if pos > cb_.start()) if cb_ else 0
+    e_last = max(k for k, _ in heads_)
+    ADD = ("Why a second commit follows the closing one: after the closing commit (entry %d of the log) the post-commit script ran the gates on it, built the zip, and stopped where it composes this message, on a fault of the "
+           "composer in a branch that only its real run takes (a path joined to a string). Entries %d to %d are the addendum: they correct the composer, prepare and rehearse a second post-commit script, and append a note that "
+           "says what ran after the close; the last of them commits the log alone. The second script ran the gates on the new tip and built the zip again, since the zip holds the log, and this message. The first zip is kept "
+           "in the scratch folder of the session; no other file changed." % (e_closing, e_closing + 1, e_last))
+'''),
+    (a57, a57 + r'''if addendum and not trial: A(ADD)
+'''),
+    (a134, a134 + r'''    if addendum:
+        g1 = ctx.gates(str(S / "b11_gates_tip.txt")); ck(g1 == ctx.EXPECTED_GATES, "the gates on the closing commit do not give the expected counts: %r" % (g1,))
+        tip = "and the same again on the closing commit and, after the addendum, on the tip"
+'''),
+])
+# ---- the zip script: a mode for the addendum
+zp = patch(S / "close/b11_zip.py", [
+    (r'''OUT = Path(sys.argv[1]); trial = sys.argv[2] == "--trial" if len(sys.argv) > 2 else False
+''', r'''OUT = Path(sys.argv[1]); trial = sys.argv[2] == "--trial" if len(sys.argv) > 2 else False
+mode = sys.argv[2] if len(sys.argv) > 2 else ""; addendum = mode in ("--addendum", "--rehearsal"); rehearsal = mode == "--rehearsal"
+'''),
+    (r'''    assert git("log", "-1", "--format=%p", "--abbrev=7", text=True).strip() == REL, "the tip is not the closing commit on top of the release commit"
+    assert git("status", "--porcelain", text=True).strip() == "", "the work tree is not clean"
+''', r'''    st_ = git("status", "--porcelain", text=True).splitlines(); LOGP = REV + "/COMMANDS_brief11.log"
+    par = git("log", "-1", "--format=%p", "--abbrev=7", text=True).strip()
+    gp = git("log", "-1", "--format=%p", "--abbrev=7", "HEAD~1", text=True).strip()
+    ch = git("diff", "--name-only", "HEAD~1", "HEAD", text=True).splitlines()
+    if not addendum:
+        assert par == REL, "the tip is not the closing commit on top of the release commit"
+        assert st_ == [], "the work tree is not clean"
+    elif rehearsal:      # the addendum is not yet committed: the tip is the closing commit, and the log is changed in the work tree
+        assert par == REL and st_ == [" M " + LOGP] and len(ch) == 5, "rehearsal: the tip is not the closing commit with the log changed in the work tree"
+    else:                # the addendum: a commit of the log alone on the closing commit
+        assert gp == REL and st_ == [] and ch == [LOGP], "the tip is not the closing commit and a commit of the log alone on top of the release commit"
+'''),
+])
+# ---- the second post-commit script, made from the first
+sh = patch(S / "close/b11_post_commit.sh", [
+    (r'''# b11_post_commit.sh (scratch; brief 11, Parts 0 to 7). Run once after the closing commit, outside the log helper, so
+# that the commit is the last entry of the log. It changes no tracked file: it shows the commit and the log as
+# committed, shows that nothing is pushed and no tag is made, runs the four gates on the tip and keeps the output as
+# b11_gates_tip.txt, builds the zip for the adviser from the files of the tip (close/b11_zip.py) and the message of at
+# most 35 lines beside it (close/b11_message.py), copies the message into the scratch folder as the text of the reply
+# in chat, reveals the zip and that copy in Finder, and prints the message. It pushes nothing, makes no tag and
+# uploads nothing.
+''', r'''# b11_post_commit2.sh (scratch; brief 11, Parts 0 to 7, the addendum). Run once after the commit of the addendum to
+# the command log, outside the log helper, so that that commit is the last entry of the log. The first post-commit
+# script stopped where it composes the message; this one does on the new tip what that one was to do. It changes no
+# tracked file: it shows the commits and the log as committed, shows that nothing is pushed and no tag is made, runs
+# the four gates on the tip and keeps the output as b11_gates_tip2.txt, builds the zip for the adviser from the files
+# of the tip (close/b11_zip.py) and the message of at most 35 lines (close/b11_message.py), each in its mode for the
+# addendum and both into the scratch folder first; only when both are there it moves the zip of the first run from
+# ~/Downloads into the scratch folder (close/first_send_back/), puts the new zip and the message into ~/Downloads,
+# copies the message into the scratch folder as the text of the reply in chat, reveals the zip and that copy in
+# Finder, and prints the message. It pushes nothing, makes no tag and uploads nothing.
+'''),
+    (r'''close/b11_post_commit.sh 2>&1
+''', r'''close/b11_post_commit2.sh 2>&1
+'''),
+    (r'''M=~/Downloads/revision_brief11_for_adviser.txt
+''', r'''M=~/Downloads/revision_brief11_for_adviser.txt
+W=$S/close/second_send_back
+K=$S/close/first_send_back
+'''),
+    (r'''echo "--- the commit"
+''', r'''echo "--- the commits"
+'''),
+    (r'''--skip=1 --format=%h --abbrev=7)" = "$P" ] || { echo "the tip is not one commit above $P on plosone-revision; nothing done"; exit 1; }''',
+     r'''--skip=2 --format=%h --abbrev=7)" = "$P" ] || { echo "the tip is not two commits above $P on plosone-revision; nothing done"; exit 1; }'''),
+    (r'''git log -2 --format=''', r'''git log -3 --format='''),
+    (r'''echo "files of the closing commit, with the lines added and removed:"; git diff --numstat $P HEAD''', r'''echo "files of the commit of the addendum, with the lines added and removed:"; git diff --numstat HEAD~1 HEAD'''),
+    (r'''sh scripts/run-gates.sh all > $S/b11_gates_tip.txt 2>&1''', r'''sh scripts/run-gates.sh all > $S/b11_gates_tip2.txt 2>&1'''),
+    (r'''$S/b11_gates_tip.txt | sed''', r'''$S/b11_gates_tip2.txt | sed'''),
+])
+if sh is not None:
+    a, b = 'echo "--- the zip"\n', 'cp "$M" $S/b11_final_reply.txt\n'
+    if sh.count(a) == 1 and sh.count(b) == 1 and sh.index(a) < sh.index(b):
+        new = r'''echo "--- the zip and the message, built in the scratch folder first"
+if [ ! -f "$Z" ] || [ -e "$M" ] || [ -e "$W" ] || [ -e "$K" ]; then echo "~/Downloads or the scratch folder is not as the first run left it; nothing written"; exit 1; fi
+mkdir -p "$W" || exit 1
+.venv/bin/python -I -B $S/close/b11_zip.py "$W/revision_brief11_for_adviser.zip" --addendum || { echo "the zip was not built"; exit 1; }
+.venv/bin/python -I -B $S/close/b11_message.py "$W/revision_brief11_for_adviser.txt" "$W/revision_brief11_for_adviser.zip" $A/RESULTS_brief11.md $S/facts/b11_results_facts.json $S/b11_gates_tip2.txt --addendum || { echo "the message was not written"; exit 1; }
+echo "--- the zip of the first run goes into the scratch folder, the new zip and the message into ~/Downloads"
+echo "the zip of the first run: $(wc -c < "$Z" | tr -d ' ') bytes, sha256 $(shasum -a 256 "$Z" | cut -c1-64)"
+mkdir -p "$K" && mv "$Z" "$K/" || { echo "the zip of the first run was not moved"; exit 1; }
+cp "$W/revision_brief11_for_adviser.zip" "$Z" && cp "$W/revision_brief11_for_adviser.txt" "$M" || { echo "the copies were not made"; exit 1; }
+cmp "$W/revision_brief11_for_adviser.zip" "$Z"; echo "the zip in ~/Downloads against the one built: status $?"
+cmp "$W/revision_brief11_for_adviser.txt" "$M"; echo "the message in ~/Downloads against the one written: status $?"
+'''
+        sh = sh[:sh.index(a)] + new + sh[sh.index(b):]
+    else:
+        ok = False; print("the first post-commit script does not have the two lines between which the new steps go")
+if ok and msg is not None and zp is not None and sh is not None:
+    (S / "close/b11_message.py").write_text(msg); (S / "close/b11_zip.py").write_text(zp); (S / "close/b11_post_commit2.sh").write_text(sh)
+    print("written: the composer (6 places), the zip script (2 places), and close/b11_post_commit2.sh, %d lines, made from the first script, which is left as it ran" % len(sh.splitlines()))
+else:
+    print("nothing is written")
+PY
+bash -n $S/close/b11_post_commit2.sh; echo "the second post-commit script read by the shell without running it: status $?"
+diff $S/close/b11_post_commit.sh $S/close/b11_post_commit2.sh | cut -c1-330
+[622 20:07:21] S=<S>; R=analysis/redteam/revision; W=$S/close/rehearsal1
+mkdir -p $W
+.venv/bin/python -I -B $S/close/b11_zip.py $W/revision_brief11_for_adviser.zip --rehearsal > $W/zip.out 2>&1; echo "the zip script, rehearsal: status $?"; head -n 1 $W/zip.out | cut -c1-300; tail -n 2 $W/zip.out | cut -c1-300
+.venv/bin/python -I -B $S/close/b11_message.py $W/message.txt $W/revision_brief11_for_adviser.zip $R/RESULTS_brief11.md $S/facts/b11_results_facts.json $S/b11_gates_tip.txt --addendum --rehearsal; echo "the composer, rehearsal: status $?"
+echo "--- the message of the rehearsal:"; cat $W/message.txt
+[623 20:08:55] S=<S>
+.venv/bin/python -I -B - $S <<'PY'
+import sys
+from pathlib import Path
+S = Path(sys.argv[1])
+p = S / "close/b11_message.py"; t = p.read_text()
+a = r'''The first zip is kept "
+           "in the scratch folder of the session; no other file changed." % (e_closing, e_closing + 1, e_last))'''
+if t.count(a) == 1:
+    p.write_text(t.replace(a, r'''The first zip is kept "
+           "in the scratch folder of the session. In the repository the addendum changes the log alone." % (e_closing, e_closing + 1, e_last))'''))
+    print("the composer changed in one place: the last sentence of the line on the addendum says what it can say")
+else:
+    print("the composer is left as it was: the place was found %d times" % t.count(a))
+PY
+.venv/bin/python -I -B - <<'PY'
+from pathlib import Path
+hits = sorted(Path.home().glob(".claude/projects/*-cellwarpnext-cellwarp/memory"))
+M = hits[0] if len(hits) == 1 else None
+p = M / "revision-command-log-practice.md"; t = p.read_text()
+mark = "text of the entry would have taken it for the update that it was to make.\n"
+i = M / "MEMORY.md"; s = i.read_text()
+old = "and an entry is found by its kept output, not by its text"
+if t.count(mark) == 1 and s.count(old) == 1 and "joined a path to a string" not in t:
+    add = '''    - After the closing commit the post-commit script stopped at its last step: the composer of the message joined
+      a path to a string in a line that only its real run reaches, which no trial had run and which I had not
+      read. It cost an addendum: a note, a log-only commit, a second post-commit script, the zip and the message
+      built again. What prevents it: read the real-only branches of the zip script and of the composer line by
+      line before the closing sequence, and give both a rehearsal mode that runs the real branch on the state
+      before the commit, the expected values its only difference (the addendum versions have one); and let the
+      post-commit script build the zip and the message in the scratch folder first and put them in place only
+      when both are there, so that a stop leaves nothing half done.
+'''
+    p.write_text(t.replace(mark, mark + add))
+    i.write_text(s.replace(old, old + '; the real-only branches of the zip script and of the message composer are rehearsed before the close (a path joined to a string stopped the post-commit script and cost an addendum, brief 11)'))
+    print("memory note: %d lines now; the index line extended" % len(p.read_text().splitlines()))
+else:
+    print("the memory note is left as it was:", t.count(mark), s.count(old))
+PY
+.venv/bin/python -I -B - $S <<'PY'
+import json, sys
+from pathlib import Path
+S = Path(sys.argv[1])
+A = json.loads((S / "facts/b11_audit.json").read_text()); B = json.loads((S / "facts/b11_audit_613.json").read_text())
+print("--- the record of the audit, items that the note of the addendum will read:")
+for k in ("bash_other_list", "bash_marked_error", "notes_in_log", "background"):
+    print(k, "(the last 4):"); [print("   ", repr(x)[:330]) for x in A[k][-4:]]
+print("editor:", A["editor"]); print("by_tool:", A["by_tool"]); print("reads, the last:", repr(A["reads"][-1])[:200])
+print("git_verbs, more than at entry 613:", {k: v - B["git_verbs"].get(k, 0) for k, v in A["git_verbs"].items() if v != B["git_verbs"].get(k, 0)})
+print("keys whose value differs between the two records:", [k for k in A if A[k] != B.get(k)])
+PY
+[624 20:12:32] S=<S>
+cat > $S/close/b11_addendum.py <<'PYEOF'
+"""b11_addendum.py (scratch; brief 11, Parts 0 to 7). Builds the note of the addendum to the command log: what ran after
+the closing commit, the text of the second post-commit script, the lines in which the audit of the transcript differs
+from the one in the closing block, and the message of the commit of the log. It must run in the entry right after an
+audit (close/b11_audit.py). With the argument trial it reads the trial output of the audit and writes
+close/b11_addendum_trial.txt; without it, close/b11_addendum_block.txt, the counter that the append must find
+(close/b11_addendum_expect.txt) and the message (close/b11_addendum_message.txt). Every sentence has a check, the
+checks that fail are collected, and nothing is written if one fails."""
+import hashlib, json, re, subprocess, sys, textwrap, time, zipfile
+from pathlib import Path
+S = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(S / 'res'))
+import ctx
+TRIAL = sys.argv[1:] == ['trial']
+HOME = str(Path.home()); ACCT = Path.home().name
+REV = 'analysis/redteam/revision'; LOGP = REV + '/COMMANDS_brief11.log'
+REL = ctx.REL
+problems = []
+def need(c, t):
+    if not c: problems.append(t)
+def git(*a): return subprocess.run(['git', *a], check=True, capture_output=True, text=True).stdout
+def wrap(p): return '\n'.join(textwrap.wrap(p, width=118, break_long_words=False, break_on_hyphens=False))
+def rng(L):
+    L = sorted(set(L)); o = []; i = 0
+    while i < len(L):
+        j = i
+        while j + 1 < len(L) and L[j + 1] == L[j] + 1: j += 1
+        o.append(str(L[i]) if j == i else ('%d, %d' % (L[i], L[j]) if j == i + 1 else '%d-%d' % (L[i], L[j])))
+        i = j + 1
+    return ', '.join(o)
+def ent(L, cap=False):
+    L = sorted(set(L)); w = ('entry ' if len(L) == 1 else 'entries ') + rng(L)
+    return w[0].upper() + w[1:] if cap else w
+def out(k): return (S / 'out' / ('%d.out' % k)).read_text(errors='replace')
+def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def shell(t):
+    keep = []; end = None
+    for line in t.split('\n'):
+        if end is not None:
+            if line.strip() == end: end = None
+            continue
+        keep.append(line)
+        m = re.search(r"<<-?\s*'?(\w+)'?", line)
+        if m: end = m.group(1)
+    return '\n'.join(keep)
+
+clock = time.strftime('%H:%M')
+n_note = int((S / 'runlog11.count').read_text().strip()); n_audit, n_append, n_commit = n_note - 1, n_note + 1, n_note + 2
+A = json.loads((S / 'facts/b11_audit.json').read_text()); B = json.loads((S / 'facts/b11_audit_613.json').read_text())
+audit_name = 'close/b11_audit_trial.out' if TRIAL else 'close/b11_audit2.out'
+audit_out = (S / audit_name).read_text(); a613 = (S / 'close/b11_audit_613.out').read_text()
+need(A['counter'] == n_audit and ('helper counter now: %d ' % n_audit) in audit_out, 'the audit is not that of the entry before this one')
+
+# ---- the log, by entry
+logtext = Path(LOGP).read_text()
+heads = [(int(m.group(1)), m.group(2), m.start(), m.end()) for m in re.finditer(r'(?m)^\[(\d+) (\d\d:\d\d:\d\d)\] ', logtext)]
+need([h[0] for h in heads] == list(range(1, n_note + 1)), 'the entries of the log are not 1 to the entry of this builder')
+T = {h[0]: logtext[h[3]:(heads[i + 1][2] if i + 1 < len(heads) else len(logtext))] for i, h in enumerate(heads)}
+cb = re.search(r'(?m)^NOTE \(\d\d:\d\d\) CLOSING BLOCK of the command log of brief 11', logtext)
+need(cb is not None and len(re.findall(r'(?m)^NOTE \(\d\d:\d\d\) CLOSING BLOCK of the command log of brief 11', logtext)) == 1, 'the closing block in the log')
+e_closing = min(h[0] for h in heads if h[2] > cb.start())
+need('git add -f ' in T[e_closing] and 'git commit -q -F ' in T[e_closing] and B['counter'] == e_closing - 3, 'the entry of the closing commit, three after the audit of the closing block')
+need(a613.rstrip('\n') in logtext and ('NOTE (%s' % '') in logtext, 'the kept output of the audit of the closing block is not the one that stands in the log')
+need(not re.search(r'(?m)^NOTE \(\d\d:\d\d\) ADDENDUM to the command log', logtext), 'the log already holds a note of an addendum')
+tip = git('log', '-1', '--format=%h', '--abbrev=7').strip(); par = git('log', '-1', '--format=%p', '--abbrev=7').strip()
+st = git('status', '--porcelain').splitlines(); changed = git('diff', '--name-only', REL, 'HEAD').splitlines()
+need(par == REL and st == [' M ' + LOGP] and git('status', '--porcelain', '--branch').splitlines()[0] == '## plosone-revision', ('the tip is not the closing commit on the release commit, with the log alone changed in the work tree', par, st))
+need(len(changed) == 5 and all(p.startswith(REV + '/') for p in changed), 'the five files of the closing commit')
+need(git('for-each-ref', 'refs/tags', '--format=%(refname:short)').split() == ['pcompbiol-submission-2026-06', 'zenodo-v2-2026-08', 'zenodo-v3-2026-08'] and int(git('rev-list', '--count', 'origin/main..' + REL)) == 177, 'the tags of the clone, or the commits ahead of the remote-tracking main')
+
+# ---- the run of the first post-commit script, from the transcript
+sid = (S / 'b11_session.txt').read_text().split()[0]
+tr = sorted(Path.home().glob('.claude/projects/*-cellwarpnext-cellwarp/' + sid + '*.jsonl'))
+need(len(tr) == 1, 'the transcript of the session')
+cmd1 = 'bash %s/close/b11_post_commit.sh 2>&1' % S
+ids, results = [], {}
+for line in (tr[0].open(encoding='utf-8') if tr else []):
+    try: o = json.loads(line)
+    except ValueError: continue
+    c = (o.get('message') or {}).get('content') if isinstance(o, dict) else None
+    if not isinstance(c, list): continue
+    for it in c:
+        if not isinstance(it, dict): continue
+        if it.get('type') == 'tool_use' and it.get('name') == 'Bash' and ((it.get('input') or {}).get('command') or '').strip() == cmd1: ids.append(it.get('id'))
+        if it.get('type') == 'tool_result':
+            x = it.get('content')
+            results.setdefault(it.get('tool_use_id'), x if isinstance(x, str) else '\n'.join(p.get('text', '') for p in (x or []) if isinstance(p, dict)))
+need(len(set(ids)) == 1, ('the call of the first post-commit script in the transcript', len(set(ids))))
+res1 = results.get(ids[0], '') if ids else ''
+mz = re.search(r'revision_brief11_for_adviser\.zip: (\d+) files, (\d+) bytes', res1)
+ml = re.search(r'b11_message\.py", line (\d+), in <module>', res1)
+need(mz is not None and ml is not None and all(x in res1 for x in ('gates exit 0', '232/232 passed | 0 failed | 0 errors', '506 passed', 'VERIFY OK: 30 / 30 pairs match', '### RESULT: all four gates ran and passed ###', '--- the message',
+     "TypeError: unsupported operand type(s) for +: 'PosixPath' and 'str'", 'the message was not written', tip + ' ')) and '--- nothing else changed' not in res1 and '--- the text of the message' not in res1,
+     'the result of the first post-commit script in the transcript')
+Z = Path.home() / 'Downloads/revision_brief11_for_adviser.zip'
+need(Z.is_file() and mz is not None and Z.stat().st_size == int(mz.group(2)) and len(zipfile.ZipFile(Z).namelist()) == int(mz.group(1)), 'the zip of the first run is not the one that its run printed')
+need(not (Path.home() / 'Downloads/revision_brief11_for_adviser.txt').exists() and not (S / 'b11_final_reply.txt').exists(), 'a message beside the zip, or a copy of it for the reply')
+need(not (S / 'close/first_send_back').exists() and not (S / 'close/second_send_back').exists(), 'a folder of the second post-commit script is already there')
+g_tip = ctx.gates(str(S / 'b11_gates_tip.txt')); need(g_tip == ctx.EXPECTED_GATES, ('the gates on the closing commit', g_tip))
+msg_src = (S / 'close/b11_message.py').read_text().split('\n')
+need(ml is not None and 'all(p.startswith(str(REV) + "/") for p in changed)' in msg_src[int(ml.group(1)) - 1] and msg_src[int(ml.group(1)) - 3].startswith('elif not addendum:'), 'the line of the composer that stopped, as corrected')
+others = [x for x in A['bash_other_list'] if x[1] >= e_closing]
+need(len(others) == 3 and all(x[1] == e_closing for x in others) and others[0][2] is True and others[0][3] == 'bash <S>/close/b11_post_commit.sh 2>&1' and not others[1][2] and not others[2][2]
+     and others[1][3].startswith('grep -n -i -E "addendum" harness:/memory/revision-command-log-practice.md') and others[2][3].startswith("sed -n '40,52p;156,176p' harness:/memory/revision-command-log-practice.md")
+     and A['bash_other'] == B['bash_other'] + 3, ('the shell commands outside the helper after the closing commit', others))
+
+# ---- the entries of the addendum, by what they did
+add = list(range(e_closing + 1, n_audit))
+SH = {k: shell(T[k]) for k in add}
+c_keep = [k for k in add if 'b11_audit_613.json' in SH[k] and re.search(r'(?m)^cp ', SH[k])]
+c_audit = [k for k in add if re.search(r'close/b11_audit\.py\s+>', SH[k])]
+c_msg = [k for k in add if 'write_text' in T[k] and ('p = S / "close/b11_message.py"' in T[k] or 'patch(S / "close/b11_message.py"' in T[k])]
+c_zip = [k for k in add if 'patch(S / "close/b11_zip.py"' in T[k]]
+c_sh2 = [k for k in add if 'b11_post_commit2.sh").write_text' in T[k]]
+c_reh = [k for k in add if re.search(r'(?m)^\.venv/bin/python[^\n]*--rehearsal', SH[k])]
+c_mem = [k for k in add if re.search(r'(?m)^memory note: \d+ lines now', out(k))]
+c_gates = [k for k in add if re.search(r'(?m)^sh scripts/run-gates\.sh all > ', SH[k])]
+c_bld = [k for k in add if 'close/b11_addendum.py' in T[k]]
+named = set(c_audit + c_msg + c_zip + c_sh2 + c_reh + c_mem + c_gates + c_bld)
+c_read = [k for k in add if k not in named]
+need(all(not re.search(r'write_text|\.write\(|(?m)^(?:mv|rm|mkdir|tee)\b| >> ', T[k]) and (k in c_keep or not re.search(r'(?m)^cp ', SH[k])) for k in c_read), ('an entry of the addendum that is taken for a look and writes', c_read))
+need(c_keep and set(c_keep) <= set(c_read) and len(c_sh2) == 1 and set(c_sh2) <= set(c_msg) and set(c_zip) <= set(c_msg) and c_reh and c_mem and len(c_gates) == 1 and c_bld and c_audit, 'the kinds of entries of the addendum')
+r = max(c_reh) if c_reh else 0
+mr = re.search(r'(?m)^message: (\d+) lines, ', out(r)) if r else None
+need(r > max(c_msg + c_zip + c_sh2 + [0]) and mr is not None and 'the zip script, rehearsal: status 0' in out(r) and 'the composer, rehearsal: status 0' in out(r) and 'revision_brief11_for_adviser.zip: 26 files' in out(r) and int(mr.group(1)) <= 35,
+     'the last rehearsal does not come after the last change of the composer, the zip script and the second script, or did not pass')
+g_add = ctx.gates(str(S / 'b11_gates_before_addendum.txt')) if (S / 'b11_gates_before_addendum.txt').is_file() else None
+need(g_add == ctx.EXPECTED_GATES and c_gates and '### RESULT: all four gates ran and passed ###' in out(c_gates[0]), ('the gates with the log changed in place', g_add))
+new_err = [x for x in A['bash_marked_error'] if x not in B['bash_marked_error']]
+need(new_err == ['a command outside the helper'], ('calls that the harness marks as failed since the closing audit', new_err))
+post2 = (S / 'close/b11_post_commit2.sh').read_text()
+need(('P=%s\n' % REL) in post2 and post2.rstrip('\n').endswith('cat "$M"') and 'close/b11_zip.py "$W/revision_brief11_for_adviser.zip" --addendum ||' in post2 and 'close/b11_message.py "$W/revision_brief11_for_adviser.txt" ' in post2
+     and 'b11_gates_tip2.txt --addendum ||' in post2 and post2.count('/usr/bin/open -R') == 2 and post2.index('--addendum ||') < post2.index('mv "$Z" "$K/"') < post2.index('cp "$W/revision_brief11_for_adviser.zip" "$Z"')
+     and not re.search(r'\b(push|upload)\b(?! nothing)', re.sub(r'(?m)^#.*$|echo "[^"]*"', '', post2)) and (S / 'close/b11_post_commit.sh').read_text() in logtext.replace('<S>', str(S)), 'the second post-commit script, or the first as it stands in the closing block')
+
+# ---- the transcript since the closing block
+d_tools, d_helper = A['tool_uses'] - B['tool_uses'], A['bash_helper'] - B['bash_helper']
+need(d_helper == n_audit - B['counter'] and d_tools == d_helper + 3 and A['bash'] == B['bash'] + d_tools and A['editor'] == B['editor'] and A['other_tools'] == {} and sorted(A['by_tool']) == ['Bash', 'Read', 'Write']
+     and A['helper_calls_that_ran'] == A['equal_to_their_entry'] == A['bash_helper'] and A['not_equal'] == 0 and A['refused_by_helper'] == 0 and A['starts_in_other'] == 0 and A['bash_without_result'] == 0
+     and A['entries'] == n_audit and len(A['notes_in_log']) == 1 and A['notes_in_log'][0][0] == e_closing - 1 and A['days'] == B['days'] and A['background'] == B['background'] and A['bash_in_background'] == B['bash_in_background'],
+     'the counts of the audit against those of the closing block')
+k_sub = [k for k in A if k.startswith('named: ') and 'submission folder' in k]; k_oth = [k for k in A if k.startswith('named: ') and 'other clone' in k]
+same = ['commands: window applications', 'commands: git verbs that change history or reach a remote', 'commands: installs and network tools', 'hosts', 'host_places'] + k_sub + k_oth + [k.replace('named: ', 'places named: ') for k in k_sub + k_oth]
+need(len(k_sub) == 1 and len(k_oth) == 1 and all(A[k] == B[k] for k in same) and A['commands: window applications'] == 0, ('the searched words stand where they stood', [k for k in same if A.get(k) != B.get(k)]))
+READS = {'archive', 'branch', 'cat-file', 'check-ignore', 'diff', 'for-each-ref', 'grep', 'log', 'ls-files', 'ls-tree', 'merge-base', 'remote', 'rev-list', 'show', 'status'}
+dv = {k: v - B['git_verbs'].get(k, 0) for k, v in A['git_verbs'].items() if v != B['git_verbs'].get(k, 0)}
+extra = sorted(k for k in dv if k not in ('add', 'commit'))
+need(dv.get('add') == 1 and dv.get('commit') == 1 and set(extra) <= READS, ('the words after git that have grown since the closing audit', dv))
+
+# ---- the notes
+P = []
+P.append('NOTE (%s) ADDENDUM to the command log of brief 11, Parts 0 to 7: what ran after the closing commit, and why a second commit follows it. Entries 1 to %d stand above this note: entry %d is a second audit of the '
+         'transcript, entry %d built the note, and entry %d, directly above, appends it. Entry %d, the last, follows the note and commits the log alone. The closing block above is left as it was appended; where it and this '
+         'note differ on what ran after the closing commit, this note is the later word. Nothing is pushed, tagged, uploaded or published, and Parts 8 and 9 still wait for the go of the author.' % (
+             clock, n_append, n_audit, n_note, n_append, n_commit))
+P.append('NOTE (%s) WHAT RAN AFTER THE CLOSING COMMIT. The closing commit is %s (entry %d). After it the post-commit script ran once, outside the helper, as the closing block says (bash <S>/close/b11_post_commit.sh, at %s). It showed '
+         'the commit and the log as committed, showed that nothing is pushed and no tag is made, ran the four gates on the tip (232 of 232 checks, 506 tests passed, 30 of 30 pairs, 3 of 3 pins; the output is kept as '
+         '<S>/b11_gates_tip.txt) and built the zip in ~/Downloads (%s files, %s bytes, sha256 %s). Its next step, the composer of the message (close/b11_message.py), stopped with a TypeError in its line %s: the line joined a '
+         'path to a string, and it stands in the branch that only the run after the closing commit takes, which no trial had run. No message was written, the copy for the reply in chat was not made, and nothing was revealed '
+         'in Finder. So the sentences of the note AFTER THIS BLOCK that say the script builds the message, copies it, reveals it and prints it say what the script was written to do; in its run it came as far as the zip. Two '
+         'more shell commands ran outside the helper after it (%s and %s): a search of the memory note of the harness on the command log for the word addendum, and a print of two passages of that note, on how an addendum was '
+         'made in earlier briefs. No tool of the editor was used.' % (
+             clock, tip, e_closing, others[0][0] if others else '?', mz.group(1) if mz else '?', format(int(mz.group(2)), ',') if mz else '?', sha(Z) if Z.is_file() else '?', ml.group(1) if ml else '?',
+             others[1][0] if len(others) > 1 else '?', others[2][0] if len(others) > 2 else '?'))
+P.append('NOTE (%s) THE ENTRIES OF THE ADDENDUM, %d to %d, through the helper. %s only read: the composer, the zip script, the first post-commit script, the function that reads a run of the gates, the record of the audit and what '
+         'the results file says of the closing commit; %s also kept the record and the output of the audit of entry %d under names of their own. %s tried the audit on the log as it stands after the close, where it takes the '
+         'closing block for a note after entry %d. %s changed the composer: the line that stopped now joins two strings, and the composer has a mode for the addendum, in which the tip is the closing commit and one commit of '
+         'the log alone, with a rehearsal of that mode, in which that commit is not yet made and the log is changed in the work tree; in that mode the message has a line that says why a second commit follows, and its line on '
+         'the gates names both tips. %s gave the zip script the same mode and rehearsal, and wrote close/b11_post_commit2.sh from the first script, which is left as it ran. %s rehearsed the zip script and the composer; in '
+         'the last, entry %d, after the last change of either, the zip script built 26 files and the composer wrote a message of %s lines. %s added to the memory notes of the harness. %s ran the four gates with the log '
+         'changed in place: 232 of 232 checks, 506 tests passed, 30 of 30 pairs, 3 of 3 pins (kept as <S>/b11_gates_before_addendum.txt). %s wrote and tried the builder of this note, close/b11_addendum.py. Entry %d is the '
+         'audit of the transcript, and entry %d, this one, builds the note. The texts of the scripts are in the entries that write and change them; as they stand: close/b11_message.py sha256 %s, close/b11_zip.py %s, '
+         'close/b11_post_commit2.sh %s, close/b11_addendum.py %s (the first 16 digits of each).' % (
+             clock, e_closing + 1, n_note, ent(c_read, True), ent(c_keep), B['counter'], ent(c_audit, True), e_closing - 1, ent(c_msg, True), ent(c_zip + c_sh2, True), ent(c_reh, True), r, mr.group(1) if mr else '?',
+             ent(c_mem, True), ent(c_gates, True), ent(c_bld, True), n_audit, n_note, sha(S / 'close/b11_message.py')[:16], sha(S / 'close/b11_zip.py')[:16], sha(S / 'close/b11_post_commit2.sh')[:16], sha(S / 'close/b11_addendum.py')[:16]))
+P.append('NOTE (%s) THE TRANSCRIPT SINCE THE CLOSING BLOCK, as the audit of entry %d read it. It counts as the audit of entry %d did, whose output stands in the closing block: up to the call before its own. After the pasted brief '
+         'and before the call of this audit the session made %d tool uses, %d more than at entry %d: the %d calls of the helper that are entries %d to %d, each equal word for word to its entry, and the three shell commands '
+         'outside the helper that are named above. Bash %d, Read %d, Write %d; no other tool, and no call of the editor since the closing block. The log has %d entries without a gap and one note after an entry, the closing '
+         'block after entry %d. Since entry %d the harness marks one call as failed, the first post-commit script, and no entry; nothing ran in the background. The words that the audit searches for stand where they stood: '
+         'the folder that the brief says not to open is named in %d places and the other clone in %d, as at entry %d; no window application was started by a command; no host is named in a command since; and of the words '
+         'that follow git at the position of a command only add and commit have grown, by one each, in entry %d, the closing commit%s. The lines in which the output of this audit differs from the output at entry %d stand '
+         'below.' % (clock, n_audit, B['counter'], A['tool_uses'], d_tools, B['counter'], d_helper, B['counter'], n_audit - 1, A['bash'], A['editor']['Read']['calls'], A['editor']['Write']['calls'], A['entries'], e_closing - 1,
+                     B['counter'], A[k_sub[0]] if k_sub else -1, A[k_oth[0]] if k_oth else -1, B['counter'], e_closing, ('; verbs that read have grown besides (%s)' % ', '.join(extra)) if extra else '', B['counter']))
+P.append('NOTE (%s) AFTER THIS NOTE. Entry %d appends the note and does nothing else. Entry %d stages the log (with -f, since *.log is ignored) and commits it alone, with the message that stands as the last line of this note. Then '
+         'one command runs outside the helper, once: bash <S>/close/b11_post_commit2.sh, whose text stands below. It changes no tracked file and makes nothing public. It shows the commits and the log as committed, shows that '
+         'nothing is pushed and no tag is made, and runs the four gates on the new tip (kept as <S>/b11_gates_tip2.txt). It then builds the zip from the files of the tip and the message, each in its mode for the addendum '
+         'and both into the scratch folder (close/second_send_back/); only when both are there it moves the zip of the first run from ~/Downloads into the scratch folder (close/first_send_back/), where it is kept, copies '
+         'the new zip and the message into ~/Downloads, copies the message into the scratch folder as the text of the reply in chat, reveals the zip and that copy in Finder (/usr/bin/open -R), and prints the message. The '
+         'zip is built again because it holds the log. The memory notes of the harness were brought up to date before the audit (%s). RESULTS_brief11.md is not changed: its sentence on the post-commit script, that it runs '
+         'the gates once more on the commit that holds the file, is true of the first run.' % (clock, n_append, n_commit, ent(c_mem)))
+d = subprocess.run(['diff', str(S / 'close/b11_audit_613.out'), str(S / audit_name)], capture_output=True, text=True)
+need(d.returncode == 1 and d.stdout.strip(), 'the diff of the two outputs of the audit')
+MESSAGE = ('Revision brief 11, Parts 0 to 7, an addendum to the command log (COMMANDS_brief11.log alone: after the closing commit %s the post-commit script ran the four gates on it, 232 of 232, 506, 30 of 30, 3 of 3, built the '
+           'zip and stopped where it composes the message for the adviser, on a fault of the composer in a line that only its real run reaches, so that no message was written; entries %d to %d of the log read the scripts, '
+           'correct the composer, give it and the zip script a mode in which a commit of the log alone stands on the closing commit, rehearse both, and append a note that says what ran after the close and holds the text of '
+           'a second post-commit script, which builds the zip and the message again on this commit; RESULTS_brief11.md and the other records are not changed; nothing is pushed, tagged, uploaded or published, and Parts 8 '
+           'and 9 wait for the go of the author; the four gates pass with the change in place: 232 of 232, 506, 30 of 30, 3 of 3)' % (tip, e_closing + 1, n_commit))
+need('\n' not in MESSAGE and HOME not in MESSAGE and ACCT not in MESSAGE and '"' not in MESSAGE and '$' not in MESSAGE and '`' not in MESSAGE, 'the message of the commit')
+block = '\n\n'.join(wrap(p) for p in P)
+note = ('\n' + block + '\n\n=== close/b11_post_commit2.sh\n' + post2.rstrip('\n') + '\n=== end of close/b11_post_commit2.sh\n\n'
+        + wrap('NOTE (%s) THE OUTPUT OF THE AUDIT at entry %d, as the lines in which it differs from the output at entry %d that stands in the closing block (the output of diff; lines of entry %d begin with <, lines of entry %d '
+               'with >):' % (clock, n_audit, B['counter'], B['counter'], n_audit)) + '\n' + d.stdout.rstrip('\n') + '\n\n'
+        + wrap('NOTE (%s) THE MESSAGE OF THE COMMIT OF THE ADDENDUM. This builder composed it and wrote it into <S>/close/b11_addendum_message.txt; entry %d gives that file to the commit. It is one line and stands here as the '
+               'last line of the note:' % (clock, n_commit)) + '\n' + MESSAGE + '\n')
+note = note.replace(str(S), '<S>')
+need(HOME not in note and ACCT not in note, 'home path or account name in the note')
+need(not re.search(r'(?m)^\[\d+ \d\d:\d\d:\d\d\] ', note), 'a line of the note looks like the head of an entry')
+print(block)
+print()
+print('--- note of the addendum%s: %d lines, %d characters; the counter must show %d when it is appended' % (' (a trial)' if TRIAL else '', note.count('\n'), len(note), n_append))
+print('--- lines of the diff of the two outputs of the audit: %d' % len(d.stdout.splitlines()))
+print('--- message of the commit: %s' % MESSAGE)
+if problems:
+    for i, p in enumerate(problems, 1): print('DOES NOT HOLD %d: %s' % (i, p if isinstance(p, str) else repr(p)))
+    print('--- %d check%s of this builder did not hold; nothing is written' % (len(problems), '' if len(problems) == 1 else 's'))
+    sys.exit(1)
+if TRIAL:
+    (S / 'close/b11_addendum_trial.txt').write_text(note, encoding='utf-8')
+else:
+    (S / 'close/b11_addendum_block.txt').write_text(note, encoding='utf-8')
+    (S / 'close/b11_addendum_expect.txt').write_text('%d\n' % n_append, encoding='utf-8')
+    (S / 'close/b11_addendum_message.txt').write_text(MESSAGE + '\n', encoding='utf-8')
+print('--- written: %s' % ('close/b11_addendum_trial.txt' if TRIAL else 'close/b11_addendum_block.txt, close/b11_addendum_expect.txt, close/b11_addendum_message.txt'))
+PYEOF
+.venv/bin/python -I -B -c "import ast, sys; ast.parse(open(sys.argv[1]).read()); print('the builder of the note is read by the interpreter without running it: no error of syntax')" $S/close/b11_addendum.py
+wc -l $S/close/b11_addendum.py | awk '{print $1 " lines"}'
+[625 20:12:38] S=<S>; R=analysis/redteam/revision; W=$S/close/rehearsal2
+mkdir -p $W
+.venv/bin/python -I -B $S/close/b11_zip.py $W/revision_brief11_for_adviser.zip --rehearsal > $W/zip.out 2>&1; echo "the zip script, rehearsal: status $?"; head -n 1 $W/zip.out | cut -c1-300
+.venv/bin/python -I -B $S/close/b11_message.py $W/message.txt $W/revision_brief11_for_adviser.zip $R/RESULTS_brief11.md $S/facts/b11_results_facts.json $S/b11_gates_tip.txt --addendum --rehearsal; echo "the composer, rehearsal: status $?"
+diff $S/close/rehearsal1/message.txt $W/message.txt | cut -c1-900
+sh scripts/run-gates.sh all > $S/b11_gates_before_addendum.txt 2>&1; echo "the four gates: status $?"
+grep -E "[0-9]+/[0-9]+ passed|passed in|VERIFY|: OK$|RESULT" $S/b11_gates_before_addendum.txt | sed -e "s#$HOME#~#g" -e 's/ in [0-9.]*s.*$//'
+[626 20:12:47] S=<S>
+.venv/bin/python -I -B $S/close/b11_audit.py > $S/close/b11_audit_trial.out 2>&1; echo "status of the audit: $?"; wc -l $S/close/b11_audit_trial.out | awk '{print $1 " lines"}'; diff $S/close/b11_audit_613.out $S/close/b11_audit_trial.out | cut -c1-200 | head -n 60
+[627 20:13:16] S=<S>
+.venv/bin/python -I -B $S/close/b11_addendum.py trial > $S/close/addendum_trial1.txt 2>&1; echo "status of the builder of the note (a trial): $?"; cat $S/close/addendum_trial1.txt | cut -c1-1700
+[628 20:14:07] S=<S>
+.venv/bin/python -I -B - $S <<'PY'
+import sys
+from pathlib import Path
+S = Path(sys.argv[1])
+p = S / "close/b11_addendum.py"; t = p.read_text()
+a_from, a_to = "READS = {'archive'", "('the words after git that have grown since the closing audit', dv))\n"
+todo = [
+    (r"""re.search(r'write_text|\.write\(|(?m)^(?:mv|rm|mkdir|tee)\b| >> ', T[k])""", r"""re.search(r'(?m)write_text|\.write\(|^(?:mv|rm|mkdir|tee)\b| >> ', T[k])"""),
+    (r"""no host is named in a command since; and of the words '""", r"""no host is named in a command since; and in the entries since then git '"""),
+    (r"""'that follow git at the position of a command only add and commit have grown, by one each, in entry %d, the closing commit%s. The lines""",
+     r"""'stands at the position of a command in entry %d alone, the closing commit, with add and commit, while the scripts of the addendum give git only verbs that read (%s). The lines"""),
+    (r"""('; verbs that read have grown besides (%s)' % ', '.join(extra)) if extra else ''""", r"""', '.join(sorted(set(py_verbs) | set(sh_verbs)))"""),
+]
+counts = [t.count(a) for a, _ in todo] + [t.count(a_from), t.count(a_to)]
+if all(c == 1 for c in counts) and t.index(a_from) < t.index(a_to):
+    for a, b in todo:
+        t = t.replace(a, b)
+    i, j = t.index(a_from), t.index(a_to) + len(a_to)
+    t = t[:i] + r"""READS = {'diff', 'for-each-ref', 'log', 'ls-tree', 'remote', 'rev-list', 'show', 'status'}
+TS = dict(T); TS[e_closing - 1] = T[e_closing - 1][:max(0, cb.start() - heads[e_closing - 2][3])]      # the entry of the append, without the block that follows it in the log
+GITCMD = re.compile(r'(?m)(?:^|[;&|(]\s*|\$\(\s*)git\s+(?:--no-optional-locks\s+)?(?:-C\s+\S+\s+)?([a-z][a-z-]*)')
+at_cmd = [(k, v) for k in range(B['counter'], n_audit) for v in GITCMD.findall(shell(TS[k]))]
+need(at_cmd == [(e_closing, 'add'), (e_closing, 'commit')], ('git at the position of a command in the entries since the closing audit', at_cmd))
+py_verbs = sorted(set(v for nm in ('close/b11_message.py', 'close/b11_zip.py', 'close/b11_addendum.py') for v in re.findall(r'''\b(?:git|bg)\(\s*["']([a-z-]+)["']''', (S / nm).read_text())))
+sh_verbs = sorted(set(GITCMD.findall(re.sub(r'(?m)^#.*$', '', post2))))
+need(set(py_verbs) <= READS and set(sh_verbs) <= READS and py_verbs and sh_verbs, ('the verbs that the scripts of the addendum give git', py_verbs, sh_verbs))
+""" + t[j:]
+    p.write_text(t); print("the builder of the note changed in five places: a pattern that the interpreter refused, and the rule on git since the closing audit, which now reads the entries themselves")
+else:
+    print("the builder of the note is left as it was: the places were found this many times:", counts)
+PY
+.venv/bin/python -I -B -c "import ast, sys; ast.parse(open(sys.argv[1]).read()); print('read by the interpreter without running it: no error of syntax')" $S/close/b11_addendum.py
+[629 20:14:10] S=<S>
+.venv/bin/python -I -B $S/close/b11_audit.py > $S/close/b11_audit_trial.out 2>&1; echo "status of the audit: $?"; wc -l $S/close/b11_audit_trial.out | awk '{print $1 " lines"}'; sed -n '4,12p' $S/close/b11_audit_trial.out | cut -c1-200
+[630 20:14:14] S=<S>
+.venv/bin/python -I -B $S/close/b11_addendum.py trial > $S/close/addendum_trial2.txt 2>&1; echo "status of the builder of the note (a trial): $?"; cat $S/close/addendum_trial2.txt | cut -c1-1700
+[631 20:15:54] S=<S>
+.venv/bin/python -I -B - $S <<'PY'
+import sys
+from pathlib import Path
+S = Path(sys.argv[1])
+p = S / "close/b11_addendum.py"; t = p.read_text()
+cuts = [
+    ("c_msg = [k for k in add if 'write_text' in T[k]", """'b11_post_commit2.sh").write_text' in T[k]]\n""",
+     r"""c_msg = [k for k in add if re.search(r'(?m)^(?:written: the composer \(|the composer changed in )', out(k))]          # by what the entry printed, not by its text
+c_zip = [k for k in add if re.search(r'(?m)^written: the composer \(\d+ places\), the zip script \(\d+ places\), and close/b11_post_commit2\.sh', out(k))]
+c_sh2 = list(c_zip)
+"""),
+    ("need(ml is not None and 'all(p.startswith(str(REV)", "'the line of the composer that stopped, as corrected')\n",
+     r"""fixed = [i for i, l in enumerate(msg_src) if 'ck(changed and all(p.startswith(str(REV) + "/") for p in changed)' in l]
+need(ml is not None and len(fixed) == 1 and msg_src[fixed[0] - 3].startswith('elif not addendum:') and not any('startswith(REV + "/")' in l for l in msg_src), 'the line of the composer that stopped, as corrected')
+"""),
+]
+todo = [
+    (r"""entry %d is a second audit of the '""", r"""entry %d is the audit of the '"""),
+    (r"""'transcript, entry %d built the note,""", r"""'transcript on which it rests, entry %d built the note,"""),
+    (r"""the function that reads a run of the gates, the record of the audit and what '""", r"""the function that reads a run of the gates, and what '"""),
+    (r"""no host is named in a command since; and in the entries since then git '""", r"""no command since then names a host; and in these entries git '"""),
+    (r"""this one, builds the note. The texts of the scripts""", r"""this one, builds the note.%s The texts of the scripts"""),
+    (r"""n_audit, n_note, sha(S / 'close/b11_message.py')[:16]""", r"""n_audit, n_note, fail_text, sha(S / 'close/b11_message.py')[:16]"""),
+    (r"""post2 = (S / 'close/b11_post_commit2.sh').read_text()
+""", r"""FAILRE = re.compile(r'(?m)^Traceback|^\w*(?:Error|Exception)(?::|$)|^NOT WRITTEN|^DOES NOT HOLD \d+: ')
+failed = [k for k in add if FAILRE.search(out(k))]
+FAILED = {
+    627: 'the first trial of the builder of this note stopped on a pattern that the interpreter refuses, a flag that stood in the middle of it',
+    630: 'the second trial built the note and reported two checks that did not hold, both faults of the builder: it looked for the corrected line of the composer one line too high, and it took the entry that writes the '
+         'builder, whose text holds the words that its rules searched for, for a change of the composer, of the zip script and of the second script; those rules now read what an entry printed',
+}
+need(sorted(FAILED) == failed and 're.error: global flags not at the start of the expression' in out(627) and 'DOES NOT HOLD 1: the line of the composer that stopped, as corrected' in out(630)
+     and 'DOES NOT HOLD 2: the kinds of entries of the addendum' in out(630) and '--- 2 checks of this builder did not hold' in out(630), ('the entries of the addendum with a mark of a failed step, against the table of the builder', failed))
+trials = [k for k in add if re.search(r'(?m)^\.venv/bin/python[^\n]*close/b11_addendum\.py trial', SH[k])]
+last_ok = [k for k in trials if 'status of the builder of the note (a trial): 0' in out(k)]
+need(TRIAL or (last_ok and max(last_ok) == max(trials) and max(last_ok) > max(c_msg + c_zip + [k for k in c_bld if k not in trials])), 'the last trial of the builder does not hold every check, or does not come after the last change of a script')
+fail_text = ' Steps that failed in these entries: %s. Each was corrected, and %s.' % ('; '.join('entry %d, %s' % (k, FAILED.get(k, '?')) for k in failed),
+            ('the trial of entry %d holds every check' % max(last_ok)) if last_ok and not TRIAL else 'the trial that prints this is to hold every check')
+post2 = (S / 'close/b11_post_commit2.sh').read_text()
+"""),
+]
+counts = [t.count(a) for a, _ in todo] + [t.count(a) for a, _, _ in cuts] + [t.count(b) for _, b, _ in cuts]
+if all(c == 1 for c in counts) and all(t.index(a) < t.index(b) for a, b, _ in cuts):
+    for a, b, new in cuts:
+        i, j = t.index(a), t.index(b) + len(b)
+        t = t[:i] + new + t[j:]
+    for a, b in todo:
+        t = t.replace(a, b)
+    p.write_text(t); print("the builder of the note changed in nine places: three rules read what an entry printed, the line of the composer is searched for, the steps that failed are named, and four wordings")
+else:
+    print("the builder of the note is left as it was: the places were found this many times:", counts)
+PY
+.venv/bin/python -I -B -c "import ast, sys; ast.parse(open(sys.argv[1]).read()); print('read by the interpreter without running it: no error of syntax')" $S/close/b11_addendum.py
+.venv/bin/python -I -B - <<'PY'
+from pathlib import Path
+hits = sorted(Path.home().glob(".claude/projects/*-cellwarpnext-cellwarp/memory"))
+M = hits[0] if len(hits) == 1 else None
+p = M / "revision-command-log-practice.md"; t = p.read_text()
+mark = "when both are there, so that a stop leaves nothing half done.\n"
+if t.count(mark) == 1 and "the entry that writes the builder" not in t:
+    add = '''    - In the builder of the addendum note I wrote the same fault again, an hour after noting it: rules on the text
+      of entries, which match the entry that writes the builder (its source holds the searched words). In a new
+      builder every rule that finds an entry reads the kept output of the entry from the first draft on; and a
+      pattern is tried once before it goes into a script (Python refuses a flag such as (?m) inside a pattern).
+'''
+    p.write_text(t.replace(mark, mark + add))
+    print("memory note: %d lines now" % len(p.read_text().splitlines()))
+else:
+    print("the memory note is left as it was:", t.count(mark))
+PY
+[632 20:16:00] S=<S>
+.venv/bin/python -I -B $S/close/b11_audit.py > $S/close/b11_audit_trial.out 2>&1; echo "status of the audit: $?"; wc -l $S/close/b11_audit_trial.out | awk '{print $1 " lines"}'; sed -n '5,12p' $S/close/b11_audit_trial.out | cut -c1-200
+[633 20:16:06] S=<S>
+.venv/bin/python -I -B $S/close/b11_addendum.py trial > $S/close/addendum_trial3.txt 2>&1; echo "status of the builder of the note (a trial): $?"; grep -n -E "^DOES NOT HOLD|^Traceback|Error" $S/close/addendum_trial3.txt | cut -c1-600
+diff $S/close/addendum_trial2.txt $S/close/addendum_trial3.txt | grep -v -E "^---$" | cut -c1-1300
+echo "--- the note as written, from the text of the second script on (heads of its parts and the end):"; grep -n -E "^=== |^NOTE \(" $S/close/b11_addendum_trial.txt | cut -c1-150; echo "..."; awk '/^NOTE .* THE OUTPUT OF THE AUDIT/{f=1} f' $S/close/b11_addendum_trial.txt | cut -c1-230
+[634 20:17:12] S=<S>
+.venv/bin/python -I -B - $S <<'PY'
+import sys
+from pathlib import Path
+S = Path(sys.argv[1])
+p = S / "close/b11_addendum.py"; t = p.read_text()
+a1 = r"""need(set(py_verbs) <= READS and set(sh_verbs) <= READS and py_verbs and sh_verbs, ('the verbs that the scripts of the addendum give git', py_verbs, sh_verbs))
+"""
+todo = [
+    (a1, a1 + r"""# the audit counts a word after the name of the tool wherever it stands in the text of a command, the texts of scripts included
+WORD = re.compile(r'\bgit\s+([a-z][a-z-]*)')
+words_at = {k: WORD.findall(TS[k]) for k in range(B['counter'], n_audit)}
+dv = {k: v - B['git_verbs'].get(k, 0) for k, v in A['git_verbs'].items() if v != B['git_verbs'].get(k, 0)}
+e_add = sorted(k for k, w in words_at.items() if 'add' in w); e_com = sorted(k for k, w in words_at.items() if 'commit' in w)
+new_words = [x for x in A['git_words_not_known'] if x not in B['git_words_not_known']]
+e_words = sorted(set(int(x[0].split()[1]) for x in new_words if x[0].startswith('entry ')))
+grown_reads = sorted(k for k in dv if k in READS)
+need(dv.get('add') == sum(w.count('add') for w in words_at.values()) and dv.get('commit') == sum(w.count('commit') for w in words_at.values()) and dv.get('add') == dv.get('commit') and e_add == e_com and e_add[:1] == [e_closing]
+     and len(e_add) > 1 and all(k in c_bld for k in e_add[1:]) and all(x[2] is True and x[0].startswith('entry ') for x in new_words) and set(dv) - {'add', 'commit'} - READS <= set(x[1] for x in new_words),
+     ('the counts of the audit for the words after the name of the tool', dv, e_add, e_com, e_words))
+audit_words = (' The audit itself counts a word after git wherever it stands in the text of a command, the texts of scripts included: there add and commit have grown by %d each, for entry %d and for the text of the builder of '
+               'this note (%s), which names the two in a check%s; and its list of such words that are no verbs has %d new lines, all inside texts of scripts and sentences, in %s.' % (
+                   dv.get('add', 0), e_closing, ent(e_add[1:]), ('; verbs that read have grown with the texts of the scripts (%s)' % ', '.join(grown_reads)) if grown_reads else '', len(new_words), ent(e_words)))
+"""),
+    (r"""give git only verbs that read (%s). The lines in which""", r"""give git only verbs that read (%s).%s The lines in which"""),
+    (r"""', '.join(sorted(set(py_verbs) | set(sh_verbs))), B['counter']))""", r"""', '.join(sorted(set(py_verbs) | set(sh_verbs))), audit_words, B['counter']))"""),
+]
+counts = [t.count(a) for a, _ in todo]
+if all(c == 1 for c in counts):
+    for a, b in todo:
+        t = t.replace(a, b)
+    p.write_text(t); print("the builder of the note changed in three places: one sentence more, on how the audit counts the words after the name of the tool")
+else:
+    print("the builder of the note is left as it was: the places were found this many times:", counts)
+PY
+.venv/bin/python -I -B -c "import ast, sys; ast.parse(open(sys.argv[1]).read()); print('read by the interpreter without running it: no error of syntax')" $S/close/b11_addendum.py
+[635 20:17:15] S=<S>
+.venv/bin/python -I -B $S/close/b11_audit.py > $S/close/b11_audit_trial.out 2>&1; echo "status of the audit: $?"; wc -l $S/close/b11_audit_trial.out | awk '{print $1 " lines"}'; sed -n '5,8p' $S/close/b11_audit_trial.out | cut -c1-200
+[636 20:17:20] S=<S>
+.venv/bin/python -I -B $S/close/b11_addendum.py trial > $S/close/addendum_trial4.txt 2>&1; echo "status of the builder of the note (a trial): $?"; grep -n -E "^DOES NOT HOLD|^Traceback|Error" $S/close/addendum_trial4.txt | cut -c1-900
+diff $S/close/addendum_trial3.txt $S/close/addendum_trial4.txt | grep -v -E "^---$|^[<>] NOTE \([0-9:]+\) (WHAT RAN AFTER)" | cut -c1-420
+[637 20:17:32] S=<S>
+.venv/bin/python -I -B $S/close/b11_audit.py > $S/close/b11_audit2.out 2>&1; echo "status of the audit: $?"; wc -l $S/close/b11_audit2.out | awk '{print $1 " lines"}'; diff $S/close/b11_audit_trial.out $S/close/b11_audit2.out | cut -c1-260 | head -n 40
+[638 20:17:38] S=<S>
+.venv/bin/python -I -B $S/close/b11_addendum.py > $S/close/addendum_real.txt 2>&1; echo "status of the builder of the note: $?"; grep -n -E "^DOES NOT HOLD|^Traceback|Error" $S/close/addendum_real.txt | cut -c1-900
+diff $S/close/addendum_trial4.txt $S/close/addendum_real.txt | grep -v -E "^---$|^[<>] NOTE \([0-9:]+\) (WHAT RAN AFTER)" | cut -c1-330
+echo "--- the end of the note:"; tail -n 5 $S/close/b11_addendum_block.txt | cut -c1-200
+echo "--- the counter that the note expects at its append: $(cat $S/close/b11_addendum_expect.txt); the message of the commit: $(wc -c < $S/close/b11_addendum_message.txt) bytes, $(wc -l < $S/close/b11_addendum_message.txt) line; the last line of the note equal to it: $(tail -n 1 $S/close/b11_addendum_block.txt | cmp -s - $S/close/b11_addendum_message.txt && echo yes || echo NO)"
+[639 20:17:43] S=<S>
+test "$(cat $S/runlog11.count)" = "$(cat $S/close/b11_addendum_expect.txt)" && cat $S/close/b11_addendum_block.txt >> analysis/redteam/revision/COMMANDS_brief11.log
+
+NOTE (20:17) ADDENDUM to the command log of brief 11, Parts 0 to 7: what ran after the closing commit, and why a
+second commit follows it. Entries 1 to 639 stand above this note: entry 637 is the audit of the transcript on which it
+rests, entry 638 built the note, and entry 639, directly above, appends it. Entry 640, the last, follows the note and
+commits the log alone. The closing block above is left as it was appended; where it and this note differ on what ran
+after the closing commit, this note is the later word. Nothing is pushed, tagged, uploaded or published, and Parts 8
+and 9 still wait for the go of the author.
+
+NOTE (20:17) WHAT RAN AFTER THE CLOSING COMMIT. The closing commit is 567fab7 (entry 616). After it the post-commit
+script ran once, outside the helper, as the closing block says (bash <S>/close/b11_post_commit.sh, at 19:59:49). It
+showed the commit and the log as committed, showed that nothing is pushed and no tag is made, ran the four gates on
+the tip (232 of 232 checks, 506 tests passed, 30 of 30 pairs, 3 of 3 pins; the output is kept as
+<S>/b11_gates_tip.txt) and built the zip in ~/Downloads (26 files, 627,232 bytes, sha256
+60d4cf140c69a682f42ae3f616e284cc752c7dc997a7be9e6731a759ec5b91af). Its next step, the composer of the message
+(close/b11_message.py), stopped with a TypeError in its line 52: the line joined a path to a string, and it stands in
+the branch that only the run after the closing commit takes, which no trial had run. No message was written, the copy
+for the reply in chat was not made, and nothing was revealed in Finder. So the sentences of the note AFTER THIS BLOCK
+that say the script builds the message, copies it, reveals it and prints it say what the script was written to do; in
+its run it came as far as the zip. Two more shell commands ran outside the helper after it (20:02:24 and 20:02:26): a
+search of the memory note of the harness on the command log for the word addendum, and a print of two passages of that
+note, on how an addendum was made in earlier briefs. No tool of the editor was used.
+
+NOTE (20:17) THE ENTRIES OF THE ADDENDUM, 617 to 638, through the helper. Entries 617-619 only read: the composer, the
+zip script, the first post-commit script, the function that reads a run of the gates, and what the results file says
+of the closing commit; entry 617 also kept the record and the output of the audit of entry 613 under names of their
+own. Entries 620, 626, 629, 632, 635 tried the audit on the log as it stands after the close, where it takes the
+closing block for a note after entry 615. Entries 621, 623 changed the composer: the line that stopped now joins two
+strings, and the composer has a mode for the addendum, in which the tip is the closing commit and one commit of the
+log alone, with a rehearsal of that mode, in which that commit is not yet made and the log is changed in the work
+tree; in that mode the message has a line that says why a second commit follows, and its line on the gates names both
+tips. Entry 621 gave the zip script the same mode and rehearsal, and wrote close/b11_post_commit2.sh from the first
+script, which is left as it ran. Entries 622, 625 rehearsed the zip script and the composer; in the last, entry 625,
+after the last change of either, the zip script built 26 files and the composer wrote a message of 34 lines. Entries
+623, 631 added to the memory notes of the harness. Entry 625 ran the four gates with the log changed in place: 232 of
+232 checks, 506 tests passed, 30 of 30 pairs, 3 of 3 pins (kept as <S>/b11_gates_before_addendum.txt). Entries 624,
+627, 628, 630, 631, 633, 634, 636 wrote and tried the builder of this note, close/b11_addendum.py. Entry 637 is the
+audit of the transcript, and entry 638, this one, builds the note. Steps that failed in these entries: entry 627, the
+first trial of the builder of this note stopped on a pattern that the interpreter refuses, a flag that stood in the
+middle of it; entry 630, the second trial built the note and reported two checks that did not hold, both faults of the
+builder: it looked for the corrected line of the composer one line too high, and it took the entry that writes the
+builder, whose text holds the words that its rules searched for, for a change of the composer, of the zip script and
+of the second script; those rules now read what an entry printed. Each was corrected, and the trial of entry 636 holds
+every check. The texts of the scripts are in the entries that write and change them; as they stand:
+close/b11_message.py sha256 f5495e27b561e5fa, close/b11_zip.py 00dc029fb8d735ba, close/b11_post_commit2.sh
+c58b1d1655c6b377, close/b11_addendum.py f9b47d84d1cbbc81 (the first 16 digits of each).
+
+NOTE (20:17) THE TRANSCRIPT SINCE THE CLOSING BLOCK, as the audit of entry 637 read it. It counts as the audit of
+entry 613 did, whose output stands in the closing block: up to the call before its own. After the pasted brief and
+before the call of this audit the session made 712 tool uses, 27 more than at entry 613: the 24 calls of the helper
+that are entries 613 to 636, each equal word for word to its entry, and the three shell commands outside the helper
+that are named above. Bash 647, Read 64, Write 1; no other tool, and no call of the editor since the closing block.
+The log has 637 entries without a gap and one note after an entry, the closing block after entry 615. Since entry 613
+the harness marks one call as failed, the first post-commit script, and no entry; nothing ran in the background. The
+words that the audit searches for stand where they stood: the folder that the brief says not to open is named in 3
+places and the other clone in 6, as at entry 613; no window application was started by a command; no command since
+then names a host; and in these entries git stands at the position of a command in entry 616 alone, the closing
+commit, with add and commit, while the scripts of the addendum give git only verbs that read (diff, for-each-ref, log,
+ls-tree, remote, rev-list, show, status). The audit itself counts a word after git wherever it stands in the text of a
+command, the texts of scripts included: there add and commit have grown by 2 each, for entry 616 and for the text of
+the builder of this note (entry 624), which names the two in a check; verbs that read have grown with the texts of the
+scripts (diff, log); and its list of such words that are no verbs has 11 new lines, all inside texts of scripts and
+sentences, in entries 624, 628, 634. The lines in which the output of this audit differs from the output at entry 613
+stand below.
+
+NOTE (20:17) AFTER THIS NOTE. Entry 639 appends the note and does nothing else. Entry 640 stages the log (with -f,
+since *.log is ignored) and commits it alone, with the message that stands as the last line of this note. Then one
+command runs outside the helper, once: bash <S>/close/b11_post_commit2.sh, whose text stands below. It changes no
+tracked file and makes nothing public. It shows the commits and the log as committed, shows that nothing is pushed and
+no tag is made, and runs the four gates on the new tip (kept as <S>/b11_gates_tip2.txt). It then builds the zip from
+the files of the tip and the message, each in its mode for the addendum and both into the scratch folder
+(close/second_send_back/); only when both are there it moves the zip of the first run from ~/Downloads into the
+scratch folder (close/first_send_back/), where it is kept, copies the new zip and the message into ~/Downloads, copies
+the message into the scratch folder as the text of the reply in chat, reveals the zip and that copy in Finder
+(/usr/bin/open -R), and prints the message. The zip is built again because it holds the log. The memory notes of the
+harness were brought up to date before the audit (entries 623, 631). RESULTS_brief11.md is not changed: its sentence
+on the post-commit script, that it runs the gates once more on the commit that holds the file, is true of the first
+run.
+
+=== close/b11_post_commit2.sh
+#!/bin/bash
+# b11_post_commit2.sh (scratch; brief 11, Parts 0 to 7, the addendum). Run once after the commit of the addendum to
+# the command log, outside the log helper, so that that commit is the last entry of the log. The first post-commit
+# script stopped where it composes the message; this one does on the new tip what that one was to do. It changes no
+# tracked file: it shows the commits and the log as committed, shows that nothing is pushed and no tag is made, runs
+# the four gates on the tip and keeps the output as b11_gates_tip2.txt, builds the zip for the adviser from the files
+# of the tip (close/b11_zip.py) and the message of at most 35 lines (close/b11_message.py), each in its mode for the
+# addendum and both into the scratch folder first; only when both are there it moves the zip of the first run from
+# ~/Downloads into the scratch folder (close/first_send_back/), puts the new zip and the message into ~/Downloads,
+# copies the message into the scratch folder as the text of the reply in chat, reveals the zip and that copy in
+# Finder, and prints the message. It pushes nothing, makes no tag and uploads nothing.
+# Started as: bash <S>/close/b11_post_commit2.sh 2>&1
+set -u
+S=<S>
+cd ~/cellwarpnext/cellwarp || exit 1
+A=analysis/redteam/revision
+L=$A/COMMANDS_brief11.log
+BG=~/cellwarp_plans/cellwarp-basal-ganglia
+Z=~/Downloads/revision_brief11_for_adviser.zip
+M=~/Downloads/revision_brief11_for_adviser.txt
+W=$S/close/second_send_back
+K=$S/close/first_send_back
+P=0ed4547
+date '+%Y-%m-%d %H:%M:%S'
+echo "--- the commits"
+[ "$(git status --porcelain --branch | head -1)" = "## plosone-revision" ] && [ "$(git log -1 --skip=2 --format=%h --abbrev=7)" = "$P" ] || { echo "the tip is not two commits above $P on plosone-revision; nothing done"; exit 1; }
+git log -3 --format='%h %ad %s' --date=iso | cut -c1-150
+echo "files of the commit of the addendum, with the lines added and removed:"; git diff --numstat HEAD~1 HEAD
+git status --porcelain; echo "(end of status)"
+echo "--- the log at the tip"
+git diff --quiet HEAD -- $L; echo "the log of the working tree against the log of the tip: status $? (0: the same)"
+echo "$(wc -l < $L | tr -d ' ') lines, $(wc -c < $L | tr -d ' ') bytes; lines with the account name: $(grep -c "$(basename "$HOME")" $L); lines with the home path: $(grep -c "$HOME" $L)"
+grep -n "^NOTE (" $L | cut -c1-110
+grep -n '^\[[0-9]* [0-9:]*\] ' $L | tail -1 | cut -c1-160
+echo "--- nothing pushed, no tag made"
+echo "tags of the clone: $(git for-each-ref refs/tags --format='%(refname:short)' | tr '\n' ' ')"
+echo "remote-tracking branches: $(git for-each-ref refs/remotes --format='%(refname:short) %(objectname:short)' | tr '\n' ';')"
+echo "commits of the tip that the remote-tracking main does not have: $(git rev-list --count origin/main..HEAD)"
+echo "basal-ganglia repository: $(git --no-optional-locks -C $BG log -1 --format=%h --abbrev=7), $(git --no-optional-locks -C $BG status --porcelain --branch | tr '\n' ';') tags: [$(git --no-optional-locks -C $BG for-each-ref refs/tags --format='%(refname:short)' | tr '\n' ' ')] remotes: [$(git --no-optional-locks -C $BG remote | tr '\n' ' ')]"
+echo "--- the four gates on the tip"
+sh scripts/run-gates.sh all > $S/b11_gates_tip2.txt 2>&1; echo "gates exit $?"
+grep -E "[0-9]+/[0-9]+ passed|passed in|VERIFY|: OK$|RESULT" $S/b11_gates_tip2.txt | sed -e "s#$HOME#~#g" -e 's/ in [0-9.]*s.*$//'
+git status --porcelain; echo "(end of status after the gates)"
+echo "--- the zip and the message, built in the scratch folder first"
+if [ ! -f "$Z" ] || [ -e "$M" ] || [ -e "$W" ] || [ -e "$K" ]; then echo "~/Downloads or the scratch folder is not as the first run left it; nothing written"; exit 1; fi
+mkdir -p "$W" || exit 1
+.venv/bin/python -I -B $S/close/b11_zip.py "$W/revision_brief11_for_adviser.zip" --addendum || { echo "the zip was not built"; exit 1; }
+.venv/bin/python -I -B $S/close/b11_message.py "$W/revision_brief11_for_adviser.txt" "$W/revision_brief11_for_adviser.zip" $A/RESULTS_brief11.md $S/facts/b11_results_facts.json $S/b11_gates_tip2.txt --addendum || { echo "the message was not written"; exit 1; }
+echo "--- the zip of the first run goes into the scratch folder, the new zip and the message into ~/Downloads"
+echo "the zip of the first run: $(wc -c < "$Z" | tr -d ' ') bytes, sha256 $(shasum -a 256 "$Z" | cut -c1-64)"
+mkdir -p "$K" && mv "$Z" "$K/" || { echo "the zip of the first run was not moved"; exit 1; }
+cp "$W/revision_brief11_for_adviser.zip" "$Z" && cp "$W/revision_brief11_for_adviser.txt" "$M" || { echo "the copies were not made"; exit 1; }
+cmp "$W/revision_brief11_for_adviser.zip" "$Z"; echo "the zip in ~/Downloads against the one built: status $?"
+cmp "$W/revision_brief11_for_adviser.txt" "$M"; echo "the message in ~/Downloads against the one written: status $?"
+cp "$M" $S/b11_final_reply.txt
+ls -l ~/Downloads | grep "revision_brief11_for_adviser" | awk '{print "  " $5, $6, $7, $8, $9}'
+echo "--- nothing else changed"
+git status --porcelain; echo "(end of status)"
+git log -1 --format=%h --abbrev=7
+/usr/bin/open -R "$Z"; /usr/bin/open -R $S/b11_final_reply.txt
+echo "--- the text of the message"
+cat "$M"
+=== end of close/b11_post_commit2.sh
+
+NOTE (20:17) THE OUTPUT OF THE AUDIT at entry 637, as the lines in which it differs from the output at entry 613 that
+stands in the closing block (the output of diff; lines of entry 613 begin with <, lines of entry 637 with >):
+2,3c2,3
+< after that line: 685 tool uses (0 lines of them repeated); marks of a summarised context after it: isCompactSummary 13, compact_boundary 13
+< lines of the transcript without a time that repeat a tool use which has a line with a time, left out: 168 (in the whole file)
+---
+> after that line: 712 tool uses (0 lines of them repeated); marks of a summarised context after it: isCompactSummary 13, compact_boundary 13
+> lines of the transcript without a time that repeat a tool use which has a line with a time, left out: 170 (in the whole file)
+5,8c5,8
+< by tool: {'Bash': 620, 'Read': 64, 'Write': 1} | tool uses without a time in the transcript: 0
+< Bash: 620 calls; 612 begin with the helper; 8 do not
+< starts of the helper over all Bash calls: 612 (in 612 calls; 0 of them in calls that do not begin with the helper)
+< helper counter now: 613 (the call that runs this audit is one of them)
+---
+> by tool: {'Bash': 647, 'Read': 64, 'Write': 1} | tool uses without a time in the transcript: 0
+> Bash: 647 calls; 636 begin with the helper; 11 do not
+> starts of the helper over all Bash calls: 636 (in 636 calls; 0 of them in calls that do not begin with the helper)
+> helper counter now: 637 (the call that runs this audit is one of them)
+10,12c10,12
+< entries of the log: 613, numbered 1 to 613 without a gap; notes that stand after an entry: []
+< here-documents given to the helper: 612; refused by the helper for the home path or the account name, so not logged: 0
+< calls of the helper that ran: 612; equal word for word to the entry of their number: 612; not equal: 0
+---
+> entries of the log: 637, numbered 1 to 637 without a gap; notes that stand after an entry: [[615, 'NOTE (19:59) CLOSING BLOCK of the command log of brief 11,']]
+> here-documents given to the helper: 636; refused by the helper for the home path or the account name, so not logged: 0
+> calls of the helper that ran: 636; equal word for word to the entry of their number: 636; not equal: 0
+20c20
+< Bash calls whose result the harness marks as an error (a last step that ended with a status other than 0): 13 (entry 103, entry 172, entry 174, entry 179, entry 190, entry 192, entry 195, entry 256, entry 355, entry 367, entry 463, entry 582, entry 583)
+---
+> Bash calls whose result the harness marks as an error (a last step that ended with a status other than 0): 14 (entry 103, entry 172, entry 174, entry 179, entry 190, entry 192, entry 195, entry 256, entry 355, entry 367, entry 463, entry 582, entry 583, a command outside the helper)
+29a30,32
+>    [19:59:49, after entry 616, marked as an error] bash <S>/close/b11_post_commit.sh 2>&1
+>    [20:02:24, after entry 616] grep -n -i -E "addendum" harness:/memory/revision-command-log-practice.md | cut -c1-400
+>    [20:02:26, after entry 616] sed -n '40,52p;156,176p' harness:/memory/revision-command-log-practice.md | cut -c1-600
+157,158c160,161
+< words that follow the command word of git, in the shell commands: {'add': 15, 'and': 5, 'archive': 11, 'as': 1, 'cat': 1, 'cat-file': 8, 'check-ignore': 4, 'checkout': 5, 'checkout-index': 2, 'clone': 2, 'command': 4, 'commit': 14, 'config': 1, 'diff': 37, 'fetch': 8, 'for-each-ref': 5, 'gives': 1, 'grep': 47, 'holds': 1, 'ignore': 1, 'ignores': 5, 'in': 3, 'is': 1, 'log': 43, 'ls-files': 62, 'ls-remote': 11, 'ls-tree': 9, 'merge-base': 3, 'no': 1, 'on': 3, 'only': 3, 'pull': 2, 'push': 2, 'remote': 3, 'rep': 1, 'reset': 1, 'rev-list': 6, 'rev-parse': 2, 'show': 37, 'status': 45, 'tag': 4, 'that': 3, 'the': 1, 'there': 3, 'verb': 1, 'verbs': 1, 'version': 1}
+<    of them not one of add, archive, cat-file, check-ignore, commit, diff, diff-tree, for-each-ref, grep, log, ls-files, ls-tree, merge-base, remote, rev-list, rev-parse, show, status (third item: whether the place stands inside quotes): 79
+---
+> words that follow the command word of git, in the shell commands: {'add': 17, 'and': 5, 'archive': 11, 'as': 1, 'at': 3, 'cat': 1, 'cat-file': 8, 'check-ignore': 4, 'checkout': 5, 'checkout-index': 2, 'clone': 2, 'command': 4, 'commit': 16, 'config': 1, 'diff': 39, 'fetch': 8, 'for-each-ref': 5, 'gives': 1, 'grep': 47, 'holds': 1, 'ignore': 1, 'ignores': 5, 'in': 3, 'is': 1, 'log': 45, 'ls-files': 62, 'ls-remote': 11, 'ls-tree': 9, 'merge-base': 3, 'no': 1, 'on': 3, 'only': 6, 'pull': 2, 'push': 2, 'remote': 3, 'rep': 1, 'reset': 1, 'rev-list': 6, 'rev-parse': 2, 'show': 37, 'since': 1, 'status': 45, 'tag': 4, 'that': 5, 'the': 1, 'there': 3, 'verb': 1, 'verbs': 2, 'version': 1, 'wherever': 1}
+>    of them not one of add, archive, cat-file, check-ignore, commit, diff, diff-tree, for-each-ref, grep, log, ls-files, ls-tree, merge-base, remote, rev-list, rev-parse, show, status (third item: whether the place stands inside quotes): 90
+237a241,251
+>       ['entry 624', 'verbs', True, "same = ['commands: window applications', 'commands: git verbs that change history or reach a remote', 'commands"]
+>       ['entry 624', 'that', True, " and dv.get('commit') == 1 and set(extra) <= READS, ('the words after git that have grown since the closing audit', dv))  # ----"]
+>       ['entry 624', 'at', True, "         'that follow git at the position of a command only add and commit hav"]
+>       ['entry 628', 'that', True, 'a_from, a_to = "READS = {\'archive\'", "(\'the words after git that have grown since the closing audit\', dv))\\n" todo']
+>       ['entry 628', 'at', True, '    (r"""\'that follow git at the position of a command only add and commit hav']
+>       ['entry 628', 'only', True, 'g commit, with add and commit, while the scripts of the addendum give git only verbs that read (%s). The lines"""),     (r"""(\';']
+>       ['entry 628', 'at', True, "need(at_cmd == [(e_closing, 'add'), (e_closing, 'commit')], ('git at the position of a command in the entries since th"]
+>       ['entry 628', 'since', True, ' five places: a pattern that the interpreter refused, and the rule on git since the closing audit, which now reads the entries th']
+>       ['entry 634', 'wherever', True, "audit_words = (' The audit itself counts a word after git wherever it stands in the text of a command, the texts of "]
+>       ['entry 634', 'only', True, '    (r"""give git only verbs that read (%s). The lines in which""", r"""']
+>       ['entry 634', 'only', True, '""give git only verbs that read (%s). The lines in which""", r"""give git only verbs that read (%s).%s The lines in which"""),  ']
+320c334
+< first tool use after the brief 2026-12-14T20:26:14 UTC, last 2026-12-15T00:59:17 UTC
+---
+> first tool use after the brief 2026-12-14T20:26:14 UTC, last 2026-12-15T01:17:20 UTC
+
+NOTE (20:17) THE MESSAGE OF THE COMMIT OF THE ADDENDUM. This builder composed it and wrote it into
+<S>/close/b11_addendum_message.txt; entry 640 gives that file to the commit. It is one line and stands here as the
+last line of the note:
+Revision brief 11, Parts 0 to 7, an addendum to the command log (COMMANDS_brief11.log alone: after the closing commit 567fab7 the post-commit script ran the four gates on it, 232 of 232, 506, 30 of 30, 3 of 3, built the zip and stopped where it composes the message for the adviser, on a fault of the composer in a line that only its real run reaches, so that no message was written; entries 617 to 640 of the log read the scripts, correct the composer, give it and the zip script a mode in which a commit of the log alone stands on the closing commit, rehearse both, and append a note that says what ran after the close and holds the text of a second post-commit script, which builds the zip and the message again on this commit; RESULTS_brief11.md and the other records are not changed; nothing is pushed, tagged, uploaded or published, and Parts 8 and 9 wait for the go of the author; the four gates pass with the change in place: 232 of 232, 506, 30 of 30, 3 of 3)
+[640 20:17:44] S=<S>
+git add -f analysis/redteam/revision/COMMANDS_brief11.log && git commit -q -F $S/close/b11_addendum_message.txt
