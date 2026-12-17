@@ -1174,3 +1174,74 @@ d. Point 19 of the fifth pass. The comment over the label of panel E in
 Promotion runs no analysis and computes no new value. (1) A canonical file of the paper is replaced only by a byte copy of the file of the review copy that the author signed off; the md5 of every pair is recorded. (2) An expected value of reproduce/validate.py is changed only to a value that a tracked result file holds and that the revised paper prints for the same quantity; where the file and the paper disagree at the digits printed, neither is changed and the check is reported. (3) A check is removed only if the revised paper no longer reports its quantity and the check reads a result file that the revision superseded; every removal is listed with its reason. (4) A constant of a test is changed only to the value of the promoted file it pins. (5) The DOCX built from the canonical text must hold the same document part as the review DOCX that the author signed off; if it does not, promotion stops.
 
 2026-12-14. Amendment to the block of brief 10B: the adviser's rulings on its results, written before any of the checks they concern was changed. (a) In rule 2, a value that a figure of the paper draws counts as printed where the record of the figure ties the drawn value to a field of a tracked result file; gate 1 held such a value when the paper was submitted (check 230), and the table of brief 10B lets checks 219 and 221 stand on values that are drawn. (b) A check on a statement that the revised paper makes of a recomputed analysis reads the file of that recomputation where it stores the quantity. Where that file stores the two ends of an interval and no flag for the statement, the check reads the end that decides the statement and expects it as Table 1 prints it. (c) A check whose quantity the revised paper no longer reports, and whose file the revision did not supersede, stays as it is in file, field and expected value, in the class "no longer reported", as checks 63 and 135 do, and its reference text says so. Rule 3 stands as written and no check is removed. (d) Checks 72, 105 and 203 stay as they are: they pin three stored copies of the ratio of the run with 10,000 permutations to the same value. (e) The marked-up DOCX and the upload set stay as brief 10B built them.
+
+## Brief 12 (issued 2026-12-14): the numbers of the texts, read against the stored values
+
+No analysis is run under this block and no result changes. Nothing of the paper is changed
+under it: a number that does not agree is reported, and the text is corrected afterwards
+through the inputs of the text build.
+
+What is read. Every number written in digits in docs/submission/plosone/manuscript_combined.txt
+outside its reference list, in S1_Text.txt, in S2_Text.txt and in docs/declarations.txt, as
+promoted. Numbers written as words are not read.
+
+Kinds. Each number is one of: a citation; a label (the number of a figure, table, section,
+panel, item or line); a date, a version or an identifier; a parameter (a setting of a method
+that a script or a configuration file holds); a result (anything else that a tracked file can
+confirm about the data or about an analysis: a statistic, a p-value, a count, a percentage,
+an end of an interval, a bound, an extreme, a rank).
+
+Which numbers get a source.
+(i)   Every result in a sentence that is new or changed against the paper as submitted (the
+      files at commit 4b2d14b). Citations in square brackets are left out of that comparison,
+      since the revision renumbered the references.
+(ii)  Every result in a sentence that states a bound or an extreme, new or not.
+(iii) A result in a sentence unchanged since submission, where a check of gate 1, an entry of
+      the closed inventory, a record of figure_values.json or a row of CROSSWALK.md names its
+      file and field. The other results of unchanged sentences are counted as "unchanged
+      since submission, not read again".
+(iv)  A parameter in a new or changed sentence is held against the script or the file that
+      sets it. Other parameters are counted.
+
+The source of a number is a tracked file and a field of it, or a cell of a deposited table,
+that the sentence is about. Agreement of digits with some stored value is not a source. Where
+a value is stored at full precision and also rounded, the full-precision value is the source.
+
+The reading rule.
+1. A value printed with d decimals, or with s significant digits where it is printed with a
+   power of ten, agrees if it is the stored value rounded to that precision, half away from
+   zero. Where the stored value lies within 1e-9, relative, of the midpoint between two
+   printed values, either agrees, and the row is marked as a tie.
+2. A bound ("at most", "at least", "no more than", "up to", "below", "above", "under",
+   "over", "within", "exceeds", "<", ">" and the like) is read literally: it agrees if the
+   stored value, at full precision, satisfies it. A stored 0.0355 is not "at most 0.035".
+3. A range ("from a to b", "between a and b", "a to b" written with a dash) agrees if a and b
+   agree, by rule 1, with the smallest and the largest stored value of the set that the
+   sentence names.
+4. A count ("n of m", "n types") agrees if it equals the stored count.
+5. A percentage agrees, by rule 1, with one hundred times the stored fraction, or with the
+   stored percentage.
+6. A value given as approximate ("about", "roughly", "nearly", "~" and the like) is held to
+   rule 1 at the precision printed. Where it fails rule 1 it is reported as "approximate,
+   not the rounding", with the stored value, and is not counted as a disagreement.
+7. A number that the sentence derives from stored values (a difference, a ratio, a sum, a
+   mean or a median of values that it names) is computed from the stored values at full
+   precision and then held to rules 1 to 6. The row gives the formula.
+8. A statement that p lies below a bound agrees if the stored p lies below it.
+
+Outcomes. agrees; agrees (tie); does not agree; approximate, not the rounding; no source
+found; unchanged since submission, not read again; not read (a citation, a label, a date, a
+version or an identifier; a parameter outside a new or changed sentence).
+
+Two controls decide whether the census works, and are read before its results are used.
+S1 Text, line 106, "narrower in 19, by at most 0.035": the largest stored narrowing is
+0.0355171 (analysis/redteam/revision/rv6_bg_quoted_numbers.json), so the number must come
+out as "does not agree", by rule 2. Manuscript, line 340, "0.755": the stored value is
+0.7554621848739497 (output/validation/pca_sensitivity/pca_sensitivity_results.json), so the
+number must come out as "agrees". A census that gives either control another outcome is not
+used.
+
+Records, under analysis/redteam/revision/: one script, brief12_numbers_census.py; the table
+of sources that it reads, brief12_numbers_sources.csv; and what it writes,
+brief12_numbers_census.csv (one row for each number) and brief12_numbers_census.json (the
+counts).
