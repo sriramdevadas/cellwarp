@@ -1324,3 +1324,20 @@ e. The release. The release commit of 14 December (0ed4547) is superseded: its a
    deposit_statements_at_release.csv describe that commit and stand as records. The
    release is made again by the rules of Part 5 of brief 11, from the commit that closes
    this step, and the records of the new release are committed after it.
+
+### Amendment of 2026-12-17 to the block of the closing step: the rule on the document part of the clean Word file
+
+Committed before the change that it allows. build_manuscript_docx.py (its check 4) and
+build_upload_set.py held the rule of brief 10B in its first form: the document part of the
+clean Word file must be, byte for byte, the document part of the review file that the
+author signed off on 13 December. After the two corrections of list a in the manuscript
+(lines 188 and 352), which the author approved on 17 December, the two parts differ, as
+point c of this block says, and both scripts stop.
+
+The rule is restated, and nothing else in the two scripts changes: the document part of
+the clean Word file must have the md5 fb609009f6a651efd0d7bacabc00303f. That is the
+document part of the file built from the promoted manuscript (md5
+499a9d7352069b313420019ba55901f2). It differs from the document part of the signed-off
+review file in the two corrected paragraphs and nowhere else; the results of the closing
+step show the comparison. The review file stays as the record of the sign-off, and the
+clean Word file of 14 December no longer passes.
