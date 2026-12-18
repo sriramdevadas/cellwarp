@@ -1245,3 +1245,82 @@ Records, under analysis/redteam/revision/: one script, brief12_numbers_census.py
 of sources that it reads, brief12_numbers_sources.csv; and what it writes,
 brief12_numbers_census.csv (one row for each number) and brief12_numbers_census.json (the
 counts).
+
+## Brief 11, closing step (issued 2026-12-17): the corrections after brief 12, and the release made again
+
+No analysis is run under this block, no figure and no table is built, and no result file
+changes. A text changes only through its input file and by the scripts of the text build.
+
+a. The corrections. Brief 12 read the numbers of the four texts against the stored values
+   (RESULTS_brief12.md). The ten numbers that it reports as "does not agree" are corrected,
+   and three approximate values of S2 Text are given as ranges. Each corrected number is
+   read by the reading rule of the block of brief 12, which is not changed, against the
+   stored value named here:
+   1. S1 Text, line 106: "by at most 0.036". Stored: 0.03551710426091259, the largest of the
+      19 narrowings (rv6_bg_quoted_numbers.json). Point 2: the value is at most 0.036.
+   2. S1 Text, line 124: "+0.79" and "0.86". Stored: 0.7948817261477134 and
+      0.8649609219607093 (rv16_same_species_baseline.json). Point 1.
+   3. S1 Text, line 132: "+0.60" and "+0.67". Stored: 0.6046218487394959 and
+      0.6747899159663866 (v4_plant_mechanics.json). Point 1.
+   4. S1 Text, line 100: the last bin of the histogram of Fig 5A is described by its lower
+      edge, "0.974". Stored: 0.9738335417259514 (breadth_sensitivity_results.json,
+      figure_5A_terminal_bin.lower_edge). Point 1. The 221 genes are the stored count of
+      that bin, as before.
+   5. S1 Text, line 100: "0.9% detected in five or fewer types". Stored: the share of the
+      conserved set at five or fewer types (breadth_sensitivity_results.json,
+      conserved_set.frac_breadth_min_le_5; 34 of 3,985). Point 5.
+   6. Manuscript, line 188, and S2 Text, line 13: "0.3% to 1.2%" of the squared norm.
+      Stored: the six shares of l5c_loading_length_definition.json
+      (trees.recovered_counts_mirror: three primate pairs by the two length directions,
+      centered-log form, loading before the projection), from 0.33296398716327985 to
+      1.204178722439913 per cent. Points 5 and 3: the smallest gives 0.3, the largest 1.2.
+   7. Manuscript, line 352: "20 types in ≥2 of the 6". Stored: sheet 2 of S1 Table; the
+      types whose column n_replications is 2 or more are 20. Point 4. The second "6" of
+      the line is the number of rank columns other than the primary, as the first is.
+   8. S2 Text, line 13: "0.40 to 0.41", "0.56 to 0.58" and "between 0.15 and 0.25".
+      Stored: the pooled correlations of the three primate pairs (rv6_bg_quoted_numbers.json,
+      sides.recovered_counts.length_regression). Unscaled, canonical transcript length:
+      0.3987629527244023 to 0.4132325295581829. Unscaled, genomic span: 0.5626458859483322
+      to 0.5840658324114181. Per-gene standardized, both length measures:
+      0.15260227576213065 to 0.2546782778972407. Point 3.
+   If a stored value at the tip is not the value given here, nothing is built and the
+   step stops. No other number of the four texts changes.
+
+b. The build. The two input files are reissued: SUPPORTING_TEXT_PROPOSED.md (seventh
+   issue; six entries differ) and MAIN_TEXT_PROPOSED.md (sixth issue; one entry, M166).
+   The texts are built again from the submitted files of commit 4b2d14b by the unchanged
+   scripts of the text build, in an export of the tip and never at the canonical paths of
+   the clone. The adviser ran the same scripts on the same inputs before this block was
+   written; the built texts must have these md5: manuscript_combined.txt
+   499a9d7352069b313420019ba55901f2, S1_Text.txt 074caa73451929b6e89b0f37e477bced,
+   S2_Text.txt d8a51bb95fa6e32db07305990a19ccc8. They differ from the texts of the tip in
+   seven lines (manuscript 188 and 352; S1 Text 100, 106, 124 and 132; S2 Text 13) and in
+   those lines only as list a gives it.
+
+c. What follows the texts. The promotion of the three texts, their three checksums in
+   reproduce/MANUSCRIPT_MD5, the reference text of each check of gate 1 that quotes a
+   corrected sentence (one is known, on the ontology restriction), the two Word files and
+   the upload set follow, each by its script.
+   No expected value, file or field of a check changes. The reading copy under
+   revision/review/ is the copy that the author signed off on 13 December and is not
+   built again: the document part of the clean Word file differs from that of the
+   signed-off review file in the two corrected places of the manuscript and nowhere
+   else, and the author approved both on 17 December.
+
+d. The census made again. brief12_numbers_census.py is run again on the four texts at
+   the new tip, with its table of sources brought up to the corrected sentences and with
+   its first control set to the corrected sentence (S1 Text, line 106, "0.036", outcome
+   "agrees"); the second control stays. The reading rule and every other row of the table
+   stay as brief 12 left them. Fixed before the run: (1) no number has the outcome "does
+   not agree"; (2) every number of list a has the outcome "agrees", by the point named
+   there; (3) every number on a line that the corrections do not touch has the outcome,
+   the source and the stored value that the census of brief 12 gave it. If one of the
+   three does not hold, the census is reported as it came out and nothing is released.
+   The tables of brief 12 stand in the history at commit fde0040, and RESULTS_brief12.md
+   reports them.
+
+e. The release. The release commit of 14 December (0ed4547) is superseded: its archives
+   were never uploaded or published. RESULTS_brief11.md, deposit_listing_0ed4547.csv and
+   deposit_statements_at_release.csv describe that commit and stand as records. The
+   release is made again by the rules of Part 5 of brief 11, from the commit that closes
+   this step, and the records of the new release are committed after it.
