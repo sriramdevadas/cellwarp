@@ -1,6 +1,6 @@
 item,name,bytes,md5,source
-manuscript,CellWarp_PLOSONE_manuscript.docx,79566,99d116365c2eef305ad0ee14a54daaf8,built by docs/submission/plosone/build_manuscript_docx.py
-manuscript with the changes marked,CellWarp_PLOSONE_manuscript_tracked_changes.docx,96019,a55cc56689731b982c92f3f6c09e40ce,built by docs/submission/plosone/revision/review/src/build_markup_docx.py
+manuscript,CellWarp_PLOSONE_manuscript.docx,79570,10d0cfda3f1731e52ae368a4f010681a,built by docs/submission/plosone/build_manuscript_docx.py
+manuscript with the changes marked,CellWarp_PLOSONE_manuscript_tracked_changes.docx,96038,e9bca1c80a3dea3db4c17954460db18b,built by docs/submission/plosone/revision/review/src/build_markup_docx.py
 Fig 1,Fig1.tif,1015300,a9c89256e564debbe63d39d2c67f9245,docs/submission/plosone/figures/Fig1.tif
 Fig 2,Fig2.tif,1768048,783db499fe107ae0508a85e04f07e5c1,docs/submission/plosone/figures/Fig2.tif
 Fig 3,Fig3.tif,598868,f03828cb93100d001f67efd1589413c9,docs/submission/plosone/figures/Fig3.tif
@@ -29,5 +29,5 @@ S15 Table,S15_Table.csv,2522,6d9fcb6f9ed1d0395506b80758454381,docs/supplementary
 S16 Table,S16_Table.csv,12567,c86272ddbe6b7f76e401a038652ad2a1,docs/supplementary_materials/table_S16_harmonized_concordance.csv
 S17 Table,S17_Table.csv,10151,1800c9a39cca430391ae6a841b817afb,docs/supplementary_materials/table_S17_pan_census_datasets.csv
 S18 Table,S18_Table.csv,19186,75d5141126491be4b968aaf2f150d8e4,docs/supplementary_materials/table_S18_layer2_adjustments.csv
-S1 Text,S1_Text.txt,60499,4b9bb5dc2df279e01ba32a94949afd0d,docs/submission/plosone/S1_Text.txt
-S2 Text,S2_Text.txt,6794,9d5da1fe9b2ac8e74d5548990ac3ae83,docs/submission/plosone/S2_Text.txt
+S1 Text,S1_Text.txt,60527,074caa73451929b6e89b0f37e477bced,docs/submission/plosone/S1_Text.txt
+S2 Text,S2_Text.txt,6841,d8a51bb95fa6e32db07305990a19ccc8,docs/submission/plosone/S2_Text.txt

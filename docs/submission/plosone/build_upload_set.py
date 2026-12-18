@@ -29,10 +29,14 @@ Checks. The script stops if one fails, and then writes no manifest.
   * Every row of the map names a canonical file of the promotion map, with the item of that
     row; its upload name is the name of the review file, and follows from the item (Fig 1 is
     Fig1, S1 Table is S1_Table).
-  * Every canonical file has the bytes of its review file, so that each copy is the file that
-    the author signed off.
+  * Every canonical file has the bytes of its review file, so that each copy is the file of the
+    review copy: the file that the author signed off on 13 December 2026 or, for S1 Text and
+    S2 Text, that file with the corrections that he approved on 17 December.
   * The two DOCX files are in the folder, and the part word/document.xml of the manuscript is
-    that of the review DOCX that the author signed off.
+    the part that the author approved on 17 December 2026 (APPROVED_DOCUMENT_PART_MD5 below):
+    that of the review DOCX that he signed off, with the two corrections of the closing step
+    of brief 11 and no other difference (rule 5 of the plan block of brief 10B, as the
+    amendment of 2026-12-17 to the block "Brief 11, closing step" restates it).
   * After copying, every copy has the bytes of its source, and the folder holds no other file
     (a file whose name begins with a dot is not counted and is named in the output).
 
@@ -58,8 +62,13 @@ UPLOAD = HERE / "upload"
 UPLOAD_MAP = HERE / "upload_map.csv"
 PROMOTION_MAP = HERE / "promotion_map.csv"
 MANIFEST = HERE / "upload_manifest.csv"
-REVIEW_DOCX = HERE / "revision" / "review" / "CellWarp_PLOSONE_manuscript_revised.docx"
 DOCUMENT_PART = "word/document.xml"
+# The md5 of the document part as the author approved it on 17 December 2026: the part word/document.xml of
+# the review file that he signed off on 13 December, with the two corrections of 17 December (lines 188 and
+# 352 of the manuscript) and no other difference. Rule 5 of the plan block of brief 10B, as the amendment of
+# 2026-12-17 to the block "Brief 11, closing step" restates it (analysis/redteam/revision/PLAN.md).
+# docs/submission/plosone/build_manuscript_docx.py holds the same value.
+APPROVED_DOCUMENT_PART_MD5 = "fb609009f6a651efd0d7bacabc00303f"
 
 # The two files that are built into the folder: name, item, the script that builds it.
 BUILT = (
@@ -121,14 +130,16 @@ def read_map():
 
 
 def check_built():
-    """The two DOCX files must be in the folder; the manuscript must hold the document part signed off."""
+    """The two DOCX files must be in the folder; the manuscript must hold the approved document part."""
     for name, _, builder in BUILT:
         if not (UPLOAD / name).is_file():
             fail("%s is not in %s; build it with %s" % (name, UPLOAD.relative_to(REPO_ROOT), builder))
-    with zipfile.ZipFile(UPLOAD / BUILT[0][0]) as built, zipfile.ZipFile(REVIEW_DOCX) as signed:
-        if built.read(DOCUMENT_PART) != signed.read(DOCUMENT_PART):
-            fail("the part %s of %s is not that of the review DOCX signed off, %s"
-                 % (DOCUMENT_PART, BUILT[0][0], REVIEW_DOCX.relative_to(REPO_ROOT)))
+    with zipfile.ZipFile(UPLOAD / BUILT[0][0]) as built:
+        if md5(built.read(DOCUMENT_PART)) != APPROVED_DOCUMENT_PART_MD5:
+            fail("the part %s of %s is not the part that the author approved on 17 December 2026 (md5 %s): "
+                 "rule 5 of the plan block of brief 10B, as the amendment of 2026-12-17 to the block "
+                 '"Brief 11, closing step" restates it (analysis/redteam/revision/PLAN.md)'
+                 % (DOCUMENT_PART, BUILT[0][0], APPROVED_DOCUMENT_PART_MD5))
 
 
 def folder_rows(rows):
@@ -199,8 +210,8 @@ def main(argv=None):
             writer = csv.DictWriter(fh, fieldnames=MANIFEST_COLUMNS, lineterminator="\n")
             writer.writeheader()
             writer.writerows(manifest)
-        print("copies: %d written, %d already there with the bytes of their source; each is the review file "
-              "that the author signed off" % (written, same))
+        print("copies: %d written, %d already there with the bytes of their source; each is the file of the "
+              "review copy" % (written, same))
         print("built files found: %s" % ", ".join(name for name, _, _ in BUILT))
         print("wrote %s: %d rows, %d bytes in all"
               % (MANIFEST.relative_to(REPO_ROOT), len(manifest), sum(int(m["bytes"]) for m in manifest)))

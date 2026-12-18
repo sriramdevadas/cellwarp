@@ -21,13 +21,17 @@ the output:
      given with --output. Its checks and its report are its own and are printed as
      they come: among them, the written file is re-opened and must be
      character-identical to the text.
-  4. The part word/document.xml of the written file is compared with that of the
-     review DOCX that the author signed off, docs/submission/plosone/revision/review/
-     CellWarp_PLOSONE_manuscript_revised.docx, and both md5 are printed. If the two
-     parts differ, the written file stays where it is and this script ends with
-     status 1 (rule 5 of the plan block of brief 10B in
-     analysis/redteam/revision/PLAN.md: the DOCX built from the canonical text must
-     hold the same document part as the review DOCX).
+  4. The part word/document.xml of the written file must be the document part that
+     the author approved on 17 December 2026, whose md5 is APPROVED_DOCUMENT_PART_MD5
+     below. It is the part of the review DOCX that he signed off on 13 December,
+     docs/submission/plosone/revision/review/CellWarp_PLOSONE_manuscript_revised.docx,
+     with the two corrections of the closing step of brief 11 (lines 188 and 352 of
+     the manuscript) and no other difference; the review DOCX is a record and is not
+     built again. The md5 of the written part, of the approved part and of the part
+     of the review DOCX are printed. If the written part is not the approved part,
+     the written file stays where it is and this script ends with status 1 (rule 5
+     of the plan block of brief 10B in analysis/redteam/revision/PLAN.md, as the
+     amendment of 2026-12-17 to the block "Brief 11, closing step" restates it).
 
 If check 1 or 2 fails, nothing is built.
 
@@ -67,6 +71,12 @@ BUILDER = HERE / "revision" / "review" / "src" / "build_manuscript_docx_review.p
 REVIEW_DOCX = HERE / "revision" / "review" / "CellWarp_PLOSONE_manuscript_revised.docx"
 DEFAULT_OUTPUT = HERE / "upload" / "CellWarp_PLOSONE_manuscript.docx"
 DOCUMENT_PART = "word/document.xml"
+# The md5 of the document part as the author approved it on 17 December 2026: the part
+# word/document.xml of the review file that he signed off on 13 December, with the two
+# corrections of 17 December (lines 188 and 352 of the manuscript) and no other difference.
+# Rule 5 of the plan block of brief 10B, as the amendment of 2026-12-17 to the block
+# "Brief 11, closing step" restates it (analysis/redteam/revision/PLAN.md).
+APPROVED_DOCUMENT_PART_MD5 = "fb609009f6a651efd0d7bacabc00303f"
 
 
 # --- Failure -----------------------------------------------------------------
@@ -175,17 +185,21 @@ def main(argv=None):
         sys.exit("ERROR: the builder ended with status %d; its message is above" % done.returncode)
 
     built, signed = document_part(output), document_part(REVIEW_DOCX)
+    built_md5 = hashlib.md5(built).hexdigest()
     print()
     print("DOCUMENT PART  %s" % DOCUMENT_PART)
-    print("  of the written file                 %d bytes, md5 %s"
-          % (len(built), hashlib.md5(built).hexdigest()))
+    print("  of the written file                 %d bytes, md5 %s" % (len(built), built_md5))
+    print("  approved on 17 December 2026        md5 %s" % APPROVED_DOCUMENT_PART_MD5)
     print("  of the review DOCX signed off       %d bytes, md5 %s"
           % (len(signed), hashlib.md5(signed).hexdigest()))
-    if built != signed:
-        sys.exit("ERROR: the document part of %s differs from that of %s. The written file "
-                 "is left where it is; it is not the DOCX that the author signed off."
-                 % (shown(output), shown(REVIEW_DOCX)))
-    print("  equal                               yes")
+    if built_md5 != APPROVED_DOCUMENT_PART_MD5:
+        sys.exit("ERROR: the document part of %s is not the part that the author approved on "
+                 "17 December 2026 (md5 %s). The written file is left where it is; it is not the "
+                 "DOCX for upload. The rule is rule 5 of the plan block of brief 10B, as the "
+                 'amendment of 2026-12-17 to the block "Brief 11, closing step" restates it '
+                 "(analysis/redteam/revision/PLAN.md)."
+                 % (shown(output), APPROVED_DOCUMENT_PART_MD5))
+    print("  the written part is the approved    yes")
     print()
     print("WRITTEN  %s  (%d bytes, md5 %s)"
           % (shown(output), output.stat().st_size, hashlib.md5(output.read_bytes()).hexdigest()))
