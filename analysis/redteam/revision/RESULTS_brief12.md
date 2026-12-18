@@ -1,5 +1,7 @@
 # Brief 12: the numbers of the texts, read against the stored values
 
+Addendum, 17 December 2026. The ten numbers that this file reports as not agreeing were corrected in the closing step of brief 11 (PLAN.md, block "Brief 11, closing step"). The two tables beside this file were then made again on the corrected texts and show no disagreement. The tables that this file reports are those of commit `fde0040`.
+
 Paper PONE-D-26-42571, major revision. Brief of 14 December 2026, as pasted into the session (sha256 of the copy `41a182307e8a97670d345330aff5ff5fe850ded1ddd58bee1f0e8ba04137802d`). Clone `~/cellwarpnext/cellwarp`, branch `plosone-revision`. The brief began on the tip `a126d3a`. The plan block of the brief was committed first and alone (`c1124e8`). The script, the table of sources and the two output tables are in `fde0040`; this file and the command log are in the commit after it.
 
 **This brief finds and reports. It corrects nothing.** No text, no input of a build, no script of the paper, no check, no test and no document was changed. Nothing was pushed, fetched, tagged or uploaded.

@@ -1069,7 +1069,7 @@ def scan_texts():
 CONTROLS = [
     # the two controls of the block: file, line, the number as printed, words that stand
     # before it in its sentence, and the outcome that the block fixes
-    ('S1', 106, '0.035', 'narrower in 19, by at most ', 'does not agree'),
+    ('S1', 106, '0.036', 'narrower in 19, by at most ', 'agrees'),
     ('MS', 340, '0.755', '(\u03c1 = ', 'agrees'),
 ]
 

@@ -11,8 +11,8 @@
    "banner_references": 250,
    "banner_supporting_information": 332,
    "sentences_with_a_number": 411,
-   "of_them_new_or_changed": 250,
-   "md5": "ee8684e72ff9a921ac9267548789e913"
+   "of_them_new_or_changed": 251,
+   "md5": "499a9d7352069b313420019ba55901f2"
   },
   "S1": {
    "path": "docs/submission/plosone/S1_Text.txt",
@@ -20,8 +20,8 @@
    "in_the_submitted_commit": true,
    "sentences": 345,
    "sentences_with_a_number": 240,
-   "of_them_new_or_changed": 135,
-   "md5": "4b9bb5dc2df279e01ba32a94949afd0d"
+   "of_them_new_or_changed": 137,
+   "md5": "074caa73451929b6e89b0f37e477bced"
   },
   "S2": {
    "path": "docs/submission/plosone/S2_Text.txt",
@@ -30,7 +30,7 @@
    "sentences": 41,
    "sentences_with_a_number": 18,
    "of_them_new_or_changed": 3,
-   "md5": "9d5da1fe9b2ac8e74d5548990ac3ae83"
+   "md5": "d8a51bb95fa6e32db07305990a19ccc8"
   },
   "DECL": {
    "path": "docs/declarations.txt",
@@ -44,39 +44,39 @@
  },
  "table_of_sources": {
   "file": "analysis/redteam/revision/brief12_numbers_sources.csv",
-  "rows": 1559,
-  "sha256": "1ae51aefa3b8cd5e8a4adf6a633b2b0365c75b440ff5ebe4fbd1cefe89a7c40e"
+  "rows": 1565,
+  "sha256": "a8685e67839ce32babc15bd4a01970b1b14cd054ac7cbf5679252e264c629dc5"
  },
- "numbers": 2390,
+ "numbers": 2396,
  "by_outcome": {
-  "agrees": 1475,
+  "agrees": 1495,
   "agrees (tie)": 1,
-  "does not agree": 10,
-  "approximate, not the rounding": 10,
+  "does not agree": 0,
+  "approximate, not the rounding": 7,
   "no source found": 13,
   "unchanged since submission, not read again": 56,
-  "not read": 825
+  "not read": 824
  },
  "by_kind": {
   "citation": 77,
   "label": 346,
   "date, version or identifier": 259,
   "parameter": 340,
-  "result": 1368
+  "result": 1374
  },
  "by_file": {
   "MS": {
-   "numbers": 1221,
-   "in_new_or_changed_sentences": 799,
-   "in_sentences_that_state_a_bound_or_an_extreme": 463,
+   "numbers": 1223,
+   "in_new_or_changed_sentences": 806,
+   "in_sentences_that_state_a_bound_or_an_extreme": 465,
    "by_outcome": {
-    "agrees": 706,
+    "agrees": 711,
     "agrees (tie)": 1,
-    "does not agree": 2,
+    "does not agree": 0,
     "approximate, not the rounding": 5,
     "no source found": 7,
     "unchanged since submission, not read again": 15,
-    "not read": 485
+    "not read": 484
    },
    "kind_against_outcome": {
     "citation": {
@@ -89,34 +89,33 @@
      "not read": 117
     },
     "parameter": {
-     "agrees": 131,
+     "agrees": 132,
      "no source found": 4,
-     "not read": 90
+     "not read": 89
     },
     "result": {
-     "agrees": 575,
+     "agrees": 579,
      "agrees (tie)": 1,
-     "does not agree": 2,
      "approximate, not the rounding": 5,
      "no source found": 3,
      "unchanged since submission, not read again": 15
     }
    },
    "numbers_for_which_a_rule_asks_a_source": {
-    "(i)": 423,
-    "(ii)": 278,
+    "(i)": 428,
+    "(ii)": 280,
     "(iii)": 87,
-    "(iv)": 135
+    "(iv)": 136
    }
   },
   "S1": {
    "numbers": 1006,
-   "in_new_or_changed_sentences": 664,
-   "in_sentences_that_state_a_bound_or_an_extreme": 461,
+   "in_new_or_changed_sentences": 679,
+   "in_sentences_that_state_a_bound_or_an_extreme": 458,
    "by_outcome": {
-    "agrees": 738,
+    "agrees": 745,
     "agrees (tie)": 0,
-    "does not agree": 7,
+    "does not agree": 0,
     "approximate, not the rounding": 0,
     "no source found": 5,
     "unchanged since submission, not read again": 34,
@@ -137,28 +136,27 @@
      "not read": 51
     },
     "result": {
-     "agrees": 677,
-     "does not agree": 7,
+     "agrees": 684,
      "no source found": 5,
      "unchanged since submission, not read again": 34
     }
    },
    "numbers_for_which_a_rule_asks_a_source": {
-    "(i)": 510,
-    "(ii)": 336,
+    "(i)": 523,
+    "(ii)": 334,
     "(iii)": 68,
     "(iv)": 61
    }
   },
   "S2": {
-   "numbers": 69,
-   "in_new_or_changed_sentences": 17,
-   "in_sentences_that_state_a_bound_or_an_extreme": 21,
+   "numbers": 73,
+   "in_new_or_changed_sentences": 21,
+   "in_sentences_that_state_a_bound_or_an_extreme": 25,
    "by_outcome": {
-    "agrees": 24,
+    "agrees": 32,
     "agrees (tie)": 0,
-    "does not agree": 1,
-    "approximate, not the rounding": 4,
+    "does not agree": 0,
+    "approximate, not the rounding": 1,
     "no source found": 0,
     "unchanged since submission, not read again": 7,
     "not read": 33
@@ -175,15 +173,14 @@
      "not read": 2
     },
     "result": {
-     "agrees": 24,
-     "does not agree": 1,
-     "approximate, not the rounding": 4,
+     "agrees": 32,
+     "approximate, not the rounding": 1,
      "unchanged since submission, not read again": 7
     }
    },
    "numbers_for_which_a_rule_asks_a_source": {
-    "(i)": 11,
-    "(ii)": 16,
+    "(i)": 15,
+    "(ii)": 20,
     "(iii)": 7,
     "(iv)": 0
    }
@@ -231,9 +228,9 @@
   {
    "file": "S1",
    "line": 106,
-   "printed": "0.035",
-   "outcome_fixed_by_the_block": "does not agree",
-   "outcome": "does not agree",
+   "printed": "0.036",
+   "outcome_fixed_by_the_block": "agrees",
+   "outcome": "agrees",
    "as_fixed": true
   },
   {
