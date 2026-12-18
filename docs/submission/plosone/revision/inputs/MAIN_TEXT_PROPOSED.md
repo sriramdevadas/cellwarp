@@ -2,7 +2,7 @@
 
 Built by script on 2026-11-22 from the changes document at revision 162. Target: `docs/submission/plosone/manuscript_combined.txt` at commit `4b2d14b` (352 lines). Companion file for the supporting text and captions: `SUPPORTING_TEXT_PROPOSED.md`.
 
-**Fifth issue.** Made on 2026-12-13 by script from the fourth issue, which the fourth pass of brief 10A applied (sha256 `76780644...0c1aa711`). It is applied to the submitted file in the same way, entry by entry. The entries that differ from the fourth issue are listed under "Changed since the fourth issue"; every other entry is word for word that of the fourth issue.
+**Sixth issue.** Made on 2026-12-17 by script from the fifth issue, which the fifth pass of brief 10A applied (sha256 `4f3cd96e...d41dd575`). It is applied to the submitted file in the same way, entry by entry. The one entry that differs from the fifth issue is listed under "Changed since the fifth issue"; every other entry is word for word that of the fifth issue.
 
 ## How to read this file
 
@@ -575,7 +575,7 @@ Across all three primate pairs and the primary human–mouse pair, and all three
 
 NEW:
 ~~~text
-Across all three primate pairs and the primary human–mouse pair, and all three length variants, the post-rotation compression is essentially unchanged: under the centered-log parameterization post-rotation S shifts by at most 0.07 (by 0.02 or less in 25 of 36 comparisons) and continues to clear its null wherever the un-residualized statistic did. Under the raw-base-pair parameterization the largest shift is 0.10, and post-rotation S again clears its null wherever the un-residualized statistic did. The projection sets to zero the signed component of the axis loading along the length direction. On the recovered counts that component is already negligible in the primate pairs before the projection (correlation of loading with transcript length −0.03 to 0.00; at most 1.2% of the loading's squared norm along either length direction), so the conserved axis is nearly orthogonal to the length direction. The deposited table of this analysis (L2_LENGTH_RESIDUALIZATION.md, with the basal-ganglia analysis) also reports a pooled Spearman correlation between the absolute loading and gene length, over all types and genes. The projection does not act on that quantity: it is 0.15 to 0.25 before and 0.15 to 0.24 after in the primate pairs, and falls from 0.06 and 0.14 to 0.05 or less in the human–mouse pair. Longer genes therefore carry somewhat larger loadings of either sign, an association this analysis does not remove.
+Across all three primate pairs and the primary human–mouse pair, and all three length variants, the post-rotation compression is essentially unchanged: under the centered-log parameterization post-rotation S shifts by at most 0.07 (by 0.02 or less in 25 of 36 comparisons) and continues to clear its null wherever the un-residualized statistic did. Under the raw-base-pair parameterization the largest shift is 0.10, and post-rotation S again clears its null wherever the un-residualized statistic did. The projection sets to zero the signed component of the axis loading along the length direction. On the recovered counts that component is already negligible in the primate pairs before the projection (correlation of loading with transcript length −0.03 to 0.00; 0.3% to 1.2% of the loading's squared norm along either length direction), so the conserved axis is nearly orthogonal to the length direction. The deposited table of this analysis (L2_LENGTH_RESIDUALIZATION.md, with the basal-ganglia analysis) also reports a pooled Spearman correlation between the absolute loading and gene length, over all types and genes. The projection does not act on that quantity: it is 0.15 to 0.25 before and 0.15 to 0.24 after in the primate pairs, and falls from 0.06 and 0.14 to 0.05 or less in the human–mouse pair. Longer genes therefore carry somewhat larger loadings of either sign, an association this analysis does not remove.
 ~~~
 
 M168 is unchanged.
@@ -872,27 +872,11 @@ Milacic M, Beavers D, Conley P, Gong C, Gillespie M, Griss J, et al. The Reactom
 
 Every caption that changes is in `SUPPORTING_TEXT_PROPOSED.md`, with the new captions for S15 to S18 Table.
 
-## Changed since the fourth issue
+## Changed since the fifth issue
 
-Three groups of changes. (1) Two results of 9 and 10 December are written into the text: the check of the source of the basal-ganglia atlas (M68, M164, M196), and the exact p-values of the six-type pairs of the tissue-pair control, which change the supporting file only. (2) In Data and code availability one sentence is made exact and the DOI of the basal-ganglia deposit is that of its version 2 (M196). (3) Corrections of 13 December, from a reading of the review copy of 12 December against its figures and tables: legends say what their panels show, S1 Table and S9 Table are cited in the text, two pointers are replaced by what they pointed to, two sentences are divided, and the spelling is American throughout. Two entries are new (M72, M160); the statements that named those two lines as unchanged are withdrawn. Nothing else changes in this file.
+One correction, from the final check of the numbers of the four texts against the stored values (brief 12, `analysis/redteam/revision/RESULTS_brief12.md`). Nothing else changes in this file. The supporting texts and one caption are corrected in the seventh issue of `SUPPORTING_TEXT_PROPOSED.md`.
 
-1. M52: Fig 1 legend: the observed distance of panel D is given as the panel prints it (21.35); one American spelling in panel C (fragment 2, new).
-2. M66: Fig 2 legend, panel A: American spelling in one sentence (fragment 2, new).
-3. After M66: Results 2, the paragraph on technical factors: one American spelling.
-4. M68: Results 2: the counts are described as recovered from the analyzed matrix and equal to the raw counts of a later version of the atlas (check of the source, 9 December).
-5. M72: Results 2, the paragraph on the same protocol: the first sentence, which joined three clauses with commas, becomes two sentences (new entry).
-6. M91: Results 4: S1 Table is cited where the tests of single factors are summarized.
-7. M96: Results 4, the paragraph on planted rankings: one American spelling.
-8. M98: Results 4, the hepatocyte paragraph: the positions in the four replication pairs are given in words (largest, second-smallest, ninth-largest), so that no rank number is read without its direction.
-9. M108: Fig 5 legend, panel D: one sentence names the two reference lines of the panel (fragment 2, new).
-10. M120: Discussion, second paragraph: one long sentence is divided; one American spelling.
-11. M142: Methods, data sources: American spelling in two places.
-12. M150: Methods, centroids: the two standardization schemes are defined where they are first named, in place of a pointer to Materials and methods from inside it.
-13. M158: Methods, Layer 2: one American spelling.
-14. M160: Methods, the leading conserved axis: S8 Table (the count of ribosomal-dominated types) and S9 Table (the driver genes under Scheme B) are cited (new entry).
-15. M164: Methods, primate replication: the analyzed matrix is named by its version; what the raw file of that version holds; the recovered counts equal the raw counts of version 20261031 (check of the source, 9 December); the range of cells per type is given as in Results 2.
-16. M178: Methods, the family of tests: the sentence on the four rows says what sets them apart; one American spelling.
-17. M196: Data and code availability: the sentence on the aggregate files is made exact (fragment 5); the basal-ganglia source is named by dataset and version (fragment 7); the DOI of the basal-ganglia deposit is the one reserved for its version 2 (fragment 9, new).
+1. M166: Methods, the length projection: the share of the loading's squared norm along either length direction is given as its range over the three primate pairs and the two length directions, 0.3% to 1.2%, in place of "at most 1.2%". The stored shares run from 0.33296398716327985% to 1.204178722439913% (`analysis/redteam/revision/l5c_loading_length_definition.json`, `trees/recovered_counts_mirror`, centered-log form, loading before the projection), and the largest is not "at most 1.2%".
 
 ## Added while assembling this file
 

@@ -1,7 +1,7 @@
 {
  "written_by": "docs/submission/plosone/revision/text/src/apply_main_text.py",
  "revised_file": "docs/submission/plosone/revision/text/manuscript_combined.txt",
- "revised_md5": "ee8684e72ff9a921ac9267548789e913",
+ "revised_md5": "499a9d7352069b313420019ba55901f2",
  "entries": [
   {
    "key": "M01",
@@ -1353,7 +1353,7 @@
   {
    "key": "C01",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 234,
+   "input_line": 244,
    "heading": "S1 Fig (line 295): rewritten",
    "kind": "rewrite",
    "strings": 0,
@@ -1371,7 +1371,7 @@
   {
    "key": "C02",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 238,
+   "input_line": 248,
    "heading": "S2 Fig (line 298): rewritten",
    "kind": "rewrite",
    "strings": 0,
@@ -1389,7 +1389,7 @@
   {
    "key": "C03",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 242,
+   "input_line": 252,
    "heading": "S3 Fig (lines 300 and 301): rewritten",
    "kind": "rewrite",
    "strings": 0,
@@ -1409,7 +1409,7 @@
   {
    "key": "C04",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 248,
+   "input_line": 258,
    "heading": "S4 Fig (line 304): rewritten",
    "kind": "rewrite",
    "strings": 0,
@@ -1427,7 +1427,7 @@
   {
    "key": "C05",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 252,
+   "input_line": 262,
    "heading": "S5 Fig (line 307): rewritten",
    "kind": "rewrite",
    "strings": 0,
@@ -1445,15 +1445,23 @@
   {
    "key": "C06",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 256,
+   "input_line": 266,
    "heading": "S1 Table (line 310)",
-   "kind": "none",
-   "strings": 0,
+   "kind": "changes",
+   "strings": 1,
    "submitted_lines": [
     310
    ],
    "chars_before": 347,
-   "action": "none: No change to the caption. The file changes: sheet 2 is regenerated with the corrected pan-Census and mouse lemur columns, and sheet 3 takes the corrected mouse lemur value.",
+   "fragments": [
+    {
+     "label": "Submitted",
+     "occurrences": 1,
+     "old_chars": 23,
+     "new_chars": 23
+    }
+   ],
+   "action": "replace 1 string in line 310",
    "chars_after": 347,
    "result": "pass",
    "revised_lines": [
@@ -1463,7 +1471,7 @@
   {
    "key": "C07",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 260,
+   "input_line": 272,
    "heading": "S3 Table (lines 315 and 316): rewritten",
    "kind": "rewrite",
    "strings": 0,
@@ -1483,7 +1491,7 @@
   {
    "key": "C08",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 266,
+   "input_line": 278,
    "heading": "S4 Table (line 319): rewritten",
    "kind": "rewrite",
    "strings": 0,
@@ -1501,7 +1509,7 @@
   {
    "key": "C09",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 270,
+   "input_line": 282,
    "heading": "S5 Table (line 322)",
    "kind": "changes",
    "strings": 2,
@@ -1533,7 +1541,7 @@
   {
    "key": "C10",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 276,
+   "input_line": 288,
    "heading": "S6 Table (line 325): rewritten",
    "kind": "rewrite",
    "strings": 0,
@@ -1551,7 +1559,7 @@
   {
    "key": "C11",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 280,
+   "input_line": 292,
    "heading": "S8 Table and S9 Table (lines 330 and 331): the former S9 caption, split in two",
    "kind": "rewrite",
    "strings": 0,
@@ -1573,7 +1581,7 @@
   {
    "key": "C12",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 290,
+   "input_line": 302,
    "heading": "S10 Table (line 334): rewritten",
    "kind": "rewrite",
    "strings": 0,
@@ -1591,7 +1599,7 @@
   {
    "key": "C13",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 294,
+   "input_line": 306,
    "heading": "S11 Table (line 337): rewritten",
    "kind": "rewrite",
    "strings": 0,
@@ -1609,7 +1617,7 @@
   {
    "key": "C14",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 298,
+   "input_line": 310,
    "heading": "S13 Table (line 343): rewritten",
    "kind": "rewrite",
    "strings": 0,
@@ -1627,7 +1635,7 @@
   {
    "key": "C15",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 314,
+   "input_line": 326,
    "heading": "S14 Table (line 346): rewritten",
    "kind": "rewrite",
    "strings": 0,
@@ -1645,7 +1653,7 @@
   {
    "key": "C16",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 318,
+   "input_line": 330,
    "heading": "New supporting tables",
    "kind": "new_captions",
    "strings": 0,
@@ -1688,7 +1696,7 @@
   {
    "key": "C17",
    "source": "SUPPORTING_TEXT_PROPOSED.md (captions)",
-   "input_line": 328,
+   "input_line": 340,
    "heading": "S1 Text (line 349)",
    "kind": "changes",
    "strings": 2,
@@ -1911,7 +1919,6 @@
   "306": 348,
   "308": 350,
   "309": 351,
-  "310": 352,
   "311": 353,
   "312": 354,
   "313": 355,

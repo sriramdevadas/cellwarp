@@ -1666,7 +1666,7 @@ CHECKS = [
         "expected": 17,
         "tolerance": 0,
         "paper_ref": "S1 Text: the margin is wider under restriction than in the full set "
-                     "in 17 of the 36 cells and narrower in 19, by at most 0.035",
+                     "in 17 of the 36 cells and narrower in 19, by at most 0.036",
     },
     {
         "name": "Ontology restriction: k=1 direction, non-corroborated higher",
