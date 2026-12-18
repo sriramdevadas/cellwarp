@@ -9,6 +9,13 @@ scripts stay here as the producers of the revised paper, and the folder is kept 
 `SCOPE.md` names every build script with its role, and `reproduce/figure_script_map.md` maps each display
 item of the paper to the script that builds it.
 
+The reading copy under `review/`, its DOCX files and its PDF, is the copy that the author read and signed off on
+13 December 2026. It is a record and is not built again. On 17 December 2026 seven lines of the three texts were
+corrected through the two input files of the text build (`analysis/redteam/revision/PLAN.md`, block "Brief 11,
+closing step"). The texts under `text/` and the canonical texts, which are their byte copies, hold the
+corrections, and `review/line_map.csv` follows the inputs by its own script. The reading copy holds the text as
+it was signed off, before the corrections.
+
 ## Build scripts that read a canonical file as the paper as submitted had it
 
 Eight build scripts read, at its canonical path, a file that since the promotion holds the revised bytes,

@@ -54,3 +54,7 @@ analysis/redteam/gate2/orthologs/human_mouse_biomart_raw_ens115.tsv.gz,784026,"E
 analysis/redteam/gate2/orthologs/human_mouse_one2one_ens115.csv.gz,270832,"Ensembl BioMart, ortholog table",Third-party table; it stays under the terms of its source: no restriction on the use of its data
 analysis/redteam/gate2/orthologs/macaque_marmoset_biomart_raw_ens115.tsv.gz,425900,"Ensembl BioMart, ortholog table",Third-party table; it stays under the terms of its source: no restriction on the use of its data
 analysis/redteam/gate2/orthologs/macaque_marmoset_one2one_ens115.csv.gz,231112,"Ensembl BioMart, ortholog table",Third-party table; it stays under the terms of its source: no restriction on the use of its data
+data/phase1/orthologs_human_mouse.csv,1115348,"Ensembl BioMart, ortholog table",Third-party table; it stays under the terms of its source: no restriction on the use of its data
+data/macaque/biomart_macaque_human_orthologs.csv,1527862,"Ensembl BioMart, ortholog table",Third-party table; it stays under the terms of its source: no restriction on the use of its data
+analysis/mouse_lemur/biomart_mouse_lemur_human_orthologs.csv,690620,"Ensembl BioMart, ortholog table",Third-party table; it stays under the terms of its source: no restriction on the use of its data
+analysis/gene_conservation/biomart_homology.csv,1470809,"Ensembl BioMart, ortholog table",Third-party table; it stays under the terms of its source: no restriction on the use of its data

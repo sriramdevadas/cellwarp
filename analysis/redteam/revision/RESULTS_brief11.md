@@ -1,5 +1,7 @@
 # Brief 11, Parts 0 to 7: the three deposits and the repository documents
 
+Addendum, 17 December 2026. The release that this file describes (commit `0ed4547`) was never uploaded or published. The texts of the paper were corrected after the final check of their numbers (brief 12), and the release was made again in the closing step of brief 11 (PLAN.md, block "Brief 11, closing step"; RESULTS_brief11_close.md, committed after the new release commit). `deposit_listing_0ed4547.csv` and `deposit_statements_at_release.csv` describe the commit of 14 December.
+
 Paper PONE-D-26-42571, major revision. Brief of 14 December 2026, as pasted into the session (sha256 of the copy `d533fb35ceb8ec395dfa3e8cda6f8de073cfc3f32f7c2ab0d59d7d51d5ab068c`). Clone `~/cellwarpnext/cellwarp`, branch `plosone-revision`; the basal-ganglia repository for Part 4.
 
 **Nothing is public.** Nothing was pushed, tagged, uploaded or published. Parts 8 and 9 wait for the author's "go".

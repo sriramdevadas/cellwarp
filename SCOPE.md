@@ -50,7 +50,7 @@ on `analysis/redteam/` below says, test by test, what the paper reports of them.
 | `analysis/redteam/PLAN.md` | 2026-09-18 | **Yes** | PAPER | Gate 1 of the red-team of the submitted manuscript (tests 1a to 1f) and its follow-up (V1 to V8), committed before the tests ran; `analysis/redteam/README.md` gives the commits. The tests whose result the paper reports have entries in S13 Table; the others are listed in the section on `analysis/redteam/` below. |
 | `analysis/redteam/gate2/PLAN.md` | 2026-09-18 | **Yes** | PAPER | Gate 2 (G1 to G6, C1 to C3 and the gate A4), with its amendments appended. As for Gate 1. |
 | `analysis/redteam/gate3/PLAN.md` | 2026-09-18 | **No** | BANKED | Gate 3 (R1 to R7 and R1-T), with its amendments appended. No entry of S13 Table has its source in this gate; its verdicts are listed in the section on `analysis/redteam/` below. |
-| `analysis/redteam/revision/PLAN.md` | 2026-11-19 to 2026-12-14 | **Yes** | PAPER | The reading rules of the analyses of the revision (RV1 to RV27), of the test inventory that is S13 Table, and of the builds of the revised paper. Each block is dated; later blocks and amendments are appended, and nothing is edited in place. |
+| `analysis/redteam/revision/PLAN.md` | 2026-11-19 to 2026-12-17 | **Yes** | PAPER | The reading rules of the analyses of the revision (RV1 to RV27), of the test inventory that is S13 Table, of the builds of the revised paper, of the census of the numbers of its texts (brief 12) and of the corrections that followed it (brief 11, closing step). Each block is dated; later blocks and amendments are appended, and nothing is edited in place. |
 
 The manuscript's disclosure sentence (Methods, Statistical analysis)
 is written to reflect this: no analysis was registered with an *external* public
@@ -231,8 +231,8 @@ not cite for a verdict on a manuscript claim (rows 1 to 27 and 29) and whose res
 report is not part of this study and is not listed; SCOPE.md lists it as held in reserve." The corrections file
 is `analysis/redteam/MANUSCRIPT_CORRECTIONS.md`. "Held in reserve" is the category BANKED of this file.
 
-The folder holds 136 script files at the release of December 2026: 17 of Gate 1 and its follow-up, 19 of Gate 2,
-18 of Gate 3 and 82 of the revision. Each stands in exactly one of the four lists below. Paths in the lists are
+The folder holds 137 script files at the release of December 2026: 17 of Gate 1 and its follow-up, 19 of Gate 2,
+18 of Gate 3 and 83 of the revision. Each stands in exactly one of the four lists below. Paths in the lists are
 relative to `analysis/redteam/` unless they begin with another folder.
 
 ### PAPER -- tests with an entry in S13 Table
@@ -332,6 +332,7 @@ recorded decision is "the material stays as the reproducibility record and the f
 | PAPER | Revision: helpers shared by RV8 to RV13 and the downloads that their brief allowed | `revision/brief5_common.py`, `revision/brief5_downloads.py` |
 | PAPER | Revision: two records that compute nothing, of the amendments to RV18 and RV19 and of earlier runs of RV22 and RV23 | `revision/brief7_amendments_record.py`, `revision/rv22_rv23_earlier_runs.py` |
 | PAPER | Revision: the number traces, checklists, checks and assemblers of results of the builds of the review copy (brief 10A, `brief10a_*.py`) and of its promotion (brief 10B, `brief10b_*.py`) | 27 scripts `revision/brief10a_*.py` and 9 scripts `revision/brief10b_*.py` |
+| PAPER | Revision: the census of the numbers of the texts (brief 12). It lists every number written in digits in the manuscript outside its reference list, in S1 Text, in S2 Text and in the declarations, and reads each number that its rule asks for against the stored value that its table of sources (`revision/brief12_numbers_sources.csv`) names; it computes nothing from data. Made again on 17 December 2026, on the corrected texts | `revision/brief12_numbers_census.py` |
 | EXPLORATORY | Revision: two lookups with no rule (the two pooled human sets, L5(b); the definition of the loading-length correlation, L5(c); `revision/LOOKUPS_brief7.md`), whose result files no text of the paper and no entry of S13 Table names, and a helper that checked the citations of a lookup draft | `revision/l5b_pooled_human_sets.py`, `revision/l5c_loading_length_definition.py`, `revision/l4_check_draft_citations.py` |
 
 ---
@@ -359,11 +360,15 @@ recorded decision is "the material stays as the reproducibility record and the f
 
 ## Build scripts of the revised paper (`docs/submission/plosone/revision/`)
 
-All PAPER. These 47 scripts built the review copy of the revised paper, which was promoted to the canonical paths in
-December 2026; `docs/submission/plosone/promotion_map.csv` pairs each canonical file with its review file, and
-`reproduce/figure_script_map.md` maps each display item to its script. Paths are relative to the folder named in the
-heading; a name without a folder is in the folder of the name before it. The README of that folder names the eight
-scripts that read a canonical file as the paper as submitted had it, and says where the submitted file is.
+All PAPER. 47 of these 48 scripts built the review copy of the revised paper, which was promoted to the canonical paths
+in December 2026; `docs/submission/plosone/promotion_map.csv` pairs each canonical file with its review file, and
+`reproduce/figure_script_map.md` maps each display item to its script. The other one,
+`text/src/compare_texts_with_sixth_build.py`, was written on 17 December 2026, when the scripts of the text build ran
+again and seven lines of the three texts were corrected through the two input files. The reading copy under `review/`,
+its DOCX files and its PDF, was not built again: it holds the text as the author signed it off on 13 December 2026,
+before those corrections. Paths are relative to the folder named in the heading; a name without a folder is in the
+folder of the name before it. The README of that folder names the eight scripts that read a canonical file as the paper
+as submitted had it, and says where the submitted file is.
 
 | Scripts | Role |
 |---|---|
@@ -378,7 +383,7 @@ scripts that read a canonical file as the paper as submitted had it, and says wh
 | `tables/src/compare_with_first_build.py`, `compare_with_second_build.py`, `compare_with_third_build.py`, `compare_with_fourth_build.py` | Compare the tables of each pass of the build with those of the pass before |
 | `text/src/apply_main_text.py`, `apply_supporting_text.py`, `proposed_inputs.py` | Build the revised manuscript text, S1 Text and S2 Text from the submitted texts and the two input files; the parsers of the input files |
 | `text/src/check_revised_texts.py` | A second reading of the three revised texts; it changes no text |
-| `text/src/compare_texts_with_second_build.py`, `compare_texts_with_third_build.py`, `compare_texts_with_fourth_build.py`, `compare_texts_with_fifth_build.py` | Compare the three texts of each pass with those of the pass before |
+| `text/src/compare_texts_with_second_build.py`, `compare_texts_with_third_build.py`, `compare_texts_with_fourth_build.py`, `compare_texts_with_fifth_build.py`, `compare_texts_with_sixth_build.py` | Compare the three texts of each pass with those of the pass before; the last, written on 17 December 2026, compares the corrected texts with those of the build before the corrections |
 | `fields/src/build_declarations.py` | Builds the fields of the submission system, the revised declarations among them |
 | `review/src/build_manuscript_docx_review.py`, `build_markup_docx.py`, `build_review_pdf_review.py` | The DOCX of the review copy, the marked-up copy of the manuscript, and the review PDF |
 | `review/src/build_line_map.py`, `check_review_pdf.py`, `check_table_widths.py` | Where every entry of the input files stands in the texts; a reading of the review PDF; a check of the cells of Table 1 |
