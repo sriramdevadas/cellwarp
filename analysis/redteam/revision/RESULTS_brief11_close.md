@@ -820,3 +820,273 @@ The scan marked 67 entries. In those that this file does not name no step failed
 - Superseded, kept: `~/Downloads/superseded_2026-12-14/`.
 
 After the go: Part 8 (the fetch, the three tags, the push of the release commit and of the two tags) and Part 9, as the brief restates them, with the values of this file and of the note for Part 9.
+
+## Addendum: Parts 8 and 9
+
+Added on 19 December 2026 by a script of the scratch folder (`close/p9_addendum.py`; its text is in the command log), by ruling 2 of the adviser on the report of Part 8, and committed with the commit of Part 9, "Record the deposits of December 2026". Nothing above this heading is changed: the 822 lines above it are those of the closing commit `75e96f0` of 2026-12-18 01:36:18 -0500. They describe the step as it stood then, before the go, and the sentence at their head, that nothing is pushed, tagged, uploaded or published, was true then. This addendum reports what was done after the go.
+
+The values and the counts below are read by the script: from the kept outputs of the entries of the command log, from the answers of the hosts as they are kept in the scratch folder, from the two repositories, from the forms file, from the note for Part 9 and from the copy of the rulings. An entry named here is an entry of `COMMANDS_brief11_close.log` and was found by the words that it printed, exactly once. The addendum cannot hold the commit that carries it, the push of that commit or the workflow runs of the new head: these are in the send-back of Part 9, `~/Downloads/revision_brief11_close_part9_for_adviser.txt` and `.zip`.
+
+### At the head of the addendum
+
+No stop point of the rulings was reached: the reading rule of ruling 1 gave a pass, no record as published differs from the forms file or from the note for Part 9 in a DOI, a file or an md5, and no step needed a forced action, a change to a tag or a request beyond rule 2 as the rulings widen it. For the adviser to read, each reported again in its section:
+
+1. **The word of the author and the first reading did not agree.** When the author wrote that the three records were published, version 2 of the basal-ganglia record was not public yet; it was published 14 minutes later. Nothing was changed or committed on the first two readings, and the third reading, of all three records, is the one of the record.
+2. **DataCite now has the DOI of all versions of the basal-ganglia record.** It registered `10.5281/zenodo.22073207` when version 2 was published. So the manifest changes in 3 lines beyond the ten places of the note and the table: lines 13, 93 and 264.
+3. **Three values of the note have no row in the table of versions.** The wrapper folder, the bytes and the md5 of the DATA archive stand in the sentence under the table (line 251); no row was added.
+4. **Lines 24 and 56 of the manifest still say "built from the release commit named in the archive's file name".** The note does not name them, they remain true, and they are not changed.
+5. **The record of the submission at the tag `plosone-submission-2026-08` is an earlier state** than at the release commit (ruling 3, note (a), below). The tag is not touched.
+
+### The go, the rulings and the words of the author
+
+| what | when, local time | line of the transcript | found in entry |
+|---|---|---:|---:|
+| the go of the author, written in the session | 2026-12-18 10:41:14 -0500 | 5,500 | 356 |
+| the rulings of the adviser on the report of Part 8, pasted into the session and cut into the scratch folder as `close/b11c_ruling2.md` (55 lines, sha256 `28b42f6510f7acc9cd966cd32778ac3203dee9f3beead16cb11cdaf081e91c96`) | 2026-12-18 12:47:04 -0500 | 5,750 | 372 |
+| the word of the author that the three records are published | 2026-12-19 11:24:48 -0500 | 6,288 | 404 |
+| the word of the author that the basal-ganglia record is published now | 2026-12-19 11:39:09 -0500 | 6,513 | 425 |
+
+The rulings accept Part 8. Ruling 1 had the workflow runs of the release commit read with the tool `gh` before the records were published, and widened rule 2 of brief 11 by that one item. Ruling 2 says what the commit of Part 9 holds: `DEPOSIT_MANIFEST.md`, the command log and this file with this addendum, and no other file. Ruling 3 leaves the three tags as they are and asks for two notes, which stand below.
+
+### Part 8: the fetch and the three tags
+
+The fetch of Part 8.1 ended with status 0 and brought nothing new (entry 360). By the listing of the remote (entry 361) `main` and `plosone` stood at `adc9e09`, and the remote had 3 tags.
+
+The three tags were made in entry 365, at 2026-12-18 10:49:34 -0500, annotated, after the go. A script composed their messages from the records (entry 363), and each message is stored byte for byte as composed.
+
+| tag | repository | tag object | commit that it names | on the remote |
+|---|---|---|---|---|
+| `plosone-submission-2026-08` | the clone | `216da1a5e4d3eb0458b23e990d6b4f1691611285` | `4b2d14be3d2e2d2e442852270664bb3dce1580ac` | pushed in Part 8 |
+| `zenodo-v4-2026-12` | the clone | `27ce8c53ac1efb81b2682adba7e254cdcab25bff` | `62ce95f8fd8833be7b8cda702c81495221ea1464` | pushed in Part 8 |
+| `zenodo-v2-2026-12` | the basal-ganglia repository | `45cfd01b129d24b37cd7ee9cd45bbbb2bba86720` | `30fca3c92afa34712fe64597e99c0783c2db5345` | that repository has no remote |
+
+The 3 tags that the clone had before are unchanged, in the clone and on the remote: `pcompbiol-submission-2026-06` (`4db20be` on `4fca942`); `zenodo-v2-2026-08` (`b0e1b9e` on `5e77414`); `zenodo-v3-2026-08` (`f9fa721` on `98e67a7`).
+
+The messages as stored. The header of a tag object also names the tagger with an address; that line is not quoted here.
+
+`plosone-submission-2026-08`, on `4b2d14b`:
+
+```text
+The text of the paper as submitted to PLOS ONE: PONE-D-26-42571
+
+The three text files of the paper at this commit are the texts as submitted.
+reproduce/MANUSCRIPT_MD5 at this commit pins them (md5):
+
+  a225aff3ac1a40fc5a0898da9bf11c25  docs/submission/plosone/manuscript_combined.txt
+  412e83edd33b623dceb284802bdc68ef  docs/submission/plosone/S1_Text.txt
+  ad93400db8743c0d2b2214af7dd9f135  docs/submission/plosone/S2_Text.txt
+
+docs/submission/plosone/SUBMISSION_RECORD.md is the record of the submission.
+This ref marks a text and not a deposit.
+```
+
+`zenodo-v4-2026-12`, on `62ce95f`:
+
+```text
+The commit the version-4 CODE and version-3 DATA Zenodo archives were built from.
+
+git ls-files at this commit is 1742 files, which is exactly what the CODE
+archive contains:
+
+  CODE v4  10.5281/zenodo.25196279   1742 files, git ls-files verbatim
+  DATA v3  10.5281/zenodo.25196340   729 files, the outputs selection of
+                                     DEPOSIT_MANIFEST.md at this commit
+
+Each archive unpacks into a single directory, cellwarp-code-62ce95f/ and
+cellwarp-data-62ce95f/:
+
+  cellwarp-code-62ce95f.zip   188,378,470 bytes   md5 a09d4d4d40ba21620cee42ca07846b48
+  cellwarp-data-62ce95f.zip   137,806,064 bytes   md5 8335733a59e91dfdab46089d0ff6c8b7
+
+The two DOIs are the version DOIs reserved for this release. What this tag
+asserts is narrow and checkable from the ref alone: the two archives above were
+built here, and their file counts can be verified against it
+(scripts/build_deposit_archives.py lists both selections from a commit).
+```
+
+`zenodo-v2-2026-12`, on `30fca3c` of the basal-ganglia repository:
+
+```text
+The commit the version-2 Zenodo archive of the basal-ganglia record was built from.
+
+git ls-files at this commit is 113 files, which is exactly what the archive
+contains:
+
+  v2  10.5281/zenodo.25124411   113 files, git ls-files verbatim
+
+The archive unpacks into a single directory, cellwarp-basal-ganglia-30fca3c/:
+
+  cellwarp-basal-ganglia-30fca3c.zip   104,348,656 bytes   md5 d614123474899f53d48e1c1fe00b0fce
+
+The DOI is the version DOI reserved for this release. What this tag asserts is
+narrow and checkable from the ref alone: the archive above was built here, and
+its 113 files can be verified against git ls-files at this commit.
+```
+
+### Part 8: the push
+
+A dry run with the same refs ended with status 0 (entry 366). The push ran on 2026-12-18 from 10:50:26 to 10:50:42 and ended with status 0 (entry 367): `git push --atomic --porcelain origin`, with the full id of the release commit for `refs/heads/main` and `refs/heads/plosone` and with the two tags of the clone, all or nothing and with no option that forces. Its output:
+
+```text
+To https://github.com/sriramdevadas/cellwarp.git
+     62ce95f8fd8833be7b8cda702c81495221ea1464:refs/heads/main    adc9e09..62ce95f
+     62ce95f8fd8833be7b8cda702c81495221ea1464:refs/heads/plosone    adc9e09..62ce95f
+*    refs/tags/plosone-submission-2026-08:refs/tags/plosone-submission-2026-08    [new tag]
+*    refs/tags/zenodo-v4-2026-12:refs/tags/zenodo-v4-2026-12    [new tag]
+Done
+```
+
+Both branches went from `adc9e09` to `62ce95f`, each as a fast-forward, and the two tags were new refs. The push carried 189 commits, 914 trees, 964 files (162,592,607 bytes before compression, the largest 32,043,249 bytes) and 2 tag objects. The remote by its own listing after the push: `HEAD`, `main` and `plosone` at `62ce95f`, and 5 tags, the 3 as before, `plosone-submission-2026-08` on `4b2d14b` and `zenodo-v4-2026-12` on `62ce95f`. The tip of the clone, `75e96f0`, was not pushed in Part 8; it goes out with the commit of Part 9, which stands on it.
+
+### The workflow runs of the release commit, as read under ruling 1
+
+Read on 2026-12-18 from 12:51:25 -0500 with the tool `gh` under the sign-in of the author on this machine, reading only (entries 378 to 381): 20 calls (`gh run list` once, `gh api` with the method GET 9 times, `gh run view` once for the fields and once for the log of each run), none with an error. The answers are kept in `close/runs` of the scratch folder; of the answers of the API only the fields named in the filter were kept.
+
+Found by time (created from 2026-12-18T15:50:00Z on) and by commit (head commit `62ce95f`): the same 5 runs, of 34 that the repository had in all; none had the head commit `4b2d14b`. Each: event `push`, attempt 1, status `completed`, conclusion `success`.
+
+| workflow | ref | run | number | created, UTC | last update, UTC |
+|---|---|---:|---:|---|---|
+| gates | `main` | 50331107531 | 22 | 2026-12-18 15:50:44 | 2026-12-18 15:51:45 |
+| gates | `plosone` | 50331107735 | 23 | 2026-12-18 15:50:44 | 2026-12-18 15:51:54 |
+| readme install | `main` | 50331107639 | 10 | 2026-12-18 15:50:44 | 2026-12-18 15:52:24 |
+| readme install | `plosone` | 50331107759 | 11 | 2026-12-18 15:50:44 | 2026-12-18 15:52:30 |
+| readme install | tag `zenodo-v4-2026-12` | 50331107484 | 9 | 2026-12-18 15:50:44 | 2026-12-18 15:52:22 |
+
+The address of a run is `https://github.com/sriramdevadas/cellwarp/actions/runs/<run>`. Against what the ruling expected: "gates" for `main` and for `plosone` and "readme install" for `main` and for `plosone` are there; the third run of "readme install", for the tag `zenodo-v4-2026-12`, is there as well; there is no run on `4b2d14b` and no other run.
+
+Each run has one job, in one attempt, completed with success, on `ubuntu-latest`. "gates", job "four gates on a clean install of .[dev]": 11 steps, each completed with success (Set up job; Run actions/checkout@v4; Run actions/setup-python@v5; Install the documented way -- .[dev] and nothing else; Gate 1 -- reproduce/validate.py; Gate 2 -- pytest; Gate 3 -- submission packet --verify; Gate 4 -- manuscript md5 pin; Post Run actions/setup-python@v5; Post Run actions/checkout@v4; Complete job). "readme install", job "the README's own blocks, on a bare ubuntu:24.04": 6 steps, each completed with success (Set up job; Run actions/checkout@v4; Execute README.md's prerequisite, verification and install blocks; Internal markdown links resolve; Post Run actions/checkout@v4; Complete job).
+
+The count lines of the four gates, from the logs (entries 382 and 383), the same in all 5 runs: `232/232 passed | 0 failed | 0 errors`; `506 passed`; `VERIFY OK: 30 / 30 pairs match`; and `OK` for each of the 3 texts. No log line is marked as an error. Each run carries one warning of the host, on the version of Node.js that its actions target, which is no failure; nothing was done about it.
+
+The reading rule of ruling 1 gave a pass: each of the 4 expected runs exists, and every run found, 5 in all, is completed with the conclusion success. The reading went to the adviser as `~/Downloads/revision_brief11_close_part8_runs_for_adviser.txt` (entry 396; 24 lines, sha256 `803e7ed70d7794f7e2f330a33bf9d49dfc770783294cc8c71ff91f68dce85345`); its first line is the sentence that the ruling gives for a pass, "All workflow runs passed. You can publish the three records."
+
+What the tool does on its own account: by its own help text `gh` 2.92.0 sends usage reports, and checks for a new release once in 24 hours, unless it is told not to (entries 373 and 374 read its program file before the first call). Both were off for every call, by environment variables; no setting of the tool was changed, no token was printed or stored, nothing was asked about another repository, and `gh auth` was not run. The tool wrote 5 files of its own on this machine, the log archives of the runs, into `~/.cache/gh` (entry 387); they stay.
+
+### Part 9.1: the three records as published
+
+The records were read at zenodo.org (each record and its list of versions by the API, and the status of its public page) and at api.datacite.org (the version DOI and the DOI of all versions), with GET requests and with no redirect followed; doi.org was not asked.
+
+| reading | begun | ended | requests | answered 200 | answered 404 | entry | what it found |
+|---|---|---|---:|---:|---:|---:|---|
+| first, all three records | 2026-12-19 11:29:20 -0500 | 2026-12-19 11:29:28 -0500 | 15 | 11 | 4 | 407 | the code record and the outputs record public; version 2 of the basal-ganglia record not public |
+| second, the basal-ganglia record alone | 2026-12-19 11:34:53 -0500 | 2026-12-19 11:34:56 -0500 | 5 | 1 | 4 | 411 | as the first |
+| third, all three records | 2026-12-19 11:41:01 -0500 | 2026-12-19 11:41:11 -0500 | 15 | 15 | 0 | 414 | all three public |
+
+The word of the author came at 2026-12-19 11:24:48 -0500. In the first reading the code record and the outputs record were public, and every check on them held (47 and 47 checks, entry 410). For version 2 of the basal-ganglia record zenodo.org answered 404 for the record ("The persistent identifier is not registered.") and for its page, its list of versions held version 1 alone, and DataCite answered 404 for the version DOI and for the DOI of all versions; the second reading found the same. The session said so in the chat, changed nothing in the clone and committed nothing; it went on with what did not depend on that record (entries 408 to 413). At 2026-12-19 11:39:09 -0500 the author wrote that the basal-ganglia record was published now; zenodo.org made that version at 2026-12-19 11:38:58 -0500. The third reading is the one of the record, and everything below is from it (entries 414 and 415).
+
+| | the code record, version 4 | the outputs record, version 3 | the basal-ganglia record, version 2 |
+|---|---|---|---|
+| version DOI | 10.5281/zenodo.25196279 | 10.5281/zenodo.25196340 | 10.5281/zenodo.25124411 |
+| DOI of all versions | 10.5281/zenodo.20735611 | 10.5281/zenodo.20735639 | 10.5281/zenodo.22073207 |
+| publication date of the record | 2026-12-19 | 2026-12-19 | 2026-12-19 |
+| made at zenodo.org | 2026-12-19 10:34:21 -0500 (2026-12-19 15:34:21 UTC) | 2026-12-19 11:04:00 -0500 (2026-12-19 16:04:00 UTC) | 2026-12-19 11:38:58 -0500 (2026-12-19 16:38:58 UTC) |
+| title | CellWarp: analysis code for the cross-species transcriptomic-geometry study | CellWarp: original analysis outputs (Class-O) | CellWarp: basal-ganglia primate replication of the two-layer decomposition |
+| version | `62ce95f` | `62ce95f` | `30fca3c` |
+| resource type | Software | Dataset | Dataset |
+| licence | MIT License (`mit-license`) | Creative Commons Zero v1.0 Universal (`cc-zero`) | Creative Commons Attribution Non Commercial 4.0 International (`cc-by-nc-4.0`) |
+| related identifiers | isSupplementTo https://github.com/sriramdevadas/cellwarp (url, software); references 10.5281/zenodo.20735639 (doi, dataset) | references 10.5281/zenodo.20735611 (doi, software); isSupplementTo https://github.com/sriramdevadas/cellwarp (url, software) | isDerivedFrom 10.64898/2025.12.15.694496 (doi, dataset); references 10.5281/zenodo.20735612 (doi, software); isSupplementedBy https://github.com/sriramdevadas/cellwarp (url, software) |
+| file | `cellwarp-code-62ce95f.zip` | `cellwarp-data-62ce95f.zip` | `cellwarp-basal-ganglia-30fca3c.zip` |
+| bytes of the file | 188,378,470 | 137,806,064 | 104,348,656 |
+| md5 of the file at zenodo.org | `a09d4d4d40ba21620cee42ca07846b48` | `8335733a59e91dfdab46089d0ff6c8b7` | `d614123474899f53d48e1c1fe00b0fce` |
+| versions that zenodo.org lists | 4 | 3 | 2 |
+| DataCite, the version DOI | findable, registered 2026-12-19 10:34:24 -0500 | findable, registered 2026-12-19 11:04:03 -0500 | findable, registered 2026-12-19 11:39:00 -0500 |
+| DataCite, the DOI of all versions | findable, names 4 versions | findable, names 3 versions | findable, names 2 versions |
+| checks, and how many hold | 47 of 47 | 47 of 47 | 48 of 48 |
+
+Each record was held against the forms file (`~/Downloads/zenodo_forms_december_2026.md`, sha256 `465050e0e32049389004315a7e5f3f0b8f04247ecc031c448b653e3383c95b53`), against the note for Part 9, against its archive as it lies in `~/Downloads` (bytes, and md5 and sha256 computed again), against the version before it as zenodo.org listed it on 14 December, and against DataCite, by `close/p9_records.py`: 142 checks, and all hold (12 on a DOI, 15 on a file, 12 on an md5, 72 on a field of the forms, 31 at DataCite). No record differs from the forms file or from the note in a DOI, a file or an md5. Every field that the forms file marks as the same as in the version before is the same, and every field that it marks as differing differs; title, version, resource type, creator, description, licence, related identifiers and visibility are as the forms give them. The forms file gives no publication date (it says "the day on which you publish"): the date of each record is the day on which zenodo.org made it, 2026-12-19, in local time and in UTC. The earlier versions of the three records stand as they were listed on 14 December.
+
+The DOI of all versions of the basal-ganglia record (ruling F of the closing brief). With one version published DataCite did not resolve `10.5281/zenodo.22073207`: not on 14 December 2026, and not in the first two readings of 19 December 2026, which were made before version 2 was published. In the third reading it answers with 200: state `findable`, registered 2026-12-19 16:39:01 UTC, within 3 seconds after zenodo.org made version 2, with the address `https://zenodo.org/doi/10.5281/zenodo.22073207`, and it names both versions (`HasVersion` 10.5281/zenodo.22073208 and 10.5281/zenodo.25124411). The manifest says so now.
+
+### Part 9.2: the manifest
+
+`close/p9_manifest.py` entered the values in `DEPOSIT_MANIFEST.md` (entry 433): 26 replacements, each old text found exactly once. The file has 287 lines before and after, and 26 of them change: the 10 that the note for Part 9 names (7, 8, 9, 11, 32, 80, 91, 233, 251 and 287), the 13 rows of the table of versions (lines 236 to 248), which gain a column for this release, and lines 13, 93 and 264. While the basal-ganglia record was not public the real run of the script was refused, as it must be (entry 413).
+
+The column of the note for Part 9, and where each of its values stands now:
+
+| row of the note | value | in the manifest |
+|---|---|---|
+| commit | 62ce95f | the table of versions, line 237 |
+| published | 2026-12-19 | the table of versions, line 238 |
+| CODE entries | 1,742 (git ls-files) | the table of versions, line 239 |
+| CODE version DOI | 10.5281/zenodo.25196279 | the table of versions, line 240 |
+| CODE wrapper dir | cellwarp-code-62ce95f/ | the table of versions, line 241 |
+| CODE zip bytes | 188,378,470 | the table of versions, line 242 |
+| CODE zip md5 | a09d4d4d40ba21620cee42ca07846b48 | the table of versions, line 243 |
+| DATA entries | 729 | the table of versions, line 244 |
+| output/ | 435 (440 tracked - 5) | the table of versions, line 245 |
+| figures/ | 166 | the table of versions, line 246 |
+| analysis/ | 128 | the table of versions, line 247 |
+| DATA version DOI | 10.5281/zenodo.25196340 | the table of versions, line 248 |
+| DATA wrapper dir | cellwarp-data-62ce95f/ | line 251 |
+| DATA zip bytes | 137,806,064 | line 251 |
+| DATA zip md5 | 8335733a59e91dfdab46089d0ff6c8b7 | line 251 |
+
+The day of publication, 2026-12-19, stands in lines 7, 8, 9, 11 and 91. Every value of the table of the three archives in the note (file, wrapper folder, bytes, md5, sha256, count of files, entries of the zip) stands in line 251.
+
+Read against the letter of the note:
+
+1. The three values that the table of versions has no row for (the wrapper folder, the bytes and the md5 of the DATA archive) stand in the sentence under the table, line 251, which names the three archives of this release, each with its wrapper folder, bytes, md5, sha256 and count of files. No row was added to the table.
+2. Lines 13, 93 and 264 are not among the ten places of the note. They say what DataCite gives for the DOI of all versions of the basal-ganglia record, and after the publication of version 2 their old words would have been out of date. Old and new:
+   - line 13: "but on 14 December 2026, with one version published, DataCite did not resolve it (`analysis/redteam/revision/brief11_part0_as_found.json`)." became "but on 14 December 2026, with one version published, DataCite did not resolve it (`analysis/redteam/revision/brief11_part0_as_found.json`); DataCite registered it on 2026-12-19, when version 2 was published."
+   - line 93: "DataCite did not resolve it on 14 December 2026, when one version was published, so it is not given here as a DOI to cite." became "DataCite did not resolve it on 14 December 2026, when one version was published. It registered the DOI on 2026-12-19, when version 2 was published, and holds it as findable (read on 2026-12-19; `analysis/redteam/revision/RESULTS_brief11_close.md`, addendum "Parts 8 and 9"). The paper cites the DOI of version 2."
+   - line 264: "The basal-ganglia record has no all-versions DOI that resolves; its new version is made on the record of version 1, 10.5281/zenodo.22073208." became "The basal-ganglia record had no all-versions DOI that resolved until its version 2 was published (DataCite registered 10.5281/zenodo.22073207 on 2026-12-19); its new version was made on the record of version 1, 10.5281/zenodo.22073208."
+3. Lines 24 and 56 still say that an archive was "built from the release commit named in the archive's file name". The note does not name them, they remain true, and they are not changed.
+4. No name of a tag was added to the manifest: it names `pcompbiol-submission-2026-06` as before, and the tags of Part 8 are not named in it. Nothing else of the manifest was changed.
+
+The difference against `62ce95f` is in the zip of the send-back.
+
+### The two notes of ruling 3
+
+(a) The file `docs/submission/plosone/SUBMISSION_RECORD.md` at the tag `plosone-submission-2026-08` (`4b2d14b`) is an earlier state than the file at the release commit, and `4aa97ec` holds its last state. The tag is not touched.
+
+At `4b2d14b` the file has 150 lines and 8,510 bytes; it names the submission id PONE-S-26-56365 and not yet PONE-D-26-42571. 2 commits changed it after `4b2d14b`: `532393c` (2026-08-25 13:03:08 -0400; 153 lines added, 21 removed: the record of the resubmission, with the manuscript number), which the ruling has as its last change, and after it `4aa97ec` (2026-12-14 17:35:33 -0500, brief 11, Part 3.8; 2 lines added, 0 removed: a paragraph of 14 December 2026). At the release commit the file has 284 lines and 17,203 bytes.
+
+(b) `git rev-list --count 62ce95f` gives 388. The adviser read 388 commits on `main` on the front page of the repository on 18 December 2026. The two numbers agree (199 commits up to `adc9e09`, 189 after it).
+
+### The gates
+
+`sh scripts/run-gates.sh all`, each run read from its kept output; rule 5 expects 232 of 232, 506, 30 of 30, 3 of 3.
+
+| run | checks, tests, pairs, pins | entry |
+|---|---|---:|
+| before the first change of Part 9 | 232 of 232, 506, 30 of 30, 3 of 3 | 422 |
+| with the manifest changed | 232 of 232, 506, 30 of 30, 3 of 3 | 433 |
+
+The gates run again with this addendum in place, before the commit, and once on the commit. This addendum is written before those two runs and does not report them: the note of Part 9 in the command log reports the first, and the send-back both. `scripts/check_doc_links.py` with the manifest changed: 17 anchors checked in 2 files, 0 dead (entry 433).
+
+### Steps that did not go as written, after the closing commit
+
+Every entry after the closing commit, from entry 356 on, ended with status 0 as a whole. The kept outputs of these entries were searched for the marks of a failed step (entry 426, `close/p9_scan.py`). A step that failed by a fault of a command or of a scratch script:
+
+| entry | what did not go as written | followed up in entry | what was done |
+|---:|---|---:|---|
+| 389 | the script that composed the text of the reading of the runs ended with status 1 on a check of its own that was wrong: it took the words that the entry printed, which name the calls, for the first call of the tool | 390 | the check was put right and the script ran |
+| 392 | a patch of that script stopped at its last place, where its own search text was wrong, before it wrote anything | 393 | the patch was made again with a shorter search text |
+| 393 | the script stopped once more on a check of its own: it looked for the date of the state file of the tool in a kept output that does not name that file | 394 | the check was taken out, since the check before it holds the same, and the script ran |
+| 398 | the script of the note of that part stopped, before it wrote anything, on its own search for an entry: two entries share the first words that it looked for | 399 | the search words were made exact |
+| 399 | the script of the note stopped a second time on its own search for an entry: a form of command that the search did not allow for | 400 | the search was put right and the note was tried without the append; entry 401 appended it |
+| 419 | a search of the log for the heads of four entries found nothing: its pattern did not fit the heads | 420 | the entries were found by the lines that hold their words, and printed |
+| 423 | the search for the line of the transcript with the second word of the author found two lines and kept neither: the line at which the message was queued and the line at which the session took it | 425 | the line was found as the one at which the message was queued |
+| 427 | the status printed after the comparison of two trial copies of the manifest was that of the last command of a pipe and not that of the comparison; the lines that differ are printed above it and are the one line that was to differ |  |  |
+| 429 | the first trial of the script of this addendum ended with status 1 and wrote nothing: two of its own checks did not hold, each by a fault of the check (the count of output/ is the same for version 2 and for this release, so the old row of the table holds that value already; and the manifest of the tip names one tag already) | 430 | the two checks were made exact by exact replacement, and the second trial ended with status 0 |
+| 434 | a trial of the script of this addendum after the values were entered in the manifest was refused by a check of its own: its trial mode takes the manifest of the tip | 435 | the script gained a third mode, which takes the manifest as entered and writes its text to the scratch folder |
+
+One command was run outside the helper of the log: a count of the lines of the log, after the note of entry 401. Entry 402 records it and repeats it through the helper; it read one number and changed nothing.
+
+Findings, not faults: the 404 answers of the first two readings on the basal-ganglia record (entries 407 and 411). An outcome that was asked for: the refusal of the real run of `close/p9_manifest.py` while that record was not public (entry 413).
+
+### What was changed after the go, and what was not
+
+- On the remote: `main` and `plosone` from `adc9e09` to `62ce95f`, and the two new tags (Part 8). The push of the commit of Part 9 follows this addendum.
+- In the basal-ganglia repository: the tag `zenodo-v2-2026-12` and nothing else. It stands at `30fca3c`, clean, with no remote.
+- In the clone: the two tags; the command log, entries 356 on with their notes; and in Part 9 `DEPOSIT_MANIFEST.md` and this file. No text of the paper, no script, no result, no figure, no table and no archive was changed, and no analysis was run.
+- At zenodo.org nothing was done from this session: the author published the three records.
+- In `~/Downloads`: the texts for the adviser on Part 8 and on the runs, and the send-back of Part 9 to come. The three archives and the forms file are as they were.
+- In the folder of cache of the tool `gh`: the 5 log archives.
+- No tag was moved, deleted or made again. No history was rewritten and no push was forced. No window application was started. Nothing under `data/revision/rv26/` was touched.
+
+The network after the go: `git fetch`, `git ls-remote` and the one push to the remote (Part 8); 20 calls of `gh`, reading only, on the workflow runs of the repository (ruling 1); and 35 GET requests to zenodo.org and api.datacite.org (Part 9.1). The fetch, the push and the reading of the runs that belong to the commit of Part 9 follow this addendum.
+
+### How this addendum was checked
+
+A second script of the scratch folder, `close/p9_addendum_review.py`, reads the text of this addendum and takes its values again by other routes: the objects of the push are counted again from the history, the tags are read from their objects, the runs from the other kept answer of each run and the count lines from the logs themselves, the records from the answers of the two hosts and not from the facts file, the md5 of the three archives is computed once more, the four lines of the transcript are read again, and the lines of the manifest are compared again. Run on a trial of this text it made 188 checks and had no finding (entry 431). It was then tried on 8 copies of the trial with one value altered in each, and it found every one (entry 432). It is run once more on this file after the append; the note of Part 9 in the command log reports that run.
